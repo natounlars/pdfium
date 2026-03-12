@@ -338,6 +338,35 @@ CFX_FloatRect GetLooseBounds(const CPDF_TextPage::CharInfo& charinfo) {
   return charinfo.char_box();
 }
 
+bool IsZeroWidthCodepoint(const WideString& unicode) {
+  if (unicode.GetLength() != 1) {
+    return false;
+  }
+  wchar_t c = unicode[0];
+  return c == 0x200B || c == 0x200C || c == 0x200D || c == 0x2060 ||
+         c == 0xFEFF;
+}
+
+bool IsZeroWidthSpace(const CPDF_TextObject* text_object) {
+  if (!(fabs(text_object->GetRect().Width()) < kSizeEpsilon)) {
+    return false;
+  }
+
+  int item_count = text_object->CountItems();
+  RetainPtr<CPDF_Font> font = text_object->GetFont();
+
+  for (int i = 0; i < item_count; ++i) {
+    CPDF_TextObject::Item item = text_object->GetItemInfo(i);
+    WideString unicode = font->UnicodeFromCharCode(item.char_code_);
+    if (IsZeroWidthCodepoint(unicode)) {
+      return true;
+    } else if (item.char_code_ == 32 && i == (item_count - 1)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 }  // namespace
 
 CPDF_TextPage::TransformedTextObject::TransformedTextObject() = default;
@@ -841,7 +870,22 @@ void CPDF_TextPage::CloseTempLine() {
     }
     prev_char_is_space = true;
   }
+<<<<<<< PATCH SET (c121da59a86cac79163bbba7acf7f78d4270946e Refine text extraction logic for zero-width characters)
+
+  if (!str.IsEmpty()) {
+    const size_t last_idx = str.GetLength() - 1;
+    if (str[last_idx] == ' ') {
+      temp_text_buf_.Delete(last_idx, 1);
+      temp_char_list_.pop_back();
+      str.Delete(last_idx);
+    }
+  }
+  CFX_BidiString bidi(str);
+||||||| BASE      (4fdbe5b53029ac787f370401dbd3b19c2e0968ca Refactor ICC color space translation and caching)
+  CFX_BidiString bidi(str);
+=======
   CFX_BidiString bidi(str, /*auto_order=*/true);
+>>>>>>> BASE      (9c866a447ca929bac93ed7da5f957fddb16ccde9 Use float literals in sycc_to_rgb())
   if (rtl_) {
     bidi.SetOverallDirectionRight();
   }
@@ -886,7 +930,7 @@ void CPDF_TextPage::ProcessTextObject(
     const CFX_Matrix& form_matrix,
     const CPDF_PageObjectHolder* obj_list,
     CPDF_PageObjectHolder::const_iterator obj_iter) {
-  if (fabs(text_obj->GetRect().Width()) < kSizeEpsilon) {
+  if (IsZeroWidthSpace(pTextObj)) {
     return;
   }
 
@@ -1083,12 +1127,26 @@ void CPDF_TextPage::ReverseTempTextBufs(size_t char_list_index,
   }
 }
 
+<<<<<<< PATCH SET (c121da59a86cac79163bbba7acf7f78d4270946e Refine text extraction logic for zero-width characters)
+void CPDF_TextPage::ProcessTextObject(const TransformedTextObject& obj) {
+  CPDF_TextObject* const text_obj = obj.text_obj_;
+  if (IsZeroWidthSpace(pTextObj)) {
+    return;
+  }
+||||||| BASE      (4fdbe5b53029ac787f370401dbd3b19c2e0968ca Refactor ICC color space translation and caching)
+void CPDF_TextPage::ProcessTextObject(const TransformedTextObject& obj) {
+  CPDF_TextObject* const text_obj = obj.text_obj_;
+  if (fabs(text_obj->GetRect().Width()) < kSizeEpsilon) {
+    return;
+  }
+=======
 void CPDF_TextPage::ProcessTransformedTextObjects() {
   for (const TransformedTextObject& obj : text_objects_) {
     CPDF_TextObject* const text_obj = obj.text_obj_;
     if (fabs(text_obj->GetRect().Width()) < kSizeEpsilon) {
       continue;
     }
+>>>>>>> BASE      (9c866a447ca929bac93ed7da5f957fddb16ccde9 Use float literals in sycc_to_rgb())
 
     const CFX_Matrix& form_matrix = obj.form_matrix_;
     const MarkedContentState ePreMKC = PreMarkedContent(text_obj);
