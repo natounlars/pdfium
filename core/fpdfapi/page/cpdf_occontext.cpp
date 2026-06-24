@@ -186,6 +186,53 @@ bool CPDF_OCContext::GetOCGVisible(const CPDF_Dictionary* pOCGDict) const {
   return bState;
 }
 
+std::vector<ByteString> CPDF_OCContext::GetOCGNames() const {
+  RetainPtr<const CPDF_Dictionary> ocp_properties_dict =
+      document_->GetRoot()->GetDictFor("OCProperties");
+  if (!ocp_properties_dict) {
+    return {};
+  }
+
+  std::vector<ByteString> ocg_names;
+  const CPDF_Array* ocg_array = ocp_properties_dict->GetArrayFor("OCGs");
+  if (!ocg_array) {
+    return {};
+  }
+  for (size_t i = 0; i < ocg_array->size(); ++i) {
+    const CPDF_Dictionary* ocg_dict = ocg_array->GetDictAt(i);
+    if (ocg_dict && ocg_dict->GetByteStringFor("Type") == "OCG") {
+      ByteString name = ocg_dict->GetByteStringFor("Name");
+      if (!name.IsEmpty()) {
+        ocg_names.push_back(name);
+      }
+    }
+  }
+  return ocg_names;
+}
+
+RetainPtr<const CPDF_Dictionary> CPDF_OCContext::GetOCGByName(ByteString name) const {
+  RetainPtr<const CPDF_Dictionary> ocg_properties_dict =
+      document_->GetRoot()->GetDictFor("OCProperties");
+  if (!ocg_properties_dict) {
+    return nullptr;
+  }
+
+  const CPDF_Array* ocg_array = ocg_properties_dict->GetArrayFor("OCGs");
+  if (!ocg_array) {
+    return nullptr;
+  }
+  for (size_t i = 0; i < ocg_array->size(); ++i) {
+    const CPDF_Dictionary* ocg_dict = ocg_array->GetDictAt(i);
+    if (ocg_dict && ocg_dict->GetByteStringFor("Type") == "OCG") {
+      ByteString ocg_name = ocg_dict->GetByteStringFor("Name");
+      if (name == ocg_name.c_str()) {
+        return RetainPtr(ocg_dict);
+      }
+    }
+  }
+  return nullptr;
+}
+
 bool CPDF_OCContext::CheckPageObjectVisible(const CPDF_PageObject* pObj) const {
   const CPDF_ContentMarks* pMarks = pObj->GetContentMarks();
   for (size_t i = 0; i < pMarks->CountItems(); ++i) {
