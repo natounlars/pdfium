@@ -186,6 +186,31 @@ bool CPDF_OCContext::GetOCGVisible(const CPDF_Dictionary* pOCGDict) const {
   return bState;
 }
 
+OCGNameMap CPDF_OCContext::GetOCGNames() const {
+  RetainPtr<const CPDF_Dictionary> ocg_properties_dict =
+      document_->GetRoot()->GetDictFor("OCProperties");
+  if (!ocg_properties_dict) {
+    return {};
+  }
+
+  const CPDF_Array* ocg_array = ocg_properties_dict->GetArrayFor("OCGs");
+  if (!ocg_array) {
+    return {};
+  }
+
+  OCGNameMap ocg_names;
+  for (size_t i = 0; i < ocg_array->size(); ++i) {
+    const CPDF_Dictionary* ocg_dict = ocg_array->GetDictAt(i);
+    if (ocg_dict && ocg_dict->GetByteStringFor("Type") == "OCG") {
+      ByteString name = ocg_dict->GetByteStringFor("Name");
+      if (!name.IsEmpty()) {
+        ocg_names[name] = RetainPtr<const CPDF_Dictionary>(ocg_dict);
+      }
+    }
+  }
+  return ocg_names;
+}
+
 bool CPDF_OCContext::CheckPageObjectVisible(const CPDF_PageObject* pObj) const {
   const CPDF_ContentMarks* pMarks = pObj->GetContentMarks();
   for (size_t i = 0; i < pMarks->CountItems(); ++i) {
