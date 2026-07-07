@@ -9,6 +9,16 @@
 # Default: Use a bundled FreeType.
 pdf_bundle_freetype_override = true
 
+<<<<<<< PATCH SET (f2d41a01b044be3056c944cf3abf8a7133297d04 Enable Brotli compilation override by default)
+# Build PDFium with Brotli compression support.
+# Default: Brotli support is compiled in but disabled by default unless the
+# library is specifically loaded with m_BrotliEnabled = true.
+pdf_enable_brotli_override = true
+||||||| BASE      (3f86f877e04a967de684e62f1c74c99b458806fc Expand 1bpp rows to bytes before stretching them horizontall)
+# Build PDFium with experimental Brotli compression support.
+# Default: Brotli support is disabled until PDF 2.0 spec is confirmed.
+pdf_enable_brotli_override = false
+=======
 # Build PDFium with FreeType support.
 # Default: With FreeType support.
 pdf_enable_freetype_override = true
@@ -16,6 +26,7 @@ pdf_enable_freetype_override = true
 # Build PDFium with experimental Brotli compression support.
 # Default: Brotli support is disabled until PDF 2.0 spec is confirmed.
 pdf_enable_brotli_override = false
+>>>>>>> BASE      (d3321fbc5858db139d2657b92984b3e91cb8eb2f Update Brotli config behaviour in library initialization)
 
 # Build PDFium either with or without v8 support.
 # Default: With V8 support.
