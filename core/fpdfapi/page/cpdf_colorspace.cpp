@@ -1020,9 +1020,10 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
     return;
   } else {
     // |nMaxColors| will not overflow since |nComponents| is limited in size.
+    // FX_SAFE_INT32 is used as an additional safety measure to prevent overflow.
     DCHECK(fxcodec::IccTransform::IsValidIccComponents(nComponents));
     FX_SAFE_INT32 nMaxColors = 1;
-    constexpr int kNumQuantizedLevels = 52;
+    constexpr int kNumQuantizedLevels = 256;
     constexpr int kQuantizationDegree = 255 / (kNumQuantizedLevels - 1);
     for (uint32_t i = 0; i < nComponents; i++) {
       nMaxColors *= kNumQuantizedLevels;
