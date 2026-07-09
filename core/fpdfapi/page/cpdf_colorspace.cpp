@@ -1017,8 +1017,9 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
   const uint32_t components = ComponentCount();
   DCHECK(fxcodec::IccTransform::IsValidIccComponents(components));
   FX_SAFE_INT32 max_colors = 1;
-  constexpr int kNumQuantizedLevels = 52;
+  constexpr int kNumQuantizedLevels = 256;
   constexpr int kQuantizationDegree = 255 / (kNumQuantizedLevels - 1);
+  static_assert(kQuantizationDegree == 1);
   for (uint32_t i = 0; i < components; i++) {
     max_colors *= kNumQuantizedLevels;
   }
@@ -1046,8 +1047,9 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
       uint32_t color = i;
       uint32_t order = initial_order;
       for (uint32_t c = 0; c < components; c++) {
+        // Multiplication by `kQuantizationDegree` is omitted as it is equal to 1.
         temp_src[src_index++] =
-            static_cast<uint8_t>(color / order * kQuantizationDegree);
+            static_cast<uint8_t>(color / order);
         color %= order;
         order /= kNumQuantizedLevels;
       }
@@ -1062,8 +1064,8 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
     int index = 0;
     for (uint32_t c = 0; c < components; c++) {
       // Index is based on a number system of base kNumQuantizedLevels.
-      index = index * kNumQuantizedLevels +
-              src_span[src_span_idx + c] / kQuantizationDegree;
+      // Division by `kQuantizationDegree` is omitted as it is equal to 1.
+      index = index * kNumQuantizedLevels + src_span[src_span_idx + c];
     }
     // Max case, there are 3 channels (4 returns early), hence convert color
     // position to an actual index in the destination buffer.
