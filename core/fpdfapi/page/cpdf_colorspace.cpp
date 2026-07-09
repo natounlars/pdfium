@@ -1012,9 +1012,41 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
     return;
   }
 
+<<<<<<< PATCH SET (ae2bd14a54db20089f87f53b1a713c64e3d6dfa6 Fix banding issues with /ICCBased gradients)
+  // nMaxColors can't overflow as the variable is only used when
+  // nComponents <= 3. This leads to a maximum possible value of 256^3. While
+  // this is less than INT32_MAX, FX_SAFE_INT32 is used as an additional safety
+  // measure.
+
+||||||| BASE      (c57dd61d2789590ebd64819327b01fc67c7beb2b Replace PNG_ERROR_SIZE with a constexpr)
+  // |nMaxColors| will not overflow since |nComponents| is limited in size.
+=======
   // After this point, profile is assumed to be supported.
+>>>>>>> BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
   const uint32_t nComponents = ComponentCount();
+<<<<<<< PATCH SET (ae2bd14a54db20089f87f53b1a713c64e3d6dfa6 Fix banding issues with /ICCBased gradients)
+  DCHECK(fxcodec::IccTransform::IsValidIccComponents(nComponents));
+  FX_SAFE_INT32 nMaxColors = 1;
+  constexpr int kNumQuantizedLevels = 256;
+
+||||||| BASE      (c57dd61d2789590ebd64819327b01fc67c7beb2b Replace PNG_ERROR_SIZE with a constexpr)
+  DCHECK(fxcodec::IccTransform::IsValidIccComponents(nComponents));
+  int nMaxColors = 1;
+  for (uint32_t i = 0; i < nComponents; i++) {
+    nMaxColors *= 52;
+  }
+
+=======
+>>>>>>> BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
   bool bTranslate = nComponents > 3;
+<<<<<<< PATCH SET (ae2bd14a54db20089f87f53b1a713c64e3d6dfa6 Fix banding issues with /ICCBased gradients)
+  if (!bTranslate) {
+    for (uint32_t i = 0; i < nComponents; i++) {
+      nMaxColors *= kNumQuantizedLevels;
+    }
+||||||| BASE      (c57dd61d2789590ebd64819327b01fc67c7beb2b Replace PNG_ERROR_SIZE with a constexpr)
+  if (!bTranslate) {
+=======
   if (bTranslate) {
     profile_->TranslateScanline(dest_span, src_span, pixels);
     return;
@@ -1028,12 +1060,55 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
       nMaxColors *= kNumQuantizedLevels;
     }
 
+>>>>>>> BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
     FX_SAFE_INT32 nPixelCount = image_width;
     nPixelCount *= image_height;
     if (nPixelCount.IsValid()) {
+<<<<<<< PATCH SET (ae2bd14a54db20089f87f53b1a713c64e3d6dfa6 Fix banding issues with /ICCBased gradients)
+      bTranslate =
+        nPixelCount.ValueOrDie() < static_cast<int>(nMaxColors.ValueOrDie()) * 3 / 2;
+||||||| BASE      (c57dd61d2789590ebd64819327b01fc67c7beb2b Replace PNG_ERROR_SIZE with a constexpr)
+      bTranslate = nPixelCount.ValueOrDie() < nMaxColors * 3 / 2;
+=======
       bTranslate = nPixelCount.ValueOrDie() <
                    static_cast<int>(nMaxColors.ValueOrDie()) * 3 / 2;
+>>>>>>> BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
     }
+<<<<<<< PATCH SET (ae2bd14a54db20089f87f53b1a713c64e3d6dfa6 Fix banding issues with /ICCBased gradients)
+  }
+  if (bTranslate) {
+    profile_->TranslateScanline(dest_span, src_span, pixels);
+    return;
+  }
+  if (cache_.empty()) {
+    cache_.resize(Fx2DSizeOrDie(nMaxColors, 3));
+    DataVector<uint8_t> temp_src(Fx2DSizeOrDie(nMaxColors, nComponents));
+    size_t src_index = 0;
+    for (int i = 0; i < nMaxColors.ValueOrDie(); i++) {
+      uint32_t color = i;
+      uint32_t order = static_cast<int>(nMaxColors.ValueOrDie()) / kNumQuantizedLevels;
+      for (uint32_t c = 0; c < nComponents; c++) {
+        temp_src[src_index++] = static_cast<uint8_t>(color / order);
+        color %= order;
+        order /= kNumQuantizedLevels;
+||||||| BASE      (c57dd61d2789590ebd64819327b01fc67c7beb2b Replace PNG_ERROR_SIZE with a constexpr)
+  }
+  if (bTranslate && profile_->IsSupported()) {
+    profile_->TranslateScanline(dest_span, src_span, pixels);
+    return;
+  }
+  if (cache_.empty()) {
+    cache_.resize(Fx2DSizeOrDie(nMaxColors, 3));
+    DataVector<uint8_t> temp_src(Fx2DSizeOrDie(nMaxColors, nComponents));
+    size_t src_index = 0;
+    for (int i = 0; i < nMaxColors; i++) {
+      uint32_t color = i;
+      uint32_t order = nMaxColors / 52;
+      for (uint32_t c = 0; c < nComponents; c++) {
+        temp_src[src_index++] = static_cast<uint8_t>(color / order * 5);
+        color %= order;
+        order /= 52;
+=======
 
     if (cache_.empty()) {
       cache_.resize(Fx2DSizeOrDie(nMaxColors, 3));
@@ -1049,18 +1124,45 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
           color %= order;
           order /= kNumQuantizedLevels;
         }
+>>>>>>> BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
       }
     }
+<<<<<<< PATCH SET (ae2bd14a54db20089f87f53b1a713c64e3d6dfa6 Fix banding issues with /ICCBased gradients)
+    if (profile_->IsSupported()) {
+      profile_->TranslateScanline(cache_, temp_src, nMaxColors.ValueOrDie());
+    }
+  }
+  uint8_t* pDestBuf = dest_span.data();
+  const uint8_t* pSrcBuf = src_span.data();
+  UNSAFE_TODO({
+||||||| BASE      (c57dd61d2789590ebd64819327b01fc67c7beb2b Replace PNG_ERROR_SIZE with a constexpr)
+    if (profile_->IsSupported()) {
+      profile_->TranslateScanline(cache_, temp_src, nMaxColors);
+    }
+  }
+  uint8_t* pDestBuf = dest_span.data();
+  const uint8_t* pSrcBuf = src_span.data();
+  UNSAFE_TODO({
+=======
 
     // Insert modifications into destination buffer.
     int src_span_idx = 0;
     int dest_span_idx = 0;
+>>>>>>> BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
     for (int i = 0; i < pixels; i++) {
       int index = 0;
       for (uint32_t c = 0; c < nComponents; c++) {
+<<<<<<< PATCH SET (ae2bd14a54db20089f87f53b1a713c64e3d6dfa6 Fix banding issues with /ICCBased gradients)
+        index = index * kNumQuantizedLevels + (*pSrcBuf);
+        pSrcBuf++;
+||||||| BASE      (c57dd61d2789590ebd64819327b01fc67c7beb2b Replace PNG_ERROR_SIZE with a constexpr)
+        index = index * 52 + (*pSrcBuf) / 5;
+        pSrcBuf++;
+=======
         // Index is based on a number system of base kNumQuantizedLevels.
         index += std::pow(kNumQuantizedLevels, c) * src_span[src_span_idx + c] /
                  kQuantizationDegree;
+>>>>>>> BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
       }
       // Max case, we have 3 channels (4 returns early), hence convert color
       // position to an actual index in the destination buffer
