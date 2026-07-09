@@ -1030,10 +1030,20 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
   // Seperated to avoid 3/2 turning into 1 due to integer division.
   safe_max *= 3;
   safe_max /= 2;
+
   if (nPixelCount.IsValid() &&
       nPixelCount.ValueOrDie() < safe_max.ValueOrDie()) {
     profile_->TranslateScanline(dest_span, src_span, pixels);
     return;
+  }
+
+  // |nMaxColors| will not overflow since |nComponents| is limited in size.
+  DCHECK(fxcodec::IccTransform::IsValidIccComponents(nComponents));
+  FX_SAFE_INT32 nMaxColors = 1;
+  constexpr int kNumQuantizedLevels = 52;
+  constexpr int kQuantizationDegree = 255 / (kNumQuantizedLevels - 1);
+  for (uint32_t i = 0; i < nComponents; i++) {
+    nMaxColors *= kNumQuantizedLevels;
   }
 
   if (cache_.empty()) {
