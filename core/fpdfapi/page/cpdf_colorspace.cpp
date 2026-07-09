@@ -1034,7 +1034,31 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
       nPixelCount.ValueOrDie() < safe_max.ValueOrDie()) {
     profile_->TranslateScanline(dest_span, src_span, pixels);
     return;
+<<<<<<< PATCH SET (c8847a9860944b8a3b54b02811cbf2e8fce51c40 Fix banding issues with /ICCBased gradients)
+  } else {
+    // |nMaxColors| will not overflow since |nComponents| is limited in size.
+    // FX_SAFE_INT32 is used as an additional safety measure to prevent
+    // overflow.
+    DCHECK(fxcodec::IccTransform::IsValidIccComponents(nComponents));
+    FX_SAFE_INT32 nMaxColors = 1;
+    constexpr int kNumQuantizedLevels = 256;
+    constexpr int kQuantizationDegree = 255 / (kNumQuantizedLevels - 1);
+    for (uint32_t i = 0; i < nComponents; i++) {
+      nMaxColors *= kNumQuantizedLevels;
+    }
+||||||| BASE      (4ec079d1a03ad4e8a45b9f7ef1e45da60fb7efb8 Refactor ICC color space translation and caching)
+  } else {
+    // |nMaxColors| will not overflow since |nComponents| is limited in size.
+    DCHECK(fxcodec::IccTransform::IsValidIccComponents(nComponents));
+    FX_SAFE_INT32 nMaxColors = 1;
+    constexpr int kNumQuantizedLevels = 52;
+    constexpr int kQuantizationDegree = 255 / (kNumQuantizedLevels - 1);
+    for (uint32_t i = 0; i < nComponents; i++) {
+      nMaxColors *= kNumQuantizedLevels;
+    }
+=======
   }
+>>>>>>> BASE      (185cde976cc432635ca5e0a6ce274e600367ada5 Refactor ICC color space translation and caching)
 
   if (cache_.empty()) {
     cache_.resize(Fx2DSizeOrDie(max_colors, 3));
