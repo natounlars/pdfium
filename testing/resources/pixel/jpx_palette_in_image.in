@@ -1,0 +1,56 @@
+{{header}}
+{{object 1 0}} <<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+{{object 2 0}} <<
+  /Type /Pages
+  /Count 1
+  /Kids [3 0 R]
+>>
+endobj
+{{object 3 0}} <<
+  /Type /Page
+  /Parent 2 0 R
+  /Contents 4 0 R
+  /MediaBox [0 0 64 64]
+  /Resources <<
+    /XObject << /Im0 5 0 R >>
+  >>
+>>
+endobj
+{{object 4 0}} <<
+  {{streamlen}}
+>>
+stream
+q
+64 0 0 64 0 0 cm
+/Im0 Do
+Q
+endstream
+endobj
+{{object 5 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /Width 256
+  /Height 256
+  /Filter [/ASCIIHexDecode /JPXDecode]
+  {{streamlen}}
+>>
+stream
+0000000c6a5020200d0a870a00000014667479706a703220000000006a703220000000586a70
+3268000000166968647200000100000001000001070700000000000f636f6c72010000000000
+100000001770636c7200030307070700ff00ff000000ff0000000014636d6170000001000000
+010100000102000000d26a703263ff4fff510029000000000100000001000000000000000000
+000001000000010000000000000000000001070101ff52000c00000001000504040001ff5c00
+134040484850484850484850484850484850ff640025000143726561746564206279204f7065
+6e4a5045472076657273696f6e20322e352e34ff90000a0000000000510001ff93cfb4141150
+54af87808080809807e12ff097f84bfc2580114f88afff7fff7ffce58b114f88afff7fff7ffc
+e58b114f88afff7fff7ffce58b114f88afff7fff7ffce58bffd9>
+endstream
+endobj
+{{xref}}
+{{trailer}}
+{{startxref}}
+%%EOF
