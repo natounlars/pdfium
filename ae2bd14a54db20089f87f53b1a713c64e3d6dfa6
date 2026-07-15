@@ -16,6 +16,24 @@
       "message": "So anyways, as a follow-up idea, it strikes me that if I were writing this from scratch, rather than sizing my memory to the number of components, I\u0027d size my quantization by the size of some fixed memory buffer like 64k. So zero quantization until you get to 3 components, and then its like  / 3 or so.  Don\u0027t do this here but just ponder.",
       "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3b9647_ba374719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-15T17:34:08Z",
+      "side": 1,
+      "message": "What about pushing something like that into the same prepended CL that @thestig@chromium.org suggested?\n\nIt is an opportunity to better document this, clean up a lot of unused code paths and also look at refactoring this.",
+      "parentUuid": "13ed85bd_776c10ba",
+      "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
