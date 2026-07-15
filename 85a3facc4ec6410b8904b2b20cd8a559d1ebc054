@@ -90,6 +90,30 @@
       },
       "revId": "85a3facc4ec6410b8904b2b20cd8a559d1ebc054",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2e7f1f_b78a536f",
+        "filename": "fxjs/cfxjs_engine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-15T18:16:15Z",
+      "side": 1,
+      "message": "Nah, the idea is that the sentinel should be allowed either direction.",
+      "parentUuid": "57f309cf_807dc57b",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "85a3facc4ec6410b8904b2b20cd8a559d1ebc054",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
