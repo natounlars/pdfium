@@ -33,6 +33,46 @@
       "message": "Omer, Arash, thoughts?",
       "revId": "85a3facc4ec6410b8904b2b20cd8a559d1ebc054",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58fe98a_788d0a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8631
+      },
+      "writtenOn": "2026-07-15T09:52:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "85a3facc4ec6410b8904b2b20cd8a559d1ebc054",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f309cf_807dc57b",
+        "filename": "fxjs/cfxjs_engine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 8631
+      },
+      "writtenOn": "2026-07-15T09:52:10Z",
+      "side": 1,
+      "message": "I understand that XFA objects can receive non-XFA objects, but is that also true in the other direction? If internal field 0 here is the FXJSE tag, should we crash in such a case?",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "85a3facc4ec6410b8904b2b20cd8a559d1ebc054",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
