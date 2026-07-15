@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d5365a_bd2a5651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-07-15T16:43:56Z",
+      "side": 1,
+      "message": "(This is unrelated to my jpeg downsampling patch, just something I thought of. JPEG data + /Indexed likely will never happen in practice since lossy file formats don\u0027t really work for palettized images. If that weren\u0027t the case, jpeg would need something similar.)",
+      "revId": "b9200c0878649c8fa4ab2f1e75c419032e849586",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
