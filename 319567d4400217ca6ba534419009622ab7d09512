@@ -58,6 +58,48 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "008fea37_a86c4ebd",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-15T17:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf960af3_889ec1ca",
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86130e4e_72e16aac",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-15T17:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24ffc428_f61abe74",
+      "range": {
+        "startLine": 100,
+        "startChar": 20,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a571c85d_eca33fc6",
@@ -71,6 +113,30 @@
       "writtenOn": "2026-07-15T16:49:29Z",
       "side": 1,
       "message": "Can these be private to the class, instead of being defined in the global namespace?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c453e0a_7c18026f",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-15T17:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a571c85d_eca33fc6",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -104,6 +170,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139d9869_09dfb62d",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-15T17:52:58Z",
+      "side": 1,
+      "message": "Went with creating a static factory method Create()",
+      "parentUuid": "9a223224_df1d2b58",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05cc196e_18a30b38",
@@ -127,6 +217,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9aa382_d4364eba",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-15T17:52:58Z",
+      "side": 1,
+      "message": "entire paragraph, changed to ParagraphDirection for clarity",
+      "parentUuid": "05cc196e_18a30b38",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e35ecb0_83b468c9",
@@ -140,6 +254,24 @@
       "writtenOn": "2026-07-15T16:49:29Z",
       "side": 1,
       "message": "All the `text` variables are immediately passed into the `CFX_BidiResolver` constructor and never used again. Just merge them into the constructor call?",
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7f7d41_2b453f40",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-15T17:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e35ecb0_83b468c9",
       "revId": "319567d4400217ca6ba534419009622ab7d09512",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
