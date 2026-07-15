@@ -49,6 +49,12 @@ class CJPX_Decoder {
       uint8_t resolution_levels_to_skip,
       bool strict_mode);
 
+  // Returns true if `src_span` is a JP2 file that embeds a palette (a 'pclr'
+  // box). Such an image stores palette indices in its codestream, so it must
+  // not be decoded at a reduced resolution level: that would average the
+  // indices, and an averaged index points at an unrelated palette entry.
+  static bool HasPalette(pdfium::span<const uint8_t> src_span);
+
   static void Sycc420ToRgbForTesting(opj_image_t* img);
 
   ~CJPX_Decoder();

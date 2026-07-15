@@ -204,6 +204,18 @@ CPDF_DIB::LoadState CPDF_DIB::StartLoadDIBBase(
                              GetHeight() / max_size_required.height))));
   }
 
+  // An indexed (palette) image must not be decoded at reduced resolution: for
+  // JPEG2000 that would run the wavelet reconstruction on the palette indices
+  // and average them, and an averaged index points at an unrelated palette
+  // entry, producing wrong colors. Decode at full resolution instead. This
+  // covers a palette declared by the PDF (/ColorSpace [/Indexed ...]); a
+  // palette carried inside the JPEG2000 image itself is handled in
+  // LoadJpxBitmap().
+  if (color_space_ &&
+      color_space_->GetFamily() == CPDF_ColorSpace::Family::kIndexed) {
+    resolution_levels_to_skip = 0;
+  }
+
   LoadState iCreatedDecoder = CreateDecoder(resolution_levels_to_skip);
   if (iCreatedDecoder == LoadState::kFail) {
     return LoadState::kFail;
@@ -583,6 +595,13 @@ bool CPDF_DIB::CreateDCTDecoder(pdfium::span<const uint8_t> src_span,
 
 RetainPtr<CFX_DIBitmap> CPDF_DIB::LoadJpxBitmap(
     uint8_t resolution_levels_to_skip) {
+  // A palette carried inside the JPEG2000 image stores wavelet-coded indices;
+  // decoding at a reduced resolution level would average those indices and map
+  // them to unrelated palette entries. Force full-resolution decoding then.
+  // (A palette declared by the PDF is handled in StartLoadDIBBase().)
+  if (CJPX_Decoder::HasPalette(stream_acc_->GetSpan())) {
+    resolution_levels_to_skip = 0;
+  }
   std::unique_ptr<CJPX_Decoder> decoder =
       CJPX_Decoder::Create(stream_acc_->GetSpan(),
                            ColorSpaceOptionFromColorSpace(color_space_.Get()),

@@ -32,6 +32,54 @@ namespace fxcodec {
 
 namespace {
 
+uint32_t ReadBigEndianUint32(pdfium::span<const uint8_t> data, size_t offset) {
+  return (static_cast<uint32_t>(data[offset]) << 24) |
+         (static_cast<uint32_t>(data[offset + 1]) << 16) |
+         (static_cast<uint32_t>(data[offset + 2]) << 8) |
+         static_cast<uint32_t>(data[offset + 3]);
+}
+
+// Scans a sequence of JP2 boxes for a palette ('pclr') box, descending once
+// into the JP2 header ('jp2h') superbox. Each box is a 4-byte big-endian length
+// (including the 8-byte header) followed by a 4-byte type; a length of 1 means
+// a 64-bit length follows the type, and a length of 0 means the box runs to the
+// end of `data`.
+bool JpxBoxesHavePalette(pdfium::span<const uint8_t> data, bool inside_jp2h) {
+  constexpr uint32_t kBoxTypeJp2h = 0x6a703268;  // 'jp2h'
+  constexpr uint32_t kBoxTypePclr = 0x70636c72;  // 'pclr'
+  size_t offset = 0;
+  while (offset + 8 <= data.size()) {
+    uint64_t box_length = ReadBigEndianUint32(data, offset);
+    uint32_t box_type = ReadBigEndianUint32(data, offset + 4);
+    size_t header_size = 8;
+    if (box_length == 1) {
+      if (offset + 16 > data.size()) {
+        return false;
+      }
+      box_length =
+          (static_cast<uint64_t>(ReadBigEndianUint32(data, offset + 8)) << 32) |
+          ReadBigEndianUint32(data, offset + 12);
+      header_size = 16;
+    }
+    if (box_length == 0) {
+      box_length = data.size() - offset;  // Runs to the end.
+    } else if (box_length < header_size || box_length > data.size() - offset) {
+      return false;  // Malformed.
+    }
+    if (box_type == kBoxTypePclr) {
+      return true;
+    }
+    if (!inside_jp2h && box_type == kBoxTypeJp2h &&
+        JpxBoxesHavePalette(
+            data.subspan(offset + header_size, box_length - header_size),
+            /*inside_jp2h=*/true)) {
+      return true;
+    }
+    offset += box_length;
+  }
+  return false;
+}
+
 // Used with std::unique_ptr to call opj_image_data_free on raw memory.
 struct OpjImageDataDeleter {
   inline void operator()(void* ptr) const { opj_image_data_free(ptr); }
@@ -439,6 +487,18 @@ std::unique_ptr<CJPX_Decoder> CJPX_Decoder::Create(
     return nullptr;
   }
   return decoder;
+}
+
+// static
+bool CJPX_Decoder::HasPalette(pdfium::span<const uint8_t> src_span) {
+  static constexpr uint8_t kJP2Signature[] = {
+      0x00, 0x00, 0x00, 0x0c, 0x6a, 0x50, 0x20, 0x20, 0x0d, 0x0a, 0x87, 0x0a};
+  if (src_span.size() < sizeof(kJP2Signature) ||
+      !std::ranges::equal(src_span.first(sizeof(kJP2Signature)),
+                          kJP2Signature)) {
+    return false;  // A raw codestream (no JP2 wrapper) cannot carry a palette.
+  }
+  return JpxBoxesHavePalette(src_span, /*inside_jp2h=*/false);
 }
 
 // static
