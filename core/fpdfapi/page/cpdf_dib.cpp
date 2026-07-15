@@ -106,6 +106,68 @@ CJPX_Decoder::ColorSpaceOption ColorSpaceOptionFromColorSpace(
   return CJPX_Decoder::ColorSpaceOption::kNormal;
 }
 
+uint32_t ReadBigEndianUint32(pdfium::span<const uint8_t> data, size_t offset) {
+  return (static_cast<uint32_t>(data[offset]) << 24) |
+         (static_cast<uint32_t>(data[offset + 1]) << 16) |
+         (static_cast<uint32_t>(data[offset + 2]) << 8) |
+         static_cast<uint32_t>(data[offset + 3]);
+}
+
+// Scans a sequence of JP2 boxes for a palette ('pclr') box, descending once
+// into the JP2 header ('jp2h') superbox. Each box is a 4-byte big-endian length
+// (including the 8-byte header) followed by a 4-byte type; a length of 1 means
+// a 64-bit length follows the type, and a length of 0 means the box runs to the
+// end of `data`.
+bool JpxBoxesHavePalette(pdfium::span<const uint8_t> data, bool inside_jp2h) {
+  constexpr uint32_t kBoxTypeJp2h = 0x6a703268;  // 'jp2h'
+  constexpr uint32_t kBoxTypePclr = 0x70636c72;  // 'pclr'
+  size_t offset = 0;
+  while (offset + 8 <= data.size()) {
+    uint64_t box_length = ReadBigEndianUint32(data, offset);
+    uint32_t box_type = ReadBigEndianUint32(data, offset + 4);
+    size_t header_size = 8;
+    if (box_length == 1) {
+      if (offset + 16 > data.size()) {
+        return false;
+      }
+      box_length =
+          (static_cast<uint64_t>(ReadBigEndianUint32(data, offset + 8)) << 32) |
+          ReadBigEndianUint32(data, offset + 12);
+      header_size = 16;
+    }
+    if (box_length == 0) {
+      box_length = data.size() - offset;  // Runs to the end.
+    } else if (box_length < header_size || box_length > data.size() - offset) {
+      return false;  // Malformed.
+    }
+    if (box_type == kBoxTypePclr) {
+      return true;
+    }
+    if (!inside_jp2h && box_type == kBoxTypeJp2h &&
+        JpxBoxesHavePalette(
+            data.subspan(offset + header_size, box_length - header_size),
+            /*inside_jp2h=*/true)) {
+      return true;
+    }
+    offset += box_length;
+  }
+  return false;
+}
+
+// Returns true if `src` is a JP2 file that embeds a palette. Such images store
+// palette indices in the wavelet-coded codestream, so they must not be decoded
+// at a reduced resolution level (that would average indices). Raw JPEG2000
+// codestreams (no JP2 wrapper) cannot carry a palette.
+bool JpxImageHasEmbeddedPalette(pdfium::span<const uint8_t> src) {
+  static constexpr uint8_t kJP2Signature[] = {
+      0x00, 0x00, 0x00, 0x0c, 0x6a, 0x50, 0x20, 0x20, 0x0d, 0x0a, 0x87, 0x0a};
+  if (src.size() < sizeof(kJP2Signature) ||
+      !std::ranges::equal(src.first(sizeof(kJP2Signature)), kJP2Signature)) {
+    return false;
+  }
+  return JpxBoxesHavePalette(src, /*inside_jp2h=*/false);
+}
+
 }  // namespace
 
 CPDF_DIB::CPDF_DIB(CPDF_Document* doc, RetainPtr<const CPDF_Stream> pStream)
@@ -202,6 +264,18 @@ CPDF_DIB::LoadState CPDF_DIB::StartLoadDIBBase(
     resolution_levels_to_skip = static_cast<uint8_t>(std::log2(
         std::max(1, std::min(GetWidth() / max_size_required.width,
                              GetHeight() / max_size_required.height))));
+  }
+
+  // An indexed (palette) image must not be decoded at reduced resolution: for
+  // JPEG2000 that would run the wavelet reconstruction on the palette indices
+  // and average them, and an averaged index points at an unrelated palette
+  // entry, producing wrong colors. Decode at full resolution instead. This
+  // covers a palette declared by the PDF (/ColorSpace [/Indexed ...]); a
+  // palette carried inside the JPEG2000 image itself is handled in
+  // LoadJpxBitmap().
+  if (color_space_ &&
+      color_space_->GetFamily() == CPDF_ColorSpace::Family::kIndexed) {
+    resolution_levels_to_skip = 0;
   }
 
   LoadState iCreatedDecoder = CreateDecoder(resolution_levels_to_skip);
@@ -583,6 +657,13 @@ bool CPDF_DIB::CreateDCTDecoder(pdfium::span<const uint8_t> src_span,
 
 RetainPtr<CFX_DIBitmap> CPDF_DIB::LoadJpxBitmap(
     uint8_t resolution_levels_to_skip) {
+  // A palette carried inside the JPEG2000 image stores wavelet-coded indices;
+  // decoding at a reduced resolution level would average those indices and map
+  // them to unrelated palette entries. Force full-resolution decoding then.
+  // (A palette declared by the PDF is handled in StartLoadDIBBase().)
+  if (JpxImageHasEmbeddedPalette(stream_acc_->GetSpan())) {
+    resolution_levels_to_skip = 0;
+  }
   std::unique_ptr<CJPX_Decoder> decoder =
       CJPX_Decoder::Create(stream_acc_->GetSpan(),
                            ColorSpaceOptionFromColorSpace(color_space_.Get()),
