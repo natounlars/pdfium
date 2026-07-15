@@ -114,6 +114,30 @@
       },
       "revId": "85a3facc4ec6410b8904b2b20cd8a559d1ebc054",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26eee697_e5d474a8",
+        "filename": "fxjs/cfxjs_engine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-07-15T19:49:41Z",
+      "side": 1,
+      "message": "If one direction is a bug and should never happen, I don\u0027t see a reason to allow it. It\u0027s hard to say for sure that unexpectedly getting an XFA object where we expect a non-XFA object would not lead to security issues, given that this scenario is iiuc considered impossible and likely wasn\u0027t taken into account.",
+      "parentUuid": "7a2e7f1f_b78a536f",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "85a3facc4ec6410b8904b2b20cd8a559d1ebc054",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ],
   "submitRequirementResults": [
