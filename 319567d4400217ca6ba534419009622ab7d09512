@@ -16,6 +16,92 @@
       "message": "merged cl\u0027s, now separate file for later deletion of cfx_bidistring and cfx_bidichar, modified description",
       "revId": "319567d4400217ca6ba534419009622ab7d09512",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a571c85d_eca33fc6",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-15T16:49:29Z",
+      "side": 1,
+      "message": "Can these be private to the class, instead of being defined in the global namespace?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a223224_df1d2b58",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-15T16:49:29Z",
+      "side": 1,
+      "message": "This iteration of the class adds IsValid(). Given it exists, why not make the caller check before calling GetVisualRunsForLine()? A potential alternative is to have a factory method that returns `std::unique_ptr\u003cCFX_BidiResolver\u003e` with a private constructor. Then the caller does not even get back a valid object if the initialization fails.",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05cc196e_18a30b38",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-15T16:49:29Z",
+      "side": 1,
+      "message": "What does the \"Base\" in the name refer to?",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e35ecb0_83b468c9",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-15T16:49:29Z",
+      "side": 1,
+      "message": "All the `text` variables are immediately passed into the `CFX_BidiResolver` constructor and never used again. Just merge them into the constructor call?",
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
