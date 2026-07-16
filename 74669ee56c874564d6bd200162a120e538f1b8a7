@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23ee805_474b8b80",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:23:12Z",
+      "side": 1,
+      "message": "Append something like \"... but use FX_SAFE_INT32 to ensure this condition holds.\"",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5afa9e1a_fb4d823d",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:23:12Z",
+      "side": 1,
+      "message": "Instead of taking the int and then doing \"unsafe\" math, how about doing the inverse math on the LHS of the comparison with `nPixelCount`?",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2887a9a_fd78f0ac",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:23:12Z",
+      "side": 1,
+      "message": "The initial value set here can be calculated once outside of this loop.",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5444b59_4899e705",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:23:12Z",
+      "side": 1,
+      "message": "\"cached values\"",
+      "range": {
+        "startLine": 1051,
+        "startChar": 12,
+        "endLine": 1051,
+        "endChar": 25
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14226232_2ee3e4b0",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:23:12Z",
+      "side": 1,
+      "message": "\"there are\"",
+      "range": {
+        "startLine": 1061,
+        "startChar": 17,
+        "endLine": 1061,
+        "endChar": 24
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db813fb_ac1490cd",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:23:12Z",
+      "side": 1,
+      "message": "Consistently finish sentences with a period.",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
