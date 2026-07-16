@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678874fe_866beece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T18:53:00Z",
+      "side": 1,
+      "message": "keeping attention until rest of CLs are uploaded and ready for review",
+      "revId": "737a403968bdfbecc3222a803de2a96df4154b46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

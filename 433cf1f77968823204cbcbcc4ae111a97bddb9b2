@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a909cd3b_19982f8e",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T18:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9b9918_c13ddfb3",
+      "revId": "433cf1f77968823204cbcbcc4ae111a97bddb9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e75c007d_751aac6b",
@@ -41,6 +59,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35718f42_91f63747",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T18:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75c007d_751aac6b",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "433cf1f77968823204cbcbcc4ae111a97bddb9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cadb8693_02de18a1",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-07-16T17:46:28Z",
       "side": 1,
       "message": "Maybe these should be named \"run_start\" and \"run_length\" so they match.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 23
+      },
+      "revId": "433cf1f77968823204cbcbcc4ae111a97bddb9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728f2421_65cb19b2",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T18:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadb8693_02de18a1",
       "range": {
         "startLine": 107,
         "startChar": 0,
