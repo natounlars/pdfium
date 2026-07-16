@@ -2166,6 +2166,5 @@ TEST_F(FPDFViewEmbedderTest, SMaskInData2) {
   ASSERT_TRUE(page);
 
   ScopedFPDFBitmap bitmap = RenderPage(page.get());
-  // TODO(crbug.com/42270497): This image is currently incorrect.
   CompareBitmap(bitmap.get(), "smask_in_data_2");
 }
