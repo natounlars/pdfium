@@ -7,9 +7,12 @@
 #include <utility>
 
 #include "build/build_config.h"
+#include "core/fpdfapi/page/cpdf_page.h"
 #include "core/fxcrt/check.h"
+#include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "core/fxge/dib/fx_dib.h"
+#include "fpdfsdk/cpdfsdk_helpers.h"
 #include "public/cpp/fpdf_scopers.h"
 #include "public/fpdf_progressive.h"
 #include "testing/embedder_test.h"
@@ -456,3 +459,45 @@ TEST_F(FPDFProgressiveRenderEmbedderTest, RenderFormWithColorScheme) {
                                  /*color_scheme=*/nullptr, kWhite,
                                  kFormWithColorSchemeBasename);
 }
+
+#if defined(PDF_USE_SKIA)
+TEST_F(FPDFProgressiveRenderEmbedderTest, SkiaBgrOverflowStaleContext) {
+  if (!CFX_GEModule::Get()->UseSkiaRenderer()) {
+    GTEST_SKIP() << "This test requires Skia renderer.";
+  }
+
+  ASSERT_TRUE(OpenDocument("annotation_stamp_with_ap.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  // The number of bytes in the bitmap overflows uint32_t when converted from
+  // 24bpp to 32bpp.
+  //
+  // 24bpp: 1000000 * 3 * 1431 = 4293000000 (fits in uint32_t)
+  // 32bpp: 1000000 * 4 * 1431 = 5724000000 (overflows uint32_t)
+  //
+  // Note: the buffer pointer is never written to by this test, the progressive
+  // renderer fails before writing. Can't use a newly allocated buffer because
+  // it would be 4GB of memory.
+  char buffer_start;
+  const int width = 1000000;
+  const int height = 1431;  // floor(((1<<32) - 1) / (width * 3))
+  ScopedFPDFBitmap bitmap(FPDFBitmap_CreateEx(width, height, FPDFBitmap_BGR,
+                                              /*first_scan=*/&buffer_start,
+                                              /*stride=*/3 * width));
+  ASSERT_TRUE(bitmap);
+
+  // Start progressive rendering. This should fail due to device initialization
+  // (Skia 32bpp overflow).
+  FakePause pause(false);
+  int rv = FPDF_RenderPageBitmapWithColorScheme_Start(
+      bitmap.get(), page.get(), /*start_x=*/0, /*start_y=*/0, width, height,
+      /*rotate=*/0, /*flags=*/0, /*color_scheme=*/nullptr, &pause);
+  EXPECT_EQ(rv, FPDF_RENDER_FAILED);
+
+  CPDF_Page* cpdf_page = CPDFPageFromFPDFPage(page.get());
+  ASSERT_TRUE(cpdf_page);
+  // TODO(crbug.com/533167361): GetRenderContext() should return nullptr
+  EXPECT_NE(cpdf_page->GetRenderContext(), nullptr);
+}
+#endif  // defined(PDF_USE_SKIA)
