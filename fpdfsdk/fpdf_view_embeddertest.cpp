@@ -2159,3 +2159,26 @@ TEST_F(FPDFViewEmbedderTest, DocumentVersionInCatalog) {
   EXPECT_TRUE(FPDF_GetFileVersion(document(), &version));
   EXPECT_EQ(16, version);
 }
+<<<<<<< PATCH SET (73b52af7cc6b64aa67824643907425987c21fb2e Support SMaskInData value of 2 in cpdf_dib.cpp)
+
+TEST_F(FPDFViewEmbedderTest, SMaskInData2) {
+  ASSERT_TRUE(OpenDocument("jpxdecode_smask_in_data_2.pdf"));
+  ScopedFPDFPage page(FPDF_LoadPage(document(), 0));
+  ASSERT_TRUE(page);
+
+  ScopedFPDFBitmap bitmap = RenderPage(page.get());
+  CompareBitmap(bitmap.get(), "smask_in_data_2");
+}
+||||||| BASE      (69f5797dfe0de9f5ed0e943ace4590c9867603cb Add embedder test for SMaskInData value 2 in JPXDecode image)
+
+TEST_F(FPDFViewEmbedderTest, SMaskInData2) {
+  ASSERT_TRUE(OpenDocument("jpxdecode_smask_in_data_2.pdf"));
+  ScopedFPDFPage page(FPDF_LoadPage(document(), 0));
+  ASSERT_TRUE(page);
+
+  ScopedFPDFBitmap bitmap = RenderPage(page.get());
+  // TODO(crbug.com/42270497): This image is currently incorrect.
+  CompareBitmap(bitmap.get(), "smask_in_data_2");
+}
+=======
+>>>>>>> BASE      (bdcbd5b0da6e3cc987a0a7b16a0dd956375e38db Add pixel test for SMaskInData value 2 in JPXDecode images)
