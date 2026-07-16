@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3151cc1_13f67c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T21:02:25Z",
+      "side": 1,
+      "message": "Where do the fonts come from? Should this go in a 3P dir? Should this CL create some fonts that have the same characteristics?",
+      "revId": "53c9ce855ad29371903cb1487a1d532dde49feed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "089602c9_eaa02d4b",
         "filename": "core/fxge/skrifa/src/main.rs",
         "patchSetId": 8
