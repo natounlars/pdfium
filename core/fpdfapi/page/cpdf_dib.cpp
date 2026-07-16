@@ -96,6 +96,21 @@ bool AreColorIndicesOutOfBounds(pdfium::span<const uint8_t> indices,
   return false;
 }
 
+// ISO 32000-2008 11.6.5.3: Rearranging the formula yields c = (c'- m)/alpha + m
+// where c is the result, c' is the provided color in the document, and m is
+// the matte value.
+
+constexpr uint8_t UnmixSMaskInData2(uint8_t color,
+                                    uint8_t matte,
+                                    uint8_t alpha) {
+  if (alpha == 0) {
+    return matte;
+  }
+  float out_color =
+      (static_cast<float>(color) - matte) * 255.0f / alpha + matte;
+  return static_cast<uint8_t>(std::clamp(out_color, 0.0f, 255.0f));
+}
+
 CJPX_Decoder::ColorSpaceOption ColorSpaceOptionFromColorSpace(
     CPDF_ColorSpace* pCS) {
   if (!pCS) {
@@ -729,7 +744,61 @@ RetainPtr<CFX_DIBitmap> CPDF_DIB::ConvertArgbJpxBitmapToRgb(
     }
     return rgb_bitmap;
   }
+  if (dict_->GetIntegerFor("SMaskInData") == 2) {
+    DCHECK(jpx_inline_data_.data.empty());
+    jpx_inline_data_.width = width;
+    jpx_inline_data_.height = height;
+    jpx_inline_data_.data.reserve(Fx2DSizeOrDie(width, height));
 
+    bool has_matte = false;
+    uint8_t matte_red = 0;
+    uint8_t matte_green = 0;
+    uint8_t matte_blue = 0;
+
+    RetainPtr<const CPDF_Array> matte_array = dict_->GetArrayFor("Matte");
+
+    if (matte_array && color_space_ &&
+        family_ != CPDF_ColorSpace::Family::kPattern &&
+        matte_array->size() == components_) {
+      std::vector<float> colors =
+          ReadArrayElementsToVector(matte_array.Get(), components_);
+      FX_RGB_STRUCT<float> rgb = color_space_->GetRGBOrZerosOnError(colors);
+
+      matte_red =
+          static_cast<uint8_t>(std::clamp(FXSYS_roundf(rgb.red * 255), 0, 255));
+      matte_green = static_cast<uint8_t>(
+          std::clamp(FXSYS_roundf(rgb.green * 255), 0, 255));
+      matte_blue = static_cast<uint8_t>(
+          std::clamp(FXSYS_roundf(rgb.blue * 255), 0, 255));
+      has_matte = true;
+    }
+
+    for (uint32_t row = 0; row < height; ++row) {
+      auto src =
+          argb_bitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row).first(width);
+      auto dest =
+          rgb_bitmap->GetWritableScanlineAs<FX_BGR_STRUCT<uint8_t>>(row);
+      for (auto [input, output] : fxcrt::Zip(src, dest)) {
+        // Compiler can't conclude src/dest don't overlap.
+        const uint8_t blue = input.blue;
+        const uint8_t green = input.green;
+        const uint8_t red = input.red;
+        const uint8_t alpha = input.alpha;
+
+        if (!has_matte) {
+          output.blue = blue * alpha / 255;
+          output.green = green * alpha / 255;
+          output.red = red * alpha / 255;
+          continue;
+        }
+
+        output.blue = UnmixSMaskInData2(blue, matte_blue, alpha);
+        output.green = UnmixSMaskInData2(green, matte_green, alpha);
+        output.red = UnmixSMaskInData2(red, matte_red, alpha);
+      }
+    }
+    return rgb_bitmap;
+  }
   // TODO(thestig): Is there existing code that does this already?
   for (uint32_t row = 0; row < height; ++row) {
     auto src =
