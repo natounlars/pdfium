@@ -1211,27 +1211,32 @@ TEST_F(FPDFFormFillEmbedderTest, Bug551248) {
   SetDelegate(&delegate);
 
   ASSERT_TRUE(OpenDocument("bug_551248.pdf"));
-  ScopedPage page = LoadScopedPage(0);
-  EXPECT_TRUE(page);
-  DoOpenActions();
-
   const auto& alerts = delegate.GetAlerts();
-  EXPECT_EQ(0U, alerts.size());
+  {
+    ScopedPage page = LoadScopedPage(0);
+    EXPECT_TRUE(page);
+    DoOpenActions();
 
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(0U, alerts.size());  // nothing fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(1U, alerts.size());  // interval fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(2U, alerts.size());  // timer fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(3U, alerts.size());  // interval fired again.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(3U, alerts.size());  // nothing fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(4U, alerts.size());  // interval fired again.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(4U, alerts.size());  // nothing fired.
+    EXPECT_EQ(0U, alerts.size());
+
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(0U, alerts.size());  // nothing fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(1U, alerts.size());  // interval fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(2U, alerts.size());  // timer fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(3U, alerts.size());  // interval fired again.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(3U, alerts.size());  // nothing fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(4U, alerts.size());  // interval fired again.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(4U, alerts.size());  // nothing fired.
+  }
+
+  // Close the form environment while its timer delegate is still alive.
+  CloseDocument();
 
   ASSERT_EQ(4U, alerts.size());  // nothing else fired.
 
