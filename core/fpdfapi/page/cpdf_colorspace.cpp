@@ -1012,58 +1012,59 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
     return;
   }
 
-  // |nMaxColors| will not overflow since |nComponents| is limited in size.
   const uint32_t nComponents = ComponentCount();
+  // |nMaxColors| will not overflow since |nComponents| is limited in size.
   DCHECK(fxcodec::IccTransform::IsValidIccComponents(nComponents));
-  int nMaxColors = 1;
+  FX_SAFE_INT32 nMaxColors = 1;
+  constexpr int kNumQuantizedLevels = 52;
+  constexpr int kQuantizationDegree = 255 / (kNumQuantizedLevels - 1);
   for (uint32_t i = 0; i < nComponents; i++) {
-    nMaxColors *= 52;
+    nMaxColors *= kNumQuantizedLevels;
   }
 
-  bool bTranslate = nComponents > 3;
-  if (!bTranslate) {
-    FX_SAFE_INT32 nPixelCount = image_width;
-    nPixelCount *= image_height;
-    if (nPixelCount.IsValid()) {
-      bTranslate = nPixelCount.ValueOrDie() < nMaxColors * 3 / 2;
-    }
+  FX_SAFE_INT32 nPixelCount = image_width;
+  nPixelCount *= image_height;
+  if (nPixelCount.IsValid()) {
+    bTranslate = nPixelCount.ValueOrDie() <
+                 static_cast<int>(nMaxColors.ValueOrDie()) * 3 / 2;
   }
-  if (bTranslate && profile_->IsSupported()) {
-    profile_->TranslateScanline(dest_span, src_span, pixels);
-    return;
-  }
+
   if (cache_.empty()) {
     cache_.resize(Fx2DSizeOrDie(nMaxColors, 3));
     DataVector<uint8_t> temp_src(Fx2DSizeOrDie(nMaxColors, nComponents));
     size_t src_index = 0;
-    for (int i = 0; i < nMaxColors; i++) {
+    for (int i = 0; i < nMaxColors.ValueOrDie(); i++) {
       uint32_t color = i;
-      uint32_t order = nMaxColors / 52;
+      uint32_t order =
+          static_cast<int>(nMaxColors.ValueOrDie()) / kNumQuantizedLevels;
       for (uint32_t c = 0; c < nComponents; c++) {
-        temp_src[src_index++] = static_cast<uint8_t>(color / order * 5);
+        temp_src[src_index++] =
+            static_cast<uint8_t>(color / order * kQuantizationDegree);
         color %= order;
-        order /= 52;
+        order /= kNumQuantizedLevels;
       }
-    }
-    if (profile_->IsSupported()) {
-      profile_->TranslateScanline(cache_, temp_src, nMaxColors);
     }
   }
-  uint8_t* pDestBuf = dest_span.data();
-  const uint8_t* pSrcBuf = src_span.data();
-  UNSAFE_TODO({
-    for (int i = 0; i < pixels; i++) {
-      int index = 0;
-      for (uint32_t c = 0; c < nComponents; c++) {
-        index = index * 52 + (*pSrcBuf) / 5;
-        pSrcBuf++;
-      }
-      index *= 3;
-      *pDestBuf++ = cache_[index];
-      *pDestBuf++ = cache_[index + 1];
-      *pDestBuf++ = cache_[index + 2];
+
+  // Insert modifications into destination buffer.
+  int src_span_idx = 0;
+  int dest_span_idx = 0;
+  for (int i = 0; i < pixels; i++) {
+    int index = 0;
+    for (uint32_t c = 0; c < nComponents; c++) {
+      // Index is based on a number system of base kNumQuantizedLevels.
+      index += std::pow(kNumQuantizedLevels, c) * src_span[src_span_idx + c] /
+               kQuantizationDegree;
     }
-  });
+    // Max case, we have 3 channels (4 returns early), hence convert color
+    // position to an actual index in the destination buffer
+    index *= 3;
+    for (uint32_t c = 0; c < 3; c++) {
+      dest_span[dest_span_idx + i] = cache_[index + i];
+    }
+    dest_span_idx += 3;
+    src_span_idx += nComponents;
+  }
 }
 
 bool CPDF_ICCBasedCS::IsNormal() const {
