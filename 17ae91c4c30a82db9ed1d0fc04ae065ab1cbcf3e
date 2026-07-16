@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b573d05_7d67ff6c",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:15:44Z",
+      "side": 1,
+      "message": "Maybe explicitly mention this doesn\u0027t affect JPEG,  which does not use indexed color palettes?",
+      "revId": "17ae91c4c30a82db9ed1d0fc04ae065ab1cbcf3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d3a47e_7bba4abb",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:15:44Z",
+      "side": 1,
+      "message": "Not sure if I\u0027m reading this wrong, but does \"with an averaged\" read better?",
+      "range": {
+        "startLine": 209,
+        "startChar": 23,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "17ae91c4c30a82db9ed1d0fc04ae065ab1cbcf3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17e5f0a_1e1e48b1",
+        "filename": "core/fxcodec/jpx/cjpx_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:15:44Z",
+      "side": 1,
+      "message": "Just use the existing GetUInt32MSBFirst() instead?",
+      "revId": "17ae91c4c30a82db9ed1d0fc04ae065ab1cbcf3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6952afc7_6bf17ba8",
+        "filename": "core/fxcodec/jpx/cjpx_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:15:44Z",
+      "side": 1,
+      "message": "Does this start on the first loop iteration by reading the JP2 signature? Just to double check, is that what this function should do, or does it need to skip past the signature?",
+      "revId": "17ae91c4c30a82db9ed1d0fc04ae065ab1cbcf3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41e775c_4ec599b5",
+        "filename": "core/fxcodec/jpx/cjpx_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:15:44Z",
+      "side": 1,
+      "message": "This is a repeat of `kJP2Header` below. Reuse?",
+      "revId": "17ae91c4c30a82db9ed1d0fc04ae065ab1cbcf3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
