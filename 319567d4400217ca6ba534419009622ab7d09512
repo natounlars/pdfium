@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0877232_261291f2",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:46:28Z",
+      "side": 1,
+      "message": "How about write down the reasoning as a comment in the code, so future readers can understand what is going on?",
+      "parentUuid": "0b8241c2_5921ae79",
+      "range": {
+        "startLine": 100,
+        "startChar": 20,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "319567d4400217ca6ba534419009622ab7d09512",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a571c85d_eca33fc6",
         "filename": "core/fxcrt/cfx_bidi_resolver.h",
         "patchSetId": 12

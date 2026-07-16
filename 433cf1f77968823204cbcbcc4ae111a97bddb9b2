@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9b9918_c13ddfb3",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:46:28Z",
+      "side": 1,
+      "message": "Since the ctor is moving towards using `utf16_text_` everywhere, how about:\n\n1. Initialize `utf16_text_` in the initializer list.\n2. Mark it as const since it never changes.\n3. Check if it is empty on line 35.",
+      "revId": "433cf1f77968823204cbcbcc4ae111a97bddb9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75c007d_751aac6b",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:46:28Z",
+      "side": 1,
+      "message": "Can just be named \"bidi\", since local variables don\u0027t have trailing underscores in their name. There is no need to encode its scope into the name, especially when there is no other variables that create naming conflicts.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "433cf1f77968823204cbcbcc4ae111a97bddb9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadb8693_02de18a1",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T17:46:28Z",
+      "side": 1,
+      "message": "Maybe these should be named \"run_start\" and \"run_length\" so they match.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 23
+      },
+      "revId": "433cf1f77968823204cbcbcc4ae111a97bddb9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
