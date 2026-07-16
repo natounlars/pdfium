@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7609f8fc_831f19cc",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T17:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3fa3a4_05031f45",
+      "revId": "a46520e6578f20deac5128f7f21c5a25672f87d7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b521b9_5c9462c9",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-07-16T00:43:18Z",
       "side": 1,
       "message": "Should this and line 46 use this length, or `utf16_text_.size()` after that variable gets initialized?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "a46520e6578f20deac5128f7f21c5a25672f87d7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cf84f0_feed032a",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T17:26:43Z",
+      "side": 1,
+      "message": "Moved `FX_UTF16Encode()` up to use its exact size for the ICU allocation checks and replaced `paragraph_text.GetLength()` to `utf16_text_.size()`. Forgot that surrogate pairs could make the UTF-16 size larger than the WideString length",
+      "parentUuid": "d9b521b9_5c9462c9",
       "range": {
         "startLine": 41,
         "startChar": 11,
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4796c5_0d91225d",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T17:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4d157e_a5556b77",
+      "revId": "a46520e6578f20deac5128f7f21c5a25672f87d7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ddb3370_7992256b",
@@ -81,6 +141,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdc15ca_8d43f743",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T17:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ddb3370_7992256b",
+      "range": {
+        "startLine": 98,
+        "startChar": 27,
+        "endLine": 98,
+        "endChar": 40
+      },
+      "revId": "a46520e6578f20deac5128f7f21c5a25672f87d7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07173623_1f021d2e",
@@ -94,6 +178,24 @@
       "writtenOn": "2026-07-16T00:43:18Z",
       "side": 1,
       "message": "style: Declare these before the ctor.",
+      "revId": "a46520e6578f20deac5128f7f21c5a25672f87d7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1f8859_a113d631",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-16T17:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07173623_1f021d2e",
       "revId": "a46520e6578f20deac5128f7f21c5a25672f87d7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
