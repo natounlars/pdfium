@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176e2d77_98ed5dbc",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:35:48Z",
+      "side": 0,
+      "message": "It looks like this call got lost. Perhaps it would be better to focus on one cleanup at a time, so it is easier to do it correctly.",
+      "revId": "2a6edafd18aa42b6428c894f1cd7a1d9c6a3e681",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

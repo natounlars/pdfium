@@ -77,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c07b5cca_1c72b718",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:35:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right.",
+      "range": {
+        "startLine": 1058,
+        "startChar": 15,
+        "endLine": 1058,
+        "endChar": 49
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14226232_2ee3e4b0",
         "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
         "patchSetId": 8
@@ -111,6 +134,23 @@
       "writtenOn": "2026-07-16T20:23:12Z",
       "side": 1,
       "message": "Consistently finish sentences with a period.",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93844012_3969ebee",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-16T20:35:48Z",
+      "side": 1,
+      "message": "Isn\u0027t this for-loop reading/writing the same memory location multiple times?",
       "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
