@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf6350a_f01937be",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e23ee805_474b8b80",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5afa9e1a_fb4d823d",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-16T20:23:12Z",
       "side": 1,
       "message": "Instead of taking the int and then doing \"unsafe\" math, how about doing the inverse math on the LHS of the comparison with `nPixelCount`?",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d260fb23_6775d5cf",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5afa9e1a_fb4d823d",
       "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8faf700b_e5fe09cb",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Right but it would have to reset after each loop iteration anyway.",
+      "parentUuid": "e2887a9a_fd78f0ac",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5444b59_4899e705",
@@ -65,6 +119,30 @@
       "writtenOn": "2026-07-16T20:23:12Z",
       "side": 1,
       "message": "\"cached values\"",
+      "range": {
+        "startLine": 1051,
+        "startChar": 12,
+        "endLine": 1051,
+        "endChar": 25
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5138e17_4b6fb40d",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5444b59_4899e705",
       "range": {
         "startLine": 1051,
         "startChar": 12,
@@ -98,6 +176,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec39c5b2_34ba9bce",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c07b5cca_1c72b718",
+      "range": {
+        "startLine": 1058,
+        "startChar": 15,
+        "endLine": 1058,
+        "endChar": 49
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14226232_2ee3e4b0",
@@ -111,6 +213,30 @@
       "writtenOn": "2026-07-16T20:23:12Z",
       "side": 1,
       "message": "\"there are\"",
+      "range": {
+        "startLine": 1061,
+        "startChar": 17,
+        "endLine": 1061,
+        "endChar": 24
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3176f460_e174cbe8",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14226232_2ee3e4b0",
       "range": {
         "startLine": 1061,
         "startChar": 17,
@@ -138,6 +264,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2019417_cfe720c5",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db813fb_ac1490cd",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93844012_3969ebee",
@@ -151,6 +295,24 @@
       "writtenOn": "2026-07-16T20:35:48Z",
       "side": 1,
       "message": "Isn\u0027t this for-loop reading/writing the same memory location multiple times?",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c9bef3_ba283009",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T02:43:01Z",
+      "side": 1,
+      "message": "Oops, + c.",
+      "parentUuid": "93844012_3969ebee",
       "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
