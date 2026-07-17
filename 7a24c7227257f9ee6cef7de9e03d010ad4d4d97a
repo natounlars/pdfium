@@ -16,6 +16,23 @@
       "message": "Lei, PTAL as well.",
       "revId": "7a24c7227257f9ee6cef7de9e03d010ad4d4d97a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcea137_554a622e",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T17:20:02Z",
+      "side": 1,
+      "message": "Maybe add comments here and line 525 so they can be matched up more easily? More below.",
+      "revId": "7a24c7227257f9ee6cef7de9e03d010ad4d4d97a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
