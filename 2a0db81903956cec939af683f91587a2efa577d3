@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9140fe71_c4bf2115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-17T22:05:47Z",
+      "side": 1,
+      "message": "Upcoming CL (https://pdfium-review.git.corp.google.com/c/pdfium/+/152251) makes changes in CPVT_Section, which gets rid of CFX_BidiString. Small merge conflicts on my part but is removed anyways (just to let you know, does not impact)\n\nLGTM!",
+      "revId": "2a0db81903956cec939af683f91587a2efa577d3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
