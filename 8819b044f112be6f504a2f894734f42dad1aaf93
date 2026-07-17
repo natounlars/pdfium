@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78acde23_468a0a2b",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T16:45:18Z",
+      "side": 1,
+      "message": "Can directly assign here instead of converting to an int in the middle.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 37,
+        "endLine": 1029,
+        "endChar": 51
+      },
+      "revId": "8819b044f112be6f504a2f894734f42dad1aaf93",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040c7fe5_4e62248d",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T16:45:18Z",
+      "side": 1,
+      "message": "Prefer using size_t to index into arrays.",
+      "range": {
+        "startLine": 1059,
+        "startChar": 2,
+        "endLine": 1059,
+        "endChar": 5
+      },
+      "revId": "8819b044f112be6f504a2f894734f42dad1aaf93",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

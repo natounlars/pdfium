@@ -274,6 +274,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "694f0333_dfd0aa28",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T16:45:18Z",
+      "side": 1,
+      "message": "Still not convinced this is correct. Also, std::pow() is very like slower than multiplication, so not sure why this needs to change.",
+      "parentUuid": "ec39c5b2_34ba9bce",
+      "range": {
+        "startLine": 1058,
+        "startChar": 15,
+        "endLine": 1058,
+        "endChar": 49
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14226232_2ee3e4b0",
         "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
         "patchSetId": 8
