@@ -1,0 +1,292 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b1f48e_8282e29c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "Seems reasonable so far.",
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf1b3d1_a689c1bd",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "covered by stdint.h above, we generally avoid using std:: - prefixed versions of standard library so we can get away with the smaller C header.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b3653a3_0652db43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d16ba04_b14eba07",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "div by 0 if alpha \u003d\u003d 0.",
+      "range": {
+        "startLine": 107,
+        "startChar": 53,
+        "endLine": 107,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55aaad03_8b1b9df7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  DCHECK_GT(alpha, 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c979e3ba_1adf3606",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "nit: else-after-return",
+      "range": {
+        "startLine": 743,
+        "startChar": 4,
+        "endLine": 743,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0311e7d0_be5bd2a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 743,
+                "startChar": 0,
+                "endLine": 744,
+                "endChar": 0
+              },
+              "replacement": "  } if (dict_-\u003eGetIntegerFor(\"SMaskInData\") \u003d\u003d 2) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56df995c_1248664a",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "does this matter?",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 42
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9e07e9_414d61b2",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "use Fx2DSizeOrDie(w, h) to avoid overflow.",
+      "range": {
+        "startLine": 747,
+        "startChar": 34,
+        "endLine": 747,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8d270ce_aecb0fa6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 723,
+                "startChar": 0,
+                "endLine": 724,
+                "endChar": 0
+              },
+              "replacement": "    jpx_inline_data_.data.reserve(\n        FXSYS_size_t_s::Fx2DSizeOrDie(width, height));\n"
+            },
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 747,
+                "startChar": 0,
+                "endLine": 748,
+                "endChar": 0
+              },
+              "replacement": "    jpx_inline_data_.data.reserve(\n        FXSYS_size_t_s::Fx2DSizeOrDie(width, height));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ec7d1f_440d48ff",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "maybe handle this case in UnmixSMaskInData2() to avoid the appearance of the div by 0 I noted before, and deduplicate the assignments.",
+      "range": {
+        "startLine": 796,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "97d6cf1c_955f70be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  if (alpha \u003d\u003d 0) {\n    return matte;\n  }\n"
+            },
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 796,
+                "startChar": 0,
+                "endLine": 803,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a82f36b_605da2dc",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:06:02Z",
+      "side": 1,
+      "message": "nit: else-after-return",
+      "range": {
+        "startLine": 809,
+        "startChar": 4,
+        "endLine": 809,
+        "endChar": 8
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
