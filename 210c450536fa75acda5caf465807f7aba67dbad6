@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912daa06_cd82b57f",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:44:04Z",
+      "side": 1,
+      "message": "Probably fine without.",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "210c450536fa75acda5caf465807f7aba67dbad6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ddaf0e1_0bb824bc",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:44:04Z",
+      "side": 1,
+      "message": "Need a comment to mention the enum values are from the PDF specification, so they shouldn\u0027t be changed. Reference the relevant table from the spec.",
+      "revId": "210c450536fa75acda5caf465807f7aba67dbad6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2044e66f_053abdd4",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:44:04Z",
+      "side": 1,
+      "message": "Just use int.",
+      "range": {
+        "startLine": 76,
+        "startChar": 41,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "210c450536fa75acda5caf465807f7aba67dbad6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf3c119_5bc6d075",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:44:04Z",
+      "side": 1,
+      "message": "Does fxcrt::to_underlying() work here?",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "210c450536fa75acda5caf465807f7aba67dbad6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
