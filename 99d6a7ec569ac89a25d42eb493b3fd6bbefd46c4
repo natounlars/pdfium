@@ -59,6 +59,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "528afba8_2289c29e",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf1b3d1_a689c1bd",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90119180_4e05f143",
@@ -123,6 +147,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7c0689_9bcab598",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:29:39Z",
+      "side": 1,
+      "message": "Going to probably go for the other idea of having it return matte in case of 0 alpha.",
+      "parentUuid": "2d16ba04_b14eba07",
+      "range": {
+        "startLine": 107,
+        "startChar": 53,
+        "endLine": 107,
+        "endChar": 58
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c979e3ba_1adf3606",
@@ -164,6 +212,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15237a62_442f3d51",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c979e3ba_1adf3606",
+      "range": {
+        "startLine": 743,
+        "startChar": 4,
+        "endLine": 743,
+        "endChar": 8
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56df995c_1248664a",
@@ -177,6 +249,30 @@
       "writtenOn": "2026-07-17T18:06:02Z",
       "side": 1,
       "message": "does this matter?",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 42
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73002410_38709474",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:29:39Z",
+      "side": 1,
+      "message": "Not sure, but SMaskInData \u003d\u003d 1 did the same thing (presumably to prevent overwrites, although I am not exactly sure).\n\nI think for now lets keep it same as SMaskInData 1 (also it is best to prevent deleting any already existing data).",
+      "parentUuid": "56df995c_1248664a",
       "range": {
         "startLine": 744,
         "startChar": 0,
@@ -234,6 +330,30 @@
           ]
         }
       ],
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db27626b_40b8eb20",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9e07e9_414d61b2",
+      "range": {
+        "startLine": 747,
+        "startChar": 34,
+        "endLine": 747,
+        "endChar": 48
+      },
       "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -312,6 +432,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd11302e_3e454f0b",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ec7d1f_440d48ff",
+      "range": {
+        "startLine": 796,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 25
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a82f36b_605da2dc",
@@ -325,6 +469,30 @@
       "writtenOn": "2026-07-17T18:06:02Z",
       "side": 1,
       "message": "nit: else-after-return",
+      "range": {
+        "startLine": 809,
+        "startChar": 4,
+        "endLine": 809,
+        "endChar": 8
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83849dcc_48ddd3b4",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a82f36b_605da2dc",
       "range": {
         "startLine": 809,
         "startChar": 4,
