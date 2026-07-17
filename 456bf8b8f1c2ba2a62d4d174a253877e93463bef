@@ -22,6 +22,30 @@
       },
       "revId": "456bf8b8f1c2ba2a62d4d174a253877e93463bef",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d47c4b_99218e97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T19:09:33Z",
+      "side": 1,
+      "message": "Will make it a prequel. Done.",
+      "parentUuid": "9ab45046_c9e23c1a",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "456bf8b8f1c2ba2a62d4d174a253877e93463bef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
