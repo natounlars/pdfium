@@ -34,6 +34,24 @@
       "parentUuid": "ab53f918_ce985938",
       "revId": "96a4bb568cc1276ec97c69325c39be89f10ee862",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "988c06ad_89ffe6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-17T22:20:58Z",
+      "side": 1,
+      "message": "The conflict is trivial to fix (just flipping one EXPECT_GT to EXPECT_LT) nothing to worry about :) \n\nAs for the behavior change, I think it\u0027s a bit of a band-aid since counting segments isn\u0027t how the standard Unicode Bidirectional Algorithm actually determines paragraph direction. But ultimately, helps validate approach in https://pdfium-review.git.corp.google.com/c/pdfium/+/152251, where we use new CFX_BidiResolver for compliance\n\notherwise, LGTM! :D",
+      "parentUuid": "79efa48f_9d638fd0",
+      "revId": "96a4bb568cc1276ec97c69325c39be89f10ee862",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
