@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbecceab_5ebf5d4b",
+        "filename": "core/fxcrt/fx_unicode.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T21:29:14Z",
+      "side": 1,
+      "message": "Actually, can all the enum classes go into namespace pdfium::unicode? See line 106.",
+      "revId": "213d6cdc122b2d8ea99e8cdda8308346cc05e17b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
