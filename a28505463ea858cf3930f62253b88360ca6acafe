@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3da1328c_b1c92a73",
+        "filename": "fpdfsdk/fpdf_progressive.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:12:30Z",
+      "side": 1,
+      "message": "If you wanted to go this route, we\u0027d prefer a class rather than a C-tyel callback function.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6fbca200_da1e3db7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "fpdfsdk/fpdf_progressive.h",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "class ProgressiveRenderDeviceFactory {\n public:\n  virtual ~ProgressiveRenderDeviceFactory() \u003d default;\n\n  virtual std::unique_ptr\u003cCFX_RenderDevice\u003e Create(\n      RetainPtr\u003cCFX_DIBitmap\u003e bitmap,\n      bool for_printing) \u003d 0;\n};\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_progressive.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    ProgressiveRenderDeviceFactory\u0026 device_factory);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e51faa5_a23fd3de",
         "filename": "fpdfsdk/fpdf_progressive.h",
         "patchSetId": 6
