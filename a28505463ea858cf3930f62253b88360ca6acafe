@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d31c251_170730b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T00:21:18Z",
+      "side": 1,
+      "message": "Please wrap at 72 columns.",
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e51faa5_a23fd3de",
+        "filename": "fpdfsdk/fpdf_progressive.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T00:21:18Z",
+      "side": 1,
+      "message": "For the purposes of injecting failures, this is only useful in a few places. Since the bug report says the issue happens as a result of bitmap allocation failures, it may be more generally useful to add a way to trigger CFX_DIBitmap::Create() failures. Such a mechanism can be used in many more tests to provide coverage for hard to trigger code paths. WDYT?",
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc0565f_d9254008",
+        "filename": "fpdfsdk/fpdf_progressive_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T00:21:18Z",
+      "side": 1,
+      "message": "Maybe just ASSERT_FALSE(...) since ASSERT_EQ() isn\u0027t going to give a better diagnosis on failure?",
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
