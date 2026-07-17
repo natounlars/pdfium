@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce33480_67495bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:55:48Z",
+      "side": 1,
+      "message": "See comments in the `Alignment` CL. They mostly apply here.",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d63ce6_89989bc6",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:55:48Z",
+      "side": 1,
+      "message": "This is not part of the PDF-spec, right? Add a comment for that.",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
