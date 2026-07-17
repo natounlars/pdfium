@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c7443b_b90cf50e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:47:09Z",
+      "side": 1,
+      "message": "Can unchain and land this first once it\u0027s ready.",
+      "revId": "210c450536fa75acda5caf465807f7aba67dbad6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "912daa06_cd82b57f",
