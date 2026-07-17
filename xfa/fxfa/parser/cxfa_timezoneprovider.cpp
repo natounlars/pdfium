@@ -8,10 +8,9 @@
 
 #include <stdlib.h>
 #include <time.h>
+#include <mutex>
 
 #include "build/build_config.h"
-
-static bool g_bProviderTimeZoneSet = false;
 
 #if BUILDFLAG(IS_WIN)
 #define TIMEZONE _timezone
@@ -21,11 +20,14 @@ static bool g_bProviderTimeZoneSet = false;
 #define TIMEZONE timezone
 #endif
 
+namespace {
+
+std::once_flag g_time_zone_once;
+
+}  // namespace
+
 CXFA_TimeZoneProvider::CXFA_TimeZoneProvider() {
-  if (!g_bProviderTimeZoneSet) {
-    g_bProviderTimeZoneSet = true;
-    TZSET();
-  }
+  std::call_once(g_time_zone_once, [] { TZSET(); });
   tz_minutes_ = TIMEZONE / -60;
 }
 

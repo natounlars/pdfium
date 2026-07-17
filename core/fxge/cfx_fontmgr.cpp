@@ -7,11 +7,11 @@
 #include "core/fxge/cfx_fontmgr.h"
 
 #include <memory>
+#include <mutex>
+#include <utility>
 
-#include "core/fxge/cfx_face.h"
-#include "core/fxge/cfx_font.h"
 #include "core/fxge/cfx_fontmapper.h"
-#include "core/fxge/cfx_glyphcache.h"
+#include "core/fxge/freetype/fx_freetype.h"
 #include "core/fxge/fx_font.h"
 #include "core/fxge/systemfontinfo_iface.h"
 
@@ -68,29 +68,20 @@ sk_sp<SkFontMgr> CreateSkiaFontManager(CFX_FontMgr::FontBackend backend) {
 }  // namespace
 
 CFX_FontMgr::CFX_FontMgr(FontBackend backend)
-    : ft_library_(InitializeFreeType()),
 #if defined(PDF_USE_SKIA)
-      font_backend_(backend),
+    : font_backend_(backend),
       skia_fontmgr_(CreateSkiaFontManager(font_backend_)),
-#endif
       builtin_mapper_(std::make_unique<CFX_FontMapper>()),
       ft_library_supports_hinting_(
-          FreeTypeSetLcdFilterMode(ft_library_.get()) ||
-          FreeTypeVersionSupportsHinting(ft_library_.get())) {
+          GetThreadLocalFTLibrary()->SupportsHinting()) {
+#else
+    : builtin_mapper_(std::make_unique<CFX_FontMapper>()),
+      ft_library_supports_hinting_(
+          GetThreadLocalFTLibrary()->SupportsHinting()) {
+#endif
 }
 
 CFX_FontMgr::~CFX_FontMgr() = default;
-
-RetainPtr<CFX_GlyphCache> CFX_FontMgr::GetGlyphCache(const CFX_Font* font) {
-  RetainPtr<CFX_Face> face = font->GetFace();
-  auto it = glyph_cache_map_.find(face.Get());
-  if (it != glyph_cache_map_.end() && it->second) {
-    return pdfium::WrapRetain(it->second.Get());
-  }
-  auto new_cache = pdfium::MakeRetain<CFX_GlyphCache>(face);
-  glyph_cache_map_[face.Get()].Reset(new_cache.Get());
-  return new_cache;
-}
 
 #if defined(PDF_USE_SKIA)
 sk_sp<SkTypeface> CFX_FontMgr::MakeSkTypeface(
@@ -103,10 +94,21 @@ sk_sp<SkTypeface> CFX_FontMgr::MakeSkTypeface(
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)
   // If DirectWrite or CoreText didn't work, try a fallback font manager.
   if (!result) {
-    if (!skia_fontmgr_fallback_) {
-      skia_fontmgr_fallback_ = CreateSkiaFontManagerFallback(font_backend_);
+    sk_sp<SkFontMgr> fallback;
+    {
+      std::lock_guard<std::mutex> lock(skia_fontmgr_mutex_);
+      fallback = skia_fontmgr_fallback_;
     }
-    result = skia_fontmgr_fallback_->makeFromStream(
+    if (!fallback) {
+      sk_sp<SkFontMgr> new_fallback =
+          CreateSkiaFontManagerFallback(font_backend_);
+      std::lock_guard<std::mutex> lock(skia_fontmgr_mutex_);
+      if (!skia_fontmgr_fallback_) {
+        skia_fontmgr_fallback_ = std::move(new_fallback);
+      }
+      fallback = skia_fontmgr_fallback_;
+    }
+    result = fallback->makeFromStream(
         std::make_unique<SkMemoryStream>(font_span.data(), font_span.size()));
   }
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE)

@@ -36,7 +36,18 @@ namespace {
 bool FindNativeTrueTypeFont(ByteStringView sFontFaceName) {
   CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
   CFX_FontMapper* font_mapper = font_mgr->GetBuiltinMapper();
-  font_mapper->LoadInstalledFonts();
+  for (;;) {
+    CFX_FontMapper::InstalledFontLoadResult result =
+        font_mapper->LoadInstalledFonts();
+    if (result.status ==
+        CFX_FontMapper::InstalledFontLoadResult::Status::kWouldBlock) {
+      return false;
+    }
+    if (result.status ==
+        CFX_FontMapper::InstalledFontLoadResult::Status::kComplete) {
+      break;
+    }
+  }
   return font_mapper->HasInstalledFont(sFontFaceName) ||
          font_mapper->HasLocalizedFont(sFontFaceName);
 }

@@ -178,7 +178,7 @@ ByteString FormatPDFDate(time_t current_time, const tm& local_time) {
       local_time.tm_mon + 1, local_time.tm_mday, local_time.tm_hour,
       local_time.tm_min, local_time.tm_sec);
 
-  tm* utc_time = gmtime(&current_time);
+  tm* utc_time = FXSYS_gmtime(&current_time);
   if (!utc_time) {
     return date;
   }

@@ -8,9 +8,56 @@
 // initialize the library, load documents, and render pages, amongst other
 // things.
 //
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+// Experimental API.
+// Thread-safety contract:
+//
+// This is a source-build capability. Embedders must use the public headers and
+// compile definitions from the same PDFium build; there is no runtime
+// capability query for this contract.
+//
+// * FPDF_InitLibrary*() and FPDF_DestroyLibrary() are process-wide lifecycle
+//   APIs. Call neither while a thread is inside a PDFium API or callback.
+//   Before FPDF_DestroyLibrary(), close all PDFium-created handles and satisfy
+//   each callback API's teardown requirements.
+// * Embedders may use independent FPDF_DOCUMENT handles concurrently from
+//   different threads.
+// * A single FPDF_DOCUMENT and all handles derived from it, including
+//   FPDF_PAGE, FPDF_FORMHANDLE, text/search handles, annotation handles, and
+//   progressive render handles, are thread-affine. Embedders must use and close
+//   those handles on the same thread that loaded or created the FPDF_DOCUMENT.
+//   This includes different FPDF_PAGE handles from the same document.
+//   Serialized handoff of a document or its derived handles to another thread
+//   is not supported. Concurrent reentry is not permitted.
+// * Handles that are not derived from an FPDF_DOCUMENT remain thread-affine
+//   unless their API documents otherwise. Create, use, and destroy auxiliary
+//   handles used by a document operation, such as render bitmaps, on that
+//   document's owning thread. An object attached to a document inherits that
+//   document's thread affinity.
+// * Process-wide configuration and callback APIs must be set before
+//   concurrent document use, unless the API documents a stronger guarantee.
+//   Embedder-owned callback state must remain valid for all in-flight PDFium
+//   calls that can reach it. Document-local callbacks for independent documents
+//   may execute concurrently; if they share embedder-owned state, the embedder
+//   must synchronize that state unless the callback API explicitly promises
+//   serialization.
+// * PDF_ENABLE_V8 or PDF_ENABLE_XFA builds serialize JavaScript and XFA
+//   runtime execution internally. This preserves the cross-document safety
+//   contract, but does not provide parallel JavaScript/XFA execution.
+// * Unsupported-feature and SystemFontInfo callbacks are serialized with each
+//   other, and their shared callback gate is same-thread recursive. Reentry
+//   remains subject to the handle rules above. A callback in a PDFium V8 scope
+//   may reenter V8/XFA only on that scope's isolate. A callback that began
+//   outside a PDFium V8 scope may not enter V8/XFA, even if the embedder holds
+//   the target isolate's v8::Locker. FPDF_LoadXFA() fails otherwise. While a
+//   PDFium V8 scope or a callback entered from it is active, the embedder must
+//   keep that isolate locked; it must not use v8::Unlocker or transfer the
+//   isolate to another thread until the scope returns.
+#else
 // NOTE: None of the PDFium APIs are thread-safe. They expect to be called
 // from a single thread. Barring that, embedders are required to ensure (via
 // a mutex or similar) that only a single PDFium call can be made at a time.
+#endif  // PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS
 //
 // NOTE: External docs refer to this file as "fpdfview.h", so do not rename
 // despite lack of consistency with other public files.
@@ -347,9 +394,8 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_InitLibrary();
 //          After this function is called, you must not call any PDF
 //          processing functions.
 //
-//          Calling this function does not automatically close other
-//          objects. It is recommended to close other objects before
-//          closing the library with this function.
+//          Calling this function does not automatically close other objects.
+//          Close all objects before closing the library with this function.
 FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary();
 
 // Policy for accessing the local machine time.

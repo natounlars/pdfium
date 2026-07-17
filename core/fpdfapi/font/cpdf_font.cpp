@@ -16,7 +16,6 @@
 #include "constants/font_encodings.h"
 #include "core/fpdfapi/font/cpdf_cidfont.h"
 #include "core/fpdfapi/font/cpdf_fontencoding.h"
-#include "core/fpdfapi/font/cpdf_fontglobals.h"
 #include "core/fpdfapi/font/cpdf_tounicodemap.h"
 #include "core/fpdfapi/font/cpdf_truetypefont.h"
 #include "core/fpdfapi/font/cpdf_type1font.h"
@@ -285,8 +284,9 @@ RetainPtr<CPDF_Font> CPDF_Font::GetStockFont(CPDF_Document* doc,
   }
   fontname = CFX_StandardFont::GetCanonicalFontName(font_id.value());
 
-  auto* font_globals = CPDF_FontGlobals::GetInstance();
-  RetainPtr<CPDF_Font> font = font_globals->Find(doc, font_id.value());
+  CPDF_Document::PageDataIface* page_data = doc->GetPageData();
+  const size_t stock_font_index = static_cast<size_t>(font_id.value());
+  RetainPtr<CPDF_Font> font = page_data->FindStockFont(stock_font_index);
   if (font) {
     return font;
   }
@@ -297,8 +297,8 @@ RetainPtr<CPDF_Font> CPDF_Font::GetStockFont(CPDF_Document* doc,
   dict->SetNewFor<CPDF_Name>("BaseFont", fontname);
   dict->SetNewFor<CPDF_Name>("Encoding",
                              pdfium::font_encodings::kWinAnsiEncoding);
-  font = CPDF_Font::Create(nullptr, std::move(dict), nullptr);
-  font_globals->Set(doc, font_id.value(), font);
+  font = CPDF_Font::Create(doc, std::move(dict), nullptr);
+  page_data->SetStockFont(stock_font_index, font);
   return font;
 }
 

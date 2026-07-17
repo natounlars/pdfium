@@ -15,7 +15,7 @@
 
 #include "build/build_config.h"
 #include "constants/font_encodings.h"
-#include "core/fpdfapi/font/cpdf_fontglobals.h"
+#include "core/fpdfapi/font/cpdf_stockfontarray.h"
 #include "core/fpdfapi/font/cpdf_type1font.h"
 #include "core/fpdfapi/page/cpdf_form.h"
 #include "core/fpdfapi/page/cpdf_iccprofile.h"
@@ -206,7 +206,23 @@ bool CPDF_DocPageData::HashIccProfileKey::operator<(
 }
 
 void CPDF_DocPageData::ClearStockFont() {
-  CPDF_FontGlobals::GetInstance()->Clear(GetDocument());
+  stock_fonts_.reset();
+}
+
+RetainPtr<CPDF_Font> CPDF_DocPageData::FindStockFont(size_t index) {
+  CHECK_LT(index, CFX_StandardFont::kNumStandardFonts);
+  return stock_fonts_ ? stock_fonts_->GetFont(
+                            static_cast<CFX_StandardFont::Index>(index))
+                      : nullptr;
+}
+
+void CPDF_DocPageData::SetStockFont(size_t index, RetainPtr<CPDF_Font> font) {
+  CHECK_LT(index, CFX_StandardFont::kNumStandardFonts);
+  if (!stock_fonts_) {
+    stock_fonts_ = std::make_unique<CPDF_StockFontArray>();
+  }
+  stock_fonts_->SetFont(static_cast<CFX_StandardFont::Index>(index),
+                        std::move(font));
 }
 
 RetainPtr<CPDF_Font> CPDF_DocPageData::GetFont(

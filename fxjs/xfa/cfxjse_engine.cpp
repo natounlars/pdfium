@@ -175,6 +175,11 @@ CFXJSE_Engine::~CFXJSE_Engine() {
     FXJSE_ClearObjectBinding(pair.second->GetGlobalObject());
   }
   FXJSE_ClearObjectBinding(js_context_->GetGlobalObject());
+  form_calc_context_.reset();
+  map_object_to_object_.clear();
+  map_variable_to_context_.clear();
+  js_class_ = nullptr;
+  js_context_.reset();
 }
 
 CFXJSE_Engine::EventParamScope::EventParamScope(CFXJSE_Engine* pEngine,
@@ -211,7 +216,8 @@ CFXJSE_Context::ExecutionResult CFXJSE_Engine::RunScript(
     if (!wsJavaScript.has_value()) {
       v8::Global<v8::Value> undefined_value(
           GetIsolate(), fxv8::NewUndefinedHelper(GetIsolate()));
-      return CFXJSE_Context::ExecutionResult(false, std::move(undefined_value));
+      return CFXJSE_Context::ExecutionResult(false, GetIsolate(),
+                                             std::move(undefined_value));
     }
     btScript = FX_UTF8Encode(wsJavaScript.value().AsStringView());
   } else {

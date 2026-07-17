@@ -610,18 +610,6 @@ CPDF_InteractiveForm::CPDF_InteractiveForm(CPDF_Document* document)
 
 CPDF_InteractiveForm::~CPDF_InteractiveForm() = default;
 
-bool CPDF_InteractiveForm::s_bUpdateAP = true;
-
-// static
-bool CPDF_InteractiveForm::IsUpdateAPEnabled() {
-  return s_bUpdateAP;
-}
-
-// static
-void CPDF_InteractiveForm::SetUpdateAP(bool bUpdateAP) {
-  s_bUpdateAP = bUpdateAP;
-}
-
 // static
 RetainPtr<CPDF_Font> CPDF_InteractiveForm::AddNativeInteractiveFormFont(
     CPDF_Document* document,

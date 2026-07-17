@@ -359,7 +359,10 @@ CFXJSE_Class* CFXJSE_Class::Create(
 
 CFXJSE_Class::CFXJSE_Class(const CFXJSE_Context* context) : context_(context) {}
 
-CFXJSE_Class::~CFXJSE_Class() = default;
+CFXJSE_Class::~CFXJSE_Class() {
+  ScopedFXJSIsolateLocker isolate_locker(context_->GetIsolate());
+  func_template_.Reset();
+}
 
 v8::Local<v8::FunctionTemplate> CFXJSE_Class::GetTemplate(
     v8::Isolate* pIsolate) {

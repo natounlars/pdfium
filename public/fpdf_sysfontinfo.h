@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 // clang-format off
-// NOLINTNEXTLINE(build/include)
+// NOLINTNEXTLINE(build/include_directory)
 #include "fpdfview.h"
 
 // Character sets for the font
@@ -45,9 +45,16 @@ extern "C" {
 
 // Interface: FPDF_SYSFONTINFO
 //          Interface for getting system font information and font mapping
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+//          Calls through this interface and the unsupported-feature handler
+//          are serialized. See fpdfview.h for the restriction on reentering
+//          V8/XFA from these callbacks.
+#endif
 typedef struct _FPDF_SYSFONTINFO {
   // Version number of the interface. Currently must be 1 or 2.
-  // Version 1: Traditional behavior - calls EnumFonts during initialization.
+  // Version 1: Traditional behavior - calls EnumFonts when PDFium first needs
+  //            the installed-font list. XFA builds may do this when the
+  //            interface is installed or replaced.
   // Version 2: Per-request behavior - skips EnumFonts, relies on MapFont.
   //            Experimental: Subject to change based on feedback.
   int version;
@@ -64,7 +71,8 @@ typedef struct _FPDF_SYSFONTINFO {
   // Return Value:
   //          None
   // Comments:
-  //          Called by PDFium during the final cleanup process.
+  //          Called after PDFium releases its last reference to this interface,
+  //          including after replacement, clearing, or final cleanup.
   void (*Release)(struct _FPDF_SYSFONTINFO* pThis);
 
   // Method: EnumFonts
@@ -285,6 +293,12 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_AddInstalledFont(void* mapper,
 //
 //          Call this with NULL to tell PDFium to stop using a previously set
 //          |FPDF_SYSFONTINFO|.
+//
+//          PDFium serializes callbacks through this process-wide interface,
+//          including MapFont() and GetFontData(). Initial font selection in
+//          independent documents may therefore wait for another callback,
+//          while cached glyph work remains independent. Configure or clear this
+//          interface only before concurrent document use.
 FPDF_EXPORT void FPDF_CALLCONV
 FPDF_SetSystemFontInfo(FPDF_SYSFONTINFO* font_info);
 

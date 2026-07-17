@@ -50,6 +50,11 @@ CBC_QRCoderVersion::~CBC_QRCoderVersion() = default;
 // static
 void CBC_QRCoderVersion::Initialize() {
   g_VERSION = new std::vector<std::unique_ptr<CBC_QRCoderVersion>>();
+  g_VERSION->reserve(kMaxVersion);
+  for (int i = 0; i < kMaxVersion; ++i) {
+    g_VERSION->push_back(
+        std::make_unique<CBC_QRCoderVersion>(i + 1, kQRCoderECBDataTable[i]));
+  }
 }
 
 // static
@@ -61,12 +66,6 @@ void CBC_QRCoderVersion::Finalize() {
 // static
 const CBC_QRCoderVersion* CBC_QRCoderVersion::GetVersionForNumber(
     int32_t versionNumber) {
-  if (g_VERSION->empty()) {
-    for (int i = 0; i < kMaxVersion; ++i) {
-      g_VERSION->push_back(
-          std::make_unique<CBC_QRCoderVersion>(i + 1, kQRCoderECBDataTable[i]));
-    }
-  }
   if (versionNumber < 1 || versionNumber > kMaxVersion) {
     return nullptr;
   }

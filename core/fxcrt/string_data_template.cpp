@@ -56,7 +56,11 @@ RetainPtr<StringDataTemplate<CharType>> StringDataTemplate<CharType>::Create(
 
 template <typename CharType>
 void StringDataTemplate<CharType>::Release() {
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+  if (refs_.fetch_sub(1, std::memory_order_acq_rel) <= 1) {
+#else
   if (--refs_ <= 0) {
+#endif
     FX_StringFree(this);
   }
 }

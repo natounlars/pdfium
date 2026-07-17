@@ -7,8 +7,11 @@
 #include <math.h>
 #include <stdint.h>
 
+#include <atomic>
 #include <iterator>
 #include <limits>
+#include <thread>
+#include <vector>
 
 #include "core/fxcrt/compiler_specific.h"
 #include "testing/gmock/include/gmock/gmock.h"
@@ -221,6 +224,43 @@ TEST(fxcrt, FXSYSTimeZoneOffsetInMinutes) {
         .tm_mday = 1,
     };
     EXPECT_EQ(-240, FXSYS_TimeZoneOffsetInMinutes(local_time, utc_time));
+  }
+}
+
+TEST(fxcrt, FXSYSTimeStructFunctionsAreThreadLocal) {
+  static constexpr int kThreadCount = 8;
+  static constexpr int kIterations = 500;
+
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+  for (int thread_index = 0; thread_index < kThreadCount; ++thread_index) {
+    threads.emplace_back([&, thread_index]() {
+      ready_threads.fetch_add(1, std::memory_order_release);
+      while (!start.load(std::memory_order_acquire)) {
+        std::this_thread::yield();
+      }
+
+      for (int i = 0; i < kIterations; ++i) {
+        time_t timestamp = 946684800 + thread_index * 86400 + i;
+        tm* local_time = FXSYS_localtime(&timestamp);
+        tm* utc_time = FXSYS_gmtime(&timestamp);
+        ASSERT_TRUE(local_time);
+        ASSERT_TRUE(utc_time);
+        EXPECT_GE(local_time->tm_year, 0);
+        EXPECT_GE(utc_time->tm_year, 0);
+      }
+    });
+  }
+
+  while (ready_threads.load(std::memory_order_acquire) != kThreadCount) {
+    std::this_thread::yield();
+  }
+  start.store(true, std::memory_order_release);
+
+  for (std::thread& thread : threads) {
+    thread.join();
   }
 }
 

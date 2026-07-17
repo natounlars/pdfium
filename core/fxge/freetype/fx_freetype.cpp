@@ -8,9 +8,9 @@
 
 #include <stdint.h>
 
+#include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
-#include "core/fxge/cfx_fontmgr.h"
-#include "core/fxge/cfx_gemodule.h"
+#include "core/fxge/cfx_threadfontcontext.h"
 
 #define DEFINE_PS_TABLES
 #include "third_party/freetype/include/pstables.h"
@@ -82,13 +82,30 @@ pdfium::span<const FT_Var_Axis> GetVariationAxis(
 
 }  // namespace
 
-void FXFTMMVarDeleter::operator()(FT_MM_Var* variation_desc) {
-  FT_Done_MM_Var(CFX_GEModule::Get()->GetFontMgr()->GetFTLibrary(),
-                 variation_desc);
+void FXFTFaceRecDeleter::operator()(FT_FaceRec* pRec) {
+  FT_Done_Face(pRec);
 }
 
-ScopedFXFTMMVar::ScopedFXFTMMVar(FT_FaceRec* face)
-    : variation_desc_(GetVariationDescriptor(face)),
+void FXFTLibraryRecDeleter::operator()(FXFT_LibraryRec* pRec) {
+  FT_Done_FreeType(pRec);
+}
+
+void FXFTMMVarDeleter::operator()(FT_MM_Var* variation_desc) {
+  CHECK(library_);
+  FT_Done_MM_Var(library_, variation_desc);
+}
+
+CFX_FTLibrary::CFX_FTLibrary() : library_(InitializeFreeType()) {
+  CHECK(library_);
+  supports_hinting_ = FreeTypeSetLcdFilterMode(library_.get()) ||
+                      FreeTypeVersionSupportsHinting(library_.get());
+}
+
+CFX_FTLibrary::~CFX_FTLibrary() = default;
+
+ScopedFXFTMMVar::ScopedFXFTMMVar(FT_FaceRec* face, FXFT_LibraryRec* ft_library)
+    : variation_desc_(GetVariationDescriptor(face),
+                      FXFTMMVarDeleter(ft_library)),
       axis_(GetVariationAxis(variation_desc_.get())) {}
 
 ScopedFXFTMMVar::~ScopedFXFTMMVar() = default;
@@ -103,6 +120,10 @@ FT_Long ScopedFXFTMMVar::GetAxisMin(size_t index) const {
 
 FT_Long ScopedFXFTMMVar::GetAxisMax(size_t index) const {
   return axis_[index].maximum;
+}
+
+RetainPtr<CFX_FTLibrary> GetThreadLocalFTLibrary() {
+  return CFX_ThreadFontContext::Get().GetFTLibrary();
 }
 
 ScopedFXFTLibraryRec InitializeFreeType() {

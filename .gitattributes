@@ -1,5 +1,6 @@
 # Force LF checkout for all source files
 *.bin binary
+testing/resources/recursive_tiling_pattern.pdf binary
 *.c text eol=lf
 *.cc text eol=lf
 *.cpp text eol=lf

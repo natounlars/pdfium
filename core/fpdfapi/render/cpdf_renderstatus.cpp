@@ -80,7 +80,9 @@
 namespace {
 
 constexpr int kRenderMaxRecursionDepth = 64;
-int g_CurrentRecursionDepth = 0;
+// Render recursion follows the current thread's render stack, including nested
+// background replays that do not have an explicit parent render status.
+thread_local int g_render_recursion_depth = 0;
 
 CFX_FillRenderOptions GetFillOptionsForDrawPathWithBlend(
     const CPDF_RenderOptions::Options& options,
@@ -239,8 +241,8 @@ void CPDF_RenderStatus::RenderObjectList(
 
 void CPDF_RenderStatus::RenderSingleObject(CPDF_PageObject* pObj,
                                            const CFX_Matrix& mtObj2Device) {
-  AutoRestorer<int> restorer(&g_CurrentRecursionDepth);
-  if (++g_CurrentRecursionDepth > kRenderMaxRecursionDepth) {
+  AutoRestorer<int> restorer(&g_render_recursion_depth);
+  if (++g_render_recursion_depth > kRenderMaxRecursionDepth) {
     return;
   }
   cur_obj_ = pObj;

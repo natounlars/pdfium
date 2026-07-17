@@ -25,11 +25,14 @@ class CFXJSE_Context {
  public:
   struct ExecutionResult {
     ExecutionResult();
-    ExecutionResult(bool sts, v8::Global<v8::Value> val);
+    ExecutionResult(bool sts, v8::Isolate* isolate, v8::Global<v8::Value> val);
     ExecutionResult(ExecutionResult&& that) noexcept;
     ExecutionResult& operator=(ExecutionResult&& that) noexcept;
     ~ExecutionResult();
 
+    void ResetValue();
+
+    UnownedPtr<v8::Isolate> isolate = nullptr;
     bool status = false;
     v8::Global<v8::Value> value;
   };

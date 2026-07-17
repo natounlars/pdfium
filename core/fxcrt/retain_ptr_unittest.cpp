@@ -9,6 +9,11 @@
 #include <utility>
 #include <vector>
 
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+#include <atomic>
+#include <thread>
+#endif
+
 #include "core/fxcrt/containers/contains.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/pseudo_retainable.h"
@@ -21,6 +26,21 @@ class NoLinearSearchSet : public std::set<T, C> {
   typename std::set<T, C>::iterator begin() noexcept = delete;
   typename std::set<T, C>::const_iterator cbegin() const noexcept = delete;
 };
+
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+class ThreadSafeRetainable final : public Retainable {
+ public:
+  explicit ThreadSafeRetainable(std::atomic<int>* delete_count)
+      : delete_count_(delete_count) {}
+
+  ~ThreadSafeRetainable() override {
+    delete_count_->fetch_add(1, std::memory_order_relaxed);
+  }
+
+ private:
+  std::atomic<int>* const delete_count_;
+};
+#endif
 
 }  // namespace
 
@@ -421,6 +441,46 @@ TEST(RetainPtr, MakeRetained) {
   }
   EXPECT_TRUE(ptr->HasOneRef());
 }
+
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+TEST(RetainPtr, ConcurrentRetainRelease) {
+  constexpr int kThreadCount = 8;
+  constexpr int kIterations = 5000;
+
+  std::atomic<int> delete_count = 0;
+  RetainPtr<ThreadSafeRetainable> ptr(new ThreadSafeRetainable(&delete_count));
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+
+  for (int i = 0; i < kThreadCount; ++i) {
+    threads.emplace_back([ptr, &ready_threads, &start]() {
+      ready_threads.fetch_add(1, std::memory_order_release);
+      while (!start.load(std::memory_order_acquire)) {
+        std::this_thread::yield();
+      }
+
+      for (int iteration = 0; iteration < kIterations; ++iteration) {
+        RetainPtr<ThreadSafeRetainable> local(ptr);
+      }
+    });
+  }
+
+  while (ready_threads.load(std::memory_order_acquire) != kThreadCount) {
+    std::this_thread::yield();
+  }
+  start.store(true, std::memory_order_release);
+
+  for (auto& thread : threads) {
+    thread.join();
+  }
+
+  EXPECT_EQ(0, delete_count.load(std::memory_order_acquire));
+  ptr.Reset();
+  EXPECT_EQ(1, delete_count.load(std::memory_order_acquire));
+}
+#endif  // PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS
 
 TEST(RetainPtr, VectorMove) {
   // Proves move ctor is selected by std::vector over copy/delete, this

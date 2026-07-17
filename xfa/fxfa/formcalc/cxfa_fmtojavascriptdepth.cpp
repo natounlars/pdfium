@@ -4,7 +4,7 @@
 
 #include "xfa/fxfa/formcalc/cxfa_fmtojavascriptdepth.h"
 
-unsigned long CXFA_FMToJavaScriptDepth::depth_ = 0;
+thread_local unsigned long CXFA_FMToJavaScriptDepth::depth_ = 0;
 
 void CXFA_FMToJavaScriptDepth::Reset() {
   depth_ = 0;

@@ -14,6 +14,8 @@ source_set("fxjs") {
     "ijs_event_context.h",
     "ijs_runtime.cpp",
     "ijs_runtime.h",
+    "thread_safety.cpp",
+    "thread_safety.h",
   ]
   configs += [ "../:pdfium_strict_config" ]
   deps = [ "../core/fxcrt" ]
@@ -247,6 +249,8 @@ if (pdf_enable_v8) {
       "cjs_publicmethods_unittest.cpp",
       "cjs_util_unittest.cpp",
       "fx_date_helpers_unittest.cpp",
+      "global_timer_unittest.cpp",
+      "thread_safety_unittest.cpp",
     ]
     configs = [ "//v8:external_startup_data" ]
     deps = [

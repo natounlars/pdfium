@@ -17,7 +17,7 @@ ExternalEngineEmbedderTest::ExternalEngineEmbedderTest() = default;
 ExternalEngineEmbedderTest::~ExternalEngineEmbedderTest() = default;
 
 void ExternalEngineEmbedderTest::SetUp() {
-  EmbedderTest::SetUp();
+  JSEmbedderTest::SetUp();
 
   v8::Isolate::Scope isolate_scope(isolate());
   v8::HandleScope handle_scope(isolate());

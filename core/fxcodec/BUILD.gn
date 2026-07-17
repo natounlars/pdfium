@@ -160,12 +160,14 @@ pdfium_unittest_source_set("unittests") {
     "basic/a85_unittest.cpp",
     "basic/rle_unittest.cpp",
     "flate/flatemodule_unittest.cpp",
+    "icc/icc_transform_unittest.cpp",
     "jbig2/jbig2_bit_stream_unittest.cpp",
     "jbig2/jbig2_image_unittest.cpp",
     "jpx/jpx_unittest.cpp",
   ]
   deps = [
     ":fxcodec",
+    "../../third_party:lcms2",
     "../../third_party:libopenjpeg2",
     "../fpdfapi/parser",
   ]
