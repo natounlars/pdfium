@@ -136,6 +136,13 @@ void CPDF_Font::LoadFontDescriptor(const CPDF_Dictionary* font_desc) {
     stem_v_ = font_desc->GetIntegerFor("StemV");
     bExistStemV = true;
   }
+  bool has_font_weight = false;
+  if (font_desc->KeyExist("FontWeight")) {
+    font_weight_ = font_desc->GetIntegerFor("FontWeight");
+    if (font_weight_ > 0) {
+      has_font_weight = true;
+    }
+  }
   bool bExistAscent = false;
   if (font_desc->KeyExist("Ascent")) {
     ascent_ = font_desc->GetIntegerFor("Ascent");
@@ -151,7 +158,7 @@ void CPDF_Font::LoadFontDescriptor(const CPDF_Dictionary* font_desc) {
     bExistCapHeight = true;
   }
   if (bExistItalicAngle && bExistAscent && bExistCapHeight && bExistDescent &&
-      bExistStemV) {
+      (bExistStemV || has_font_weight)) {
     flags_ |= kFontUseExternAttr;
   }
   if (descent_ > 10) {
@@ -600,6 +607,9 @@ bool CPDF_Font::UseTTCharmap(const RetainPtr<CFX_Face>& face,
 }
 
 std::optional<int> CPDF_Font::GetFontWeight() const {
+  if (font_weight_ > 0) {
+    return font_weight_;
+  }
   FX_SAFE_INT32 safe_stem_v(stem_v_);
   if (stem_v_ < 140) {
     safe_stem_v *= 5;
