@@ -16,6 +16,24 @@
       "message": "An upcoming CL (https://pdfium-review.git.corp.google.com/c/pdfium/+/152270) documents the legacy layout behavior of CPVT_Section, the changes will cause my OutputLines_Multiline_MixedEnglishAndHebrew test to fail for mixed-text strings that hit the tie-breaker scenario. \n\nWill address accordingly",
       "revId": "96a4bb568cc1276ec97c69325c39be89f10ee862",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79efa48f_9d638fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T22:00:21Z",
+      "side": 1,
+      "message": "I hope the conflict is relatively easy to fix. My question is, WDYT of this behavior change?",
+      "parentUuid": "ab53f918_ce985938",
+      "revId": "96a4bb568cc1276ec97c69325c39be89f10ee862",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
