@@ -61,6 +61,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90119180_4e05f143",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T18:29:15Z",
+      "side": 1,
+      "message": "Space after \"ISO\"",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 11
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d16ba04_b14eba07",
         "filename": "core/fpdfapi/page/cpdf_dib.cpp",
         "patchSetId": 6
@@ -217,6 +240,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebbdda98_c73c3f23",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T18:29:15Z",
+      "side": 1,
+      "message": "Is this necessary? Probably should have been called already.",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 0
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09ec7d1f_440d48ff",
         "filename": "core/fpdfapi/page/cpdf_dib.cpp",
         "patchSetId": 6
@@ -285,6 +331,23 @@
         "endLine": 809,
         "endChar": 8
       },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4518b3_3dce2517",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T18:29:15Z",
+      "side": 1,
+      "message": "And make another CL that just adds the test case.",
       "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
