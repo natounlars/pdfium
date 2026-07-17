@@ -34,6 +34,24 @@
       "parentUuid": "13ed85bd_776c10ba",
       "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdef5dd_a71d8589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T20:24:25Z",
+      "side": 1,
+      "message": "crbug.com/41244214 and crbug.com/532617608 have sample PDFs that can test this code path. Consider the performance and memory usage when CPDF_ICCBasedCS::TranslateImageLine() behaves as follows:\n\n1. As-is.\n2. Never uses the cache. (Also, does this fix the bug since it no longer relies on quantization?)\n3. Always uses the cache.\n4. Some other middle ground between (2) and (3).\n\nMaybe this can help determine the best path forward.",
+      "parentUuid": "fe3b9647_ba374719",
+      "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
