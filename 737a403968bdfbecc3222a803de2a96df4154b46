@@ -59,6 +59,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5277970b_0f28855d",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-17T01:41:45Z",
+      "side": 1,
+      "message": "no, caller in cpvt_section doesn\u0027t use Widestring. @ask had brought up dislike for it and decided to replace it by building the std::u16string. since cpvt_seciton already has array of independent cpvt_wordinfo chars, skips the Widestring allocation entirely and just pushes the characters into the u16string instead.",
+      "parentUuid": "18699730_d3362234",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "737a403968bdfbecc3222a803de2a96df4154b46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b18e61_fcd108cf",
