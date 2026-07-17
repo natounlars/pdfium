@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45320a11_9b827ae5",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T20:13:36Z",
+      "side": 1,
+      "message": "Maybe just use static_assert() to ensure `kQuantizationDegree` is 1. Then omit it from the calculations below since it no longer affects the calculations. The calculations can have comments to mention why they omit `kQuantizationDegree`.",
+      "revId": "a31970933f9e285a435b79bf390b25da8ec485a9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
