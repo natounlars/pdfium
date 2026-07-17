@@ -83,6 +83,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f26b37c_b1a5cce8",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T02:42:39Z",
+      "side": 1,
+      "message": "Sure. Thanks for the heads up.",
+      "parentUuid": "5277970b_0f28855d",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "737a403968bdfbecc3222a803de2a96df4154b46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b18e61_fcd108cf",
