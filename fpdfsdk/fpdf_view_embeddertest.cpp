@@ -2159,3 +2159,13 @@ TEST_F(FPDFViewEmbedderTest, DocumentVersionInCatalog) {
   EXPECT_TRUE(FPDF_GetFileVersion(document(), &version));
   EXPECT_EQ(16, version);
 }
+
+TEST_F(FPDFViewEmbedderTest, SMaskInData2) {
+  ASSERT_TRUE(OpenDocument("jpxdecode_smask_in_data_2.pdf"));
+  ScopedFPDFPage page(FPDF_LoadPage(document(), 0));
+  ASSERT_TRUE(page);
+
+  ScopedFPDFBitmap bitmap = RenderPage(page.get());
+  // TODO(crbug.com/42270497): This image is currently incorrect.
+  CompareBitmap(bitmap.get(), "smask_in_data_2");
+}
