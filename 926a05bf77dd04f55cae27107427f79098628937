@@ -16,6 +16,47 @@
       "message": "Hey guys, converting the /SMaskInData 2 CL to a set of 3, the first one edits /SMaskInData 1 to use Fx2DSizeOrDie(), the second adds the test and the third adds the implimentation. Thanks!",
       "revId": "926a05bf77dd04f55cae27107427f79098628937",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2190ca_9626fe48",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T18:50:55Z",
+      "side": 1,
+      "message": "#include \"core/fxcrt/fx_2d_size.h\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39830653_4103e950",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/cpdf_dib.cpp",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"core/fxcrt/fx_2d_size.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "926a05bf77dd04f55cae27107427f79098628937",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
