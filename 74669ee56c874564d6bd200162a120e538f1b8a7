@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd2b9d3d_fa73f6b5",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T14:46:37Z",
+      "side": 1,
+      "message": "Actually, might as well do it using the safe math before the if-statement. Then there is no need to worry about safe vs. unsafe math here.",
+      "parentUuid": "d260fb23_6775d5cf",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2887a9a_fd78f0ac",
         "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
         "patchSetId": 8
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Right but it would have to reset after each loop iteration anyway.",
       "parentUuid": "e2887a9a_fd78f0ac",
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20e29c7_7c4ff5bd",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T14:46:37Z",
+      "side": 1,
+      "message": "Since this is a local variable scoped inside the for-loop, it is not reset per say, but initialized. Doing the calculation outside of the loop means it will be initialized to a pre-computed value each time, instead of hoping the compiler can optimize it.",
+      "parentUuid": "8faf700b_e5fe09cb",
       "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
