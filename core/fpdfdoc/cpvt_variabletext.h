@@ -67,6 +67,20 @@ class CPVT_VariableText {
     UnownedPtr<IPVT_FontMap> const font_map_;
   };
 
+  enum class Alignment : int32_t {
+    kLeft = 0,
+    kCenter = 1,
+    kRight = 2,
+  };
+
+  static constexpr Alignment ToAlignment(int32_t align) {
+    if (align < static_cast<int32_t>(Alignment::kLeft) ||
+        align > static_cast<int32_t>(Alignment::kRight)) {
+      return Alignment::kLeft;
+    }
+    return static_cast<Alignment>(align);
+  }
+
   explicit CPVT_VariableText(Provider* Provider);
   ~CPVT_VariableText();
 
@@ -78,7 +92,7 @@ class CPVT_VariableText {
   void SetPlateRect(const CFX_FloatRect& rect);
   const CFX_FloatRect& GetPlateRect() const;
 
-  void SetAlignment(int32_t nFormat) { alignment_ = nFormat; }
+  void SetAlignment(Alignment alignment) { alignment_ = alignment; }
   void SetPasswordChar(uint16_t wSubWord) { sub_word_ = wSubWord; }
   void SetLimitChar(int32_t nLimitChar) { limit_char_ = nLimitChar; }
   void SetMultiLine(bool bMultiLine) { multi_line_ = bMultiLine; }
@@ -103,7 +117,7 @@ class CPVT_VariableText {
 
   int32_t GetTotalWords() const;
   float GetFontSize() const { return font_size_; }
-  int32_t GetAlignment() const { return alignment_; }
+  Alignment GetAlignment() const { return alignment_; }
   uint16_t GetPasswordChar() const { return GetSubWord(); }
   int32_t GetCharArray() const { return char_array_; }
   int32_t GetLimitChar() const { return limit_char_; }
@@ -191,7 +205,7 @@ class CPVT_VariableText {
   uint16_t sub_word_ = 0;
   int32_t limit_char_ = 0;
   int32_t char_array_ = 0;
-  int32_t alignment_ = 0;
+  Alignment alignment_ = Alignment::kLeft;
   float line_leading_ = 0.0f;
   float font_size_ = 0.0f;
   std::vector<std::unique_ptr<CPVT_Section>> section_array_;
