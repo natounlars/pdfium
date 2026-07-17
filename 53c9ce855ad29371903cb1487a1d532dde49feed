@@ -106,6 +106,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f43343_8afa4dca",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-17T23:36:46Z",
+      "side": 1,
+      "message": "Even better, rust::Str should impliclty convert to span, so ByteString(ByteStringView(skrifa_result)) compiles.",
+      "parentUuid": "70962c5e_0927be76",
+      "revId": "53c9ce855ad29371903cb1487a1d532dde49feed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "421de786_853eb5cc",
