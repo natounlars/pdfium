@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4dcef9_8889e685",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T20:13:15Z",
+      "side": 1,
+      "message": "Switch to backticks along the way.",
+      "revId": "185cde976cc432635ca5e0a6ce274e600367ada5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4397d467_9dc56259",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T20:13:15Z",
+      "side": 1,
+      "message": "Might as well rename this too.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 16,
+        "endLine": 1026,
+        "endChar": 27
+      },
+      "revId": "185cde976cc432635ca5e0a6ce274e600367ada5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
