@@ -198,6 +198,8 @@ class CFX_Face final : public Retainable, public Observable {
   RetainPtr<CFX_ReadOnlySpanStream> font_stream_;
 
   ScopedFXFTFaceRec const rec_;
+  std::optional<uint32_t> last_loaded_glyph_index_;
+  std::optional<FT_Int32> last_loaded_flags_;
 #if defined(PDF_USE_SKIA)
   sk_sp<SkTypeface> skia_typeface_;
 #endif  // defined(PDF_USE_SKIA)
