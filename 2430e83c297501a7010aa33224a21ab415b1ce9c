@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd07f74_87d13226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T15:41:00Z",
+      "side": 1,
+      "message": "Maybe lets also use this opportunity to get rid of a lot of the hungarian here, not doing `bTransMask` now as changes would have to extend to call sites where `/*bTransMask\u003d*/` might be addded for documentation",
+      "revId": "2430e83c297501a7010aa33224a21ab415b1ce9c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3d992c_f8d6ca89",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T15:41:00Z",
+      "side": 1,
+      "message": "Hungarian",
+      "revId": "2430e83c297501a7010aa33224a21ab415b1ce9c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909422a2_f113e585",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T15:41:00Z",
+      "side": 1,
+      "message": "More hungarian",
+      "revId": "2430e83c297501a7010aa33224a21ab415b1ce9c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
