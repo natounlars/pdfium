@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2df9eb1_b78bb399",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:52:41Z",
+      "side": 1,
+      "message": "Please use public URLs.",
+      "revId": "de28b155e007b566a82856fdbb7ddfd72b1a910d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d003467_b1606a5c",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:52:41Z",
+      "side": 1,
+      "message": "Copying https://pdfium-review.googlesource.com/c/pdfium/+/149790/comment/7f7e4f5e_c2065cce\n\nIt would be better to write out the capture list explicitly. https://google.github.io/styleguide/cppguide.html#Lambda_expressions",
+      "revId": "de28b155e007b566a82856fdbb7ddfd72b1a910d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affc8eaa_c9fb9399",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-17T23:52:41Z",
+      "side": 1,
+      "message": "Now that the switch-statement is in its own \"function\", add a NOTREACHED() at the end here. https://abseil.io/tips/147",
+      "revId": "de28b155e007b566a82856fdbb7ddfd72b1a910d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
