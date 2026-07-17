@@ -53,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af16573d_ac84c336",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-17T00:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b18e61_fcd108cf",
+      "revId": "737a403968bdfbecc3222a803de2a96df4154b46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd04b905_44c04cc6",
@@ -66,6 +84,30 @@
       "writtenOn": "2026-07-16T20:12:26Z",
       "side": 1,
       "message": "function_name()",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 26
+      },
+      "revId": "737a403968bdfbecc3222a803de2a96df4154b46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5098e2e4_d7a5464e",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-17T00:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd04b905_44c04cc6",
       "range": {
         "startLine": 112,
         "startChar": 8,
