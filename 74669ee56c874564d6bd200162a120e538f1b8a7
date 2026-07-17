@@ -296,6 +296,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fb9e85_2622a08b",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-17T18:23:00Z",
+      "side": 1,
+      "message": "Initially did it for readability, but reverted now. Done.",
+      "parentUuid": "694f0333_dfd0aa28",
+      "range": {
+        "startLine": 1058,
+        "startChar": 15,
+        "endLine": 1058,
+        "endChar": 49
+      },
+      "revId": "74669ee56c874564d6bd200162a120e538f1b8a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14226232_2ee3e4b0",
