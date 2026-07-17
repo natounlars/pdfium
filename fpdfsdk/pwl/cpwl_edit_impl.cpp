@@ -671,7 +671,7 @@ void CPWL_EditImpl::DrawEdit(CFX_RenderDevice* pDevice,
       int32_t font_index = word.font_index();
       if (bContinuous && !word.is_rtl()) {
         if (place.LineCmp(oldplace) != 0 || font_index != nFontIndex ||
-            crOldFill != crCurFill) {
+            crOldFill != crCurFill || sTextBuf.IsEmpty()) {
           if (!sTextBuf.IsEmpty()) {
             DrawTextString(pDevice, ptBT + ptOffset,
                            font_map->GetPDFFont(nFontIndex).Get(), fFontSize,
@@ -747,6 +747,15 @@ void CPWL_EditImpl::SetAlignmentH(int32_t nFormat) {
 
 void CPWL_EditImpl::SetAlignmentV(int32_t nFormat) {
   alignment_ = nFormat;
+}
+
+void CPWL_EditImpl::SetTextDirection(
+    CPVT_VariableText::TextDirection direction) {
+  vt_->SetTextDirection(direction);
+}
+
+CPVT_VariableText::TextDirection CPWL_EditImpl::GetTextDirection() const {
+  return vt_->GetTextDirection();
 }
 
 void CPWL_EditImpl::SetPasswordChar(uint16_t wSubWord) {
