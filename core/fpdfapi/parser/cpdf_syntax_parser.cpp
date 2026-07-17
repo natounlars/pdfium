@@ -32,6 +32,10 @@
 
 namespace {
 
+// Indirect stream lengths can synchronously construct nested syntax parsers,
+// so the recursion budget follows the entire parser stack on this thread.
+thread_local int g_current_parser_recursion_depth = 0;
+
 enum class ReadStatus {
   kNormal,
   kBackslash,
@@ -74,9 +78,6 @@ class ReadableSubStream final : public IFX_SeekableReadStream {
 };
 
 }  // namespace
-
-// static
-int CPDF_SyntaxParser::s_CurrentRecursionDepth = 0;
 
 // static
 std::unique_ptr<CPDF_SyntaxParser> CPDF_SyntaxParser::CreateForTesting(
@@ -537,8 +538,8 @@ RetainPtr<CPDF_Object> CPDF_SyntaxParser::GetObjectBody(
 RetainPtr<CPDF_Object> CPDF_SyntaxParser::GetObjectBodyInternal(
     CPDF_IndirectObjectHolder* pObjList,
     ParseType parse_type) {
-  AutoRestorer<int> depth_restorer(&s_CurrentRecursionDepth);
-  if (++s_CurrentRecursionDepth > kParserMaxRecursionDepth) {
+  AutoRestorer<int> depth_restorer(&g_current_parser_recursion_depth);
+  if (++g_current_parser_recursion_depth > kParserMaxRecursionDepth) {
     return nullptr;
   }
 

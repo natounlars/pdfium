@@ -40,6 +40,7 @@
 #include "fxjs/cjs_zoomtype.h"
 #include "fxjs/fxv8.h"
 #include "fxjs/js_define.h"
+#include "fxjs/thread_safety.h"
 #include "v8/include/v8-context.h"
 #include "v8/include/v8-exception.h"
 #include "v8/include/v8-isolate.h"
@@ -62,6 +63,7 @@ CJS_Runtime::CJS_Runtime(CPDFSDK_FormFillEnvironment* pFormFillEnv)
   isolate_managed_ = FXJS_GetIsolate(&pIsolate);
   SetIsolate(pIsolate);
 
+  ScopedFXJSIsolateLocker isolate_locker(pIsolate);
   v8::Isolate::Scope isolate_scope(pIsolate);
   v8::HandleScope handle_scope(pIsolate);
   if (isolate_managed_ || FXJS_GlobalIsolateRefCount() == 0) {
@@ -74,14 +76,18 @@ CJS_Runtime::CJS_Runtime(CPDFSDK_FormFillEnvironment* pFormFillEnv)
 }
 
 CJS_Runtime::~CJS_Runtime() {
-  NotifyObservers();
+  // Bound objects may need the runtime while they tear down. In particular,
+  // CJS_App owns GlobalTimer instances that use it to reach the embedder timer
+  // handler.
   ReleaseEngine();
+  NotifyObservers();
   if (isolate_managed_) {
     DisposeIsolate();
   }
 }
 
 void CJS_Runtime::DefineJSObjects() {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   v8::Local<v8::Context> context = v8::Context::New(GetIsolate());
@@ -148,6 +154,7 @@ CFX_Timer::HandlerIface* CJS_Runtime::GetTimerHandler() const {
 }
 
 void CJS_Runtime::SetFormFillEnvToDocument() {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   v8::Local<v8::Context> context = GetV8Context();
@@ -189,6 +196,7 @@ CJS_Runtime* CJS_Runtime::AsCJSRuntime() {
 
 v8::Local<v8::Value> CJS_Runtime::GetValueByNameFromGlobalObject(
     ByteStringView utf8Name) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::Local<v8::Context> context = GetV8Context();
   v8::Context::Scope context_scope(context);
@@ -207,6 +215,7 @@ bool CJS_Runtime::SetValueByNameInGlobalObject(ByteStringView utf8Name,
   }
 
   v8::Isolate* pIsolate = GetIsolate();
+  ScopedFXJSIsolateLocker isolate_locker(pIsolate);
   v8::Isolate::Scope isolate_scope(pIsolate);
   v8::Local<v8::Context> context = GetV8Context();
   v8::Context::Scope context_scope(context);

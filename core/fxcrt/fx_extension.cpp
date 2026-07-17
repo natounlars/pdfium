@@ -6,10 +6,12 @@
 
 #include "core/fxcrt/fx_extension.h"
 
+#include <time.h>
 #include <wchar.h>
 
 #include <array>
 
+#include "build/build_config.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_system.h"
@@ -27,8 +29,26 @@ time_t DefaultTimeFunction() {
   return time(nullptr);
 }
 
+struct tm* ThreadSafeLocaltime(const time_t* tp) {
+  thread_local tm result;
+#if BUILDFLAG(IS_WIN)
+  return localtime_s(&result, tp) == 0 ? &result : nullptr;
+#else
+  return localtime_r(tp, &result);
+#endif
+}
+
+struct tm* ThreadSafeGmtime(const time_t* tp) {
+  thread_local tm result;
+#if BUILDFLAG(IS_WIN)
+  return gmtime_s(&result, tp) == 0 ? &result : nullptr;
+#else
+  return gmtime_r(tp, &result);
+#endif
+}
+
 struct tm* DefaultLocaltimeFunction(const time_t* tp) {
-  return localtime(tp);
+  return ThreadSafeLocaltime(tp);
 }
 
 TimeFunction g_time_func = DefaultTimeFunction;
@@ -117,6 +137,10 @@ time_t FXSYS_time(time_t* tloc) {
 
 struct tm* FXSYS_localtime(const time_t* tp) {
   return g_localtime_func(tp);
+}
+
+struct tm* FXSYS_gmtime(const time_t* tp) {
+  return ThreadSafeGmtime(tp);
 }
 
 int FXSYS_TimeZoneOffsetInMinutes(const tm& local_time, const tm& utc_time) {

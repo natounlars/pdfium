@@ -8,6 +8,7 @@
 
 #include "fxjs/cfx_v8_array_buffer_allocator.h"
 #include "v8/include/v8-isolate.h"
+#include "v8/include/v8-locker.h"
 
 void FXV8UnitTest::V8IsolateDeleter::operator()(v8::Isolate* ptr) const {
   ptr->Dispose();
@@ -23,4 +24,5 @@ void FXV8UnitTest::SetUp() {
   v8::Isolate::CreateParams params;
   params.array_buffer_allocator = array_buffer_allocator_.get();
   isolate_.reset(v8::Isolate::New(params));
+  locker_ = std::make_unique<v8::Locker>(isolate_.get());
 }

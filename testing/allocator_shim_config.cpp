@@ -7,6 +7,7 @@
 #include "core/fxcrt/check.h"
 #include "partition_alloc/buildflags.h"
 #include "partition_alloc/dangling_raw_ptr_checks.h"
+#include "partition_alloc/partition_alloc_config.h"
 #include "partition_alloc/shim/allocator_shim_default_dispatch_to_partition_alloc.h"
 
 namespace pdfium {
@@ -20,6 +21,18 @@ void ConfigurePartitionAllocShimPartitionForTest() {
   allocator_shim::ConfigurePartitionsForTesting();
 #endif  // PA_BUILDFLAG(ENABLE_BACKUP_REF_PTR_SUPPORT)
 #endif  // PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC)
+}
+
+bool EnablePartitionAllocMallocThreadCacheForTest() {
+#if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC) && \
+    PA_CONFIG(THREAD_CACHE_SUPPORTED) &&           \
+    !defined(MEMORY_TOOL_REPLACES_ALLOCATOR)
+  allocator_shim::internal::PartitionAllocMalloc::Allocator()
+      ->EnableThreadCacheIfSupported();
+  return true;
+#else
+  return false;
+#endif
 }
 
 }  // namespace pdfium

@@ -14,6 +14,7 @@
 #include "fxjs/cjs_runtime.h"
 #include "fxjs/js_define.h"
 #include "fxjs/js_resources.h"
+#include "fxjs/thread_safety.h"
 #include "v8/include/v8-context.h"
 #include "v8/include/v8-isolate.h"
 
@@ -24,6 +25,7 @@ CJS_EventContext::~CJS_EventContext() = default;
 
 std::optional<IJS_Runtime::JS_Error> CJS_EventContext::RunScript(
     const WideString& script) {
+  ScopedFXJSIsolateLocker isolate_locker(runtime_->GetIsolate());
   v8::Isolate::Scope isolate_scope(runtime_->GetIsolate());
   v8::HandleScope handle_scope(runtime_->GetIsolate());
   v8::Local<v8::Context> context = runtime_->GetV8Context();

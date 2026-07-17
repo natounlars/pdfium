@@ -372,6 +372,8 @@ typedef struct _FPDF_FORMFILLINFO {
   //       No
   // Comments:
   //       Called by PDFium during the final cleanup process.
+  //       PDFium kills active timers installed through this interface before
+  //       calling Release.
   // Parameters:
   //       pThis       -   Pointer to the interface structure itself
   // Return Value:
@@ -466,6 +468,19 @@ typedef struct _FPDF_FORMFILLINFO {
   //       pThis       -   Pointer to the interface structure itself.
   //       uElapse     -   Specifies the time-out value, in milliseconds.
   //       lpTimerFunc -   A pointer to the callback function-TimerCallback.
+  //
+  //       The timer identifier must be unique among active timers installed
+  //       through `pThis`.
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+  //       It must also be unique among timers that are active on the calling
+  //       thread and use the same `lpTimerFunc`, including timers installed
+  //       through other FPDF_FORMFILLINFO instances. Invoke the callback on the
+  //       thread that called FFI_SetTimer.
+#else
+  //       It must also be unique among timers that are active in the process
+  //       and use the same `lpTimerFunc`, including timers installed through
+  //       other FPDF_FORMFILLINFO instances.
+#endif
   // Return value:
   //       The timer identifier of the new timer if the function is successful.
   //       An application passes this value to the FFI_KillTimer method to kill
@@ -477,6 +492,17 @@ typedef struct _FPDF_FORMFILLINFO {
   // Method: FFI_KillTimer
   //       This method uninstalls a system timer, as set by an earlier call to
   //       FFI_SetTimer.
+  //       After this method returns, do not invoke the callback for this
+  //       registration.
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+  //       Before reusing its identifier on the same thread with the same
+  //       `lpTimerFunc`, discard callbacks queued for the old registration.
+#else
+  //       Do not reuse its identifier with the same `lpTimerFunc` while a
+  //       callback for the old registration may still be queued.
+#endif
+  //       Timer callbacks carry only the identifier and cannot distinguish a
+  //       reused registration.
   // Interface Version:
   //       1
   // Implementation Required:
@@ -1821,6 +1847,15 @@ FORM_IsIndexSelected(FPDF_FORMHANDLE hHandle, FPDF_PAGE page, int index);
 // Return Value:
 //          TRUE upon success, otherwise FALSE. If XFA support is not built
 //          into PDFium, performs no action and always returns FALSE.
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+//          When called from an unsupported-feature or FPDF_SYSFONTINFO
+//          callback that runs in a PDFium V8 scope, the target runtime must use
+//          that scope's isolate. A callback that began outside a PDFium V8
+//          scope may not enter V8/XFA, even if the embedder holds the target
+//          isolate's v8::Locker. A callback entered from a PDFium V8 scope must
+//          not unlock or transfer that isolate before returning. Returns FALSE
+//          with FPDF_ERR_XFALOAD otherwise.
+#endif
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDF_LoadXFA(FPDF_DOCUMENT document);
 
 #ifdef __cplusplus

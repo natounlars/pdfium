@@ -48,9 +48,12 @@
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/unowned_ptr.h"
+#include "core/fxge/cfx_fontmapper.h"
+#include "core/fxge/cfx_fontmgr.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_glyphcache.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_threadfontcontext.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "fpdfsdk/cpdfsdk_customaccess.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
@@ -271,6 +274,11 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
   if (!g_bLibraryInitialized) {
     return;
   }
+
+  CFX_GEModule::Get()
+      ->GetFontMgr()
+      ->GetBuiltinMapper()
+      ->BeginSystemFontInfoShutdown();
 
   // Note: we teardown/destroy things in reverse order.
   IJS_Runtime::Destroy();
@@ -893,8 +901,20 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_ClosePage(FPDF_PAGE page) {
 }
 
 FPDF_EXPORT void FPDF_CALLCONV FPDF_CloseDocument(FPDF_DOCUMENT document) {
-  // Take it back across the API and throw it away,
-  std::unique_ptr<CPDF_Document>(CPDFDocumentFromFPDFDocument(document));
+  if (!document) {
+    return;
+  }
+
+  delete CPDFDocumentFromFPDFDocument(document);
+
+#if !defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+  // Default builds permit serialized calls to move between threads. Drop
+  // process-wide external faces before purging their unowned byte entries.
+  // Independent-document builds keep per-thread caches warm because other
+  // documents may still be active there.
+  CFX_ThreadFontContext::TrimExternalFacesAtQuietPoint();
+  CFX_GEModule::Get()->GetFontMgr()->GetBuiltinMapper()->PurgeUnusedFontData();
+#endif
 }
 
 FPDF_EXPORT unsigned long FPDF_CALLCONV FPDF_GetLastError() {

@@ -13,6 +13,10 @@ namespace pdfium {
 
 void ConfigurePartitionAllocShimPartitionForTest();
 
+// Enables the process malloc root's thread cache when the current test build
+// supports it. Returns whether the cache was enabled.
+bool EnablePartitionAllocMallocThreadCacheForTest();
+
 }  // namespace pdfium
 
 #endif  // TESTING_ALLOCATOR_SHIM_CONFIG_H_

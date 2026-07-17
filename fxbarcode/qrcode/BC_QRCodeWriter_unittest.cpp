@@ -6,7 +6,12 @@
 
 #include <stdint.h>
 
+#include <atomic>
+#include <thread>
+#include <vector>
+
 #include "core/fxcrt/data_vector.h"
+#include "fxbarcode/qrcode/BC_QRCoderVersion.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -286,5 +291,40 @@ TEST_F(CBCQRCodeWriterTest, Encode) {
     ASSERT_EQ(kExpectedDimension, result.width);
     ASSERT_EQ(kExpectedDimension, result.height);
     EXPECT_THAT(result.code, ElementsAreArray(kExpectedData));
+  }
+}
+
+TEST_F(CBCQRCodeWriterTest, ConcurrentGetVersionForNumber) {
+  static constexpr int kThreadCount = 8;
+  static constexpr int kIterations = 500;
+
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+  for (int thread_index = 0; thread_index < kThreadCount; ++thread_index) {
+    threads.emplace_back([&]() {
+      ready_threads.fetch_add(1, std::memory_order_release);
+      while (!start.load(std::memory_order_acquire)) {
+        std::this_thread::yield();
+      }
+
+      for (int i = 0; i < kIterations; ++i) {
+        const int version_number = (i % CBC_QRCoderVersion::kMaxVersion) + 1;
+        const CBC_QRCoderVersion* version =
+            CBC_QRCoderVersion::GetVersionForNumber(version_number);
+        ASSERT_TRUE(version);
+        EXPECT_EQ(version_number, version->GetVersionNumber());
+      }
+    });
+  }
+
+  while (ready_threads.load(std::memory_order_acquire) != kThreadCount) {
+    std::this_thread::yield();
+  }
+  start.store(true, std::memory_order_release);
+
+  for (std::thread& thread : threads) {
+    thread.join();
   }
 }

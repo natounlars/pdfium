@@ -2,8 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <deque>
 #include <limits>
 
+#include "core/fpdfapi/parser/cpdf_indirect_object_holder.h"
+#include "core/fpdfapi/parser/cpdf_number.h"
 #include "core/fpdfapi/parser/cpdf_object.h"
 #include "core/fpdfapi/parser/cpdf_parser.h"
 #include "core/fpdfapi/parser/cpdf_syntax_parser.h"
@@ -15,6 +18,35 @@
 
 using testing::ElementsAre;
 using testing::IsEmpty;
+
+namespace {
+
+class NestedLengthObjectHolder final : public CPDF_IndirectObjectHolder {
+ public:
+  static constexpr uint32_t kChainLength = 100;
+
+  uint32_t parse_count() const { return parse_count_; }
+
+ protected:
+  RetainPtr<CPDF_Object> ParseIndirectObject(uint32_t objnum) override {
+    ++parse_count_;
+    if (objnum >= kChainLength) {
+      return pdfium::MakeRetain<CPDF_Number>(1);
+    }
+
+    sources_.push_back(ByteString::Format(
+        "<< /Length %u 0 R >> stream\nx\nendstream", objnum + 1));
+    CPDF_SyntaxParser parser(pdfium::MakeRetain<CFX_ReadOnlySpanStream>(
+        sources_.back().AsStringView().unsigned_span()));
+    return parser.GetObjectBody(this);
+  }
+
+ private:
+  uint32_t parse_count_ = 0;
+  std::deque<ByteString> sources_;
+};
+
+}  // namespace
 
 TEST(SyntaxParserTest, ReadHexString) {
   {
@@ -139,6 +171,16 @@ TEST(SyntaxParserTest, GetInvalidReference) {
       ByteStringView(data).unsigned_span()));
   RetainPtr<CPDF_Object> ref = parser.GetObjectBody(nullptr);
   EXPECT_FALSE(ref);
+}
+
+TEST(SyntaxParserTest, RecursionLimitSpansNestedParserInstances) {
+  static const char data[] = "<< /Length 1 0 R >> stream\nx\nendstream";
+  CPDF_SyntaxParser parser(pdfium::MakeRetain<CFX_ReadOnlySpanStream>(
+      ByteStringView(data).unsigned_span()));
+  NestedLengthObjectHolder holder;
+
+  EXPECT_TRUE(parser.GetObjectBody(&holder));
+  EXPECT_EQ(63u, holder.parse_count());
 }
 
 TEST(SyntaxParserTest, PeekNextWord) {

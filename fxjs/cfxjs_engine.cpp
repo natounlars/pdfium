@@ -6,6 +6,7 @@
 
 #include "fxjs/cfxjs_engine.h"
 
+#include <atomic>
 #include <memory>
 #include <utility>
 
@@ -16,6 +17,7 @@
 #include "fxjs/cfx_v8_array_buffer_allocator.h"
 #include "fxjs/cjs_object.h"
 #include "fxjs/fxv8.h"
+#include "fxjs/thread_safety.h"
 #include "fxjs/xfa/cfxjse_runtimedata.h"
 #include "v8/include/v8-context.h"
 #include "v8/include/v8-exception.h"
@@ -28,7 +30,7 @@
 namespace {
 
 unsigned int g_embedderDataSlot = 1u;
-v8::Isolate* g_isolate = nullptr;
+std::atomic<v8::Isolate*> g_isolate = nullptr;
 size_t g_isolate_ref_count = 0;
 CFX_V8ArrayBufferAllocator* g_arrayBufferAllocator = nullptr;
 v8::Global<v8::ObjectTemplate>* g_DefaultGlobalObjectTemplate = nullptr;
@@ -170,6 +172,7 @@ class CFXJS_ObjDefinition {
         constructor_(pConstructor),
         destructor_(pDestructor),
         isolate_(isolate) {
+    ScopedFXJSIsolateLocker isolate_locker(isolate);
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);
     v8::Local<v8::FunctionTemplate> fn = v8::FunctionTemplate::New(isolate);
@@ -322,28 +325,40 @@ V8TemplateMapTraits::MapType* V8TemplateMapTraits::MapFromWeakCallbackInfo(
 }
 
 void FXJS_Initialize(unsigned int embedderDataSlot, v8::Isolate* pIsolate) {
-  if (g_isolate) {
+  ScopedFXJSRuntimeLock runtime_lock;
+  v8::Isolate* const configured_isolate =
+      g_isolate.load(std::memory_order_relaxed);
+  if (configured_isolate) {
     DCHECK_EQ(g_embedderDataSlot, embedderDataSlot);
-    DCHECK_EQ(g_isolate, pIsolate);
+    DCHECK_EQ(configured_isolate, pIsolate);
     return;
   }
   g_embedderDataSlot = embedderDataSlot;
-  g_isolate = pIsolate;
+  g_isolate.store(pIsolate, std::memory_order_release);
 }
 
 void FXJS_Release() {
-  DCHECK(!g_isolate || g_isolate_ref_count == 0);
+  ScopedFXJSRuntimeLock runtime_lock;
+  DCHECK(!g_isolate.load(std::memory_order_relaxed) ||
+         g_isolate_ref_count == 0);
   delete g_DefaultGlobalObjectTemplate;
   g_DefaultGlobalObjectTemplate = nullptr;
-  g_isolate = nullptr;
+  g_isolate.store(nullptr, std::memory_order_release);
 
   delete g_arrayBufferAllocator;
   g_arrayBufferAllocator = nullptr;
 }
 
+v8::Isolate* FXJS_GetConfiguredIsolate() {
+  return g_isolate.load(std::memory_order_acquire);
+}
+
 bool FXJS_GetIsolate(v8::Isolate** pResultIsolate) {
-  if (g_isolate) {
-    *pResultIsolate = g_isolate;
+  v8::Isolate* configured_isolate = g_isolate.load(std::memory_order_acquire);
+  ScopedFXJSRuntimeLock runtime_lock;
+  configured_isolate = g_isolate.load(std::memory_order_relaxed);
+  if (configured_isolate) {
+    *pResultIsolate = configured_isolate;
     return false;
   }
   // Provide backwards compatibility when no external isolate.
@@ -357,6 +372,7 @@ bool FXJS_GetIsolate(v8::Isolate** pResultIsolate) {
 }
 
 size_t FXJS_GlobalIsolateRefCount() {
+  ScopedFXJSRuntimeLock runtime_lock;
   return g_isolate_ref_count;
 }
 
@@ -434,6 +450,7 @@ uint32_t CFXJS_Engine::DefineObj(const char* sObjName,
                                  FXJSOBJTYPE eObjType,
                                  CFXJS_Engine::Constructor pConstructor,
                                  CFXJS_Engine::Destructor pDestructor) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   CFXJS_PerIsolateData::SetUp(GetIsolate());
@@ -446,6 +463,7 @@ uint32_t CFXJS_Engine::DefineObj(const char* sObjName,
 void CFXJS_Engine::DefineObjMethod(uint32_t nObjDefnID,
                                    const char* sMethodName,
                                    v8::FunctionCallback pMethodCall) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   CFXJS_PerIsolateData* pIsolateData = CFXJS_PerIsolateData::Get(GetIsolate());
@@ -458,6 +476,7 @@ void CFXJS_Engine::DefineObjProperty(
     const char* sPropName,
     v8::AccessorNameGetterCallback pPropGet,
     v8::AccessorNameSetterCallbackV2 pPropPut) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   CFXJS_PerIsolateData* pIsolateData = CFXJS_PerIsolateData::Get(GetIsolate());
@@ -472,6 +491,7 @@ void CFXJS_Engine::DefineObjAllProperties(
     v8::NamedPropertySetterCallbackV2 pPropPut,
     v8::NamedPropertyDeleterCallback pPropDel,
     v8::NamedPropertyEnumeratorCallback pPropEnum) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   CFXJS_PerIsolateData* pIsolateData = CFXJS_PerIsolateData::Get(GetIsolate());
@@ -483,6 +503,7 @@ void CFXJS_Engine::DefineObjAllProperties(
 void CFXJS_Engine::DefineObjConst(uint32_t nObjDefnID,
                                   const char* sConstName,
                                   v8::Local<v8::Value> pDefault) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   CFXJS_PerIsolateData* pIsolateData = CFXJS_PerIsolateData::Get(GetIsolate());
@@ -492,6 +513,7 @@ void CFXJS_Engine::DefineObjConst(uint32_t nObjDefnID,
 
 void CFXJS_Engine::DefineGlobalMethod(const char* sMethodName,
                                       v8::FunctionCallback pMethodCall) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   v8::Local<v8::FunctionTemplate> fun =
@@ -503,6 +525,7 @@ void CFXJS_Engine::DefineGlobalMethod(const char* sMethodName,
 
 void CFXJS_Engine::DefineGlobalConst(const wchar_t* sConstName,
                                      v8::FunctionCallback pConstGetter) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   v8::Local<v8::FunctionTemplate> fun =
@@ -513,7 +536,8 @@ void CFXJS_Engine::DefineGlobalConst(const wchar_t* sConstName,
 }
 
 void CFXJS_Engine::InitializeEngine() {
-  if (GetIsolate() == g_isolate) {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
+  if (GetIsolate() == g_isolate.load(std::memory_order_relaxed)) {
     ++g_isolate_ref_count;
   }
 
@@ -561,6 +585,7 @@ void CFXJS_Engine::InitializeEngine() {
 }
 
 void CFXJS_Engine::ReleaseEngine() {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   v8::Local<v8::Context> context = GetV8Context();
@@ -589,7 +614,8 @@ void CFXJS_Engine::ReleaseEngine() {
 
   v8_context_.Reset();
 
-  if (GetIsolate() == g_isolate && --g_isolate_ref_count > 0) {
+  if (GetIsolate() == g_isolate.load(std::memory_order_relaxed) &&
+      --g_isolate_ref_count > 0) {
     return;
   }
 
@@ -599,7 +625,7 @@ void CFXJS_Engine::ReleaseEngine() {
 
 std::optional<IJS_Runtime::JS_Error> CFXJS_Engine::Execute(
     const WideString& script) {
-  v8::Isolate::Scope isolate_scope(GetIsolate());
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::TryCatch try_catch(GetIsolate());
   v8::Local<v8::Context> context = GetIsolate()->GetCurrentContext();
   v8::Local<v8::Script> compiled_script;
@@ -623,7 +649,7 @@ std::optional<IJS_Runtime::JS_Error> CFXJS_Engine::Execute(
 
 v8::Local<v8::Object> CFXJS_Engine::NewFXJSBoundObject(uint32_t nObjDefnID,
                                                        FXJSOBJTYPE type) {
-  v8::Isolate::Scope isolate_scope(GetIsolate());
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Local<v8::Context> context = GetIsolate()->GetCurrentContext();
   CFXJS_PerIsolateData* pData = CFXJS_PerIsolateData::Get(GetIsolate());
   if (!pData) {
@@ -653,7 +679,7 @@ v8::Local<v8::Object> CFXJS_Engine::NewFXJSBoundObject(uint32_t nObjDefnID,
 }
 
 v8::Local<v8::Object> CFXJS_Engine::GetThisObj() {
-  v8::Isolate::Scope isolate_scope(GetIsolate());
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   if (!CFXJS_PerIsolateData::Get(GetIsolate())) {
     return v8::Local<v8::Object>();
   }

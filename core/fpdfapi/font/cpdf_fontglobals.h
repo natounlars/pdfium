@@ -11,6 +11,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <mutex>
 
 #include "core/fpdfapi/cmaps/fpdf_cmaps.h"
 #include "core/fpdfapi/font/cpdf_cidfont.h"
@@ -18,10 +19,6 @@
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/to_underlying.h"
-#include "core/fxge/cfx_standardfont.h"
-
-class CPDF_StockFontArray;
-class CPDF_Font;
 
 class CPDF_FontGlobals {
  public:
@@ -32,12 +29,6 @@ class CPDF_FontGlobals {
 
   // Caller must load the maps before using font globals.
   void LoadEmbeddedMaps();
-
-  void Clear(CPDF_Document* doc);
-  RetainPtr<CPDF_Font> Find(CPDF_Document* doc, CFX_StandardFont::Index index);
-  void Set(CPDF_Document* doc,
-           CFX_StandardFont::Index index,
-           RetainPtr<CPDF_Font> font);
 
   void SetEmbeddedCharset(CIDSet idx, pdfium::span<const fxcmap::CMap> map) {
     embedded_charsets_[fxcrt::to_underlying(idx)] = map;
@@ -64,6 +55,7 @@ class CPDF_FontGlobals {
   void LoadEmbeddedJapan1CMaps();
   void LoadEmbeddedKorea1CMaps();
 
+  std::mutex mutex_;
   std::map<ByteString, RetainPtr<const CPDF_CMap>> cmaps_;
   std::array<std::unique_ptr<CPDF_CID2UnicodeMap>,
              fxcrt::to_underlying(CIDSet::kNumSets)>
@@ -74,10 +66,6 @@ class CPDF_FontGlobals {
   std::array<pdfium::raw_span<const uint16_t>,
              fxcrt::to_underlying(CIDSet::kNumSets)>
       embedded_to_unicodes_;
-  std::map<UnownedPtr<CPDF_Document>,
-           std::unique_ptr<CPDF_StockFontArray>,
-           std::less<>>
-      stock_map_;
 };
 
 #endif  // CORE_FPDFAPI_FONT_CPDF_FONTGLOBALS_H_

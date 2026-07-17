@@ -342,6 +342,22 @@ executable("pdfium_test") {
   }
 }
 
+executable("pdfium_threading_perftest") {
+  testonly = true
+  sources = [ "pdfium_threading_perftest.cpp" ]
+  deps = [
+    "../:pdfium",
+    "//build/win:default_exe_manifest",
+  ]
+  if (pdf_use_partition_alloc) {
+    deps += [ ":test_support" ]
+  }
+  configs += [
+    "../:pdfium_noshorten_config",
+    "../:pdfium_strict_config",
+  ]
+}
+
 # Dummy group to keep satisfy references from //build.
 group("test_scripts_shared") {
 }

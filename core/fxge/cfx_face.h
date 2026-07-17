@@ -32,6 +32,7 @@
 
 class CFX_CTTGSUBTable;
 class CFX_GlyphBitmap;
+class CFX_GlyphCache;
 class CFX_Path;
 class CFX_SubstFont;
 
@@ -76,6 +77,8 @@ class CFX_Face final : public Retainable, public Observable {
                                  RetainPtr<CFX_ReadOnlySpanStream> font_stream,
                                  uint32_t face_index);
 
+  RetainPtr<CFX_GlyphCache> GetOrCreateGlyphCache();
+
   bool HasGlyphNames() const;
   bool IsTtOt() const;
   ByteString GetFontFormat();
@@ -93,7 +96,6 @@ class CFX_Face final : public Retainable, public Observable {
   int16_t GetDescender() const;
 
   pdfium::span<const uint8_t> GetData() const;
-
 
   std::unique_ptr<CFX_CTTGSUBTable> ParseGSUBTable();
 
@@ -163,6 +165,7 @@ class CFX_Face final : public Retainable, public Observable {
  private:
   CFX_Face(RetainPtr<Retainable> cache_entry,
            RetainPtr<CFX_ReadOnlySpanStream> font_stream,
+           RetainPtr<CFX_FTLibrary> ft_library,
            FT_FaceRec* rec,
            std::unique_ptr<SkrifaFontHolder> skrifa_font);
 
@@ -198,6 +201,11 @@ class CFX_Face final : public Retainable, public Observable {
   // this member while the `rec_` and `skia_typeface_` is still using it.
   RetainPtr<CFX_ReadOnlySpanStream> font_stream_;
 
+  // Must outlive `rec_`. Each face is bound to the FreeType library owned by
+  // its font execution context. That context is thread-local in independent
+  // document builds and process-wide in default builds.
+  RetainPtr<CFX_FTLibrary> ft_library_;
+
   ScopedFXFTFaceRec const rec_;
 #if defined(PDF_USE_SKIA)
   sk_sp<SkTypeface> skia_typeface_;
@@ -205,6 +213,7 @@ class CFX_Face final : public Retainable, public Observable {
 #if defined(PDF_ENABLE_FONTATIONS)
   std::unique_ptr<SkrifaFontHolder> const skrifa_font_;
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  ObservedPtr<CFX_GlyphCache> glyph_cache_;
 };
 
 #endif  // CORE_FXGE_CFX_FACE_H_

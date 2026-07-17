@@ -4,8 +4,45 @@
 
 #include "xfa/fxfa/parser/cxfa_timezoneprovider.h"
 
+#include <atomic>
+#include <thread>
+#include <vector>
+
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/scoped_set_tz.h"
+
+TEST(CXFATimeZoneProviderTest, ConcurrentConstruction) {
+  ScopedSetTZ scoped_set_tz("UTC");
+
+  static constexpr int kThreadCount = 8;
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::vector<int> time_zones(kThreadCount);
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+
+  for (int i = 0; i < kThreadCount; ++i) {
+    threads.emplace_back([&ready_threads, &start, &time_zones, i]() {
+      ready_threads.fetch_add(1, std::memory_order_release);
+      while (!start.load(std::memory_order_acquire)) {
+        std::this_thread::yield();
+      }
+      time_zones[i] = CXFA_TimeZoneProvider().GetTimeZoneInMinutes();
+    });
+  }
+
+  while (ready_threads.load(std::memory_order_acquire) != kThreadCount) {
+    std::this_thread::yield();
+  }
+  start.store(true, std::memory_order_release);
+
+  for (std::thread& thread : threads) {
+    thread.join();
+  }
+  for (int time_zone : time_zones) {
+    EXPECT_EQ(0, time_zone);
+  }
+}
 
 TEST(CXFATimeZoneProviderTest, HourOffsets) {
   {

@@ -168,6 +168,7 @@ void CFX_Font::SetSubstFont(std::unique_ptr<CFX_SubstFont> subst) {
 #endif  // defined(PDF_ENABLE_XFA) & !BUILDFLAG(IS_WIN)
 
 CFX_Font::~CFX_Font() {
+  ClearGlyphCache();
   font_data_ = {};  // font_data_ can't outive face_.
   face_.Reset();
 
@@ -198,8 +199,13 @@ bool CFX_Font::LoadFaceFromSpanStream(
     const RetainPtr<CFX_ReadOnlySpanStream>& stream,
     int face_index,
     uint64_t object_tag) {
+  return LoadFace(CFX_Face::New(nullptr, stream, face_index), object_tag);
+}
+
+bool CFX_Font::LoadFace(RetainPtr<CFX_Face> face, uint64_t object_tag) {
+  ClearGlyphCache();
   object_tag_ = object_tag;
-  face_ = CFX_Face::New(nullptr, stream, face_index);
+  face_ = std::move(face);
   return !!face_;
 }
 
@@ -210,6 +216,7 @@ void CFX_Font::LoadSubstFace(const ByteString& face_name,
                              int italic_angle,
                              FX_CodePage code_page,
                              bool bVertical) {
+  ClearGlyphCache();
   vertical_ = bVertical;
   object_tag_ = 0;
   subst_font_ = std::make_unique<CFX_SubstFont>();
@@ -392,13 +399,14 @@ std::optional<FX_RECT> CFX_Font::GetBBox() const {
 
 RetainPtr<CFX_GlyphCache> CFX_Font::GetOrCreateGlyphCache() const {
   if (!glyph_cache_) {
-    glyph_cache_ = CFX_GEModule::Get()->GetFontMgr()->GetGlyphCache(this);
+    glyph_cache_ = face_ ? face_->GetOrCreateGlyphCache()
+                         : pdfium::MakeRetain<CFX_GlyphCache>(nullptr);
   }
   return glyph_cache_;
 }
 
 void CFX_Font::ClearGlyphCache() {
-  glyph_cache_ = nullptr;
+  glyph_cache_.Reset();
 }
 
 std::unique_ptr<CFX_Path> CFX_Font::LoadGlyphPathImpl(uint32_t glyph_index,

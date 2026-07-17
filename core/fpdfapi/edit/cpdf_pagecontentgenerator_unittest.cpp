@@ -327,6 +327,23 @@ TEST_F(CPDFPageContentGeneratorTest, ProcessStandardText) {
   EXPECT_EQ("Times-Roman", font_dict->GetNameFor("BaseFont"));
 }
 
+TEST_F(CPDFPageContentGeneratorTest, StockFontsAreOwnedPerDocument) {
+  auto first_doc = std::make_unique<CPDF_TestDocument>();
+  first_doc->CreateNewDoc();
+  auto second_doc = std::make_unique<CPDF_TestDocument>();
+  second_doc->CreateNewDoc();
+
+  RetainPtr<CPDF_Font> first_font =
+      CPDF_Font::GetStockFont(first_doc.get(), "Helvetica");
+  ASSERT_TRUE(first_font);
+  EXPECT_EQ(first_font, CPDF_Font::GetStockFont(first_doc.get(), "Helvetica"));
+
+  RetainPtr<CPDF_Font> second_font =
+      CPDF_Font::GetStockFont(second_doc.get(), "Helvetica");
+  ASSERT_TRUE(second_font);
+  EXPECT_NE(first_font, second_font);
+}
+
 TEST_F(CPDFPageContentGeneratorTest, ProcessText) {
   // Checking font whose font dictionary is already an indirect object.
   auto doc = std::make_unique<CPDF_TestDocument>();

@@ -28,6 +28,12 @@ declare_args() {
   # Build PDFium either with or without XFA Forms support.
   pdf_enable_xfa = pdf_enable_xfa_override
 
+  # Enable the experimental source-build contract that permits independent
+  # documents to be used concurrently on different threads. Public headers and
+  # compile definitions must come from the same build. Keep this disabled until
+  # the atomic-reference-counting cost has corpus and Chromium performance data.
+  pdf_enable_independent_document_threads = false
+
   # If XFA, also support bmp codec. Ignored if not XFA.
   pdf_enable_xfa_bmp = true
 

@@ -4,6 +4,7 @@
 
 #include "fxjs/gc/heap.h"
 
+#include <atomic>
 #include <utility>
 
 #include "core/fxcrt/check.h"
@@ -12,7 +13,7 @@
 
 namespace {
 
-size_t g_platform_ref_count = 0;
+std::atomic<size_t> g_platform_ref_count = 0;
 v8::Platform* g_platform = nullptr;
 v8::Isolate* g_isolate = nullptr;
 
@@ -65,7 +66,7 @@ void FXGC_Initialize(v8::Platform* platform, v8::Isolate* isolate) {
 }
 
 void FXGC_Release() {
-  if (g_platform && g_platform_ref_count == 0) {
+  if (g_platform && g_platform_ref_count.load(std::memory_order_acquire) == 0) {
     g_platform = nullptr;
     g_isolate = nullptr;
   }
@@ -80,7 +81,7 @@ FXGCScopedHeap FXGC_CreateHeap() {
     return nullptr;
   }
 
-  ++g_platform_ref_count;
+  g_platform_ref_count.fetch_add(1, std::memory_order_acq_rel);
   auto heap = cppgc::Heap::Create(
       std::make_shared<CFXGC_Platform>(),
       cppgc::Heap::HeapOptions{
@@ -89,6 +90,10 @@ FXGCScopedHeap FXGC_CreateHeap() {
           cppgc::Heap::MarkingType::kAtomic,
           cppgc::Heap::SweepingType::kIncrementalAndConcurrent,
           {}});
+  if (!heap) {
+    g_platform_ref_count.fetch_sub(1, std::memory_order_acq_rel);
+    return nullptr;
+  }
   return FXGCScopedHeap(heap.release());
 }
 
@@ -99,9 +104,10 @@ void FXGC_ForceGarbageCollection(cppgc::Heap* heap) {
 
 void FXGCHeapDeleter::operator()(cppgc::Heap* heap) {
   DCHECK(heap);
-  DCHECK(g_platform_ref_count > 0);
-  --g_platform_ref_count;
-
   FXGC_ForceGarbageCollection(heap);
   delete heap;
+
+  const size_t old_ref_count =
+      g_platform_ref_count.fetch_sub(1, std::memory_order_acq_rel);
+  DCHECK(old_ref_count > 0);
 }

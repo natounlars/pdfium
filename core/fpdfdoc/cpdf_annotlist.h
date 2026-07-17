@@ -24,7 +24,7 @@ class CPDF_RenderContext;
 
 class CPDF_AnnotList final : public CPDF_PageRenderContext::AnnotListIface {
  public:
-  explicit CPDF_AnnotList(CPDF_Page* pPage);
+  explicit CPDF_AnnotList(CPDF_Page* pPage, bool generate_ap = true);
   ~CPDF_AnnotList() override;
 
   void DisplayAnnots(CPDF_RenderContext* context,

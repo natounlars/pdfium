@@ -8,6 +8,7 @@
 #define FXJS_XFA_CFXJSE_ISOLATETRACKER_H_
 
 #include "core/fxcrt/fx_memory.h"
+#include "fxjs/thread_safety.h"
 #include "v8/include/v8-context.h"
 #include "v8/include/v8-isolate.h"
 
@@ -25,6 +26,7 @@ class CFXJSE_ScopeUtil_IsolateHandle {
   ~CFXJSE_ScopeUtil_IsolateHandle();
 
  private:
+  ScopedFXJSIsolateLocker isolate_locker_;
   v8::Isolate::Scope isolate_scope_;
   v8::HandleScope handle_scope_;
 };
@@ -39,6 +41,7 @@ class CFXJSE_ScopeUtil_Context {
   ~CFXJSE_ScopeUtil_Context();
 
  private:
+  ScopedFXJSIsolateLocker isolate_locker_;
   v8::Context::Scope context_scope_;
 };
 
@@ -69,6 +72,7 @@ class CFXJSE_ScopeUtil_RootContext {
   ~CFXJSE_ScopeUtil_RootContext();
 
  private:
+  ScopedFXJSIsolateLocker isolate_locker_;
   v8::Context::Scope context_scope_;
 };
 

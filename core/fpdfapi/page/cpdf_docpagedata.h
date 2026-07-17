@@ -29,6 +29,7 @@ class CPDF_Object;
 class CPDF_Pattern;
 class CPDF_Stream;
 class CPDF_StreamAcc;
+class CPDF_StockFontArray;
 
 class CPDF_DocPageData final : public CPDF_Document::PageDataIface,
                                public CPDF_Font::FormFactoryIface {
@@ -40,6 +41,8 @@ class CPDF_DocPageData final : public CPDF_Document::PageDataIface,
 
   // CPDF_Document::PageDataIface:
   void ClearStockFont() override;
+  RetainPtr<CPDF_Font> FindStockFont(size_t index) override;
+  void SetStockFont(size_t index, RetainPtr<CPDF_Font> font) override;
   RetainPtr<CPDF_StreamAcc> GetFontFileStreamAcc(
       RetainPtr<const CPDF_Stream> font_stream) override;
   void MaybePurgeFontFileStreamAcc(
@@ -118,6 +121,7 @@ class CPDF_DocPageData final : public CPDF_Document::PageDataIface,
       std::function<void(wchar_t, wchar_t, CPDF_Array*)> Insert);
 
   bool force_clear_ = false;
+  std::unique_ptr<CPDF_StockFontArray> stock_fonts_;
 
   // Specific destruction order may be required between maps.
   std::map<HashIccProfileKey, RetainPtr<const CPDF_Stream>>

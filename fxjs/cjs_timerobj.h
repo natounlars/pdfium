@@ -7,6 +7,8 @@
 #ifndef FXJS_CJS_TIMEROBJ_H_
 #define FXJS_CJS_TIMEROBJ_H_
 
+#include <cstdint>
+
 #include "fxjs/cjs_object.h"
 
 class GlobalTimer;
@@ -21,11 +23,14 @@ class CJS_TimerObj final : public CJS_Object {
 
   void SetTimer(GlobalTimer* pTimer);
   int GetTimerID() const { return timer_id_; }
+  uint64_t GetTimerGeneration() const { return timer_generation_; }
 
  private:
   static uint32_t ObjDefnID;
 
-  int timer_id_ = 0;  // Weak reference to GlobalTimer through global map.
+  // Weak registration identity in the current thread's GlobalTimer registry.
+  int timer_id_ = 0;
+  uint64_t timer_generation_ = 0;
 };
 
 #endif  // FXJS_CJS_TIMEROBJ_H_

@@ -407,7 +407,7 @@ void CJS_App::ClearTimerCommon(CJS_Runtime* pRuntime,
     return;
   }
 
-  GlobalTimer::Cancel(pTimer->GetTimerID());
+  GlobalTimer::Cancel(pTimer->GetTimerID(), pTimer->GetTimerGeneration());
 }
 
 CJS_Result CJS_App::execMenuItem(CJS_Runtime* pRuntime,
@@ -427,7 +427,9 @@ void CJS_App::CancelProc(GlobalTimer* pTimer) {
   // Do this as a separate step, instead of using std::erase_if(), to avoid
   // `pTimer` dangling. It would get deleted before MatchesUniquePtr goes out of
   // scope.
-  timers_.erase(it);
+  if (it != timers_.end()) {
+    timers_.erase(it);
+  }
 }
 
 void CJS_App::RunJsScript(CJS_Runtime* pRuntime, const WideString& wsScript) {

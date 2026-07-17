@@ -19,6 +19,7 @@
 #include "fxjs/cjs_object.h"
 #include "fxjs/fx_date_helpers.h"
 #include "fxjs/fxv8.h"
+#include "fxjs/thread_safety.h"
 #include "v8/include/v8-context.h"
 #include "v8/include/v8-function.h"
 #include "v8/include/v8-isolate.h"
@@ -28,7 +29,7 @@ void JSDestructor(v8::Local<v8::Object> obj) {
 }
 
 double JS_DateParse(v8::Isolate* pIsolate, const WideString& str) {
-  v8::Isolate::Scope isolate_scope(pIsolate);
+  ScopedFXJSIsolateLocker isolate_locker(pIsolate);
   v8::HandleScope scope(pIsolate);
 
   v8::Local<v8::Context> context = pIsolate->GetCurrentContext();

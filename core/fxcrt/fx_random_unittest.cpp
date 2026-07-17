@@ -6,6 +6,8 @@
 
 #include <array>
 #include <set>
+#include <thread>
+#include <vector>
 
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -20,5 +22,35 @@ TEST(FXRandomTest, Fill3600times) {
   for (int i = 0; i < 3600; ++i) {
     FX_Random::Fill(current);
     EXPECT_TRUE(seen.insert(current).second);
+  }
+}
+
+TEST(FXRandomTest, FillConcurrent) {
+  constexpr int kThreadCount = 4;
+  constexpr int kIterations = 256;
+
+  std::vector<std::vector<std::array<uint32_t, 16>>> thread_results(
+      kThreadCount);
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+
+  for (int thread_index = 0; thread_index < kThreadCount; ++thread_index) {
+    threads.emplace_back([&thread_results, thread_index]() {
+      thread_results[thread_index].resize(kIterations);
+      for (auto& result : thread_results[thread_index]) {
+        FX_Random::Fill(result);
+      }
+    });
+  }
+
+  for (auto& thread : threads) {
+    thread.join();
+  }
+
+  std::set<std::array<uint32_t, 16>> seen;
+  for (const auto& results : thread_results) {
+    for (const auto& result : results) {
+      EXPECT_TRUE(seen.insert(result).second);
+    }
   }
 }

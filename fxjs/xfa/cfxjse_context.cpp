@@ -195,9 +195,14 @@ std::unique_ptr<CFXJSE_Context> CFXJSE_Context::Create(
 CFXJSE_Context::CFXJSE_Context(v8::Isolate* pIsolate, CXFA_ThisProxy* pProxy)
     : isolate_(pIsolate), this_proxy_(pProxy) {}
 
-CFXJSE_Context::~CFXJSE_Context() = default;
+CFXJSE_Context::~CFXJSE_Context() {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
+  classes_.clear();
+  context_.Reset();
+}
 
 v8::Local<v8::Object> CFXJSE_Context::GetGlobalObject() {
+  ScopedFXJSIsolateLocker isolate_locker(GetIsolate());
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::EscapableHandleScope handle_scope(GetIsolate());
   v8::Local<v8::Context> hContext =
@@ -242,13 +247,14 @@ CFXJSE_Context::ExecutionResult CFXJSE_Context::ExecuteScript(
       v8::Local<v8::Value> hValue;
       if (hScript->Run(hContext).ToLocal(&hValue)) {
         CHECK(!trycatch.HasCaught());
-        return ExecutionResult(true,
+        return ExecutionResult(true, GetIsolate(),
                                v8::Global<v8::Value>(GetIsolate(), hValue));
       }
     }
     return ExecutionResult(
-        false, v8::Global<v8::Value>(
-                   GetIsolate(), CreateReturnValue(GetIsolate(), &trycatch)));
+        false, GetIsolate(),
+        v8::Global<v8::Value>(GetIsolate(),
+                              CreateReturnValue(GetIsolate(), &trycatch)));
   }
 
   v8::Local<v8::String> hEval = fxv8::NewStringHelper(
@@ -264,7 +270,8 @@ CFXJSE_Context::ExecutionResult CFXJSE_Context::ExecuteScript(
     v8::Local<v8::Value> hValue;
     if (hWrapperFn->Call(hContext, hNewThis, 1, rgArgs).ToLocal(&hValue)) {
       DCHECK(!trycatch.HasCaught());
-      return ExecutionResult(true, v8::Global<v8::Value>(GetIsolate(), hValue));
+      return ExecutionResult(true, GetIsolate(),
+                             v8::Global<v8::Value>(GetIsolate(), hValue));
     }
   }
 
@@ -283,20 +290,49 @@ CFXJSE_Context::ExecutionResult CFXJSE_Context::ExecuteScript(
 #endif  // NDEBUG
 
   return ExecutionResult(
-      false, v8::Global<v8::Value>(GetIsolate(),
-                                   CreateReturnValue(GetIsolate(), &trycatch)));
+      false, GetIsolate(),
+      v8::Global<v8::Value>(GetIsolate(),
+                            CreateReturnValue(GetIsolate(), &trycatch)));
 }
 
 CFXJSE_Context::ExecutionResult::ExecutionResult() = default;
 
 CFXJSE_Context::ExecutionResult::ExecutionResult(bool sts,
+                                                 v8::Isolate* isolate_arg,
                                                  v8::Global<v8::Value> val)
-    : status(sts), value(std::move(val)) {}
+    : isolate(isolate_arg), status(sts), value(std::move(val)) {}
 
 CFXJSE_Context::ExecutionResult::ExecutionResult(
-    ExecutionResult&& that) noexcept = default;
+    ExecutionResult&& that) noexcept
+    : isolate(that.isolate), status(that.status), value(std::move(that.value)) {
+  that.isolate = nullptr;
+  that.status = false;
+}
 
 CFXJSE_Context::ExecutionResult& CFXJSE_Context::ExecutionResult::operator=(
-    ExecutionResult&& that) noexcept = default;
+    ExecutionResult&& that) noexcept {
+  if (this != &that) {
+    ResetValue();
+    isolate = that.isolate;
+    status = that.status;
+    value = std::move(that.value);
+    that.isolate = nullptr;
+    that.status = false;
+  }
+  return *this;
+}
 
-CFXJSE_Context::ExecutionResult::~ExecutionResult() = default;
+CFXJSE_Context::ExecutionResult::~ExecutionResult() {
+  ResetValue();
+}
+
+void CFXJSE_Context::ExecutionResult::ResetValue() {
+  if (isolate && !value.IsEmpty()) {
+    ScopedFXJSIsolateLocker isolate_locker(isolate.get());
+    value.Reset();
+  } else {
+    value.Reset();
+  }
+  isolate = nullptr;
+  status = false;
+}

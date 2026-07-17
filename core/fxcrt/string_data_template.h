@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <atomic>
 #include <string>
 
 #include "core/fxcrt/retain_ptr.h"
@@ -23,11 +24,27 @@ class StringDataTemplate {
   static RetainPtr<StringDataTemplate> Create(size_t nLen);
   static RetainPtr<StringDataTemplate> Create(pdfium::span<const CharType> str);
 
-  void Retain() { ++refs_; }
+  void Retain() {
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+    refs_.fetch_add(1, std::memory_order_relaxed);
+#else
+    ++refs_;
+#endif
+  }
   void Release();
 
   bool CanOperateInPlace(size_t nTotalLen) const {
-    return refs_ <= 1 && nTotalLen <= alloc_length_;
+    return ReferenceCount() <= 1 && nTotalLen <= alloc_length_;
+  }
+
+  bool HasOneRef() const { return ReferenceCount() == 1; }
+
+  intptr_t ReferenceCount() const {
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+    return refs_.load(std::memory_order_acquire);
+#else
+    return refs_;
+#endif
   }
 
   void CopyContents(const StringDataTemplate& other);
@@ -87,7 +104,11 @@ class StringDataTemplate {
   // Since the count increments with each new pointer, the largest value is
   // the number of pointers that can fit into the address space. The size of
   // the address space itself is a good upper bound on it.
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+  std::atomic<intptr_t> refs_ = 0;
+#else
   intptr_t refs_ = 0;
+#endif
 
   // These lengths are in terms of number of characters, not bytes, and do not
   // include the terminating NUL character, but the underlying buffer is sized
