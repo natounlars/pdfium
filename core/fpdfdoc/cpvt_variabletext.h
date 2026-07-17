@@ -67,6 +67,20 @@ class CPVT_VariableText {
     UnownedPtr<IPVT_FontMap> const font_map_;
   };
 
+  enum class TextDirection : int32_t {
+    kAuto = 0,
+    kLeftToRight = 1,
+    kRightToLeft = 2,
+  };
+
+  static constexpr TextDirection ToTextDirection(int32_t dir) {
+    if (dir < static_cast<int32_t>(TextDirection::kAuto) ||
+        dir > static_cast<int32_t>(TextDirection::kRightToLeft)) {
+      return TextDirection::kAuto;
+    }
+    return static_cast<TextDirection>(dir);
+  }
+
   enum class Alignment : int32_t {
     kLeft = 0,
     kCenter = 1,
@@ -100,6 +114,10 @@ class CPVT_VariableText {
   void SetFontSize(float fFontSize) { font_size_ = fFontSize; }
   void SetCharArray(int32_t nCharArray) { char_array_ = nCharArray; }
   void SetAutoFontSize(bool bAuto) { auto_font_size_ = bAuto; }
+  void SetTextDirection(TextDirection direction) {
+    text_direction_ = direction;
+  }
+  TextDirection GetTextDirection() const { return text_direction_; }
   void Initialize();
 
   bool IsValid() const { return initialized_; }
@@ -202,6 +220,7 @@ class CPVT_VariableText {
   bool multi_line_ = false;
   bool limit_width_ = false;
   bool auto_font_size_ = false;
+  TextDirection text_direction_ = TextDirection::kAuto;
   uint16_t sub_word_ = 0;
   int32_t limit_char_ = 0;
   int32_t char_array_ = 0;
