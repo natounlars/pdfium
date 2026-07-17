@@ -25,6 +25,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
+#include "core/fxcrt/scoped_legacy_embedder_callback.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -45,6 +46,8 @@ uint32_t g_sandbox_policy = 0xFFFFFFFF;
 UNSUPPORT_INFO* g_unsupport_info = nullptr;
 
 bool RaiseUnsupportedError(int nError) {
+  // Handlers predate cross-document concurrency and may reenter PDFium.
+  ScopedLegacyEmbedderCallback callback_gate;
   if (!g_unsupport_info) {
     return false;
   }
@@ -406,6 +409,7 @@ FPDF_BOOL IsPDFSandboxPolicyEnabled(FPDF_DWORD policy) {
 }
 
 void SetPDFUnsupportInfo(UNSUPPORT_INFO* unsp_info) {
+  ScopedLegacyEmbedderCallback callback_gate;
   g_unsupport_info = unsp_info;
 }
 

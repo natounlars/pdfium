@@ -242,6 +242,7 @@ class CPDFSDK_FormFillEnvironment final
   }
 
   IJS_Runtime* GetIJSRuntime();                   // Creates if not present.
+  IJS_Runtime* GetIJSRuntimeIfExists() const { return ijs_runtime_.get(); }
   CPDFSDK_InteractiveForm* GetInteractiveForm();  // Creates if not present.
 
  private:

@@ -26,3 +26,11 @@ TEST_F(FPDFRenderPatternEmbedderTest, ZeroTilingPatternStep509964646) {
   ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
   ASSERT_TRUE(bitmap);
 }
+
+TEST_F(FPDFRenderPatternEmbedderTest, RecursiveTilingPatternStopsAtLimit) {
+  ASSERT_TRUE(OpenDocument("recursive_tiling_pattern.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+  ASSERT_TRUE(bitmap);
+}

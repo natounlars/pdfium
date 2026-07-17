@@ -7,6 +7,8 @@
 #ifndef CORE_FPDFAPI_PARSER_CPDF_DOCUMENT_H_
 #define CORE_FPDFAPI_PARSER_CPDF_DOCUMENT_H_
 
+#include <stddef.h>
+
 #include <memory>
 #include <set>
 #include <utility>
@@ -21,6 +23,7 @@
 #include "core/fxcrt/unowned_ptr.h"
 
 class CPDF_ReadValidator;
+class CPDF_Font;
 class CPDF_StreamAcc;
 class IFX_SeekableReadStream;
 class JBig2_DocumentContext;
@@ -52,6 +55,8 @@ class CPDF_Document : public Observable,
     virtual ~PageDataIface();
 
     virtual void ClearStockFont() = 0;
+    virtual RetainPtr<CPDF_Font> FindStockFont(size_t index) = 0;
+    virtual void SetStockFont(size_t index, RetainPtr<CPDF_Font> font) = 0;
     virtual RetainPtr<CPDF_StreamAcc> GetFontFileStreamAcc(
         RetainPtr<const CPDF_Stream> font_stream) = 0;
     virtual void MaybePurgeFontFileStreamAcc(

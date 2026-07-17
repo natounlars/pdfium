@@ -68,6 +68,10 @@ class CFX_Font {
                               int face_index,
                               uint64_t object_tag);
 
+  // Uses an already-created face. The caller is responsible for ensuring that
+  // the face belongs to the current thread.
+  bool LoadFace(RetainPtr<CFX_Face> face, uint64_t object_tag);
+
   void LoadSubstFace(const ByteString& face_name,
                      bool bTrueType,
                      uint32_t flags,
@@ -129,6 +133,7 @@ class CFX_Font {
   std::unique_ptr<CFX_Path> LoadGlyphPathImpl(uint32_t glyph_index,
                                               int dest_width) const;
   int GetGlyphWidthImpl(uint32_t glyph_index, int dest_width, int weight) const;
+  RetainPtr<CFX_GlyphCache> GetOrCreateGlyphCache() const;
 
 #if defined(PDF_USE_SKIA)
   bool IsSubstFontBold() const;
@@ -140,7 +145,6 @@ class CFX_Font {
 #endif
 
  private:
-  RetainPtr<CFX_GlyphCache> GetOrCreateGlyphCache() const;
   void ClearGlyphCache();
 #if BUILDFLAG(IS_APPLE)
   void ReleasePlatformResource();

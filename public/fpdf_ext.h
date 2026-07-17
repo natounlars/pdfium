@@ -9,7 +9,7 @@
 
 #include <time.h>
 
-// NOLINTNEXTLINE(build/include)
+// NOLINTNEXTLINE(build/include_directory)
 #include "fpdfview.h"
 
 #ifdef __cplusplus
@@ -58,6 +58,10 @@ typedef struct _UNSUPPORT_INFO {
   //
   //   pThis - pointer to the interface structure.
   //   nType - the type of unsupported object. One of the |FPDF_UNSP_*| entries.
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+  // Calls to this handler and FPDF_SYSFONTINFO callbacks are serialized. See
+  // fpdfview.h for the restriction on reentering V8/XFA from this callback.
+#endif
   void (*FSDK_UnSupport_Handler)(struct _UNSUPPORT_INFO* pThis, int nType);
 } UNSUPPORT_INFO;
 

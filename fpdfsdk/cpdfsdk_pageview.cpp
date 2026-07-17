@@ -593,11 +593,8 @@ void CPDFSDK_PageView::LoadFXAnnots() {
 
   CPDF_Page* pPage = GetPDFPage();
   DCHECK(pPage);
-  bool bUpdateAP = CPDF_InteractiveForm::IsUpdateAPEnabled();
   // Disable the default AP construction.
-  CPDF_InteractiveForm::SetUpdateAP(false);
-  annot_list_ = std::make_unique<CPDF_AnnotList>(pPage);
-  CPDF_InteractiveForm::SetUpdateAP(bUpdateAP);
+  annot_list_ = std::make_unique<CPDF_AnnotList>(pPage, /*generate_ap=*/false);
 
   const size_t nCount = annot_list_->Count();
   for (size_t i = 0; i < nCount; ++i) {

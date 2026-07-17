@@ -155,6 +155,7 @@ pdfium_embeddertest_source_set("embeddertests") {
   deps = [
     ":fpdfsdk",
     "../constants",
+    "../core/fdrm",
     "../core/fpdfapi/font",
     "../core/fpdfapi/page",
     "../core/fpdfapi/parser",
@@ -165,6 +166,15 @@ pdfium_embeddertest_source_set("embeddertests") {
 
   if (pdf_use_skia) {
     deps += [ "//skia" ]
+  }
+  if (pdf_enable_xfa) {
+    deps += [ "../xfa/fgas/font" ]
+  }
+  if (pdf_enable_v8) {
+    deps += [
+      "../testing:test_environments",
+      "//v8",
+    ]
   }
 
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

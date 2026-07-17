@@ -6,6 +6,7 @@
 
 #include "core/fpdfapi/font/cpdf_fontglobals.h"
 
+#include <mutex>
 #include <utility>
 
 #include "core/fpdfapi/cmaps/CNS1/cmaps_cns1.h"
@@ -14,10 +15,7 @@
 #include "core/fpdfapi/cmaps/Korea1/cmaps_korea1.h"
 #include "core/fpdfapi/font/cpdf_cid2unicodemap.h"
 #include "core/fpdfapi/font/cpdf_cmap.h"
-#include "core/fpdfapi/font/cpdf_stockfontarray.h"
-#include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fxcrt/check.h"
-#include "core/fxcrt/containers/contains.h"
 
 namespace {
 
@@ -62,35 +60,6 @@ void CPDF_FontGlobals::LoadEmbeddedMaps() {
   LoadEmbeddedKorea1CMaps();
 }
 
-RetainPtr<CPDF_Font> CPDF_FontGlobals::Find(CPDF_Document* doc,
-                                            CFX_StandardFont::Index index) {
-  auto it = stock_map_.find(doc);
-  if (it == stock_map_.end() || !it->second) {
-    return nullptr;
-  }
-
-  return it->second->GetFont(index);
-}
-
-void CPDF_FontGlobals::Set(CPDF_Document* doc,
-                           CFX_StandardFont::Index index,
-                           RetainPtr<CPDF_Font> font) {
-  UnownedPtr<CPDF_Document> pKey(doc);
-  if (!pdfium::Contains(stock_map_, pKey)) {
-    stock_map_[pKey] = std::make_unique<CPDF_StockFontArray>();
-  }
-  stock_map_[pKey]->SetFont(index, std::move(font));
-}
-
-void CPDF_FontGlobals::Clear(CPDF_Document* doc) {
-  // Avoid constructing smart-pointer key as erase() doesn't invoke
-  // transparent lookup in the same way find() does.
-  auto it = stock_map_.find(doc);
-  if (it != stock_map_.end()) {
-    stock_map_.erase(it);
-  }
-}
-
 void CPDF_FontGlobals::LoadEmbeddedGB1CMaps() {
   SetEmbeddedCharset(CIDSet::kGB1, fxcmap::kGB1_cmaps);
   SetEmbeddedToUnicode(CIDSet::kGB1, fxcmap::kGB1CID2Unicode_5);
@@ -113,6 +82,7 @@ void CPDF_FontGlobals::LoadEmbeddedKorea1CMaps() {
 
 RetainPtr<const CPDF_CMap> CPDF_FontGlobals::GetPredefinedCMap(
     const ByteString& name) {
+  std::lock_guard<std::mutex> lock(mutex_);
   auto it = cmaps_.find(name);
   if (it != cmaps_.end()) {
     return it->second;
@@ -127,6 +97,7 @@ RetainPtr<const CPDF_CMap> CPDF_FontGlobals::GetPredefinedCMap(
 }
 
 CPDF_CID2UnicodeMap* CPDF_FontGlobals::GetCID2UnicodeMap(CIDSet charset) {
+  std::lock_guard<std::mutex> lock(mutex_);
   uint8_t idx = fxcrt::to_underlying(charset);
   if (!cid2unicode_maps_[idx]) {
     cid2unicode_maps_[idx] = std::make_unique<CPDF_CID2UnicodeMap>(charset);

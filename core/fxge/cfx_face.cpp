@@ -362,10 +362,10 @@ struct SkrifaFontHolder {
 RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
                                   RetainPtr<CFX_ReadOnlySpanStream> font_stream,
                                   uint32_t face_index) {
-  CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
+  RetainPtr<CFX_FTLibrary> ft_library = GetThreadLocalFTLibrary();
   pdfium::span<const uint8_t> data = font_stream->span();
   FT_FaceRec* face_rec = nullptr;
-  if (FT_New_Memory_Face(font_mgr->GetFTLibrary(), data.data(),
+  if (FT_New_Memory_Face(ft_library->Get(), data.data(),
                          pdfium::checked_cast<FT_Long>(data.size()),
                          pdfium::checked_cast<FT_Long>(face_index),
                          &face_rec) != 0) {
@@ -385,13 +385,23 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
 
   // Private ctor.
   RetainPtr<CFX_Face> result = pdfium::WrapRetain(
-      new CFX_Face(std::move(cache_entry), std::move(font_stream), face_rec,
-                   std::move(skrifa_font)));
+      new CFX_Face(std::move(cache_entry), std::move(font_stream),
+                   std::move(ft_library), face_rec, std::move(skrifa_font)));
 
 #if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
   result->GetOrCreateSkTypeface();
 #endif
   return result;
+}
+
+RetainPtr<CFX_GlyphCache> CFX_Face::GetOrCreateGlyphCache() {
+  if (glyph_cache_) {
+    return pdfium::WrapRetain(glyph_cache_.Get());
+  }
+  RetainPtr<CFX_GlyphCache> cache =
+      pdfium::MakeRetain<CFX_GlyphCache>(pdfium::WrapRetain(this));
+  glyph_cache_.Reset(cache.Get());
+  return cache;
 }
 
 bool CFX_Face::HasGlyphNames() const {
@@ -825,8 +835,7 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
       FT_Outline_Embolden(&glyph->outline, level);
     }
   }
-  CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
-  FT_Library_SetLcdFilter(font_mgr->GetFTLibrary(), FT_LCD_FILTER_DEFAULT);
+  FT_Library_SetLcdFilter(ft_library_->Get(), FT_LCD_FILTER_DEFAULT);
   error =
       FT_Render_Glyph(glyph, FtRenderModeFromFontAntiAliasingMode(anti_alias));
   if (error) {
@@ -1375,10 +1384,12 @@ bool CFX_Face::CanEmbed() {
 CFX_Face::CFX_Face(
     RetainPtr<Retainable> cache_entry,
     RetainPtr<CFX_ReadOnlySpanStream> font_stream,
+    RetainPtr<CFX_FTLibrary> ft_library,
     FT_FaceRec* rec,
     [[maybe_unused]] std::unique_ptr<SkrifaFontHolder> skrifa_font)
     : cache_entry_(std::move(cache_entry)),
       font_stream_(std::move(font_stream)),
+      ft_library_(std::move(ft_library)),
       rec_(rec)
 #if defined(PDF_ENABLE_FONTATIONS)
       ,
@@ -1406,7 +1417,7 @@ void CFX_Face::AdjustVariationParams(int glyph_index,
   DCHECK_GE(dest_width, 0);
 
   FT_FaceRec* rec = GetRec();
-  ScopedFXFTMMVar variation_desc(rec);
+  ScopedFXFTMMVar variation_desc(rec, ft_library_->Get());
   if (!variation_desc) {
     return;
   }

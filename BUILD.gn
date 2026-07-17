@@ -160,6 +160,10 @@ config("pdfium_public_config") {
     }
   }
 
+  if (pdf_enable_independent_document_threads) {
+    defines += [ "PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS" ]
+  }
+
   if (pdf_use_agg) {
     defines += [ "PDF_USE_AGG" ]
   }
@@ -445,6 +449,7 @@ group("pdfium_all") {
     ":pdfium_embeddertests",
     ":pdfium_unittests",
     "testing:pdfium_test",
+    "testing:pdfium_threading_perftest",
     "testing/fuzzers",
   ]
 

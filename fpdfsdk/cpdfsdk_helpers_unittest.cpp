@@ -5,13 +5,48 @@
 #include "fpdfsdk/cpdfsdk_helpers.h"
 
 #include <algorithm>
+#include <utility>
 
+#include "core/fpdfapi/page/test_with_page_module.h"
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
+#include "core/fpdfapi/parser/cpdf_test_document.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 using ::testing::ElementsAre;
 using ::testing::IsEmpty;
+
+namespace {
+
+int g_unsupported_callback_count = 0;
+
+void ReentrantUnsupportedHandler(UNSUPPORT_INFO* info, int type) {
+  EXPECT_EQ(FPDF_UNSP_DOC_PORTABLECOLLECTION, type);
+  ++g_unsupported_callback_count;
+  SetPDFUnsupportInfo(info);
+}
+
+}  // namespace
+
+class CPDFSDKHelpersCallbackTest : public TestWithPageModule {};
+
+TEST_F(CPDFSDKHelpersCallbackTest, UnsupportedHandlerAllowsSameThreadReentry) {
+  CPDF_TestDocument document;
+  auto root = pdfium::MakeRetain<CPDF_Dictionary>();
+  root->SetNewFor<CPDF_Dictionary>("Collection");
+  document.SetRoot(std::move(root));
+
+  UNSUPPORT_INFO info = {};
+  info.version = 1;
+  info.FSDK_UnSupport_Handler = ReentrantUnsupportedHandler;
+  g_unsupported_callback_count = 0;
+  SetPDFUnsupportInfo(&info);
+  ReportUnsupportedFeatures(&document);
+  SetPDFUnsupportInfo(nullptr);
+
+  EXPECT_EQ(1, g_unsupported_callback_count);
+}
 
 TEST(CPDFSDKHelpersTest, NulTerminateMaybeCopyAndReturnLength) {
   {

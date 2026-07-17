@@ -27,8 +27,10 @@
 #include "fpdfsdk/fpdfxfa/cpdfxfa_docenvironment.h"
 #include "fpdfsdk/fpdfxfa/cpdfxfa_page.h"
 #include "fxbarcode/BC_Library.h"
+#include "fxjs/cfxjs_engine.h"
 #include "fxjs/cjs_runtime.h"
 #include "fxjs/ijs_runtime.h"
+#include "fxjs/thread_safety.h"
 #include "public/fpdf_formfill.h"
 #include "v8/include/cppgc/allocation.h"
 #include "xfa/fgas/font/cfgas_gemodule.h"
@@ -144,14 +146,15 @@ void CPDFXFA_Context::SetFormFillEnv(
 }
 
 bool CPDFXFA_Context::LoadXFADoc() {
-  load_status_ = LoadStatus::kLoading;
-  xfa_page_list_.clear();
-
   CJS_Runtime* actual_runtime = GetCJSRuntime();  // Null if a stub.
   if (!actual_runtime) {
     FXSYS_SetLastError(FPDF_ERR_XFALOAD);
     return false;
   }
+
+  load_status_ = LoadStatus::kLoading;
+  xfa_page_list_.clear();
+  ScopedFXJSIsolateLocker isolate_locker(actual_runtime->GetIsolate());
 
   auto stream = CreateXFAMultiStream(pdfdoc_);
   if (!stream) {
@@ -329,7 +332,24 @@ CJS_Runtime* CPDFXFA_Context::GetCJSRuntime() const {
     return nullptr;
   }
 
-  return form_fill_env_->GetIJSRuntime()->AsCJSRuntime();
+  IJS_Runtime* runtime = form_fill_env_->GetIJSRuntimeIfExists();
+  if (!runtime) {
+    v8::Isolate* isolate = FXJS_GetConfiguredIsolate();
+    IPDF_JSPLATFORM* platform = form_fill_env_->GetJSPlatform();
+    if (!isolate && platform && platform->version == 2) {
+      isolate = static_cast<v8::Isolate*>(platform->m_isolate);
+    }
+    if (!ScopedFXJSIsolateLocker::CanEnter(isolate)) {
+      return nullptr;
+    }
+    runtime = form_fill_env_->GetIJSRuntime();
+  }
+
+  CJS_Runtime* actual_runtime = runtime->AsCJSRuntime();
+  return actual_runtime &&
+                 ScopedFXJSIsolateLocker::CanEnter(actual_runtime->GetIsolate())
+             ? actual_runtime
+             : nullptr;
 }
 
 WideString CPDFXFA_Context::GetAppTitle() const {

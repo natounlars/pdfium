@@ -4,8 +4,10 @@
 
 #include <math.h>
 
+#include <atomic>
 #include <iterator>
 #include <limits>
+#include <thread>
 
 #include "build/build_config.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -138,6 +140,43 @@ TEST(fxcrt, FXSYSroundf) {
 
   // NaN should give zero.
   EXPECT_EQ(0, FXSYS_roundf(NAN));
+}
+
+TEST(fxcrt, FXSYSGetLastErrorIsThreadLocal) {
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::atomic<uint32_t> thread1_result = 0;
+  std::atomic<uint32_t> thread2_result = 0;
+
+  auto set_and_read_error = [&ready_threads, &start](uint32_t error) {
+    ready_threads.fetch_add(1, std::memory_order_release);
+    while (!start.load(std::memory_order_acquire)) {
+      std::this_thread::yield();
+    }
+
+    FXSYS_SetLastError(error);
+    return FXSYS_GetLastError();
+  };
+
+  std::thread thread1([&]() {
+    thread1_result.store(set_and_read_error(0x12345678),
+                         std::memory_order_release);
+  });
+  std::thread thread2([&]() {
+    thread2_result.store(set_and_read_error(0xa5a5a5a5),
+                         std::memory_order_release);
+  });
+
+  while (ready_threads.load(std::memory_order_acquire) != 2) {
+    std::this_thread::yield();
+  }
+  start.store(true, std::memory_order_release);
+
+  thread1.join();
+  thread2.join();
+
+  EXPECT_EQ(0x12345678u, thread1_result.load(std::memory_order_acquire));
+  EXPECT_EQ(0xa5a5a5a5u, thread2_result.load(std::memory_order_acquire));
 }
 
 TEST(fxcrt, FXSYSround) {

@@ -4,8 +4,9 @@
 
 #include "testing/test_fonts.h"
 
+#include <map>
 #include <memory>
-#include <set>
+#include <mutex>
 #include <utility>
 
 #include "core/fxge/cfx_fontmapper.h"
@@ -47,9 +48,12 @@ ByteString RenameFontForTesting(const ByteString& face) {
 // Intercepts font requests and renames font faces to those in test_fonts.
 class SystemFontInfoWrapper : public SystemFontInfoIface {
  public:
-  explicit SystemFontInfoWrapper(std::unique_ptr<SystemFontInfoIface> impl)
+  explicit SystemFontInfoWrapper(std::shared_ptr<SystemFontInfoIface> impl)
       : impl_(std::move(impl)) {}
-  ~SystemFontInfoWrapper() override { CHECK(active_fonts_.empty()); }
+  ~SystemFontInfoWrapper() override {
+    std::lock_guard<std::mutex> lock(mutex_);
+    CHECK(active_fonts_.empty());
+  }
 
   void EnumFontList(CFX_FontMapper* pMapper) override {
     impl_->EnumFontList(pMapper);
@@ -62,14 +66,13 @@ class SystemFontInfoWrapper : public SystemFontInfoIface {
                 const ByteString& face) override {
     void* font = impl_->MapFont(mapper, weight, bItalic, charset, pitch_family,
                                 RenameFontForTesting(face));
-    if (font) {
-      bool inserted = active_fonts_.insert(font).second;
-      CHECK(inserted);
-    }
+    RegisterFont(font);
     return font;
   }
   void* GetFont(const ByteString& face) override {
-    return impl_->GetFont(RenameFontForTesting(face));
+    void* font = impl_->GetFont(RenameFontForTesting(face));
+    RegisterFont(font);
+    return font;
   }
   size_t GetFontData(void* hFont,
                      uint32_t table,
@@ -84,13 +87,31 @@ class SystemFontInfoWrapper : public SystemFontInfoIface {
     return impl_->GetFontCharset(hFont, charset);
   }
   void DeleteFont(void* hFont) override {
-    CHECK(active_fonts_.erase(hFont));
+    UnregisterFont(hFont);
     impl_->DeleteFont(hFont);
   }
 
  private:
-  std::unique_ptr<SystemFontInfoIface> impl_;
-  std::set<void*> active_fonts_;
+  void RegisterFont(void* font) {
+    if (!font) {
+      return;
+    }
+    std::lock_guard<std::mutex> lock(mutex_);
+    ++active_fonts_[font];
+  }
+
+  void UnregisterFont(void* font) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    auto it = active_fonts_.find(font);
+    CHECK(it != active_fonts_.end());
+    if (--it->second == 0) {
+      active_fonts_.erase(it);
+    }
+  }
+
+  std::shared_ptr<SystemFontInfoIface> impl_;
+  std::mutex mutex_;
+  std::map<void*, size_t> active_fonts_;
 };
 
 }  // namespace

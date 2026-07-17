@@ -13,6 +13,7 @@ class CFX_V8ArrayBufferAllocator;
 
 namespace v8 {
 class Isolate;
+class Locker;
 }  // namespace v8
 
 class FXV8UnitTest : public ::testing::Test {
@@ -31,6 +32,7 @@ class FXV8UnitTest : public ::testing::Test {
  protected:
   std::unique_ptr<CFX_V8ArrayBufferAllocator> array_buffer_allocator_;
   std::unique_ptr<v8::Isolate, V8IsolateDeleter> isolate_;
+  std::unique_ptr<v8::Locker> locker_;
 };
 
 #endif  // TESTING_FXV8_UNITTEST_H_

@@ -20,7 +20,7 @@ class CXFA_FMToJavaScriptDepth {
   // cxfa_fmparser.cpp.
   const unsigned long kMaxDepth = 5000;
 
-  static unsigned long depth_;
+  static thread_local unsigned long depth_;
 };
 
 #endif  // XFA_FXFA_FORMCALC_CXFA_FMTOJAVASCRIPTDEPTH_H_

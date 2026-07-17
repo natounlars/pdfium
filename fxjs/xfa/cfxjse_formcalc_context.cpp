@@ -32,6 +32,7 @@
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/widetext_buffer.h"
 #include "fxjs/fxv8.h"
+#include "fxjs/thread_safety.h"
 #include "fxjs/xfa/cfxjse_class.h"
 #include "fxjs/xfa/cfxjse_context.h"
 #include "fxjs/xfa/cfxjse_engine.h"
@@ -544,7 +545,7 @@ void GetLocalTimeZone(int32_t* pHour, int32_t* pMin, int32_t* pSec) {
   time_t now;
   FXSYS_time(&now);
 
-  struct tm* pGmt = gmtime(&now);
+  struct tm* pGmt = FXSYS_gmtime(&now);
   struct tm* pLocal = FXSYS_localtime(&now);
   *pHour = pLocal->tm_hour - pGmt->tm_hour;
   *pMin = pLocal->tm_min - pGmt->tm_min;
@@ -1664,7 +1665,7 @@ void CFXJSE_FormCalcContext::Date(
 
   time_t currentTime;
   FXSYS_time(&currentTime);
-  struct tm* pTmStruct = gmtime(&currentTime);
+  struct tm* pTmStruct = FXSYS_gmtime(&currentTime);
 
   info.GetReturnValue().Set(DateString2Num(
       ByteString::Format("%d%02d%02d", pTmStruct->tm_year + 1900,
@@ -2155,7 +2156,7 @@ void CFXJSE_FormCalcContext::Time(
 
   time_t now;
   FXSYS_time(&now);
-  struct tm* pGmt = gmtime(&now);
+  struct tm* pGmt = FXSYS_gmtime(&now);
   info.GetReturnValue().Set(
       (pGmt->tm_hour * 3600 + pGmt->tm_min * 60 + pGmt->tm_sec) * 1000);
 }
@@ -5123,7 +5124,10 @@ CFXJSE_FormCalcContext::CFXJSE_FormCalcContext(v8::Isolate* pIsolate,
                                  ->GetTemplate(isolate_)));
 }
 
-CFXJSE_FormCalcContext::~CFXJSE_FormCalcContext() = default;
+CFXJSE_FormCalcContext::~CFXJSE_FormCalcContext() {
+  ScopedFXJSIsolateLocker isolate_locker(isolate_.get());
+  value_.Reset();
+}
 
 CFXJSE_FormCalcContext* CFXJSE_FormCalcContext::AsFormCalcContext() {
   return this;

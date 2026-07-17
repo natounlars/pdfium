@@ -9,6 +9,7 @@
 #include <stddef.h>
 
 #include <memory>
+#include <optional>
 #include <utility>
 
 #include "core/fxcrt/compiler_specific.h"
@@ -155,26 +156,32 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_AddInstalledFont(void* mapper,
 
 FPDF_EXPORT void FPDF_CALLCONV
 FPDF_SetSystemFontInfo(FPDF_SYSFONTINFO* font_infoExt) {
+  ScopedLegacyEmbedderCallback callback_gate;
   auto* mapper = CFX_GEModule::Get()->GetFontMgr()->GetBuiltinMapper();
+  if (!mapper->AcceptsSystemFontInfoConfiguration()) {
+    return;
+  }
+
+  std::optional<uint64_t> generation;
   if (!font_infoExt) {
-    std::unique_ptr<SystemFontInfoIface> info = mapper->TakeSystemFontInfo();
-    // Delete `info` when it goes out of scope here.
-    return;
+    generation = mapper->ClearSystemFontInfo();
+  } else {
+    if (font_infoExt->version != 1 && font_infoExt->version != 2) {
+      return;
+    }
+    generation = mapper->SetSystemFontInfo(
+        std::make_unique<CFX_ExternalFontInfo>(font_infoExt),
+        /*skip_font_enumeration=*/font_infoExt->version == 2);
   }
 
-  if (font_infoExt->version != 1 && font_infoExt->version != 2) {
+  if (!generation.has_value()) {
     return;
   }
-
-  mapper->SetSystemFontInfo(
-      std::make_unique<CFX_ExternalFontInfo>(font_infoExt));
-
-  // Version 1: Enable font enumeration via `EnumFonts()`.
-  // Version 2: Skip font enumeration, use per-request matching via `MapFont()`.
-  mapper->SetSkipFontEnumeration(font_infoExt->version == 2);
 
 #ifdef PDF_ENABLE_XFA
-  CFGAS_GEModule::Get()->GetFontMgr()->EnumFonts();
+  if (mapper->GetSystemFontInfoGeneration() == generation.value()) {
+    CFGAS_GEModule::Get()->GetFontMgr()->EnumFonts();
+  }
 #endif
 }
 

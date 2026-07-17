@@ -10,14 +10,18 @@
 #include <memory>
 
 #include "constants/annotation_common.h"
+#include "constants/catalog.h"
+#include "constants/form_fields.h"
 #include "core/fpdfapi/page/cpdf_page.h"
 #include "core/fpdfapi/page/test_with_page_module.h"
 #include "core/fpdfapi/parser/cpdf_array.h"
+#include "core/fpdfapi/parser/cpdf_boolean.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_name.h"
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/parser/cpdf_test_document.h"
 #include "core/fpdfdoc/cpdf_annot.h"
+#include "core/fpdfdoc/cpdf_interactiveform.h"
 #include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -50,6 +54,25 @@ class CPDFAnnotListTest : public TestWithPageModule {
         page_->GetOrCreateAnnotsArray()->AppendNew<CPDF_Dictionary>();
     annotation->SetNewFor<CPDF_Name>(pdfium::annotation::kSubtype, "Text");
     annotation->SetNewFor<CPDF_String>(pdfium::annotation::kContents, contents);
+  }
+
+  RetainPtr<CPDF_Dictionary> AddTextWidgetAnnotation() {
+    RetainPtr<CPDF_Dictionary> annotation =
+        page_->GetOrCreateAnnotsArray()->AppendNew<CPDF_Dictionary>();
+    annotation->SetNewFor<CPDF_Name>(pdfium::annotation::kSubtype, "Widget");
+    annotation->SetNewFor<CPDF_Name>(pdfium::form_fields::kFT,
+                                     pdfium::form_fields::kTx);
+    annotation->SetNewFor<CPDF_String>(pdfium::form_fields::kV, "value");
+    annotation->SetRectFor(pdfium::annotation::kRect,
+                           CFX_FloatRect(0, 0, 100, 20));
+    return annotation;
+  }
+
+  RetainPtr<CPDF_Dictionary> InitNeedAppearancesAcroForm() {
+    RetainPtr<CPDF_Dictionary> acroform =
+        CPDF_InteractiveForm::InitAcroFormDict(document_.get());
+    acroform->SetNewFor<CPDF_Boolean>("NeedAppearances", true);
+    return acroform;
   }
 
   std::unique_ptr<CPDF_TestDocument> document_;
@@ -123,4 +146,24 @@ TEST_F(CPDFAnnotListTest, CreatePopupAnnotFromEmptyUnicodedWithEscape) {
   CPDF_AnnotList list(page_);
 
   EXPECT_EQ(1u, list.Count());
+}
+
+TEST_F(CPDFAnnotListTest, GeneratesAPForNeedAppearancesWidgetByDefault) {
+  InitNeedAppearancesAcroForm();
+  RetainPtr<CPDF_Dictionary> annotation = AddTextWidgetAnnotation();
+  ASSERT_FALSE(annotation->GetDictFor(pdfium::annotation::kAP));
+
+  CPDF_AnnotList list(page_);
+
+  EXPECT_TRUE(annotation->GetDictFor(pdfium::annotation::kAP));
+}
+
+TEST_F(CPDFAnnotListTest, SuppressesAPForNeedAppearancesWidgetWhenRequested) {
+  InitNeedAppearancesAcroForm();
+  RetainPtr<CPDF_Dictionary> annotation = AddTextWidgetAnnotation();
+  ASSERT_FALSE(annotation->GetDictFor(pdfium::annotation::kAP));
+
+  CPDF_AnnotList list(page_, /*generate_ap=*/false);
+
+  EXPECT_FALSE(annotation->GetDictFor(pdfium::annotation::kAP));
 }

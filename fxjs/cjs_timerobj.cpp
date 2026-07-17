@@ -29,4 +29,5 @@ CJS_TimerObj::~CJS_TimerObj() = default;
 
 void CJS_TimerObj::SetTimer(GlobalTimer* pTimer) {
   timer_id_ = pTimer->GetTimerID();
+  timer_generation_ = pTimer->GetTimerGeneration();
 }

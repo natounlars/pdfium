@@ -5,19 +5,31 @@
 #include <math.h>
 
 #include <algorithm>
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <future>
 #include <limits>
 #include <memory>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <utility>
 #include <vector>
 
 #include "build/build_config.h"
+#include "core/fdrm/fx_crypt.h"
 #include "core/fpdfapi/parser/cpdf_document.h"
+#include "core/fxcrt/compiler_specific.h"
+#include "core/fxcrt/span.h"
+#include "core/fxge/cfx_face.h"
 #include "core/fxge/cfx_gemodule.h"
+#include "core/fxge/cfx_standardfont.h"
+#include "core/fxge/cfx_threadfontcontext.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/fpdf_view_c_api_test.h"
 #include "public/cpp/fpdf_scopers.h"
+#include "public/fpdf_formfill.h"
 #include "public/fpdfview.h"
 #include "testing/embedder_test.h"
 #include "testing/embedder_test_constants.h"
@@ -27,6 +39,9 @@
 #include "testing/utils/file_util.h"
 #include "testing/utils/hash.h"
 #include "testing/utils/path_service.h"
+#if defined(PDF_ENABLE_V8)
+#include "testing/v8_test_environment.h"
+#endif
 
 #if defined(PDF_USE_SKIA)
 #include "third_party/skia/include/core/SkCanvas.h"           // nogncheck
@@ -108,6 +123,203 @@ class MockDownloadHints final : public FX_DOWNLOADHINTS {
   ~MockDownloadHints() = default;
 };
 
+#if defined(PDF_ENABLE_XFA) && defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+struct StandaloneXFAFormFillInfo {
+  FPDF_FORMFILLINFO form_info = {};
+  IPDF_JSPLATFORM js_platform = {};
+  FPDF_DOCUMENT document = nullptr;
+  FPDF_PAGE current_page = nullptr;
+};
+
+int XFAAlertStub(IPDF_JSPLATFORM* platform,
+                 FPDF_WIDESTRING message,
+                 FPDF_WIDESTRING title,
+                 int type,
+                 int icon) {
+  return JSPLATFORM_ALERT_RETURN_OK;
+}
+
+FPDF_PAGE XFAGetPageStub(FPDF_FORMFILLINFO* info,
+                         FPDF_DOCUMENT document,
+                         int page_index) {
+  auto* state = reinterpret_cast<StandaloneXFAFormFillInfo*>(info);
+  return state->document == document && page_index == 0 ? state->current_page
+                                                        : nullptr;
+}
+
+FPDF_SYSTEMTIME XFAGetLocalTimeStub(FPDF_FORMFILLINFO* info) {
+  return {122, 11, 6, 28, 12, 59, 59, 500};
+}
+
+int XFAGetCurrentPageIndexStub(FPDF_FORMFILLINFO* info,
+                               FPDF_DOCUMENT document) {
+  return 0;
+}
+
+void XFAGetPageViewRectStub(FPDF_FORMFILLINFO* info,
+                            FPDF_PAGE page,
+                            double* left,
+                            double* top,
+                            double* right,
+                            double* bottom) {
+  *left = 0.0;
+  *top = 0.0;
+  *right = 512.0;
+  *bottom = 512.0;
+}
+
+FPDF_BOOL XFAPopupMenuStub(FPDF_FORMFILLINFO* info,
+                           FPDF_PAGE page,
+                           FPDF_WIDGET widget,
+                           int menu_flag,
+                           float x,
+                           float y) {
+  return true;
+}
+
+int XFAStringCallbackStub(FPDF_FORMFILLINFO* info, void* buffer, int length) {
+  return 0;
+}
+
+std::string HashBitmapPixels(FPDF_BITMAP bitmap) {
+  const int stride = FPDFBitmap_GetStride(bitmap);
+  const int usable_bytes_per_row =
+      EmbedderTest::BytesPerPixelForFormat(FPDFBitmap_GetFormat(bitmap)) *
+      FPDFBitmap_GetWidth(bitmap);
+  const int height = FPDFBitmap_GetHeight(bitmap);
+  auto span = UNSAFE_TODO(
+      pdfium::span(static_cast<uint8_t*>(FPDFBitmap_GetBuffer(bitmap)),
+                   static_cast<size_t>(stride) * height));
+
+  CryptMd5Context context = CryptMd5Start();
+  for (int i = 0; i < height; ++i) {
+    CryptMd5Update(&context,
+                   span.subspan(static_cast<size_t>(i * stride),
+                                static_cast<size_t>(usable_bytes_per_row)));
+  }
+  uint8_t digest[16];
+  CryptMd5Finish(&context, digest);
+  return CryptToBase16(digest);
+}
+
+std::string RenderXFADocumentFirstPageChecksum(const std::string& file_path) {
+  ScopedFPDFDocument doc(FPDF_LoadDocument(file_path.c_str(), nullptr));
+  if (!doc || FPDF_GetFormType(doc.get()) != FORMTYPE_XFA_FULL) {
+    return std::string();
+  }
+
+  StandaloneXFAFormFillInfo state;
+  state.document = doc.get();
+  state.js_platform.version = 3;
+  state.js_platform.app_alert = XFAAlertStub;
+  state.form_info.version = 2;
+  state.form_info.FFI_GetPage = XFAGetPageStub;
+  state.form_info.FFI_GetLocalTime = XFAGetLocalTimeStub;
+  state.form_info.FFI_GetCurrentPageIndex = XFAGetCurrentPageIndexStub;
+  state.form_info.FFI_GetPageViewRect = XFAGetPageViewRectStub;
+  state.form_info.FFI_PopupMenu = XFAPopupMenuStub;
+  state.form_info.FFI_GetPlatform = XFAStringCallbackStub;
+  state.form_info.FFI_GetLanguage = XFAStringCallbackStub;
+  state.form_info.m_pJsPlatform = &state.js_platform;
+
+  ScopedFPDFFormHandle form_handle(
+      FPDFDOC_InitFormFillEnvironment(doc.get(), &state.form_info));
+  if (!form_handle || !FPDF_LoadXFA(doc.get())) {
+    return std::string();
+  }
+
+  FPDF_SetFormFieldHighlightColor(form_handle.get(), FPDF_FORMFIELD_UNKNOWN,
+                                  0xFFE4DD);
+  FPDF_SetFormFieldHighlightAlpha(form_handle.get(), 100);
+  FORM_DoDocumentJSAction(form_handle.get());
+  FORM_DoDocumentOpenAction(form_handle.get());
+
+  ScopedFPDFPage page(FPDF_LoadPage(doc.get(), 0));
+  if (!page) {
+    FORM_DoDocumentAAction(form_handle.get(), FPDFDOC_AACTION_WC);
+    return std::string();
+  }
+
+  state.current_page = page.get();
+  FORM_OnAfterLoadPage(page.get(), form_handle.get());
+  FORM_DoPageAAction(page.get(), form_handle.get(), FPDFPAGE_AACTION_OPEN);
+
+  const int width = static_cast<int>(FPDF_GetPageWidthF(page.get()));
+  const int height = static_cast<int>(FPDF_GetPageHeightF(page.get()));
+  ScopedFPDFBitmap bitmap(FPDFBitmap_Create(width, height, /*alpha=*/0));
+  if (!bitmap ||
+      !FPDFBitmap_FillRect(bitmap.get(), 0, 0, width, height, 0xFFFFFFFF)) {
+    FORM_DoPageAAction(page.get(), form_handle.get(), FPDFPAGE_AACTION_CLOSE);
+    FORM_OnBeforeClosePage(page.get(), form_handle.get());
+    state.current_page = nullptr;
+    FORM_DoDocumentAAction(form_handle.get(), FPDFDOC_AACTION_WC);
+    return std::string();
+  }
+
+  FPDF_RenderPageBitmap(bitmap.get(), page.get(), /*start_x=*/0,
+                        /*start_y=*/0, width, height, /*rotate=*/0,
+                        /*flags=*/0);
+  FPDF_FFLDraw(form_handle.get(), bitmap.get(), page.get(), /*start_x=*/0,
+               /*start_y=*/0, width, height, /*rotate=*/0, /*flags=*/0);
+  std::string checksum = HashBitmapPixels(bitmap.get());
+
+  FORM_DoPageAAction(page.get(), form_handle.get(), FPDFPAGE_AACTION_CLOSE);
+  FORM_OnBeforeClosePage(page.get(), form_handle.get());
+  state.current_page = nullptr;
+  FORM_DoDocumentAAction(form_handle.get(), FPDFDOC_AACTION_WC);
+  return checksum;
+}
+
+struct LegacyV2FormFillInfo {
+  IPDF_JSPLATFORM js_platform = {};
+  FPDF_FORMFILLINFO form_info = {};
+  int alert_count = 0;
+};
+
+int LegacyV2AlertStub(IPDF_JSPLATFORM* platform,
+                      FPDF_WIDESTRING message,
+                      FPDF_WIDESTRING title,
+                      int type,
+                      int icon) {
+  auto* state = reinterpret_cast<LegacyV2FormFillInfo*>(platform);
+  ++state->alert_count;
+  return JSPLATFORM_ALERT_RETURN_OK;
+}
+
+bool RunJavaScriptWithLegacyV2Platform(const std::string& file_path,
+                                       v8::Isolate* isolate,
+                                       std::atomic<int>* ready_threads,
+                                       std::promise<void>* all_threads_ready,
+                                       std::shared_future<void> start) {
+  ScopedFPDFDocument doc(FPDF_LoadDocument(file_path.c_str(), nullptr));
+  if (!doc) {
+    return false;
+  }
+
+  LegacyV2FormFillInfo state;
+  state.js_platform.version = 2;
+  state.js_platform.m_isolate = isolate;
+  state.js_platform.m_v8EmbedderSlot = 0;
+  state.js_platform.app_alert = LegacyV2AlertStub;
+  state.form_info.version = 2;
+  state.form_info.xfa_disabled = true;
+  state.form_info.m_pJsPlatform = &state.js_platform;
+
+  ScopedFPDFFormHandle form_handle(
+      FPDFDOC_InitFormFillEnvironment(doc.get(), &state.form_info));
+  if (!form_handle) {
+    return false;
+  }
+
+  if (ready_threads->fetch_add(1, std::memory_order_acq_rel) + 1 == 2) {
+    all_threads_ready->set_value();
+  }
+  start.wait();
+  FORM_DoDocumentJSAction(form_handle.get());
+  return state.alert_count > 0;
+}
+#endif  // PDF_ENABLE_XFA && PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS
+
 #if defined(PDF_USE_SKIA)
 ScopedFPDFBitmap SkImageToPdfiumBitmap(const SkImage& image) {
   ScopedFPDFBitmap bitmap(
@@ -158,6 +370,38 @@ TEST(fpdf, CApiTest) {
 
 class FPDFViewEmbedderTest : public EmbedderTest {
  protected:
+  static std::string RenderFirstPageChecksumFromPath(
+      const std::string& file_path) {
+    ScopedFPDFDocument doc(FPDF_LoadDocument(file_path.c_str(), nullptr));
+    if (!doc) {
+      return std::string();
+    }
+
+    int version = 0;
+    if (!FPDF_GetFileVersion(doc.get(), &version) ||
+        FPDF_GetPageCount(doc.get()) != 1) {
+      return std::string();
+    }
+
+    ScopedFPDFPage page(FPDF_LoadPage(doc.get(), 0));
+    if (!page) {
+      return std::string();
+    }
+
+    const int width = static_cast<int>(ceil(FPDF_GetPageWidthF(page.get())));
+    const int height = static_cast<int>(ceil(FPDF_GetPageHeightF(page.get())));
+    ScopedFPDFBitmap bitmap(FPDFBitmap_Create(width, height, /*alpha=*/0));
+    if (!bitmap) {
+      return std::string();
+    }
+
+    FPDFBitmap_FillRect(bitmap.get(), 0, 0, width, height, 0xFFFFFFFF);
+    FPDF_RenderPageBitmap(bitmap.get(), page.get(), /*start_x=*/0,
+                          /*start_y=*/0, width, height, /*rotate=*/0,
+                          /*flags=*/0);
+    return HashBitmap(bitmap.get());
+  }
+
   void TestRenderPageBitmapWithMatrix(FPDF_PAGE page,
                                       int bitmap_width,
                                       int bitmap_height,
@@ -486,6 +730,22 @@ TEST_F(FPDFViewEmbedderTest, MultipleInitDestroy) {
   EmbedderTestEnvironment::GetInstance()->SetUp();
 }
 
+TEST_F(FPDFViewEmbedderTest, CloseDocumentPreservesThreadFontCache) {
+  CFX_ThreadFontContext::ResetForCurrentThread();
+  RetainPtr<CFX_Face> face_before =
+      CFX_ThreadFontContext::Get().GetOrCreateStandardFace(
+          CFX_StandardFont::kHelvetica);
+  ASSERT_TRUE(face_before);
+
+  ASSERT_TRUE(OpenDocument("about_blank.pdf"));
+  CloseDocument();
+
+  RetainPtr<CFX_Face> face_after =
+      CFX_ThreadFontContext::Get().GetOrCreateStandardFace(
+          CFX_StandardFont::kHelvetica);
+  EXPECT_EQ(face_before, face_after);
+}
+
 TEST_F(FPDFViewEmbedderTest, RepeatedInitDestroy) {
   for (int i = 0; i < 4400; ++i) {
     if (!OpenDocument("about_blank.pdf")) {
@@ -501,6 +761,134 @@ TEST_F(FPDFViewEmbedderTest, RepeatedInitDestroy) {
   EmbedderTestEnvironment::GetInstance()->TearDown();
   EmbedderTestEnvironment::GetInstance()->SetUp();
 }
+
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+TEST_F(FPDFViewEmbedderTest, ConcurrentLoadRenderDifferentDocuments) {
+  static constexpr int kThreadCount = 4;
+
+  const std::string file_path = PathService::GetTestFilePath("hello_world.pdf");
+  ASSERT_FALSE(file_path.empty());
+  const std::string expected_checksum =
+      RenderFirstPageChecksumFromPath(file_path);
+  ASSERT_FALSE(expected_checksum.empty());
+
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::vector<std::string> checksums(kThreadCount);
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+
+  for (int i = 0; i < kThreadCount; ++i) {
+    threads.emplace_back(
+        [this, &file_path, &ready_threads, &start, &checksums, i]() {
+          ++ready_threads;
+          while (!start.load(std::memory_order_acquire)) {
+          }
+
+          checksums[i] = this->RenderFirstPageChecksumFromPath(file_path);
+        });
+  }
+
+  while (ready_threads.load(std::memory_order_acquire) != kThreadCount) {
+  }
+  start.store(true, std::memory_order_release);
+
+  for (std::thread& thread : threads) {
+    thread.join();
+  }
+
+  for (const std::string& checksum : checksums) {
+    EXPECT_EQ(expected_checksum, checksum);
+  }
+}
+
+#if defined(PDF_ENABLE_XFA)
+TEST_F(FPDFViewEmbedderTest, ConcurrentLoadRenderDifferentXFADocuments) {
+  static constexpr int kThreadCount = 4;
+  const std::string xfa_filename = "simple_xfa.pdf";
+
+  const std::string file_path = PathService::GetTestFilePath(xfa_filename);
+  ASSERT_FALSE(file_path.empty());
+
+  const std::string expected_checksum =
+      RenderXFADocumentFirstPageChecksum(file_path);
+  ASSERT_FALSE(expected_checksum.empty());
+
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::vector<std::string> checksums(kThreadCount);
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+
+  for (int i = 0; i < kThreadCount; ++i) {
+    threads.emplace_back([&ready_threads, &start, &checksums, &file_path, i]() {
+      ++ready_threads;
+      while (!start.load(std::memory_order_acquire)) {
+      }
+
+      checksums[i] = RenderXFADocumentFirstPageChecksum(file_path);
+    });
+  }
+
+  while (ready_threads.load(std::memory_order_acquire) != kThreadCount) {
+  }
+  start.store(true, std::memory_order_release);
+
+  for (std::thread& thread : threads) {
+    thread.join();
+  }
+
+  for (const std::string& checksum : checksums) {
+    EXPECT_EQ(expected_checksum, checksum);
+  }
+}
+
+TEST_F(FPDFViewEmbedderTest,
+       ConcurrentLegacyV2PlatformsPublishConfiguredIsolate) {
+  const std::string file_path = PathService::GetTestFilePath("js.pdf");
+  ASSERT_FALSE(file_path.empty());
+
+  EmbedderTestEnvironment* const environment =
+      EmbedderTestEnvironment::GetInstance();
+  environment->TearDown();
+  const FPDF_LIBRARY_CONFIG config = {
+      .version = 1,
+      .m_pUserFontPaths = nullptr,
+  };
+  FPDF_InitLibraryWithConfig(&config);
+
+  static constexpr int kThreadCount = 2;
+  std::atomic<int> ready_threads = 0;
+  std::promise<void> all_threads_ready;
+  std::future<void> all_threads_ready_future = all_threads_ready.get_future();
+  std::promise<void> start;
+  std::shared_future<void> start_future = start.get_future().share();
+  std::array<bool, kThreadCount> loaded = {};
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+  for (int i = 0; i < kThreadCount; ++i) {
+    threads.emplace_back([&, i] {
+      loaded[i] = RunJavaScriptWithLegacyV2Platform(
+          file_path, V8TestEnvironment::GetInstance()->isolate(),
+          &ready_threads, &all_threads_ready, start_future);
+    });
+  }
+
+  EXPECT_EQ(std::future_status::ready,
+            all_threads_ready_future.wait_for(std::chrono::seconds(1)));
+  start.set_value();
+  for (std::thread& thread : threads) {
+    thread.join();
+  }
+
+  FPDF_DestroyLibrary();
+  environment->SetUp();
+  for (bool result : loaded) {
+    EXPECT_TRUE(result);
+  }
+}
+#endif  // defined(PDF_ENABLE_XFA)
+#endif  // defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
 
 TEST_F(FPDFViewEmbedderTest, Document) {
   ASSERT_TRUE(OpenDocument("about_blank.pdf"));
@@ -1378,6 +1766,71 @@ class RecordUnsupportedErrorDelegate final : public EmbedderTest::Delegate {
   int type_ = -1;
 };
 
+class ConcurrentUnsupportedErrorDelegate final : public EmbedderTest::Delegate {
+ public:
+  ConcurrentUnsupportedErrorDelegate() = default;
+  ~ConcurrentUnsupportedErrorDelegate() override = default;
+
+  void UnsupportedHandler(int type) override {
+    if (type != FPDF_UNSP_DOC_PORTABLECOLLECTION) {
+      unexpected_type_ = true;
+    }
+
+    const int active = active_callbacks_.fetch_add(1) + 1;
+    int previous_max = max_active_callbacks_.load();
+    while (active > previous_max &&
+           !max_active_callbacks_.compare_exchange_weak(previous_max, active)) {
+    }
+
+    for (int i = 0; i < 1000; ++i) {
+      std::this_thread::yield();
+    }
+
+    --active_callbacks_;
+    ++callback_count_;
+  }
+
+  int callback_count() const { return callback_count_.load(); }
+  int max_active_callbacks() const { return max_active_callbacks_.load(); }
+  bool unexpected_type() const { return unexpected_type_.load(); }
+
+ private:
+  std::atomic<int> active_callbacks_ = 0;
+  std::atomic<int> max_active_callbacks_ = 0;
+  std::atomic<int> callback_count_ = 0;
+  std::atomic<bool> unexpected_type_ = false;
+};
+
+class ReentrantUnsupportedErrorDelegate final : public EmbedderTest::Delegate {
+ public:
+  explicit ReentrantUnsupportedErrorDelegate(const std::string& file_path)
+      : file_path_(file_path) {}
+  ~ReentrantUnsupportedErrorDelegate() override = default;
+
+  void UnsupportedHandler(int type) override {
+    if (type != FPDF_UNSP_DOC_PORTABLECOLLECTION) {
+      unexpected_type_ = true;
+    }
+    if (++callback_count_ != 1) {
+      return;
+    }
+
+    ScopedFPDFDocument nested_document(
+        FPDF_LoadDocument(file_path_.c_str(), ""));
+    nested_load_succeeded_ = !!nested_document;
+  }
+
+  int callback_count() const { return callback_count_; }
+  bool nested_load_succeeded() const { return nested_load_succeeded_; }
+  bool unexpected_type() const { return unexpected_type_; }
+
+ private:
+  const std::string file_path_;
+  int callback_count_ = 0;
+  bool nested_load_succeeded_ = false;
+  bool unexpected_type_ = false;
+};
+
 TEST_F(FPDFViewEmbedderTest, UnSupportedOperationsNotFound) {
   RecordUnsupportedErrorDelegate delegate;
   SetDelegate(&delegate);
@@ -1407,6 +1860,69 @@ TEST_F(FPDFViewEmbedderTest, UnSupportedOperationsLoadDocument) {
     EXPECT_EQ(FPDF_UNSP_DOC_PORTABLECOLLECTION, delegate.type_);
   }
   SetDelegate(nullptr);
+}
+
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+TEST_F(FPDFViewEmbedderTest, UnsupportedHandlerIsSerializedAcrossDocuments) {
+  static constexpr int kThreadCount = 4;
+  static constexpr int kLoadsPerThread = 4;
+
+  const std::string file_path =
+      PathService::GetTestFilePath("unsupported_feature.pdf");
+  ASSERT_FALSE(file_path.empty());
+
+  ConcurrentUnsupportedErrorDelegate delegate;
+  SetDelegate(&delegate);
+
+  std::atomic<int> ready_threads = 0;
+  std::atomic<bool> start = false;
+  std::atomic<bool> load_failed = false;
+  std::vector<std::thread> threads;
+  threads.reserve(kThreadCount);
+  for (int i = 0; i < kThreadCount; ++i) {
+    threads.emplace_back([&]() {
+      ++ready_threads;
+      while (!start.load(std::memory_order_acquire)) {
+      }
+
+      for (int j = 0; j < kLoadsPerThread; ++j) {
+        ScopedFPDFDocument document(FPDF_LoadDocument(file_path.c_str(), ""));
+        if (!document) {
+          load_failed = true;
+        }
+      }
+    });
+  }
+
+  while (ready_threads.load(std::memory_order_acquire) != kThreadCount) {
+  }
+  start.store(true, std::memory_order_release);
+  for (std::thread& thread : threads) {
+    thread.join();
+  }
+  SetDelegate(nullptr);
+
+  EXPECT_FALSE(load_failed);
+  EXPECT_FALSE(delegate.unexpected_type());
+  EXPECT_EQ(kThreadCount * kLoadsPerThread, delegate.callback_count());
+  EXPECT_EQ(1, delegate.max_active_callbacks());
+}
+#endif  // defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+
+TEST_F(FPDFViewEmbedderTest, UnsupportedHandlerAllowsReentry) {
+  const std::string file_path =
+      PathService::GetTestFilePath("unsupported_feature.pdf");
+  ASSERT_FALSE(file_path.empty());
+
+  ReentrantUnsupportedErrorDelegate delegate(file_path);
+  SetDelegate(&delegate);
+  ScopedFPDFDocument document(FPDF_LoadDocument(file_path.c_str(), ""));
+  SetDelegate(nullptr);
+
+  EXPECT_TRUE(document);
+  EXPECT_FALSE(delegate.unexpected_type());
+  EXPECT_TRUE(delegate.nested_load_succeeded());
+  EXPECT_EQ(2, delegate.callback_count());
 }
 
 TEST_F(FPDFViewEmbedderTest, DocumentHasValidCrossReferenceTable) {

@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include <array>
+#include <atomic>
 
 #include "build/build_config.h"
 #include "core/fxcrt/fx_string.h"
@@ -60,7 +61,7 @@ uint32_t GenerateSeedFromEnvironment() {
 }
 
 uint32_t GetNextGlobalSeed() {
-  static uint32_t global_seed = []() -> uint32_t {
+  static std::atomic<uint32_t> global_seed = []() -> uint32_t {
     uint32_t initial_seed;
 #if BUILDFLAG(IS_WIN)
     if (!GenerateSeedFromCryptoRandom(&initial_seed)) {
@@ -71,7 +72,7 @@ uint32_t GetNextGlobalSeed() {
 #endif
     return initial_seed;
   }();
-  return ++global_seed;
+  return global_seed.fetch_add(1, std::memory_order_relaxed) + 1;
 }
 
 }  // namespace

@@ -8,6 +8,7 @@
 
 #include "core/fxcrt/check.h"
 #include "core/fxge/cfx_folderfontinfo.h"
+#include "core/fxge/cfx_threadfontcontext.h"
 
 namespace {
 
@@ -47,6 +48,7 @@ void CFX_GEModule::Create(
 void CFX_GEModule::Destroy() {
   DCHECK(g_GEModule);
   g_GEModule->platform_->Terminate();
+  CFX_ThreadFontContext::ResetAtQuietPoint();
   delete g_GEModule;
   g_GEModule = nullptr;
 }

@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include <atomic>
 #include <cstddef>
 #include <functional>
 #include <memory>
@@ -154,7 +155,13 @@ class Retainable {
  public:
   Retainable() = default;
 
-  bool HasOneRef() const { return ref_count_ == 1; }
+  bool HasOneRef() const {
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+    return ref_count_.load(std::memory_order_acquire) == 1;
+#else
+    return ref_count_ == 1;
+#endif
+  }
 
  protected:
   virtual ~Retainable() = default;
@@ -173,18 +180,37 @@ class Retainable {
   // RetainPtr<const T> can be used for an object that is otherwise const
   // apart from the internal ref-counting.
   void Retain() const {
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+    const RefCountType previous =
+        ref_count_.fetch_add(1, std::memory_order_relaxed);
+    CHECK(previous + 1 > 0);
+#else
     ++ref_count_;
     CHECK(ref_count_ > 0);
+#endif
   }
   void Release() const {
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+    const RefCountType previous =
+        ref_count_.fetch_sub(1, std::memory_order_acq_rel);
+    CHECK(previous > 0);
+    const bool should_delete = previous == 1;
+#else
     CHECK(ref_count_ > 0);
-    if (--ref_count_ == 0) {
+    const bool should_delete = --ref_count_ == 0;
+#endif
+    if (should_delete) {
       delete this;
     }
   }
 
-  mutable uintptr_t ref_count_ = 0;
-  static_assert(std::is_unsigned<decltype(ref_count_)>::value,
+  using RefCountType = uintptr_t;
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+  mutable std::atomic<RefCountType> ref_count_ = 0;
+#else
+  mutable RefCountType ref_count_ = 0;
+#endif
+  static_assert(std::is_unsigned<RefCountType>::value,
                 "ref_count_ must be an unsigned type for overflow check"
                 "to work properly in Retain()");
 };

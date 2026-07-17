@@ -10,22 +10,17 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <map>
 #include <memory>
+#include <mutex>
 
-#include "core/fxcrt/observed_ptr.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
-#include "core/fxge/freetype/fx_freetype.h"
 
 #if defined(PDF_USE_SKIA)
 #include "third_party/skia/include/core/SkRefCnt.h"  // nogncheck
 #endif
 
-class CFX_Face;
-class CFX_Font;
 class CFX_FontMapper;
-class CFX_GlyphCache;
 
 #if defined(PDF_USE_SKIA)
 class SkFontMgr;
@@ -39,12 +34,8 @@ class CFX_FontMgr {
   explicit CFX_FontMgr(FontBackend backend);
   ~CFX_FontMgr();
 
-  RetainPtr<CFX_GlyphCache> GetGlyphCache(const CFX_Font* font);
-
   // Always present.
   CFX_FontMapper* GetBuiltinMapper() const { return builtin_mapper_.get(); }
-
-  FXFT_LibraryRec* GetFTLibrary() const { return ft_library_.get(); }
 
 #if defined(PDF_USE_SKIA)
   FontBackend GetFontBackend() const { return font_backend_; }
@@ -56,15 +47,13 @@ class CFX_FontMgr {
 #endif
 
  private:
-  // Must come before `builtin_mapper_`.
-  ScopedFXFTLibraryRec const ft_library_;
 #if defined(PDF_USE_SKIA)
   const FontBackend font_backend_;
   sk_sp<SkFontMgr> skia_fontmgr_;
   sk_sp<SkFontMgr> skia_fontmgr_fallback_;
+  std::mutex skia_fontmgr_mutex_;
 #endif
   std::unique_ptr<CFX_FontMapper> builtin_mapper_;
-  std::map<CFX_Face*, ObservedPtr<CFX_GlyphCache>> glyph_cache_map_;
   const bool ft_library_supports_hinting_;
 };
 

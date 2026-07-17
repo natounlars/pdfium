@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <mutex>
 
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/notreached.h"
@@ -20,9 +21,17 @@ namespace fxcodec {
 
 namespace {
 
+std::mutex& LcmsMutex() {
+  static std::mutex* const mutex = new std::mutex;
+  return *mutex;
+}
+
 // For use with std::unique_ptr<cmsHPROFILE>.
 struct CmsProfileDeleter {
-  inline void operator()(cmsHPROFILE p) { cmsCloseProfile(p); }
+  inline void operator()(cmsHPROFILE p) {
+    std::lock_guard<std::mutex> lock(LcmsMutex());
+    cmsCloseProfile(p);
+  }
 };
 
 using ScopedCmsProfile = std::unique_ptr<void, CmsProfileDeleter>;
@@ -49,24 +58,39 @@ IccTransform::IccTransform(cmsHTRANSFORM hTransform,
       normal_(bNormal) {}
 
 IccTransform::~IccTransform() {
+  std::lock_guard<std::mutex> lock(LcmsMutex());
   cmsDeleteTransform(transform_);
 }
 
 // static
 std::unique_ptr<IccTransform> IccTransform::CreateTransformSRGB(
     pdfium::span<const uint8_t> span) {
-  ScopedCmsProfile srcProfile(cmsOpenProfileFromMem(
-      span.data(), pdfium::checked_cast<cmsUInt32Number>(span.size())));
+  cmsHPROFILE src_profile = nullptr;
+  {
+    std::lock_guard<std::mutex> lock(LcmsMutex());
+    src_profile = cmsOpenProfileFromMem(
+        span.data(), pdfium::checked_cast<cmsUInt32Number>(span.size()));
+  }
+  ScopedCmsProfile srcProfile(src_profile);
   if (!srcProfile) {
     return nullptr;
   }
 
-  ScopedCmsProfile dstProfile(cmsCreate_sRGBProfile());
+  cmsHPROFILE dst_profile = nullptr;
+  {
+    std::lock_guard<std::mutex> lock(LcmsMutex());
+    dst_profile = cmsCreate_sRGBProfile();
+  }
+  ScopedCmsProfile dstProfile(dst_profile);
   if (!dstProfile) {
     return nullptr;
   }
 
-  cmsColorSpaceSignature srcCS = cmsGetColorSpace(srcProfile.get());
+  cmsColorSpaceSignature srcCS;
+  {
+    std::lock_guard<std::mutex> lock(LcmsMutex());
+    srcCS = cmsGetColorSpace(srcProfile.get());
+  }
   uint32_t nSrcComponents = cmsChannelsOf(srcCS);
 
   if (!IsValidIccComponents(nSrcComponents)) {
@@ -88,18 +112,23 @@ std::unique_ptr<IccTransform> IccTransform::CreateTransformSRGB(
     bNormal = srcCS == cmsSigGrayData || srcCS == cmsSigRgbData ||
               srcCS == cmsSigCmykData;
   }
-  cmsColorSpaceSignature dstCS = cmsGetColorSpace(dstProfile.get());
+  cmsColorSpaceSignature dstCS;
+  {
+    std::lock_guard<std::mutex> lock(LcmsMutex());
+    dstCS = cmsGetColorSpace(dstProfile.get());
+  }
   if (!Check3Components(dstCS)) {
     return nullptr;
   }
 
   cmsHTRANSFORM hTransform = nullptr;
   switch (dstCS) {
-    case cmsSigRgbData:
+    case cmsSigRgbData: {
+      std::lock_guard<std::mutex> lock(LcmsMutex());
       hTransform =
           cmsCreateTransform(srcProfile.get(), srcFormat, dstProfile.get(),
                              TYPE_BGR_8, INTENT_PERCEPTUAL, /*dwFlags=*/0);
-      break;
+    } break;
     case cmsSigGrayData:
     case cmsSigCmykData:
       // Check3Components() already filtered these types.

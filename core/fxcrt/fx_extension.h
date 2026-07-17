@@ -156,6 +156,7 @@ LocaltimeFunction FXSYS_SetLocaltimeFunction(LocaltimeFunction func);
 // Replacements for time/localtime that respect overrides.
 time_t FXSYS_time(time_t* tloc);
 struct tm* FXSYS_localtime(const time_t* tp);
+struct tm* FXSYS_gmtime(const time_t* tp);
 
 int FXSYS_TimeZoneOffsetInMinutes(const tm& local_time, const tm& utc_time);
 

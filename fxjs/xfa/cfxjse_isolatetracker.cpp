@@ -11,12 +11,15 @@
 
 CFXJSE_ScopeUtil_IsolateHandle::CFXJSE_ScopeUtil_IsolateHandle(
     v8::Isolate* pIsolate)
-    : isolate_scope_(pIsolate), handle_scope_(pIsolate) {}
+    : isolate_locker_(pIsolate),
+      isolate_scope_(pIsolate),
+      handle_scope_(pIsolate) {}
 
 CFXJSE_ScopeUtil_IsolateHandle::~CFXJSE_ScopeUtil_IsolateHandle() = default;
 
 CFXJSE_ScopeUtil_Context::CFXJSE_ScopeUtil_Context(CFXJSE_Context* context)
-    : context_scope_(context->GetContext()) {}
+    : isolate_locker_(context->GetIsolate()),
+      context_scope_(context->GetContext()) {}
 
 CFXJSE_ScopeUtil_Context::~CFXJSE_ScopeUtil_Context() = default;
 
@@ -29,7 +32,8 @@ CFXJSE_ScopeUtil_IsolateHandleContext::
 
 CFXJSE_ScopeUtil_RootContext::CFXJSE_ScopeUtil_RootContext(
     v8::Isolate* pIsolate)
-    : context_scope_(
+    : isolate_locker_(pIsolate),
+      context_scope_(
           CFXJSE_RuntimeData::Get(pIsolate)->GetRootContext(pIsolate)) {}
 
 CFXJSE_ScopeUtil_RootContext::~CFXJSE_ScopeUtil_RootContext() = default;

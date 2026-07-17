@@ -4,6 +4,7 @@
 
 #include "public/fpdf_sysfontinfo.h"
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -13,6 +14,14 @@
 #include "testing/embedder_test_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "testing/utils/file_util.h"
+#include "testing/utils/path_service.h"
+
+#ifdef PDF_ENABLE_XFA
+#include "xfa/fgas/font/cfgas_fontmgr.h"
+#include "xfa/fgas/font/cfgas_gefont.h"
+#include "xfa/fgas/font/cfgas_gemodule.h"
+#endif
 
 namespace {
 
@@ -21,6 +30,23 @@ struct TrackingFontInfo {
   FPDF_SYSFONTINFO* wrapped_font_info;
   int* enum_fonts_call_count;
   int* map_font_call_count;
+};
+
+struct CachingFontInfo {
+  FPDF_SYSFONTINFO base;
+  std::vector<uint8_t> font_data;
+  int buffer_read_count = 0;
+};
+
+struct ReentrantReleaseFontInfo {
+  FPDF_SYSFONTINFO base;
+  FPDF_SYSFONTINFO* replacement = nullptr;
+  int release_count = 0;
+};
+
+struct CountingReleaseFontInfo {
+  FPDF_SYSFONTINFO base;
+  int release_count = 0;
 };
 
 extern "C" {
@@ -109,6 +135,57 @@ void TrackingDeleteFont(FPDF_SYSFONTINFO* sys_font_info, void* font) {
   }
 }
 
+void CachingEnumFonts(FPDF_SYSFONTINFO* sys_font_info, void* mapper) {
+  FPDF_AddInstalledFont(mapper, "Ahem", FXFONT_ANSI_CHARSET);
+}
+
+void* CachingMapFont(FPDF_SYSFONTINFO* sys_font_info,
+                     int weight,
+                     FPDF_BOOL italic,
+                     int charset,
+                     int pitch_family,
+                     const char* face,
+                     FPDF_BOOL* exact) {
+  return sys_font_info;
+}
+
+void* CachingGetFont(FPDF_SYSFONTINFO* sys_font_info, const char* face) {
+  return sys_font_info;
+}
+
+unsigned long CachingGetFontData(FPDF_SYSFONTINFO* sys_font_info,
+                                 void* font,
+                                 unsigned int table,
+                                 unsigned char* buffer,
+                                 unsigned long buf_size) {
+  auto* caching_info = reinterpret_cast<CachingFontInfo*>(sys_font_info);
+  if (table != 0) {
+    return 0;
+  }
+  const unsigned long required_size =
+      static_cast<unsigned long>(caching_info->font_data.size());
+  if (!buffer || buf_size < required_size) {
+    return required_size;
+  }
+  std::copy(caching_info->font_data.begin(), caching_info->font_data.end(),
+            buffer);
+  ++caching_info->buffer_read_count;
+  return required_size;
+}
+
+unsigned long CachingGetFaceName(FPDF_SYSFONTINFO* sys_font_info,
+                                 void* font,
+                                 char* buffer,
+                                 unsigned long buf_size) {
+  return 0;
+}
+
+int CachingGetFontCharset(FPDF_SYSFONTINFO* sys_font_info, void* font) {
+  return FXFONT_ANSI_CHARSET;
+}
+
+void CachingDeleteFont(FPDF_SYSFONTINFO* sys_font_info, void* font) {}
+
 void FakeRelease(FPDF_SYSFONTINFO* sys_font_info) {}
 void FakeEnumFonts(FPDF_SYSFONTINFO* sys_font_info, void* mapper) {}
 
@@ -149,7 +226,37 @@ int FakeGetFontCharset(FPDF_SYSFONTINFO* sys_font_info, void* font) {
 
 void FakeDeleteFont(FPDF_SYSFONTINFO* sys_font_info, void* font) {}
 
+void ReentrantRelease(FPDF_SYSFONTINFO* sys_font_info) {
+  auto* reentrant_info =
+      reinterpret_cast<ReentrantReleaseFontInfo*>(sys_font_info);
+  ++reentrant_info->release_count;
+  FPDF_SYSFONTINFO* replacement = reentrant_info->replacement;
+  reentrant_info->replacement = nullptr;
+  if (replacement) {
+    FPDF_SetSystemFontInfo(replacement);
+  }
+}
+
+void CountingRelease(FPDF_SYSFONTINFO* sys_font_info) {
+  auto* counting_info =
+      reinterpret_cast<CountingReleaseFontInfo*>(sys_font_info);
+  ++counting_info->release_count;
+}
+
 }  // extern "C"
+
+void InitializeFakeFontInfo(FPDF_SYSFONTINFO* font_info, int version) {
+  *font_info = {};
+  font_info->version = version;
+  font_info->Release = FakeRelease;
+  font_info->EnumFonts = FakeEnumFonts;
+  font_info->MapFont = FakeMapFont;
+  font_info->GetFont = FakeGetFont;
+  font_info->GetFontData = FakeGetFontData;
+  font_info->GetFaceName = FakeGetFaceName;
+  font_info->GetFontCharset = FakeGetFontCharset;
+  font_info->DeleteFont = FakeDeleteFont;
+}
 
 class FPDFUnavailableSysFontInfoEmbedderTest : public EmbedderTest {
  public:
@@ -174,8 +281,7 @@ class FPDFUnavailableSysFontInfoEmbedderTest : public EmbedderTest {
     FPDF_SetSystemFontInfo(nullptr);
     EmbedderTest::TearDown();
 
-    // Bouncing the library is the only reliable way to fully undo the initial
-    // FPDF_SetSystemFontInfo() call at the moment.
+    // Restore the platform default provider for later embedder tests.
     EmbedderTestEnvironment::GetInstance()->TearDown();
     EmbedderTestEnvironment::GetInstance()->SetUp();
   }
@@ -202,8 +308,7 @@ class FPDFSysFontInfoEmbedderTest : public EmbedderTest {
     FPDF_SetSystemFontInfo(nullptr);
     FPDF_FreeDefaultSystemFontInfo(font_info_);
 
-    // Bouncing the library is the only reliable way to fully undo the initial
-    // FPDF_SetSystemFontInfo() call at the moment.
+    // Restore the platform default provider for later embedder tests.
     EmbedderTestEnvironment::GetInstance()->TearDown();
 
     EmbedderTestEnvironment::GetInstance()->SetUp();
@@ -243,6 +348,39 @@ class FPDFVersion1Versus2ComparisonTest : public EmbedderTest {
     FPDF_SetSystemFontInfo(&tracking_font_info_.base);
   }
 
+  void SetupNestedReplacement(int nested_version, int outer_version) {
+    enum_fonts_call_count_ = 0;
+    map_font_call_count_ = 0;
+
+    wrapped_font_info_ = FPDF_GetDefaultSystemFontInfo();
+    ASSERT_TRUE(wrapped_font_info_);
+
+    tracking_font_info_.base.version = nested_version;
+    tracking_font_info_.base.Release = nullptr;
+    tracking_font_info_.base.EnumFonts = TrackingEnumFonts;
+    tracking_font_info_.base.MapFont = TrackingMapFont;
+    tracking_font_info_.base.GetFont = TrackingGetFont;
+    tracking_font_info_.base.GetFontData = TrackingGetFontData;
+    tracking_font_info_.base.GetFaceName = TrackingGetFaceName;
+    tracking_font_info_.base.GetFontCharset = TrackingGetFontCharset;
+    tracking_font_info_.base.DeleteFont = TrackingDeleteFont;
+    tracking_font_info_.wrapped_font_info = wrapped_font_info_;
+    tracking_font_info_.enum_fonts_call_count = &enum_fonts_call_count_;
+    tracking_font_info_.map_font_call_count = &map_font_call_count_;
+
+    ReentrantReleaseFontInfo reentrant_info = {};
+    InitializeFakeFontInfo(&reentrant_info.base, /*version=*/1);
+    reentrant_info.base.Release = ReentrantRelease;
+    reentrant_info.replacement = &tracking_font_info_.base;
+
+    FPDF_SYSFONTINFO outer_info = {};
+    InitializeFakeFontInfo(&outer_info, outer_version);
+
+    FPDF_SetSystemFontInfo(&reentrant_info.base);
+    FPDF_SetSystemFontInfo(&outer_info);
+    EXPECT_EQ(1, reentrant_info.release_count);
+  }
+
   void TearDown() override {
     if (wrapped_font_info_) {
       FPDF_SetSystemFontInfo(nullptr);
@@ -254,8 +392,7 @@ class FPDFVersion1Versus2ComparisonTest : public EmbedderTest {
     }
     EmbedderTest::TearDown();
 
-    // Bouncing the library is the only reliable way to fully undo the initial
-    // FPDF_SetSystemFontInfo() call at the moment.
+    // Restore the platform default provider for later embedder tests.
     EmbedderTestEnvironment::GetInstance()->TearDown();
     EmbedderTestEnvironment::GetInstance()->SetUp();
   }
@@ -264,6 +401,68 @@ class FPDFVersion1Versus2ComparisonTest : public EmbedderTest {
   int map_font_call_count_ = 0;
   FPDF_SYSFONTINFO* wrapped_font_info_ = nullptr;
   TrackingFontInfo tracking_font_info_ = {};
+};
+
+class FPDFSystemFontInfoShutdownEmbedderTest : public EmbedderTest {
+ public:
+  void TearDown() override {
+    FPDF_SetSystemFontInfo(nullptr);
+    EmbedderTest::TearDown();
+
+    EmbedderTestEnvironment::GetInstance()->TearDown();
+    EmbedderTestEnvironment::GetInstance()->SetUp();
+  }
+};
+
+class FPDFFontCacheLifetimeEmbedderTest : public EmbedderTest {
+ public:
+  FPDFFontCacheLifetimeEmbedderTest() = default;
+  ~FPDFFontCacheLifetimeEmbedderTest() override = default;
+
+  void SetUp() override {
+    EmbedderTest::SetUp();
+    const std::string font_path =
+        PathService::GetTestFilePath("fonts/ahem/Ahem.ttf");
+    font_info_.font_data = GetFileContents(font_path.c_str());
+    ASSERT_FALSE(font_info_.font_data.empty());
+
+    font_info_.base.version = 2;
+    font_info_.base.EnumFonts = CachingEnumFonts;
+    font_info_.base.MapFont = CachingMapFont;
+    font_info_.base.GetFont = CachingGetFont;
+    font_info_.base.GetFontData = CachingGetFontData;
+    font_info_.base.GetFaceName = CachingGetFaceName;
+    font_info_.base.GetFontCharset = CachingGetFontCharset;
+    font_info_.base.DeleteFont = CachingDeleteFont;
+    FPDF_SetSystemFontInfo(&font_info_.base);
+  }
+
+  void TearDown() override {
+    FPDF_SetSystemFontInfo(nullptr);
+    EmbedderTest::TearDown();
+
+    // Restore the platform default provider for later embedder tests.
+    EmbedderTestEnvironment::GetInstance()->TearDown();
+    EmbedderTestEnvironment::GetInstance()->SetUp();
+  }
+
+  bool RenderAndCloseDocument() {
+    if (!OpenDocument("hello_world.pdf")) {
+      return false;
+    }
+    bool rendered = false;
+    {
+      ScopedPage page = LoadScopedPage(0);
+      if (page) {
+        ScopedFPDFBitmap bitmap = RenderPage(page.get());
+        rendered = !!bitmap;
+      }
+    }
+    CloseDocument();
+    return rendered;
+  }
+
+  CachingFontInfo font_info_ = {};
 };
 
 }  // namespace
@@ -282,6 +481,20 @@ TEST_F(FPDFVersion1Versus2ComparisonTest, Version1CallsEnumFonts) {
   EXPECT_GT(enum_fonts_call_count_, 0);
 }
 
+#if defined(PDF_ENABLE_XFA) && !BUILDFLAG(IS_WIN)
+TEST_F(FPDFFontCacheLifetimeEmbedderTest,
+       RemovingProviderClearsXFAFontGeneration) {
+  font_info_.base.version = 1;
+  FPDF_SetSystemFontInfo(&font_info_.base);
+  CFGAS_FontMgr* font_mgr = CFGAS_GEModule::Get()->GetFontMgr();
+  ASSERT_TRUE(font_mgr->GetFontByUnicode(L'A', /*dwFontStyles=*/0, L"Ahem"));
+
+  FPDF_SetSystemFontInfo(nullptr);
+
+  EXPECT_FALSE(font_mgr->GetFontByUnicode(L'A', /*dwFontStyles=*/0, L"Ahem"));
+}
+#endif
+
 TEST_F(FPDFVersion1Versus2ComparisonTest, Version2SkipsEnumFonts) {
   SetupVersion(2);
 
@@ -296,6 +509,82 @@ TEST_F(FPDFVersion1Versus2ComparisonTest, Version2SkipsEnumFonts) {
   EXPECT_EQ(enum_fonts_call_count_, 0);
   EXPECT_GT(map_font_call_count_, 0);
 }
+
+TEST_F(FPDFVersion1Versus2ComparisonTest,
+       NestedReplacementPreservesVersion2Policy) {
+  SetupNestedReplacement(/*nested_version=*/2, /*outer_version=*/1);
+
+  ASSERT_TRUE(OpenDocument("hello_world.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+  ScopedFPDFBitmap bitmap = RenderPage(page.get());
+  ASSERT_TRUE(bitmap);
+
+  EXPECT_EQ(0, enum_fonts_call_count_);
+  EXPECT_GT(map_font_call_count_, 0);
+}
+
+TEST_F(FPDFVersion1Versus2ComparisonTest,
+       NestedReplacementPreservesVersion1Policy) {
+  SetupNestedReplacement(/*nested_version=*/1, /*outer_version=*/2);
+
+  ASSERT_TRUE(OpenDocument("hello_world.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+  ScopedFPDFBitmap bitmap = RenderPage(page.get());
+  ASSERT_TRUE(bitmap);
+
+  EXPECT_GT(enum_fonts_call_count_, 0);
+}
+
+TEST_F(FPDFSystemFontInfoShutdownEmbedderTest,
+       ReleaseCannotInstallProviderDuringLibraryDestroy) {
+  CountingReleaseFontInfo replacement_info = {};
+  InitializeFakeFontInfo(&replacement_info.base, /*version=*/1);
+  replacement_info.base.Release = CountingRelease;
+
+  ReentrantReleaseFontInfo reentrant_info = {};
+  InitializeFakeFontInfo(&reentrant_info.base, /*version=*/1);
+  reentrant_info.base.Release = ReentrantRelease;
+  reentrant_info.replacement = &replacement_info.base;
+  FPDF_SetSystemFontInfo(&reentrant_info.base);
+
+  FPDF_DestroyLibrary();
+  const int reentrant_release_count = reentrant_info.release_count;
+  const int rejected_replacement_release_count = replacement_info.release_count;
+
+  EmbedderTestEnvironment::GetInstance()->TearDown();
+  EmbedderTestEnvironment::GetInstance()->SetUp();
+
+  EXPECT_EQ(1, reentrant_release_count);
+  EXPECT_EQ(0, rejected_replacement_release_count);
+
+  FPDF_SetSystemFontInfo(&replacement_info.base);
+  FPDF_SetSystemFontInfo(nullptr);
+  EXPECT_EQ(1, replacement_info.release_count);
+}
+
+#if defined(PDF_ENABLE_INDEPENDENT_DOCUMENT_THREADS)
+TEST_F(FPDFFontCacheLifetimeEmbedderTest,
+       CloseDocumentKeepsThreadFontCacheWarm) {
+  ASSERT_TRUE(RenderAndCloseDocument());
+  const int first_render_reads = font_info_.buffer_read_count;
+  ASSERT_GT(first_render_reads, 0);
+
+  ASSERT_TRUE(RenderAndCloseDocument());
+  EXPECT_EQ(first_render_reads, font_info_.buffer_read_count);
+}
+#else
+TEST_F(FPDFFontCacheLifetimeEmbedderTest,
+       CloseDocumentDropsReusableExternalFontData) {
+  ASSERT_TRUE(RenderAndCloseDocument());
+  const int first_render_reads = font_info_.buffer_read_count;
+  ASSERT_GT(first_render_reads, 0);
+
+  ASSERT_TRUE(RenderAndCloseDocument());
+  EXPECT_GT(font_info_.buffer_read_count, first_render_reads);
+}
+#endif
 
 TEST_F(FPDFUnavailableSysFontInfoEmbedderTest, Bug972518) {
   ASSERT_TRUE(OpenDocument("bug_972518.pdf"));

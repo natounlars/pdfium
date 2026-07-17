@@ -61,6 +61,8 @@ source_set("fxge") {
     "cfx_substfont.cpp",
     "cfx_substfont.h",
     "cfx_textrenderoptions.h",
+    "cfx_threadfontcontext.cpp",
+    "cfx_threadfontcontext.h",
     "dib/blend.cpp",
     "dib/blend.h",
     "dib/cfx_bitmapstorer.cpp",

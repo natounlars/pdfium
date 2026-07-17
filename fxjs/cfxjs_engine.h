@@ -99,6 +99,10 @@ class CFXJS_PerObjectData {
 void FXJS_Initialize(unsigned int embedderDataSlot, v8::Isolate* pIsolate);
 void FXJS_Release();
 
+// Returns the isolate configured at the process lifecycle quiet point without
+// creating one. The returned pointer may be null.
+v8::Isolate* FXJS_GetConfiguredIsolate();
+
 // Gets the global isolate set by FXJS_Initialize(), or makes a new one each
 // time if there is no such isolate. Returns true if a new isolate had to be
 // created.

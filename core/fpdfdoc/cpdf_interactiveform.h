@@ -51,8 +51,6 @@ class CPDF_InteractiveForm {
   explicit CPDF_InteractiveForm(CPDF_Document* document);
   ~CPDF_InteractiveForm();
 
-  static bool IsUpdateAPEnabled();
-  static void SetUpdateAP(bool bUpdateAP);
   static RetainPtr<CPDF_Font> AddNativeInteractiveFormFont(
       CPDF_Document* document,
       ByteString* name_tag);
@@ -112,8 +110,6 @@ class CPDF_InteractiveForm {
   void AddTerminalField(RetainPtr<CPDF_Dictionary> field_dict);
   CPDF_FormControl* AddControl(CPDF_FormField* field,
                                RetainPtr<CPDF_Dictionary> widget_dict);
-
-  static bool s_bUpdateAP;
 
   ByteString encoding_;
   UnownedPtr<CPDF_Document> const document_;

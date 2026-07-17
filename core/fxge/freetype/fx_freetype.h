@@ -11,7 +11,9 @@
 
 #include <memory>
 
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
+#include "core/fxcrt/unowned_ptr.h"
 
 #include FT_FONT_FORMATS_H
 #include FT_FREETYPE_H
@@ -24,24 +26,44 @@
 using FXFT_LibraryRec = struct FT_LibraryRec_;
 
 struct FXFTFaceRecDeleter {
-  inline void operator()(FT_FaceRec* pRec) { FT_Done_Face(pRec); }
+  void operator()(FT_FaceRec* pRec);
 };
 
 struct FXFTLibraryRecDeleter {
-  inline void operator()(FXFT_LibraryRec* pRec) { FT_Done_FreeType(pRec); }
+  void operator()(FXFT_LibraryRec* pRec);
 };
 
 struct FXFTMMVarDeleter {
+  FXFTMMVarDeleter() = default;
+  explicit FXFTMMVarDeleter(FXFT_LibraryRec* library) : library_(library) {}
   void operator()(FT_MM_Var* variation_desc);
+
+ private:
+  UnownedPtr<FXFT_LibraryRec> library_;
 };
 
 using ScopedFXFTFaceRec = std::unique_ptr<FT_FaceRec, FXFTFaceRecDeleter>;
 using ScopedFXFTLibraryRec =
     std::unique_ptr<FXFT_LibraryRec, FXFTLibraryRecDeleter>;
 
+class CFX_FTLibrary final : public Retainable {
+ public:
+  CONSTRUCT_VIA_MAKE_RETAIN;
+
+  FXFT_LibraryRec* Get() const { return library_.get(); }
+  bool SupportsHinting() const { return supports_hinting_; }
+
+ private:
+  CFX_FTLibrary();
+  ~CFX_FTLibrary() override;
+
+  ScopedFXFTLibraryRec const library_;
+  bool supports_hinting_ = false;
+};
+
 class ScopedFXFTMMVar {
  public:
-  explicit ScopedFXFTMMVar(FT_FaceRec* face);
+  ScopedFXFTMMVar(FT_FaceRec* face, FXFT_LibraryRec* ft_library);
   ~ScopedFXFTMMVar();
 
   explicit operator bool() const { return !!variation_desc_; }
@@ -56,6 +78,7 @@ class ScopedFXFTMMVar {
   const pdfium::span<const FT_Var_Axis> axis_;
 };
 
+RetainPtr<CFX_FTLibrary> GetThreadLocalFTLibrary();
 ScopedFXFTLibraryRec InitializeFreeType();
 bool FreeTypeSetLcdFilterMode(FXFT_LibraryRec* ft_library);
 bool FreeTypeVersionSupportsHinting(FXFT_LibraryRec* ft_library);

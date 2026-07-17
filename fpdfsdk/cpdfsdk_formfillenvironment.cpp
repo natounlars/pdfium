@@ -85,6 +85,11 @@ CPDFSDK_FormFillEnvironment::~CPDFSDK_FormFillEnvironment() {
   // Those widgets may call things like KillTimer() as they are shutdown.
   interactive_form_filler_.reset();
 
+  // Destroy JavaScript-owned timers while the embedder timer callbacks are
+  // still valid. CJS_Runtime is otherwise destroyed after this destructor body
+  // has already released |info_|.
+  ijs_runtime_.reset();
+
   if (info_ && info_->Release) {
     info_->Release(info_);
   }

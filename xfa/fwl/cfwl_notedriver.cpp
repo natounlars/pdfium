@@ -7,6 +7,7 @@
 #include "xfa/fwl/cfwl_notedriver.h"
 
 #include <algorithm>
+#include <atomic>
 #include <utility>
 
 #include "build/build_config.h"
@@ -26,7 +27,7 @@ namespace pdfium {
 
 namespace {
 
-uint64_t g_next_listener_key = 1;
+std::atomic<uint64_t> g_next_listener_key = 1;
 
 }  // namespace
 
@@ -54,7 +55,7 @@ void CFWL_NoteDriver::RegisterEventTarget(CFWL_Widget* pListener,
                                           CFWL_Widget* pEventSource) {
   uint64_t key = pListener->GetEventKey();
   if (key == 0) {
-    key = g_next_listener_key++;
+    key = g_next_listener_key.fetch_add(1, std::memory_order_relaxed);
     pListener->SetEventKey(key);
   }
   if (!event_targets_[key]) {

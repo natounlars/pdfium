@@ -29,7 +29,6 @@
 #include "core/fpdfdoc/cpdf_annot.h"
 #include "core/fpdfdoc/cpdf_formfield.h"
 #include "core/fpdfdoc/cpdf_generateap.h"
-#include "core/fpdfdoc/cpdf_interactiveform.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/containers/unique_ptr_adapters.h"
 
@@ -179,7 +178,7 @@ void GenerateAP(CPDF_Document* doc, CPDF_Dictionary* pAnnotDict) {
 
 }  // namespace
 
-CPDF_AnnotList::CPDF_AnnotList(CPDF_Page* pPage)
+CPDF_AnnotList::CPDF_AnnotList(CPDF_Page* pPage, bool generate_ap)
     : page_(pPage), document_(page_->GetDocument()) {
   RetainPtr<CPDF_Array> pAnnots = page_->GetMutableAnnotsArray();
   if (!pAnnots) {
@@ -189,8 +188,8 @@ CPDF_AnnotList::CPDF_AnnotList(CPDF_Page* pPage)
   const CPDF_Dictionary* pRoot = document_->GetRoot();
   RetainPtr<const CPDF_Dictionary> pAcroForm =
       pRoot->GetDictFor(pdfium::catalog::kAcroForm);
-  bool bRegenerateAP =
-      pAcroForm && pAcroForm->GetBooleanFor("NeedAppearances", false);
+  bool bRegenerateAP = generate_ap && pAcroForm &&
+                       pAcroForm->GetBooleanFor("NeedAppearances", false);
   for (size_t i = 0; i < pAnnots->size(); ++i) {
     RetainPtr<CPDF_Dictionary> dict =
         ToDictionary(pAnnots->GetMutableDirectObjectAt(i));
@@ -207,7 +206,6 @@ CPDF_AnnotList::CPDF_AnnotList(CPDF_Page* pPage)
     pAnnots->ConvertToIndirectObjectAt(i, document_);
     annot_list_.push_back(std::make_unique<CPDF_Annot>(dict, document_));
     if (bRegenerateAP && subtype == "Widget" &&
-        CPDF_InteractiveForm::IsUpdateAPEnabled() &&
         !dict->GetDictFor(pdfium::annotation::kAP)) {
       GenerateAP(document_, dict.Get());
     }

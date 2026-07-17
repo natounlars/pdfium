@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <map>
 #include <string>
 #include <vector>
 
@@ -42,6 +43,86 @@ static constexpr int kModifier = FWL_EVENTFLAG_ControlKey;
 }  // namespace
 
 using FPDFFormFillEmbedderTest = EmbedderTest;
+
+#ifdef PDF_ENABLE_V8
+class TimerTeardownDelegate final : public EmbedderTest::Delegate {
+ public:
+  enum class EventType { kSet, kKill, kRelease };
+
+  struct Registration {
+    int id;
+    TimerCallback callback;
+  };
+
+  struct Event {
+    EventType type;
+    int id;
+  };
+
+  int SetTimer(int msecs, TimerCallback callback) override {
+    const int id = ++next_timer_id_;
+    registrations_.push_back({id, callback});
+    events_.push_back({EventType::kSet, id});
+    return id;
+  }
+
+  void KillTimer(int id) override {
+    ++kill_counts_[id];
+    events_.push_back({EventType::kKill, id});
+  }
+
+  int Alert(FPDF_WIDESTRING message,
+            FPDF_WIDESTRING title,
+            int type,
+            int icon) override {
+    ++alert_count_;
+    return 0;
+  }
+
+  void RecordRelease() {
+    ++release_count_;
+    events_.push_back({EventType::kRelease, 0});
+  }
+
+  const std::vector<Registration>& registrations() const {
+    return registrations_;
+  }
+  const std::vector<Event>& events() const { return events_; }
+  const std::map<int, int>& kill_counts() const { return kill_counts_; }
+  int release_count() const { return release_count_; }
+  int alert_count() const { return alert_count_; }
+
+ private:
+  int next_timer_id_ = 0;
+  int release_count_ = 0;
+  int alert_count_ = 0;
+  std::vector<Registration> registrations_;
+  std::vector<Event> events_;
+  std::map<int, int> kill_counts_;
+};
+
+class FPDFFormFillTimerTeardownEmbedderTest : public EmbedderTest {
+ protected:
+  void SetUp() override {
+    EmbedderTest::SetUp();
+    SetDelegate(&timer_delegate_);
+  }
+
+  void InstallReleaseCallback() {
+    static_cast<FPDF_FORMFILLINFO*>(this)->Release = ReleaseFormFillInfo;
+  }
+
+  TimerTeardownDelegate* timer_delegate() { return &timer_delegate_; }
+
+ private:
+  static void ReleaseFormFillInfo(FPDF_FORMFILLINFO* info) {
+    auto* test = static_cast<FPDFFormFillTimerTeardownEmbedderTest*>(info);
+    test->timer_delegate_.RecordRelease();
+  }
+
+  TimerTeardownDelegate timer_delegate_;
+};
+#endif  // PDF_ENABLE_V8
 
 // A base class for many related tests that involve clicking and typing into
 // form fields.
@@ -1134,6 +1215,42 @@ TEST_F(FPDFFormFillEmbedderTest, CheckReadOnlyInRadiobutton) {
 }
 
 #ifdef PDF_ENABLE_V8
+TEST_F(FPDFFormFillTimerTeardownEmbedderTest,
+       DestroysJavaScriptTimersBeforeFormFillInfoRelease) {
+  ASSERT_TRUE(OpenDocument("bug_551248.pdf"));
+  InstallReleaseCallback();
+
+  {
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+    DoOpenActions();
+  }
+
+  TimerTeardownDelegate* delegate = timer_delegate();
+  ASSERT_EQ(2u, delegate->registrations().size());
+  const std::vector<TimerTeardownDelegate::Registration> registrations =
+      delegate->registrations();
+
+  CloseDocument();
+
+  EXPECT_EQ(1, delegate->release_count());
+  ASSERT_EQ(5u, delegate->events().size());
+  EXPECT_EQ(TimerTeardownDelegate::EventType::kSet, delegate->events()[0].type);
+  EXPECT_EQ(TimerTeardownDelegate::EventType::kSet, delegate->events()[1].type);
+  EXPECT_EQ(TimerTeardownDelegate::EventType::kRelease,
+            delegate->events().back().type);
+  ASSERT_EQ(2u, delegate->kill_counts().size());
+  for (const auto& registration : registrations) {
+    EXPECT_EQ(1, delegate->kill_counts().at(registration.id));
+  }
+
+  for (const auto& registration : registrations) {
+    registration.callback(registration.id);
+  }
+  EXPECT_EQ(0, delegate->alert_count());
+  EXPECT_EQ(5u, delegate->events().size());
+}
+
 TEST_F(FPDFFormFillEmbedderTest, DisableJavaScript) {
   // Test that timers and intervals can't fire without JS.
   EmbedderTestTimerHandlingDelegate delegate;
@@ -1211,27 +1328,32 @@ TEST_F(FPDFFormFillEmbedderTest, Bug551248) {
   SetDelegate(&delegate);
 
   ASSERT_TRUE(OpenDocument("bug_551248.pdf"));
-  ScopedPage page = LoadScopedPage(0);
-  EXPECT_TRUE(page);
-  DoOpenActions();
-
   const auto& alerts = delegate.GetAlerts();
-  EXPECT_EQ(0U, alerts.size());
+  {
+    ScopedPage page = LoadScopedPage(0);
+    EXPECT_TRUE(page);
+    DoOpenActions();
 
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(0U, alerts.size());  // nothing fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(1U, alerts.size());  // interval fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(2U, alerts.size());  // timer fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(3U, alerts.size());  // interval fired again.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(3U, alerts.size());  // nothing fired.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(4U, alerts.size());  // interval fired again.
-  delegate.AdvanceTime(1000);
-  EXPECT_EQ(4U, alerts.size());  // nothing fired.
+    EXPECT_EQ(0U, alerts.size());
+
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(0U, alerts.size());  // nothing fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(1U, alerts.size());  // interval fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(2U, alerts.size());  // timer fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(3U, alerts.size());  // interval fired again.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(3U, alerts.size());  // nothing fired.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(4U, alerts.size());  // interval fired again.
+    delegate.AdvanceTime(1000);
+    EXPECT_EQ(4U, alerts.size());  // nothing fired.
+  }
+
+  // Close the form environment while its timer delegate is still alive.
+  CloseDocument();
 
   ASSERT_EQ(4U, alerts.size());  // nothing else fired.
 

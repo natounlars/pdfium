@@ -28,8 +28,6 @@
 #include "core/fxcrt/stl_util.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_font.h"
-#include "core/fxge/cfx_fontmgr.h"
-#include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_glyphcache.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
@@ -796,8 +794,7 @@ void CFX_PSRenderer::DrawTextAsType3Font(int char_count,
                                          CFX_Font* font,
                                          float font_size,
                                          fxcrt::ostringstream& buf) {
-  RetainPtr<CFX_GlyphCache> pGlyphCache =
-      CFX_GEModule::Get()->GetFontMgr()->GetGlyphCache(font);
+  RetainPtr<CFX_GlyphCache> pGlyphCache = font->GetOrCreateGlyphCache();
   int last_fontnum = -1;
   UNSAFE_TODO({
     for (int i = 0; i < char_count; i++) {
