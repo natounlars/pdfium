@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f588111_81547f70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-18T00:33:56Z",
+      "side": 1,
+      "message": "Looking ahead... should CPVT_VariableText just use CFX_BidiResolver::ParagraphDirection instead and skip the need to convert between the 2 enums?",
+      "parentUuid": "9614de4f_f6687550",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ce33480_67495bca",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
