@@ -422,7 +422,7 @@ class EmbedderTest : public ::testing::Test,
   ScopedFPDFBitmap VerifySavedDocumentCommon();
 
   std::unique_ptr<Delegate> default_delegate_;
-  Delegate* delegate_;
+  UnownedPtr<Delegate> delegate_;
 
 #ifdef PDF_ENABLE_XFA
   int form_fill_info_version_ = 2;
