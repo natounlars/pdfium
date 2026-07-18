@@ -52,6 +52,24 @@
       "parentUuid": "fe3b9647_ba374719",
       "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b654516e_f158624c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-18T19:13:47Z",
+      "side": 1,
+      "message": "I had some time thinking about this (didn\u0027t try benchmark anything yet, but just thinking out loud).\n\nThe idea I reached was \"a slightly different cache\".\n\nHere\u0027s my idea:\nWe use an std::unordred_map with the key being either the RGB converted into an index or the struct for RGB. Once it hits a pixel, it first checks the cache if there is a value for that key. If not, it processes that key as needed and saves it into the cache.\n\nWe can push back as needed, and specifically, since a gradient may tend to have an RGB value repeated multiple times, this cache would usually end up being much smaller than the normal cache_. In the case of a linear gradient, for instance (say one that is 128 tall by 1024 wide), from black to white horizontally would end up having 512 pixels that are all black anyway, same with 512 pixels that are `#010101`, `#020202` etc.\n\nThis is hence far better than 2) as it avoids calling the same method 512 times in this case.\n\nFurther this is better than 3) as the buffer in this case would only need to have 256 entries instead of always being initialized to 16.7 million elements.\n\nThis is also better than 1) as in the current design there is a specific limit (max_colors * 3/2), it seems like in terms of the number of pixels. Below this limit, it runs into the same issue as 3) and above the limit it runs into the same issue as 2 (pigeonhole principle, if there are more than max_colors pixels at least one of them has to be a duplicate, and in this case max_colors/2 pixels would be duplicates of another pixel).\n\nLet me know what you think before we chose to impliment this in the previous CL. Thanks!",
+      "parentUuid": "ebdef5dd_a71d8589",
+      "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
