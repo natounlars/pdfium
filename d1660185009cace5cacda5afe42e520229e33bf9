@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813ad054_9bef222a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-18T00:46:12Z",
+      "side": 1,
+      "message": "This is not a refactor.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2939cf1d_5719630a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-18T00:46:12Z",
+      "side": 1,
+      "message": "While it\u0027s fine to use abbreviations since the subject line is typically shorter, the CL description needs to explain what it is if it is not a commonly used term.\n\nRight now, I\u0027m guessing this is a bank in Africa. ;)",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56dd40c_0ff7f0bb",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-18T00:46:12Z",
+      "side": 1,
+      "message": "CollectionSize() is a size_t to int converter, but STL classes generally use size_t.",
+      "range": {
+        "startLine": 704,
+        "startChar": 27,
+        "endLine": 704,
+        "endChar": 48
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc9a47f_ba5144c5",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-18T00:46:12Z",
+      "side": 1,
+      "message": "In practice, can this ever return nullptr?",
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3058979_fc891203",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-18T00:46:12Z",
+      "side": 1,
+      "message": "Given where this is going, consider first refactoring GetWordRangeSpan() to take (start, length). Right now, line 737 subtracts `line_start`, and this adds is back.",
+      "range": {
+        "startLine": 753,
+        "startChar": 30,
+        "endLine": 753,
+        "endChar": 46
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410598da_327d7d1b",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-18T00:46:12Z",
+      "side": 1,
+      "message": "Why use a vector and not a counter?",
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
