@@ -72,6 +72,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0c0c06_86394746",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T22:45:58Z",
+      "side": 1,
+      "message": "they are technically the same concept, made necessary changes in appended CLs",
+      "parentUuid": "1c07fbe0_877e8e9a",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ce33480_67495bca",
