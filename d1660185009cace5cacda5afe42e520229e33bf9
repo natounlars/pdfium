@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65df6123_7065f7b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:37:30Z",
+      "side": 1,
+      "message": "As such, please rephrase this.",
+      "parentUuid": "201b1836_6046d3e7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e56dd40c_0ff7f0bb",
         "filename": "core/fpdfdoc/cpvt_section.cpp",
         "patchSetId": 1
@@ -179,6 +203,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ee54d40_805a554d",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:37:30Z",
+      "side": 1,
+      "message": "There are a few cases where PDFium deliberately avoids crashing due to OOM because it knows it is potentially allocating very large bitmaps that can fail. But more generally, PDFium and Chromium does not try to handle OOM situations and just let OOM trigger a crash. See Chromium\u0027s docs/memory/oom.md for some of those details.\n\nWith the assumption that OOM would have caused a crash already, can this ever return nullptr?",
+      "parentUuid": "5780b125_fa66446f",
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3058979_fc891203",
         "filename": "core/fpdfdoc/cpvt_section.cpp",
         "patchSetId": 1
@@ -214,6 +256,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "a3058979_fc891203",
+      "range": {
+        "startLine": 753,
+        "startChar": 30,
+        "endLine": 753,
+        "endChar": 46
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d8c620_89dcacd0",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:37:30Z",
+      "side": 1,
+      "message": "Please do the refactoring in another CL first.",
+      "parentUuid": "229629d1_b96606c4",
       "range": {
         "startLine": 753,
         "startChar": 30,
