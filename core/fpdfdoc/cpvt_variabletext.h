@@ -68,6 +68,21 @@ class CPVT_VariableText {
     UnownedPtr<IPVT_FontMap> const font_map_;
   };
 
+  // Note: This is an internal engine state, not part of the PDF specification.
+  enum class TextDirection {
+    kAuto = 0,
+    kLeftToRight = 1,
+    kRightToLeft = 2,
+  };
+
+  static constexpr TextDirection ToTextDirection(int dir) {
+    if (dir < fxcrt::to_underlying(TextDirection::kAuto) ||
+        dir > fxcrt::to_underlying(TextDirection::kRightToLeft)) {
+      return TextDirection::kAuto;
+    }
+    return static_cast<TextDirection>(dir);
+  }
+
   // These values correspond to the "Q" (Quadding) entry from the
   // PDF 1.7 Reference, Table 226. Do not change these values.
   enum class Alignment {
@@ -103,6 +118,10 @@ class CPVT_VariableText {
   void SetFontSize(float fFontSize) { font_size_ = fFontSize; }
   void SetCharArray(int32_t nCharArray) { char_array_ = nCharArray; }
   void SetAutoFontSize(bool bAuto) { auto_font_size_ = bAuto; }
+  void SetTextDirection(TextDirection direction) {
+    text_direction_ = direction;
+  }
+  TextDirection GetTextDirection() const { return text_direction_; }
   void Initialize();
 
   bool IsValid() const { return initialized_; }
@@ -205,6 +224,7 @@ class CPVT_VariableText {
   bool multi_line_ = false;
   bool limit_width_ = false;
   bool auto_font_size_ = false;
+  TextDirection text_direction_ = TextDirection::kAuto;
   uint16_t sub_word_ = 0;
   int32_t limit_char_ = 0;
   int32_t char_array_ = 0;
