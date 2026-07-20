@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e699825_359907d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T23:28:27Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb554140_5e407b23",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T23:28:27Z",
+      "side": 1,
+      "message": "Preferably `TODO(bug_number)`, or possibly `TODO(username)`. Either way, the TODO should (indirectly) specify an owner.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bf0600_181e7321",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T23:28:27Z",
+      "side": 1,
+      "message": "Maybe the CL description can mention this instead, like in other CLs. Instead, mention what the correct AssertLeftToRightLayoutForEnglishAndHebrew() behavior should be.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9590bb_9256ea82",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T23:28:27Z",
+      "side": 1,
+      "message": "Since the latest patchset switched to an enum class, that opens up the potential for more enough values, whereas that was not possible before with a bool. Either check `content \u003d\u003d TextContent::kHebrewAndEnglish` here, or use an exhaustive switch statement.",
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4f2455_454b2698",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T23:28:27Z",
+      "side": 1,
+      "message": "Add a TODO here as well.",
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

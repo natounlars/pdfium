@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65313123_2739b145",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T23:28:27Z",
+      "side": 1,
+      "message": "Thanks, the `TextContent` change is fine, but the ordering in the test case names is still [TextContent, ParagraphDirection], while the code calls `TestTextLayout(ParagraphDirection, TextContent)`.",
+      "parentUuid": "28f1d269_e377a611",
+      "range": {
+        "startLine": 234,
+        "startChar": 25,
+        "endLine": 234,
+        "endChar": 72
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77e69f91_f94a6b7c",
         "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
         "patchSetId": 3
