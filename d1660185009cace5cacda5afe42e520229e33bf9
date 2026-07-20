@@ -47,6 +47,54 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "201b1836_6046d3e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T19:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "813ad054_9bef222a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e697d836_134382e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T19:43:35Z",
+      "side": 1,
+      "message": "Thanks! Will keep in mind for future subjects and descriptions",
+      "parentUuid": "2939cf1d_5719630a",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56dd40c_0ff7f0bb",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-07-18T00:46:12Z",
       "side": 1,
       "message": "CollectionSize() is a size_t to int converter, but STL classes generally use size_t.",
+      "range": {
+        "startLine": 704,
+        "startChar": 27,
+        "endLine": 704,
+        "endChar": 48
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8885bc0_354a80eb",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T19:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e56dd40c_0ff7f0bb",
       "range": {
         "startLine": 704,
         "startChar": 27,
@@ -89,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5780b125_fa66446f",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T19:43:35Z",
+      "side": 1,
+      "message": "would return nullptr if ICU can\u0027t allocate memory during ubidi_openSized, and if it does return nullptr, fallback handles accordingly",
+      "parentUuid": "1fc9a47f_ba5144c5",
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3058979_fc891203",
         "filename": "core/fpdfdoc/cpvt_section.cpp",
         "patchSetId": 1
@@ -100,6 +190,30 @@
       "writtenOn": "2026-07-18T00:46:12Z",
       "side": 1,
       "message": "Given where this is going, consider first refactoring GetWordRangeSpan() to take (start, length). Right now, line 737 subtracts `line_start`, and this adds is back.",
+      "range": {
+        "startLine": 753,
+        "startChar": 30,
+        "endLine": 753,
+        "endChar": 46
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229629d1_b96606c4",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T19:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3058979_fc891203",
       "range": {
         "startLine": 753,
         "startChar": 30,
@@ -123,6 +237,24 @@
       "writtenOn": "2026-07-18T00:46:12Z",
       "side": 1,
       "message": "Why use a vector and not a counter?",
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4b6eac_f3a98026",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T19:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "410598da_327d7d1b",
       "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
