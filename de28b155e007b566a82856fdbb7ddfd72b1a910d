@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea4341a_388a8c32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T16:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2df9eb1_b78bb399",
+      "revId": "de28b155e007b566a82856fdbb7ddfd72b1a910d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d003467_b1606a5c",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a49e61e_5163dba8",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T16:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d003467_b1606a5c",
+      "revId": "de28b155e007b566a82856fdbb7ddfd72b1a910d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affc8eaa_c9fb9399",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-07-17T23:52:41Z",
       "side": 1,
       "message": "Now that the switch-statement is in its own \"function\", add a NOTREACHED() at the end here. https://abseil.io/tips/147",
+      "revId": "de28b155e007b566a82856fdbb7ddfd72b1a910d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16edf88_4162a3bc",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T16:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "affc8eaa_c9fb9399",
       "revId": "de28b155e007b566a82856fdbb7ddfd72b1a910d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
