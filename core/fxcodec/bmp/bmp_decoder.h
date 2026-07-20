@@ -11,6 +11,7 @@
 
 #include <memory>
 
+#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/fx_types.h"
@@ -29,17 +30,13 @@ class ProgressiveDecoderContext;
 
 class BmpDecoder {
  public:
-  class Delegate {
-   public:
-    virtual bool BmpInputImagePositionBuf(uint32_t rcd_pos) = 0;
-    virtual void BmpReadScanline(uint32_t row_num,
-                                 pdfium::span<const uint8_t> row_buf) = 0;
-  };
+  using Delegate = BmpDecoderDelegate;
 
   enum class Status : uint8_t { kFail, kSuccess, kContinue };
 
   static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
       Delegate* pDelegate);
+
   static Status ReadHeader(ProgressiveDecoderContext* context,
                            int32_t* width,
                            int32_t* height,
@@ -47,19 +44,15 @@ class BmpDecoder {
                            int32_t* components,
                            pdfium::span<const FX_ARGB>* palette,
                            CFX_DIBAttribute* pAttribute);
+
   static Status LoadImage(ProgressiveDecoderContext* context);
+
   static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
+
   static bool Input(ProgressiveDecoderContext* context,
                     RetainPtr<CFX_CodecMemory> codec_memory);
-
-  // Only `static` methods.
-  BmpDecoder() = delete;
-  BmpDecoder(const BmpDecoder&) = delete;
-  BmpDecoder& operator=(const BmpDecoder&) = delete;
 };
 
 }  // namespace fxcodec
-
-using BmpDecoder = fxcodec::BmpDecoder;
 
 #endif  // CORE_FXCODEC_BMP_BMP_DECODER_H_
