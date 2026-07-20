@@ -70,6 +70,24 @@
       "parentUuid": "65980ee6_dd9cbcb9",
       "revId": "80525fc191e720e04abc838c35b10aa0adaddb96",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3e1675_248731f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T21:59:02Z",
+      "side": 1,
+      "message": "Well, this CL is still not formatted correctly. If `git cl format` doesn\u0027t work, then how about `clang-format -i core/fxcrt/cfx_bidi_resolver.h`? If that does not work either, then does `which clang-format` return the one in depot_tools? Is depot_tools at the front of the $PATH in your environment?",
+      "parentUuid": "33f62819_19f335b2",
+      "revId": "80525fc191e720e04abc838c35b10aa0adaddb96",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
