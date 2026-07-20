@@ -102,6 +102,13 @@ mod skrifa_ffi {
         pub glyph_index: u32,
     }
 
+    #[derive(Copy, Clone, PartialEq, Eq, Debug)]
+    pub struct CharmapRecord {
+        pub platform_id: i32,
+        pub encoding_id: i32,
+        pub encoding: u32,
+    }
+
     #[derive(Clone, Debug)]
     pub struct Outline {
         pub verbs: Vec<PathVerb>,
@@ -113,6 +120,7 @@ mod skrifa_ffi {
         type SkrifaFont<'a>;
         unsafe fn new_font<'a>(data: &'a [u8], index: u32) -> Box<SkrifaFont<'a>>;
         fn is_ok(&self) -> bool;
+        fn is_sfnt(&self) -> bool;
         fn font_type(&self) -> FaceFormat;
         unsafe fn postscript_name<'a>(&'a self) -> &'a str;
         unsafe fn family_name<'a>(&'a self) -> &'a str;
@@ -120,6 +128,7 @@ mod skrifa_ffi {
         fn units_per_em(&self) -> i32;
         fn ascent(&self) -> f32;
         fn descent(&self) -> f32;
+        fn font_bounds(&self) -> BoundingBox;
         fn num_glyphs(&self) -> u32;
         fn is_fixed_pitch(&self) -> bool;
         fn is_tricky(&self) -> bool;
@@ -140,6 +149,7 @@ mod skrifa_ffi {
         fn get_os2_panose(&self, panose: &mut Os2Panose) -> bool;
         fn get_os2_fs_type(&self, fs_type: &mut u16) -> bool;
         fn get_char_codes_and_indices(&self, max_char: u32) -> Vec<CharCodeAndIndex>;
+        fn get_charmaps(&self) -> Vec<CharmapRecord>;
         fn name_index(&self, name: &str) -> u32;
         fn glyph_bounds(&self, glyph_index: u32) -> BoundingBox;
 
@@ -156,8 +166,8 @@ mod skrifa_ffi {
 }
 
 use skrifa_ffi::{
-    BoundingBox, CharCodeAndIndex, CodePageRange, FaceFormat, Os2Panose, Outline, PathVerb, Point,
-    PsEncodingKind, UnicodeRange,
+    BoundingBox, CharCodeAndIndex, CharmapRecord, CodePageRange, FaceFormat, Os2Panose, Outline,
+    PathVerb, Point, PsEncodingKind, UnicodeRange,
 };
 
 pub enum SkrifaFont<'a> {
@@ -279,6 +289,113 @@ impl SkrifaFont<'_> {
 
     fn is_ok(&self) -> bool {
         !matches!(self, Self::Error)
+    }
+
+    fn is_sfnt(&self) -> bool {
+        matches!(self, Self::Sfnt(_))
+    }
+
+    fn font_bounds(&self) -> BoundingBox {
+        match self {
+            Self::Sfnt(sfnt) => {
+                use read_fonts::TableProvider;
+                if let Ok(head) = sfnt.font.head() {
+                    return BoundingBox {
+                        x_min: head.x_min() as f32,
+                        y_min: head.y_min() as f32,
+                        x_max: head.x_max() as f32,
+                        y_max: head.y_max() as f32,
+                    };
+                }
+            }
+            Self::Type1(type1) => {
+                let bbox = type1.bbox();
+                return BoundingBox {
+                    x_min: bbox.x_min.to_f32(),
+                    y_min: bbox.y_min.to_f32(),
+                    x_max: bbox.x_max.to_f32(),
+                    y_max: bbox.y_max.to_f32(),
+                };
+            }
+            Self::Cff(cff) => {
+                if let Some(meta) = cff.meta.as_ref() {
+                    let bbox = meta.bbox();
+                    return BoundingBox {
+                        x_min: bbox.x_min.to_f32(),
+                        y_min: bbox.y_min.to_f32(),
+                        x_max: bbox.x_max.to_f32(),
+                        y_max: bbox.y_max.to_f32(),
+                    };
+                }
+            }
+            _ => {}
+        }
+        BoundingBox { x_min: 0.0, y_min: 0.0, x_max: 0.0, y_max: 0.0 }
+    }
+
+    fn get_charmaps(&self) -> Vec<CharmapRecord> {
+        match self {
+            Self::Sfnt(sfnt) => {
+                use read_fonts::TableProvider;
+                let Ok(cmap) = sfnt.font.cmap() else {
+                    return Vec::new();
+                };
+                let mut records = Vec::new();
+                for record in cmap.encoding_records() {
+                    let platform_id = record.platform_id() as i32;
+                    let encoding_id = record.encoding_id() as i32;
+                    let encoding = match (platform_id, encoding_id) {
+                        (0, _) | (2, _) => 12,  // kUnicode
+                        (1, 0) => 3,            // kAppleRoman
+                        (1, 1) => 10,           // kSjis
+                        (1, 2) => 4,            // kBig5
+                        (1, 3) => 13,           // kWansung
+                        (1, 25) => 5,           // kGB2312
+                        (3, 0) => 11,           // kSymbol
+                        (3, 1) | (3, 10) => 12, // kUnicode
+                        (3, 2) => 10,           // kSjis
+                        (3, 3) => 5,            // kGB2312
+                        (3, 4) => 4,            // kBig5
+                        (3, 5) => 13,           // kWansung
+                        (3, 6) => 6,            // kJohab
+                        (4, _) => 0,            // kAdobeCustom
+                        _ => 8,                 // kNone
+                    };
+                    records.push(CharmapRecord { platform_id, encoding_id, encoding });
+                }
+                records
+            }
+            Self::Type1(type1) => {
+                let mut records = Vec::new();
+                if type1.unicode_charmap().iter().next().is_some() {
+                    records.push(CharmapRecord { platform_id: 3, encoding_id: 1, encoding: 12 });
+                }
+                let (encoding_id, encoding) = match type1.encoding().map(|e| e.predefined()) {
+                    Some(Some(PredefinedEncoding::Standard)) => (0, 2),
+                    Some(Some(PredefinedEncoding::Expert)) => (1, 1),
+                    Some(Some(PredefinedEncoding::IsoLatin1)) => (3, 7),
+                    _ => (2, 0),
+                };
+                records.push(CharmapRecord { platform_id: 7, encoding_id, encoding });
+                records
+            }
+            Self::Cff(cff) => {
+                let mut records = Vec::new();
+                if cff.unicode_cmap.as_ref().map(|c| c.iter().next().is_some()).unwrap_or(false) {
+                    records.push(CharmapRecord { platform_id: 3, encoding_id: 1, encoding: 12 });
+                }
+                let (encoding_id, encoding) =
+                    match cff.encoding.as_ref().and_then(|e| e.predefined()) {
+                        Some(PredefinedEncoding::Standard) => (0, 2),
+                        Some(PredefinedEncoding::Expert) => (1, 1),
+                        Some(PredefinedEncoding::IsoLatin1) => (3, 7),
+                        _ => (2, 0),
+                    };
+                records.push(CharmapRecord { platform_id: 7, encoding_id, encoding });
+                records
+            }
+            Self::Error => Vec::new(),
+        }
     }
 
     fn font_type(&self) -> FaceFormat {

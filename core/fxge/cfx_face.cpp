@@ -411,6 +411,11 @@ bool CFX_Face::HasGlyphNames() const {
 bool CFX_Face::IsTtOt() const {
   const bool ft_result = !!(GetRec()->face_flags & FT_FACE_FLAG_SFNT);
 #if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    CHECK_EQ(ft_result, skrifa_font_->font->is_sfnt());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   if (skia_typeface_) {
     CHECK_EQ(ft_result, skia_typeface_->countTables() > 0);
   }
@@ -555,6 +560,17 @@ FX_RECT CFX_Face::GetBBox() const {
               pdfium::checked_cast<int32_t>(GetRec()->bbox.xMax),
               pdfium::checked_cast<int32_t>(GetRec()->bbox.yMax));
 #if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    skrifa::BoundingBox bbox = skrifa_font_->font->font_bounds();
+    const FX_RECT skrifa_result =
+        FX_RECT(pdfium::checked_cast<int32_t>(bbox.x_min),
+                pdfium::checked_cast<int32_t>(bbox.y_min),
+                pdfium::checked_cast<int32_t>(bbox.x_max),
+                pdfium::checked_cast<int32_t>(bbox.y_max));
+    CHECK_EQ(ft_result, skrifa_result);
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   if (skia_typeface_) {
     SkFont font(skia_typeface_, GetUnitsPerEm());
     SkFontMetrics metrics;
@@ -1040,6 +1056,16 @@ int CFX_Face::GetGlyphWidth(uint32_t glyph_index,
 
   const int ft_result = EmAdjust(static_cast<int>(horizontal_advance));
 #if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok() && !subst_font) {
+    skrifa::Outline outline;
+    if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+      const int skrifa_result =
+          EmAdjust(static_cast<int>(outline.advance_width + 0.5));
+      CHECK_EQ(ft_result, skrifa_result);
+    }
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   if (skia_typeface_) {
     SkFont font(skia_typeface_, GetUnitsPerEm());
     font.setHinting(SkFontHinting::kNone);
@@ -1236,6 +1262,15 @@ std::optional<FX_RECT> CFX_Face::GetFontGlyphBBox(uint32_t glyph_index) {
       GetRec()->glyph->metrics.horiBearingX + GetRec()->glyph->metrics.width,
       GetRec()->glyph->metrics.horiBearingY, em, em);
 #if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok() && !IsTricky()) {
+    skrifa::BoundingBox bounds = skrifa_font_->font->glyph_bounds(glyph_index);
+    CHECK_EQ(ft_result.left, NormalizeFontMetric(bounds.x_min, em));
+    CHECK_EQ(ft_result.top, NormalizeFontMetric(bounds.y_min, em));
+    CHECK_EQ(ft_result.right, NormalizeFontMetric(bounds.x_max, em));
+    CHECK_EQ(ft_result.bottom, NormalizeFontMetric(bounds.y_max, em));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   if (skia_typeface_) {
     SkFont font(skia_typeface_, em);
     font.setHinting(SkFontHinting::kNone);
@@ -1411,83 +1446,183 @@ std::vector<CharCodeAndIndex> CFX_Face::GetCharCodesAndIndices(
 }
 
 CFX_Face::CharMap CFX_Face::GetCurrentCharMap() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  return GetRec()->charmap;
+  const CharMap ft_result = GetRec()->charmap;
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    if (ft_result) {
+      bool found = false;
+      for (FT_CharMap charmap : GetCharMaps()) {
+        if (charmap == static_cast<FT_CharMap>(ft_result)) {
+          found = true;
+          break;
+        }
+      }
+      CHECK(found);
+    }
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+  return ft_result;
 }
 
 std::optional<fxge::FontEncoding> CFX_Face::GetCurrentCharMapEncoding() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
   if (!GetRec()->charmap) {
     return std::nullopt;
   }
-  return ToFontEncoding(GetRec()->charmap->encoding);
+  const fxge::FontEncoding ft_result =
+      ToFontEncoding(GetRec()->charmap->encoding);
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    std::optional<fxge::FontEncoding> skrifa_result;
+    pdfium::span<const FT_CharMap> charmaps = GetCharMaps();
+    for (size_t i = 0; i < charmaps.size(); ++i) {
+      if (charmaps[i] == GetRec()->charmap) {
+        skrifa_result = static_cast<fxge::FontEncoding>(
+            skrifa_font_->font->get_charmaps()[i].encoding);
+        break;
+      }
+    }
+    CHECK_EQ(ft_result, skrifa_result.value());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+  return ft_result;
 }
 
 CFX_Face::CharMapId CFX_Face::GetCharMapIdByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
   return {.platform_id = GetCharMapPlatformIdByIndex(index),
           .encoding_id = GetCharMapEncodingIdByIndex(index)};
 }
 
 int CFX_Face::GetCharMapPlatformIdByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  return GetCharMaps()[index]->platform_id;
+  const int ft_result = GetCharMaps()[index]->platform_id;
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    CHECK_EQ(ft_result, skrifa_font_->font->get_charmaps()[index].platform_id);
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+  return ft_result;
 }
 
 int CFX_Face::GetCharMapEncodingIdByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  return GetCharMaps()[index]->encoding_id;
+  const int ft_result = GetCharMaps()[index]->encoding_id;
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    CHECK_EQ(ft_result, skrifa_font_->font->get_charmaps()[index].encoding_id);
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+  return ft_result;
 }
 
 fxge::FontEncoding CFX_Face::GetCharMapEncodingByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  return ToFontEncoding(GetCharMaps()[index]->encoding);
+  const fxge::FontEncoding ft_result =
+      ToFontEncoding(GetCharMaps()[index]->encoding);
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    CHECK_EQ(ft_result,
+             static_cast<fxge::FontEncoding>(
+                 skrifa_font_->font->get_charmaps()[index].encoding));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+  return ft_result;
 }
 
 size_t CFX_Face::GetCharMapCount() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  return GetRec()->charmaps
-             ? pdfium::checked_cast<size_t>(GetRec()->num_charmaps)
-             : 0;
+  const size_t ft_result =
+      GetRec()->charmaps ? pdfium::checked_cast<size_t>(GetRec()->num_charmaps)
+                         : 0;
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    CHECK_EQ(ft_result, skrifa_font_->font->get_charmaps().size());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+  return ft_result;
 }
 
 pdfium::span<const FT_CharMap> CFX_Face::GetCharMaps() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
   size_t count = GetCharMapCount();
   if (count == 0) {
     return {};
   }
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    auto charmaps = skrifa_font_->font->get_charmaps();
+    CHECK_EQ(count, charmaps.size());
+    for (size_t i = 0; i < count; ++i) {
+      CHECK_EQ(UNSAFE_BUFFERS(GetRec()->charmaps[i]->platform_id),
+               charmaps[i].platform_id);
+      CHECK_EQ(UNSAFE_BUFFERS(GetRec()->charmaps[i]->encoding_id),
+               charmaps[i].encoding_id);
+    }
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
   // SAFETY: required from library to provide correct count.
   return UNSAFE_BUFFERS({GetRec()->charmaps, count});
 }
 
 void CFX_Face::SetCharMap(CharMap map) {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
   FT_Set_Charmap(GetRec(), static_cast<FT_CharMap>(map));
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    if (map) {
+      bool found = false;
+      for (FT_CharMap charmap : GetCharMaps()) {
+        if (charmap == static_cast<FT_CharMap>(map)) {
+          found = true;
+          break;
+        }
+      }
+      CHECK(found);
+    }
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
 }
 
 void CFX_Face::SetCharMapByIndex(size_t index) {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
   CHECK_LT(index, GetCharMapCount());
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    CHECK_LT(index, skrifa_font_->font->get_charmaps().size());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
   // SAFETY: required from library as enforced by check above.
   SetCharMap(UNSAFE_BUFFERS(GetRec()->charmaps[index]));
 }
 
 bool CFX_Face::SelectCharMap(fxge::FontEncoding encoding) {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
   FT_Error error = FT_Select_Charmap(GetRec(), ToFTEncoding(encoding));
-  return !error;
+  const bool ft_result = !error;
+#if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+    bool skrifa_result = false;
+    for (const auto& charmap : skrifa_font_->font->get_charmaps()) {
+      if (static_cast<fxge::FontEncoding>(charmap.encoding) == encoding) {
+        skrifa_result = true;
+        break;
+      }
+    }
+    CHECK_EQ(ft_result, skrifa_result);
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+#endif  // defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
+  return ft_result;
 }
 
 #if defined(PDF_ENABLE_XFA)

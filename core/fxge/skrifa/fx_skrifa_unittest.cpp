@@ -227,3 +227,40 @@ TEST(FxSkrifaTest, TestRobotoGlyph2344Bounds) {
   EXPECT_EQ(ft_x_max, skrifa_bbox.x_max);
   EXPECT_EQ(ft_y_max, skrifa_bbox.y_max);
 }
+
+TEST(FxSkrifaTest, TestGetCharmaps) {
+  std::string font_path = PathService::GetTestFilePath("fonts/bug_2094.ttf");
+  std::vector<uint8_t> bytes = GetFileContents(font_path.c_str());
+
+  auto font = skrifa::new_font(rust::Slice<const uint8_t>(bytes), 0);
+  ASSERT_TRUE(font->is_ok());
+
+  auto charmaps = font->get_charmaps();
+  EXPECT_FALSE(charmaps.empty());
+}
+
+TEST(FxSkrifaTest, TestIsSfnt) {
+  std::string ttf_path = PathService::GetTestFilePath("fonts/bug_2094.ttf");
+  std::vector<uint8_t> ttf_bytes = GetFileContents(ttf_path.c_str());
+  auto ttf_font = skrifa::new_font(rust::Slice<const uint8_t>(ttf_bytes), 0);
+  ASSERT_TRUE(ttf_font->is_ok());
+  EXPECT_TRUE(ttf_font->is_sfnt());
+
+  std::string cff_path = PathService::GetTestFilePath("fonts/foxit_fixed.cff");
+  std::vector<uint8_t> cff_bytes = GetFileContents(cff_path.c_str());
+  auto cff_font = skrifa::new_font(rust::Slice<const uint8_t>(cff_bytes), 0);
+  ASSERT_TRUE(cff_font->is_ok());
+  EXPECT_FALSE(cff_font->is_sfnt());
+}
+
+TEST(FxSkrifaTest, TestFontBounds) {
+  std::string font_path = PathService::GetTestFilePath("fonts/bug_2094.ttf");
+  std::vector<uint8_t> bytes = GetFileContents(font_path.c_str());
+
+  auto font = skrifa::new_font(rust::Slice<const uint8_t>(bytes), 0);
+  ASSERT_TRUE(font->is_ok());
+
+  skrifa::BoundingBox bounds = font->font_bounds();
+  EXPECT_NE(bounds.x_min, bounds.x_max);
+  EXPECT_NE(bounds.y_min, bounds.y_max);
+}
