@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbd7f64_eeb978d8",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:14:18Z",
+      "side": 1,
+      "message": "In all the names, does having \"Mixed\" add any value?",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f7f3c2_9f5d8ae2",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:14:18Z",
+      "side": 1,
+      "message": "Maybe this should just mention it is testing the PopulateSectionWithMixedEnglishAndHebrew() behavior. Then readers can look a few lines up and see exactly what is happening, and see the connection between the two methods.",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e9741c_cfa20eb0",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:14:18Z",
+      "side": 1,
+      "message": "Usually one would write a TODO comment here as a stronger indicator that there is work to be done. Generally applicable anytime test code is just documenting existing, buggy behavior.",
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb988f0_91eb7176",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:14:18Z",
+      "side": 1,
+      "message": "The test case names use [MixedEnglishAndHebrew, AutoDirection], while the TestMixedTextLayout() call is [TextDirection::kAuto, true], where presumably true means MixedEnglishAndHebrew. Can they be consistent?",
+      "range": {
+        "startLine": 234,
+        "startChar": 25,
+        "endLine": 234,
+        "endChar": 72
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e69f91_f94a6b7c",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T20:14:18Z",
+      "side": 1,
+      "message": "The AI also likes to emphasis various things, but it\u0027s largely not necessary.",
+      "range": {
+        "startLine": 281,
+        "startChar": 15,
+        "endLine": 281,
+        "endChar": 63
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
