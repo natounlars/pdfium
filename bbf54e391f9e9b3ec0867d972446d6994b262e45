@@ -16,6 +16,263 @@
       "message": "Chad, any further comments? Thanks heaps.",
       "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f5df41_978d6fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773309
+      },
+      "writtenOn": "2026-07-20T19:53:47Z",
+      "side": 1,
+      "message": "Just a couple of small suggestions for simplification and then an alternate approach to computing the bbox that saves some allocations.",
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabae036_26b24324",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 4773309
+      },
+      "writtenOn": "2026-07-20T19:53:47Z",
+      "side": 1,
+      "message": "Do the tests still pass if we just use the outline path unconditionally instead of including the special case for Sfnt? If so, I\u0027d recommend going with that. It would also be possible to include another implementation of OutlinePen that simply computes bounds rather than accumulating the full path, avoiding the allocations (see next comment).",
+      "fixSuggestions": [
+        {
+          "fixId": "c61197da_b9b97941",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    metrics::Metrics,\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 450,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "        let mut outline \u003d Outline { verbs: Vec::new(), points: Vec::new(), advance_width: 0.0 };\n        if self.unscaled_outline(gid, \u0026mut outline) {\n            if !outline.points.is_empty() {\n                let mut x_min \u003d f32::MAX;\n                let mut y_min \u003d f32::MAX;\n                let mut x_max \u003d f32::MIN;\n                let mut y_max \u003d f32::MIN;\n                for p in \u0026outline.points {\n                    x_min \u003d x_min.min(p.x);\n                    y_min \u003d y_min.min(p.y);\n                    x_max \u003d x_max.max(p.x);\n                    y_max \u003d y_max.max(p.y);\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "                return BoundingBox { x_min, y_min, x_max, y_max };\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 482,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2f8aee_2125037d",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 4773309
+      },
+      "writtenOn": "2026-07-20T19:53:47Z",
+      "side": 1,
+      "message": "If you would like to build a more efficient bounds path, I\u0027d recommend changing this to take `outline: \u0026mut impl OutlinePen` and return the optional width. Then add a new impl of OutlinePen that computes the bounding box and pass that to this function from get_glyph_bounds which should use the same code path for all formats (no exception for Sfnt). For the actual outline case, you\u0027ll need to clear the outline in the callers to maintain current behavior.",
+      "fixSuggestions": [
+        {
+          "fixId": "8c52672a_94692e65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    metrics::Metrics,\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "struct BoundingBoxPen {\n    x_min: f32,\n    y_min: f32,\n    x_max: f32,\n    y_max: f32,\n    has_points: bool,\n}\n\nimpl BoundingBoxPen {\n    fn new() -\u003e Self {\n        Self {\n            x_min: f32::MAX,\n            y_min: f32::MAX,\n            x_max: f32::MIN,\n            y_max: f32::MIN,\n            has_points: false,\n        }\n    }\n\n    fn update_bounds(\u0026mut self, x: f32, y: f32) {\n        self.x_min \u003d self.x_min.min(x);\n        self.y_min \u003d self.y_min.min(y);\n        self.x_max \u003d self.x_max.max(x);\n        self.y_max \u003d self.y_max.max(y);\n        self.has_points \u003d true;\n    }\n\n    fn to_bounding_box(\u0026self) -\u003e BoundingBox {\n        if self.has_points {\n            BoundingBox { x_min: self.x_min, y_min: self.y_min, x_max: self.x_max, y_max: self.y_max }\n        } else {\n            BoundingBox { x_min: 0.0, y_min: 0.0, x_max: 0.0, y_max: 0.0 }\n        }\n    }\n}\n\nimpl OutlinePen for BoundingBoxPen {\n    fn move_to(\u0026mut self, x: f32, y: f32) {\n        self.update_bounds(x, y);\n    }\n\n    fn line_to(\u0026mut self, x: f32, y: f32) {\n        self.update_bounds(x, y);\n    }\n\n    fn quad_to(\u0026mut self, cx0: f32, cy0: f32, x: f32, y: f32) {\n        self.update_bounds(cx0, cy0);\n        self.update_bounds(x, y);\n    }\n\n    fn curve_to(\u0026mut self, cx0: f32, cy0: f32, cx1: f32, cy1: f32, x: f32, y: f32) {\n        self.update_bounds(cx0, cy0);\n        self.update_bounds(cx1, cy1);\n        self.update_bounds(x, y);\n    }\n\n    fn close(\u0026mut self) {}\n}\n\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 431,
+                "endChar": 0
+              },
+              "replacement": "        outline.verbs.clear();\n        outline.points.clear();\n        outline.advance_width \u003d 0.0;\n        if let Some(width) \u003d self.outline_impl(gid, Some(ppem), outline) {\n            outline.advance_width \u003d width;\n            true\n        } else {\n            false\n        }\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 434,
+                "startChar": 0,
+                "endLine": 435,
+                "endChar": 0
+              },
+              "replacement": "        outline.verbs.clear();\n        outline.points.clear();\n        outline.advance_width \u003d 0.0;\n        if let Some(width) \u003d self.outline_impl(gid, None, outline) {\n            outline.advance_width \u003d width;\n            true\n        } else {\n            false\n        }\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 450,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": "        let mut bbox_pen \u003d BoundingBoxPen::new();\n        if self.outline_impl(gid, None, \u0026mut bbox_pen).is_some() {\n            bbox_pen.to_bounding_box()\n        } else {\n            BoundingBox { x_min: 0.0, y_min: 0.0, x_max: 0.0, y_max: 0.0 }\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 491,
+                "endChar": 0
+              },
+              "replacement": "    fn outline_impl(\u0026self, gid: u32, ppem: Option\u003cf32\u003e, outline: \u0026mut impl OutlinePen) -\u003e Option\u003cf32\u003e {\n"
+            },
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 513,
+                "startChar": 0,
+                "endLine": 515,
+                "endChar": 0
+              },
+              "replacement": "        Some(width)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f983d24_bcff04ca",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 4773309
+      },
+      "writtenOn": "2026-07-20T19:53:47Z",
+      "side": 1,
+      "message": "I believe this can be simplified into `cff.font.string(*sid) \u003d\u003d Some(name.as_bytes())`",
+      "fixSuggestions": [
+        {
+          "fixId": "cd756b94_b315e8ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 610,
+                "startChar": 0,
+                "endLine": 618,
+                "endChar": 0
+              },
+              "replacement": "                        .find(|(_gid, sid)| cff.font.string(*sid) \u003d\u003d Some(name.as_bytes()))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd3de50_40794edb",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 4773309
+      },
+      "writtenOn": "2026-07-20T19:53:47Z",
+      "side": 1,
+      "message": "Similar to above, this can be done with an iterator: `type1.glyph_names().find(|(_, gname)| *gname \u003d\u003d name).map(|(gid, _)| gid.to_u32()).unwrap_or_default()`.",
+      "fixSuggestions": [
+        {
+          "fixId": "a7056f4d_e2341236",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/skrifa/src/main.rs",
+              "range": {
+                "startLine": 625,
+                "startChar": 0,
+                "endLine": 633,
+                "endChar": 0
+              },
+              "replacement": "                type1\n                    .glyph_names()\n                    .find(|(_, gname)| *gname \u003d\u003d name)\n                    .map(|(gid, _)| gid.to_u32())\n                    .unwrap_or_default()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
