@@ -78,6 +78,11 @@ declare_args() {
   # Note that `pdf_enable_rust_png` requires Skia and Rust support.
   pdf_enable_rust_png = pdf_enable_rust_png_override
 
+  # Build PDFium with Rust-based BMP decoder. If enabled, it ensures that PDFium
+  # doesn't depend on its native C++ BMP decoder. Note that
+  # `pdf_enable_rust_bmp` requires Skia and Rust support.
+  pdf_enable_rust_bmp = pdf_enable_rust_bmp_override
+
   # Build PDFium standalone. Now only controls whether the test binaries
   # are built. Most logic is conditioned by build_with_chromium.
   pdf_is_standalone = false
@@ -117,3 +122,7 @@ assert(
 assert(
     !pdf_enable_rust_png || (enable_rust && enable_rust_cxx && pdf_use_skia),
     "pdf_enable_rust_png=true requires enable_rust=true, enable_rust_cxx=true, and pdf_use_skia=true")
+
+assert(
+    !pdf_enable_rust_bmp || (enable_rust && enable_rust_cxx && pdf_use_skia),
+    "pdf_enable_rust_bmp=true requires enable_rust=true, enable_rust_cxx=true, and pdf_use_skia=true")

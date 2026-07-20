@@ -23,7 +23,11 @@
 #include "core/fxge/dib/fx_dib.h"
 
 #ifdef PDF_ENABLE_XFA_BMP
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_BMP)
+#include "core/fxcodec/bmp/skia_bmp_decoder.h"
+#else
 #include "core/fxcodec/bmp/bmp_decoder.h"
+#endif
 #endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
