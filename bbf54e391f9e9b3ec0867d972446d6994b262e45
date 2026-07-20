@@ -100,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88501258_e8545842",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-20T21:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabae036_26b24324",
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2f8aee_2125037d",
@@ -205,6 +223,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956c9e2f_1259a5cf",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-20T21:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e2f8aee_2125037d",
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f983d24_bcff04ca",
@@ -240,6 +276,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fbf1bc_445da941",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-20T21:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f983d24_bcff04ca",
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fd3de50_40794edb",
@@ -271,6 +325,24 @@
           ]
         }
       ],
+      "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5a1361_f29f422d",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-20T21:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd3de50_40794edb",
       "revId": "bbf54e391f9e9b3ec0867d972446d6994b262e45",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
