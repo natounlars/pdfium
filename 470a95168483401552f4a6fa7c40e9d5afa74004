@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f321442_51e0840b",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T18:40:47Z",
+      "side": 1,
+      "message": "Only needs the alignment instead of `this`?",
+      "range": {
+        "startLine": 685,
+        "startChar": 31,
+        "endLine": 685,
+        "endChar": 35
+      },
+      "revId": "470a95168483401552f4a6fa7c40e9d5afa74004",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
