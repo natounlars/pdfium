@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13fbfca_ad8d0a3d",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T23:15:38Z",
+      "side": 1,
+      "message": "no",
+      "parentUuid": "8dbd7f64_eeb978d8",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f7f3c2_9f5d8ae2",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-20T20:14:18Z",
       "side": 1,
       "message": "Maybe this should just mention it is testing the PopulateSectionWithMixedEnglishAndHebrew() behavior. Then readers can look a few lines up and see exactly what is happening, and see the connection between the two methods.",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 57
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75731fa2_582eac31",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T23:15:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f7f3c2_9f5d8ae2",
       "range": {
         "startLine": 74,
         "startChar": 7,
@@ -64,6 +112,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffe05f5_cd848e66",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T23:15:38Z",
+      "side": 1,
+      "message": "added TODO and added link to appropriate CL",
+      "parentUuid": "87e9741c_cfa20eb0",
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eb988f0_91eb7176",
@@ -87,6 +153,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f1d269_e377a611",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T23:15:38Z",
+      "side": 1,
+      "message": "Done. Introduced a `TextContent` enum to replace the boolean, making the arguments explicitly match the test case name",
+      "parentUuid": "2eb988f0_91eb7176",
+      "range": {
+        "startLine": 234,
+        "startChar": 25,
+        "endLine": 234,
+        "endChar": 72
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e69f91_f94a6b7c",
@@ -100,6 +190,30 @@
       "writtenOn": "2026-07-20T20:14:18Z",
       "side": 1,
       "message": "The AI also likes to emphasis various things, but it\u0027s largely not necessary.",
+      "range": {
+        "startLine": 281,
+        "startChar": 15,
+        "endLine": 281,
+        "endChar": 63
+      },
+      "revId": "7fcec80701cff304af133fc2fa137ecdc149d8e1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12fe3285_9193abda",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T23:15:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e69f91_f94a6b7c",
       "range": {
         "startLine": 281,
         "startChar": 15,
