@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da33454_1d718896",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T18:18:29Z",
+      "side": 1,
+      "message": "Please use ISO 32000-1:2008. https://pdfium-review.googlesource.com/c/149091",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "d10308dda39f650b3235523be2e297f63d330e3f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
