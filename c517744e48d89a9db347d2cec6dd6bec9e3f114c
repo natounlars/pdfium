@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c07fbe0_877e8e9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-20T18:53:20Z",
+      "side": 1,
+      "message": "Are the two enums fundamentally the same concept? If so, it should be fine to use the type in fxcrt, which is more foundational, in a higher level component.\n\nIn Chromium, look at `base::i18n::TextDirection` usage. Does that enum get used all over the place, or do higher level code define their own to \"avoid leaking\"?",
+      "parentUuid": "b64ad783_4189bea9",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ce33480_67495bca",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
