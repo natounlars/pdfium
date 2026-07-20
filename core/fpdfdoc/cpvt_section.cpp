@@ -9,13 +9,14 @@
 #include <algorithm>
 #include <array>
 #include <memory>
+#include <utility>
 
 #include "core/fpdfdoc/cpvt_variabletext.h"
 #include "core/fpdfdoc/cpvt_wordinfo.h"
+#include "core/fxcrt/cfx_bidi_resolver.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/containers/adapters.h"
-#include "core/fxcrt/fx_bidi.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/stl_util.h"
 
@@ -699,6 +700,31 @@ CPVT_FloatRect CPVT_Section::OutputLines(const CPVT_FloatRect& rect) const {
   float fMinY = 0.0f;
   float fMaxY = rect.Height();
 
+  std::unique_ptr<CFX_BidiResolver> bidi_resolver;
+  if (!word_array_.empty()) {
+    std::u16string paragraph_text;
+    paragraph_text.reserve(word_array_.size());
+    for (const auto& word : word_array_) {
+      paragraph_text.push_back(static_cast<char16_t>(word->Word));
+    }
+
+    CFX_BidiResolver::ParagraphDirection base_direction;
+    switch (vt_->GetTextDirection()) {
+      case CPVT_VariableText::TextDirection::kLeftToRight:
+        base_direction = CFX_BidiResolver::ParagraphDirection::kLeftToRight;
+        break;
+      case CPVT_VariableText::TextDirection::kRightToLeft:
+        base_direction = CFX_BidiResolver::ParagraphDirection::kRightToLeft;
+        break;
+      case CPVT_VariableText::TextDirection::kAuto:
+        base_direction = CFX_BidiResolver::ParagraphDirection::kAuto;
+        break;
+    }
+
+    bidi_resolver =
+        CFX_BidiResolver::Create(std::move(paragraph_text), base_direction);
+  }
+
   float fPosY = 0.0f;
   for (const auto& line : line_array_) {
     float fPosX =
@@ -708,41 +734,38 @@ CPVT_FloatRect CPVT_Section::OutputLines(const CPVT_FloatRect& rect) const {
 
     line->line_info_.fLineX = fPosX - fMinX;
     line->line_info_.fLineY = fPosY - fMinY;
-    pdfium::span<const std::unique_ptr<CPVT_WordInfo>> words = GetWordRangeSpan(
-        line->line_info_.nBeginWordIndex, line->line_info_.nEndWordIndex + 1);
 
-    WideString line_str;
-    line_str.Reserve(words.size());
-    for (const auto& word : words) {
-      line_str += word->Word;
-    }
+    int32_t line_start = line->line_info_.nBeginWordIndex;
+    int32_t line_length = line->line_info_.nEndWordIndex - line_start + 1;
 
-    CFX_BidiString bidi(line_str);
-    const bool is_overall_direction_right =
-        bidi.OverallDirection() == CFX_BidiChar::Direction::kRight;
-
-    auto position_word = [&](CPVT_WordInfo& word) {
+    auto position_word = [&](CPVT_WordInfo& word, bool is_rtl) {
+      word.is_rtl = is_rtl;
       word.fWordX = fPosX - fMinX;
       word.fWordY = fPosY - fMinY;
       fPosX += vt_->GetWordWidth(word);
     };
 
-    for (const auto& segment : bidi) {
-      auto segment_words = words.subspan(segment.start, segment.count);
-      const bool is_rtl =
-          (segment.direction == CFX_BidiChar::Direction::kRight ||
-           (segment.direction == CFX_BidiChar::Direction::kNeutral &&
-            is_overall_direction_right));
+    std::vector<CFX_BidiResolver::ResolvedRun> visual_runs;
+    if (bidi_resolver) {
+      visual_runs =
+          bidi_resolver->GetVisualRunsForLine(line_start, line_length);
+    }
 
-      if (is_rtl) {
-        for (const auto& word : pdfium::Reversed(segment_words)) {
-          word->is_rtl = true;
-          position_word(*word);
-        }
-      } else {
-        for (const auto& word : segment_words) {
-          word->is_rtl = false;
-          position_word(*word);
+    if (visual_runs.empty()) {
+      for (const auto& word : GetWordRangeSpan(line_start, line_length)) {
+        position_word(*word, false);
+      }
+    } else {
+      for (const auto& run : visual_runs) {
+        auto run_words = GetWordRangeSpan(run.start, run.length);
+        if (run.is_rtl) {
+          for (const auto& word : pdfium::Reversed(run_words)) {
+            position_word(*word, true);
+          }
+        } else {
+          for (const auto& word : run_words) {
+            position_word(*word, false);
+          }
         }
       }
     }
@@ -780,9 +803,9 @@ CPVT_Section::WordRangeIteratorPair CPVT_Section::GetWordRangeIteratorPair(
 }
 
 pdfium::span<const std::unique_ptr<CPVT_WordInfo>>
-CPVT_Section::GetWordRangeSpan(int32_t begin_index, int32_t end_index) const {
+CPVT_Section::GetWordRangeSpan(int32_t start, int32_t length) const {
   WordRangeIteratorPair range =
-      GetWordRangeIteratorPair(begin_index, end_index);
+      GetWordRangeIteratorPair(start, start + length);
   // SAFETY: GetWordRangeIteratorPair() above returns valid iterators or
   // `word_array_.end()`.
   return UNSAFE_BUFFERS(pdfium::span<const std::unique_ptr<CPVT_WordInfo>>(
