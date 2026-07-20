@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4f386c_3fb3f0f3",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-20T20:36:16Z",
+      "side": 1,
+      "message": "Make 3 a constant and reuse. I think this has the same context as lines 1040 and 1070?",
+      "range": {
+        "startLine": 1071,
+        "startChar": 29,
+        "endLine": 1071,
+        "endChar": 30
+      },
+      "revId": "6505f38e1959911f13683b6b8739653f6d5847ac",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
