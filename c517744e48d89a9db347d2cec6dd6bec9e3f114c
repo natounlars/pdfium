@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b64ad783_4189bea9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T17:55:17Z",
+      "side": 1,
+      "message": "I kept them separate to avoid leaking fxcrt types directly into fpdfdoc\u0027s public interface. Since CPVT_VariableText acts as the higher-level document layer, it feels cleaner for it to own its state and just map it to the resolver\u0027s enum internally right before invoking the layout engine",
+      "parentUuid": "1f588111_81547f70",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ce33480_67495bca",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "writtenOn": "2026-07-17T23:55:48Z",
       "side": 1,
       "message": "See comments in the `Alignment` CL. They mostly apply here.",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6378f90_be096c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T17:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce33480_67495bca",
       "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -66,6 +102,24 @@
       "writtenOn": "2026-07-17T23:55:48Z",
       "side": 1,
       "message": "This is not part of the PDF-spec, right? Add a comment for that.",
+      "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47c0f76_428cf7e7",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-20T17:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d63ce6_89989bc6",
       "revId": "c517744e48d89a9db347d2cec6dd6bec9e3f114c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
