@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3965cee5_2f7d01b7",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T21:04:24Z",
+      "side": 1,
+      "message": "A few CLs later in this CL chain, this will get renamed to AssertEnglishAndHebrewLayout(). Why not just start with that name here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "4676215cefbe2e2a2659cf3200350270f101fef3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
