@@ -16,6 +16,7 @@
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
+#include "core/fxge/skia/codec_memory_sk_stream.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkStream.h"
 
@@ -44,35 +45,6 @@ sk_sp<SkColorSpace> GetTargetColorSpace(double gamma) {
 
   return SkColorSpace::Make(profile);
 }
-
-// Implements/exposes `SkStream` API on top of `CFX_CodecMemory`.
-//
-// Note that the exposed API does *not* support seeking/rewinding, because this
-// layer only has access to the `CFX_CodecMemory` pushed into `ContinueDecode`
-// and can't reach for `IFX_SeekableReadStream` from which the bytes have been
-// pulled into `CFX_CodecMemory`.  This lack of support for seeking/rewinding
-// requires avoiding calling any Skia APIs that may necessitate this
-// functionality later (e.g. calling `SkCodec::getFrameCount` may attempt to
-// read metadata of subsequent frames).  This is not an issue today, because
-// PDFium only needs to decode the first (or only) image / animation frame.
-class CodecMemoryStream final : public SkStream {
- public:
-  explicit CodecMemoryStream(RetainPtr<CFX_CodecMemory> codec_memory)
-      : codec_memory_(std::move(codec_memory)) {}
-
-  size_t read(void* buffer, size_t size) override {
-    // SAFETY: Relying on the caller to pass correct `buffer` and `size`.
-    uint8_t* bytes = static_cast<uint8_t*>(buffer);
-    auto byte_span = UNSAFE_BUFFERS(pdfium::span(bytes, size));
-
-    return codec_memory_->ReadBlock(byte_span);
-  }
-
-  bool isAtEnd() const override { return codec_memory_->IsEOF(); }
-
- private:
-  RetainPtr<CFX_CodecMemory> const codec_memory_;
-};
 
 class SkiaPngContext final : public ProgressiveDecoderContext {
  public:
@@ -154,7 +126,7 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
     case State::kNoDecoder: {
       CHECK(!decoder_);
       auto stream =
-          std::make_unique<CodecMemoryStream>(std::move(codec_memory));
+          std::make_unique<CodecMemorySkStream>(std::move(codec_memory));
       SkCodec::Result result = SkCodec::kSuccess;
 #ifdef PDF_ENABLE_RUST_PNG
       decoder_ = SkPngRustDecoder::Decode(std::move(stream), &result);
