@@ -22,6 +22,30 @@
       },
       "revId": "4676215cefbe2e2a2659cf3200350270f101fef3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afb8843_c3e1c1eb",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T22:35:31Z",
+      "side": 1,
+      "message": "this CL is documenting the behavior where the layout engine positions everything LTR, the name just highlights that we are asserting LTR visual order. the CL where the renaming of the test happens will use ICU UBA layout where the English words are positioned LTR and the Hebrew words RTL in the same run. Since it\u0027s no longer LTR visual order, we rename it to the general name.\n\nSince this is a chain, nobody will see `AssertLeftToRightLayoutForEnglishAndHebrew()` and be confused why it changes. Will change to `AssertEnglishAndHebrewLayout()`.",
+      "parentUuid": "3965cee5_2f7d01b7",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "4676215cefbe2e2a2659cf3200350270f101fef3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
