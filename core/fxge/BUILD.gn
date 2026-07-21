@@ -146,6 +146,12 @@ source_set("fxge") {
       "skia/cfx_dibbase_skia.cpp",
       "skia/fx_skia_device.cpp",
     ]
+    if (pdf_enable_rust_png) {
+      sources += [
+        "skia/codec_memory_sk_stream.cpp",
+        "skia/codec_memory_sk_stream.h",
+      ]
+    }
     public_deps += [ "//skia" ]
 
     if (pdf_skia_font_manager_target != "") {
