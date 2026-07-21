@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6dc43c_d055cfcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T17:36:08Z",
+      "side": 1,
+      "message": "But this CL creates core/fxcodec/codec_memory_sk_stream.h",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b0710b_3c8569d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T17:36:08Z",
+      "side": 1,
+      "message": "just \"CodecMemorySkStream\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80afbcef_582f00e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T17:36:08Z",
+      "side": 1,
+      "message": "go/avoid-we",
+      "range": {
+        "startLine": 11,
+        "startChar": 63,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7e7f2503_8502fda3",
@@ -14,6 +83,63 @@
       "writtenOn": "2026-07-21T17:29:14Z",
       "side": 1,
       "message": "Did you mean to send this out for review / CQ+1?",
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5665d7cd_07e4ae0a",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T17:36:08Z",
+      "side": 1,
+      "message": "Don\u0027t put this in the middle of a set of pdf_enable_xfa_foo conditionals.",
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20043162_3cb86924",
+        "filename": "core/fxcodec/codec_memory_sk_stream.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T17:36:08Z",
+      "side": 1,
+      "message": "Not needed. Check the other includes as well.",
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e375e242_d990461b",
+        "filename": "core/fxcodec/codec_memory_sk_stream.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T17:36:08Z",
+      "side": 1,
+      "message": "If this class is going to be reused, then it may want to stop discussing a specific use case.",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 78
+      },
       "revId": "1a0957576e48e415547fff1129617120a1f597f9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
