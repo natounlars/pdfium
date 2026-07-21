@@ -88,6 +88,24 @@
       "parentUuid": "b654516e_f158624c",
       "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c090d9_181683af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-21T13:00:35Z",
+      "side": 1,
+      "message": "If it sounds fine, then I can abandon this and delete the cache mechanism in the previous CL. Or, or do let me know if there are any other hidden costs I am missing.\n\nI also tried my own reproduction samples, but most of them didn\u0027t work (caused some issues in pdfium_test or didn\u0027t hit the right codepath) or are unlikely in daily usage (I had one testcase, for instance, that used an extremely large gradient, and still the no cache_ approach was significantly faster, although I don\u0027t remember the exact number).",
+      "parentUuid": "d0b41288_5d40c456",
+      "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
