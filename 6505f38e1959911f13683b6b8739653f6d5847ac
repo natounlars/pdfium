@@ -22,6 +22,30 @@
       },
       "revId": "6505f38e1959911f13683b6b8739653f6d5847ac",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef330fc4_7b07cdb2",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-21T02:31:08Z",
+      "side": 1,
+      "message": "Highly possible that this may be refactored entirely at some point.\nhttps://pdfium-review.googlesource.com/c/pdfium/+/151770/comments/13ed85bd_776c10ba.",
+      "parentUuid": "3c4f386c_3fb3f0f3",
+      "range": {
+        "startLine": 1071,
+        "startChar": 29,
+        "endLine": 1071,
+        "endChar": 30
+      },
+      "revId": "6505f38e1959911f13683b6b8739653f6d5847ac",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
