@@ -159,6 +159,30 @@
       },
       "revId": "1a0957576e48e415547fff1129617120a1f597f9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbbeec65_e53f4894",
+        "filename": "core/fxcodec/codec_memory_sk_stream.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T17:38:21Z",
+      "side": 1,
+      "message": "But maybe just leave it if the next CL is going to delete all this.",
+      "parentUuid": "e375e242_d990461b",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 78
+      },
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
