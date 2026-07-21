@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18e19ea2_a0a440f4",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-21T18:22:46Z",
+      "side": 1,
+      "message": "Aren\u0027t you still missing the test case I mentioned in this comment? I read https://pdfium-review.googlesource.com/c/pdfium/+/152370 but what is needed is a case that starts RTL then does RTL /ActualText so the CFX_BidiString class does not make a new segment at the start of the /ActualText since the whole run is RTL.\n\nThe thing I\u0027m concerned about is this code checks only the first character of the bidi segment and I\u0027m not sure that it always aligns with /ActualText boundaries.\n\nMultiple bidi segments inside an /ActualText is nice to have but what\u0027s needed is a single bidi segment that is bigger than the /ActualText.",
+      "parentUuid": "dd571ddd_63eaf087",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 855,
+        "endChar": 77
+      },
+      "revId": "68006da695aa165041891e0016898c7bb1aa9b37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fef42a00_bfae3416",
         "filename": "core/fpdftext/cpdf_textpage.cpp",
         "patchSetId": 5
