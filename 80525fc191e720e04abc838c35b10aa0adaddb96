@@ -88,6 +88,24 @@
       "parentUuid": "33f62819_19f335b2",
       "revId": "80525fc191e720e04abc838c35b10aa0adaddb96",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9115af_9cee2b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T17:09:19Z",
+      "side": 1,
+      "message": "1. `clang-format -i core/fxcrt/cfx_bidi_resolver.h` also doesn\u0027t work.\n2. `which clang-format` returns the one in depot tools, and it is at the front of the $PATH in my environment.",
+      "parentUuid": "2b3e1675_248731f3",
+      "revId": "80525fc191e720e04abc838c35b10aa0adaddb96",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
