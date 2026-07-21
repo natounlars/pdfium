@@ -536,6 +536,12 @@ bool CPDF_Parser::ParseAndAppendCrossRefSubsectionData(
     return true;
   }
 
+  FX_SAFE_UINT32 max_obj_num = count - 1;
+  max_obj_num += start_objnum;
+  if (!max_obj_num.IsValid() || max_obj_num.ValueOrDie() > kMaxObjectNumber) {
+    return false;
+  }
+
   // Each entry shall be exactly 20 byte.
   // A sample entry looks like:
   // "0000000000 00007 f\r\n"
