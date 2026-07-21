@@ -45,6 +45,54 @@
       },
       "revId": "f7a06f83675a3246e966e64c7ab43a0923bc2653",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd21a9e_eac58011",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T22:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63d2f0c4_78a823f4",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "f7a06f83675a3246e966e64c7ab43a0923bc2653",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85949dc1_77446c59",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T22:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f90891_cb0c1864",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "f7a06f83675a3246e966e64c7ab43a0923bc2653",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

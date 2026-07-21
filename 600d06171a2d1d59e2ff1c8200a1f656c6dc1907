@@ -54,6 +54,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e0679c_1fb714ce",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T22:58:45Z",
+      "side": 1,
+      "message": "prepended a CL to add test cases.",
+      "parentUuid": "80098705_30b87756",
+      "revId": "600d06171a2d1d59e2ff1c8200a1f656c6dc1907",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0de9975_efc588df",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "Actually, I looked at the diff for this CL incorrectly, and this issue actually exists before this CL. It would be better to first address the post-submission comments on https://pdfium-review.googlesource.com/c/149790 and fix this issue separately.",
       "parentUuid": "3ff7d91e_ad2744dd",
+      "range": {
+        "startLine": 732,
+        "startChar": 25,
+        "endLine": 732,
+        "endChar": 28
+      },
+      "revId": "600d06171a2d1d59e2ff1c8200a1f656c6dc1907",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc28f69_42e6cd5a",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T22:58:45Z",
+      "side": 1,
+      "message": "https://pdfium-review.googlesource.com/c/152670",
+      "parentUuid": "00485d9d_146b267c",
       "range": {
         "startLine": 732,
         "startChar": 25,
