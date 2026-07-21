@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "93461efc_e8c03aa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T20:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008ce0dc_4a2de907",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46aba836_99aa2720",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -64,6 +88,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebe2630_ea4c83bc",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T20:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f600dee_08889f1e",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d350478e_df7a3488",
@@ -77,6 +125,24 @@
       "writtenOn": "2026-07-21T20:06:41Z",
       "side": 1,
       "message": "Add NOTREACHED() to show the switch statement above truly covered all the possibilities.",
+      "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f1008d_bde3956f",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T20:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d350478e_df7a3488",
       "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
