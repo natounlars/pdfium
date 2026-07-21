@@ -122,6 +122,12 @@ source_set("fxcodec") {
         "gif/lzw_decompressor.h",
       ]
     }
+    if (pdf_use_skia) {
+      sources += [
+        "codec_memory_sk_stream.cpp",
+        "codec_memory_sk_stream.h",
+      ]
+    }
     if (pdf_enable_xfa_png) {
       sources += [ "png/png_decoder_delegate.h" ]
 
