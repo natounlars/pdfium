@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab17cfb7_d6203d6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T19:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e699825_359907d8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb554140_5e407b23",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-07-20T23:28:27Z",
       "side": 1,
       "message": "Preferably `TODO(bug_number)`, or possibly `TODO(username)`. Either way, the TODO should (indirectly) specify an owner.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bf073e_d2793525",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T19:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb554140_5e407b23",
       "range": {
         "startLine": 76,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9200fdd_bfa10aff",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T19:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97bf0600_181e7321",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b9590bb_9256ea82",
@@ -87,6 +159,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f6bccb_63a3a0f7",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T19:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b9590bb_9256ea82",
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d4f2455_454b2698",
@@ -100,6 +190,24 @@
       "writtenOn": "2026-07-20T23:28:27Z",
       "side": 1,
       "message": "Add a TODO here as well.",
+      "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab17034_8b7c2dda",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T19:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d4f2455_454b2698",
       "revId": "faafc4d746defc3ab9ed6cd0657665bce9a80984",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
