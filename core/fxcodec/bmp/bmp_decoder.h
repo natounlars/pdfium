@@ -11,6 +11,7 @@
 
 #include <memory>
 
+#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/fx_types.h"
@@ -29,12 +30,7 @@ class ProgressiveDecoderContext;
 
 class BmpDecoder {
  public:
-  class Delegate {
-   public:
-    virtual bool BmpInputImagePositionBuf(uint32_t rcd_pos) = 0;
-    virtual void BmpReadScanline(uint32_t row_num,
-                                 pdfium::span<const uint8_t> row_buf) = 0;
-  };
+  using Delegate = BmpDecoderDelegate;
 
   enum class Status : uint8_t { kFail, kSuccess, kContinue };
 
