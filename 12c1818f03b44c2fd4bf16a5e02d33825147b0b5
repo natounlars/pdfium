@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fb0364_f8a03525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T01:01:47Z",
+      "side": 1,
+      "message": "add content about change in cpvt_section.h",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "12c1818f03b44c2fd4bf16a5e02d33825147b0b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c44b8c8_d1935d77",
@@ -14,6 +37,24 @@
       "writtenOn": "2026-07-20T20:37:30Z",
       "side": 1,
       "message": "Cast `expected_visual_order` instead. From the point of view of this code, it is easy to look a few lines above and see the size of `expected_visual_order` fits in an int, but it is harder to know if GetWordArraySize() will return a negative value or not.",
+      "revId": "12c1818f03b44c2fd4bf16a5e02d33825147b0b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7398c657_e9bf8d67",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T01:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c44b8c8_d1935d77",
       "revId": "12c1818f03b44c2fd4bf16a5e02d33825147b0b5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

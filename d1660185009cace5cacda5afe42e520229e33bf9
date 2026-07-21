@@ -119,6 +119,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3972a0e_79d20ba3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T01:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65df6123_7065f7b1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56dd40c_0ff7f0bb",
@@ -219,6 +243,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe415ed_26feadea",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T01:01:47Z",
+      "side": 1,
+      "message": "ah I see now. Effectively would never return nullptr in practice. removed `if visual_runs.empty()` check.",
+      "parentUuid": "0ee54d40_805a554d",
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3058979_fc891203",
@@ -280,6 +322,30 @@
       "side": 1,
       "message": "Please do the refactoring in another CL first.",
       "parentUuid": "229629d1_b96606c4",
+      "range": {
+        "startLine": 753,
+        "startChar": 30,
+        "endLine": 753,
+        "endChar": 46
+      },
+      "revId": "d1660185009cace5cacda5afe42e520229e33bf9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e7c118_d6a4abc4",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T01:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d8c620_89dcacd0",
       "range": {
         "startLine": 753,
         "startChar": 30,
