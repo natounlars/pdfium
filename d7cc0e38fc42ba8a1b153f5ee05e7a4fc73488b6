@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t this test case and others in this file have the same issue?",
       "revId": "d7cc0e38fc42ba8a1b153f5ee05e7a4fc73488b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f0a233_cc0c67fc",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T22:50:21Z",
+      "side": 1,
+      "message": "Ideally, this CL should fix all the test cases, so that https://pdfium-review.googlesource.com/c/152470 will pass all the trybots without further changes.",
+      "parentUuid": "b53b7e84_a28516f7",
+      "revId": "d7cc0e38fc42ba8a1b153f5ee05e7a4fc73488b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
