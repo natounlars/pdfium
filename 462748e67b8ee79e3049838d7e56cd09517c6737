@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b309318_57d032f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T23:03:21Z",
+      "side": 1,
+      "message": "Addressed comments in https://pdfium-review.googlesource.com/c/152670",
+      "revId": "462748e67b8ee79e3049838d7e56cd09517c6737",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ee57bbe_a37f6d08",
@@ -14,6 +31,24 @@
       "writtenOn": "2026-07-14T21:54:34Z",
       "side": 1,
       "message": "Would you mind writing a documentation comment in the header file to explain what this function does since you\u0027re working on it?",
+      "revId": "462748e67b8ee79e3049838d7e56cd09517c6737",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37064b2_81fbb671",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 49
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T23:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee57bbe_a37f6d08",
       "revId": "462748e67b8ee79e3049838d7e56cd09517c6737",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -35,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfd8237_16f37737",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 49
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T23:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab11e4c2_47b33ea8",
+      "revId": "462748e67b8ee79e3049838d7e56cd09517c6737",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7e4f5e_c2065cce",
@@ -48,6 +101,30 @@
       "writtenOn": "2026-07-14T21:54:34Z",
       "side": 1,
       "message": "It would be better to write out the capture list explicitly. https://google.github.io/styleguide/cppguide.html#Lambda_expressions",
+      "range": {
+        "startLine": 734,
+        "startChar": 26,
+        "endLine": 734,
+        "endChar": 27
+      },
+      "revId": "462748e67b8ee79e3049838d7e56cd09517c6737",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7d7837_8494b0ec",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 49
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T23:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7e4f5e_c2065cce",
       "range": {
         "startLine": 734,
         "startChar": 26,
