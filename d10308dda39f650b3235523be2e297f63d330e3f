@@ -70,6 +70,30 @@
       },
       "revId": "d10308dda39f650b3235523be2e297f63d330e3f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec59309e_1adfe429",
+        "filename": "core/fpdfdoc/cpvt_variabletext.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-21T18:06:34Z",
+      "side": 1,
+      "message": "Done. Thanks for clarifying!",
+      "parentUuid": "da02f386_58845bfa",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "d10308dda39f650b3235523be2e297f63d330e3f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
