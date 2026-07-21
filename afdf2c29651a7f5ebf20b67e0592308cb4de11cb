@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008ce0dc_4a2de907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T20:06:41Z",
+      "side": 1,
+      "message": "\"will be fixed\"",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46aba836_99aa2720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T20:06:41Z",
+      "side": 1,
+      "message": "Hooray for auto-formatting.",
+      "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f600dee_08889f1e",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T20:06:41Z",
+      "side": 1,
+      "message": "Google-specific shortcuts don\u0027t work for others in an open source repo. Use crbug.com/NNN.",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d350478e_df7a3488",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T20:06:41Z",
+      "side": 1,
+      "message": "Add NOTREACHED() to show the switch statement above truly covered all the possibilities.",
+      "revId": "afdf2c29651a7f5ebf20b67e0592308cb4de11cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
