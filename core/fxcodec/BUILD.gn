@@ -187,6 +187,11 @@ pdfium_unittest_source_set("unittests") {
       ]
     }
   }
+
+  if (pdf_use_skia) {
+    sources += [ "codec_memory_sk_stream_unittest.cpp" ]
+    deps += [ "//skia" ]
+  }
 }
 
 pdfium_embeddertest_source_set("embeddertests") {
