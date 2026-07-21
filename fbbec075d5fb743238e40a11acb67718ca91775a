@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1caeb7_5aa5b4d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-21T21:22:42Z",
+      "side": 1,
+      "message": "Is it possible to completely delete this function now? As far as I can tell the only remaining use after this CL as-is is FPDFAnnot_GetFormFieldAtPoint() which probably would show the exact same mismatched hit test bug.\n\nThe ideal solution here should end up with only one way to check for form click hit tests so it\u0027s not possible for any parts of the code to disagree.",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "fbbec075d5fb743238e40a11acb67718ca91775a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9441b4e8_a6e70227",
