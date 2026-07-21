@@ -67,33 +67,48 @@ class CPVT_SectionTest : public testing::Test {
         {kHebrewAlef, ' ', kHebrewBet, ' ', kHebrewGimel, ' ', 'A', ' ', 'B'});
   }
 
-  void AssertLeftToRightLayoutForEnglishAndHebrew(
-      const CPVT_Section& section) {
-    ASSERT_GT(section.GetWordArraySize(), 0);
+  void AssertEnglishAndHebrewLayout(
+      const CPVT_Section& section,
+      CFX_BidiResolver::ParagraphDirection dir) {
+    std::vector<int> expected_visual_order;
+    if (dir == CFX_BidiResolver::ParagraphDirection::kAuto ||
+        dir == CFX_BidiResolver::ParagraphDirection::kLeftToRight) {
+      // `kAuto` now uses ICU UBA, which resolves to LTR because the first
+      // strong character is English.
+      // The RTL run [w4, sp4, w5] (indices 6, 7, 8) is macro-reversed.
+      expected_visual_order = {0, 1, 2, 3, 4, 5, 8, 7, 6};
+    } else {
+      expected_visual_order = {8, 7, 6, 5, 0, 1, 2, 3, 4};
+    }
 
-    // Testing PopulateSectionWithEnglishAndHebrew() behavior.
-    //
-    // TODO: This asserts the legacy buggy behavior to explicitly document the
-    // failure mode. https://pdfium-review.googlesource.com/c/152251 will
-    // introduce an explicit layout engine that fixes this.
-    for (int i = 0; i < section.GetWordArraySize() - 1; ++i) {
-      EXPECT_LT(section.GetWordFromArray(i)->fWordX,
-                section.GetWordFromArray(i + 1)->fWordX);
+    ASSERT_EQ(static_cast<int>(expected_visual_order.size()),
+              section.GetWordArraySize());
+
+    for (size_t i = 0; i < expected_visual_order.size() - 1; ++i) {
+      EXPECT_LT(section.GetWordFromArray(expected_visual_order[i])->fWordX,
+                section.GetWordFromArray(expected_visual_order[i + 1])->fWordX);
     }
   }
 
-  void AssertRightToLeftLayoutForHebrewAndEnglish(
-      const CPVT_Section& section) {
-    ASSERT_GT(section.GetWordArraySize(), 0);
+  void AssertHebrewAndEnglishLayout(
+      const CPVT_Section& section,
+      CFX_BidiResolver::ParagraphDirection dir) {
+    std::vector<int> expected_visual_order;
+    if (dir == CFX_BidiResolver::ParagraphDirection::kLeftToRight) {
+      expected_visual_order = {4, 3, 2, 1, 0, 5, 6, 7, 8};
+    } else if (dir == CFX_BidiResolver::ParagraphDirection::kAuto ||
+               dir == CFX_BidiResolver::ParagraphDirection::kRightToLeft) {
+      // `kAuto` now uses ICU UBA, which resolves to RTL because the first
+      // strong character is Hebrew.
+      expected_visual_order = {6, 7, 8, 5, 4, 3, 2, 1, 0};
+    }
 
-    // Testing PopulateSectionWithHebrewAndEnglish() behavior.
-    //
-    // TODO: This asserts the legacy buggy behavior to explicitly document the
-    // failure mode. https://pdfium-review.googlesource.com/c/152251 will
-    // introduce an explicit layout engine that fixes this.
-    for (int i = 0; i < section.GetWordArraySize() - 1; ++i) {
-      EXPECT_GT(section.GetWordFromArray(i)->fWordX,
-                section.GetWordFromArray(i + 1)->fWordX);
+    ASSERT_EQ(static_cast<int>(expected_visual_order.size()),
+              section.GetWordArraySize());
+
+    for (size_t i = 0; i < expected_visual_order.size() - 1; ++i) {
+      EXPECT_LT(section.GetWordFromArray(expected_visual_order[i])->fWordX,
+                section.GetWordFromArray(expected_visual_order[i + 1])->fWordX);
     }
   }
   void SetVariableTextDefaults(CPVT_VariableText& vt) {
@@ -114,11 +129,11 @@ class CPVT_SectionTest : public testing::Test {
     if (content == TextContent::kEnglishAndHebrew) {
       PopulateSectionWithEnglishAndHebrew(section);
       section.Rearrange();
-      AssertLeftToRightLayoutForEnglishAndHebrew(section);
+      AssertEnglishAndHebrewLayout(section, direction);
     } else {
       PopulateSectionWithHebrewAndEnglish(section);
       section.Rearrange();
-      AssertRightToLeftLayoutForHebrewAndEnglish(section);
+      AssertHebrewAndEnglishLayout(section, direction);
     }
   }
   void PopulateSectionWithHello(CPVT_Section& section) {
@@ -265,15 +280,17 @@ TEST_F(CPVT_SectionTest, OutputLines_Multiline_EnglishAndHebrew) {
   PopulateSectionWithEnglishAndHebrew(section);
   section.Rearrange();
 
+  // Expectation (Correct ICU UBA Layout):
   // With SetAutoReturn(true) and a constrained plate width, the text wraps
   // into 3 lines:
   // Line 1: "A B "
   // Line 2: "C H1 "
   // Line 3: "H2"
-  // In the legacy implementation, CFX_BidiString evaluates the overall
-  // direction per physical line rather than per paragraph.
-  // For Line 2 ("C H1 "), the line-level direction incorrectly resolves to RTL.
-  // As a result, the X coordinates for Line 2 progress backwards (X decreases).
+  // The ICU UBA layout resolves the paragraph direction to LTR (based on the
+  // first strong character 'A').
+  // When resolving visual runs for physical line 2, the UBA algorithm maintains
+  // the paragraph's overall LTR context. The spaces are resolved as LTR, and
+  // the X coordinates correctly progress LTR (X increases).
 
   // Line 1: LTR
   for (int i = 0; i < 3; ++i) {
@@ -281,9 +298,9 @@ TEST_F(CPVT_SectionTest, OutputLines_Multiline_EnglishAndHebrew) {
               section.GetWordFromArray(i + 1)->fWordX);
   }
 
-  // Line 2: RTL (BUG)
+  // Line 2: Correctly resolved as LTR using paragraph context
   for (int i = 4; i < 7; ++i) {
-    EXPECT_GT(section.GetWordFromArray(i)->fWordX,
+    EXPECT_LT(section.GetWordFromArray(i)->fWordX,
               section.GetWordFromArray(i + 1)->fWordX);
   }
 }
