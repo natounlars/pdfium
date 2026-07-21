@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c026ba22_9c72efa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T01:32:47Z",
+      "side": 1,
+      "message": "Just: GetWordRangeSpan()",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "8bc2b54c400cdce00245b83e89c6426c88e35e46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c945944d_8e10d83e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T01:32:47Z",
+      "side": 1,
+      "message": "Also explain the \"why\".",
+      "revId": "8bc2b54c400cdce00245b83e89c6426c88e35e46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4329d0d_38306883",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T01:32:47Z",
+      "side": 1,
+      "message": "There\u0027s a tab here?",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "8bc2b54c400cdce00245b83e89c6426c88e35e46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b9a16c_4b5b17bc",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T01:32:47Z",
+      "side": 1,
+      "message": "Is this calculation correct? If `nBeginWordIndex \u003d 2` and `nEndWordIndex \u003d 2`, then it looks like the length should be 0, right? This will calculate a length of 1. AI suggests the following comment to clarify:\n\n```\n// `nEndWordIndex` is inclusive. Thus, `line_start \u003d\u003d nEndWordIndex` implies                                                                                                                                                          \n// a single-word line (length 1), except for the special case where both are                                                                                                                                                          \n// -1 (representing an empty line), which also computes to length 1 but                                                                                                                                                               \n// safely yields an empty span due to internal clamping in                                                                                                                                                                            \n// GetWordRangeIteratorPair().\n```",
+      "revId": "8bc2b54c400cdce00245b83e89c6426c88e35e46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
