@@ -24,10 +24,33 @@ size_t CodecMemorySkStream::read(void* buffer, size_t size) {
   // SAFETY: Relying on the caller to pass correct `buffer` and `size`.
   uint8_t* bytes = static_cast<uint8_t*>(buffer);
   auto byte_span = UNSAFE_BUFFERS(pdfium::span(bytes, size));
-
   return codec_memory_->ReadBlock(byte_span);
 }
 
 bool CodecMemorySkStream::isAtEnd() const {
   return codec_memory_->IsEOF();
+}
+
+bool CodecMemorySkStream::rewind() {
+  return codec_memory_->Seek(0);
+}
+
+bool CodecMemorySkStream::seek(size_t position) {
+  return codec_memory_->Seek(position);
+}
+
+size_t CodecMemorySkStream::getPosition() const {
+  return codec_memory_->GetPosition();
+}
+
+size_t CodecMemorySkStream::getLength() const {
+  return codec_memory_->GetSize();
+}
+
+bool CodecMemorySkStream::hasPosition() const {
+  return true;
+}
+
+bool CodecMemorySkStream::hasLength() const {
+  return true;
 }
