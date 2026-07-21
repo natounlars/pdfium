@@ -1146,6 +1146,7 @@ pdfium::span<const uint8_t> CPDF_DIB::GetScanline(int line) const {
     std::ranges::fill(result, 0);
     return result;
   }
+  const size_t width = static_cast<size_t>(GetWidth());
   if (bpc_ * components_ == 1) {
     if (image_mask_ && default_decode_) {
       for (uint32_t i = 0; i < src_pitch_value; i++) {
@@ -1184,48 +1185,46 @@ pdfium::span<const uint8_t> CPDF_DIB::GetScanline(int line) const {
         }
         line_buf_[col] = color_index;
       }
-      result = result.first(static_cast<size_t>(GetWidth()));
+      result = result.first(width);
     }
     if (!color_key_) {
       return result;
     }
 
-    uint8_t* dest_pixel = mask_buf_.data();
-    const uint8_t* src_pixel = line_buf_.data();
+    pdfium::span<uint8_t> dest_span(mask_buf_);
+    pdfium::span<const uint8_t> src_span(line_buf_);
     pdfium::span<const uint32_t> palette = GetPaletteSpan();
-    UNSAFE_TODO({
-      if (HasPalette()) {
-        for (int col = 0; col < GetWidth(); col++) {
-          uint8_t index = *src_pixel++;
-          *dest_pixel++ = FXARGB_B(palette[index]);
-          *dest_pixel++ = FXARGB_G(palette[index]);
-          *dest_pixel++ = FXARGB_R(palette[index]);
-          *dest_pixel++ =
-              IsColorIndexOutOfBounds(index, comp_data_[0]) ? 0xFF : 0;
-        }
-      } else {
-        for (int col = 0; col < GetWidth(); col++) {
-          uint8_t index = *src_pixel++;
-          *dest_pixel++ = index;
-          *dest_pixel++ = index;
-          *dest_pixel++ = index;
-          *dest_pixel++ =
-              IsColorIndexOutOfBounds(index, comp_data_[0]) ? 0xFF : 0;
-        }
+    if (HasPalette()) {
+      for (size_t col = 0; col < width; col++) {
+        const size_t dest_idx = col * 4;
+        const uint8_t index = src_span[col];
+        dest_span[dest_idx] = FXARGB_B(palette[index]);
+        dest_span[dest_idx + 1] = FXARGB_G(palette[index]);
+        dest_span[dest_idx + 2] = FXARGB_R(palette[index]);
+        dest_span[dest_idx + 3] =
+            IsColorIndexOutOfBounds(index, comp_data_[0]) ? 0xFF : 0;
       }
-    });
-    return pdfium::span(mask_buf_).first(static_cast<size_t>(4 * GetWidth()));
+    } else {
+      for (size_t col = 0; col < width; col++) {
+        const size_t dest_idx = col * 4;
+        const uint8_t index = src_span[col];
+        dest_span[dest_idx] = index;
+        dest_span[dest_idx + 1] = index;
+        dest_span[dest_idx + 2] = index;
+        dest_span[dest_idx + 3] =
+            IsColorIndexOutOfBounds(index, comp_data_[0]) ? 0xFF : 0;
+      }
+    }
+    return pdfium::span(mask_buf_).first(width * 4);
   }
   if (color_key_) {
     if (components_ == 3 && bpc_ == 8) {
-      UNSAFE_TODO({
-        uint8_t* alpha_channel = mask_buf_.data() + 3;
-        for (int col = 0; col < GetWidth(); col++) {
-          const auto pixel = src_line.subspan(static_cast<size_t>(col * 3), 3u);
-          alpha_channel[col * 4] =
-              AreColorIndicesOutOfBounds(pixel, comp_data_) ? 0xFF : 0;
-        }
-      });
+      pdfium::span<uint8_t> mask_span(mask_buf_);
+      for (size_t col = 0; col < width; col++) {
+        const auto pixel = src_line.subspan(col * 3, 3u);
+        mask_span[col * 4 + 3] =
+            AreColorIndicesOutOfBounds(pixel, comp_data_) ? 0xFF : 0;
+      }
     } else {
       std::ranges::fill(mask_buf_, 0xFF);
     }
@@ -1239,18 +1238,16 @@ pdfium::span<const uint8_t> CPDF_DIB::GetScanline(int line) const {
     return src_line;
   }
 
-  // TODO(tsepez): Bounds check if cost is acceptable.
-  const uint8_t* src_pixel = src_line.data();
-  uint8_t* dest_pixel = mask_buf_.data();
-  UNSAFE_TODO({
-    for (int col = 0; col < GetWidth(); col++) {
-      *dest_pixel++ = *src_pixel++;
-      *dest_pixel++ = *src_pixel++;
-      *dest_pixel++ = *src_pixel++;
-      dest_pixel++;
-    }
-  });
-  return pdfium::span(mask_buf_).first(static_cast<size_t>(4 * GetWidth()));
+  pdfium::span<const uint8_t> src_span = src_line.first(width * 3);
+  pdfium::span<uint8_t> dest_span(mask_buf_);
+  for (size_t col = 0; col < width; col++) {
+    const size_t src_idx = col * 3;
+    const size_t dest_idx = col * 4;
+    dest_span[dest_idx] = src_span[src_idx];
+    dest_span[dest_idx + 1] = src_span[src_idx + 1];
+    dest_span[dest_idx + 2] = src_span[src_idx + 2];
+  }
+  return pdfium::span(mask_buf_).first(width * 4);
 }
 
 bool CPDF_DIB::SkipToScanline(int line, PauseIndicatorIface* pPause) const {
