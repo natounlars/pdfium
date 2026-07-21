@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8773a1_cf6e54bb",
+        "filename": "core/fxcodec/bmp/bmp_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T19:57:10Z",
+      "side": 1,
+      "message": "Probably only a little bit more churn to delete this and use BmpDecoderDelegate directly.",
+      "revId": "8a03dd1bc44bf1ddf40180faef9c845374c0f6b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
