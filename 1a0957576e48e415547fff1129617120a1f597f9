@@ -144,6 +144,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10de2f8d_1d2c8c55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-21T19:06:00Z",
+      "side": 1,
+      "message": "The AI is bad at following directions.",
+      "parentUuid": "9eca6fa3_38a40d21",
+      "range": {
+        "startLine": 11,
+        "startChar": 63,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "1a0957576e48e415547fff1129617120a1f597f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7e7f2503_8502fda3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
