@@ -672,30 +672,36 @@ bool CPDF_Parser::LoadCrossRefTable(FX_FILESIZE pos, bool skip) {
     return false;
   }
 
-  MergeCrossRefObjectsData(objects);
-  return true;
+  return MergeCrossRefObjectsData(objects);
 }
 
-void CPDF_Parser::MergeCrossRefObjectsData(
+bool CPDF_Parser::MergeCrossRefObjectsData(
     const std::vector<CrossRefObjData>& objects) {
   for (const auto& obj : objects) {
     switch (obj.info.type) {
       case ObjectType::kFree:
-        if (obj.info.gennum > 0) {
-          cross_ref_table_->SetFree(obj.obj_num, obj.info.gennum);
+        if (obj.info.gennum > 0 &&
+            !cross_ref_table_->SetFree(obj.obj_num, obj.info.gennum)) {
+          return false;
         }
         break;
       case ObjectType::kNormal:
-        cross_ref_table_->AddNormal(obj.obj_num, obj.info.gennum,
-                                    obj.info.is_object_stream_flag,
-                                    obj.info.pos);
+        if (!cross_ref_table_->AddNormal(obj.obj_num, obj.info.gennum,
+                                         obj.info.is_object_stream_flag,
+                                         obj.info.pos)) {
+          return false;
+        }
         break;
       case ObjectType::kCompressed:
-        cross_ref_table_->AddCompressed(obj.obj_num, obj.info.archive.obj_num,
-                                        obj.info.archive.obj_index);
+        if (!cross_ref_table_->AddCompressed(obj.obj_num,
+                                             obj.info.archive.obj_num,
+                                             obj.info.archive.obj_index)) {
+          return false;
+        }
         break;
     }
   }
+  return true;
 }
 
 bool CPDF_Parser::FindAllCrossReferenceTablesAndStream(
