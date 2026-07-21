@@ -144,6 +144,8 @@ source_set("fxge") {
   if (pdf_use_skia) {
     sources += [
       "skia/cfx_dibbase_skia.cpp",
+      "skia/codec_memory_sk_stream.cpp",
+      "skia/codec_memory_sk_stream.h",
       "skia/fx_skia_device.cpp",
     ]
     public_deps += [ "//skia" ]
