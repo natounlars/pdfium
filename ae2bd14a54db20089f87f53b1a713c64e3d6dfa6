@@ -106,6 +106,24 @@
       "parentUuid": "d0b41288_5d40c456",
       "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82dd189_fff7a66a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T06:11:38Z",
+      "side": 1,
+      "message": "Thanks for trying to do some benchmarking, but it\u0027s hard to tell how exactly you measured or what exact cache mechanism is being measured. Is it the existing one, or the std::unordered_map idea? What exactly is \"Forced cache\"? And what happens if you are on a laptop measuring the time and the laptop decides to throttle itself?",
+      "parentUuid": "75c090d9_181683af",
+      "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
