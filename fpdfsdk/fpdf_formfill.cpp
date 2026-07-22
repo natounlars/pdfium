@@ -936,3 +936,15 @@ FORM_IsIndexSelected(FPDF_FORMHANDLE hHandle, FPDF_PAGE page, int index) {
   CPDFSDK_PageView* pPageView = FormHandleToPageView(hHandle, page);
   return pPageView && pPageView->IsIndexSelected(index);
 }
+
+FPDF_EXPORT FPDF_TEXT_DIRECTION FPDF_CALLCONV
+FORM_GetTextDirection(FPDF_FORMHANDLE hHandle, FPDF_ANNOTATION annot) {
+  return FPDF_TEXTDIR_UNKNOWN;
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FORM_SetTextDirection(FPDF_FORMHANDLE hHandle,
+                      FPDF_ANNOTATION annot,
+                      FPDF_TEXT_DIRECTION direction) {
+  return false;
+}
