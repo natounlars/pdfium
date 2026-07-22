@@ -725,7 +725,7 @@ CPVT_FloatRect CPVT_Section::OutputLines(const CPVT_FloatRect& rect) const {
       line_str += word->Word;
     }
 
-    CFX_BidiString bidi(line_str);
+    CFX_BidiString bidi(line_str, /*auto_order=*/true);
     const bool is_overall_direction_right =
         bidi.OverallDirection() == CFX_BidiChar::Direction::kRight;
 
