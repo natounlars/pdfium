@@ -33,6 +33,24 @@
       "message": "It would be nice to also say the rest of what this function does in the comment",
       "revId": "21d9c3a4d9d57bc5debb024f7c392787e4b9c1d3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c495fbc1_5e30e821",
+        "filename": "core/fpdftext/cpdf_textpage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-22T18:55:44Z",
+      "side": 1,
+      "message": "+1 also explain why the caller would want to call ReverseTempTextBufs().",
+      "parentUuid": "fc93d5a2_ccd1dea5",
+      "revId": "21d9c3a4d9d57bc5debb024f7c392787e4b9c1d3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
