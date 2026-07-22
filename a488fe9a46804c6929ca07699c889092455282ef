@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0740048_55f505df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T06:34:22Z",
+      "side": 1,
+      "message": "Did this CL get uploaded in a way such that Review-Enforcement can\u0027t be satisfied?",
+      "revId": "a488fe9a46804c6929ca07699c889092455282ef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
