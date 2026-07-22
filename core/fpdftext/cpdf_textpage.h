@@ -153,7 +153,8 @@ class CPDF_TextPage {
   bool ProcessGenerateCharacter(GenerateCharacter type,
                                 const CPDF_TextObject* text_object,
                                 const CFX_Matrix& form_matrix);
-  void ProcessTextObjectItems(CPDF_TextObject* text_object,
+  // Returns whether to call ReverseTempTextBufs() or not.
+  bool ProcessTextObjectItems(CPDF_TextObject* text_object,
                               const CFX_Matrix& form_matrix,
                               const CFX_Matrix& matrix);
   const CharInfo* GetPrevCharInfo() const;
