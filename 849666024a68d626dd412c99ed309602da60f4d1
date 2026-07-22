@@ -59,6 +59,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "628d75a1_fd738eaa",
+        "filename": "core/fpdfapi/font/cpdf_font.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T00:23:06Z",
+      "side": 1,
+      "message": "Done, but had to avoid assigning to `font_weight_` until it\u0027s known to be valid.",
+      "parentUuid": "09589690_1c778245",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "849666024a68d626dd412c99ed309602da60f4d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cccab79f_bfa71da6",
@@ -72,6 +96,30 @@
       "writtenOn": "2026-07-21T23:50:42Z",
       "side": 1,
       "message": "nit: ... in which case 0 is no longer a sentinel",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 25
+      },
+      "revId": "849666024a68d626dd412c99ed309602da60f4d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa10822_769d43ff",
+        "filename": "core/fpdfapi/font/cpdf_font.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T00:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cccab79f_bfa71da6",
       "range": {
         "startLine": 610,
         "startChar": 0,
