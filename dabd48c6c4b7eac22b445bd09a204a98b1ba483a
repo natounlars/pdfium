@@ -16,6 +16,52 @@
       "message": "LGTM",
       "revId": "dabd48c6c4b7eac22b445bd09a204a98b1ba483a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e74079a_50aacd40",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T21:17:53Z",
+      "side": 1,
+      "message": "One could look at `words` a few lines up and see this, but since especially since there\u0027s plenty of room on this line, sure, why not write it out.",
+      "range": {
+        "startLine": 724,
+        "startChar": 15,
+        "endLine": 724,
+        "endChar": 45
+      },
+      "revId": "dabd48c6c4b7eac22b445bd09a204a98b1ba483a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab3d10b_dce2ed21",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T21:17:53Z",
+      "side": 1,
+      "message": "One more here.",
+      "range": {
+        "startLine": 740,
+        "startChar": 6,
+        "endLine": 740,
+        "endChar": 10
+      },
+      "revId": "dabd48c6c4b7eac22b445bd09a204a98b1ba483a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
