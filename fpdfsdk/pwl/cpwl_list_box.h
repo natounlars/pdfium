@@ -59,6 +59,8 @@ class CPWL_ListBox : public CPWL_Wnd, public CPWL_ListCtrl::NotifyIface {
   void AddString(const WideString& str);
   void SetTopVisibleIndex(int32_t nItemIndex);
   void ScrollToListItem(int32_t nItemIndex);
+  void SetTextDirection(
+      CFX_BidiResolver::ParagraphDirection direction) override;
 
   void Select(int32_t nItemIndex);
   void Deselect(int32_t nItemIndex);

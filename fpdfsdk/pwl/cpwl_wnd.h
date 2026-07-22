@@ -10,6 +10,7 @@
 #include <memory>
 #include <vector>
 
+#include "core/fxcrt/cfx_bidi_resolver.h"
 #include "core/fxcrt/cfx_timer.h"
 #include "core/fxcrt/mask.h"
 #include "core/fxcrt/observed_ptr.h"
@@ -170,6 +171,8 @@ class CPWL_Wnd : public Observable {
   virtual bool CanRedo();
   virtual bool Undo();
   virtual bool Redo();
+  virtual void SetTextDirection(
+      CFX_BidiResolver::ParagraphDirection direction) {}
 
   virtual CFX_FloatRect GetFocusRect() const;
   virtual CFX_FloatRect GetClientRect() const;
