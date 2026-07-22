@@ -51,6 +51,10 @@ config("pdfium_common_config") {
     defines += [ "PDF_ENABLE_RUST_PNG" ]
   }
 
+  if (pdf_use_skia && pdf_enable_rust_bmp) {
+    defines += [ "PDF_ENABLE_RUST_BMP" ]
+  }
+
   if (pdf_use_partition_alloc) {
     defines += [ "PDF_USE_PARTITION_ALLOC" ]
   }
