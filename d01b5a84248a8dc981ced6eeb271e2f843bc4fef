@@ -33,6 +33,23 @@
       "message": "Ping, PTAL when free. Thanks!",
       "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fe4311_4bd9362b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-22T16:22:10Z",
+      "side": 1,
+      "message": "Ping and PTAL when free. Thanks!",
+      "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
