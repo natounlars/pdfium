@@ -16,6 +16,23 @@
       "message": "Needs re-stamp",
       "revId": "506c29ffc3fcf8dc86429ad6cd811d6f0305eca4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4622b8_3afe51d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T00:17:15Z",
+      "side": 1,
+      "message": "Needs rebase.",
+      "revId": "506c29ffc3fcf8dc86429ad6cd811d6f0305eca4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
