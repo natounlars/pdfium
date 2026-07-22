@@ -142,6 +142,24 @@
       "parentUuid": "b82dd189_fff7a66a",
       "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9712d80b_fdebe2c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T06:32:44Z",
+      "side": 1,
+      "message": "In any case, this CL as-is effectively disables the cache since `safe_max` is much bigger in this CL. The cache path becomes dead code. Maybe a CL should just delete the cache mechanism for now, and lean towards correctness over speed with poorer rendering. Then separately figure out how to maintain correctness while gaining some of the speed back.",
+      "parentUuid": "297fdbbb_92f61ae6",
+      "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
