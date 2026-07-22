@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716a0305_7900d75b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-22T17:57:08Z",
+      "side": 1,
+      "message": "LGTM this has no behavior change.\n\nPersonally I would prefer to first see the ProcessMarkedContent() change so that I can understand how this fits in so I can determine if I think this refactoring improves the readability. As it is I don\u0027t really have any say in that.",
+      "revId": "21d9c3a4d9d57bc5debb024f7c392787e4b9c1d3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
