@@ -19,7 +19,7 @@ if (current_cpu == "mipsel" || current_cpu == "mips64el") {
   import("//build/config/mips.gni")
 }
 
-if (pdf_enable_fontations || pdf_enable_rust_png) {
+if (pdf_enable_fontations || pdf_enable_rust_png || pdf_enable_rust_bmp) {
   import("//build/rust/rust_static_library.gni")
 }
 
@@ -50,7 +50,7 @@ if (pdf_enable_fontations) {
   }
 }
 
-if (pdf_enable_rust_png) {
+if (pdf_enable_rust_png || pdf_enable_rust_bmp) {
   # TODO(https://crbug.com/448663461): Deduplicate `rust_png_ffi` and
   # `rust_png_ffi_cpp` target definitions (the exact same target definitions
   # are present in Chromium's //skia/BUILD.gn` and here in PDFium's
@@ -86,33 +86,66 @@ if (pdf_enable_rust_png) {
     check_includes = false
   }
 
-  rust_static_library("rust_png_ffi") {
-    visibility = [ ":*" ]
-    allow_unsafe = true  # For FFI
-    crate_root = skia_codec_rust_png_ffi_crate_root
-    sources = skia_codec_rust_png_ffi_rs_srcs
-    cxx_bindings = skia_codec_rust_png_ffi_cxx_bridge_srcs
-    public_deps = [ ":rust_png_ffi_cpp" ]
-    deps = [
-      ":rust_common_ffi",
-      "//third_party/rust/png/v0_18:lib",
-    ]
-    edition = "2021"
-    configs -= [ "//build/config/compiler:chromium_code" ]
-    configs += [
-      ":skia_config",
-      "//build/config/compiler:no_chromium_code",
-    ]
+  if (pdf_enable_rust_png) {
+    rust_static_library("rust_png_ffi") {
+      visibility = [ ":*" ]
+      allow_unsafe = true  # For FFI
+      crate_root = skia_codec_rust_png_ffi_crate_root
+      sources = skia_codec_rust_png_ffi_rs_srcs
+      cxx_bindings = skia_codec_rust_png_ffi_cxx_bridge_srcs
+      public_deps = [ ":rust_png_ffi_cpp" ]
+      deps = [
+        ":rust_common_ffi",
+        "//third_party/rust/png/v0_18:lib",
+      ]
+      edition = "2021"
+      configs -= [ "//build/config/compiler:chromium_code" ]
+      configs += [
+        ":skia_config",
+        "//build/config/compiler:no_chromium_code",
+      ]
+    }
+
+    source_set("rust_png_ffi_cpp") {
+      visibility = [ ":*" ]
+      public = skia_codec_rust_png_ffi_cpp_hdrs
+      configs -= [ "//build/config/compiler:chromium_code" ]
+      configs += [
+        ":skia_config",
+        "//build/config/compiler:no_chromium_code",
+      ]
+    }
   }
 
-  source_set("rust_png_ffi_cpp") {
-    visibility = [ ":*" ]
-    public = skia_codec_rust_png_ffi_cpp_hdrs
-    configs -= [ "//build/config/compiler:chromium_code" ]
-    configs += [
-      ":skia_config",
-      "//build/config/compiler:no_chromium_code",
-    ]
+  if (pdf_enable_rust_bmp) {
+    rust_static_library("rust_bmp_ffi") {
+      visibility = [ ":*" ]
+      allow_unsafe = true  # For FFI
+      crate_root = skia_codec_rust_bmp_ffi_crate_root
+      sources = skia_codec_rust_bmp_ffi_rs_srcs
+      cxx_bindings = skia_codec_rust_bmp_ffi_cxx_bridge_srcs
+      public_deps = [ ":rust_bmp_ffi_cpp" ]
+      deps = [
+        ":rust_common_ffi",
+        "//third_party/rust/image/v0_25:lib",
+      ]
+      edition = "2021"
+      configs -= [ "//build/config/compiler:chromium_code" ]
+      configs += [
+        ":skia_config",
+        "//build/config/compiler:no_chromium_code",
+      ]
+    }
+
+    source_set("rust_bmp_ffi_cpp") {
+      visibility = [ ":*" ]
+      public = [ "//third_party/skia/experimental/rust_bmp/ffi/FFI.h" ]
+      configs -= [ "//build/config/compiler:chromium_code" ]
+      configs += [
+        ":skia_config",
+        "//build/config/compiler:no_chromium_code",
+      ]
+    }
   }
 }
 
@@ -135,6 +168,7 @@ config("skia_config") {
   if (is_component_build) {
     defines += [
       "SKIA_DLL",
+      "SKCMS_DLL",
       "GR_GL_IGNORE_ES3_MSAA=0",
     ]
   }
@@ -162,7 +196,7 @@ config("skia_config") {
     defines += [ "GR_GL_FUNCTION_TYPE=__stdcall" ]
   }
 
-  if (pdf_enable_fontations || pdf_enable_rust_png) {
+  if (pdf_enable_fontations || pdf_enable_rust_png || pdf_enable_rust_bmp) {
     include_dirs += [ "$root_gen_dir/third_party/skia" ]
   }
 
@@ -174,6 +208,10 @@ config("skia_config") {
       "SK_CODEC_ENCODES_PNG_WITH_RUST",
     ]
   }
+
+  if (pdf_enable_rust_bmp) {
+    defines += [ "SK_CODEC_DECODES_BMP_WITH_RUST" ]
+  }
 }
 
 # Internal-facing config for Skia library code.
@@ -182,6 +220,7 @@ config("skia_library_config") {
   defines = [
     "IS_SKIA_IMPL=1",
     "SKIA_IMPLEMENTATION=1",
+    "SKCMS_IMPLEMENTATION=1",
   ]
 
   if (use_blink && !use_system_freetype) {
@@ -264,7 +303,17 @@ component("skia") {
   sources += skia_sksl_core_module_sources
   sources += skia_utils_private
   sources += skia_xps_sources
-  sources += skia_codec_decode_bmp
+
+  if (pdf_enable_rust_bmp) {
+    sources += skia_codec_rust_bmp
+    sources += skia_codec_rust_bmp_public
+    deps += [
+      ":rust_bmp_ffi",
+      ":rust_common_ffi",
+    ]
+  } else {
+    sources += skia_codec_decode_bmp
+  }
 
   sources += skia_ports_sources
   sources += [
@@ -384,12 +433,14 @@ component("skia") {
   public_configs = [ ":skia_config" ]
 
   deps += [
-    ":skcms",
     ":skia_opts",
     "../third_party:zlib",
     "//:freetype_common",
   ]
-  public_deps = [ ":skia_core_and_effects" ]
+  public_deps = [
+    ":skcms",
+    ":skia_core_and_effects",
+  ]
 
   if (is_linux || is_chromeos) {
     deps += [
@@ -563,7 +614,7 @@ if (current_cpu == "x64") {
   }
 }
 
-source_set("skcms_TransformBaseline_and_public") {
+skia_source_set("skcms_TransformBaseline_and_public") {
   if (!is_win || is_clang) {
     cflags = [
       "-w",
@@ -580,18 +631,16 @@ source_set("skcms_TransformBaseline_and_public") {
     cflags += [ "-mfp16-format=ieee" ]
   }
 
-  sources = rebase_path(skcms_TransformBaseline + skcms_public,
-                        ".",
-                        "//third_party/skia/modules/skcms")
+  sources = skcms_TransformBaseline + skcms_public
+  visibility = [ ":skcms" ]
 }
 
-source_set("skcms") {
-  deps = [
+skia_source_set("skcms") {
+  public_deps = [
     ":skcms_TransformBaseline_and_public",
     ":skcms_TransformHsw",
     ":skcms_TransformSkx",
   ]
-  public =
-      rebase_path(skcms_public_headers, ".", "//third_party/skia/modules/skcms")
+  public = skcms_public_headers
   include_dirs = [ "//third_party/skia/modules/skcms" ]
 }
