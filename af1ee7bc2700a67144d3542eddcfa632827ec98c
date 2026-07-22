@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed2df00_ff3b5210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:50:13Z",
+      "side": 1,
+      "message": "Have you checked the expecation against other PDF implementations? Namely, on my Windows test machines, Acrobat renders jpxdecode_smask_in_data_2.pdf differently.",
+      "revId": "af1ee7bc2700a67144d3542eddcfa632827ec98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59db6ad5_c3c60739",
