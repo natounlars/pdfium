@@ -11,6 +11,7 @@
 
 namespace fxcodec {
 
+// Abstract interface used by `bmp_decoder.h` and `skia_bmp_decoder.h`.
 class BmpDecoderDelegate {
  public:
   virtual bool BmpInputImagePositionBuf(uint32_t rcd_pos) = 0;
