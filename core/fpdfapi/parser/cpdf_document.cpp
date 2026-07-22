@@ -294,7 +294,14 @@ RetainPtr<CPDF_Dictionary> CPDF_Document::TraversePDFPages(int iPage,
       tree_traversal_[level].child_index++;
       continue;
     }
-    if (pKid == pPages) {
+    bool has_cycle = false;
+    for (const auto& frame : tree_traversal_) {
+      if (pKid == frame.pages_dict) {
+        has_cycle = true;
+        break;
+      }
+    }
+    if (has_cycle) {
       tree_traversal_[level].child_index++;
       continue;
     }
