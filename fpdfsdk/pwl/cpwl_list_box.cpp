@@ -311,6 +311,11 @@ void CPWL_ListBox::ScrollToListItem(int32_t nItemIndex) {
   list_ctrl_->ScrollToListItem(nItemIndex);
 }
 
+void CPWL_ListBox::SetTextDirection(
+    CFX_BidiResolver::ParagraphDirection direction) {
+  list_ctrl_->SetTextDirection(direction);
+}
+
 bool CPWL_ListBox::IsMultipleSel() const {
   return list_ctrl_->IsMultipleSel();
 }

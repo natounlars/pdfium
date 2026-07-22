@@ -9,6 +9,7 @@
 
 #include <memory>
 
+#include "core/fpdfdoc/cpvt_variabletext.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "fpdfsdk/pwl/cpwl_wnd.h"
 #include "fpdfsdk/pwl/ipwl_fillernotify.h"
@@ -58,6 +59,8 @@ class CPWL_ComboBox final : public CPWL_Wnd {
   void SelectAll();
   bool IsPopup() const;
   void SetSelectText();
+  void SetTextDirection(
+      CFX_BidiResolver::ParagraphDirection direction) override;
 
  private:
   void CreateEdit(const CreateParams& cp);
