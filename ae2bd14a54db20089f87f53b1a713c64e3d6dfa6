@@ -124,6 +124,24 @@
       "parentUuid": "75c090d9_181683af",
       "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "297fdbbb_92f61ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-22T06:21:27Z",
+      "side": 1,
+      "message": "About strategy - I tried Instruments, it didn\u0027t work too well so i decided to instead use chrono to measure time.\n\nForced Cache is idea 3 (Always uses cache)\nNew Cache is the std::unordered map\nNo cache is self explanatory\n\n\u003e And what happens if you are on a laptop measuring the time and the laptop decides to throttle itself?\n\nI repeated these over multiple trials while plugged in and the results seemed relatively consistent across trials ±5% or so, althought it doesn\u0027t completely eliminate the possibility.\n\nWill update the sheet.",
+      "parentUuid": "b82dd189_fff7a66a",
+      "revId": "ae2bd14a54db20089f87f53b1a713c64e3d6dfa6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
