@@ -1,3 +1,4 @@
+#include "core/fxcrt/cfx_bidi_resolver.h"
 // Copyright 2017 The PDFium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
@@ -1561,6 +1562,9 @@ void CPDFSDK_AppStream::SetAsComboBox(std::optional<WideString> sValue) {
   }
 
   pEdit->Initialize();
+
+  pEdit->SetTextDirection(pField->GetSessionTextDirection());
+
   if (sValue.has_value()) {
     pEdit->SetText(sValue.value());
   } else {
@@ -1617,6 +1621,8 @@ void CPDFSDK_AppStream::SetAsListBox() {
   float fFontSize = widget_->GetFontSize();
   pEdit->SetFontSize(FXSYS_IsFloatZero(fFontSize) ? 12.0f : fFontSize);
   pEdit->Initialize();
+
+  pEdit->SetTextDirection(pField->GetSessionTextDirection());
 
   fxcrt::ostringstream sList;
   float fy = rcClient.top;
@@ -1745,6 +1751,9 @@ void CPDFSDK_AppStream::SetAsTextField(std::optional<WideString> sValue) {
   }
 
   pEdit->Initialize();
+
+  pEdit->SetTextDirection(pField->GetSessionTextDirection());
+
   pEdit->SetText(sValue.value_or(pField->GetValue()));
   pEdit->Paint();
 

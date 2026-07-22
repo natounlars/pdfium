@@ -3686,12 +3686,11 @@ TEST_F(FPDFFormFillEmbedderTest, TextDirectionAPI) {
 
   EXPECT_EQ(FPDF_TEXTDIR_UNKNOWN, FORM_GetTextDirection(form_handle(), annot));
 
-  // TODO(crbug.com/537870008): Test failing because of stub implementation
-  EXPECT_FALSE(FORM_SetTextDirection(form_handle(), annot, FPDF_TEXTDIR_RTL));
-  EXPECT_EQ(FPDF_TEXTDIR_UNKNOWN, FORM_GetTextDirection(form_handle(), annot));
+  EXPECT_TRUE(FORM_SetTextDirection(form_handle(), annot, FPDF_TEXTDIR_RTL));
+  EXPECT_EQ(FPDF_TEXTDIR_RTL, FORM_GetTextDirection(form_handle(), annot));
 
-  EXPECT_FALSE(FORM_SetTextDirection(form_handle(), annot, FPDF_TEXTDIR_LTR));
-  EXPECT_EQ(FPDF_TEXTDIR_UNKNOWN, FORM_GetTextDirection(form_handle(), annot));
+  EXPECT_TRUE(FORM_SetTextDirection(form_handle(), annot, FPDF_TEXTDIR_LTR));
+  EXPECT_EQ(FPDF_TEXTDIR_LTR, FORM_GetTextDirection(form_handle(), annot));
 
   FPDFPage_CloseAnnot(annot);
   UnloadPage(page);
