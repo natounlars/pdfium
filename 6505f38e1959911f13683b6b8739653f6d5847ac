@@ -46,6 +46,30 @@
       },
       "revId": "6505f38e1959911f13683b6b8739653f6d5847ac",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819aa759_bb2c4ab0",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T06:18:43Z",
+      "side": 1,
+      "message": "In the interest of not wasting this CL and the time spent on it, I\u0027m just going to land it. There\u0027s still room for improvement, but that can be done separately.\n\nPlease considering doing smaller cleanup CLs in the future. They should get reviewed more easily, without needing 20 comment threads.",
+      "parentUuid": "ef330fc4_7b07cdb2",
+      "range": {
+        "startLine": 1071,
+        "startChar": 29,
+        "endLine": 1071,
+        "endChar": 30
+      },
+      "revId": "6505f38e1959911f13683b6b8739653f6d5847ac",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
