@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "462b25ac_ed50caab",
+        "filename": "core/fpdfdoc/cpvt_variabletext_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-22T17:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ec86d5_f8204cd7",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 155,
+        "endChar": 11
+      },
+      "revId": "b8c6348c4edeeb23b5e0cb14195617d5089e0d9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d61a314_004cc273",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-22T00:31:58Z",
       "side": 1,
       "message": "Not needed if the text is going to stay the same?",
+      "revId": "b8c6348c4edeeb23b5e0cb14195617d5089e0d9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3287c84e_2d8c1443",
+        "filename": "core/fpdfdoc/cpvt_variabletext_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-22T17:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d61a314_004cc273",
       "revId": "b8c6348c4edeeb23b5e0cb14195617d5089e0d9f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
