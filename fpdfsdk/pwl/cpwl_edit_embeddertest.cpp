@@ -846,4 +846,3 @@ TEST_F(CPWLEditMultilineEmbedderTest, ReturnOverSelectionUndoRedo) {
   EXPECT_TRUE(GetCPWLEdit()->Redo());
   EXPECT_EQ(L"\r\n", GetCPWLEdit()->GetText());
   EXPECT_FALSE(GetCPWLEdit()->CanRedo());
-}

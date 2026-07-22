@@ -10,6 +10,7 @@
 #include <memory>
 #include <utility>
 
+#include "core/fpdfdoc/cpvt_variabletext.h"
 #include "core/fpdfdoc/cpvt_wordrange.h"
 #include "core/fxcrt/fx_codepage.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -60,6 +61,9 @@ class CPWL_Edit final : public CPWL_Wnd {
   void CreateChildWnd(const CreateParams& cp) override;
   void SetFontSize(float fFontSize) override;
   float GetFontSize() const override;
+  void SetTextDirection(
+      CFX_BidiResolver::ParagraphDirection direction) override;
+  CFX_BidiResolver::ParagraphDirection GetTextDirection() const;
   void SetCursor() override;
   WideString GetText() override;
   WideString GetSelectedText() override;
