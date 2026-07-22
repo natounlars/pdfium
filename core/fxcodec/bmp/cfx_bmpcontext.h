@@ -15,10 +15,12 @@
 
 namespace fxcodec {
 
-class CFX_BmpContext final : public ProgressiveDecoderContext {
+class BmpBackend final : public ProgressiveDecoderContext {
  public:
-  explicit CFX_BmpContext(BmpDecoderDelegate* pDelegate);
-  ~CFX_BmpContext() override;
+  explicit BmpBackend(BmpDecoderDelegate* pDelegate);
+  ~BmpBackend() override;
+
+  using CFX_BmpContext = BmpBackend;
 
   CFX_BmpDecompressor bmp_;
   UnownedPtr<BmpDecoderDelegate> const delegate_;

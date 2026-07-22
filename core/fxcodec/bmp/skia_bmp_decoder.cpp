@@ -54,10 +54,10 @@ void ClampBmpHeaderOffset(pdfium::span<uint8_t, 18> header, size_t total_size) {
   }
 }
 
-class SkiaBmpContext final : public ProgressiveDecoderContext {
+class SkiaBmpBackend final : public ProgressiveDecoderContext {
  public:
-  explicit SkiaBmpContext(BmpDecoderDelegate* delegate) : delegate_(delegate) {}
-  ~SkiaBmpContext() override = default;
+  explicit SkiaBmpBackend(BmpDecoderDelegate* delegate) : delegate_(delegate) {}
+  ~SkiaBmpBackend() override = default;
 
   void SetCodecMemory(RetainPtr<CFX_CodecMemory> codec_memory) {
     codec_memory_ = std::move(codec_memory);
@@ -336,7 +336,7 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
 // static
 std::unique_ptr<ProgressiveDecoderContext> SkiaBmpDecoder::StartDecode(
     BmpDecoderDelegate* pDelegate) {
-  return std::make_unique<SkiaBmpContext>(pDelegate);
+  return std::make_unique<SkiaBmpBackend>(pDelegate);
 }
 
 // static
@@ -348,7 +348,7 @@ SkiaBmpDecoder::Status SkiaBmpDecoder::ReadHeader(
     int32_t* components,
     pdfium::span<const FX_ARGB>* palette,
     CFX_DIBAttribute* pAttribute) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
+  auto* ctx = static_cast<SkiaBmpBackend*>(context);
   return ctx->ReadHeader(width, height, tb_flag, components, palette,
                          pAttribute);
 }
@@ -356,20 +356,20 @@ SkiaBmpDecoder::Status SkiaBmpDecoder::ReadHeader(
 // static
 SkiaBmpDecoder::Status SkiaBmpDecoder::LoadImage(
     ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
+  auto* ctx = static_cast<SkiaBmpBackend*>(context);
   return ctx->LoadImage();
 }
 
 // static
 FX_FILESIZE SkiaBmpDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
+  auto* ctx = static_cast<SkiaBmpBackend*>(context);
   return ctx->GetAvailInput();
 }
 
 // static
 bool SkiaBmpDecoder::Input(ProgressiveDecoderContext* context,
                            RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
+  auto* ctx = static_cast<SkiaBmpBackend*>(context);
   ctx->SetCodecMemory(std::move(codec_memory));
   return true;
 }

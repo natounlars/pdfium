@@ -15,7 +15,7 @@ namespace fxcodec {
 // static
 std::unique_ptr<ProgressiveDecoderContext> GifDecoder::StartDecode(
     Delegate* pDelegate) {
-  return std::make_unique<CFX_GifContext>(pDelegate);
+  return std::make_unique<GifBackend>(pDelegate);
 }
 
 // static
@@ -24,7 +24,7 @@ GifDecoder::Status GifDecoder::ReadHeader(ProgressiveDecoderContext* context,
                                           int* height,
                                           pdfium::span<CFX_GifPalette>* palette,
                                           int* bg_index) {
-  auto* ctx = static_cast<CFX_GifContext*>(context);
+  auto* ctx = static_cast<GifBackend*>(context);
   Status ret = ctx->ReadHeader();
   if (ret != Status::kSuccess) {
     return ret;
@@ -40,7 +40,7 @@ GifDecoder::Status GifDecoder::ReadHeader(ProgressiveDecoderContext* context,
 // static
 std::pair<GifDecoder::Status, size_t> GifDecoder::LoadFrameInfo(
     ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<CFX_GifContext*>(context);
+  auto* ctx = static_cast<GifBackend*>(context);
   Status ret = ctx->GetFrame();
   if (ret != Status::kSuccess) {
     return {ret, 0};
@@ -51,18 +51,18 @@ std::pair<GifDecoder::Status, size_t> GifDecoder::LoadFrameInfo(
 // static
 GifDecoder::Status GifDecoder::LoadFrame(ProgressiveDecoderContext* context,
                                          size_t frame_num) {
-  return static_cast<CFX_GifContext*>(context)->LoadFrame(frame_num);
+  return static_cast<GifBackend*>(context)->LoadFrame(frame_num);
 }
 
 // static
 FX_FILESIZE GifDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  return static_cast<CFX_GifContext*>(context)->GetAvailInput();
+  return static_cast<GifBackend*>(context)->GetAvailInput();
 }
 
 // static
 bool GifDecoder::Input(ProgressiveDecoderContext* context,
                        RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<CFX_GifContext*>(context);
+  auto* ctx = static_cast<GifBackend*>(context);
   ctx->SetInputBuffer(std::move(codec_memory));
   return true;
 }

@@ -8,9 +8,8 @@
 
 namespace fxcodec {
 
-CFX_BmpContext::CFX_BmpContext(BmpDecoderDelegate* pDelegate)
-    : bmp_(this), delegate_(pDelegate) {}
+BmpBackend::BmpBackend(BmpDecoderDelegate* pDelegate) : delegate_(pDelegate) {}
 
-CFX_BmpContext::~CFX_BmpContext() = default;
+BmpBackend::~BmpBackend() = default;
 
 }  // namespace fxcodec

@@ -38,12 +38,12 @@ sk_sp<SkColorSpace> GetTargetColorSpace(double gamma) {
   return SkColorSpace::MakeRGB(fn, SkNamedGamut::kSRGB);
 }
 
-class SkiaPngContext final : public ProgressiveDecoderContext {
+class SkiaPngBackend final : public ProgressiveDecoderContext {
  public:
   // Caller needs to guarantee that `delegate` lives longer than
-  // `SkiaPngContext`.
-  explicit SkiaPngContext(PngDecoderDelegate* delegate) : delegate_(delegate) {}
-  ~SkiaPngContext() override = default;
+  // `SkiaPngBackend`.
+  explicit SkiaPngBackend(PngDecoderDelegate* delegate) : delegate_(delegate) {}
+  ~SkiaPngBackend() override = default;
 
   // Starts or resumes decoding `codec_memory`.
   //
@@ -104,7 +104,7 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
   RetainPtr<CFX_CodecMemory> codec_memory_;
 };
 
-bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
+bool SkiaPngBackend::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   // `ProgressiveDecoder` guarantees that all calls to `ContinueDecode` use the
   // same `codec_memory`.  Therefore `SkiaPngContext` expects that
   // `codec_memory` passed to `CodecMemorySkStream` below remains the right one
@@ -204,15 +204,15 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
 
 // static
 std::unique_ptr<ProgressiveDecoderContext> SkiaPngDecoder::StartDecode(
-    PngDecoderDelegate* delegate) {
-  return std::make_unique<SkiaPngContext>(delegate);
+    PngDecoderDelegate* pDelegate) {
+  return std::make_unique<SkiaPngBackend>(pDelegate);
 }
 
 // static
 bool SkiaPngDecoder::ContinueDecode(ProgressiveDecoderContext* context,
                                     RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<SkiaPngContext*>(context);
-  return ctx->ContinueDecode(std::move(codec_memory));
+  return static_cast<SkiaPngBackend*>(context)->ContinueDecode(
+      std::move(codec_memory));
 }
 
 }  // namespace fxcodec

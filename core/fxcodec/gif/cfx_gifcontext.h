@@ -23,10 +23,10 @@ class CFX_CodecMemory;
 
 namespace fxcodec {
 
-class CFX_GifContext : public ProgressiveDecoderContext {
+class GifBackend : public ProgressiveDecoderContext {
  public:
-  explicit CFX_GifContext(GifDecoder::Delegate* delegate);
-  ~CFX_GifContext() override;
+  explicit GifBackend(GifDecoder::Delegate* delegate);
+  ~GifBackend() override;
 
   void ReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf);
   bool GetRecordPosition(uint32_t cur_pos,
@@ -74,6 +74,8 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   bool ScanForTerminalMarker();
   uint8_t GetPaletteExp(CFX_GifImage* gif_image) const;
 };
+
+using CFX_GifContext = GifBackend;
 
 }  // namespace fxcodec
 
