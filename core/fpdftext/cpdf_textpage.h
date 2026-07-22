@@ -175,7 +175,7 @@ class CPDF_TextPage {
   void AppendGeneratedCharacter(wchar_t unicode,
                                 const CFX_Matrix& form_matrix,
                                 bool use_temp_buffer);
-  void SwapTempTextBuf(size_t iCharListStartAppend, size_t iBufStartAppend);
+  void ReverseTempTextBufs(size_t char_list_index, size_t buf_index);
   WideString GetTextByPredicate(
       const std::function<bool(const CharInfo&)>& predicate) const;
 
