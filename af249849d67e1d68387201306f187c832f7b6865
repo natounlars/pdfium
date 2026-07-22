@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99626d4e_8fb43452",
+        "filename": "build_overrides/pdfium.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:08:41Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "af249849d67e1d68387201306f187c832f7b6865",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c675283_3102cda4",
+        "filename": "pdfium.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:08:41Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "af249849d67e1d68387201306f187c832f7b6865",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec578f4_1ac3def3",
+        "filename": "pdfium.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:08:41Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "af249849d67e1d68387201306f187c832f7b6865",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
