@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c3fba26_52511274",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T02:10:59Z",
+      "side": 1,
+      "message": "I uploaded https://pdfium-review.googlesource.com/c/pdfium/+/152770 for that. This CL hasn\u0027t been rebased yet.",
+      "parentUuid": "18e19ea2_a0a440f4",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 855,
+        "endChar": 77
+      },
+      "revId": "68006da695aa165041891e0016898c7bb1aa9b37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fef42a00_bfae3416",
         "filename": "core/fpdftext/cpdf_textpage.cpp",
         "patchSetId": 5
