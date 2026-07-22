@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a71cd9_95343cf9",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:34:03Z",
+      "side": 1,
+      "message": "Based on the pre-existing code, which came from earlier CLs in this CL chain, consistently avoid the `auto` here.",
+      "range": {
+        "startLine": 708,
+        "startChar": 15,
+        "endLine": 708,
+        "endChar": 19
+      },
+      "revId": "54d772aa7457cef7788869a88fe2ce43c211c9ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4293ec7c_059cca83",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:34:03Z",
+      "side": 1,
+      "message": "Is this a common phrase? If I had less context about this CL, I would have trouble understanding what this means.",
+      "range": {
+        "startLine": 75,
+        "startChar": 56,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "54d772aa7457cef7788869a88fe2ce43c211c9ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9778b5a5_d43ec32e",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:34:03Z",
+      "side": 1,
+      "message": "At some point in this CL chain, we discussed the AI likes to add these titles but they are not super helpful. This one snuck back in.",
+      "revId": "54d772aa7457cef7788869a88fe2ce43c211c9ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
