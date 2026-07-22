@@ -33,6 +33,24 @@
       "message": "Pretty sure this covered what I wanted. I wanted it to be all one bidi segment. The results are kind of confusing though it seems like the same text got shown in two different bidi segments. I\u0027m not sure I fully understand this output but I\u0027m willing to submit this.\n\nHere\u0027s the print code I tried:\n\n```\ndiff --git a/core/fpdftext/cpdf_textpage.cpp b/core/fpdftext/cpdf_textpage.cpp\nindex ea94ee4b3..6ff633d7a 100644\n--- a/core/fpdftext/cpdf_textpage.cpp\n+++ b/core/fpdftext/cpdf_textpage.cpp\n@@ -11,6 +11,7 @@\n \n #include \u003calgorithm\u003e\n #include \u003carray\u003e\n+#include \u003csstream\u003e\n #include \u003cutility\u003e\n #include \u003cvector\u003e\n \n@@ -847,6 +848,16 @@ void CPDF_TextPage::CloseTempLine() {\n     auto str_span \u003d str.span().subspan(segment.start, segment.count);\n     auto char_span \u003d\n         pdfium::span(temp_char_list_).subspan(segment.start, segment.count);\n+    const bool is_actual_text \u003d\n+        !char_span.empty() \u0026\u0026 char_span[0].char_type() \u003d\u003d CharType::kPiece;\n+    WideTextBuffer widestr;\n+    for (wchar_t wc : str_span) {\n+      widestr.AppendChar(wc);\n+    }\n+    ByteString bstr \u003d widestr.MakeString().ToUTF8();\n+    std::stringstream ss;\n+    ss \u003c\u003c bstr;\n+    printf(\"xxxx %s %s\\n\", is_actual_text ? \"true\" : \"false\", ss.str().c_str());\n     if (segment.direction \u003d\u003d CFX_BidiChar::Direction::kRight ||\n         (segment.direction \u003d\u003d CFX_BidiChar::Direction::kNeutral \u0026\u0026\n          current_direction \u003d\u003d CFX_BidiChar::Direction::kRight)) {\n```\n\nAnd the output:\n\n```\nxxxx false \nxxxx false Hello\nxxxx false  \nxxxx false is\nxxxx false  \nxxxx true שלום\nxxxx false \nxxxx false Water\nxxxx false  \nxxxx false is\nxxxx false  \nxxxx true water\nxxxx true  \nxxxx true מים\nxxxx true [)\nxxxx true ם\nxxxx false  \nxxxx false Mirrored\nxxxx false \nxxxx true שלום\nxxxx false \nxxxx true מים\nxxxx false  \nxxxx false Ha\nxxxx true  \nxxxx true שלום\nxxxx false \nxxxx true שלום\nxxxx false  \nxxxx false He\nxxxx false \nxxxx false \nxxxx false Pure\nxxxx false  \nxxxx true pdf\nxxxx false \nxxxx false Hi\nxxxx false  \nxxxx true שלום\nxxxx true  \nxxxx true hi\nxxxx false \nxxxx false Ho\nxxxx false  \nxxxx true ho\nxxxx true  \nxxxx true שלום\nxxxx true מים\nxxxx true  \nxxxx true Ha\nxxxx true  \nxxxx true שלום\nxxxx false  \nxxxx false Hu\nxxxx false \nxxxx false \nxxxx false Na\nxxxx false  \nxxxx true Hi\nxxxx true  \nxxxx true שלום\nxxxx true  \nxxxx true Go\nxxxx true מים\nxxxx false  \nxxxx true LTR\nxxxx false  \nxxxx false Ne\nxxxx true  \nxxxx true שלום\nxxxx false \nxxxx false ןבשלום\nxxxx false \n```",
       "revId": "ca02b6915767330ac47c2c710ffa1dc2c178f3a4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6865dcf2_775f7695",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-22T23:06:39Z",
+      "side": 1,
+      "message": "We can always add more test cases later as they come up and keep fixing the code to make it behave better.",
+      "parentUuid": "138a2a86_1b119283",
+      "revId": "ca02b6915767330ac47c2c710ffa1dc2c178f3a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
