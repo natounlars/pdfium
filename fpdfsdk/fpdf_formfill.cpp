@@ -21,6 +21,7 @@
 #include "core/fpdfdoc/cpdf_formcontrol.h"
 #include "core/fpdfdoc/cpdf_formfield.h"
 #include "core/fpdfdoc/cpdf_interactiveform.h"
+#include "core/fxcrt/notreached.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
@@ -29,6 +30,8 @@
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/cpdfsdk_interactiveform.h"
 #include "fpdfsdk/cpdfsdk_pageview.h"
+#include "fpdfsdk/cpdfsdk_widget.h"
+#include "fpdfsdk/formfiller/cffl_formfield.h"
 #include "public/fpdfview.h"
 
 #ifdef PDF_ENABLE_XFA
@@ -166,6 +169,39 @@ static_assert(static_cast<int>(CPDF_AAction::kDocumentPrinted) ==
               "DocumentPrinted action must match");
 
 namespace {
+
+struct WidgetContext {
+  CPDFSDK_FormFillEnvironment* form_fill_env = nullptr;
+  CPDFSDK_PageView* page_view = nullptr;
+  CPDFSDK_Widget* widget = nullptr;
+  CPDF_FormField* form_field = nullptr;
+};
+
+WidgetContext GetWidgetContext(FPDF_FORMHANDLE handle, FPDF_ANNOTATION annot) {
+  WidgetContext context;
+  context.form_fill_env = CPDFSDKFormFillEnvironmentFromFPDFFormHandle(handle);
+  if (!context.form_fill_env) {
+    return context;
+  }
+  CPDF_AnnotContext* annot_context = CPDFAnnotContextFromFPDFAnnotation(annot);
+  if (!annot_context) {
+    return context;
+  }
+  context.page_view =
+      context.form_fill_env->GetOrCreatePageView(annot_context->GetPage());
+  if (!context.page_view) {
+    return context;
+  }
+  CPDFSDK_Annot* sdk_annot =
+      context.page_view->GetAnnotByDict(annot_context->GetAnnotDict());
+  if (!sdk_annot ||
+      sdk_annot->GetAnnotSubtype() != CPDF_Annot::Subtype::WIDGET) {
+    return context;
+  }
+  context.widget = ToCPDFSDKWidget(sdk_annot);
+  context.form_field = context.widget->GetFormField();
+  return context;
+}
 
 CPDFSDK_PageView* FormHandleToPageView(FPDF_FORMHANDLE hHandle,
                                        FPDF_PAGE fpdf_page) {
@@ -935,4 +971,60 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
 FORM_IsIndexSelected(FPDF_FORMHANDLE hHandle, FPDF_PAGE page, int index) {
   CPDFSDK_PageView* pPageView = FormHandleToPageView(hHandle, page);
   return pPageView && pPageView->IsIndexSelected(index);
+}
+
+FPDF_EXPORT FPDF_TEXT_DIRECTION FPDF_CALLCONV
+FORM_GetTextDirection(FPDF_FORMHANDLE handle, FPDF_ANNOTATION annot) {
+  WidgetContext context = GetWidgetContext(handle, annot);
+  if (!context.form_field) {
+    return FPDF_TEXTDIR_UNKNOWN;
+  }
+
+  switch (context.form_field->GetSessionTextDirection()) {
+    case CFX_BidiResolver::ParagraphDirection::kLeftToRight:
+      return FPDF_TEXTDIR_LTR;
+    case CFX_BidiResolver::ParagraphDirection::kRightToLeft:
+      return FPDF_TEXTDIR_RTL;
+    case CFX_BidiResolver::ParagraphDirection::kAuto:
+      return FPDF_TEXTDIR_AUTO;
+  }
+  NOTREACHED();
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FORM_SetTextDirection(FPDF_FORMHANDLE handle,
+                      FPDF_ANNOTATION annot,
+                      FPDF_TEXT_DIRECTION direction) {
+  WidgetContext context = GetWidgetContext(handle, annot);
+  if (!context.form_field) {
+    return false;
+  }
+
+  CFX_BidiResolver::ParagraphDirection paragraph_direction =
+      CFX_BidiResolver::ParagraphDirection::kAuto;
+  if (direction == FPDF_TEXTDIR_AUTO) {
+    paragraph_direction = CFX_BidiResolver::ParagraphDirection::kAuto;
+  } else if (direction == FPDF_TEXTDIR_LTR) {
+    paragraph_direction = CFX_BidiResolver::ParagraphDirection::kLeftToRight;
+  } else if (direction == FPDF_TEXTDIR_RTL) {
+    paragraph_direction = CFX_BidiResolver::ParagraphDirection::kRightToLeft;
+  } else {
+    return false;
+  }
+
+  context.form_field->SetSessionTextDirection(paragraph_direction);
+
+  CFFL_InteractiveFormFiller* form_filler =
+      context.form_fill_env->GetInteractiveFormFiller();
+  if (form_filler) {
+    CFFL_FormField* cffl_form_field = form_filler->GetFormField(context.widget);
+    if (cffl_form_field) {
+      cffl_form_field->UpdatePWLWindowTextDirection();
+    }
+  }
+
+  // Force a redraw by updating appearance and invalidating
+  context.widget->UpdateField();
+  context.page_view->UpdateRects({context.widget->GetRect()});
+  return true;
 }
