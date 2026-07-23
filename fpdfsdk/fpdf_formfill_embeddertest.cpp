@@ -14,6 +14,7 @@
 #include "core/fxcrt/fx_system.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "public/cpp/fpdf_scopers.h"
+#include "public/fpdf_annot.h"
 #include "public/fpdf_formfill.h"
 #include "public/fpdf_fwlevent.h"
 #include "public/fpdf_progressive.h"
@@ -3673,4 +3674,25 @@ TEST_F(FPDFFormFillTextFormEmbedderTest, CutAllTextUndoRestoresAllCharacters) {
   EXPECT_EQ(FocusedFieldText(), "ABC");
   EXPECT_TRUE(CanUndo());
   EXPECT_TRUE(CanRedo());
+}
+
+TEST_F(FPDFFormFillEmbedderTest, TextDirectionAPI) {
+  ASSERT_TRUE(OpenDocument("text_form.pdf"));
+  FPDF_PAGE page = LoadPage(0);
+  ASSERT_TRUE(page);
+
+  FPDF_ANNOTATION annot = FPDFPage_GetAnnot(page, 0);
+  ASSERT_TRUE(annot);
+
+  EXPECT_EQ(FPDF_TEXTDIR_UNKNOWN, FORM_GetTextDirection(form_handle(), annot));
+
+  // TODO(crbug.com/537870008): Test failing because of stub implementation
+  EXPECT_FALSE(FORM_SetTextDirection(form_handle(), annot, FPDF_TEXTDIR_RTL));
+  EXPECT_EQ(FPDF_TEXTDIR_UNKNOWN, FORM_GetTextDirection(form_handle(), annot));
+
+  EXPECT_FALSE(FORM_SetTextDirection(form_handle(), annot, FPDF_TEXTDIR_LTR));
+  EXPECT_EQ(FPDF_TEXTDIR_UNKNOWN, FORM_GetTextDirection(form_handle(), annot));
+
+  FPDFPage_CloseAnnot(annot);
+  UnloadPage(page);
 }
