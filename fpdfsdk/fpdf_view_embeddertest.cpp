@@ -2232,6 +2232,33 @@ TEST_F(FPDFViewEmbedderTest, DocumentVersionInCatalog) {
   EXPECT_EQ(16, version);
 }
 
+<<<<<<< PATCH SET (d0ccbe73e60a2615ba6754d4c682e73998b53977 Add public APIs for document PieceInfo dictionaries)
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetLastModifiedDate) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+  std::vector<char> buf(128);
+  ASSERT_TRUE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "RealApplication"));
+  constexpr char test_data[] = "D:20260723191000Z";
+
+  // Since the buffer is too small, it remains empty, with the required length
+  // being returned.
+  EXPECT_EQ(sizeof(test_data),
+            FPDFPieceInfo_GetDocLastModifiedDate(document(), "RealApplication",
+                                                 buf.data(), 5));
+  EXPECT_STREQ("", buf.data());
+
+  EXPECT_EQ(sizeof(test_data),
+            FPDFPieceInfo_GetDocLastModifiedDate(document(), "RealApplication",
+                                                 buf.data(), buf.size()));
+  EXPECT_STREQ(test_data, buf.data());
+
+  // Returns 0 for a dictionary or application name that doesn't exist.
+  ASSERT_FALSE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "NotARealApplication"));
+  EXPECT_EQ(0u, FPDFPieceInfo_GetDocLastModifiedDate(
+                    document(), "NotARealApplication", buf.data(), buf.size()));
+||||||| BASE      (55889b3f8585c7c60e8ff76b10c5a984bae97331 Add initial implementation for CPDF_PieceInfo)
+=======
 TEST_F(FPDFViewEmbedderTest, RenderPageToDisplayList) {
   static const char kExpectedDisplayList[] =
       "SaveState\n"
@@ -2321,4 +2348,5 @@ TEST_F(FPDFViewEmbedderTest, RenderImageToDisplayList) {
             display_list.find("StartDIBits size=[109,88] bpp=24"));
   EXPECT_NE(std::string::npos,
             display_list.find("StartDIBits size=[92,68] bpp=1"));
+>>>>>>> BASE      (25e8f0eb78f70509ee699f6b908f329df1addcef Add initial implementation for CPDF_PieceInfo)
 }
