@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2c84cb_d570d286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-23T18:00:39Z",
+      "side": 1,
+      "message": "LGTM partial fix and fix the rest later works out",
+      "revId": "53291f9daf7206b8420be14b996e9b9ad762d12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
