@@ -23,6 +23,7 @@
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_name.h"
 #include "core/fpdfapi/parser/cpdf_parser.h"
+#include "core/fpdfapi/parser/cpdf_pieceinfo.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/parser/fpdf_parser_decode.h"
@@ -1544,4 +1545,41 @@ FPDF_GetTrailerEnds(FPDF_DOCUMENT document,
   }
 
   return trailer_ends_len;
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPieceInfo_HasApplicationName(FPDF_DOCUMENT document,
+                                 FPDF_BYTESTRING application_name) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(document);
+  if (!doc) {
+    return false;
+  }
+  CPDF_PieceInfo info = CPDF_PieceInfo();
+  if (!info.GetPieceInfoDictFromRoot(doc)) {
+    return false;
+  }
+  return info.ApplicationNamePresent(application_name);
+}
+
+FPDF_EXPORT unsigned long FPDF_CALLCONV
+FPDFPieceInfo_GetLastModifiedDate(FPDF_DOCUMENT document,
+                                  FPDF_BYTESTRING application_name,
+                                  void* buffer,
+                                  unsigned long buflen) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(document);
+  if (!doc) {
+    return 0;
+  }
+  CPDF_PieceInfo info = CPDF_PieceInfo();
+  if (!info.GetPieceInfoDictFromRoot(doc)) {
+    return 0;
+  }
+  if (!info.ApplicationNamePresent(application_name)) {
+    return 0;
+  }
+  info.GetLastModifiedDate(application_name);
+  // SAFETY: required from caller.
+  return NulTerminateMaybeCopyAndReturnLength(
+      info.GetLastModifiedDate(application_name),
+      UNSAFE_BUFFERS(SpanFromFPDFApiArgs(buffer, buflen)));
 }
