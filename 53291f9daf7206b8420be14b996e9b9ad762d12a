@@ -16,6 +16,23 @@
       "message": "LGTM partial fix and fix the rest later works out",
       "revId": "53291f9daf7206b8420be14b996e9b9ad762d12a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8372f7bb_d8c60a06",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-23T19:21:35Z",
+      "side": 1,
+      "message": "As a reader with less context, comments explaining why we iterate differently between the two branches would be helpful.",
+      "revId": "53291f9daf7206b8420be14b996e9b9ad762d12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
