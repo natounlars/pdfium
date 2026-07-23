@@ -1505,6 +1505,48 @@ FPDF_EXPORT FPDF_RESULT FPDF_CALLCONV FPDF_BStr_Set(FPDF_BSTR* bstr,
 FPDF_EXPORT FPDF_RESULT FPDF_CALLCONV FPDF_BStr_Clear(FPDF_BSTR* bstr);
 #endif  // PDF_ENABLE_XFA
 
+// Experimental API.
+// Function: FPDFPieceInfo_HasApplicationName
+//          Function that returns if the /Pieceinfo dictionary in the root of
+//          the document contains a given application_name.
+// Parameters:
+//          document         - Handle to a document.
+//          application_name - The name of the perticular application, the data
+//          of which is saved in the dictionary.
+// Return Value:
+//          An FPDF_BOOL returning true if the document has the application
+//          name in the /Pieceinfo dictionary in the document root, false if
+//          a /Pieceinfo dictionary is not present at the root, if the
+//          application_name is not present in the dictionary, or if the document
+//          is invalid.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPieceInfo_HasApplicationName(FPDF_DOCUMENT document,
+                                 FPDF_BYTESTRING application_name);
+
+// Experimental API.
+// Function: FPDFPieceInfo_GetLastModifiedDate
+//          Function that returns the date created entry for the specific
+//          application name present in the /Pieceinfo dictionary.
+// Parameters:
+//          document         - Handle to a document.
+//          application_name - The name of the particular application, the data
+//          for which is saved in the dictionary.
+//          buffer           -   The address of a buffer that receives the
+//          string for the date.
+//          buflen          -   The size of the buffer as an unsigned long.
+// Return Value:
+//          An unsigned long representing the length of the string (hence the
+//          minimum buffer size needed to hold the string).
+//          Returns 0u if the /Pieceinfo dictionary is not present directly in
+//          the root dictionary of the application_name is not present within
+//          the /Pieceinfo dictionary.
+//          Also returns 0u if the string for LastModifiedDate is empty or
+//          doesn't exist in the dictionary.
+FPDF_EXPORT unsigned long FPDF_CALLCONV
+FPDFPieceInfo_GetLastModifiedDate(FPDF_DOCUMENT document,
+                             FPDF_BYTESTRING application_name,
+                             void* buffer,
+                             unsigned long buflen);
 #ifdef __cplusplus
 }
 #endif
