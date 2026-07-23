@@ -714,7 +714,7 @@ CPVT_FloatRect CPVT_Section::OutputLines(const CPVT_FloatRect& rect) const {
   }
 
   float fPosY = 0.0f;
-  for (const std::unique_ptr<CPVT_Line>& line : line_array_) {
+  for (const std::unique_ptr<CPVT_Section::Line>& line : line_array_) {
     float fPosX =
         get_alignment_offset(line->line_info_.fLineWidth) + fLineIndent;
     fPosY += vt_->GetLineLeading();
