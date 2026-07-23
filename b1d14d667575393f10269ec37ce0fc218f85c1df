@@ -67,6 +67,30 @@
       ],
       "revId": "b1d14d667575393f10269ec37ce0fc218f85c1df",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11df2ee5_efc773fd",
+        "filename": "core/fxcrt/maybe_owned_data_vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:36:55Z",
+      "side": 1,
+      "message": "Actually, MaybeOwnedDataVector needs to be copyable for use in CJBig2_Image. Meanwhile, FixedSizeDataVector cannot be copied. Similarly, ResizeOwned() doesn\u0027t work with FixedSizeDataVector out of the box.\n\nI don\u0027t have any plans to use OwnedType\u003dFixedSizeDataVector, so I reverted this part for now.",
+      "parentUuid": "c6fb8206_7d183b32",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "b1d14d667575393f10269ec37ce0fc218f85c1df",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
