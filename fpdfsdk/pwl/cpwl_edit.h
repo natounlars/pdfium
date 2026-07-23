@@ -60,6 +60,9 @@ class CPWL_Edit final : public CPWL_Wnd {
   void CreateChildWnd(const CreateParams& cp) override;
   void SetFontSize(float fFontSize) override;
   float GetFontSize() const override;
+  void SetTextDirection(
+      CFX_BidiResolver::ParagraphDirection direction) override;
+  CFX_BidiResolver::ParagraphDirection GetTextDirection() const;
   void SetCursor() override;
   WideString GetText() override;
   WideString GetSelectedText() override;
