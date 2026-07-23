@@ -53,6 +53,8 @@ source_set("parser") {
     "cpdf_page_object_avail.h",
     "cpdf_parser.cpp",
     "cpdf_parser.h",
+    "cpdf_pieceinfo.cpp",
+    "cpdf_pieceinfo.h",
     "cpdf_read_validator.cpp",
     "cpdf_read_validator.h",
     "cpdf_reference.cpp",
