@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f32ee823_dffe45de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T17:47:06Z",
+      "side": 1,
+      "message": "Noticed something, the old version where the color_space_ guard thing was there actually it matched acrobat closer.\n\nSo even though\n\n```\n    if (!color_space_) {\n      LoadColorInfo(nullptr, nullptr);\n    }\n```\n\nshould have ideally not been needed because it should have run earlier, for some reason it had not been initialized earlier, hence I think keeping this should fix the rendering.\n\nA second fix was one place were accidentally BGR was used instead of RGB so some colors were swapped around.\n\nFixed both and pushed! Thanks!",
+      "parentUuid": "fa8ba8bc_fa7dff1f",
+      "revId": "af1ee7bc2700a67144d3542eddcfa632827ec98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59db6ad5_c3c60739",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 19

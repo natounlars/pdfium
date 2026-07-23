@@ -429,6 +429,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed546075_a4a89e78",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T17:47:06Z",
+      "side": 1,
+      "message": "Nvm it is needed, seems like it is one of the causes for the rendering difference with acrobat.",
+      "parentUuid": "81e0da26_ba3b78cd",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 0
+      },
+      "revId": "99d6a7ec569ac89a25d42eb493b3fd6bbefd46c4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ec7d1f_440d48ff",
