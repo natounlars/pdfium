@@ -1,3 +1,4 @@
+#include "core/fxcrt/cfx_bidi_resolver.h"
 // Copyright 2014 The PDFium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
@@ -56,6 +57,7 @@ std::unique_ptr<CPWL_Wnd> CFFL_ComboBox::NewPWLWindow(
     pWnd->AddString(widget_->GetOptionLabel(i));
   }
 
+  pWnd->SetTextDirection(widget_->GetFormField()->GetSessionTextDirection());
   pWnd->SetSelect(nCurSel);
   pWnd->SetText(swText);
   return pWnd;
