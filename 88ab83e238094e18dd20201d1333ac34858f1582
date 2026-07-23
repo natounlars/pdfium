@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba74fb7_1e73bd3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T17:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "901ec93f_75a2431a",
+      "revId": "88ab83e238094e18dd20201d1333ac34858f1582",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16852ad1_a4d35475",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-23T16:13:49Z",
       "side": 1,
       "message": "Out of sync.",
+      "revId": "88ab83e238094e18dd20201d1333ac34858f1582",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d05c5b0_4bfbd567",
+        "filename": "testing/resources/hello_world_pieceinfo.pdf",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T17:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16852ad1_a4d35475",
       "revId": "88ab83e238094e18dd20201d1333ac34858f1582",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
