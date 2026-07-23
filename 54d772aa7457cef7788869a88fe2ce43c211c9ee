@@ -128,6 +128,24 @@
       "parentUuid": "9778b5a5_d43ec32e",
       "revId": "54d772aa7457cef7788869a88fe2ce43c211c9ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878c03c1_78e83c33",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:43:54Z",
+      "side": 1,
+      "message": "I was hoping it can just be removed altogether.",
+      "parentUuid": "ac4bd4ba_1019e914",
+      "revId": "54d772aa7457cef7788869a88fe2ce43c211c9ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

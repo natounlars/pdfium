@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db79d138_12f28aee",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:43:54Z",
+      "side": 1,
+      "message": "No need for this variable, since it\u0027s only used in one spot below.",
+      "revId": "62ef3374b0873989d4e93331f5cffca289101c98",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5d79bc_ae64f520",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:43:54Z",
+      "side": 1,
+      "message": "Only calculate these if `bidi_resolver` is non-null.",
+      "revId": "62ef3374b0873989d4e93331f5cffca289101c98",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b969e554_ee4ef92c",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:43:54Z",
+      "side": 1,
+      "message": "How about just doing an early continue in this loop if this is null? Only need to duplicate line 765.",
+      "revId": "62ef3374b0873989d4e93331f5cffca289101c98",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
