@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73493ce3_8e2e1b6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 21,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571a3ef0_ed2cdeaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "I don\u0027t think anyone else has ever done this while adding a new public API.",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6512106_0f47d8f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11300fad_f42aed77",
+        "filename": "core/fpdfdoc/cpdf_formfield_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "But when even declare a variable if it\u0027s just going to immediately get moved? Especially when line 342 is very straight forward and can easily merge into this one.",
+      "range": {
+        "startLine": 344,
+        "startChar": 48,
+        "endLine": 344,
+        "endChar": 68
+      },
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480857e4_4d3512ea",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3681,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "See the embedder_test.h comment about not using this.",
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2197a9cb_761f3af6",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "Fun fact, names like this with the leading underscore are reserved. Just omit this name altogether?",
+      "range": {
+        "startLine": 1817,
+        "startChar": 13,
+        "endLine": 1817,
+        "endChar": 33
+      },
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e77fcb2_695bf165",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "Just `handle`.",
+      "range": {
+        "startLine": 1833,
+        "startChar": 38,
+        "endLine": 1833,
+        "endChar": 45
+      },
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d562852_3f04f3b3",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:07:30Z",
+      "side": 1,
+      "message": "Can callers pass in `FPDF_TEXTDIR_UNKNOWN`?",
+      "revId": "f47ebd761dcc93cfb64bccf56dfd32e760dfbe75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
