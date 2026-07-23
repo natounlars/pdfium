@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6755768_0c51ed1d",
+        "filename": "core/fpdfdoc/cpdf_formfield_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-23T00:37:51Z",
+      "side": 1,
+      "message": "auto here since type is spelled out on rhs. can replace if preferred",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 6
+      },
+      "revId": "f6a228c701f577afef637bb158e690947accb778",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
