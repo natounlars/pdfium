@@ -167,7 +167,7 @@ class CPDF_TextPage {
                         CPDF_TextObject* text_obj2) const;
   void CloseTempLine();
   MarkedContentState PreMarkedContent(const CPDF_TextObject* text_obj);
-  void ProcessMarkedContent(const TransformedTextObject& obj);
+  bool ProcessMarkedContent(const TransformedTextObject& obj);
   void FindPreviousTextObject();
   void AddCharInfo(wchar_t wc, const CharInfo& info, bool is_rtl);
   TextOrientation GetTextObjectWritingMode(
