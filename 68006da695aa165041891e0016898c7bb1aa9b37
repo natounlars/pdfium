@@ -136,6 +136,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf3ea19_656fb3d0",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T00:03:26Z",
+      "side": 1,
+      "message": "I changed this CL to do a bit less work. Will append more CLs to do more minor fixes. I\u0027ve added TODOs in the spots that need more fixing.",
+      "parentUuid": "1c3fba26_52511274",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 855,
+        "endChar": 77
+      },
+      "revId": "68006da695aa165041891e0016898c7bb1aa9b37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef42a00_bfae3416",
