@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1e7efd_6b438420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T00:53:26Z",
+      "side": 1,
+      "message": "The CTAD compiler warning kicked in, so I explicitly added the type for now. It does seem redundant, but it\u0027s easy to fix later.",
+      "revId": "b1d14d667575393f10269ec37ce0fc218f85c1df",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
