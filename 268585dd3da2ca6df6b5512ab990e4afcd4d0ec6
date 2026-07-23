@@ -171,6 +171,24 @@
       "parentUuid": "97801fa1_32bb3f1d",
       "revId": "268585dd3da2ca6df6b5512ab990e4afcd4d0ec6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb37de6_244f62a4",
+        "filename": "fpdfsdk/cpdfsdk_appstream.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-23T21:22:50Z",
+      "side": 1,
+      "message": "I think there\u0027s an argument that this should be a CHECK() because GetLine() is only called after NextWord() succeeds. So I think the original code didn\u0027t test the return value because it\u0027s logically impossible to have the iterator point to a word without that word being on a line. The fact that it\u0027s logically impossible is relatively obscured.\n\nThe if isn\u0027t that much harm though, it would just hide some internal state mismanagement which would have been already hidden before.\n\nI\u0027m not sure if it\u0027s worth going back and changing it or not. Maybe Lei has an opinion.",
+      "parentUuid": "edc896f9_33cecce0",
+      "revId": "268585dd3da2ca6df6b5512ab990e4afcd4d0ec6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
