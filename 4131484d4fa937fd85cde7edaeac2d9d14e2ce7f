@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031e12e2_b3d0f820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:57:06Z",
+      "side": 1,
+      "message": "What\u0027s the test plan? Have you tried testing list and combo boxes?",
+      "revId": "4131484d4fa937fd85cde7edaeac2d9d14e2ce7f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f17d628_63a64552",
+        "filename": "fpdfsdk/pwl/cpwl_combo_box.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:57:06Z",
+      "side": 1,
+      "message": "Group overrides together in the same order they are declared in the parent class.",
+      "revId": "4131484d4fa937fd85cde7edaeac2d9d14e2ce7f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbab7c94_19329291",
+        "filename": "fpdfsdk/pwl/cpwl_edit.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:57:06Z",
+      "side": 1,
+      "message": "Similarly, don\u0027t put a non-override inside a group of overrides.",
+      "revId": "4131484d4fa937fd85cde7edaeac2d9d14e2ce7f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916e6e7a_d3c2b96a",
+        "filename": "fpdfsdk/pwl/cpwl_wnd.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T04:57:06Z",
+      "side": 1,
+      "message": "Why put this with undo/redo? Doesn\u0027t seem related.",
+      "revId": "4131484d4fa937fd85cde7edaeac2d9d14e2ce7f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
