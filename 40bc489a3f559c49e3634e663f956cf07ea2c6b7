@@ -153,6 +153,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0557be_f09867d9",
+        "filename": "core/fxcodec/bmp/DEPS",
+        "patchSetId": 32
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T23:12:39Z",
+      "side": 1,
+      "message": "OK, I see third_party/blink/renderer/platform/image-decoders/bmp/bmp_rust_image_decoder.cc uses it, so ok.",
+      "parentUuid": "6c8622fd_248d50f5",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 35
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9d400dd_a6e4c51d",
