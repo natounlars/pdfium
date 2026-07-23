@@ -4,7 +4,12 @@
 
 #include "fpdfsdk/formfiller/cffl_combobox.h"
 
+#include "core/fpdfdoc/cpdf_formfield.h"
+#include "core/fxcrt/cfx_bidi_resolver.h"
+#include "fpdfsdk/cpdfsdk_widget.h"
+#include "fpdfsdk/pwl/cpwl_combo_box.h"
 #include "fpdfsdk/pwl/cpwl_combo_box_embeddertest.h"
+#include "fpdfsdk/pwl/cpwl_edit.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 class CFFLComboBoxEmbedderTest : public CPWLComboBoxEmbedderTest {};
@@ -51,4 +56,24 @@ TEST_F(CFFLComboBoxEmbedderTest, SetActionData) {
   GetCFFLFormField()->GetActionData(GetPageView(), CPDF_AAction::kKeyStroke,
                                     output_fa);
   EXPECT_EQ(L"BaHamsterna", output_fa.sValue);
+}
+
+TEST_F(CFFLComboBoxEmbedderTest, TextDirectionPassedToPWLComboBox) {
+  ScopedPage page = CreateAndInitializeFormComboboxPDF();
+  ASSERT_TRUE(page);
+
+  CPDFSDK_Widget* annot = GetCPDFSDKAnnotNormal();
+  CPDF_FormField* form_field = annot->GetFormField();
+
+  form_field->SetSessionTextDirection(
+      CFX_BidiResolver::ParagraphDirection::kRightToLeft);
+
+  FormFillerAndWindowSetup(annot);
+  CPWL_ComboBox* combo_box = GetCPWLComboBox();
+  // TODO(crbug.com/537870008): This asserts the legacy buggy behavior to
+  // explicitly document the failure mode. The correct behavior should
+  // pass down the session text direction to the PWL Edit, resulting in
+  // kRightToLeft.
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kAuto,
+            combo_box->GetEdit()->GetTextDirection());
 }
