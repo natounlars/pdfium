@@ -189,6 +189,24 @@
       "parentUuid": "edc896f9_33cecce0",
       "revId": "268585dd3da2ca6df6b5512ab990e4afcd4d0ec6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b09acf_76fb8e72",
+        "filename": "fpdfsdk/cpdfsdk_appstream.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T21:34:45Z",
+      "side": 1,
+      "message": "What I would like to see long term is to replace `bool Getter(ResultType out_result)` with `std::optional\u003cResultType\u003e Getter()` and force the callers to deal with failures.",
+      "parentUuid": "7fb37de6_244f62a4",
+      "revId": "268585dd3da2ca6df6b5512ab990e4afcd4d0ec6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
