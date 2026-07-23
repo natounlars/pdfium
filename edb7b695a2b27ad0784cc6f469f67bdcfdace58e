@@ -151,6 +151,30 @@
       },
       "revId": "edb7b695a2b27ad0784cc6f469f67bdcfdace58e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f5addc_19b9e4ef",
+        "filename": "third_party/bigint/README.pdfium",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:35:20Z",
+      "side": 1,
+      "message": "We wrote pdf_cfx_barcode_fuzzer a while ago. HTH.",
+      "parentUuid": "2618b082_cd309199",
+      "range": {
+        "startLine": 8,
+        "startChar": 19,
+        "endLine": 8,
+        "endChar": 22
+      },
+      "revId": "edb7b695a2b27ad0784cc6f469f67bdcfdace58e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
