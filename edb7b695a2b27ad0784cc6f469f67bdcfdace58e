@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e080cd09_0fd08add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3508092
+      },
+      "writtenOn": "2026-07-23T04:08:18Z",
+      "side": 1,
+      "message": "ptal :)\n\nthis would let us correctly take this dep into account.\n\nif a few days later an automation files a bug compalining about the license or cpe prefix, please redirect the bug to us (assign to rop@google.com)",
+      "revId": "edb7b695a2b27ad0784cc6f469f67bdcfdace58e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
