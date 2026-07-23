@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1418ef27_28912990",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T16:12:41Z",
+      "side": 1,
+      "message": "Edit:\n*Unfortunately I don\u0027t have a windows system available that I have the repo cloned on (nor any that have acrobat AFAIR).\n\nBut I will have a look at the PDF structure to make sure nothing else is off.\n\nThanks for helping with catching that!",
+      "parentUuid": "617e4e7d_08f5c062",
+      "revId": "af1ee7bc2700a67144d3542eddcfa632827ec98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59db6ad5_c3c60739",
