@@ -860,10 +860,6 @@ TEST_F(CPWLEditEmbedderTest, TextDirectionPassedToPWLEdit) {
 
   FormFillerAndWindowSetup(annot);
   CPWL_Edit* edit = GetCPWLEdit();
-  // TODO(crbug.com/537870008): This asserts the legacy buggy behavior to
-  // explicitly document the failure mode. The correct behavior should
-  // pass down the session text direction to the PWL Edit, resulting in
-  // kRightToLeft.
-  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kAuto,
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kRightToLeft,
             edit->GetTextDirection());
 }

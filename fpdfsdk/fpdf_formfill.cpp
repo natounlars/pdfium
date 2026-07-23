@@ -29,6 +29,8 @@
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/cpdfsdk_interactiveform.h"
 #include "fpdfsdk/cpdfsdk_pageview.h"
+#include "fpdfsdk/cpdfsdk_widget.h"
+#include "fpdfsdk/formfiller/cffl_formfield.h"
 #include "public/fpdfview.h"
 
 #ifdef PDF_ENABLE_XFA
@@ -166,6 +168,39 @@ static_assert(static_cast<int>(CPDF_AAction::kDocumentPrinted) ==
               "DocumentPrinted action must match");
 
 namespace {
+
+struct WidgetContext {
+  CPDFSDK_FormFillEnvironment* form_fill_env = nullptr;
+  CPDFSDK_PageView* page_view = nullptr;
+  CPDFSDK_Widget* widget = nullptr;
+  CPDF_FormField* form_field = nullptr;
+};
+
+WidgetContext GetWidgetContext(FPDF_FORMHANDLE hHandle, FPDF_ANNOTATION annot) {
+  WidgetContext context;
+  context.form_fill_env = CPDFSDKFormFillEnvironmentFromFPDFFormHandle(hHandle);
+  if (!context.form_fill_env) {
+    return context;
+  }
+  CPDF_AnnotContext* pAnnotContext = CPDFAnnotContextFromFPDFAnnotation(annot);
+  if (!pAnnotContext) {
+    return context;
+  }
+  context.page_view =
+      context.form_fill_env->GetOrCreatePageView(pAnnotContext->GetPage());
+  if (!context.page_view) {
+    return context;
+  }
+  CPDFSDK_Annot* pSDKAnnot =
+      context.page_view->GetAnnotByDict(pAnnotContext->GetAnnotDict());
+  if (!pSDKAnnot ||
+      pSDKAnnot->GetAnnotSubtype() != CPDF_Annot::Subtype::WIDGET) {
+    return context;
+  }
+  context.widget = ToCPDFSDKWidget(pSDKAnnot);
+  context.form_field = context.widget->GetFormField();
+  return context;
+}
 
 CPDFSDK_PageView* FormHandleToPageView(FPDF_FORMHANDLE hHandle,
                                        FPDF_PAGE fpdf_page) {
@@ -939,12 +974,52 @@ FORM_IsIndexSelected(FPDF_FORMHANDLE hHandle, FPDF_PAGE page, int index) {
 
 FPDF_EXPORT FPDF_TEXT_DIRECTION FPDF_CALLCONV
 FORM_GetTextDirection(FPDF_FORMHANDLE hHandle, FPDF_ANNOTATION annot) {
-  return FPDF_TEXTDIR_UNKNOWN;
+  WidgetContext context = GetWidgetContext(hHandle, annot);
+  if (!context.form_field) {
+    return FPDF_TEXTDIR_UNKNOWN;
+  }
+
+  switch (context.form_field->GetSessionTextDirection()) {
+    case CFX_BidiResolver::ParagraphDirection::kLeftToRight:
+      return FPDF_TEXTDIR_LTR;
+    case CFX_BidiResolver::ParagraphDirection::kRightToLeft:
+      return FPDF_TEXTDIR_RTL;
+    case CFX_BidiResolver::ParagraphDirection::kAuto:
+      return FPDF_TEXTDIR_UNKNOWN;
+  }
+  NOTREACHED();
 }
 
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
 FORM_SetTextDirection(FPDF_FORMHANDLE hHandle,
                       FPDF_ANNOTATION annot,
                       FPDF_TEXT_DIRECTION direction) {
-  return false;
+  WidgetContext context = GetWidgetContext(hHandle, annot);
+  if (!context.form_field) {
+    return false;
+  }
+
+  CFX_BidiResolver::ParagraphDirection vt_dir =
+      CFX_BidiResolver::ParagraphDirection::kAuto;
+  if (direction == FPDF_TEXTDIR_LTR) {
+    vt_dir = CFX_BidiResolver::ParagraphDirection::kLeftToRight;
+  } else if (direction == FPDF_TEXTDIR_RTL) {
+    vt_dir = CFX_BidiResolver::ParagraphDirection::kRightToLeft;
+  }
+
+  context.form_field->SetSessionTextDirection(vt_dir);
+
+  CFFL_InteractiveFormFiller* pFormFiller =
+      context.form_fill_env->GetInteractiveFormFiller();
+  if (pFormFiller) {
+    CFFL_FormField* pCFFLFormField = pFormFiller->GetFormField(context.widget);
+    if (pCFFLFormField) {
+      pCFFLFormField->UpdatePWLWindowTextDirection();
+    }
+  }
+
+  // Force a redraw by updating appearance and invalidating
+  context.widget->UpdateField();
+  context.page_view->UpdateRects({context.widget->GetRect()});
+  return true;
 }

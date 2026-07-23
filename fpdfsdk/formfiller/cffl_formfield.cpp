@@ -411,6 +411,18 @@ CPWL_Wnd* CFFL_FormField::CreateOrUpdatePWLWindow(
                                            pPrivateData->GetValueAge());
 }
 
+void CFFL_FormField::UpdatePWLWindowTextDirection() {
+  CFX_BidiResolver::ParagraphDirection vt_dir =
+      widget_->GetFormField()->GetSessionTextDirection();
+
+  for (const auto& pair : maps_) {
+    CPWL_Wnd* pWnd = pair.second.get();
+    if (pWnd) {
+      pWnd->SetTextDirection(vt_dir);
+    }
+  }
+}
+
 void CFFL_FormField::DestroyPWLWindow(const CPDFSDK_PageView* pPageView) {
   auto node = maps_.extract(pPageView);
   if (node.empty()) {
