@@ -31,7 +31,11 @@
 #include "core/fxge/dib/fx_dib.h"
 
 #ifdef PDF_ENABLE_XFA_BMP
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_BMP)
+#include "core/fxcodec/bmp/skia_bmp_decoder.h"
+#else
 #include "core/fxcodec/bmp/bmp_decoder.h"
+#endif
 #endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
@@ -323,7 +327,7 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
 
   uint32_t available_data = pdfium::checked_cast<uint32_t>(
       file_->GetSize() - offset_ + BmpDecoder::GetAvailInput(pBmcontext.get()));
-  if (needed_data.value().size > available_data) {
+  if (needed_data.value().size / src_components_count_ > available_data) {
     status_ = FXCODEC_STATUS::kError;
     return false;
   }
@@ -369,7 +373,7 @@ FXCODEC_STATUS ProgressiveDecoder::BmpStartDecode() {
 }
 
 FXCODEC_STATUS ProgressiveDecoder::BmpContinueDecode() {
-  BmpDecoder::Status read_res = BmpDecoder::LoadImage(bmp_context_.get());
+  BmpDecoder::Status read_res = BmpDecoder::DecodeImage(bmp_context_.get());
   while (read_res == BmpDecoder::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
     if (!BmpReadMoreData(bmp_context_.get(), &error_status)) {
@@ -378,7 +382,7 @@ FXCODEC_STATUS ProgressiveDecoder::BmpContinueDecode() {
       status_ = error_status;
       return status_;
     }
-    read_res = BmpDecoder::LoadImage(bmp_context_.get());
+    read_res = BmpDecoder::DecodeImage(bmp_context_.get());
   }
 
   device_bitmap_ = nullptr;
