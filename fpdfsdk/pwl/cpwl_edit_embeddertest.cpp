@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "constants/ascii.h"
+#include "core/fxcrt/cfx_bidi_resolver.h"
 #include "fpdfsdk/cpdfsdk_annotiterator.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
@@ -846,4 +847,20 @@ TEST_F(CPWLEditMultilineEmbedderTest, ReturnOverSelectionUndoRedo) {
   EXPECT_TRUE(GetCPWLEdit()->Redo());
   EXPECT_EQ(L"\r\n", GetCPWLEdit()->GetText());
   EXPECT_FALSE(GetCPWLEdit()->CanRedo());
+}
+
+TEST_F(CPWLEditEmbedderTest, TextDirectionPassedToPWLEdit) {
+  ScopedPage page = CreateAndInitializeFormPDF();
+  ASSERT_TRUE(page);
+
+  CPDFSDK_Widget* annot = GetCPDFSDKAnnot();
+  CPDF_FormField* form_field = annot->GetFormField();
+
+  form_field->SetSessionTextDirection(
+      CFX_BidiResolver::ParagraphDirection::kRightToLeft);
+
+  FormFillerAndWindowSetup(annot);
+  CPWL_Edit* edit = GetCPWLEdit();
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kRightToLeft,
+            edit->GetTextDirection());
 }

@@ -334,3 +334,24 @@ TEST(CPDFFormFieldTest, IsItemSelected) {
                              excluded_indices);
   }
 }
+
+TEST(CPDFFormFieldTest, SessionTextDirection) {
+  ScopedCPDF_PageModule page_module;
+  CPDF_TestDocument doc;
+  CPDF_InteractiveForm form(&doc);
+  auto form_field = pdfium::MakeRetain<CPDF_FormField>(
+      &form, pdfium::MakeRetain<CPDF_Dictionary>());
+
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kAuto,
+            form_field->GetSessionTextDirection());
+
+  form_field->SetSessionTextDirection(
+      CFX_BidiResolver::ParagraphDirection::kRightToLeft);
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kRightToLeft,
+            form_field->GetSessionTextDirection());
+
+  form_field->SetSessionTextDirection(
+      CFX_BidiResolver::ParagraphDirection::kLeftToRight);
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kLeftToRight,
+            form_field->GetSessionTextDirection());
+}
