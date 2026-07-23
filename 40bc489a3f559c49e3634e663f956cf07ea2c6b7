@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b1f622_506f59ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344af64b_5bbab8cb",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51f0573a_b7f25fa7",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Redundant?",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39689dd4_ff5a56e8",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f0573a_b7f25fa7",
       "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91e4f89_25770494",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6260ca_3f588558",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5532564_c9364411",
@@ -65,6 +119,30 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Does Skia give their blessings to use this code publicly in another project?",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 35
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8622fd_248d50f5",
+        "filename": "core/fxcodec/bmp/DEPS",
+        "patchSetId": 32
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "helluva question.  It is currently in chrome IIRC.  Chrome now has separate build_overrides for these kinds of things.",
+      "parentUuid": "b5532564_c9364411",
       "range": {
         "startLine": 3,
         "startChar": 23,
@@ -98,6 +176,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1118d982_d88409cc",
+        "filename": "core/fxcodec/bmp/bmp_decoder_delegate.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Removed.  Less to review.",
+      "parentUuid": "d9d400dd_a6e4c51d",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 71
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1868681_deaffd2e",
@@ -111,6 +213,30 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Make this a constant.",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267651c4_7b2c021b",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1868681_deaffd2e",
       "range": {
         "startLine": 91,
         "startChar": 22,
@@ -138,6 +264,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5a3a8f_ee115435",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1b8b67_70a16e3b",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c6539b3_39f4be69",
@@ -151,6 +295,24 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Is this too optimistic?",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90c51d5_5639c169",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Yes, at least 50% too optimistic.  Done.",
+      "parentUuid": "5c6539b3_39f4be69",
       "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -172,6 +334,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0f0758_50865b2a",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0b11ab_85f734f4",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b27baf0b_2281401e",
@@ -185,6 +365,24 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Always cleared? Should it be removed, or is it required by the interface?",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df2b0ee_9b31b65f",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "API consistency.  Skia automatically does this expansion for us.",
+      "parentUuid": "b27baf0b_2281401e",
       "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -212,6 +410,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024b542b_91beb29c",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b8d00cd_1f144b8f",
+      "range": {
+        "startLine": 160,
+        "startChar": 20,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43285f6b_cb8f4995",
@@ -229,6 +451,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bb8e3e_cac6d1ca",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43285f6b_cb8f4995",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f06c4780_ac2df12c",
@@ -242,6 +482,24 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Break the long method into smaller pieces. e.g. This block can be a separate Init function.",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8f6b60_844ab73e",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06c4780_ac2df12c",
       "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -269,6 +527,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a62a8a_98e1c62c",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6417819c_c4e284f6",
+      "range": {
+        "startLine": 308,
+        "startChar": 11,
+        "endLine": 308,
+        "endChar": 24
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3fc1b34_39e9a015",
@@ -286,6 +568,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80356619_d46a42e0",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Meh, bools pack against bools :).",
+      "parentUuid": "b3fc1b34_39e9a015",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6206d68_a7933f11",
@@ -299,6 +599,30 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Prefer `!defined()`, or maybe just `static_assert(defined(PDF_ENABLE_XFA_BMP))`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd92bf1_14107a47",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6206d68_a7933f11",
       "range": {
         "startLine": 19,
         "startChar": 1,
@@ -332,6 +656,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2740a32_67a9a25b",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f6afa1_a231e0fe",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ed68ae9_176bd2f9",
@@ -345,6 +693,65 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Are these using-statements necessary? Maybe select in core/fxcodec/progressive_decoder.cpp instead?",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8783e453_e6d4c5dc",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed68ae9_176bd2f9",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb13b4cd_96b34db4",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "This one is necessary to abstract between impls.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72b3570e_cc66d488",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/bmp/skia_bmp_decoder.h",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -372,6 +779,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "500df6ac_36ee66fa",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9670b7_a00846fc",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9338da6_35751ae9",
@@ -385,6 +816,24 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "Was this missing all along?",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b199f1d_494572cc",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Old code always gave an 8-bpp result.  Skia always givea a 24/32 bpp result.  So  it was correct for 1:1",
+      "parentUuid": "e9338da6_35751ae9",
       "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -406,6 +855,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edb61cc_83c6fb2d",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1c88bf5_2e74094c",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5051ad8_308182e1",
@@ -423,6 +890,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ff4f34_0d597cce",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5051ad8_308182e1",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7156c916_dddb3a5d",
@@ -436,6 +921,24 @@
       "writtenOn": "2026-07-23T20:55:08Z",
       "side": 1,
       "message": "And here.",
+      "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22652377_78023cc7",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-23T23:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7156c916_dddb3a5d",
       "revId": "40bc489a3f559c49e3634e663f956cf07ea2c6b7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
