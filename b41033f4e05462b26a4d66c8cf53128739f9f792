@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706117cb_1035254e",
+        "filename": "fpdfsdk/cpdfsdk_appstream.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:13:22Z",
+      "side": 1,
+      "message": "Not sure why this is here.",
+      "revId": "b41033f4e05462b26a4d66c8cf53128739f9f792",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed370af_dce397db",
+        "filename": "fpdfsdk/formfiller/cffl_formfield.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:13:22Z",
+      "side": 1,
+      "message": "No new Hungarian notation. Many more in this CL.",
+      "range": {
+        "startLine": 419,
+        "startChar": 14,
+        "endLine": 419,
+        "endChar": 18
+      },
+      "revId": "b41033f4e05462b26a4d66c8cf53128739f9f792",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a07f2f_fe563ef5",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T05:13:22Z",
+      "side": 1,
+      "message": "auto \u003d\u003d unknown?",
+      "revId": "b41033f4e05462b26a4d66c8cf53128739f9f792",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
