@@ -1813,6 +1813,40 @@ FORM_SetIndexSelected(FPDF_FORMHANDLE hHandle,
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
 FORM_IsIndexSelected(FPDF_FORMHANDLE hHandle, FPDF_PAGE page, int index);
 
+// Text direction for form fields.
+typedef enum _FPDF_TEXT_DIRECTION {
+  FPDF_TEXTDIR_UNKNOWN = 0,
+  FPDF_TEXTDIR_LTR = 1,
+  FPDF_TEXTDIR_RTL = 2,
+} FPDF_TEXT_DIRECTION;
+
+// Experimental API
+// Function: FORM_GetTextDirection
+//           Returns the text direction of the given form field annotation.
+// Parameters:
+//           hHandle     -   Handle to the form fill module. Returned by
+//                           FPDFDOC_InitFormFillEnvironment.
+//           annot       -   Handle to the form field annotation.
+// Return Value:
+//           The text direction of the given form field annotation.
+FPDF_EXPORT FPDF_TEXT_DIRECTION FPDF_CALLCONV
+FORM_GetTextDirection(FPDF_FORMHANDLE hHandle, FPDF_ANNOTATION annot);
+
+// Experimental API
+// Function: FORM_SetTextDirection
+//           Sets the text direction of the given form field annotation.
+// Parameters:
+//           hHandle     -   Handle to the form fill module. Returned by
+//                           FPDFDOC_InitFormFillEnvironment.
+//           annot       -   Handle to the form field annotation.
+//           direction   -   The new text direction.
+// Return Value:
+//           TRUE on success, FALSE otherwise.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FORM_SetTextDirection(FPDF_FORMHANDLE hHandle,
+                      FPDF_ANNOTATION annot,
+                      FPDF_TEXT_DIRECTION direction);
+
 // Function: FPDF_LoadXFA
 //          If the document consists of XFA fields, call this method to
 //          attempt to load XFA fields.
