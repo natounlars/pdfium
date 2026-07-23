@@ -164,6 +164,24 @@
       "parentUuid": "878c03c1_78e83c33",
       "revId": "54d772aa7457cef7788869a88fe2ce43c211c9ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a56aaa7_86ddb89f",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T18:31:21Z",
+      "side": 1,
+      "message": "I meant just this one title line, not the entire paragraph.",
+      "parentUuid": "568ea063_dc6750ac",
+      "revId": "54d772aa7457cef7788869a88fe2ce43c211c9ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
