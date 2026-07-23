@@ -2159,3 +2159,27 @@ TEST_F(FPDFViewEmbedderTest, DocumentVersionInCatalog) {
   EXPECT_TRUE(FPDF_GetFileVersion(document(), &version));
   EXPECT_EQ(16, version);
 }
+
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetLastModifiedDate) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+  std::vector<char> buf(128);
+  ASSERT_TRUE(FPDFPieceInfo_HasApplicationName(document(), "RealApplication"));
+  constexpr char test_data[] = "D:20260723191000Z";
+
+  // Since buflen is too small an empty string is returned, with the required
+  // length.
+  EXPECT_EQ(18u, FPDFPieceInfo_GetLastModifiedDate(
+                     document(), "RealApplication", buf.data(), 5));
+  EXPECT_STREQ("", buf.data());
+
+  EXPECT_EQ(sizeof(test_data),
+            FPDFPieceInfo_GetLastModifiedDate(document(), "RealApplication",
+                                              buf.data(), buf.size()));
+  EXPECT_STREQ(test_data, buf.data());
+
+  // Return 0 for a dictionary that doesn't exist (\0).
+  ASSERT_FALSE(
+      FPDFPieceInfo_HasApplicationName(document(), "NotARealApplication"));
+  EXPECT_EQ(0u, FPDFPieceInfo_GetLastModifiedDate(
+                    document(), "NotARealApplication", buf.data(), buf.size()));
+}
