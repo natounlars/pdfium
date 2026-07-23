@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "617e4e7d_08f5c062",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T16:05:19Z",
+      "side": 1,
+      "message": "On Mac, it doesn\u0027t seem to render anything but a black background. Either Acrobat doesn\u0027t support this (very unlikely it doesn\u0027t), or there is something wrong with the test PDF checked in.\n\nMaybe the blank image may have prompted me to think it is a bug with Acrobat specifically.\n\nUnfortunately I don\u0027t have a free windows test system that I have the code cloned on \n\nDo let me know if you observed a similar issue on windows or specifically what was different from the expectation image. Thanks!",
+      "parentUuid": "0ed2df00_ff3b5210",
+      "revId": "af1ee7bc2700a67144d3542eddcfa632827ec98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59db6ad5_c3c60739",
