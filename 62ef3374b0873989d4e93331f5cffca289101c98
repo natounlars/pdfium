@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07db5211_b16581ed",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-23T16:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db79d138_12f28aee",
+      "revId": "62ef3374b0873989d4e93331f5cffca289101c98",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a5d79bc_ae64f520",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938ef1e9_958af582",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-23T16:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5d79bc_ae64f520",
+      "revId": "62ef3374b0873989d4e93331f5cffca289101c98",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b969e554_ee4ef92c",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-07-23T04:43:54Z",
       "side": 1,
       "message": "How about just doing an early continue in this loop if this is null? Only need to duplicate line 765.",
+      "revId": "62ef3374b0873989d4e93331f5cffca289101c98",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b2a0d5_6c41ce0d",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-23T16:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b969e554_ee4ef92c",
       "revId": "62ef3374b0873989d4e93331f5cffca289101c98",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
