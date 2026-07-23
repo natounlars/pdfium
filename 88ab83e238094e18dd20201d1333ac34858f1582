@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901ec93f_75a2431a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T16:13:49Z",
+      "side": 1,
+      "message": "What was the bug id for this? I probably should add that.",
+      "revId": "88ab83e238094e18dd20201d1333ac34858f1582",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16852ad1_a4d35475",
+        "filename": "testing/resources/hello_world_pieceinfo.pdf",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-23T16:13:49Z",
+      "side": 1,
+      "message": "Out of sync.",
+      "revId": "88ab83e238094e18dd20201d1333ac34858f1582",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
