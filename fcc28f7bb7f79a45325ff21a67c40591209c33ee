@@ -39,6 +39,30 @@
       },
       "revId": "fcc28f7bb7f79a45325ff21a67c40591209c33ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c7de65_afdab78c",
+        "filename": "core/fxcrt/fx_bidi.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-23T20:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3915201d_f018bd51",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "fcc28f7bb7f79a45325ff21a67c40591209c33ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
