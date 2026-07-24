@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a21b677_f8f5ada9",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:07:19Z",
+      "side": 1,
+      "message": "Is there a more meaningful name that can better describe what this test case is about?",
+      "range": {
+        "startLine": 1409,
+        "startChar": 33,
+        "endLine": 1409,
+        "endChar": 45
+      },
+      "revId": "760ce477f6332e6d7a8bd9ec546ff3a3545b0171",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c25cfb3_d2310759",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:07:19Z",
+      "side": 1,
+      "message": "Consider putting this in a constant and reusing it in other test cases that use the same textfield.",
+      "range": {
+        "startLine": 1416,
+        "startChar": 63,
+        "endLine": 1416,
+        "endChar": 76
+      },
+      "revId": "760ce477f6332e6d7a8bd9ec546ff3a3545b0171",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6478e1a4_0ec56399",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:07:19Z",
+      "side": 1,
+      "message": "We had an offline discussion earlier in the week about how PDFium should move away from using wchar_t, so let\u0027s not add more here.",
+      "revId": "760ce477f6332e6d7a8bd9ec546ff3a3545b0171",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb800f54_305a54d2",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:07:19Z",
+      "side": 1,
+      "message": "Did you want this space char in between?",
+      "range": {
+        "startLine": 1426,
+        "startChar": 33,
+        "endLine": 1426,
+        "endChar": 34
+      },
+      "revId": "760ce477f6332e6d7a8bd9ec546ff3a3545b0171",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f250620b_fcd52b62",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:07:19Z",
+      "side": 1,
+      "message": "Since the rendering is incorrect, add a TODO here as a reminder to fix the issue.",
+      "revId": "760ce477f6332e6d7a8bd9ec546ff3a3545b0171",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
