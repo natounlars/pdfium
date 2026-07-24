@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2302b36_df479e25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T01:12:02Z",
+      "side": 1,
+      "message": "Out of ammo.",
+      "parentUuid": "f69c4d5c_07b2bf76",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d352299_fbf0cead",
