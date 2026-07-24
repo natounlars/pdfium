@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09a125e_fde175f0",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-24T19:11:57Z",
+      "side": 1,
+      "message": "Do we also need to check for a mirrored matrix here?",
+      "revId": "7d31e845919dfb0500dcf658620d898bfa634173",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
