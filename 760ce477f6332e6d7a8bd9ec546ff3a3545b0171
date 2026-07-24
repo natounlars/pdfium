@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82015364_34a7ca2a",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T23:50:07Z",
+      "side": 1,
+      "message": "OK, but avoiding std::wstring does not mean the only way forward is to unroll the loops. Can still keep it as a loop and iterate over an array or vector.",
+      "parentUuid": "ad343966_ad12f5e1",
+      "revId": "760ce477f6332e6d7a8bd9ec546ff3a3545b0171",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb800f54_305a54d2",
         "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
         "patchSetId": 9
