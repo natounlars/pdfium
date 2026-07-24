@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89b3850_4fbf6748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T00:33:22Z",
+      "side": 1,
+      "message": "Large CL \u003d\u003e lots of comments.",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d352299_fbf0cead",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T00:33:22Z",
+      "side": 1,
+      "message": "Can actually skip the allocation if `components_ \u003d\u003d 4`",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7343498d_06cb274c",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T00:33:22Z",
+      "side": 1,
+      "message": "Check outside of the loop?",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ecd05a_f401ae57",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T00:33:22Z",
+      "side": 1,
+      "message": "Add in each loop iteration.",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ebfb54_a0b55c5e",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T00:33:22Z",
+      "side": 1,
+      "message": "Reinterpret the spans and then Zip()?",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
