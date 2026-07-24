@@ -10,6 +10,8 @@
 #include <stddef.h>
 #include <string.h>
 
+#include <utility>
+
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
@@ -41,6 +43,8 @@ class CPngContext final : public ProgressiveDecoderContext {
  public:
   explicit CPngContext(PngDecoderDelegate* pDelegate);
   ~CPngContext() override;
+
+  bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) override;
 
   png_structp png_ = nullptr;
   png_infop info_ = nullptr;
@@ -171,6 +175,19 @@ CPngContext::~CPngContext() {
                           nullptr);
 }
 
+bool CPngContext::PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
+  pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
+  bool result =
+      _png_continue_decode(png_, info_, src_buf.data(), src_buf.size());
+
+  // `libpng` always consumes all the data from `src_buf`, so
+  // advance/seek `codec_memory` to the end of the buffer.
+  codec_memory->Seek(codec_memory->GetSize());
+  CHECK(codec_memory->GetUnconsumedSpan().empty());
+
+  return result;
+}
+
 namespace fxcodec {
 
 // static
@@ -190,22 +207,6 @@ std::unique_ptr<ProgressiveDecoderContext> LibpngPngDecoder::StartDecode(
     return nullptr;
   }
   return p;
-}
-
-// static
-bool LibpngPngDecoder::ContinueDecode(ProgressiveDecoderContext* context,
-                                      RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<CPngContext*>(context);
-  pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
-  bool result = _png_continue_decode(ctx->png_, ctx->info_, src_buf.data(),
-                                     src_buf.size());
-
-  // `libpng` always consumes all the data from `src_buf`, so
-  // advance/seek `codec_memory` to the end of the buffer.
-  codec_memory->Seek(codec_memory->GetSize());
-  CHECK(codec_memory->GetUnconsumedSpan().empty());
-
-  return result;
 }
 
 }  // namespace fxcodec

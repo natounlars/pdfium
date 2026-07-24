@@ -64,16 +64,28 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
   explicit SkiaBmpContext(BmpDecoderDelegate* delegate) : delegate_(delegate) {}
   ~SkiaBmpContext() override = default;
 
-  void SetCodecMemory(RetainPtr<CFX_CodecMemory> codec_memory) {
-    codec_memory_ = std::move(codec_memory);
-  }
-
-  FX_FILESIZE GetAvailInput() const {
+  FX_FILESIZE GetAvailInput() const override {
     if (!codec_memory_) {
       return 0;
     }
     return codec_memory_->GetSize();
   }
+
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override {
+    codec_memory_ = std::move(codec_memory);
+    return true;
+  }
+
+  BmpDecoder::Status BmpReadHeader(int32_t* width,
+                                   int32_t* height,
+                                   bool* tb_flag,
+                                   int32_t* components,
+                                   pdfium::span<const FX_ARGB>* palette,
+                                   CFX_DIBAttribute* pAttribute) override {
+    return ReadHeader(width, height, tb_flag, components, palette, pAttribute);
+  }
+
+  BmpDecoder::Status BmpDecodeImage() override { return DecodeImage(); }
 
   SkiaBmpDecoder::Status ReadHeader(int32_t* width,
                                     int32_t* height,
@@ -385,41 +397,6 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
 std::unique_ptr<ProgressiveDecoderContext> SkiaBmpDecoder::StartDecode(
     BmpDecoderDelegate* pDelegate) {
   return std::make_unique<SkiaBmpContext>(pDelegate);
-}
-
-// static
-SkiaBmpDecoder::Status SkiaBmpDecoder::ReadHeader(
-    ProgressiveDecoderContext* context,
-    int32_t* width,
-    int32_t* height,
-    bool* tb_flag,
-    int32_t* components,
-    pdfium::span<const FX_ARGB>* palette,
-    CFX_DIBAttribute* pAttribute) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->ReadHeader(width, height, tb_flag, components, palette,
-                         pAttribute);
-}
-
-// static
-SkiaBmpDecoder::Status SkiaBmpDecoder::DecodeImage(
-    ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->DecodeImage();
-}
-
-// static
-FX_FILESIZE SkiaBmpDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->GetAvailInput();
-}
-
-// static
-bool SkiaBmpDecoder::Input(ProgressiveDecoderContext* context,
-                           RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  ctx->SetCodecMemory(std::move(codec_memory));
-  return true;
 }
 
 }  // namespace fxcodec

@@ -7,9 +7,6 @@
 
 #include <memory>
 
-#include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcrt/retain_ptr.h"
-
 #ifndef PDF_ENABLE_XFA_PNG
 #error "PNG must be enabled"
 #endif
@@ -30,9 +27,6 @@ class SkiaPngDecoder {
  public:
   static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
       PngDecoderDelegate* delegate);
-
-  static bool ContinueDecode(ProgressiveDecoderContext* context,
-                             RetainPtr<CFX_CodecMemory> codec_memory);
 
   SkiaPngDecoder() = delete;
   SkiaPngDecoder(const SkiaPngDecoder&) = delete;

@@ -338,13 +338,46 @@ void CFX_GifContext::SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory) {
   input_buffer_ = std::move(codec_memory);
 }
 
-uint32_t CFX_GifContext::GetAvailInput() const {
+FX_FILESIZE CFX_GifContext::GetAvailInput() const {
   if (!input_buffer_) {
     return 0;
   }
 
-  return pdfium::checked_cast<uint32_t>(input_buffer_->GetSize() -
-                                        input_buffer_->GetPosition());
+  return pdfium::checked_cast<FX_FILESIZE>(input_buffer_->GetSize() -
+                                           input_buffer_->GetPosition());
+}
+
+bool CFX_GifContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
+  SetInputBuffer(std::move(codec_memory));
+  return true;
+}
+
+GifDecoder::Status CFX_GifContext::GifReadHeader(
+    int* width,
+    int* height,
+    pdfium::span<CFX_GifPalette>* palette,
+    int* bg_index) {
+  GifDecoder::Status ret = ReadHeader();
+  if (ret != GifDecoder::Status::kSuccess) {
+    return ret;
+  }
+  *width = width_;
+  *height = height_;
+  *palette = global_palette_;
+  *bg_index = bc_index_;
+  return GifDecoder::Status::kSuccess;
+}
+
+std::pair<GifDecoder::Status, size_t> CFX_GifContext::GifLoadFrameInfo() {
+  GifDecoder::Status ret = GetFrame();
+  if (ret != GifDecoder::Status::kSuccess) {
+    return {ret, 0};
+  }
+  return {GifDecoder::Status::kSuccess, GetFrameNum()};
+}
+
+GifDecoder::Status CFX_GifContext::GifLoadFrame(size_t frame_num) {
+  return LoadFrame(frame_num);
 }
 
 bool CFX_GifContext::ReadAllOrNone(pdfium::span<uint8_t> dest) {

@@ -56,6 +56,18 @@ class CTiffContext final : public ProgressiveDecoderContext {
   CTiffContext() = default;
   ~CTiffContext() override = default;
 
+  bool TiffLoadFrameInfo(int32_t frame,
+                         int32_t* width,
+                         int32_t* height,
+                         int32_t* comps,
+                         int32_t* bpc,
+                         CFX_DIBAttribute* pAttribute) override {
+    return LoadFrameInfo(frame, width, height, comps, bpc, pAttribute);
+  }
+  bool TiffDecode(RetainPtr<CFX_DIBitmap> bitmap) override {
+    return Decode(std::move(bitmap));
+  }
+
   bool InitDecoder(const RetainPtr<IFX_SeekableReadStream>& file_ptr);
   bool LoadFrameInfo(int32_t frame,
                      int32_t* width,
@@ -309,27 +321,6 @@ std::unique_ptr<ProgressiveDecoderContext> TiffDecoder::CreateDecoder(
   }
 
   return pDecoder;
-}
-
-// static
-bool TiffDecoder::LoadFrameInfo(ProgressiveDecoderContext* context,
-                                int32_t frame,
-                                int32_t* width,
-                                int32_t* height,
-                                int32_t* comps,
-                                int32_t* bpc,
-                                CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
-
-  auto* ctx = static_cast<CTiffContext*>(context);
-  return ctx->LoadFrameInfo(frame, width, height, comps, bpc, pAttribute);
-}
-
-// static
-bool TiffDecoder::Decode(ProgressiveDecoderContext* context,
-                         RetainPtr<CFX_DIBitmap> bitmap) {
-  auto* ctx = static_cast<CTiffContext*>(context);
-  return ctx->Decode(std::move(bitmap));
 }
 
 }  // namespace fxcodec

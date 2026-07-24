@@ -15,29 +15,16 @@
 #error "TIFF must be enabled"
 #endif
 
-class CFX_DIBitmap;
 class IFX_SeekableReadStream;
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 class TiffDecoder {
  public:
   static std::unique_ptr<ProgressiveDecoderContext> CreateDecoder(
       const RetainPtr<IFX_SeekableReadStream>& file_ptr);
-
-  static bool LoadFrameInfo(ProgressiveDecoderContext* ctx,
-                            int32_t frame,
-                            int32_t* width,
-                            int32_t* height,
-                            int32_t* comps,
-                            int32_t* bpc,
-                            CFX_DIBAttribute* pAttribute);
-  // `bitmap` must be `FXDIB_Format::kBgra`.
-  static bool Decode(ProgressiveDecoderContext* ctx,
-                     RetainPtr<CFX_DIBitmap> bitmap);
 
   TiffDecoder() = delete;
   TiffDecoder(const TiffDecoder&) = delete;
