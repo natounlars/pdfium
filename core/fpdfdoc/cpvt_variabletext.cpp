@@ -105,11 +105,15 @@ float CPVT_VariableText::Iterator::GetLineCaretX(const CPVT_Line& line) {
     SetAt(old_place);
   };
   SetAt(line.lineplace);
-  NextWord();
-  CPVT_Word first_word;
-  bool is_rtl = GetWord(first_word) &&
-                GetWordPlace().nLineIndex == line.lineplace.nLineIndex &&
-                first_word.is_rtl();
+
+  bool is_rtl = false;
+  if (NextWord()) {
+    CPVT_Word first_word;
+    is_rtl = GetWord(first_word) &&
+             GetWordPlace().nLineIndex == line.lineplace.nLineIndex &&
+             first_word.is_rtl();
+  }
+
   return is_rtl ? line.ptLine.x + line.fLineWidth : line.ptLine.x;
 }
 
