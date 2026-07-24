@@ -13,6 +13,7 @@
 #include <memory>
 #include <utility>
 
+#include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
 #include "core/fxcrt/data_vector.h"
@@ -41,6 +42,13 @@ namespace fxcodec {
 
 class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
+class CJpegContext;
+class CFX_BmpContext;
+class SkiaBmpContext;
+class CFX_GifContext;
+class CPngContext;
+class SkiaPngContext;
+class CTiffContext;
 
 class Dummy {};  // Placeholder to work around C++ syntax issues
 
@@ -55,6 +63,15 @@ class ProgressiveDecoder final :
     public PngDecoderDelegate,
 #endif  // PDF_ENABLE_XFA_PNG
     public Dummy {
+  friend class ProgressiveDecoderContext;
+  friend class CJpegContext;
+  friend class CFX_BmpContext;
+  friend class SkiaBmpContext;
+  friend class CFX_GifContext;
+  friend class CPngContext;
+  friend class SkiaPngContext;
+  friend class CTiffContext;
+
  public:
   enum FXCodec_Format {
     FXCodec_Invalid = 0,
@@ -65,6 +82,9 @@ class ProgressiveDecoder final :
     FXCodec_Argb = 0x220,
     FXCodec_Cmyk = 0x120
   };
+
+  static std::unique_ptr<ProgressiveDecoder> Create(
+      FXCODEC_IMAGE_TYPE image_type);
 
   ProgressiveDecoder();
   ~ProgressiveDecoder();
@@ -125,34 +145,17 @@ class ProgressiveDecoder final :
 #ifdef PDF_ENABLE_XFA_BMP
   bool BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
                        FXCODEC_STATUS* err_status);
-  bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS BmpStartDecode();
-  FXCODEC_STATUS BmpContinueDecode();
 #endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
   bool GifReadMoreData(FXCODEC_STATUS* err_status);
-  bool GifDetectImageTypeInBuffer();
-  FXCODEC_STATUS GifStartDecode();
-  FXCODEC_STATUS GifContinueDecode();
 #endif  // PDF_ENABLE_XFA_GIF
 
 #ifdef PDF_ENABLE_XFA_PNG
   bool PngReadMoreData();
-  bool PngDetectImageTypeInBuffer();
-  FXCODEC_STATUS PngStartDecode();
-  FXCODEC_STATUS PngContinueDecode();
 #endif  // PDF_ENABLE_XFA_PNG
 
-#ifdef PDF_ENABLE_XFA_TIFF
-  bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS TiffContinueDecode();
-#endif  // PDF_ENABLE_XFA_TIFF
-
   bool JpegReadMoreData(FXCODEC_STATUS* err_status);
-  bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS JpegStartDecode();
-  FXCODEC_STATUS JpegContinueDecode();
 
   int32_t GetBitsPerPixel() const {
     return src_components_count_ * src_bits_per_component_;
@@ -196,20 +199,10 @@ class ProgressiveDecoder final :
   RetainPtr<CFX_CodecMemory> codec_memory_;
   DataVector<uint8_t> decode_buf_;
   DataVector<FX_ARGB> src_palette_;
-  std::unique_ptr<ProgressiveDecoderContext> jpeg_context_;
-#ifdef PDF_ENABLE_XFA_BMP
-  std::unique_ptr<ProgressiveDecoderContext> bmp_context_;
-#endif  // PDF_ENABLE_XFA_BMP
-#ifdef PDF_ENABLE_XFA_GIF
-  std::unique_ptr<ProgressiveDecoderContext> gif_context_;
-#endif  // PDF_ENABLE_XFA_GIF
+  std::unique_ptr<ProgressiveDecoderContext> context_;
 #ifdef PDF_ENABLE_XFA_PNG
-  std::unique_ptr<ProgressiveDecoderContext> png_context_;
   bool got_png_metadata_ = false;
 #endif  // PDF_ENABLE_XFA_PNG
-#ifdef PDF_ENABLE_XFA_TIFF
-  std::unique_ptr<ProgressiveDecoderContext> tiff_context_;
-#endif  // PDF_ENABLE_XFA_TIFF
   uint32_t offset_ = 0;
   WeightTable weight_horz_;
   int src_width_ = 0;

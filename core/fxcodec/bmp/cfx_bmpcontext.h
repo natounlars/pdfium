@@ -15,13 +15,22 @@
 
 namespace fxcodec {
 
+class ProgressiveDecoder;
+
 class CFX_BmpContext final : public ProgressiveDecoderContext {
  public:
-  explicit CFX_BmpContext(BmpDecoderDelegate* pDelegate);
+  explicit CFX_BmpContext(ProgressiveDecoder* pDelegate);
   ~CFX_BmpContext() override;
 
+  FX_FILESIZE GetAvailInput() const override;
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+
+  FXCODEC_STATUS ReadHeader(CFX_DIBAttribute* pAttribute) override;
+  FXCODEC_STATUS StartDecode() override;
+  FXCODEC_STATUS ContinueDecode() override;
+
   CFX_BmpDecompressor bmp_;
-  UnownedPtr<BmpDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoder> const delegate_;
 };
 
 }  // namespace fxcodec
