@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c704797_0bbf1e48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T05:04:15Z",
+      "side": 1,
+      "message": "To be clear, did you want to actually make it UnownedPtr in this CL? I have https://pdfium-review.googlesource.com/152470 to do that, but it would be find to just incorporate that here?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "a417d8a9cc53c5c6cd5ff01b20c17ad405a56172",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9d351c29_c59d3475",
@@ -14,6 +37,103 @@
       "writtenOn": "2026-07-24T03:22:15Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "a417d8a9cc53c5c6cd5ff01b20c17ad405a56172",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de112ce4_fe35008e",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T05:04:15Z",
+      "side": 1,
+      "message": "I think this is getting to point where it\u0027s testing the test. I would be ok without a test to make sure SetOwnedDelegate() works.",
+      "revId": "a417d8a9cc53c5c6cd5ff01b20c17ad405a56172",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788b8601_b74819cc",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T05:04:15Z",
+      "side": 1,
+      "message": "\"pointing\" ?",
+      "range": {
+        "startLine": 582,
+        "startChar": 62,
+        "endLine": 582,
+        "endChar": 71
+      },
+      "revId": "a417d8a9cc53c5c6cd5ff01b20c17ad405a56172",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2c5d5c_5ca0c562",
+        "filename": "testing/embedder_test.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T05:04:15Z",
+      "side": 1,
+      "message": "Maybe use std::derived_from() ?",
+      "range": {
+        "startLine": 168,
+        "startChar": 18,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "a417d8a9cc53c5c6cd5ff01b20c17ad405a56172",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2168c56a_4079c7b1",
+        "filename": "testing/embedder_test.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T05:04:15Z",
+      "side": 1,
+      "message": "Maybe just merge SetOwnedDelegateInternal() here?",
+      "revId": "a417d8a9cc53c5c6cd5ff01b20c17ad405a56172",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c953fa8_1c820118",
+        "filename": "xfa/fwl/cfwl_edit_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T05:04:15Z",
+      "side": 1,
+      "message": "This is pre-existing, but how about just moving this into CFWLEditEmbedderTest.Trivial?",
       "revId": "a417d8a9cc53c5c6cd5ff01b20c17ad405a56172",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
