@@ -69,6 +69,24 @@
       "parentUuid": "82a373c2_4d3c9b86",
       "revId": "3ecb0e4b1d6feff4d163884d938db87ddc618ff5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fa0f44_1be9b4f8",
+        "filename": "testing/resources/hello_world_pieceinfo.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T04:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5477123_5aefacd8",
+      "revId": "3ecb0e4b1d6feff4d163884d938db87ddc618ff5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
