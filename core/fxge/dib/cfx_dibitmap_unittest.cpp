@@ -6,6 +6,8 @@
 
 #include <stdint.h>
 
+#include <array>
+
 #include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/fx_dib.h"
@@ -24,6 +26,54 @@ TEST(CFXDIBitmapTest, Create) {
 
   pBitmap = pdfium::MakeRetain<CFX_DIBitmap>();
   EXPECT_TRUE(pBitmap->Create(400, 300, FXDIB_Format::k1bppRgb));
+}
+
+TEST(CFXDIBitmapTest, ScopedFailNextCreateForTesting) {
+  CFX_DIBitmap::ScopedFailNextCreateForTesting failure;
+  EXPECT_FALSE(failure.WasTriggered());
+
+  auto first_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  EXPECT_FALSE(first_bitmap->Create(1, 1, FXDIB_Format::kBgra));
+  EXPECT_TRUE(failure.WasTriggered());
+
+  auto second_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  EXPECT_TRUE(second_bitmap->Create(1, 1, FXDIB_Format::kBgra));
+  EXPECT_TRUE(failure.WasTriggered());
+}
+
+TEST(CFXDIBitmapTest, ScopedFailNextCreateForTestingIgnoresNonAllocationPaths) {
+  std::array<uint8_t, 4> external_buffer = {};
+  CFX_DIBitmap::ScopedFailNextCreateForTesting failure;
+
+  auto invalid_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  EXPECT_FALSE(invalid_bitmap->Create(0, 0, FXDIB_Format::kBgra));
+  EXPECT_FALSE(failure.WasTriggered());
+
+  auto external_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  EXPECT_TRUE(external_bitmap->Create(1, 1, FXDIB_Format::kBgra,
+                                      external_buffer.data(),
+                                      /*pitch=*/4));
+  EXPECT_FALSE(failure.WasTriggered());
+
+  auto owned_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  EXPECT_FALSE(owned_bitmap->Create(1, 1, FXDIB_Format::kBgra));
+  EXPECT_TRUE(failure.WasTriggered());
+}
+
+TEST(CFXDIBitmapTest, ScopedFailNextCreateForTestingCleansUp) {
+  {
+    CFX_DIBitmap::ScopedFailNextCreateForTesting failure;
+    EXPECT_FALSE(failure.WasTriggered());
+  }
+
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  EXPECT_TRUE(bitmap->Create(1, 1, FXDIB_Format::kBgra));
+}
+
+TEST(CFXDIBitmapTest, ScopedFailNextCreateForTestingDisallowsNesting) {
+  CFX_DIBitmap::ScopedFailNextCreateForTesting failure;
+  EXPECT_DEATH_IF_SUPPORTED(
+      { CFX_DIBitmap::ScopedFailNextCreateForTesting nested_failure; }, "");
 }
 
 TEST(CFXDIBitmapTest, CalculatePitchAndSizeGood) {
