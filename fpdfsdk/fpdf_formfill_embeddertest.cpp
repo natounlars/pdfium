@@ -1406,6 +1406,77 @@ TEST_F(FPDFFormFillEmbedderTest, FormText) {
   VerifySavedDocumentWithExpectationSuffix(kUnfocusedTextFormWithAbcPng);
 }
 
+TEST_F(FPDFFormFillEmbedderTest, FormTextFieldBiDiLiveEdit) {
+  {
+    ASSERT_TRUE(OpenDocument("text_form.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    constexpr double kTextFieldX = 120.0;
+    constexpr double kTextFieldY = 120.0;
+
+    // Click on the textfield
+    EXPECT_TRUE(FORM_OnMouseMove(form_handle(), page.get(), 0, kTextFieldX,
+                                 kTextFieldY));
+    EXPECT_TRUE(FORM_OnLButtonDown(form_handle(), page.get(), 0, kTextFieldX,
+                                   kTextFieldY));
+    EXPECT_TRUE(FORM_OnLButtonUp(form_handle(), page.get(), 0, kTextFieldX,
+                                 kTextFieldY));
+
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 'A', 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), ' ', 0));
+
+    // Type 2 Hebrew characters
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 0x05E9, 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), ' ', 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 0x05DE, 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), ' ', 0));
+
+    // Type LTR after RTL
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 'B', 0));
+
+    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+    // TODO(crbug.com/535730401): Fix the overlapping text issue.
+    CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401");
+  }
+}
+
+TEST_F(FPDFFormFillEmbedderTest, FormComboBoxBiDiLiveEdit) {
+  {
+    ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 0));
+    ASSERT_TRUE(annot);
+    FS_RECTF rect;
+    ASSERT_TRUE(FPDFAnnot_GetRect(annot.get(), &rect));
+    double x = (rect.left + rect.right) / 2.0;
+    double y = (rect.top + rect.bottom) / 2.0;
+
+    // Click on the combobox
+    EXPECT_TRUE(FORM_OnMouseMove(form_handle(), page.get(), 0, x, y));
+    EXPECT_TRUE(FORM_OnLButtonDown(form_handle(), page.get(), 0, x, y));
+    EXPECT_TRUE(FORM_OnLButtonUp(form_handle(), page.get(), 0, x, y));
+
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 'A', 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), ' ', 0));
+
+    // Type 2 Hebrew characters
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 0x05E9, 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), ' ', 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 0x05DE, 0));
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), ' ', 0));
+
+    // Type LTR after RTL
+    EXPECT_TRUE(FORM_OnChar(form_handle(), page.get(), 'B', 0));
+
+    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+    // TODO(crbug.com/535730401): Fix the overlapping text issue.
+    CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401_combobox");
+  }
+}
+
 // Tests using FPDF_REVERSE_BYTE_ORDER with FPDF_FFLDraw(). The two rendered
 // bitmaps should be different.
 TEST_F(FPDFFormFillEmbedderTest, Bug1281) {
