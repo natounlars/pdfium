@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8862c1c4_f15692ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-24T22:54:31Z",
+      "side": 1,
+      "message": "Not a compiler expert, but this seems right after reading about BCE?",
+      "range": {
+        "startLine": 18,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
