@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1043e5a9_6c519ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T00:26:40Z",
+      "side": 1,
+      "message": "Needs another review since one of the files in this CL stopped using CFX_BidiString, so it got removed from the fileset in this CL.",
+      "revId": "98a61a4d59b223d24c9f64e654bc56e10570bf32",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
