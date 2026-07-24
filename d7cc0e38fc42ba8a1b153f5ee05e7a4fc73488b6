@@ -34,6 +34,24 @@
       "parentUuid": "b53b7e84_a28516f7",
       "revId": "d7cc0e38fc42ba8a1b153f5ee05e7a4fc73488b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b06fef_5b78a108",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 4440675
+      },
+      "writtenOn": "2026-07-24T03:22:15Z",
+      "side": 1,
+      "message": "Good point. I reworked this CL to fix the lifetime at the EmbedderTest fixture level instead of special-casing Bug551248.\n\nCustom delegates are now owned by the fixture through SetOwnedDelegate(). They remain alive while TearDown() calls CloseDocument(). Afterwards, delegate_ is restored to the default delegate before the owned delegate is destroyed.\n\nI migrated all 30 existing call sites, removed the raw SetDelegate() API, and reverted the Bug551248-specific CloseDocument() workaround. With CL 152470 stacked, the ASAN embedder tests passed without further test changes.",
+      "parentUuid": "34f0a233_cc0c67fc",
+      "revId": "d7cc0e38fc42ba8a1b153f5ee05e7a4fc73488b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
