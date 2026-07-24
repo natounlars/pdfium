@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b1953b_2a9ffd93",
+        "filename": "fpdfsdk/fpdf_view.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f1a34ab4_efeb4567",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57774dfa_27ca1b6f",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "\"the buffer\"\n\nbuflen can\u0027t be too small, it can only be too low.",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cb53d2_347342cb",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57774dfa_27ca1b6f",
       "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a96452_3e6e05c0",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fba3e5_31d188c3",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9369cc_c715dcf5",
@@ -69,6 +123,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d16ac4_4bad7b9d",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d9369cc_c715dcf5",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f109f684_68600f7c",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "that",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c74748f_b08d3be4",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f109f684_68600f7c",
       "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -109,6 +199,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f8e126_c6f527b8",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08ef0ec_97b85bad",
+      "range": {
+        "startLine": 1511,
+        "startChar": 33,
+        "endLine": 1511,
+        "endChar": 43
+      },
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db11050f_3046a4be",
@@ -122,6 +236,30 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "Handle to a document.",
+      "range": {
+        "startLine": 1513,
+        "startChar": 30,
+        "endLine": 1513,
+        "endChar": 53
+      },
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "969b8571_bf475010",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db11050f_3046a4be",
       "range": {
         "startLine": 1513,
         "startChar": 30,
@@ -178,6 +316,54 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45f9f2c_d251d795",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9504f2_a6f92e65",
+      "range": {
+        "startLine": 1514,
+        "startChar": 71,
+        "endLine": 1514,
+        "endChar": 76
+      },
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ff9a0d_7604e0da",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7835a73e_8bdcf3f1",
+      "range": {
+        "startLine": 1514,
+        "startChar": 31,
+        "endLine": 1514,
+        "endChar": 34
+      },
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e70b1b27_5785929b",
@@ -191,6 +377,30 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "omit",
+      "range": {
+        "startLine": 1519,
+        "startChar": 63,
+        "endLine": 1519,
+        "endChar": 65
+      },
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033eb94f_6d8e4a11",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70b1b27_5785929b",
       "range": {
         "startLine": 1519,
         "startChar": 63,
@@ -218,6 +428,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f238b92c_86127acb",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96b6056c_5a34900a",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79dd1444_10303a0e",
@@ -235,6 +463,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9734b50_ed65289e",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79dd1444_10303a0e",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a947a69_8da7ba9e",
@@ -248,6 +494,24 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "Handle to a document.",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4f64a0_d2aac831",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a947a69_8da7ba9e",
       "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -275,6 +539,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "105cf139_25204461",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4cbae2_9fbad565",
+      "range": {
+        "startLine": 1531,
+        "startChar": 70,
+        "endLine": 1531,
+        "endChar": 71
+      },
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab25d64_9526a07f",
@@ -288,6 +576,24 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "The name of perticular application, the data for which is saved in the dictionary.",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441c86a5_0d1751f2",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab25d64_9526a07f",
       "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -309,6 +615,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd6b07e_d780e1f0",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f185e22a_98ff6837",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65f243bf_0edf268a",
@@ -322,6 +646,24 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "Extra f.",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bd7402_c144461b",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f243bf_0edf268a",
       "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -343,6 +685,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fce4031_2da9c5f3",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498e8fe7_98b90343",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "107d9c44_bca00e65",
@@ -356,6 +716,24 @@
       "writtenOn": "2026-07-24T11:40:02Z",
       "side": 1,
       "message": "Also returns",
+      "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb2c4c1_d014b009",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T11:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "107d9c44_bca00e65",
       "revId": "3512e9c322aa29ed53540f4e6e99eb2f4622c099",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
