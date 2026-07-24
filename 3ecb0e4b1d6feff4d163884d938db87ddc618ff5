@@ -51,6 +51,24 @@
       "parentUuid": "f556609b_28bf7332",
       "revId": "3ecb0e4b1d6feff4d163884d938db87ddc618ff5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5477123_5aefacd8",
+        "filename": "testing/resources/hello_world_pieceinfo.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T04:10:09Z",
+      "side": 1,
+      "message": "Not quite. Please try again.",
+      "parentUuid": "82a373c2_4d3c9b86",
+      "revId": "3ecb0e4b1d6feff4d163884d938db87ddc618ff5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
