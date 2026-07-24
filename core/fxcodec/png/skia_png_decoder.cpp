@@ -101,10 +101,11 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
   // `CodecMemorySkStream` won't accidentally use stale input data if a future,
   // hypothetical refactoring of `ProgressiveDecoder` changes how it manages
   // `CFX_CodecMemory`.
-  RetainPtr<CFX_CodecMemory> codec_memory_;
-};
+  bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) override {
+    return ContinueDecode(std::move(codec_memory));
+  }
 
-bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
+  bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
   // `ProgressiveDecoder` guarantees that all calls to `ContinueDecode` use the
   // same `codec_memory`.  Therefore `SkiaPngContext` expects that
   // `codec_memory` passed to `CodecMemorySkStream` below remains the right one
@@ -211,8 +212,7 @@ std::unique_ptr<ProgressiveDecoderContext> SkiaPngDecoder::StartDecode(
 // static
 bool SkiaPngDecoder::ContinueDecode(ProgressiveDecoderContext* context,
                                     RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<SkiaPngContext*>(context);
-  return ctx->ContinueDecode(std::move(codec_memory));
+  return context->PngContinueDecode(std::move(codec_memory));
 }
 
 }  // namespace fxcodec

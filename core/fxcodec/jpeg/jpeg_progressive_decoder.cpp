@@ -25,6 +25,15 @@ class CJpegContext final : public ProgressiveDecoderContext {
   CJpegContext();
   ~CJpegContext() override;
 
+  FX_FILESIZE GetAvailInput() const override;
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  int JpegReadHeader(int* width,
+                     int* height,
+                     int* nComps,
+                     CFX_DIBAttribute* pAttribute) override;
+  bool JpegStartScanline() override;
+  int JpegReadScanline(uint8_t* dest_buf) override;
+
   JpegCommon common_ = {};
 };
 
@@ -57,6 +66,62 @@ CJpegContext::~CJpegContext() {
   jpeg_destroy_decompress(&common_.cinfo);
 }
 
+FX_FILESIZE CJpegContext::GetAvailInput() const {
+  return static_cast<FX_FILESIZE>(common_.source_mgr.bytes_in_buffer);
+}
+
+bool CJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
+  pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
+  if (common_.skip_size) {
+    if (common_.skip_size > src_buf.size()) {
+      common_.source_mgr.bytes_in_buffer = 0;
+      common_.skip_size -= src_buf.size();
+      return true;
+    }
+    src_buf = src_buf.subspan(common_.skip_size);
+    common_.skip_size = 0;
+  }
+  common_.source_mgr.next_input_byte = src_buf.data();
+  common_.source_mgr.bytes_in_buffer = src_buf.size();
+  return true;
+}
+
+int CJpegContext::JpegReadHeader(int* width,
+                                 int* height,
+                                 int* nComps,
+                                 CFX_DIBAttribute* pAttribute) {
+  DCHECK(pAttribute);
+  int ret = jpeg_common_read_header(&common_, TRUE);
+  if (ret == -1) {
+    return JpegProgressiveDecoder::kFatal;
+  }
+  if (ret == JPEG_SUSPENDED) {
+    return JpegProgressiveDecoder::kNeedsMoreInput;
+  }
+  if (ret != JPEG_HEADER_OK) {
+    return JpegProgressiveDecoder::kError;
+  }
+  *width = common_.cinfo.image_width;
+  *height = common_.cinfo.image_height;
+  *nComps = common_.cinfo.num_components;
+  JpegLoadAttribute(common_.cinfo, pAttribute);
+  return JpegProgressiveDecoder::kOk;
+}
+
+bool CJpegContext::JpegStartScanline() {
+  common_.cinfo.scale_denom = 1;
+  return !!jpeg_common_start_decompress(&common_);
+}
+
+int CJpegContext::JpegReadScanline(uint8_t* dest_buf) {
+  int nlines = jpeg_common_read_scanlines(&common_, &dest_buf, 1);
+  if (nlines == -1) {
+    return JpegProgressiveDecoder::kFatal;
+  }
+  return nlines == 1 ? JpegProgressiveDecoder::kOk
+                     : JpegProgressiveDecoder::kError;
+}
+
 namespace fxcodec {
 
 // static
@@ -76,68 +141,30 @@ int JpegProgressiveDecoder::ReadHeader(ProgressiveDecoderContext* context,
                                        int* height,
                                        int* nComps,
                                        CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
-
-  auto* ctx = static_cast<CJpegContext*>(context);
-  int ret = jpeg_common_read_header(&ctx->common_, TRUE);
-  if (ret == -1) {
-    return kFatal;
-  }
-  if (ret == JPEG_SUSPENDED) {
-    return kNeedsMoreInput;
-  }
-  if (ret != JPEG_HEADER_OK) {
-    return kError;
-  }
-  *width = ctx->common_.cinfo.image_width;
-  *height = ctx->common_.cinfo.image_height;
-  *nComps = ctx->common_.cinfo.num_components;
-  JpegLoadAttribute(ctx->common_.cinfo, pAttribute);
-  return kOk;
+  return context->JpegReadHeader(width, height, nComps, pAttribute);
 }
 
 // static
 bool JpegProgressiveDecoder::StartScanline(ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<CJpegContext*>(context);
-  ctx->common_.cinfo.scale_denom = 1;
-  return !!jpeg_common_start_decompress(&ctx->common_);
+  return context->JpegStartScanline();
 }
 
 // static
 int JpegProgressiveDecoder::ReadScanline(ProgressiveDecoderContext* context,
                                          unsigned char* dest_buf) {
-  auto* ctx = static_cast<CJpegContext*>(context);
-  int nlines = jpeg_common_read_scanlines(&ctx->common_, &dest_buf, 1);
-  if (nlines == -1) {
-    return kFatal;
-  }
-  return nlines == 1 ? kOk : kError;
+  return context->JpegReadScanline(dest_buf);
 }
 
 // static
 FX_FILESIZE JpegProgressiveDecoder::GetAvailInput(
     ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<CJpegContext*>(context);
-  return static_cast<FX_FILESIZE>(ctx->common_.source_mgr.bytes_in_buffer);
+  return context->GetAvailInput();
 }
 
 // static
 bool JpegProgressiveDecoder::Input(ProgressiveDecoderContext* context,
                                    RetainPtr<CFX_CodecMemory> codec_memory) {
-  pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
-  auto* ctx = static_cast<CJpegContext*>(context);
-  if (ctx->common_.skip_size) {
-    if (ctx->common_.skip_size > src_buf.size()) {
-      ctx->common_.source_mgr.bytes_in_buffer = 0;
-      ctx->common_.skip_size -= src_buf.size();
-      return true;
-    }
-    src_buf = src_buf.subspan(ctx->common_.skip_size);
-    ctx->common_.skip_size = 0;
-  }
-  ctx->common_.source_mgr.next_input_byte = src_buf.data();
-  ctx->common_.source_mgr.bytes_in_buffer = src_buf.size();
-  return true;
+  return context->Input(std::move(codec_memory));
 }
 
 }  // namespace fxcodec

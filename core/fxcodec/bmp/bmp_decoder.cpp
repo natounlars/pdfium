@@ -30,41 +30,24 @@ BmpDecoder::Status BmpDecoder::ReadHeader(ProgressiveDecoderContext* context,
                                           int32_t* components,
                                           pdfium::span<const FX_ARGB>* palette,
                                           CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
-
-  auto* ctx = static_cast<CFX_BmpContext*>(context);
-  Status status = ctx->bmp_.ReadHeader();
-  if (status != Status::kSuccess) {
-    return status;
-  }
-
-  *width = ctx->bmp_.width();
-  *height = ctx->bmp_.height();
-  *tb_flag = ctx->bmp_.img_tb_flag();
-  *components = ctx->bmp_.components();
-  *palette = ctx->bmp_.palette();
-  pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
-  pAttribute->x_dpi_ = ctx->bmp_.dpi_x();
-  pAttribute->y_dpi_ = ctx->bmp_.dpi_y();
-  return Status::kSuccess;
+  return context->BmpReadHeader(width, height, tb_flag, components, palette,
+                                pAttribute);
 }
 
 // static
 BmpDecoder::Status BmpDecoder::DecodeImage(ProgressiveDecoderContext* context) {
-  return static_cast<CFX_BmpContext*>(context)->bmp_.DecodeImage();
+  return context->BmpDecodeImage();
 }
 
 // static
 FX_FILESIZE BmpDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  return static_cast<CFX_BmpContext*>(context)->bmp_.GetAvailInput();
+  return context->GetAvailInput();
 }
 
 // static
 bool BmpDecoder::Input(ProgressiveDecoderContext* context,
                        RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<CFX_BmpContext*>(context);
-  ctx->bmp_.SetInputBuffer(std::move(codec_memory));
-  return true;
+  return context->Input(std::move(codec_memory));
 }
 
 }  // namespace fxcodec
