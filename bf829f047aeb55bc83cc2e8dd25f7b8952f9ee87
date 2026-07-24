@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f2fdf09_7d4d4f92",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-24T21:34:11Z",
+      "side": 1,
+      "message": "While `SetAt()` doesn\u0027t do bounds checking itself, the downstream iterator methods (`NextWord()`, `GetWord()`) validate `cur_pos_` against internal sections and line so it shouldn\u0027t crash. But am open to suggestions",
+      "parentUuid": "06cff4ad_1247e8d0",
+      "revId": "bf829f047aeb55bc83cc2e8dd25f7b8952f9ee87",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "952514ca_a1d48c3c",
         "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
         "patchSetId": 29
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-24T17:27:23Z",
       "side": 1,
       "message": "This return value should probably be checked. I\u0027m not sure what the intended result is here if you\u0027re at the end of the line and this returns false. Maybe it\u0027s already correct and just makes is_rtl false.",
+      "revId": "bf829f047aeb55bc83cc2e8dd25f7b8952f9ee87",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17698c95_72b9c87d",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-24T21:34:11Z",
+      "side": 1,
+      "message": "https://pdfium-review.googlesource.com/c/153110",
+      "parentUuid": "952514ca_a1d48c3c",
       "revId": "bf829f047aeb55bc83cc2e8dd25f7b8952f9ee87",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
