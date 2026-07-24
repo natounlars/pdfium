@@ -1428,6 +1428,39 @@ TEST_F(FPDFFormFillEmbedderTest, FormText) {
 
 // Tests using FPDF_REVERSE_BYTE_ORDER with FPDF_FFLDraw(). The two rendered
 // bitmaps should be different.
+TEST_F(FPDFFormFillEmbedderTest, Bug535730401) {
+  {
+    ASSERT_TRUE(OpenDocument("text_form.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    // Click on the textfield
+    FORM_OnMouseMove(form_handle(), page.get(), 0, 120.0, 120.0);
+    FORM_OnLButtonDown(form_handle(), page.get(), 0, 120.0, 120.0);
+    FORM_OnLButtonUp(form_handle(), page.get(), 0, 120.0, 120.0);
+
+    std::wstring text1 = L"A ";
+    for (wchar_t c : text1) {
+      FORM_OnChar(form_handle(), page.get(), c, 0);
+    }
+
+    // Type 2 Hebrew words
+    std::wstring text2 = L"\x05E9 \x05DE ";
+    for (wchar_t c : text2) {
+      FORM_OnChar(form_handle(), page.get(), c, 0);
+    }
+
+    // Type LTR after RTL
+    std::wstring text3 = L"B";
+    for (wchar_t c : text3) {
+      FORM_OnChar(form_handle(), page.get(), c, 0);
+    }
+
+    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+    CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401");
+  }
+}
+
 TEST_F(FPDFFormFillEmbedderTest, Bug1281) {
   ASSERT_TRUE(OpenDocument("bug_890322.pdf"));
   ScopedPage page = LoadScopedPage(0);
