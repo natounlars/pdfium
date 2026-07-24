@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38f93950_e4dd5695",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T23:14:22Z",
+      "side": 1,
+      "message": "Also don\u0027t think this never evaluates to true.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20467010_52d515c7",
         "filename": "fpdfsdk/fpdf_formfill.cpp",
         "patchSetId": 13
