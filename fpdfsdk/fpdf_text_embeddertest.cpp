@@ -2552,3 +2552,29 @@ TEST_F(FPDFTextEmbedderTest, ActualTextRtl) {
   EXPECT_THAT(pdfium::span(buffer).first<kExpectedTextSize>(),
               ElementsAreArray(kExpectedText));
 }
+
+TEST_F(FPDFTextEmbedderTest, ActualTextImage) {
+  ASSERT_TRUE(OpenDocument("image_actual_text.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ScopedFPDFTextPage text_page(FPDFText_LoadPage(page.get()));
+  ASSERT_TRUE(text_page);
+
+  static constexpr auto kExpectedText = std::to_array<unsigned short>(
+      {'A', '\0'});
+  static constexpr int kExpectedTextSize = std::size(kExpectedText);
+
+  unsigned short buffer[128] = {};
+  EXPECT_EQ(kExpectedTextSize,
+            FPDFText_GetText(text_page.get(), 0, std::size(buffer), buffer));
+  EXPECT_THAT(pdfium::span(buffer).first<kExpectedTextSize>(),
+              ElementsAreArray(kExpectedText));
+
+  double left, right, bottom, top;
+  ASSERT_TRUE(FPDFText_GetCharBox(text_page.get(), 0, &left, &right, &bottom, &top));
+  EXPECT_NEAR(100.0, left, 0.001);
+  EXPECT_NEAR(170.0, right, 0.001);
+  EXPECT_NEAR(70.0, bottom, 0.001);
+  EXPECT_NEAR(140.0, top, 0.001);
+}
