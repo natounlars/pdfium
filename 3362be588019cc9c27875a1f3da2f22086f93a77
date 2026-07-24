@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e48791f_26d678a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T15:58:34Z",
+      "side": 1,
+      "message": "Hey guys, quick CL to add the previous CPDF apis into the public API and add embeddertests for the same. Thanks!",
+      "revId": "3362be588019cc9c27875a1f3da2f22086f93a77",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
