@@ -779,6 +779,46 @@ TEST_F(FPDFFormFillEmbedderTest, SetFocusedAnnotation) {
   }
 }
 
+TEST_F(FPDFFormFillEmbedderTest, Bug535730401_ComboBox) {
+  {
+    ASSERT_TRUE(OpenDocument("combobox_form.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 0));
+    ASSERT_TRUE(annot);
+    FS_RECTF rect;
+    ASSERT_TRUE(FPDFAnnot_GetRect(annot.get(), &rect));
+    double x = (rect.left + rect.right) / 2.0;
+    double y = (rect.top + rect.bottom) / 2.0;
+
+    // Click on the combobox
+    FORM_OnMouseMove(form_handle(), page.get(), 0, x, y);
+    FORM_OnLButtonDown(form_handle(), page.get(), 0, x, y);
+    FORM_OnLButtonUp(form_handle(), page.get(), 0, x, y);
+
+    std::wstring text1 = L"A ";
+    for (wchar_t c : text1) {
+      FORM_OnChar(form_handle(), page.get(), c, 0);
+    }
+
+    // Type 2 Hebrew words
+    std::wstring text2 = L"\x05E9 \x05DE ";
+    for (wchar_t c : text2) {
+      FORM_OnChar(form_handle(), page.get(), c, 0);
+    }
+
+    // Type LTR after RTL
+    std::wstring text3 = L"B";
+    for (wchar_t c : text3) {
+      FORM_OnChar(form_handle(), page.get(), c, 0);
+    }
+
+    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+    CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401_combobox");
+  }
+}
+
 TEST_F(FPDFFormFillEmbedderTest, FormFillFirstTab) {
   ASSERT_TRUE(OpenDocument("annotiter.pdf"));
   ScopedPage page = LoadScopedPage(0);
