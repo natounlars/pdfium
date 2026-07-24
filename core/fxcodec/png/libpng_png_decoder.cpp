@@ -10,14 +10,19 @@
 #include <stddef.h>
 #include <string.h>
 
+#include <utility>
+
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/png/png_decoder_delegate.h"
+#include "core/fxcodec/progressive_decoder.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
+#include "core/fxcrt/fx_stream.h"
 #include "core/fxcrt/unowned_ptr.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 #ifdef USE_SYSTEM_LIBPNG
 #include <png.h>
@@ -35,16 +40,24 @@ constexpr size_t kPngErrorSize = 256;
 
 }  // namespace
 
-using PngDecoderDelegate = fxcodec::PngDecoderDelegate;
+namespace fxcodec {
 
 class CPngContext final : public ProgressiveDecoderContext {
  public:
-  explicit CPngContext(PngDecoderDelegate* pDelegate);
+  explicit CPngContext(ProgressiveDecoder* delegate);
   ~CPngContext() override;
+
+  FX_FILESIZE GetAvailInput() const override { return 0; }
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override { return false; }
+
+  FXCODEC_STATUS ReadHeader(CFX_DIBAttribute* pAttribute) override;
+  FXCODEC_STATUS StartDecode() override;
+  FXCODEC_STATUS ContinueDecode() override;
+  bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
 
   png_structp png_ = nullptr;
   png_infop info_ = nullptr;
-  UnownedPtr<PngDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoder> const delegate_;
   char last_error_[kPngErrorSize] = {};
   png_uint_32 height_ = 0;
   int number_of_passes_ = 0;
@@ -163,19 +176,83 @@ int _png_continue_decode(png_structrp png_ptr,
 
 }  // extern "C"
 
-CPngContext::CPngContext(PngDecoderDelegate* pDelegate)
-    : delegate_(pDelegate) {}
+CPngContext::CPngContext(ProgressiveDecoder* delegate) : delegate_(delegate) {}
 
 CPngContext::~CPngContext() {
   png_destroy_read_struct(png_ ? &png_ : nullptr, info_ ? &info_ : nullptr,
                           nullptr);
 }
 
-namespace fxcodec {
+FXCODEC_STATUS CPngContext::ReadHeader(CFX_DIBAttribute* pAttribute) {
+  if (PngContinueDecode(delegate_->codec_memory_)) {
+    while (!delegate_->got_png_metadata_ && delegate_->PngReadMoreData()) {
+      if (!PngContinueDecode(delegate_->codec_memory_)) {
+        break;
+      }
+    }
+  }
+  return delegate_->got_png_metadata_ ? FXCODEC_STATUS::kFrameReady
+                                      : FXCODEC_STATUS::kError;
+}
+
+FXCODEC_STATUS CPngContext::StartDecode() {
+  CHECK_EQ(delegate_->device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  CHECK_EQ(delegate_->src_format_, ProgressiveDecoder::FXCodec_Argb);
+
+  png_destroy_read_struct(png_ ? &png_ : nullptr, info_ ? &info_ : nullptr,
+                          nullptr);
+  png_ =
+      png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
+  if (!png_) {
+    return FXCODEC_STATUS::kError;
+  }
+  info_ = png_create_info_struct(png_);
+  if (!info_) {
+    return FXCODEC_STATUS::kError;
+  }
+  if (!_png_set_read_and_error_fns(png_, this, last_error_)) {
+    return FXCODEC_STATUS::kError;
+  }
+
+  delegate_->codec_memory_->Seek(delegate_->codec_memory_->GetSize());
+  delegate_->offset_ = 0;
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS CPngContext::ContinueDecode() {
+  while (delegate_->status_ == FXCODEC_STATUS::kDecodeToBeContinued) {
+    if (delegate_->codec_memory_->GetUnconsumedSpan().empty()) {
+      if (!delegate_->PngReadMoreData()) {
+        delegate_->status_ = FXCODEC_STATUS::kError;
+        break;
+      }
+    }
+    if (!PngContinueDecode(delegate_->codec_memory_)) {
+      delegate_->status_ = FXCODEC_STATUS::kError;
+      break;
+    }
+  }
+  delegate_->device_bitmap_ = nullptr;
+  delegate_->file_ = nullptr;
+  return delegate_->status_;
+}
+
+bool CPngContext::PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
+  pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
+  bool result =
+      _png_continue_decode(png_, info_, src_buf.data(), src_buf.size());
+
+  // `libpng` always consumes all the data from `src_buf`, so
+  // advance/seek `codec_memory` to the end of the buffer.
+  codec_memory->Seek(codec_memory->GetSize());
+  CHECK(codec_memory->GetUnconsumedSpan().empty());
+
+  return result;
+}
 
 // static
 std::unique_ptr<ProgressiveDecoderContext> LibpngPngDecoder::StartDecode(
-    PngDecoderDelegate* pDelegate) {
+    ProgressiveDecoder* pDelegate) {
   auto p = std::make_unique<CPngContext>(pDelegate);
   p->png_ =
       png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
@@ -190,22 +267,6 @@ std::unique_ptr<ProgressiveDecoderContext> LibpngPngDecoder::StartDecode(
     return nullptr;
   }
   return p;
-}
-
-// static
-bool LibpngPngDecoder::ContinueDecode(ProgressiveDecoderContext* context,
-                                      RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<CPngContext*>(context);
-  pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
-  bool result = _png_continue_decode(ctx->png_, ctx->info_, src_buf.data(),
-                                     src_buf.size());
-
-  // `libpng` always consumes all the data from `src_buf`, so
-  // advance/seek `codec_memory` to the end of the buffer.
-  codec_memory->Seek(codec_memory->GetSize());
-  CHECK(codec_memory->GetUnconsumedSpan().empty());
-
-  return result;
 }
 
 }  // namespace fxcodec

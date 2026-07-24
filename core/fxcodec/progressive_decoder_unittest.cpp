@@ -52,6 +52,11 @@ using ProgressiveDecoderTest = testing::Test;
 
 }  // namespace
 
+TEST_F(ProgressiveDecoderTest, FactoryCreate) {
+  auto decoder = ProgressiveDecoder::Create(FXCODEC_IMAGE_BMP);
+  ASSERT_TRUE(decoder);
+}
+
 #ifdef PDF_ENABLE_XFA_BMP
 TEST_F(ProgressiveDecoderTest, Indexed8Bmp) {
   static constexpr uint8_t kInput[] = {

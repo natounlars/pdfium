@@ -7,17 +7,7 @@
 #ifndef CORE_FXCODEC_BMP_BMP_DECODER_H_
 #define CORE_FXCODEC_BMP_BMP_DECODER_H_
 
-#include <stdint.h>
-
 #include <memory>
-
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
-#include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcrt/fx_system.h"
-#include "core/fxcrt/fx_types.h"
-#include "core/fxcrt/retain_ptr.h"
-#include "core/fxcrt/span.h"
-#include "core/fxge/dib/fx_dib.h"
 
 #ifndef PDF_ENABLE_XFA_BMP
 #error "BMP must be enabled"
@@ -25,28 +15,20 @@
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
+class ProgressiveDecoder;
 class ProgressiveDecoderContext;
 
 class BmpDecoder {
  public:
-  enum class Status : uint8_t { kFail, kSuccess, kContinue };
+  enum class Status {
+    kFail,
+    kSuccess,
+    kContinue,
+  };
 
   static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
-      BmpDecoderDelegate* pDelegate);
-  static Status ReadHeader(ProgressiveDecoderContext* context,
-                           int32_t* width,
-                           int32_t* height,
-                           bool* tb_flag,
-                           int32_t* components,
-                           pdfium::span<const FX_ARGB>* palette,
-                           CFX_DIBAttribute* pAttribute);
-  static Status DecodeImage(ProgressiveDecoderContext* context);
-  static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
-  static bool Input(ProgressiveDecoderContext* context,
-                    RetainPtr<CFX_CodecMemory> codec_memory);
+      ProgressiveDecoder* pDelegate);
 
-  // Only `static` methods.
   BmpDecoder() = delete;
   BmpDecoder(const BmpDecoder&) = delete;
   BmpDecoder& operator=(const BmpDecoder&) = delete;
