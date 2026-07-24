@@ -28,7 +28,7 @@ class CFWLEditEmbedderTest : public XFAJSEmbedderTest {
  protected:
   void SetUp() override {
     EmbedderTest::SetUp();
-    SetDelegate(&delegate_);
+    SetOwnedDelegate<EmbedderTestTimerHandlingDelegate>();
 
     // Arbitrary, picked nice even number, 2020-09-13 12:26:40.
     FSDK_SetTimeFunction([]() -> time_t { return 1600000000; });
@@ -45,10 +45,9 @@ class CFWLEditEmbedderTest : public XFAJSEmbedderTest {
     ASSERT_TRUE(OpenDocument(filename));
   }
 
-  EmbedderTestTimerHandlingDelegate delegate() const { return delegate_; }
-
- private:
-  EmbedderTestTimerHandlingDelegate delegate_;
+  EmbedderTestTimerHandlingDelegate& delegate() {
+    return static_cast<EmbedderTestTimerHandlingDelegate&>(*GetDelegate());
+  }
 };
 
 TEST_F(CFWLEditEmbedderTest, Trivial) {
