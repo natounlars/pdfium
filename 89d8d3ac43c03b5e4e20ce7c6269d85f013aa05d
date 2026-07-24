@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdffcdf9_7c900a4b",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "Why does this layer add \"session\" to the names?",
+      "range": {
+        "startLine": 86,
+        "startChar": 42,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20467010_52d515c7",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "No need to initialize.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08fb3a41_d9762cd4",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "Per header comment, GetInteractiveFormFiller() never returns null.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d705e827_ab936198",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "Do the rects actually change when changing direction?",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920104b5_3713ac42",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 3768,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "Use ScopedFPDFAnnotation.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd18c094_4c6bd71a",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "Most //public headers define enums and other types at the top, so be consistent.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a41a8a4_9a20a659",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "Does this API ever return FPDF_TEXTDIR_UNKNOWN?",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3236582b_e06abce3",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T22:42:04Z",
+      "side": 1,
+      "message": "Should document what FPDF_TEXTDIR_AUTO means in general.",
+      "range": {
+        "startLine": 1843,
+        "startChar": 53,
+        "endLine": 1845,
+        "endChar": 70
+      },
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
