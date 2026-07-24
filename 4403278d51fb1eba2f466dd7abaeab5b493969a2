@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c396094_7df52c7a",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "I did some looking into this and I think what you have here matches https://chromium-review.googlesource.com/c/chromium/src/+/7781344 correctly. As far as I can tell the Blink code also uses UTF-16 and length() returns the number of 16 bit words not the number of bytes.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f006dab3_bb863758",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "`/*maxRunCount\u003d*/` would be nice. Same in the function below too.",
+      "range": {
+        "startLine": 48,
+        "startChar": 64,
+        "endLine": 48,
+        "endChar": 65
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877d1e1d_d2065e82",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "It would be nice if we could somehow capture this status (in both places) but I don\u0027t see a good way to do that. Maybe in the future we will have std::expected.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795f2193_84057211",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "`/*embeddingLevels\u003d*/` would be nice",
+      "range": {
+        "startLine": 61,
+        "startChar": 70,
+        "endLine": 61,
+        "endChar": 77
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d442ade3_d2148ace",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "Should you make sure line_start \u003e 0 as well? the CheckAdd doesn\u0027t do that you could get a negative number in safe_line_end.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a12f88a_2b4bac12",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "Does this check the bounds of the utf16_text_? I don\u0027t see anywhere else that line_start and line_length are checked to be within the bounds. Might be good to comment where it\u0027s checked that the indexes are in bounds.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe9a935_9fd695c1",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "It probably would be good to mark this final since none of the methods are virtual. Not having a virtual destructor can cause problems in the event someone decides to subclass it.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c0b5e8_100af547",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "It would be good to document that if this fails it will return nullptr",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d5bdf3_334d5018",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "You could make both constructors take a const ref to avoid the move until the very end so it only happens once instead of potentially 3 times. string_view is also an option but I think const ref works fine.",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a927d4_33fd5cfe",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "FYI you can put the characters in directly it doesn\u0027t have to be escaped",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d0c542_c39f1efe",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "Could you rewrite these using testing::ElementsAre or ElementsAreArray as the matcher? That checks the size automatically with no manual asserts or indexing.\n\nYou\u0027d have to add an operator\u003d\u003d for the struct though I think. Maybe a printer too. Usually you can do something like that just in the test file.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58cbd554_add11419",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:48:40Z",
+      "side": 1,
+      "message": "It would be good to test some of the other failure cases. I think maybe invalid utf16 bytes would do it for one.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
