@@ -16,6 +16,29 @@
       "message": "Do we also need to check for a mirrored matrix here?",
       "revId": "7d31e845919dfb0500dcf658620d898bfa634173",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d67e292_8ab5fc5b",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:11:34Z",
+      "side": 1,
+      "message": "Doesn\u0027t this just make it reverse the /ActualText twice so it\u0027s back to normal at the end? That seems awkward. I thought the solution would be to check more than the first character of the bidi segment for /ActualText in CPDF_TextPage::CloseTempLine().\n\nMaybe I\u0027m misunderstanding and what you have is a correct solution.",
+      "range": {
+        "startLine": 1118,
+        "startChar": 0,
+        "endLine": 1120,
+        "endChar": 5
+      },
+      "revId": "7d31e845919dfb0500dcf658620d898bfa634173",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
