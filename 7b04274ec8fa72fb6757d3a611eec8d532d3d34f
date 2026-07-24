@@ -52,6 +52,23 @@
       "parentUuid": "a19a6dcc_7520b902",
       "revId": "7b04274ec8fa72fb6757d3a611eec8d532d3d34f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8baaecba_6ee5d074",
+        "filename": "core/fxcrt/fx_bidi.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T20:52:17Z",
+      "side": 1,
+      "message": "But what if it was kNeutral or kLeftWeak? Then is it correct to reverse the order?",
+      "revId": "7b04274ec8fa72fb6757d3a611eec8d532d3d34f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ],
   "submitRequirementResults": [
