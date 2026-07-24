@@ -225,6 +225,24 @@
       "parentUuid": "a7b09acf_76fb8e72",
       "revId": "268585dd3da2ca6df6b5512ab990e4afcd4d0ec6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cd6873_26712b37",
+        "filename": "fpdfsdk/cpdfsdk_appstream.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T17:34:44Z",
+      "side": 1,
+      "message": "Since CPVT_Line starts out initialized, I think this pattern is effectively the same as an the std::optional getter, but with a `.value_or(CPVT_Line())`.\n\nAs previously mentioned, none of the other callers CHECK(), so this is at least consistent with other usage.",
+      "parentUuid": "8e699c1d_faf421a6",
+      "revId": "268585dd3da2ca6df6b5512ab990e4afcd4d0ec6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
