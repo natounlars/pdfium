@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69c4d5c_07b2bf76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T01:07:00Z",
+      "side": 1,
+      "message": "Keep firing away.",
+      "parentUuid": "a89b3850_4fbf6748",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d352299_fbf0cead",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-24T00:33:22Z",
       "side": 1,
       "message": "Can actually skip the allocation if `components_ \u003d\u003d 4`",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6703845a_68427366",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T01:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d352299_fbf0cead",
       "revId": "11179c77025e53d184293806a842a9fea5f936fa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fabde06_ad571757",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T01:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7343498d_06cb274c",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ecd05a_f401ae57",
@@ -69,6 +123,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f5e069_3ea88426",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T01:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ecd05a_f401ae57",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59ebfb54_a0b55c5e",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-07-24T00:33:22Z",
       "side": 1,
       "message": "Reinterpret the spans and then Zip()?",
+      "revId": "11179c77025e53d184293806a842a9fea5f936fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a48996_1260515e",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 41
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T01:07:00Z",
+      "side": 1,
+      "message": "later, maybe.",
+      "parentUuid": "59ebfb54_a0b55c5e",
       "revId": "11179c77025e53d184293806a842a9fea5f936fa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
