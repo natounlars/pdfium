@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ad3c24_e6271d26",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T00:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d012d5c5_fc26aa00",
+      "range": {
+        "startLine": 213,
+        "startChar": 10,
+        "endLine": 213,
+        "endChar": 17
+      },
+      "revId": "45f304a473732932248e83c3befd8204a30edec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b64417de_1bd985fc",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10406a51_78adbeff",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T00:27:12Z",
+      "side": 1,
+      "message": "These should be true because of stride vs padding maybe, we got no more data rather than a UB overflow.",
+      "parentUuid": "b64417de_1bd985fc",
+      "revId": "45f304a473732932248e83c3befd8204a30edec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cbf7ce6_61d35930",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-07-24T00:16:48Z",
       "side": 1,
       "message": "Can this be a local variable that the ForwardRow() caller pass into ForwardRow()?",
+      "revId": "45f304a473732932248e83c3befd8204a30edec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e952f153_ec500f89",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T00:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cbf7ce6_61d35930",
       "revId": "45f304a473732932248e83c3befd8204a30edec0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
