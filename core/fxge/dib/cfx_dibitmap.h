@@ -13,6 +13,7 @@
 #include <optional>
 
 #include "core/fxcrt/compiler_specific.h"
+#include "core/fxcrt/fx_memory.h"
 #include "core/fxcrt/fx_memory_wrappers.h"
 #include "core/fxcrt/maybe_owned.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -23,6 +24,24 @@
 
 class CFX_DIBitmap final : public CFX_DIBBase {
  public:
+  // Forces the next Create() call on this thread that would allocate its own
+  // buffer to fail. Create() calls with an external buffer do not trigger the
+  // failure. Only one instance may exist at a time on a given thread. The
+  // instance must be used and destroyed on the thread where it was created.
+  class ScopedFailNextCreateForTesting {
+   public:
+    FX_STACK_ALLOCATED();
+
+    ScopedFailNextCreateForTesting();
+    ScopedFailNextCreateForTesting(const ScopedFailNextCreateForTesting&) =
+        delete;
+    ScopedFailNextCreateForTesting& operator=(
+        const ScopedFailNextCreateForTesting&) = delete;
+    ~ScopedFailNextCreateForTesting();
+
+    bool WasTriggered() const;
+  };
+
   struct PitchAndSize {
     uint32_t pitch;
     uint32_t size;
