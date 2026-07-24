@@ -13,6 +13,7 @@
 #include <memory>
 #include <utility>
 
+#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
 #include "core/fxcrt/data_vector.h"
@@ -66,14 +67,21 @@ class ProgressiveDecoder final :
     FXCodec_Cmyk = 0x120
   };
 
-  ProgressiveDecoder();
+  // Creates a decoder for the image data in `stream`. `image_type_hint` is used
+  // for efficiency if known, but a decoder matching the stream's image format
+  // will always be returned.
+  static std::unique_ptr<ProgressiveDecoder> Create(
+      RetainPtr<IFX_SeekableReadStream> stream,
+      FXCODEC_IMAGE_TYPE image_type_hint = FXCODEC_IMAGE_UNKNOWN);
+
   ~ProgressiveDecoder();
 
-  FXCODEC_STATUS LoadImageInfo(RetainPtr<IFX_SeekableReadStream> pFile,
-                               FXCODEC_IMAGE_TYPE imageType,
-                               CFX_DIBAttribute* pAttribute,
-                               bool bSkipImageTypeCheck);
+  ProgressiveDecoder(const ProgressiveDecoder&) = delete;
+  ProgressiveDecoder& operator=(const ProgressiveDecoder&) = delete;
 
+  CFX_DIBAttribute attribute() const { return attribute_; }
+
+  FXCODEC_IMAGE_TYPE image_type() const { return image_type_; }
   int32_t GetWidth() const { return src_width_; }
   int32_t GetHeight() const { return src_height_; }
 
@@ -110,6 +118,8 @@ class ProgressiveDecoder final :
 #endif  // PDF_ENABLE_XFA_BMP
 
  private:
+  ProgressiveDecoder();
+
   using WeightTable = CStretchEngine::WeightTable;
 
   enum class TransformMethod : uint8_t {
@@ -230,6 +240,7 @@ class ProgressiveDecoder final :
 #ifdef PDF_ENABLE_XFA_BMP
   bool bmp_is_top_bottom_ = false;
 #endif  // PDF_ENABLE_XFA_BMP
+  CFX_DIBAttribute attribute_;
 };
 
 }  // namespace fxcodec

@@ -124,11 +124,13 @@ RetainPtr<CFX_DIBitmap> XFA_LoadImageFromBuffer(
     FXCODEC_IMAGE_TYPE type,
     int32_t& iImageXDpi,
     int32_t& iImageYDpi) {
-  auto pProgressiveDecoder = std::make_unique<ProgressiveDecoder>();
+  auto pProgressiveDecoder =
+      ProgressiveDecoder::Create(std::move(pImageFileRead), type);
+  if (!pProgressiveDecoder) {
+    return nullptr;
+  }
 
-  CFX_DIBAttribute dibAttr;
-  pProgressiveDecoder->LoadImageInfo(std::move(pImageFileRead), type, &dibAttr,
-                                     false);
+  CFX_DIBAttribute dibAttr = pProgressiveDecoder->attribute();
   switch (dibAttr.dpi_unit_) {
     case CFX_DIBAttribute::kResUnitCentimeter:
       dibAttr.x_dpi_ = static_cast<int32_t>(dibAttr.x_dpi_ * 2.54f);
@@ -143,8 +145,8 @@ RetainPtr<CFX_DIBitmap> XFA_LoadImageFromBuffer(
     default:
       break;
   }
-  iImageXDpi = dibAttr.x_dpi_ > 1 ? dibAttr.x_dpi_ : (96);
-  iImageYDpi = dibAttr.y_dpi_ > 1 ? dibAttr.y_dpi_ : (96);
+  iImageXDpi = dibAttr.x_dpi_ > 1 ? dibAttr.x_dpi_ : 96;
+  iImageYDpi = dibAttr.y_dpi_ > 1 ? dibAttr.y_dpi_ : 96;
   if (pProgressiveDecoder->GetWidth() <= 0 ||
       pProgressiveDecoder->GetHeight() <= 0) {
     return nullptr;

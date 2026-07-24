@@ -12,6 +12,7 @@
 
 #include "build/build_config.h"
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/jpeg/jpeg_progressive_decoder.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/check.h"
@@ -24,6 +25,7 @@
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
+#include "core/fxcrt/ptr_util.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxge/dib/cfx_cmyk_to_srgb.h"
@@ -793,56 +795,38 @@ bool ProgressiveDecoder::ReadMoreData(size_t unconsumed_bytes,
   return true;
 }
 
-FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
-    RetainPtr<IFX_SeekableReadStream> pFile,
-    FXCODEC_IMAGE_TYPE imageType,
-    CFX_DIBAttribute* pAttribute,
-    bool bSkipImageTypeCheck) {
-  DCHECK(pAttribute);
+// static
+std::unique_ptr<ProgressiveDecoder> ProgressiveDecoder::Create(
+    RetainPtr<IFX_SeekableReadStream> stream,
+    FXCODEC_IMAGE_TYPE image_type_hint) {
+  if (!stream) {
+    return nullptr;
+  }
 
-  switch (status_) {
-    case FXCODEC_STATUS::kFrameReady:
-    case FXCODEC_STATUS::kFrameToBeContinued:
-    case FXCODEC_STATUS::kDecodeReady:
-    case FXCODEC_STATUS::kDecodeToBeContinued:
-      return FXCODEC_STATUS::kError;
-    case FXCODEC_STATUS::kError:
-    case FXCODEC_STATUS::kDecodeFinished:
-      break;
-  }
-  file_ = std::move(pFile);
-  if (!file_) {
-    status_ = FXCODEC_STATUS::kError;
-    return status_;
-  }
-  offset_ = 0;
-  src_width_ = 0;
-  src_height_ = 0;
-  src_components_count_ = 0;
-  src_bits_per_component_ = 0;
-  if (imageType != FXCODEC_IMAGE_UNKNOWN &&
-      DetectImageType(imageType, pAttribute)) {
-    image_type_ = imageType;
-    status_ = FXCODEC_STATUS::kFrameReady;
-    return status_;
-  }
-  // If we got here then the image data does not match the requested decoder.
-  // If we're skipping the type check then bail out at this point and return
-  // the failed status.
-  if (bSkipImageTypeCheck) {
-    return status_;
+  auto decoder = pdfium::WrapUnique(new ProgressiveDecoder());
+  decoder->file_ = std::move(stream);
+  decoder->offset_ = 0;
+
+  CFX_DIBAttribute attribute;
+  if (image_type_hint != FXCODEC_IMAGE_UNKNOWN &&
+      decoder->DetectImageType(image_type_hint, &attribute)) {
+    decoder->image_type_ = image_type_hint;
+    decoder->status_ = FXCODEC_STATUS::kFrameReady;
+    decoder->attribute_ = attribute;
+    return decoder;
   }
 
   for (int type = FXCODEC_IMAGE_UNKNOWN + 1; type < FXCODEC_IMAGE_MAX; type++) {
-    if (DetectImageType(static_cast<FXCODEC_IMAGE_TYPE>(type), pAttribute)) {
-      image_type_ = static_cast<FXCODEC_IMAGE_TYPE>(type);
-      status_ = FXCODEC_STATUS::kFrameReady;
-      return status_;
+    auto current_type = static_cast<FXCODEC_IMAGE_TYPE>(type);
+    if (decoder->DetectImageType(current_type, &attribute)) {
+      decoder->image_type_ = current_type;
+      decoder->status_ = FXCODEC_STATUS::kFrameReady;
+      decoder->attribute_ = attribute;
+      return decoder;
     }
   }
-  status_ = FXCODEC_STATUS::kError;
-  file_ = nullptr;
-  return status_;
+
+  return nullptr;
 }
 
 void ProgressiveDecoder::SetTransMethod() {
