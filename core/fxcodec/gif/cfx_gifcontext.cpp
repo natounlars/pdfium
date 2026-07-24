@@ -16,10 +16,13 @@
 #include <utility>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/progressive_decoder.h"
 #include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
+#include "core/fxcrt/fx_stream.h"
 #include "core/fxcrt/to_underlying.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 namespace fxcodec {
 
@@ -42,7 +45,7 @@ std::optional<GifSignature> GifSignatureFromByte(uint8_t signature) {
 
 }  // namespace
 
-CFX_GifContext::CFX_GifContext(GifDecoder::Delegate* delegate)
+CFX_GifContext::CFX_GifContext(ProgressiveDecoder* delegate)
     : delegate_(delegate) {}
 
 CFX_GifContext::~CFX_GifContext() = default;
@@ -338,13 +341,91 @@ void CFX_GifContext::SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory) {
   input_buffer_ = std::move(codec_memory);
 }
 
-uint32_t CFX_GifContext::GetAvailInput() const {
+FX_FILESIZE CFX_GifContext::GetAvailInput() const {
   if (!input_buffer_) {
     return 0;
   }
 
-  return pdfium::checked_cast<uint32_t>(input_buffer_->GetSize() -
-                                        input_buffer_->GetPosition());
+  return pdfium::checked_cast<FX_FILESIZE>(input_buffer_->GetSize() -
+                                           input_buffer_->GetPosition());
+}
+
+bool CFX_GifContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
+  SetInputBuffer(std::move(codec_memory));
+  return true;
+}
+
+FXCODEC_STATUS CFX_GifContext::ReadHeader(CFX_DIBAttribute* pAttribute) {
+  Input(delegate_->codec_memory_);
+  delegate_->src_components_count_ = 1;
+  GifDecoder::Status read_result = ReadHeader();
+  while (read_result == GifDecoder::Status::kUnfinished) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+    if (!delegate_->GifReadMoreData(&error_status)) {
+      return error_status;
+    }
+    read_result = ReadHeader();
+  }
+  if (read_result == GifDecoder::Status::kSuccess) {
+    delegate_->src_width_ = width_;
+    delegate_->src_height_ = height_;
+    delegate_->gif_palette_ = global_palette_;
+    delegate_->gif_bg_index_ = bc_index_;
+    delegate_->src_bits_per_component_ = 8;
+    return FXCODEC_STATUS::kFrameReady;
+  }
+  return FXCODEC_STATUS::kError;
+}
+
+FXCODEC_STATUS CFX_GifContext::StartDecode() {
+  delegate_->src_format_ = ProgressiveDecoder::FXCodec_8bppRgb;
+  delegate_->SetTransMethod();
+  delegate_->decode_buf_.resize(delegate_->GetScanlineSize());
+  FXDIB_ResampleOptions options;
+  options.bInterpolateBilinear = true;
+  delegate_->weight_horz_.CalculateWeights(
+      delegate_->src_width_, 0, delegate_->src_width_, delegate_->src_width_, 0,
+      delegate_->src_width_, options);
+  delegate_->frame_cur_ = 0;
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS CFX_GifContext::ContinueDecode() {
+  GifDecoder::Status read_res = LoadFrame(delegate_->frame_cur_);
+  while (read_res == GifDecoder::Status::kUnfinished) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->GifReadMoreData(&error_status)) {
+      delegate_->device_bitmap_ = nullptr;
+      delegate_->file_ = nullptr;
+      return error_status;
+    }
+    read_res = LoadFrame(delegate_->frame_cur_);
+  }
+  if (read_res == GifDecoder::Status::kSuccess) {
+    delegate_->device_bitmap_ = nullptr;
+    delegate_->file_ = nullptr;
+    return FXCODEC_STATUS::kDecodeFinished;
+  }
+  delegate_->device_bitmap_ = nullptr;
+  delegate_->file_ = nullptr;
+  return FXCODEC_STATUS::kError;
+}
+
+std::pair<FXCODEC_STATUS, size_t> CFX_GifContext::GetFrames() {
+  while (true) {
+    GifDecoder::Status read_result = GetFrame();
+    while (read_result == GifDecoder::Status::kUnfinished) {
+      FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+      if (!delegate_->GifReadMoreData(&error_status)) {
+        return {error_status, 0};
+      }
+      read_result = GetFrame();
+    }
+    if (read_result == GifDecoder::Status::kSuccess) {
+      return {FXCODEC_STATUS::kDecodeReady, GetFrameNum()};
+    }
+    return {FXCODEC_STATUS::kError, 0};
+  }
 }
 
 bool CFX_GifContext::ReadAllOrNone(pdfium::span<uint8_t> dest) {

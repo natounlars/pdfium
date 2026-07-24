@@ -9,26 +9,20 @@
 
 #include <memory>
 
-#include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcrt/retain_ptr.h"
-
 #ifndef PDF_ENABLE_XFA_PNG
 #error "PNG must be enabled"
 #endif
 
 namespace fxcodec {
 
-class PngDecoderDelegate;
+class ProgressiveDecoder;
 class ProgressiveDecoderContext;
 
 // PNG decoder that uses the `libpng` library to decode pixels.
 class LibpngPngDecoder {
  public:
   static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
-      PngDecoderDelegate* pDelegate);
-
-  static bool ContinueDecode(ProgressiveDecoderContext* context,
-                             RetainPtr<CFX_CodecMemory> codec_memory);
+      ProgressiveDecoder* pDelegate);
 
   LibpngPngDecoder() = delete;
   LibpngPngDecoder(const LibpngPngDecoder&) = delete;
