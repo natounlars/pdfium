@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27e2717_517f4b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T04:27:26Z",
+      "side": 1,
+      "message": "Hey guys, created a CL to add some implementation of a few APIs for PieceInfo dictionaries, while there would be more APIs in the future, decided to just add a smaller basic set for now. Thanks!",
+      "revId": "6130a1d424c74165d294cb05bd45838dfa67189a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
