@@ -15,13 +15,18 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
 #include "core/fxcodec/fx_codec.h"
+#include "core/fxcodec/progressive_decoder.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
+#include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/fx_stream.h"
 #include "core/fxcrt/span.h"
+#include "core/fxcrt/span_util.h"
+#include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxge/calculate_pitch.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
@@ -59,28 +64,125 @@ void ClampBmpHeaderOffset(pdfium::span<uint8_t, kMinHeaderBytes> header,
   }
 }
 
+}  // namespace
+
 class SkiaBmpContext final : public ProgressiveDecoderContext {
  public:
-  explicit SkiaBmpContext(BmpDecoderDelegate* delegate) : delegate_(delegate) {}
+  explicit SkiaBmpContext(ProgressiveDecoder* delegate) : delegate_(delegate) {}
   ~SkiaBmpContext() override = default;
 
-  void SetCodecMemory(RetainPtr<CFX_CodecMemory> codec_memory) {
-    codec_memory_ = std::move(codec_memory);
-  }
-
-  FX_FILESIZE GetAvailInput() const {
+  FX_FILESIZE GetAvailInput() const override {
     if (!codec_memory_) {
       return 0;
     }
     return codec_memory_->GetSize();
   }
 
-  SkiaBmpDecoder::Status ReadHeader(int32_t* width,
-                                    int32_t* height,
-                                    bool* tb_flag,
-                                    int32_t* components,
-                                    pdfium::span<const FX_ARGB>* palette,
-                                    CFX_DIBAttribute* pAttribute) {
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override {
+    codec_memory_ = std::move(codec_memory);
+    return true;
+  }
+
+  FXCODEC_STATUS ReadHeader(CFX_DIBAttribute* pAttribute) override {
+    Input(delegate_->codec_memory_);
+    int32_t width = 0;
+    int32_t height = 0;
+    bool tb_flag = false;
+    int32_t components = 0;
+    pdfium::span<const FX_ARGB> palette;
+    SkiaBmpDecoder::Status read_result = ReadHeaderInternal(
+        &width, &height, &tb_flag, &components, &palette, pAttribute);
+    while (read_result == SkiaBmpDecoder::Status::kContinue) {
+      FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+      if (!delegate_->BmpReadMoreData(this, &error_status)) {
+        return error_status;
+      }
+      read_result = ReadHeaderInternal(&width, &height, &tb_flag, &components,
+                                       &palette, pAttribute);
+    }
+    if (read_result != SkiaBmpDecoder::Status::kSuccess) {
+      return FXCODEC_STATUS::kError;
+    }
+    delegate_->src_width_ = width;
+    delegate_->src_height_ = height;
+    delegate_->bmp_is_top_bottom_ = tb_flag;
+    delegate_->src_components_count_ = components;
+    FXDIB_Format format = FXDIB_Format::kInvalid;
+    switch (delegate_->src_components_count_) {
+      case 1:
+        delegate_->src_format_ = ProgressiveDecoder::FXCodec_8bppRgb;
+        format = FXDIB_Format::k8bppRgb;
+        break;
+      case 3:
+        delegate_->src_format_ = ProgressiveDecoder::FXCodec_Rgb;
+        format = FXDIB_Format::kBgr;
+        break;
+      case 4:
+        delegate_->src_format_ = ProgressiveDecoder::FXCodec_Rgb32;
+        format = FXDIB_Format::kBgrx;
+        break;
+      default:
+        return FXCODEC_STATUS::kError;
+    }
+    static constexpr uint32_t kNoPitch = 0;
+    std::optional<CFX_DIBitmap::PitchAndSize> needed_data =
+        CFX_DIBitmap::CalculatePitchAndSize(
+            delegate_->src_width_, delegate_->src_height_, format, kNoPitch);
+    if (!needed_data.has_value()) {
+      return FXCODEC_STATUS::kError;
+    }
+    uint32_t available_data = pdfium::checked_cast<uint32_t>(
+        delegate_->file_->GetSize() - delegate_->offset_ + GetAvailInput());
+    if (needed_data.value().size / delegate_->src_components_count_ >
+        available_data) {
+      return FXCODEC_STATUS::kError;
+    }
+    delegate_->src_bits_per_component_ = 8;
+    if (!palette.empty()) {
+      delegate_->src_palette_.resize(palette.size());
+      fxcrt::Copy(palette, delegate_->src_palette_);
+    } else {
+      delegate_->src_palette_.clear();
+    }
+    return FXCODEC_STATUS::kFrameReady;
+  }
+
+  FXCODEC_STATUS StartDecode() override {
+    delegate_->SetTransMethod();
+    delegate_->decode_buf_.resize(delegate_->GetScanlineSize());
+    FXDIB_ResampleOptions options;
+    options.bInterpolateBilinear = true;
+    delegate_->weight_horz_.CalculateWeights(
+        delegate_->src_width_, 0, delegate_->src_width_, delegate_->src_width_,
+        0, delegate_->src_width_, options);
+    return FXCODEC_STATUS::kDecodeToBeContinued;
+  }
+
+  FXCODEC_STATUS ContinueDecode() override {
+    SkiaBmpDecoder::Status read_res = DecodeImage();
+    while (read_res == SkiaBmpDecoder::Status::kContinue) {
+      FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+      if (!delegate_->BmpReadMoreData(this, &error_status)) {
+        delegate_->device_bitmap_ = nullptr;
+        delegate_->file_ = nullptr;
+        return error_status;
+      }
+      read_res = DecodeImage();
+    }
+    delegate_->device_bitmap_ = nullptr;
+    delegate_->file_ = nullptr;
+    return read_res == SkiaBmpDecoder::Status::kSuccess
+               ? FXCODEC_STATUS::kDecodeFinished
+               : FXCODEC_STATUS::kError;
+  }
+
+  SkiaBmpDecoder::Status ReadHeaderInternal(
+      int32_t* width,
+      int32_t* height,
+      bool* tb_flag,
+      int32_t* components,
+      pdfium::span<const FX_ARGB>* palette,
+      CFX_DIBAttribute* pAttribute) {
     if (header_read_) {
       SkImageInfo info = decoder_->getInfo();
       *width = info.width();
@@ -364,7 +466,7 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
     delegate_->BmpReadScanline(dest_row, row_buffer);
   }
 
-  UnownedPtr<BmpDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoder> const delegate_;
   std::unique_ptr<SkCodec> decoder_;
   RetainPtr<CFX_CodecMemory> codec_memory_;
   std::vector<uint8_t> decoded_image_buf_;
@@ -379,47 +481,10 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
   bool decode_started_ = false;
 };
 
-}  // namespace
-
 // static
 std::unique_ptr<ProgressiveDecoderContext> SkiaBmpDecoder::StartDecode(
-    BmpDecoderDelegate* pDelegate) {
+    ProgressiveDecoder* pDelegate) {
   return std::make_unique<SkiaBmpContext>(pDelegate);
-}
-
-// static
-SkiaBmpDecoder::Status SkiaBmpDecoder::ReadHeader(
-    ProgressiveDecoderContext* context,
-    int32_t* width,
-    int32_t* height,
-    bool* tb_flag,
-    int32_t* components,
-    pdfium::span<const FX_ARGB>* palette,
-    CFX_DIBAttribute* pAttribute) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->ReadHeader(width, height, tb_flag, components, palette,
-                         pAttribute);
-}
-
-// static
-SkiaBmpDecoder::Status SkiaBmpDecoder::DecodeImage(
-    ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->DecodeImage();
-}
-
-// static
-FX_FILESIZE SkiaBmpDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->GetAvailInput();
-}
-
-// static
-bool SkiaBmpDecoder::Input(ProgressiveDecoderContext* context,
-                           RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  ctx->SetCodecMemory(std::move(codec_memory));
-  return true;
 }
 
 }  // namespace fxcodec
