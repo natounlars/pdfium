@@ -16,6 +16,103 @@
       "message": "Thanks for the reviews. Patch set 9 addresses all comments by replacing the progressive-specific factory injection with a format-filtered, scoped CFX_DIBitmap::Create() failure hook.\n\nThe Skia and AGG builds, targeted unit tests, progressive embedder test, and presubmit checks all pass. Please take another look.",
       "revId": "131c60e5bb08fd90f8fad2840773d650c1181d5d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd131c5_142de791",
+        "filename": "core/fxge/dib/cfx_dibitmap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T20:15:01Z",
+      "side": 1,
+      "message": "Not needed / no need to try to atomic operations.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "131c60e5bb08fd90f8fad2840773d650c1181d5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2109c9d9_f88d538d",
+        "filename": "core/fxge/dib/cfx_dibitmap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T20:15:01Z",
+      "side": 1,
+      "message": "Add a comment to mention this is for fault injection in tests.",
+      "revId": "131c60e5bb08fd90f8fad2840773d650c1181d5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b626bcd_c2acf346",
+        "filename": "core/fxge/dib/cfx_dibitmap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T20:15:01Z",
+      "side": 1,
+      "message": "PDFium is not expected to be thread safe.",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "131c60e5bb08fd90f8fad2840773d650c1181d5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72943779_4cee3020",
+        "filename": "fpdfsdk/fpdf_progressive_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T20:15:01Z",
+      "side": 1,
+      "message": "`using FPDFProgressiveEmbedderTest \u003d EmbedderTest;`",
+      "revId": "131c60e5bb08fd90f8fad2840773d650c1181d5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b103df94_c949a796",
+        "filename": "fpdfsdk/fpdf_progressive_embeddertest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T20:15:01Z",
+      "side": 1,
+      "message": "Maybe the entire test case should only be defined when PDF_USE_SKIA is defined?",
+      "revId": "131c60e5bb08fd90f8fad2840773d650c1181d5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
