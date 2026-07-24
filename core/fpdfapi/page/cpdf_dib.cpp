@@ -96,6 +96,27 @@ bool AreColorIndicesOutOfBounds(pdfium::span<const uint8_t> indices,
   return false;
 }
 
+// Returns true if all components of the pixel at `col` fall within the color
+// key mask range (i.e. the pixel is masked/transparent).
+// Returns false if any component falls outside the range (i.e. the pixel is
+// opaque).
+bool IsPixelInBounds(pdfium::span<const uint8_t> src_span,
+                     size_t col,
+                     uint32_t bpc,
+                     uint32_t components,
+                     pdfium::span<const DIB_COMP_DATA> comp_data) {
+  uint64_t bit_pos = static_cast<uint64_t>(col) * bpc * components;
+  for (uint32_t i = 0; i < components; i++) {
+    int val = static_cast<int>(GetBits8(src_span, bit_pos, bpc));
+    if (val < comp_data[i].color_key_min_ ||
+        val > comp_data[i].color_key_max_) {
+      return false;
+    }
+    bit_pos += bpc;
+  }
+  return true;
+}
+
 CJPX_Decoder::ColorSpaceOption ColorSpaceOptionFromColorSpace(
     CPDF_ColorSpace* pCS) {
   if (!pCS) {
@@ -1224,7 +1245,15 @@ pdfium::span<const uint8_t> CPDF_DIB::GetScanline(int line) const {
             AreColorIndicesOutOfBounds(pixel, comp_data_) ? 0xFF : 0;
       }
     } else {
-      std::ranges::fill(mask_buf_, 0xFF);
+      // General fallback path for color key masking of formats not handled by
+      // optimized paths above (e.g. 16-bit grayscale).
+      pdfium::span<uint8_t> mask_span(mask_buf_);
+      for (size_t col = 0; col < width; col++) {
+        mask_span[col * 4 + 3] =
+            IsPixelInBounds(src_line, col, bpc_, components_, comp_data_)
+                ? 0
+                : 0xFF;
+      }
     }
   }
   if (color_space_) {
