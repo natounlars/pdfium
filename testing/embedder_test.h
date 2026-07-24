@@ -12,6 +12,8 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 #include "build/build_config.h"
@@ -157,8 +159,17 @@ class EmbedderTest : public ::testing::Test,
   void TearDown() override;
 
   Delegate* GetDelegate() { return delegate_; }
-  void SetDelegate(Delegate* delegate) {
-    delegate_ = delegate ? delegate : default_delegate_.get();
+
+  // Creates and installs a delegate owned by this fixture. The delegate stays
+  // alive until TearDown() closes the document and restores the default
+  // delegate. This method may only be called once per fixture.
+  template <typename T, typename... Args>
+  T& SetOwnedDelegate(Args&&... args) {
+    static_assert(std::is_base_of_v<Delegate, T>);
+    auto delegate = std::make_unique<T>(std::forward<Args>(args)...);
+    T& result = *delegate;
+    SetOwnedDelegateInternal(std::move(delegate));
+    return result;
   }
 
   void SetFormFillInfoVersion(int form_fill_info_version) {
@@ -421,7 +432,11 @@ class EmbedderTest : public ::testing::Test,
   ScopedFPDFBitmap VerifySavedRenderingCommon(FPDF_PAGE page);
   ScopedFPDFBitmap VerifySavedDocumentCommon();
 
+  void SetOwnedDelegateInternal(std::unique_ptr<Delegate> delegate);
+
+  // Keep `delegate_` after both possible pointees so it is destroyed first.
   std::unique_ptr<Delegate> default_delegate_;
+  std::unique_ptr<Delegate> owned_delegate_;
   Delegate* delegate_;
 
 #ifdef PDF_ENABLE_XFA

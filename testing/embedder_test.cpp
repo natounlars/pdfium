@@ -577,9 +577,22 @@ void EmbedderTest::TearDown() {
   // possible. This can fail when an DCHECK test fails in a test case.
   EXPECT_EQ(0U, page_map_.size());
   EXPECT_EQ(0U, saved_page_map_.size());
+
+  // Document teardown can invoke delegate callbacks, so keep the current
+  // delegate installed until CloseDocument() completes. Stop borrowing the
+  // owned delegate before destroying it.
   if (document()) {
     CloseDocument();
   }
+  delegate_ = default_delegate_.get();
+  owned_delegate_.reset();
+}
+
+void EmbedderTest::SetOwnedDelegateInternal(
+    std::unique_ptr<Delegate> delegate) {
+  CHECK(!owned_delegate_);
+  owned_delegate_ = std::move(delegate);
+  delegate_ = owned_delegate_.get();
 }
 
 void EmbedderTest::CreateEmptyDocument() {
