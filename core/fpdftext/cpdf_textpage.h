@@ -22,6 +22,7 @@
 #include "core/fxcrt/widetext_buffer.h"
 
 class CPDF_FormObject;
+class CPDF_ImageObject;
 class CPDF_Page;
 class CPDF_TextObject;
 
@@ -139,10 +140,13 @@ class CPDF_TextPage {
 
   void Init();
   bool IsHyphen(wchar_t current_char) const;
+  WideString GetActualText(const CPDF_PageObject* page_obj) const;
   void ProcessObject();
   void ProcessFormObject(CPDF_FormObject* form_obj,
                          const CFX_Matrix& form_matrix);
   void ProcessTextObject(const TransformedTextObject& obj);
+  void ProcessImageObject(CPDF_ImageObject* image_obj,
+                          const CFX_Matrix& form_matrix);
   void ProcessTextObject(CPDF_TextObject* text_obj,
                          const CFX_Matrix& form_matrix,
                          const CPDF_PageObjectHolder* obj_list,

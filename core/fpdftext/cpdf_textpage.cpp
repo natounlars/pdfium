@@ -18,6 +18,7 @@
 #include "core/fpdfapi/font/cpdf_font.h"
 #include "core/fpdfapi/page/cpdf_form.h"
 #include "core/fpdfapi/page/cpdf_formobject.h"
+#include "core/fpdfapi/page/cpdf_imageobject.h"
 #include "core/fpdfapi/page/cpdf_page.h"
 #include "core/fpdfapi/page/cpdf_pageobject.h"
 #include "core/fpdfapi/page/cpdf_textobject.h"
@@ -31,6 +32,7 @@
 #include "core/fxcrt/fx_bidi.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/fx_unicode.h"
+#include "core/fxcrt/fx_string.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
@@ -757,6 +759,13 @@ void CPDF_TextPage::ProcessObject() {
       ProcessTextObject(page_obj->AsText(), CFX_Matrix(), page_, it);
     } else if (page_obj->IsForm()) {
       ProcessFormObject(page_obj->AsForm(), CFX_Matrix());
+    } else if (page_obj->IsImage()) {
+      for (const auto& obj : text_objects_) {
+        ProcessTextObject(obj);
+      }
+      text_objects_.clear();
+      CloseTempLine();
+      ProcessImageObject(page_obj->AsImage(), CFX_Matrix());
     }
   }
   for (const auto& obj : text_objects_) {
@@ -781,6 +790,13 @@ void CPDF_TextPage::ProcessFormObject(CPDF_FormObject* form_obj,
       ProcessTextObject(page_obj->AsText(), actual_form_matrix, holder, it);
     } else if (page_obj->IsForm()) {
       ProcessFormObject(page_obj->AsForm(), actual_form_matrix);
+    } else if (page_obj->IsImage()) {
+      for (const auto& obj : text_objects_) {
+        ProcessTextObject(obj);
+      }
+      text_objects_.clear();
+      CloseTempLine();
+      ProcessImageObject(page_obj->AsImage(), actual_form_matrix);
     }
   }
 }
@@ -1455,7 +1471,8 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
       }
     }
     if (add_unicode) {
-      for (wchar_t c : unicode) {
+      std::u16string utf16 = FX_UTF16Encode(unicode.AsStringView());
+      for (char16_t c : utf16) {
         charinfo.set_unicode(c);
         temp_text_buf_.AppendChar(c ? c : 0xfffe);
         temp_char_list_.push_back(charinfo);
@@ -1582,4 +1599,58 @@ std::optional<CPDF_TextPage::CharInfo> CPDF_TextPage::GenerateCharInfo(
   return CharInfo(CharType::kGenerated, CPDF_Font::kInvalidCharCode, unicode,
                   origin, CFX_FloatRect(origin.x, origin.y, origin.x, origin.y),
                   form_matrix, /*text_object=*/nullptr);
+}
+
+WideString CPDF_TextPage::GetActualText(const CPDF_PageObject* page_obj) const {
+  const CPDF_ContentMarks* marks = page_obj->GetContentMarks();
+  const size_t content_marks_count = marks->CountItems();
+  if (content_marks_count == 0) {
+    return WideString();
+  }
+  WideString actual_text;
+  for (size_t n = 0; n < content_marks_count; ++n) {
+    const CPDF_ContentMarkItem* item = marks->GetItem(n);
+    RetainPtr<const CPDF_Dictionary> dict = item->GetParam();
+    if (dict) {
+      actual_text = dict->GetUnicodeTextFor("ActualText");
+    }
+  }
+  return actual_text;
+}
+
+void CPDF_TextPage::ProcessImageObject(CPDF_ImageObject* image_obj,
+                                      const CFX_Matrix& form_matrix) {
+  WideString actual_text = GetActualText(image_obj);
+  if (actual_text.IsEmpty()) {
+    return;
+  }
+
+  CFX_FloatRect rect = image_obj->GetRect();
+  rect = form_matrix.TransformRect(rect);
+
+  CFX_Matrix matrix = image_obj->matrix() * form_matrix;
+  CFX_PointF pos = matrix.Transform(CFX_PointF(0, 0));
+
+  std::u16string utf16 = FX_UTF16Encode(actual_text.AsStringView());
+  float step = rect.Width() / utf16.length();
+
+  for (size_t k = 0; k < utf16.length(); ++k) {
+    char16_t wc = utf16[k];
+    if (wc <= 0x80 && !isprint(wc)) {
+      wc = 0x20;
+    }
+    if (wc == 0xFFFD || wc == 0xFFFE || wc == 0xFFFF) {
+      continue;
+    }
+
+    CFX_FloatRect char_box = rect;
+    char_box.left = rect.left + k * step;
+    char_box.right = rect.left + (k + 1) * step;
+
+    temp_text_buf_.AppendChar(wc);
+    temp_char_list_.push_back(
+        CharInfo(CharType::kPiece, CPDF_Font::kInvalidCharCode, wc,
+                 pos, char_box, matrix, nullptr));
+  }
+  CloseTempLine();
 }
