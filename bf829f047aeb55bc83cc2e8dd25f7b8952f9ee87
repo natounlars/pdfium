@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cff4ad_1247e8d0",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T17:27:23Z",
+      "side": 1,
+      "message": "I realize this is for testing but if the line isn\u0027t from this iterator you can set cur_pos_ out of bounds. I\u0027m not totally sure what the right check is here though. Possibly mirroring some of the checks in NextLine()?\n\nHonestly though SetAt() is public and doesn\u0027t do any checks too so I\u0027m not sure maybe this is fine as an unsafe internal method. Just want to have you take another look to be sure.",
+      "revId": "bf829f047aeb55bc83cc2e8dd25f7b8952f9ee87",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952514ca_a1d48c3c",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-24T17:27:23Z",
+      "side": 1,
+      "message": "This return value should probably be checked. I\u0027m not sure what the intended result is here if you\u0027re at the end of the line and this returns false. Maybe it\u0027s already correct and just makes is_rtl false.",
+      "revId": "bf829f047aeb55bc83cc2e8dd25f7b8952f9ee87",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
