@@ -110,6 +110,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cea68c9c_a2087888",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-24T15:50:21Z",
+      "side": 1,
+      "message": "The if statement on line 764 (or 765) checks for it, the whole codepath for matte array in this case is just... not hit if color_space_ doesn\u0027t exist.\n\nReason for this was that: color_space_ is needed to convert the matte array into RGB.\n\nIf colorspace doesn\u0027t exist it hits the below codepath:\n```\nif (!has_matte) {\n  output.blue \u003d blue * alpha / 255;\n  output.green \u003d green * alpha / 255;\n  output.red \u003d red * alpha / 255;\n  continue;\n}\n```\n\nAnd hence the rendering differs. Still though very confused on why color_space_ won\u0027t exist at this point.\n\nDo we assume the matte array as RGB (The function seems to suggest so and in which case we can remove this).\n\nOr if we\u0027d like to investigate this further maybe we can just track the color_space_ variable and when it changes and look at why it isn\u0027t set here.",
+      "parentUuid": "ee334ec1_1ad639a9",
+      "revId": "af1ee7bc2700a67144d3542eddcfa632827ec98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59db6ad5_c3c60739",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 19
