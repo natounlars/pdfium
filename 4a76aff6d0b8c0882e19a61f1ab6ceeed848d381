@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f70fde4_3ed8d951",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T23:35:33Z",
+      "side": 1,
+      "message": "Risk of integer overflow?",
+      "revId": "4a76aff6d0b8c0882e19a61f1ab6ceeed848d381",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9cec3a_558bc671",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T23:35:33Z",
+      "side": 1,
+      "message": "Does `comp_data` always have `components` elements? Just do a range-based for-loop?",
+      "revId": "4a76aff6d0b8c0882e19a61f1ab6ceeed848d381",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf20b890_53aeb9b5",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T23:35:33Z",
+      "side": 1,
+      "message": "Maybe `color_key_min_` and `color_key_max_` can become unsigned?",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "4a76aff6d0b8c0882e19a61f1ab6ceeed848d381",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917245c5_26b72c1d",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T23:35:33Z",
+      "side": 1,
+      "message": "reinterpret_cast() and then set the alpha channel?\n\nMaybe `mask_buf_` can eventually just be BGRA to start with.",
+      "revId": "4a76aff6d0b8c0882e19a61f1ab6ceeed848d381",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53520217_1e51078b",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-24T23:35:33Z",
+      "side": 1,
+      "message": "The code above all use IsColorIndexOutOfBounds() or AreColorIndicesOutOfBounds(). So should IsPixelInColorKeyRange() similarly flip its logic?",
+      "range": {
+        "startLine": 1257,
+        "startChar": 12,
+        "endLine": 1257,
+        "endChar": 34
+      },
+      "revId": "4a76aff6d0b8c0882e19a61f1ab6ceeed848d381",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
