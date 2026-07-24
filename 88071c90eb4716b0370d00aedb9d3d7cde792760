@@ -16,6 +16,24 @@
       "message": "Cabn split into 2 simpler ForwardRowFoo methods and let the caller decide which to call. Then it\u0027s easier to see the connection with the row_buffer logic in the caller.",
       "revId": "88071c90eb4716b0370d00aedb9d3d7cde792760",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f171e8_0846d74d",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 42
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-24T16:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981ade5a_ac25e46d",
+      "revId": "88071c90eb4716b0370d00aedb9d3d7cde792760",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
