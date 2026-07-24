@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef1d51c_78aa058f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4440675
+      },
+      "writtenOn": "2026-07-24T05:54:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d31c251_170730b7",
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3da1328c_b1c92a73",
@@ -69,6 +87,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbce6df6_6f4b8ac9",
+        "filename": "fpdfsdk/fpdf_progressive.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4440675
+      },
+      "writtenOn": "2026-07-24T05:54:09Z",
+      "side": 1,
+      "message": "Agreed. I removed the C-style callback and the progressive-specific factory API entirely. The test now uses the general CFX_DIBitmap::ScopedFailNextCreateForTesting helper, so a factory interface is no longer needed here.",
+      "parentUuid": "3da1328c_b1c92a73",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e51faa5_a23fd3de",
@@ -86,6 +128,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af4bb8a_506bbcde",
+        "filename": "fpdfsdk/fpdf_progressive.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4440675
+      },
+      "writtenOn": "2026-07-24T05:54:09Z",
+      "side": 1,
+      "message": "Done. I replaced the progressive-specific device factory with a scoped, thread-local, one-shot CFX_DIBitmap::Create() failure hook. The hook only consumes a matching FXDIB_Format, so unrelated bitmap allocations do not affect the test.\n\nThe progressive embedder test targets Skia\u0027s kBgraPremul backing-bitmap allocation. Unit tests cover matching and non-matching formats, external buffers, scope cleanup, and nested scopes.",
+      "parentUuid": "7e51faa5_a23fd3de",
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc0565f_d9254008",
@@ -99,6 +159,24 @@
       "writtenOn": "2026-07-17T00:21:18Z",
       "side": 1,
       "message": "Maybe just ASSERT_FALSE(...) since ASSERT_EQ() isn\u0027t going to give a better diagnosis on failure?",
+      "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9d66cd_5217d27c",
+        "filename": "fpdfsdk/fpdf_progressive_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4440675
+      },
+      "writtenOn": "2026-07-24T05:54:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fc0565f_d9254008",
       "revId": "a28505463ea858cf3930f62253b88360ca6acafe",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

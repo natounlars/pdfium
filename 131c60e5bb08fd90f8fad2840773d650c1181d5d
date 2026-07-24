@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361cde3c_d486db2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4440675
+      },
+      "writtenOn": "2026-07-24T05:54:09Z",
+      "side": 1,
+      "message": "Thanks for the reviews. Patch set 9 addresses all comments by replacing the progressive-specific factory injection with a format-filtered, scoped CFX_DIBitmap::Create() failure hook.\n\nThe Skia and AGG builds, targeted unit tests, progressive embedder test, and presubmit checks all pass. Please take another look.",
+      "revId": "131c60e5bb08fd90f8fad2840773d650c1181d5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
