@@ -12,6 +12,7 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
+#include "core/fxcodec/progressive_decoder.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -51,10 +52,45 @@ struct TIFFOpenOptionsDeleter {
 
 }  // namespace
 
+namespace fxcodec {
+
 class CTiffContext final : public ProgressiveDecoderContext {
  public:
-  CTiffContext() = default;
+  explicit CTiffContext(ProgressiveDecoder* delegate) : delegate_(delegate) {}
   ~CTiffContext() override = default;
+
+  FX_FILESIZE GetAvailInput() const override { return 0; }
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override { return false; }
+
+  FXCODEC_STATUS ReadHeader(CFX_DIBAttribute* pAttribute) override {
+    int32_t width = 0;
+    int32_t height = 0;
+    int32_t comps = 0;
+    int32_t bpc = 0;
+    if (!LoadFrameInfo(0, &width, &height, &comps, &bpc, pAttribute)) {
+      return FXCODEC_STATUS::kError;
+    }
+    delegate_->src_width_ = width;
+    delegate_->src_height_ = height;
+    delegate_->src_components_count_ = 4;
+    return FXCODEC_STATUS::kFrameReady;
+  }
+
+  FXCODEC_STATUS StartDecode() override {
+    if (delegate_->device_bitmap_->GetFormat() != FXDIB_Format::kBgra) {
+      return FXCODEC_STATUS::kError;
+    }
+    return FXCODEC_STATUS::kDecodeToBeContinued;
+  }
+
+  FXCODEC_STATUS ContinueDecode() override {
+    bool result = Decode(delegate_->device_bitmap_);
+    delegate_->device_bitmap_ = nullptr;
+    delegate_->file_ = nullptr;
+    return result ? FXCODEC_STATUS::kDecodeFinished : FXCODEC_STATUS::kError;
+  }
+
+  UnownedPtr<ProgressiveDecoder> const delegate_;
 
   bool InitDecoder(const RetainPtr<IFX_SeekableReadStream>& file_ptr);
   bool LoadFrameInfo(int32_t frame,
@@ -298,38 +334,16 @@ bool CTiffContext::Decode(RetainPtr<CFX_DIBitmap> bitmap) {
   return true;
 }
 
-namespace fxcodec {
-
 // static
 std::unique_ptr<ProgressiveDecoderContext> TiffDecoder::CreateDecoder(
+    ProgressiveDecoder* delegate,
     const RetainPtr<IFX_SeekableReadStream>& file_ptr) {
-  auto pDecoder = std::make_unique<CTiffContext>();
+  auto pDecoder = std::make_unique<CTiffContext>(delegate);
   if (!pDecoder->InitDecoder(file_ptr)) {
     return nullptr;
   }
 
   return pDecoder;
-}
-
-// static
-bool TiffDecoder::LoadFrameInfo(ProgressiveDecoderContext* context,
-                                int32_t frame,
-                                int32_t* width,
-                                int32_t* height,
-                                int32_t* comps,
-                                int32_t* bpc,
-                                CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
-
-  auto* ctx = static_cast<CTiffContext*>(context);
-  return ctx->LoadFrameInfo(frame, width, height, comps, bpc, pAttribute);
-}
-
-// static
-bool TiffDecoder::Decode(ProgressiveDecoderContext* context,
-                         RetainPtr<CFX_DIBitmap> bitmap) {
-  auto* ctx = static_cast<CTiffContext*>(context);
-  return ctx->Decode(std::move(bitmap));
 }
 
 }  // namespace fxcodec

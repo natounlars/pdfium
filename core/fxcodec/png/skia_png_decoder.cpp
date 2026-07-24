@@ -9,11 +9,13 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
 #include "core/fxcodec/png/png_decoder_delegate.h"
+#include "core/fxcodec/progressive_decoder.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/fx_stream.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -40,75 +42,67 @@ sk_sp<SkColorSpace> GetTargetColorSpace(double gamma) {
 
 class SkiaPngContext final : public ProgressiveDecoderContext {
  public:
-  // Caller needs to guarantee that `delegate` lives longer than
-  // `SkiaPngContext`.
-  explicit SkiaPngContext(PngDecoderDelegate* delegate) : delegate_(delegate) {}
+  explicit SkiaPngContext(ProgressiveDecoder* delegate) : delegate_(delegate) {}
   ~SkiaPngContext() override = default;
 
-  // Starts or resumes decoding `codec_memory`.
-  //
-  // Returns `false` upon failure.  Returns `true` when either 1) the whole
-  // image has been successfully decoded or 2) the image has been partially
-  // decoded but decoding should be continued/retried when more input data
-  // is available.
-  //
-  // Communicates image metadata (once read/available) via
-  // `PngDecoderDelegate::PngReadHeader`.  Writes decoded BGRA pixels to the
-  // buffer provided via `PngDecoderDelegate::PngAskImageBuf`.
-  bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
+  FX_FILESIZE GetAvailInput() const override { return 0; }
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override { return false; }
+
+  FXCODEC_STATUS ReadHeader(CFX_DIBAttribute* pAttribute) override;
+  FXCODEC_STATUS StartDecode() override;
+  FXCODEC_STATUS ContinueDecode() override;
+  bool ContinueDecodeInternal(RetainPtr<CFX_CodecMemory> codec_memory);
 
  private:
   enum class State {
-    // `decoder_` is null.
-    //
-    // This is the initial state.
     kNoDecoder,
-
-    // `decoder_` is not null and `delegate_->PngReadHeader` succeeded
-    // and provided `target_gamma_`.
-    //
-    // `startIncrementalDecode` didn't run, or returned `kIncompleteInput`.
     kGotDecoder,
-
-    // `decoder_` is not null, got `target_gamma_`, and `startIncrementalDecode`
-    // has already suceeded.
-    //
-    // `incrementalDecode` didn't run yet, or returned `kIncompleteInput`.
     kStartedDecode,
-
-    // `decoder_` is null.  All pixels have been decoded to
-    // `delegate_->PngAskImageBuf`.
-    //
-    // This is a terminal state.
     kFinishedDecoding,
-
-    // `decoder_` is null.  A non-recoverable (i.e. non-`kIncompleteInput`-kind)
-    // error has been encountered.
-    //
-    // This is a terminal state.
     kError,
   };
   State state_ = State::kNoDecoder;
 
-  UnownedPtr<PngDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoder> const delegate_;
   std::unique_ptr<SkCodec> decoder_;
   double target_gamma_ = 0.0;
-
-  // `CFX_CodecMemory` received in `ContinueDecode` may get wrapped in
-  // `CodecMemorySkStream` and become transitively owned by `decoder_`.  This
-  // class retains `codec_memory_` to `CHECK` that all calls to `ContinueDecode`
-  // use the same `CFX_CodecMemory` - this helps to ensure that `decoder_` and
-  // `CodecMemorySkStream` won't accidentally use stale input data if a future,
-  // hypothetical refactoring of `ProgressiveDecoder` changes how it manages
-  // `CFX_CodecMemory`.
   RetainPtr<CFX_CodecMemory> codec_memory_;
 };
-
-bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   // `ProgressiveDecoder` guarantees that all calls to `ContinueDecode` use the
   // same `codec_memory`.  Therefore `SkiaPngContext` expects that
   // `codec_memory` passed to `CodecMemorySkStream` below remains the right one
   // to use going forward.
+FXCODEC_STATUS SkiaPngContext::ReadHeader(CFX_DIBAttribute* pAttribute) {
+  if (ContinueDecodeInternal(delegate_->codec_memory_)) {
+    while (!delegate_->got_png_metadata_ && delegate_->PngReadMoreData()) {
+    }
+  }
+  return delegate_->got_png_metadata_ ? FXCODEC_STATUS::kFrameReady
+                                      : FXCODEC_STATUS::kError;
+}
+
+FXCODEC_STATUS SkiaPngContext::StartDecode() {
+  CHECK_EQ(delegate_->device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  CHECK_EQ(delegate_->src_format_, ProgressiveDecoder::FXCodec_Argb);
+  delegate_->codec_memory_->Seek(delegate_->codec_memory_->GetSize());
+  delegate_->offset_ = 0;
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS SkiaPngContext::ContinueDecode() {
+  while (delegate_->status_ == FXCODEC_STATUS::kDecodeToBeContinued) {
+    if (!delegate_->PngReadMoreData()) {
+      delegate_->status_ = FXCODEC_STATUS::kError;
+      break;
+    }
+  }
+  delegate_->device_bitmap_ = nullptr;
+  delegate_->file_ = nullptr;
+  return delegate_->status_;
+}
+
+bool SkiaPngContext::ContinueDecodeInternal(
+    RetainPtr<CFX_CodecMemory> codec_memory) {
   if (!codec_memory_) {
     codec_memory_ = codec_memory;
   }
@@ -204,15 +198,8 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
 
 // static
 std::unique_ptr<ProgressiveDecoderContext> SkiaPngDecoder::StartDecode(
-    PngDecoderDelegate* delegate) {
+    ProgressiveDecoder* delegate) {
   return std::make_unique<SkiaPngContext>(delegate);
-}
-
-// static
-bool SkiaPngDecoder::ContinueDecode(ProgressiveDecoderContext* context,
-                                    RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<SkiaPngContext*>(context);
-  return ctx->ContinueDecode(std::move(codec_memory));
 }
 
 }  // namespace fxcodec

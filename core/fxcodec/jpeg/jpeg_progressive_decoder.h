@@ -7,41 +7,23 @@
 #ifndef CORE_FXCODEC_JPEG_JPEG_PROGRESSIVE_DECODER_H_
 #define CORE_FXCODEC_JPEG_JPEG_PROGRESSIVE_DECODER_H_
 
-#include <stdint.h>
-
 #include <memory>
-
-#include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcrt/fx_types.h"
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
+class ProgressiveDecoder;
 class ProgressiveDecoderContext;
 
 class JpegProgressiveDecoder {
  public:
-  static std::unique_ptr<ProgressiveDecoderContext> Start();
+  static std::unique_ptr<ProgressiveDecoderContext> Start(
+      ProgressiveDecoder* delegate);
 
   // Result codes for ReadHeader()/ReadScanline():
   static constexpr int kFatal = -1;
   static constexpr int kOk = 0;
   static constexpr int kError = 1;
   static constexpr int kNeedsMoreInput = 2;
-
-  static int ReadHeader(ProgressiveDecoderContext* context,
-                        int* width,
-                        int* height,
-                        int* nComps,
-                        CFX_DIBAttribute* pAttribute);
-
-  static bool StartScanline(ProgressiveDecoderContext* context);
-  static int ReadScanline(ProgressiveDecoderContext* context,
-                          uint8_t* dest_buf);
-
-  static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
-  static bool Input(ProgressiveDecoderContext* context,
-                    RetainPtr<CFX_CodecMemory> codec_memory);
 
   // Only `static` methods.
   JpegProgressiveDecoder() = delete;
