@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e28736f_5aeb9325",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-24T21:58:54Z",
+      "side": 1,
+      "message": "ah yes, sorry",
+      "parentUuid": "3269f992_fa33ef19",
+      "range": {
+        "startLine": 1429,
+        "startChar": 0,
+        "endLine": 1430,
+        "endChar": 31
+      },
+      "revId": "bafe3e286792b7552ab77c2fff1c4505d8edb48f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee6439f6_e1d81ef0",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-24T21:22:07Z",
       "side": 1,
       "message": "You should check the return values of all of the pdfium API calls",
+      "revId": "bafe3e286792b7552ab77c2fff1c4505d8edb48f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8865a6_4dab8497",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-24T21:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee6439f6_e1d81ef0",
       "revId": "bafe3e286792b7552ab77c2fff1c4505d8edb48f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
