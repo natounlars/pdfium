@@ -124,27 +124,32 @@ RetainPtr<CFX_DIBitmap> XFA_LoadImageFromBuffer(
     FXCODEC_IMAGE_TYPE type,
     int32_t& iImageXDpi,
     int32_t& iImageYDpi) {
-  auto pProgressiveDecoder = std::make_unique<ProgressiveDecoder>();
-
-  CFX_DIBAttribute dibAttr;
-  pProgressiveDecoder->LoadImageInfo(std::move(pImageFileRead), type, &dibAttr,
-                                     false);
-  switch (dibAttr.dpi_unit_) {
-    case CFX_DIBAttribute::kResUnitCentimeter:
-      dibAttr.x_dpi_ = static_cast<int32_t>(dibAttr.x_dpi_ * 2.54f);
-      dibAttr.y_dpi_ = static_cast<int32_t>(dibAttr.y_dpi_ * 2.54f);
-      break;
-    case CFX_DIBAttribute::kResUnitMeter:
-      dibAttr.x_dpi_ =
-          static_cast<int32_t>(dibAttr.x_dpi_ / (float)100 * 2.54f);
-      dibAttr.y_dpi_ =
-          static_cast<int32_t>(dibAttr.y_dpi_ / (float)100 * 2.54f);
-      break;
-    default:
-      break;
+  auto pProgressiveDecoder =
+      ProgressiveDecoder::Create(std::move(pImageFileRead), type);
+  if (!pProgressiveDecoder) {
+    return nullptr;
   }
-  iImageXDpi = dibAttr.x_dpi_ > 1 ? dibAttr.x_dpi_ : (96);
-  iImageYDpi = dibAttr.y_dpi_ > 1 ? dibAttr.y_dpi_ : (96);
+
+  std::unique_ptr<CFX_DIBAttribute> dibAttr =
+      pProgressiveDecoder->MakeAttribute();
+  if (dibAttr) {
+    switch (dibAttr->dpi_unit_) {
+      case CFX_DIBAttribute::kResUnitCentimeter:
+        dibAttr->x_dpi_ = static_cast<int32_t>(dibAttr->x_dpi_ * 2.54f);
+        dibAttr->y_dpi_ = static_cast<int32_t>(dibAttr->y_dpi_ * 2.54f);
+        break;
+      case CFX_DIBAttribute::kResUnitMeter:
+        dibAttr->x_dpi_ =
+            static_cast<int32_t>(dibAttr->x_dpi_ / (float)100 * 2.54f);
+        dibAttr->y_dpi_ =
+            static_cast<int32_t>(dibAttr->y_dpi_ / (float)100 * 2.54f);
+        break;
+      default:
+        break;
+    }
+    iImageXDpi = dibAttr->x_dpi_ > 1 ? dibAttr->x_dpi_ : (96);
+    iImageYDpi = dibAttr->y_dpi_ > 1 ? dibAttr->y_dpi_ : (96);
+  }
   if (pProgressiveDecoder->GetWidth() <= 0 ||
       pProgressiveDecoder->GetHeight() <= 0) {
     return nullptr;

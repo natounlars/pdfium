@@ -28,14 +28,11 @@ class XFACodecFuzzer {
   UNSAFE_BUFFER_USAGE static int Fuzz(const uint8_t* data,
                                       size_t size,
                                       FXCODEC_IMAGE_TYPE type) {
-    auto decoder = std::make_unique<ProgressiveDecoder>();
     // SAFETY: required from caller, enforced by UNSAFE_BUFFER_USAGE.
     auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(
         UNSAFE_BUFFERS(pdfium::span(data, size)));
-    CFX_DIBAttribute attr;
-    FXCODEC_STATUS status =
-        decoder->LoadImageInfo(std::move(source), type, &attr, true);
-    if (status != FXCODEC_STATUS::kFrameReady) {
+    auto decoder = ProgressiveDecoder::Create(std::move(source), type);
+    if (!decoder) {
       return 0;
     }
 

@@ -66,14 +66,20 @@ class ProgressiveDecoder final :
     FXCodec_Cmyk = 0x120
   };
 
-  ProgressiveDecoder();
+  static std::unique_ptr<ProgressiveDecoder> Create(
+      RetainPtr<IFX_SeekableReadStream> pFile,
+      FXCODEC_IMAGE_TYPE imageType = FXCODEC_IMAGE_UNKNOWN);
+
   ~ProgressiveDecoder();
 
-  FXCODEC_STATUS LoadImageInfo(RetainPtr<IFX_SeekableReadStream> pFile,
-                               FXCODEC_IMAGE_TYPE imageType,
-                               CFX_DIBAttribute* pAttribute,
-                               bool bSkipImageTypeCheck);
+  ProgressiveDecoder(const ProgressiveDecoder&) = delete;
+  ProgressiveDecoder& operator=(const ProgressiveDecoder&) = delete;
 
+#ifdef PDF_ENABLE_XFA
+  std::unique_ptr<CFX_DIBAttribute> MakeAttribute() const;
+#endif
+
+  FXCODEC_IMAGE_TYPE image_type() const { return image_type_; }
   int32_t GetWidth() const { return src_width_; }
   int32_t GetHeight() const { return src_height_; }
 
@@ -110,6 +116,8 @@ class ProgressiveDecoder final :
 #endif  // PDF_ENABLE_XFA_BMP
 
  private:
+  ProgressiveDecoder();
+
   using WeightTable = CStretchEngine::WeightTable;
 
   enum class TransformMethod : uint8_t {
@@ -230,6 +238,9 @@ class ProgressiveDecoder final :
 #ifdef PDF_ENABLE_XFA_BMP
   bool bmp_is_top_bottom_ = false;
 #endif  // PDF_ENABLE_XFA_BMP
+  int32_t x_dpi_ = -1;
+  int32_t y_dpi_ = -1;
+  uint16_t dpi_unit_ = 0;
 };
 
 }  // namespace fxcodec
