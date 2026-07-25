@@ -100,6 +100,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3963a5e1_be7adbd2",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-25T00:42:10Z",
+      "side": 1,
+      "message": "do we need to be setting alpha to 255 here?",
+      "range": {
+        "startLine": 1280,
+        "startChar": 4,
+        "endLine": 1280,
+        "endChar": 13
+      },
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2e7829_eab59c77",
         "filename": "core/fpdfapi/page/cpdf_dib.cpp",
         "patchSetId": 9
