@@ -24,6 +24,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ae4155_cf5a3e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-25T00:31:23Z",
+      "side": 1,
+      "message": "Like Lei said, reinterpret_span and Zip() would be wins here.",
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "910a8da6_6f206755",
@@ -37,6 +54,29 @@
       "writtenOn": "2026-07-24T23:23:15Z",
       "side": 1,
       "message": "Probably wouldn\u0027t hurt to use checked_cast().",
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92613b0b_aff37206",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-25T00:31:23Z",
+      "side": 1,
+      "message": "see fxcrt::Zip() to avoid calling first on dest, and alleviate bounds checking concerns.",
+      "range": {
+        "startLine": 1177,
+        "startChar": 5,
+        "endLine": 1179,
+        "endChar": 7
+      },
       "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
