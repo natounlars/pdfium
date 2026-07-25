@@ -30,6 +30,15 @@
 
 namespace {
 
+struct FailNextAllocationState {
+  bool is_active = false;
+  bool was_triggered = false;
+  FXDIB_Format expected_format = FXDIB_Format::kInvalid;
+};
+
+// Used to inject `CFX_DIBitmap::Create()` failures in tests.
+FailNextAllocationState g_fail_next_allocation_state;
+
 size_t GetAllocSizeOrZero(uint32_t size) {
   FX_SAFE_SIZE_T safe_buffer_size = size;
   safe_buffer_size += 4;
@@ -39,6 +48,26 @@ size_t GetAllocSizeOrZero(uint32_t size) {
 }  // namespace
 
 CFX_DIBitmap::CFX_DIBitmap() = default;
+
+CFX_DIBitmap::ScopedFailNextCreateForTesting::ScopedFailNextCreateForTesting(
+    FXDIB_Format expected_format) {
+  CHECK(!g_fail_next_allocation_state.is_active);
+  CHECK_NE(expected_format, FXDIB_Format::kInvalid);
+  g_fail_next_allocation_state.is_active = true;
+  g_fail_next_allocation_state.was_triggered = false;
+  g_fail_next_allocation_state.expected_format = expected_format;
+}
+
+CFX_DIBitmap::ScopedFailNextCreateForTesting::
+    ~ScopedFailNextCreateForTesting() {
+  CHECK(g_fail_next_allocation_state.is_active);
+  g_fail_next_allocation_state = {};
+}
+
+bool CFX_DIBitmap::ScopedFailNextCreateForTesting::WasTriggered() const {
+  CHECK(g_fail_next_allocation_state.is_active);
+  return g_fail_next_allocation_state.was_triggered;
+}
 
 bool CFX_DIBitmap::Create(int width, int height, FXDIB_Format format) {
   return Create(width, height, format, nullptr, 0);
@@ -66,6 +95,12 @@ bool CFX_DIBitmap::Create(int width,
   } else {
     const size_t buffer_size = GetAllocSizeOrZero(pitch_size.value().size);
     if (buffer_size == 0) {
+      return false;
+    }
+
+    if (g_fail_next_allocation_state.is_active &&
+        format == g_fail_next_allocation_state.expected_format &&
+        !std::exchange(g_fail_next_allocation_state.was_triggered, true)) {
       return false;
     }
 

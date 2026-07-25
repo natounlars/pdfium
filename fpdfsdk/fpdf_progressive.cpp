@@ -67,7 +67,6 @@ FPDF_RenderPageBitmapWithColorScheme_Start(FPDF_BITMAP bitmap,
 
   auto owned_context = std::make_unique<CPDF_PageRenderContext>();
   CPDF_PageRenderContext* context = owned_context.get();
-  pPage->SetRenderContext(std::move(owned_context));
   context->return_premultiplied_ = pBitmap->IsPremultiplied();
 
 #if defined(PDF_USE_SKIA)
@@ -104,6 +103,8 @@ FPDF_RenderPageBitmapWithColorScheme_Start(FPDF_BITMAP bitmap,
 
     return FPDF_RENDER_FAILED;
   }
+
+  pPage->SetRenderContext(std::move(owned_context));
 
   int status = ToFPDFStatus(context->renderer_->GetStatus());
   if (status == FPDF_RENDER_TOBECONTINUED) {

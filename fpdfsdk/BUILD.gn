@@ -140,6 +140,7 @@ pdfium_embeddertest_source_set("embeddertests") {
     "fpdf_formfill_embeddertest.cpp",
     "fpdf_javascript_embeddertest.cpp",
     "fpdf_ppo_embeddertest.cpp",
+    "fpdf_progressive_embeddertest.cpp",
     "fpdf_save_embeddertest.cpp",
     "fpdf_searchex_embeddertest.cpp",
     "fpdf_signature_embeddertest.cpp",
