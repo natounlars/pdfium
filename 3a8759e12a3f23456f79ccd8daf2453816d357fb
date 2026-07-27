@@ -33,6 +33,41 @@
       "message": "andyphan@ triaged the bug and has more context here.",
       "revId": "3a8759e12a3f23456f79ccd8daf2453816d357fb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402ee1d8_8bf5232a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T18:28:14Z",
+      "side": 1,
+      "message": "```\n// Experimental API.\n// Set the annotation rectangle defining the location of the annotation. If the\n// annotation\u0027s appearance stream is defined and this annotation is of a type\n// without quadpoints, then update the bounding box too if the new rectangle\n// defines a bigger one.\n//\n//   annot  - handle to an annotation.\n//   rect   - the annotation rectangle to be set.\n//\n// Returns true if successful.\nFPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFAnnot_SetRect(FPDF_ANNOTATION annot,\n                                                      const FS_RECTF* rect);\n```\n\nThis comment in public/fpdf_annot.h needs to be updated.",
+      "revId": "3a8759e12a3f23456f79ccd8daf2453816d357fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58621c2e_e5a4e4ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T18:28:14Z",
+      "side": 1,
+      "message": "I will review.",
+      "parentUuid": "434399ba_12d1b0b7",
+      "revId": "3a8759e12a3f23456f79ccd8daf2453816d357fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
