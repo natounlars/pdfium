@@ -48,13 +48,6 @@ class GifDecoder {
       int* bg_index);
   static std::pair<ProgressiveDecoderContext::Status, size_t> LoadFrameInfo(
       ProgressiveDecoderContext* context);
-  static ProgressiveDecoderContext::Status LoadFrame(
-      ProgressiveDecoderContext* context,
-      size_t frame_num);
-  static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
-  static bool Input(ProgressiveDecoderContext* context,
-                    RetainPtr<CFX_CodecMemory> codec_memory);
-
   // Only `static` methods.
   GifDecoder() = delete;
   GifDecoder(const GifDecoder&) = delete;

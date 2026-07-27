@@ -274,7 +274,7 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
     CFX_DIBAttribute* pAttribute) {
   std::unique_ptr<ProgressiveDecoderContext> pBmcontext =
       BmpDecoder::StartDecode(this);
-  BmpDecoder::Input(pBmcontext.get(), codec_memory_);
+  pBmcontext->Input(codec_memory_);
 
   pdfium::span<const FX_ARGB> palette;
   ProgressiveDecoderContext::Status read_result = BmpDecoder::ReadHeader(
@@ -326,7 +326,7 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
   }
 
   uint32_t available_data = pdfium::checked_cast<uint32_t>(
-      file_->GetSize() - offset_ + BmpDecoder::GetAvailInput(pBmcontext.get()));
+      file_->GetSize() - offset_ + pBmcontext->GetAvailInput());
   if (needed_data.value().size / src_components_count_ > available_data) {
     status_ = FXCODEC_STATUS::kError;
     return false;
@@ -414,7 +414,7 @@ bool ProgressiveDecoder::GifReadMoreData(FXCODEC_STATUS* err_status) {
 
 bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
   active_context_ = GifDecoder::StartDecode(this);
-  GifDecoder::Input(active_context_.get(), codec_memory_);
+  active_context_->Input(codec_memory_);
   src_components_count_ = 1;
   ProgressiveDecoderContext::Status readResult =
       GifDecoder::ReadHeader(active_context_.get(), &src_width_, &src_height_,
@@ -500,7 +500,7 @@ bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
     status_ = FXCODEC_STATUS::kError;
     return false;
   }
-  JpegProgressiveDecoder::Input(active_context_.get(), codec_memory_);
+  active_context_->Input(codec_memory_);
 
   while (1) {
     int read_result = JpegProgressiveDecoder::ReadHeader(

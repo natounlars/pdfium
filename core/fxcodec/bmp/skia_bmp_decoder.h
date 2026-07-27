@@ -42,12 +42,6 @@ class SkiaBmpDecoder {
       int32_t* components,
       pdfium::span<const FX_ARGB>* palette,
       CFX_DIBAttribute* attribute);
-  static ProgressiveDecoderContext::Status DecodeImage(
-      ProgressiveDecoderContext* context);
-  static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
-  static bool Input(ProgressiveDecoderContext* context,
-                    RetainPtr<CFX_CodecMemory> codec_memory);
-
   SkiaBmpDecoder() = delete;
   SkiaBmpDecoder(const SkiaBmpDecoder&) = delete;
   SkiaBmpDecoder& operator=(const SkiaBmpDecoder&) = delete;

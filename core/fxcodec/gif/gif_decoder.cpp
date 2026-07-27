@@ -49,24 +49,4 @@ std::pair<ProgressiveDecoderContext::Status, size_t> GifDecoder::LoadFrameInfo(
   return {ProgressiveDecoderContext::Status::kSuccess, ctx->GetFrameNum()};
 }
 
-// static
-ProgressiveDecoderContext::Status GifDecoder::LoadFrame(
-    ProgressiveDecoderContext* context,
-    size_t frame_num) {
-  return static_cast<CFX_GifContext*>(context)->LoadFrame(frame_num);
-}
-
-// static
-FX_FILESIZE GifDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  return static_cast<CFX_GifContext*>(context)->GetAvailInput();
-}
-
-// static
-bool GifDecoder::Input(ProgressiveDecoderContext* context,
-                       RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<CFX_GifContext*>(context);
-  ctx->SetInputBuffer(std::move(codec_memory));
-  return true;
-}
-
 }  // namespace fxcodec

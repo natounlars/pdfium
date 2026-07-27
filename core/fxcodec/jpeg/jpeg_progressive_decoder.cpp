@@ -138,16 +138,4 @@ int JpegProgressiveDecoder::ReadScanline(ProgressiveDecoderContext* context,
   return nlines == 1 ? kOk : kError;
 }
 
-// static
-FX_FILESIZE JpegProgressiveDecoder::GetAvailInput(
-    ProgressiveDecoderContext* context) {
-  return context->GetAvailInput();
-}
-
-// static
-bool JpegProgressiveDecoder::Input(ProgressiveDecoderContext* context,
-                                   RetainPtr<CFX_CodecMemory> codec_memory) {
-  return context->Input(std::move(codec_memory));
-}
-
 }  // namespace fxcodec
