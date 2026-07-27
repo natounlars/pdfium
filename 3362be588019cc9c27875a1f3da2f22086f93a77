@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb43a615_12f16b56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-27T16:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64dc7a1a_28339f86",
+      "revId": "3362be588019cc9c27875a1f3da2f22086f93a77",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c5c49c_27233ded",
@@ -58,6 +76,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0c9391_122bf40c",
+        "filename": "fpdfsdk/fpdf_view.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-27T16:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c5c49c_27233ded",
+      "range": {
+        "startLine": 1557,
+        "startChar": 0,
+        "endLine": 1557,
+        "endChar": 41
+      },
+      "revId": "3362be588019cc9c27875a1f3da2f22086f93a77",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39ddba62_beb8fb5a",
@@ -71,6 +113,24 @@
       "writtenOn": "2026-07-25T01:14:31Z",
       "side": 1,
       "message": "Put above the XFA APIs.",
+      "revId": "3362be588019cc9c27875a1f3da2f22086f93a77",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac7e152_efde9c1e",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-27T16:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39ddba62_beb8fb5a",
       "revId": "3362be588019cc9c27875a1f3da2f22086f93a77",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
