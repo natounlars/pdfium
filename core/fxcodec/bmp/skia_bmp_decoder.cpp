@@ -409,25 +409,4 @@ ProgressiveDecoderContext::Status SkiaBmpDecoder::ReadHeader(
                          pAttribute);
 }
 
-// static
-ProgressiveDecoderContext::Status SkiaBmpDecoder::DecodeImage(
-    ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->DecodeImage();
-}
-
-// static
-FX_FILESIZE SkiaBmpDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->GetAvailInput();
-}
-
-// static
-bool SkiaBmpDecoder::Input(ProgressiveDecoderContext* context,
-                           RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<SkiaBmpContext*>(context);
-  ctx->SetCodecMemory(std::move(codec_memory));
-  return true;
-}
-
 }  // namespace fxcodec

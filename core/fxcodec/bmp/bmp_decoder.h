@@ -30,8 +30,6 @@ class CFX_DIBAttribute;
 
 class BmpDecoder {
  public:
-  static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
-      BmpDecoderDelegate* pDelegate);
   static ProgressiveDecoderContext::Status ReadHeader(
       ProgressiveDecoderContext* context,
       int32_t* width,
@@ -40,12 +38,6 @@ class BmpDecoder {
       int32_t* components,
       pdfium::span<const FX_ARGB>* palette,
       CFX_DIBAttribute* pAttribute);
-  static ProgressiveDecoderContext::Status DecodeImage(
-      ProgressiveDecoderContext* context);
-  static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
-  static bool Input(ProgressiveDecoderContext* context,
-                    RetainPtr<CFX_CodecMemory> codec_memory);
-
   // Only `static` methods.
   BmpDecoder() = delete;
   BmpDecoder(const BmpDecoder&) = delete;

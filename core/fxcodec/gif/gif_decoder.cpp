@@ -13,12 +13,6 @@
 namespace fxcodec {
 
 // static
-std::unique_ptr<ProgressiveDecoderContext> GifDecoder::StartDecode(
-    Delegate* pDelegate) {
-  return std::make_unique<CFX_GifContext>(pDelegate);
-}
-
-// static
 ProgressiveDecoderContext::Status GifDecoder::ReadHeader(
     ProgressiveDecoderContext* context,
     int* width,
@@ -47,26 +41,6 @@ std::pair<ProgressiveDecoderContext::Status, size_t> GifDecoder::LoadFrameInfo(
     return {ret, 0};
   }
   return {ProgressiveDecoderContext::Status::kSuccess, ctx->GetFrameNum()};
-}
-
-// static
-ProgressiveDecoderContext::Status GifDecoder::LoadFrame(
-    ProgressiveDecoderContext* context,
-    size_t frame_num) {
-  return static_cast<CFX_GifContext*>(context)->LoadFrame(frame_num);
-}
-
-// static
-FX_FILESIZE GifDecoder::GetAvailInput(ProgressiveDecoderContext* context) {
-  return static_cast<CFX_GifContext*>(context)->GetAvailInput();
-}
-
-// static
-bool GifDecoder::Input(ProgressiveDecoderContext* context,
-                       RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<CFX_GifContext*>(context);
-  ctx->SetInputBuffer(std::move(codec_memory));
-  return true;
 }
 
 }  // namespace fxcodec

@@ -35,10 +35,12 @@
 #include "core/fxcodec/bmp/skia_bmp_decoder.h"
 #else
 #include "core/fxcodec/bmp/bmp_decoder.h"
+#include "core/fxcodec/bmp/cfx_bmpcontext.h"
 #endif
 #endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
+#include "core/fxcodec/gif/cfx_gifcontext.h"
 #include "core/fxcodec/gif/gif_decoder.h"
 #endif  // PDF_ENABLE_XFA_GIF
 
@@ -64,6 +66,33 @@ namespace fxcodec {
 namespace {
 
 constexpr size_t kBlockSize = 4096;
+
+std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
+    FXCODEC_IMAGE_TYPE type,
+    ProgressiveDecoder* delegate) {
+  switch (type) {
+#ifdef PDF_ENABLE_XFA_BMP
+    case FXCODEC_IMAGE_BMP:
+#if defined(PDF_ENABLE_RUST_BMP)
+      return SkiaBmpDecoder::StartDecode(delegate);
+#else
+      return std::make_unique<CFX_BmpContext>(delegate);
+#endif
+#endif  // PDF_ENABLE_XFA_BMP
+#ifdef PDF_ENABLE_XFA_GIF
+    case FXCODEC_IMAGE_GIF:
+      return std::make_unique<CFX_GifContext>(delegate);
+#endif  // PDF_ENABLE_XFA_GIF
+    case FXCODEC_IMAGE_JPG:
+      return JpegProgressiveDecoder::Start();
+#ifdef PDF_ENABLE_XFA_PNG
+    case FXCODEC_IMAGE_PNG:
+      return PngDecoder::StartDecode(delegate);
+#endif  // PDF_ENABLE_XFA_PNG
+    default:
+      return nullptr;
+  }
+}
 
 #ifdef PDF_ENABLE_XFA_PNG
 #if BUILDFLAG(IS_APPLE)
@@ -273,8 +302,8 @@ void ProgressiveDecoder::BmpReadScanline(uint32_t row_num,
 bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
     CFX_DIBAttribute* pAttribute) {
   std::unique_ptr<ProgressiveDecoderContext> pBmcontext =
-      BmpDecoder::StartDecode(this);
-  BmpDecoder::Input(pBmcontext.get(), codec_memory_);
+      CreateDecoderContext(FXCODEC_IMAGE_BMP, this);
+  pBmcontext->Input(codec_memory_);
 
   pdfium::span<const FX_ARGB> palette;
   ProgressiveDecoderContext::Status read_result = BmpDecoder::ReadHeader(
@@ -326,7 +355,7 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
   }
 
   uint32_t available_data = pdfium::checked_cast<uint32_t>(
-      file_->GetSize() - offset_ + BmpDecoder::GetAvailInput(pBmcontext.get()));
+      file_->GetSize() - offset_ + pBmcontext->GetAvailInput());
   if (needed_data.value().size / src_components_count_ > available_data) {
     status_ = FXCODEC_STATUS::kError;
     return false;
@@ -413,8 +442,8 @@ bool ProgressiveDecoder::GifReadMoreData(FXCODEC_STATUS* err_status) {
 }
 
 bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
-  active_context_ = GifDecoder::StartDecode(this);
-  GifDecoder::Input(active_context_.get(), codec_memory_);
+  active_context_ = CreateDecoderContext(FXCODEC_IMAGE_GIF, this);
+  active_context_->Input(codec_memory_);
   src_components_count_ = 1;
   ProgressiveDecoderContext::Status readResult =
       GifDecoder::ReadHeader(active_context_.get(), &src_width_, &src_height_,
@@ -495,12 +524,12 @@ bool ProgressiveDecoder::JpegReadMoreData(FXCODEC_STATUS* err_status) {
 
 bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
     CFX_DIBAttribute* pAttribute) {
-  active_context_ = JpegProgressiveDecoder::Start();
+  active_context_ = CreateDecoderContext(FXCODEC_IMAGE_JPG, this);
   if (!active_context_) {
     status_ = FXCODEC_STATUS::kError;
     return false;
   }
-  JpegProgressiveDecoder::Input(active_context_.get(), codec_memory_);
+  active_context_->Input(codec_memory_);
 
   while (1) {
     int read_result = JpegProgressiveDecoder::ReadHeader(
@@ -605,7 +634,7 @@ bool ProgressiveDecoder::PngReadMoreData() {
 }
 
 bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
-  active_context_ = PngDecoder::StartDecode(this);
+  active_context_ = CreateDecoderContext(FXCODEC_IMAGE_PNG, this);
   if (!active_context_) {
     status_ = FXCODEC_STATUS::kError;
     return false;
@@ -627,7 +656,7 @@ bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
 }
 
 FXCODEC_STATUS ProgressiveDecoder::PngStartDecode() {
-  active_context_ = PngDecoder::StartDecode(this);
+  active_context_ = CreateDecoderContext(FXCODEC_IMAGE_PNG, this);
   if (!active_context_) {
     device_bitmap_ = nullptr;
     file_ = nullptr;
