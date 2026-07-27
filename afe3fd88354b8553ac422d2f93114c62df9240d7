@@ -22,6 +22,30 @@
       },
       "revId": "afe3fd88354b8553ac422d2f93114c62df9240d7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e25ed4c_31c9c682",
+        "filename": "core/fpdfapi/page/cpdf_dib.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T16:03:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5e8881_b1635f04",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 77
+      },
+      "revId": "afe3fd88354b8553ac422d2f93114c62df9240d7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
