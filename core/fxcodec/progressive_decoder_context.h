@@ -31,6 +31,7 @@ class ProgressiveDecoderContext {
 
   virtual FX_FILESIZE GetAvailInput() const;
   virtual bool Input(RetainPtr<CFX_CodecMemory> codec_memory);
+  virtual Status DecodeImage(size_t frame_index = 0);
 };
 
 }  // namespace fxcodec

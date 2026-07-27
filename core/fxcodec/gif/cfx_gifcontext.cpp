@@ -176,6 +176,11 @@ ProgressiveDecoderContext::Status CFX_GifContext::GetFrame() {
   }
 }
 
+ProgressiveDecoderContext::Status CFX_GifContext::DecodeImage(
+    size_t frame_index) {
+  return LoadFrame(frame_index);
+}
+
 ProgressiveDecoderContext::Status CFX_GifContext::LoadFrame(size_t frame_num) {
   if (frame_num >= images_.size()) {
     return ProgressiveDecoderContext::Status::kError;

@@ -181,7 +181,8 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
     return ProgressiveDecoderContext::Status::kSuccess;
   }
 
-  ProgressiveDecoderContext::Status DecodeImage() {
+  ProgressiveDecoderContext::Status DecodeImage(
+      size_t frame_index = 0) override {
     if (!header_read_ || !decoder_) {
       return ProgressiveDecoderContext::Status::kError;
     }
