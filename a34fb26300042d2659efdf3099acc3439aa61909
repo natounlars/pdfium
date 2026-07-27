@@ -58,6 +58,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ea6a76_b7780c79",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T18:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910a8da6_6f206755",
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92613b0b_aff37206",
@@ -71,6 +89,30 @@
       "writtenOn": "2026-07-25T00:31:23Z",
       "side": 1,
       "message": "see fxcrt::Zip() to avoid calling first on dest, and alleviate bounds checking concerns.",
+      "range": {
+        "startLine": 1177,
+        "startChar": 5,
+        "endLine": 1179,
+        "endChar": 7
+      },
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81b2cf2_67f282ff",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T18:00:47Z",
+      "side": 1,
+      "message": "Using fxcrt::Zip(), but since we\u0027re returning a span of the first width elements, will have to call first anyway.",
+      "parentUuid": "92613b0b_aff37206",
       "range": {
         "startLine": 1177,
         "startChar": 5,
@@ -98,6 +140,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20c4b89_047aafd3",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T18:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666eaed1_5b4505aa",
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3963a5e1_be7adbd2",
@@ -111,6 +171,30 @@
       "writtenOn": "2026-07-25T00:42:10Z",
       "side": 1,
       "message": "do we need to be setting alpha to 255 here?",
+      "range": {
+        "startLine": 1280,
+        "startChar": 4,
+        "endLine": 1280,
+        "endChar": 13
+      },
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9442668b_bf506d7d",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T18:00:47Z",
+      "side": 1,
+      "message": "Added a comment mentioning it\u0027s set above.",
+      "parentUuid": "3963a5e1_be7adbd2",
       "range": {
         "startLine": 1280,
         "startChar": 4,
@@ -158,6 +242,30 @@
       "side": 1,
       "message": "Or event better, \n```\n auto src_span \u003d fxcrt::reinterpret_span\u003cconst FX_RGB_STRUCT\u003cuint8_t\u003e\u003e(src_line).first(width);\n    auto dest_span \u003d fxcrt::reinterpret_span\u003cFX_RGBA_STRUCT\u003cuint8_t\u003e\u003e(mask_buf_);\n  \n    for (auto [src, dest] : fxcrt::Zip(src_span, dest_span)) {\n      const FX_RGB_STRUCT\u003cuint8_t\u003e rgb \u003d src;  // Load into local register to prevent aliasing issues\n      dest.red \u003d rgb.red;\n      dest.green \u003d rgb.green;\n      dest.blue \u003d rgb.blue;\n    }\n```",
       "parentUuid": "cf2e7829_eab59c77",
+      "range": {
+        "startLine": 1273,
+        "startChar": 1,
+        "endLine": 1281,
+        "endChar": 3
+      },
+      "revId": "a34fb26300042d2659efdf3099acc3439aa61909",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb5f121_7b73b268",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T18:00:47Z",
+      "side": 1,
+      "message": "Done, although with BGR.",
+      "parentUuid": "be3de389_0dff2ef1",
       "range": {
         "startLine": 1273,
         "startChar": 1,
