@@ -101,6 +101,16 @@ class FPDFFormFillInteractiveEmbedderTest : public FPDFFormFillEmbedderTest {
     }
   }
 
+  void TypeCharactersIntoTextField(const std::vector<uint32_t>& characters,
+                                   const CFX_PointF& point) {
+    EXPECT_EQ(GetFormType(), GetFormTypeAtPoint(point));
+    ClickOnFormFieldAtPoint(point);
+
+    for (uint32_t c : characters) {
+      FORM_OnChar(form_handle(), page_, c, 0);
+    }
+  }
+
   // Navigates to text field using the mouse and then selects text via the
   // shift and specfied left or right arrow key.
   void SelectTextWithKeyboard(int num_chars,
@@ -1404,6 +1414,26 @@ TEST_F(FPDFFormFillEmbedderTest, FormText) {
   }
   // Check saved document
   VerifySavedDocumentWithExpectationSuffix(kUnfocusedTextFormWithAbcPng);
+}
+
+TEST_F(FPDFFormFillTextFormEmbedderTest, FormTextFieldBiDiLiveEdit) {
+  const std::vector<uint32_t> kInput = {'A',    ' ', 0x05E9, ' ',
+                                        0x05DE, ' ', 'B'};
+  TypeCharactersIntoTextField(kInput, RegularFormBegin());
+
+  ScopedFPDFBitmap bitmap = RenderLoadedPage(page());
+  // TODO(crbug.com/535730401): Fix the overlapping text issue.
+  CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401");
+}
+
+TEST_F(FPDFFormFillComboBoxFormEmbedderTest, FormComboBoxBiDiLiveEdit) {
+  const std::vector<uint32_t> kInput = {'A',    ' ', 0x05E9, ' ',
+                                        0x05DE, ' ', 'B'};
+  TypeCharactersIntoTextField(kInput, EditableFormBegin());
+
+  ScopedFPDFBitmap bitmap = RenderLoadedPage(page());
+  // TODO(crbug.com/535730401): Fix the overlapping text issue.
+  CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401_combobox");
 }
 
 // Tests using FPDF_REVERSE_BYTE_ORDER with FPDF_FFLDraw(). The two rendered
