@@ -7,13 +7,15 @@
 #ifndef CORE_FXCODEC_BMP_CFX_BMPCONTEXT_H_
 #define CORE_FXCODEC_BMP_CFX_BMPCONTEXT_H_
 
-#include "core/fxcodec/bmp/bmp_decoder.h"
+#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/bmp/cfx_bmpdecompressor.h"
 #include "core/fxcodec/bmp/fx_bmp.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/unowned_ptr.h"
 
 namespace fxcodec {
+
+class CFX_DIBAttribute;
 
 class CFX_BmpContext final : public ProgressiveDecoderContext {
  public:
@@ -24,6 +26,13 @@ class CFX_BmpContext final : public ProgressiveDecoderContext {
   FX_FILESIZE GetAvailInput() const override;
   bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
   Status DecodeImage(size_t frame_index = 0) override;
+
+  Status ReadHeader(int32_t* width,
+                    int32_t* height,
+                    bool* tb_flag,
+                    int32_t* components,
+                    pdfium::span<const FX_ARGB>* palette,
+                    CFX_DIBAttribute* pAttribute);
 
   CFX_BmpDecompressor bmp_;
   UnownedPtr<BmpDecoderDelegate> const delegate_;
