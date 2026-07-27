@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30eccb9f_a7a40617",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T20:21:38Z",
+      "side": 1,
+      "message": "Out of date comment.",
+      "range": {
+        "startLine": 100,
+        "startChar": 50,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "adfecf017ca5a3a2d109a1f2ab16390310582483",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
