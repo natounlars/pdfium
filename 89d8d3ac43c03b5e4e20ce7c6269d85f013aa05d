@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52d526dc_473df002",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "removed but had originally included it to show that the text direction override is an in-memory state tied to the current viewer session. added comment",
+      "parentUuid": "bdffcdf9_7c900a4b",
+      "range": {
+        "startLine": 86,
+        "startChar": 42,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38f93950_e4dd5695",
         "filename": "fpdfsdk/fpdf_formfill.cpp",
         "patchSetId": 13
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-24T23:14:22Z",
       "side": 1,
       "message": "Also don\u0027t think this never evaluates to true.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2f8a0e_956041e5",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f93950_e4dd5695",
       "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caf033c_8bfc6de2",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20467010_52d515c7",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08fb3a41_d9762cd4",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-07-24T22:42:04Z",
       "side": 1,
       "message": "Per header comment, GetInteractiveFormFiller() never returns null.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8585977_f30aa844",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fb3a41_d9762cd4",
       "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -94,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f6b3d4a_bb6ad6d1",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "The bounding rectangle coordinates of the widget do not change, but the visual contents inside that rect do (the text shifts sides). So use `UpdateRects()` to invalidate the region so the viewer knows the area needs to be repainted.",
+      "parentUuid": "d705e827_ab936198",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "920104b5_3713ac42",
         "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
         "patchSetId": 13
@@ -105,6 +201,24 @@
       "writtenOn": "2026-07-24T22:42:04Z",
       "side": 1,
       "message": "Use ScopedFPDFAnnotation.",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c2864f_0124a1df",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 3768,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920104b5_3713ac42",
       "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -126,6 +240,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56672b9_c3b5f837",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd18c094_4c6bd71a",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a41a8a4_9a20a659",
@@ -143,6 +275,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc56dd7_1fabfdea",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "added comment",
+      "parentUuid": "6a41a8a4_9a20a659",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3236582b_e06abce3",
@@ -156,6 +306,30 @@
       "writtenOn": "2026-07-24T22:42:04Z",
       "side": 1,
       "message": "Should document what FPDF_TEXTDIR_AUTO means in general.",
+      "range": {
+        "startLine": 1843,
+        "startChar": 53,
+        "endLine": 1845,
+        "endChar": 70
+      },
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b09bb87_e1996bf2",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T22:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3236582b_e06abce3",
       "range": {
         "startLine": 1843,
         "startChar": 53,
