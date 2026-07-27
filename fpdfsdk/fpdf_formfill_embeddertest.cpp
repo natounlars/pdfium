@@ -15,6 +15,7 @@
 #include "core/fxcrt/span.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "public/cpp/fpdf_scopers.h"
+#include "public/fpdf_annot.h"
 #include "public/fpdf_formfill.h"
 #include "public/fpdf_fwlevent.h"
 #include "public/fpdf_progressive.h"
@@ -3675,4 +3676,26 @@ TEST_F(FPDFFormFillTextFormEmbedderTest, CutAllTextUndoRestoresAllCharacters) {
   EXPECT_EQ(FocusedFieldText(), "ABC");
   EXPECT_TRUE(CanUndo());
   EXPECT_TRUE(CanRedo());
+}
+
+TEST_F(FPDFFormFillEmbedderTest, TextDirectionAPI) {
+  ASSERT_TRUE(OpenDocument("text_form.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 0));
+  ASSERT_TRUE(annot);
+
+  EXPECT_EQ(FPDF_TEXTDIR_AUTO,
+            FORM_GetTextDirection(form_handle(), annot.get()));
+
+  EXPECT_TRUE(
+      FORM_SetTextDirection(form_handle(), annot.get(), FPDF_TEXTDIR_RTL));
+  EXPECT_EQ(FPDF_TEXTDIR_RTL,
+            FORM_GetTextDirection(form_handle(), annot.get()));
+
+  EXPECT_TRUE(
+      FORM_SetTextDirection(form_handle(), annot.get(), FPDF_TEXTDIR_LTR));
+  EXPECT_EQ(FPDF_TEXTDIR_LTR,
+            FORM_GetTextDirection(form_handle(), annot.get()));
 }
