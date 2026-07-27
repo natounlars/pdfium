@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80e7c61_a5c011f4",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T19:10:20Z",
+      "side": 1,
+      "message": "Can the caller calculate this instead and pass it in, instead of passing in `col`? I think the caller can then increment it by `bpc * comp_data.size()` on each loop iteration, instead of multiplying.",
+      "revId": "28ac00fe2917338d8d269d5870cb5012b435b5be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa44826c_e164a380",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T19:10:20Z",
+      "side": 1,
+      "message": "Thanks for catching this.",
+      "revId": "28ac00fe2917338d8d269d5870cb5012b435b5be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
