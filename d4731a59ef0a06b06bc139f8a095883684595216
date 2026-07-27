@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7923b9b0_098d63b1",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T23:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35924b7_913fac0d",
+      "range": {
+        "startLine": 104,
+        "startChar": 35,
+        "endLine": 104,
+        "endChar": 63
+      },
+      "revId": "d4731a59ef0a06b06bc139f8a095883684595216",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9956419_76d8e1ea",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555e44e1_df9d2c8b",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T23:57:05Z",
+      "side": 1,
+      "message": "moved FillTextForm to above first instance of FPDFFormFillTextFormEmbedderTest and FormFillComboBox to above first instance of FPDFFormFillTextFormEmbedderTest (AI recommendation), is this placement fine or recommend somewhere else?",
+      "parentUuid": "c9956419_76d8e1ea",
+      "revId": "d4731a59ef0a06b06bc139f8a095883684595216",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c99547f7_c6db7c7b",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-07-27T22:16:10Z",
       "side": 1,
       "message": "Then this can use std::array, which is constexpr.",
+      "revId": "d4731a59ef0a06b06bc139f8a095883684595216",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629638fc_05b74d72",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-27T23:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c99547f7_c6db7c7b",
       "revId": "d4731a59ef0a06b06bc139f8a095883684595216",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
