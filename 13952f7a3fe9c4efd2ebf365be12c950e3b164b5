@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f572ef6_205dcce8",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T23:10:32Z",
+      "side": 1,
+      "message": "Pass to what? This is a bit out of place.",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 53
+      },
+      "revId": "13952f7a3fe9c4efd2ebf365be12c950e3b164b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83f90cd_3d58f5e1",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T23:10:32Z",
+      "side": 1,
+      "message": "Is this enum applicable to non-text fields?",
+      "range": {
+        "startLine": 51,
+        "startChar": 56,
+        "endLine": 51,
+        "endChar": 72
+      },
+      "revId": "13952f7a3fe9c4efd2ebf365be12c950e3b164b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e1359e_cf76bd21",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1846,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T23:10:32Z",
+      "side": 1,
+      "message": "This is probably the better place to specify whether this setter will apply the change in-memory or to the PDF itself.",
+      "revId": "13952f7a3fe9c4efd2ebf365be12c950e3b164b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

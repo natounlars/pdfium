@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65558a5d_7be729b5",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T23:10:32Z",
+      "side": 1,
+      "message": "But doesn\u0027t this apply to the parent CL as well? i.e. Everything in the PWL layer also temporarily / in memory? So why document it here but not in the parent CL?",
+      "parentUuid": "52d526dc_473df002",
+      "range": {
+        "startLine": 86,
+        "startChar": 42,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38f93950_e4dd5695",
         "filename": "fpdfsdk/fpdf_formfill.cpp",
         "patchSetId": 13
@@ -184,6 +208,24 @@
       "side": 1,
       "message": "The bounding rectangle coordinates of the widget do not change, but the visual contents inside that rect do (the text shifts sides). So use `UpdateRects()` to invalidate the region so the viewer knows the area needs to be repainted.",
       "parentUuid": "d705e827_ab936198",
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409dada3_093cd5a9",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-27T23:10:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f6b3d4a_bb6ad6d1",
       "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
