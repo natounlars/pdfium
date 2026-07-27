@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "395c12bb_c9fc21fd",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-27T19:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e80e7c61_a5c011f4",
+      "revId": "28ac00fe2917338d8d269d5870cb5012b435b5be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa44826c_e164a380",
         "filename": "core/fpdfapi/page/cpdf_dib.cpp",
         "patchSetId": 9
