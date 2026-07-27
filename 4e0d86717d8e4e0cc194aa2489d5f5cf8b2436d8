@@ -33,6 +33,23 @@
       "message": "Curious how we noticed this in the first place, something like LSAN ?  If so, it might be OK to just land the fix without all the invasive test infrastructure?",
       "revId": "4e0d86717d8e4e0cc194aa2489d5f5cf8b2436d8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05bf36c_872ac7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-27T20:21:26Z",
+      "side": 1,
+      "message": "Alternatively, is there a design where the test can replace an allocator with one that balks at a given size, say, that used for bitmaps only?\nThen the balking allocator can live in the test harness ...",
+      "revId": "4e0d86717d8e4e0cc194aa2489d5f5cf8b2436d8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
