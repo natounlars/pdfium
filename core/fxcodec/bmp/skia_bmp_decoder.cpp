@@ -68,11 +68,17 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
     codec_memory_ = std::move(codec_memory);
   }
 
-  FX_FILESIZE GetAvailInput() const {
+  // ProgressiveDecoderContext:
+  FX_FILESIZE GetAvailInput() const override {
     if (!codec_memory_) {
       return 0;
     }
     return codec_memory_->GetSize();
+  }
+
+  bool Input(RetainPtr<CFX_CodecMemory> codec_memory) override {
+    SetCodecMemory(std::move(codec_memory));
+    return true;
   }
 
   ProgressiveDecoderContext::Status ReadHeader(

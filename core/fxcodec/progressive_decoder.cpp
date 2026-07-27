@@ -137,8 +137,8 @@ void ProgressiveDecoder::PngFinishedDecoding() {
 
 #ifdef PDF_ENABLE_XFA_GIF
 uint32_t ProgressiveDecoder::GifCurrentPosition() const {
-  uint32_t remain_size = pdfium::checked_cast<uint32_t>(
-      GifDecoder::GetAvailInput(gif_context_.get()));
+  uint32_t remain_size =
+      pdfium::checked_cast<uint32_t>(gif_context_->GetAvailInput());
   return offset_ - remain_size;
 }
 
@@ -349,7 +349,7 @@ bool ProgressiveDecoder::BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
   // `codec_memory_->GetUnconsumedSpan().size()`? (IIUC this is what
   // `GetAvailInput` uses in the end, but I haven't investigated that this is
   // the same instance of `CFX_CodecMemory`.)
-  FX_SAFE_SIZE_T avail_input = BmpDecoder::GetAvailInput(bmp_context);
+  FX_SAFE_SIZE_T avail_input = bmp_context->GetAvailInput();
   if (!avail_input.IsValid()) {
     return false;
   }
@@ -358,7 +358,7 @@ bool ProgressiveDecoder::BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
     return false;
   }
 
-  return BmpDecoder::Input(bmp_context, codec_memory_);
+  return bmp_context->Input(codec_memory_);
 }
 
 FXCODEC_STATUS ProgressiveDecoder::BmpStartDecode() {
@@ -401,7 +401,7 @@ bool ProgressiveDecoder::GifReadMoreData(FXCODEC_STATUS* err_status) {
   // `codec_memory_->GetUnconsumedSpan().size()`? (IIUC this is what
   // `GetAvailInput` uses in the end, but I haven't investigated that this is
   // the same instance of `CFX_CodecMemory`.)
-  FX_SAFE_SIZE_T avail_input = GifDecoder::GetAvailInput(gif_context_.get());
+  FX_SAFE_SIZE_T avail_input = gif_context_->GetAvailInput();
   if (!avail_input.IsValid()) {
     return false;
   }
@@ -410,7 +410,7 @@ bool ProgressiveDecoder::GifReadMoreData(FXCODEC_STATUS* err_status) {
     return false;
   }
 
-  return GifDecoder::Input(gif_context_.get(), codec_memory_);
+  return gif_context_->Input(codec_memory_);
 }
 
 bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
@@ -482,8 +482,7 @@ FXCODEC_STATUS ProgressiveDecoder::GifContinueDecode() {
 #endif  // PDF_ENABLE_XFA_GIF
 
 bool ProgressiveDecoder::JpegReadMoreData(FXCODEC_STATUS* err_status) {
-  FX_SAFE_SIZE_T avail_input =
-      JpegProgressiveDecoder::GetAvailInput(jpeg_context_.get());
+  FX_SAFE_SIZE_T avail_input = jpeg_context_->GetAvailInput();
   if (!avail_input.IsValid()) {
     return false;
   }
@@ -492,7 +491,7 @@ bool ProgressiveDecoder::JpegReadMoreData(FXCODEC_STATUS* err_status) {
     return false;
   }
 
-  return JpegProgressiveDecoder::Input(jpeg_context_.get(), codec_memory_);
+  return jpeg_context_->Input(codec_memory_);
 }
 
 bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
