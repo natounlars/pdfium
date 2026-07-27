@@ -9,6 +9,7 @@
 
 #include <memory>
 
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/retain_ptr.h"
 
 #ifndef PDF_ENABLE_XFA_TIFF
@@ -20,11 +21,15 @@ class IFX_SeekableReadStream;
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 class TiffDecoder {
  public:
+  class Delegate {
+   public:
+    virtual void TiffSetDpi(int32_t x_dpi, int32_t y_dpi, ResUnit res_unit) = 0;
+  };
+
   static std::unique_ptr<ProgressiveDecoderContext> CreateDecoder(
       const RetainPtr<IFX_SeekableReadStream>& file_ptr);
 
@@ -34,7 +39,8 @@ class TiffDecoder {
                             int32_t* height,
                             int32_t* comps,
                             int32_t* bpc,
-                            CFX_DIBAttribute* pAttribute);
+                            Delegate* delegate);
+
   // `bitmap` must be `FXDIB_Format::kBgra`.
   static bool Decode(ProgressiveDecoderContext* ctx,
                      RetainPtr<CFX_DIBitmap> bitmap);

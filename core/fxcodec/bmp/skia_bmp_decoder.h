@@ -26,7 +26,6 @@
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 // BMP decoder that uses Skia's Rust BMP decoder to decode pixels.
@@ -41,9 +40,9 @@ class SkiaBmpDecoder {
                            int32_t* height,
                            bool* tb_flag,
                            int32_t* components,
-                           pdfium::span<const FX_ARGB>* palette,
-                           CFX_DIBAttribute* attribute);
+                           pdfium::span<const FX_ARGB>* palette);
   static Status DecodeImage(ProgressiveDecoderContext* context);
+
   static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
   static bool Input(ProgressiveDecoderContext* context,
                     RetainPtr<CFX_CodecMemory> codec_memory);

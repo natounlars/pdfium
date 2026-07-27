@@ -266,12 +266,18 @@ void ProgressiveDecoder::BmpReadScanline(uint32_t row_num,
   if (row_num >= static_cast<uint32_t>(src_height_)) {
     return;
   }
-
   ResampleScanline(pDIBitmap, row_num, decode_buf_, src_format_);
 }
 
-bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
-    CFX_DIBAttribute* pAttribute) {
+void ProgressiveDecoder::BmpSetDpi(int32_t x_dpi,
+                                   int32_t y_dpi,
+                                   ResUnit res_unit) {
+  x_dpi_ = x_dpi;
+  y_dpi_ = y_dpi;
+  dpi_unit_ = res_unit;
+}
+
+bool ProgressiveDecoder::BmpDetectImageTypeInBuffer() {
   std::unique_ptr<ProgressiveDecoderContext> pBmcontext =
       BmpDecoder::StartDecode(this);
   BmpDecoder::Input(pBmcontext.get(), codec_memory_);
@@ -279,20 +285,21 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
   pdfium::span<const FX_ARGB> palette;
   BmpDecoder::Status read_result = BmpDecoder::ReadHeader(
       pBmcontext.get(), &src_width_, &src_height_, &bmp_is_top_bottom_,
-      &src_components_count_, &palette, pAttribute);
+      &src_components_count_, &palette);
   while (read_result == BmpDecoder::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
     if (!BmpReadMoreData(pBmcontext.get(), &error_status)) {
       status_ = error_status;
       return false;
     }
-    read_result = BmpDecoder::ReadHeader(
-        pBmcontext.get(), &src_width_, &src_height_, &bmp_is_top_bottom_,
-        &src_components_count_, &palette, pAttribute);
+    read_result = BmpDecoder::ReadHeader(pBmcontext.get(), &src_width_,
+                                         &src_height_, &bmp_is_top_bottom_,
+                                         &src_components_count_, &palette);
   }
 
   if (read_result != BmpDecoder::Status::kSuccess) {
     status_ = FXCODEC_STATUS::kError;
+
     return false;
   }
 
@@ -494,8 +501,15 @@ bool ProgressiveDecoder::JpegReadMoreData(FXCODEC_STATUS* err_status) {
   return JpegProgressiveDecoder::Input(jpeg_context_.get(), codec_memory_);
 }
 
-bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
-    CFX_DIBAttribute* pAttribute) {
+void ProgressiveDecoder::JpegSetDpi(int32_t x_dpi,
+                                    int32_t y_dpi,
+                                    ResUnit res_unit) {
+  x_dpi_ = x_dpi;
+  y_dpi_ = y_dpi;
+  dpi_unit_ = res_unit;
+}
+
+bool ProgressiveDecoder::JpegDetectImageTypeInBuffer() {
   jpeg_context_ = JpegProgressiveDecoder::Start();
   if (!jpeg_context_) {
     status_ = FXCODEC_STATUS::kError;
@@ -506,7 +520,7 @@ bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
   while (1) {
     int read_result = JpegProgressiveDecoder::ReadHeader(
         jpeg_context_.get(), &src_width_, &src_height_, &src_components_count_,
-        pAttribute);
+        this);
     switch (read_result) {
       case JpegProgressiveDecoder::kFatal:
       case JpegProgressiveDecoder::kError:
@@ -533,6 +547,7 @@ FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
   while (!JpegProgressiveDecoder::StartScanline(jpeg_context_.get())) {
     // Maybe it needs more data.
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+
     if (!JpegReadMoreData(&error_status)) {
       device_bitmap_ = nullptr;
       file_ = nullptr;
@@ -671,8 +686,15 @@ FXCODEC_STATUS ProgressiveDecoder::PngContinueDecode() {
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_TIFF
-bool ProgressiveDecoder::TiffDetectImageTypeFromFile(
-    CFX_DIBAttribute* pAttribute) {
+void ProgressiveDecoder::TiffSetDpi(int32_t x_dpi,
+                                    int32_t y_dpi,
+                                    ResUnit res_unit) {
+  x_dpi_ = x_dpi;
+  y_dpi_ = y_dpi;
+  dpi_unit_ = res_unit;
+}
+
+bool ProgressiveDecoder::TiffDetectImageTypeFromFile() {
   tiff_context_ = TiffDecoder::CreateDecoder(file_);
   if (!tiff_context_) {
     status_ = FXCODEC_STATUS::kError;
@@ -681,7 +703,7 @@ bool ProgressiveDecoder::TiffDetectImageTypeFromFile(
   int32_t dummy_bpc;
   bool ret = TiffDecoder::LoadFrameInfo(tiff_context_.get(), 0, &src_width_,
                                         &src_height_, &src_components_count_,
-                                        &dummy_bpc, pAttribute);
+                                        &dummy_bpc, this);
   src_components_count_ = 4;
   if (!ret) {
     tiff_context_.reset();
@@ -699,15 +721,15 @@ FXCODEC_STATUS ProgressiveDecoder::TiffContinueDecode() {
                 ? FXCODEC_STATUS::kDecodeFinished
                 : FXCODEC_STATUS::kError;
   file_ = nullptr;
+
   return status_;
 }
 #endif  // PDF_ENABLE_XFA_TIFF
 
-bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
-                                         CFX_DIBAttribute* pAttribute) {
+bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType) {
 #ifdef PDF_ENABLE_XFA_TIFF
   if (imageType == FXCODEC_IMAGE_TIFF) {
-    return TiffDetectImageTypeFromFile(pAttribute);
+    return TiffDetectImageTypeFromFile();
   }
 #endif  // PDF_ENABLE_XFA_TIFF
 
@@ -723,12 +745,12 @@ bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
   offset_ += size;
 
   if (imageType == FXCODEC_IMAGE_JPG) {
-    return JpegDetectImageTypeInBuffer(pAttribute);
+    return JpegDetectImageTypeInBuffer();
   }
 
 #ifdef PDF_ENABLE_XFA_BMP
   if (imageType == FXCODEC_IMAGE_BMP) {
-    return BmpDetectImageTypeInBuffer(pAttribute);
+    return BmpDetectImageTypeInBuffer();
   }
 #endif  // PDF_ENABLE_XFA_BMP
 
@@ -796,10 +818,7 @@ bool ProgressiveDecoder::ReadMoreData(size_t unconsumed_bytes,
 FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
     RetainPtr<IFX_SeekableReadStream> pFile,
     FXCODEC_IMAGE_TYPE imageType,
-    CFX_DIBAttribute* pAttribute,
     bool bSkipImageTypeCheck) {
-  DCHECK(pAttribute);
-
   switch (status_) {
     case FXCODEC_STATUS::kFrameReady:
     case FXCODEC_STATUS::kFrameToBeContinued:
@@ -820,8 +839,10 @@ FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
   src_height_ = 0;
   src_components_count_ = 0;
   src_bits_per_component_ = 0;
-  if (imageType != FXCODEC_IMAGE_UNKNOWN &&
-      DetectImageType(imageType, pAttribute)) {
+  x_dpi_ = -1;
+  y_dpi_ = -1;
+  dpi_unit_ = ResUnit::kNone;
+  if (imageType != FXCODEC_IMAGE_UNKNOWN && DetectImageType(imageType)) {
     image_type_ = imageType;
     status_ = FXCODEC_STATUS::kFrameReady;
     return status_;
@@ -834,7 +855,7 @@ FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
   }
 
   for (int type = FXCODEC_IMAGE_UNKNOWN + 1; type < FXCODEC_IMAGE_MAX; type++) {
-    if (DetectImageType(static_cast<FXCODEC_IMAGE_TYPE>(type), pAttribute)) {
+    if (DetectImageType(static_cast<FXCODEC_IMAGE_TYPE>(type))) {
       image_type_ = static_cast<FXCODEC_IMAGE_TYPE>(type);
       status_ = FXCODEC_STATUS::kFrameReady;
       return status_;
@@ -848,6 +869,7 @@ FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
 void ProgressiveDecoder::SetTransMethod() {
   switch (device_bitmap_->GetFormat()) {
     case FXDIB_Format::kInvalid:
+
     case FXDIB_Format::k1bppMask:
     case FXDIB_Format::k1bppRgb:
     case FXDIB_Format::k8bppMask:

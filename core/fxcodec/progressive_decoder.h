@@ -14,6 +14,7 @@
 #include <utility>
 
 #include "core/fxcodec/fx_codec_def.h"
+#include "core/fxcodec/jpeg/jpeg_progressive_decoder.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -34,12 +35,15 @@
 #include "core/fxcodec/png/png_decoder_delegate.h"
 #endif  // PDF_ENABLE_XFA_PNG
 
+#ifdef PDF_ENABLE_XFA_TIFF
+#include "core/fxcodec/tiff/tiff_decoder.h"
+#endif  // PDF_ENABLE_XFA_TIFF
+
 class CFX_DIBitmap;
 class IFX_SeekableReadStream;
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 class Dummy {};  // Placeholder to work around C++ syntax issues
@@ -54,7 +58,12 @@ class ProgressiveDecoder final :
 #ifdef PDF_ENABLE_XFA_PNG
     public PngDecoderDelegate,
 #endif  // PDF_ENABLE_XFA_PNG
+#ifdef PDF_ENABLE_XFA_TIFF
+    public TiffDecoder::Delegate,
+#endif  // PDF_ENABLE_XFA_TIFF
+    public JpegProgressiveDecoder::Delegate,
     public Dummy {
+
  public:
   enum FXCodec_Format {
     FXCodec_Invalid = 0,
@@ -71,11 +80,13 @@ class ProgressiveDecoder final :
 
   FXCODEC_STATUS LoadImageInfo(RetainPtr<IFX_SeekableReadStream> pFile,
                                FXCODEC_IMAGE_TYPE imageType,
-                               CFX_DIBAttribute* pAttribute,
                                bool bSkipImageTypeCheck);
 
   int32_t GetWidth() const { return src_width_; }
   int32_t GetHeight() const { return src_height_; }
+  int32_t GetXDpi() const { return x_dpi_; }
+  int32_t GetYDpi() const { return y_dpi_; }
+  ResUnit GetResUnit() const { return dpi_unit_; }
 
   FXDIB_Format GetBitmapFormat() const;
 
@@ -107,7 +118,16 @@ class ProgressiveDecoder final :
   bool BmpInputImagePositionBuf(uint32_t rcd_pos) override;
   void BmpReadScanline(uint32_t row_num,
                        pdfium::span<const uint8_t> row_buf) override;
+  void BmpSetDpi(int32_t x_dpi, int32_t y_dpi, ResUnit res_unit) override;
 #endif  // PDF_ENABLE_XFA_BMP
+
+#ifdef PDF_ENABLE_XFA_TIFF
+  // TiffDecoder::Delegate
+  void TiffSetDpi(int32_t x_dpi, int32_t y_dpi, ResUnit res_unit) override;
+#endif  // PDF_ENABLE_XFA_TIFF
+
+  // JpegProgressiveDecoder::Delegate
+  void JpegSetDpi(int32_t x_dpi, int32_t y_dpi, ResUnit res_unit) override;
 
  private:
   using WeightTable = CStretchEngine::WeightTable;
@@ -125,7 +145,7 @@ class ProgressiveDecoder final :
 #ifdef PDF_ENABLE_XFA_BMP
   bool BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
                        FXCODEC_STATUS* err_status);
-  bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
+  bool BmpDetectImageTypeInBuffer();
   FXCODEC_STATUS BmpStartDecode();
   FXCODEC_STATUS BmpContinueDecode();
 #endif  // PDF_ENABLE_XFA_BMP
@@ -145,12 +165,12 @@ class ProgressiveDecoder final :
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_TIFF
-  bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
+  bool TiffDetectImageTypeFromFile();
   FXCODEC_STATUS TiffContinueDecode();
 #endif  // PDF_ENABLE_XFA_TIFF
 
   bool JpegReadMoreData(FXCODEC_STATUS* err_status);
-  bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
+  bool JpegDetectImageTypeInBuffer();
   FXCODEC_STATUS JpegStartDecode();
   FXCODEC_STATUS JpegContinueDecode();
 
@@ -158,8 +178,7 @@ class ProgressiveDecoder final :
     return src_components_count_ * src_bits_per_component_;
   }
 
-  bool DetectImageType(FXCODEC_IMAGE_TYPE imageType,
-                       CFX_DIBAttribute* pAttribute);
+  bool DetectImageType(FXCODEC_IMAGE_TYPE imageType);
 
   // Reads more data from `file_` into `codec_memory_`.
   //
@@ -214,7 +233,11 @@ class ProgressiveDecoder final :
   WeightTable weight_horz_;
   int src_width_ = 0;
   int src_height_ = 0;
+  int32_t x_dpi_ = -1;
+  int32_t y_dpi_ = -1;
+  ResUnit dpi_unit_ = ResUnit::kNone;
   int src_components_count_ = 0;    // e.g. 4 for RGBA, or 3 for RGB
+
   int src_bits_per_component_ = 0;  // how many bits per channel
   TransformMethod trans_method_;
   int src_row_ = 0;

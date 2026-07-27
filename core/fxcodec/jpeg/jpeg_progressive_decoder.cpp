@@ -29,11 +29,9 @@ class CJpegContext final : public ProgressiveDecoderContext {
 };
 
 static void JpegLoadAttribute(const jpeg_decompress_struct& info,
-                              CFX_DIBAttribute* pAttribute) {
-  pAttribute->x_dpi_ = info.X_density;
-  pAttribute->y_dpi_ = info.Y_density;
-  pAttribute->dpi_unit_ =
-      static_cast<CFX_DIBAttribute::ResUnit>(info.density_unit);
+                              JpegProgressiveDecoder::Delegate* delegate) {
+  delegate->JpegSetDpi(info.X_density, info.Y_density,
+                       static_cast<ResUnit>(info.density_unit));
 }
 
 CJpegContext::CJpegContext() {
@@ -75,8 +73,8 @@ int JpegProgressiveDecoder::ReadHeader(ProgressiveDecoderContext* context,
                                        int* width,
                                        int* height,
                                        int* nComps,
-                                       CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
+                                       Delegate* delegate) {
+  DCHECK(delegate);
 
   auto* ctx = static_cast<CJpegContext*>(context);
   int ret = jpeg_common_read_header(&ctx->common_, TRUE);
@@ -92,13 +90,14 @@ int JpegProgressiveDecoder::ReadHeader(ProgressiveDecoderContext* context,
   *width = ctx->common_.cinfo.image_width;
   *height = ctx->common_.cinfo.image_height;
   *nComps = ctx->common_.cinfo.num_components;
-  JpegLoadAttribute(ctx->common_.cinfo, pAttribute);
+  JpegLoadAttribute(ctx->common_.cinfo, delegate);
   return kOk;
 }
 
 // static
 bool JpegProgressiveDecoder::StartScanline(ProgressiveDecoderContext* context) {
   auto* ctx = static_cast<CJpegContext*>(context);
+
   ctx->common_.cinfo.scale_denom = 1;
   return !!jpeg_common_start_decompress(&ctx->common_);
 }

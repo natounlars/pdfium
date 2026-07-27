@@ -7,6 +7,8 @@
 #ifndef CORE_FXCODEC_FX_CODEC_DEF_H_
 #define CORE_FXCODEC_FX_CODEC_DEF_H_
 
+#include <stdint.h>
+
 enum class FXCODEC_STATUS {
   kError = -1,
   kFrameReady,
@@ -15,6 +17,18 @@ enum class FXCODEC_STATUS {
   kDecodeToBeContinued,
   kDecodeFinished,
 };
+
+namespace fxcodec {
+
+#ifdef PDF_ENABLE_XFA
+enum class ResUnit : uint16_t { kNone = 0, kInch, kCentimeter, kMeter };
+#endif  // PDF_ENABLE_XFA
+
+}  // namespace fxcodec
+
+#ifdef PDF_ENABLE_XFA
+using ResUnit = fxcodec::ResUnit;
+#endif  // PDF_ENABLE_XFA
 
 #ifdef PDF_ENABLE_XFA
 enum FXCODEC_IMAGE_TYPE {

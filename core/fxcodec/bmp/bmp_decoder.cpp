@@ -23,15 +23,13 @@ std::unique_ptr<ProgressiveDecoderContext> BmpDecoder::StartDecode(
 }
 
 // static
-BmpDecoder::Status BmpDecoder::ReadHeader(ProgressiveDecoderContext* context,
-                                          int32_t* width,
-                                          int32_t* height,
-                                          bool* tb_flag,
-                                          int32_t* components,
-                                          pdfium::span<const FX_ARGB>* palette,
-                                          CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
-
+BmpDecoder::Status BmpDecoder::ReadHeader(
+    ProgressiveDecoderContext* context,
+    int32_t* width,
+    int32_t* height,
+    bool* tb_flag,
+    int32_t* components,
+    pdfium::span<const FX_ARGB>* palette) {
   auto* ctx = static_cast<CFX_BmpContext*>(context);
   Status status = ctx->bmp_.ReadHeader();
   if (status != Status::kSuccess) {
@@ -43,9 +41,8 @@ BmpDecoder::Status BmpDecoder::ReadHeader(ProgressiveDecoderContext* context,
   *tb_flag = ctx->bmp_.img_tb_flag();
   *components = ctx->bmp_.components();
   *palette = ctx->bmp_.palette();
-  pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
-  pAttribute->x_dpi_ = ctx->bmp_.dpi_x();
-  pAttribute->y_dpi_ = ctx->bmp_.dpi_y();
+  ctx->delegate_->BmpSetDpi(ctx->bmp_.dpi_x(), ctx->bmp_.dpi_y(),
+                            ResUnit::kMeter);
   return Status::kSuccess;
 }
 

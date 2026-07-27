@@ -65,9 +65,9 @@ TEST_F(ProgressiveDecoderTest, Indexed8Bmp) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -100,9 +100,9 @@ TEST_F(ProgressiveDecoderTest, Indexed8BmpWithInvalidIndex) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -133,9 +133,9 @@ TEST_F(ProgressiveDecoderTest, Direct24Bmp) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -167,9 +167,9 @@ TEST_F(ProgressiveDecoderTest, Direct32Bmp) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -201,9 +201,9 @@ TEST_F(ProgressiveDecoderTest, BmpWithDataOffsetBeforeEndOfHeader) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -235,9 +235,9 @@ TEST_F(ProgressiveDecoderTest, BmpWithDataOffsetAfterEndOfHeader) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -277,9 +277,9 @@ TEST_F(ProgressiveDecoderTest, LargeBmp) {
 
   auto source =
       pdfium::MakeRetain<CFX_ReadOnlyDataVectorStream>(std::move(input));
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(kWidth, decoder.GetWidth());
@@ -323,9 +323,9 @@ TEST_F(ProgressiveDecoderTest, Gif87a) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -356,9 +356,9 @@ TEST_F(ProgressiveDecoderTest, Gif89a) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -392,9 +392,9 @@ TEST_F(ProgressiveDecoderTest, GifInsufficientCodeSize) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(1, decoder.GetWidth());
@@ -425,9 +425,9 @@ TEST_F(ProgressiveDecoderTest, GifDecodeAcrossScanlines) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(4, decoder.GetWidth());
@@ -465,9 +465,9 @@ TEST_F(ProgressiveDecoderTest, GifDecodeAcrossSubblocks) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_GIF, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(4, decoder.GetWidth());
@@ -511,9 +511,9 @@ TEST_F(ProgressiveDecoderTest, PngSmokeTest) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kGreenPng);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_PNG, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_PNG, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(100, decoder.GetWidth());
@@ -542,9 +542,9 @@ TEST_F(ProgressiveDecoderTest, TruncatedPng) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(input);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_PNG, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_PNG, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(100, decoder.GetWidth());
@@ -605,9 +605,9 @@ TEST_F(ProgressiveDecoderTest, BigPng) {
   ProgressiveDecoder decoder;
 
   auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(input);
-  CFX_DIBAttribute attr;
   FXCODEC_STATUS status =
-      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_PNG, &attr, true);
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_PNG, true);
+
   ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
 
   ASSERT_EQ(100, decoder.GetWidth());

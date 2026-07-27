@@ -25,7 +25,6 @@
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 class BmpDecoder {
@@ -39,9 +38,9 @@ class BmpDecoder {
                            int32_t* height,
                            bool* tb_flag,
                            int32_t* components,
-                           pdfium::span<const FX_ARGB>* palette,
-                           CFX_DIBAttribute* pAttribute);
+                           pdfium::span<const FX_ARGB>* palette);
   static Status DecodeImage(ProgressiveDecoderContext* context);
+
   static FX_FILESIZE GetAvailInput(ProgressiveDecoderContext* context);
   static bool Input(ProgressiveDecoderContext* context,
                     RetainPtr<CFX_CodecMemory> codec_memory);

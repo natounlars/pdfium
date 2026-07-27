@@ -33,16 +33,11 @@ constexpr EncoderIface kEncoderIface = {
 
 namespace fxcodec {
 
-#ifdef PDF_ENABLE_XFA
-CFX_DIBAttribute::CFX_DIBAttribute() = default;
-
-CFX_DIBAttribute::~CFX_DIBAttribute() = default;
-#endif  // PDF_ENABLE_XFA
-
 void ReverseRGB(pdfium::span<uint8_t> pDestBuf,
                 pdfium::span<const uint8_t> pSrcBuf,
                 int pixels) {
   const size_t count = pdfium::checked_cast<size_t>(pixels);
+
   auto dst_span =
       fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(pDestBuf).first(count);
 

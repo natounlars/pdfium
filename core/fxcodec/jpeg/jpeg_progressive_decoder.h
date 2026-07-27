@@ -12,15 +12,20 @@
 #include <memory>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/fx_types.h"
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 class JpegProgressiveDecoder {
  public:
+  class Delegate {
+   public:
+    virtual void JpegSetDpi(int32_t x_dpi, int32_t y_dpi, ResUnit res_unit) = 0;
+  };
+
   static std::unique_ptr<ProgressiveDecoderContext> Start();
 
   // Result codes for ReadHeader()/ReadScanline():
@@ -33,7 +38,7 @@ class JpegProgressiveDecoder {
                         int* width,
                         int* height,
                         int* nComps,
-                        CFX_DIBAttribute* pAttribute);
+                        Delegate* delegate);
 
   static bool StartScanline(ProgressiveDecoderContext* context);
   static int ReadScanline(ProgressiveDecoderContext* context,

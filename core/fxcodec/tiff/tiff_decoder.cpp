@@ -62,11 +62,12 @@ class CTiffContext final : public ProgressiveDecoderContext {
                      int32_t* height,
                      int32_t* comps,
                      int32_t* bpc,
-                     CFX_DIBAttribute* pAttribute);
+                     TiffDecoder::Delegate* delegate);
   bool Decode(RetainPtr<CFX_DIBitmap> bitmap);
 
   RetainPtr<IFX_SeekableReadStream> io_in() const { return io_in_; }
   uint32_t offset() const { return offset_; }
+
   void set_offset(uint32_t offset) { offset_ = offset; }
 
  private:
@@ -213,7 +214,7 @@ bool CTiffContext::LoadFrameInfo(int32_t frame,
                                  int32_t* height,
                                  int32_t* comps,
                                  int32_t* bpc,
-                                 CFX_DIBAttribute* pAttribute) {
+                                 TiffDecoder::Delegate* delegate) {
   if (!TIFFSetDirectory(tif_ctx_.get(), (uint16_t)frame)) {
     return false;
   }
@@ -229,25 +230,29 @@ bool CTiffContext::LoadFrameInfo(int32_t frame,
   TIFFGetField(tif_ctx_.get(), TIFFTAG_BITSPERSAMPLE, &tif_bpc);
   TIFFGetField(tif_ctx_.get(), TIFFTAG_ROWSPERSTRIP, &tif_rps);
 
+  ResUnit dpi_unit = ResUnit::kNone;
   uint16_t tif_resunit = 0;
   if (TIFFGetField(tif_ctx_.get(), TIFFTAG_RESOLUTIONUNIT, &tif_resunit)) {
-    pAttribute->dpi_unit_ =
-        static_cast<CFX_DIBAttribute::ResUnit>(tif_resunit - 1);
+    dpi_unit = static_cast<ResUnit>(tif_resunit - 1);
   } else {
-    pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitInch;
+    dpi_unit = ResUnit::kInch;
   }
 
+  int32_t x_dpi = -1;
   float tif_xdpi = 0.0f;
   TIFFGetField(tif_ctx_.get(), TIFFTAG_XRESOLUTION, &tif_xdpi);
   if (tif_xdpi) {
-    pAttribute->x_dpi_ = static_cast<int32_t>(tif_xdpi + 0.5f);
+    x_dpi = static_cast<int32_t>(tif_xdpi + 0.5f);
   }
 
+  int32_t y_dpi = -1;
   float tif_ydpi = 0.0f;
   TIFFGetField(tif_ctx_.get(), TIFFTAG_YRESOLUTION, &tif_ydpi);
   if (tif_ydpi) {
-    pAttribute->y_dpi_ = static_cast<int32_t>(tif_ydpi + 0.5f);
+    y_dpi = static_cast<int32_t>(tif_ydpi + 0.5f);
   }
+
+  delegate->TiffSetDpi(x_dpi, y_dpi, dpi_unit);
 
   FX_SAFE_INT32 checked_width = tif_width;
   FX_SAFE_INT32 checked_height = tif_height;
@@ -318,11 +323,11 @@ bool TiffDecoder::LoadFrameInfo(ProgressiveDecoderContext* context,
                                 int32_t* height,
                                 int32_t* comps,
                                 int32_t* bpc,
-                                CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
+                                Delegate* delegate) {
+  DCHECK(delegate);
 
   auto* ctx = static_cast<CTiffContext*>(context);
-  return ctx->LoadFrameInfo(frame, width, height, comps, bpc, pAttribute);
+  return ctx->LoadFrameInfo(frame, width, height, comps, bpc, delegate);
 }
 
 // static

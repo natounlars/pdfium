@@ -79,10 +79,10 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
                                     int32_t* height,
                                     bool* tb_flag,
                                     int32_t* components,
-                                    pdfium::span<const FX_ARGB>* palette,
-                                    CFX_DIBAttribute* pAttribute) {
+                                    pdfium::span<const FX_ARGB>* palette) {
     if (header_read_) {
       SkImageInfo info = decoder_->getInfo();
+
       *width = info.width();
       *height = info.height();
       *tb_flag = top_down_;
@@ -165,11 +165,7 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
     components_ = (bpp == 32) ? 4 : 3;
     *components = components_;
     *palette = {};
-    if (pAttribute) {
-      pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
-      pAttribute->x_dpi_ = 0;
-      pAttribute->y_dpi_ = 0;
-    }
+    delegate_->BmpSetDpi(0, 0, ResUnit::kMeter);
     header_read_ = true;
     return SkiaBmpDecoder::Status::kSuccess;
   }
@@ -394,11 +390,9 @@ SkiaBmpDecoder::Status SkiaBmpDecoder::ReadHeader(
     int32_t* height,
     bool* tb_flag,
     int32_t* components,
-    pdfium::span<const FX_ARGB>* palette,
-    CFX_DIBAttribute* pAttribute) {
+    pdfium::span<const FX_ARGB>* palette) {
   auto* ctx = static_cast<SkiaBmpContext*>(context);
-  return ctx->ReadHeader(width, height, tb_flag, components, palette,
-                         pAttribute);
+  return ctx->ReadHeader(width, height, tb_flag, components, palette);
 }
 
 // static

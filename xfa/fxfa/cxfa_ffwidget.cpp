@@ -126,25 +126,24 @@ RetainPtr<CFX_DIBitmap> XFA_LoadImageFromBuffer(
     int32_t& iImageYDpi) {
   auto pProgressiveDecoder = std::make_unique<ProgressiveDecoder>();
 
-  CFX_DIBAttribute dibAttr;
-  pProgressiveDecoder->LoadImageInfo(std::move(pImageFileRead), type, &dibAttr,
-                                     false);
-  switch (dibAttr.dpi_unit_) {
-    case CFX_DIBAttribute::kResUnitCentimeter:
-      dibAttr.x_dpi_ = static_cast<int32_t>(dibAttr.x_dpi_ * 2.54f);
-      dibAttr.y_dpi_ = static_cast<int32_t>(dibAttr.y_dpi_ * 2.54f);
+  pProgressiveDecoder->LoadImageInfo(std::move(pImageFileRead), type, false);
+  int32_t x_dpi = pProgressiveDecoder->GetXDpi();
+  int32_t y_dpi = pProgressiveDecoder->GetYDpi();
+  switch (pProgressiveDecoder->GetResUnit()) {
+    case fxcodec::ResUnit::kCentimeter:
+      x_dpi = static_cast<int32_t>(x_dpi * 2.54f);
+      y_dpi = static_cast<int32_t>(y_dpi * 2.54f);
       break;
-    case CFX_DIBAttribute::kResUnitMeter:
-      dibAttr.x_dpi_ =
-          static_cast<int32_t>(dibAttr.x_dpi_ / (float)100 * 2.54f);
-      dibAttr.y_dpi_ =
-          static_cast<int32_t>(dibAttr.y_dpi_ / (float)100 * 2.54f);
+    case fxcodec::ResUnit::kMeter:
+      x_dpi = static_cast<int32_t>(x_dpi / (float)100 * 2.54f);
+      y_dpi = static_cast<int32_t>(y_dpi / (float)100 * 2.54f);
       break;
     default:
       break;
   }
-  iImageXDpi = dibAttr.x_dpi_ > 1 ? dibAttr.x_dpi_ : (96);
-  iImageYDpi = dibAttr.y_dpi_ > 1 ? dibAttr.y_dpi_ : (96);
+  iImageXDpi = x_dpi > 1 ? x_dpi : (96);
+  iImageYDpi = y_dpi > 1 ? y_dpi : (96);
+
   if (pProgressiveDecoder->GetWidth() <= 0 ||
       pProgressiveDecoder->GetHeight() <= 0) {
     return nullptr;
