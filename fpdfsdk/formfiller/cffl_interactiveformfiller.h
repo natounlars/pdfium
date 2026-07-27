@@ -157,6 +157,8 @@ class CFFL_InteractiveFormFiller final : public IPWL_FillerNotify {
                         bool selected);
   bool IsIndexSelected(ObservedPtr<CPDFSDK_Widget>& pWidget, int index);
 
+  CFFL_FormField* GetFormField(CPDFSDK_Widget* pWidget);
+
  private:
   using WidgetToFormFillerMap =
       std::map<CPDFSDK_Widget*, std::unique_ptr<CFFL_FormField>>;
@@ -202,7 +204,6 @@ class CFFL_InteractiveFormFiller final : public IPWL_FillerNotify {
 #endif  // PDF_ENABLE_XFA
 
   bool IsFillingAllowed(CPDFSDK_Widget* pWidget) const;
-  CFFL_FormField* GetFormField(CPDFSDK_Widget* pWidget);
   CFFL_FormField* GetOrCreateFormField(CPDFSDK_Widget* pWidget);
   void UnregisterFormField(CPDFSDK_Widget* pWidget);
 
