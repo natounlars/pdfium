@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64dc7a1a_28339f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-27T06:12:57Z",
+      "side": 1,
+      "message": "Builds will fail for a while I update to the new API.",
+      "revId": "3362be588019cc9c27875a1f3da2f22086f93a77",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12c5c49c_27233ded",
         "filename": "fpdfsdk/fpdf_view.cpp",
         "patchSetId": 7
