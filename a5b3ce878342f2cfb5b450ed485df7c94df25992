@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c8e9d83_b69a4eb5",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T21:34:17Z",
+      "side": 1,
+      "message": "Why can\u0027t the caller be:\n\n```\ncase 24:\n  ConvertBuffer_Rgb2Gray\u003cFX_BGR_STRUCT\u003cuint8_t\u003e\u003e(...);\n  break;\ncase 32:\n  // Existing premul check goes here.\n  ConvertBuffer_Rgb2Gray\u003cFX_BGRA_STRUCT\u003cuint8_t\u003e\u003e(...);\n  break;\n```\n\nIt\u0027s not that much extra work for the caller, and ConvertBuffer_Rgb2Gray() becomes a simpler double for-loop without duplicate code.",
+      "parentUuid": "afae9fff_9a52ea5f",
+      "revId": "a5b3ce878342f2cfb5b450ed485df7c94df25992",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c85f205_a63d46ff",
         "filename": "core/fxge/dib/cfx_dibbase.cpp",
         "patchSetId": 2
