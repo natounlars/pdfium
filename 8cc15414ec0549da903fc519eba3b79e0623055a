@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609587b1_22c87ff2",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:14:49Z",
+      "side": 1,
+      "message": "Move below GetAvailInput().",
+      "revId": "8cc15414ec0549da903fc519eba3b79e0623055a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8312b1_e6072ee4",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:14:49Z",
+      "side": 1,
+      "message": "nit: Newline above.",
+      "revId": "8cc15414ec0549da903fc519eba3b79e0623055a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7b1d80_6cc3beec",
+        "filename": "core/fxcodec/progressive_decoder_context.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:14:49Z",
+      "side": 1,
+      "message": "BTW, I think all the Input() impls always return true.",
+      "revId": "8cc15414ec0549da903fc519eba3b79e0623055a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
