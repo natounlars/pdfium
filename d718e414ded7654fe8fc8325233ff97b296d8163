@@ -33,6 +33,24 @@
       "message": "Merge with line 285? Same for others.",
       "revId": "d718e414ded7654fe8fc8325233ff97b296d8163",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14148cb_3e9a7cd5",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T23:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e7821a_9c208b39",
+      "revId": "d718e414ded7654fe8fc8325233ff97b296d8163",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
