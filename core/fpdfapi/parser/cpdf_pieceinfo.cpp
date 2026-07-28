@@ -29,3 +29,24 @@ ByteString CPDF_PieceInfo::GetLastModifiedDate(
   return dict_->GetDictFor(application_name)
       ->GetByteStringFor("LastModified", "");
 }
+
+ByteString CPDF_PieceInfo::GetStringFromKey(ByteStringView application_name,
+                                            ByteStringView key) {
+  const CPDF_Dictionary* private_dict =
+      dict_->GetDictFor(application_name)->GetDictFor("Private");
+  return private_dict ? private_dict->GetByteStringFor(key, "") : "";
+}
+
+int CPDF_PieceInfo::GetIntFromKey(ByteStringView application_name,
+                                  ByteStringView key) {
+  const CPDF_Dictionary* private_dict =
+      dict_->GetDictFor(application_name)->GetDictFor("Private");
+  return private_dict ? private_dict->GetIntegerFor(key, 0) : 0;
+}
+
+bool CPDF_PieceInfo::GetBoolFromKey(ByteStringView application_name,
+                                    ByteStringView key) {
+  const CPDF_Dictionary* private_dict =
+      dict_->GetDictFor(application_name)->GetDictFor("Private");
+  return private_dict && private_dict->GetBooleanFor(key, false);
+}
