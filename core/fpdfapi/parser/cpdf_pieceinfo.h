@@ -22,6 +22,10 @@ class CPDF_PieceInfo {
 
   bool IsApplicationNamePresent(ByteStringView application_name) const;
   ByteString GetLastModifiedDate(ByteStringView application_name) const;
+  ByteString GetStringFromKey(ByteStringView application_name,
+                              ByteStringView key) const;
+  int GetIntFromKey(ByteStringView application_name, ByteStringView key) const;
+  bool GetBoolFromKey(ByteStringView application_name, ByteStringView key) const;
 
  private:
   CPDF_PieceInfo(RetainPtr<const CPDF_Dictionary> dict);
