@@ -33,6 +33,24 @@
       "message": "Even though this line is different from line 306, I think they can be the same if the code just directly assign the R/G/B/ channels. Alpha channel here is a self-assignment.",
       "revId": "0a1bfe0835bf074a5c0222ab1d7e8e58281a09b9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f30d403_a0b2e370",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T21:46:19Z",
+      "side": 1,
+      "message": "Indeed. But our robot overlords were convinced this allows assembly in registers followed by a single 32-bit store which would be more efficient in practice.",
+      "parentUuid": "0750d842_7ab24313",
+      "revId": "0a1bfe0835bf074a5c0222ab1d7e8e58281a09b9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
