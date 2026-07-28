@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6e1c80_76af8fb2",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "The immediate fields surrounding this are all characterists of the form field itself, while this is not. So don\u0027t wedge it into the middle of that list.",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d857dd_dd775bd5",
+        "filename": "fpdfsdk/formfiller/cffl_combobox_embeddertest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "All the pre-existing test cases call GetCFFLFormField(), but this test case does not. So maybe this should live in fpdfsdk/pwl/cpwl_combo_box_edit_embeddertest.cpp instead?",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3ea2d2_ed5e6343",
+        "filename": "fpdfsdk/formfiller/cffl_formfield.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "This always evaluates to true.",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4cd85c_88d37a35",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "Should there be a check for `context.page_view-\u003eIsValid()`?",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa1a388_2abd4cf1",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "Looking at WidgetContext and GetWidgetContext(), how does one figure out this is the field to check to determine if the WidgetContext is valid or not?",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "251ff7d8_4ec2cfc6",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "In cfx_bidi_resolver.h, `kAuto` is first, so why use a different order here?",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61140f21_c42902e8",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 3681,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "By definition, all the test cases here are for testing one API or another, so ust omit it from the name.",
+      "range": {
+        "startLine": 3681,
+        "startChar": 46,
+        "endLine": 3681,
+        "endChar": 49
+      },
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954db697_14cb4911",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "Right now, this test case is just a simple test of the APIs, but it would be more meaningful the test demonstrated the use case of these APIs.",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585048fd_f3f333a2",
+        "filename": "fpdfsdk/pwl/cpwl_edit_embeddertest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "Move closer to other CPWLEditEmbedderTest cases.",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fa071b_7ca57bec",
+        "filename": "fpdfsdk/pwl/cpwl_edit_embeddertest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "Does the order of this call and FormFillerAndWindowSetup() matter?",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0beb55cc_b2a0d108",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "There are many dictionaries in a PDF. This needs to be a bit more specific.",
+      "range": {
+        "startLine": 52,
+        "startChar": 62,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f3ae77_9de85ba9",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "Should this also mention this is in-memory?",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9772d45b_95fa815b",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "It would be nicer if this can be in just 1 place, so it doesn\u0027t get out of sync.",
+      "range": {
+        "startLine": 1854,
+        "startChar": 30,
+        "endLine": 1855,
+        "endChar": 54
+      },
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "d8861b21d7213d321c92cf424e6f53aa0db76e6a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ab2c47_ba8a7866",
+        "filename": "fpdfsdk/formfiller/cffl_interactiveformfiller.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure if FORM_SetTextDirection() needs direct access to this method. Maybe it should call a CFFL_InteractiveFormFiller method and let CFFL_InteractiveFormFiller plumb it down, instead of reaching into the layer below and directly interacting with that.\n\nAlso, this makes GetFormFieldForTesting() obsolete.",
+      "parentUuid": "10367b4e_328c2029",
+      "range": {
+        "startLine": 160,
+        "startChar": 47,
+        "endLine": 160,
+        "endChar": 56
+      },
+      "revId": "d8861b21d7213d321c92cf424e6f53aa0db76e6a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

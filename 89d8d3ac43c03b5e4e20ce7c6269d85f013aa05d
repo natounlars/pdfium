@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbbdbba0_ba058f5a",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T01:43:26Z",
+      "side": 1,
+      "message": "I agree the public API should make it clear, but this part is not the public API.",
+      "parentUuid": "be22c5e8_7a523b63",
+      "range": {
+        "startLine": 86,
+        "startChar": 42,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "89d8d3ac43c03b5e4e20ce7c6269d85f013aa05d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38f93950_e4dd5695",
         "filename": "fpdfsdk/fpdf_formfill.cpp",
         "patchSetId": 13
