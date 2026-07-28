@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225a1f03_666bb1fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T06:46:50Z",
+      "side": 1,
+      "message": "`FPDFPieceInfo_DocHasApplicationName` and `FPDFPieceInfo_GetDocLastModifiedDate` it is!",
+      "parentUuid": "1e345245_8d20b89e",
+      "revId": "a6c19ce323b14a488b869d08960fb9eeade5498c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83fdc8d4_0044e311",
