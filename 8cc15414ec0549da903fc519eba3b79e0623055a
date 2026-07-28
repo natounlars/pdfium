@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eafd801_b9bbfb13",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T00:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609587b1_22c87ff2",
+      "revId": "8cc15414ec0549da903fc519eba3b79e0623055a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8312b1_e6072ee4",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd513c1_ca17352e",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T00:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8312b1_e6072ee4",
+      "revId": "8cc15414ec0549da903fc519eba3b79e0623055a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7b1d80_6cc3beec",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-07-28T00:14:49Z",
       "side": 1,
       "message": "BTW, I think all the Input() impls always return true.",
+      "revId": "8cc15414ec0549da903fc519eba3b79e0623055a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bfc03b_b51c8d9e",
+        "filename": "core/fxcodec/progressive_decoder_context.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T00:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7b1d80_6cc3beec",
       "revId": "8cc15414ec0549da903fc519eba3b79e0623055a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
