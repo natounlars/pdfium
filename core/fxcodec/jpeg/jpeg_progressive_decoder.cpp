@@ -137,5 +137,4 @@ int JpegProgressiveDecoder::ReadScanline(ProgressiveDecoderContext* context,
   return nlines == 1 ? kOk : kError;
 }
 
-
 }  // namespace fxcodec
