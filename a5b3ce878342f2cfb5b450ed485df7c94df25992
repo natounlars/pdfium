@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45295ce_49155d67",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T21:14:39Z",
+      "side": 1,
+      "message": "we\u0027d still need to invoke based on runtime value from pSrcBitmap, so not really much opportunity for de-duplication.",
+      "parentUuid": "567b34ac_137de234",
+      "revId": "a5b3ce878342f2cfb5b450ed485df7c94df25992",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c85f205_a63d46ff",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-28T20:51:23Z",
       "side": 1,
       "message": "Increment by `dest_pitch` on each iteration.",
+      "revId": "a5b3ce878342f2cfb5b450ed485df7c94df25992",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca95022_44121867",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T21:14:39Z",
+      "side": 1,
+      "message": "Yeah, No, but to to it right, I\u0027d need to add a FX_SAFE_SIZE_T dest_offset etc, which is a few more lines of code.  This is a common pattern in the file to use the multiplication, we can get this later if you\u0027d like.",
+      "parentUuid": "6c85f205_a63d46ff",
       "revId": "a5b3ce878342f2cfb5b450ed485df7c94df25992",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
