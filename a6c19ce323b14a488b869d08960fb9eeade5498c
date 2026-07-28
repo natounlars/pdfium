@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df297e2_ae64b9ff",
+        "filename": "fpdfsdk/fpdf_view.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T06:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83fdc8d4_0044e311",
+      "revId": "a6c19ce323b14a488b869d08960fb9eeade5498c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0297ae25_09f601c8",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-28T06:26:47Z",
       "side": 1,
       "message": "newline",
+      "revId": "a6c19ce323b14a488b869d08960fb9eeade5498c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8697723e_dce0ecf9",
+        "filename": "fpdfsdk/fpdf_view.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T06:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0297ae25_09f601c8",
       "revId": "a6c19ce323b14a488b869d08960fb9eeade5498c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
