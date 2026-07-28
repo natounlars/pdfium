@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "675884fe_13b801be",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558dc04a_1fcbdb87",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3433bd68_a16bc11f",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec29edf_74eab377",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3433bd68_a16bc11f",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fec4bc1_2f416bb4",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-07-28T00:55:11Z",
       "side": 1,
       "message": "Use pdfium:WrapUnique() here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011cacfc_805a9f88",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fec4bc1_2f416bb4",
       "range": {
         "startLine": 20,
         "startChar": 9,
@@ -81,6 +141,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff331d1_29d3ff2b",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce93ac0a_04d761ed",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fafe3fb_f9f3fc60",
@@ -94,6 +178,24 @@
       "writtenOn": "2026-07-28T00:55:11Z",
       "side": 1,
       "message": "Please either move this into the public or private section.",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c9415e_59ea138c",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fafe3fb_f9f3fc60",
       "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -138,6 +240,48 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c6a3cd_f1bca744",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Plan to add a CreatefromPage at some point because seems /PieceInfo can also be there.",
+      "parentUuid": "df34bcf5_8970342d",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d9bb2f_650bd48b",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d0fbb8_2066f01d",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "562b1ba1_783dcb26",
@@ -151,6 +295,24 @@
       "writtenOn": "2026-07-28T00:55:11Z",
       "side": 1,
       "message": "Newline after.",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1977989e_ae3338ea",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "562b1ba1_783dcb26",
       "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
