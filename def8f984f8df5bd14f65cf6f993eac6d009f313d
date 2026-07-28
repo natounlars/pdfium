@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c6776e_dfb942ac",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T10:18:02Z",
+      "side": 1,
+      "message": "FYI: this safely double derefs, because the public API caller already checks IsApplicationNamePresent() and returns early if it is not present.\n\nLet me know if you\u0027d want me to add anything to the header to document this behaviour.",
+      "revId": "def8f984f8df5bd14f65cf6f993eac6d009f313d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
