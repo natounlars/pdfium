@@ -157,6 +157,8 @@ class CFFL_InteractiveFormFiller final : public IPWL_FillerNotify {
                         bool selected);
   bool IsIndexSelected(ObservedPtr<CPDFSDK_Widget>& pWidget, int index);
 
+  void UpdateFormFieldPWLWindowTextDirection(CPDFSDK_Widget* pWidget);
+
  private:
   using WidgetToFormFillerMap =
       std::map<CPDFSDK_Widget*, std::unique_ptr<CFFL_FormField>>;
