@@ -619,19 +619,13 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::ClipToInternal(
       auto dst_span =
           pNewBitmap->GetWritableScanlineAs<uint32_t>(row - rect.top);
       // Bounds check for free with first/subspan.
-      const uint32_t* src_scan =
-          src_span
-              .subspan(static_cast<size_t>(rect.left / 32),
-                       static_cast<size_t>(dword_count + 1))
-              .data();
-      uint32_t* dst_scan =
-          dst_span.first(static_cast<size_t>(dword_count)).data();
-      UNSAFE_TODO({
-        for (int i = 0; i < dword_count; ++i) {
-          dst_scan[i] =
-              (src_scan[i] << left_shift) | (src_scan[i + 1] >> right_shift);
-        }
-      });
+      auto src_subspan = src_span.subspan(static_cast<size_t>(rect.left / 32),
+                                          static_cast<size_t>(dword_count + 1));
+      auto dst_subspan = dst_span.first(static_cast<size_t>(dword_count));
+      for (auto [dst_dword, src1, src2] :
+           fxcrt::Zip(dst_subspan, src_subspan, src_subspan.subspan(1u))) {
+        dst_dword = (src1 << left_shift) | (src2 >> right_shift);
+      }
     }
   } else {
     std::optional<uint32_t> copy_len = fxge::CalculatePitch8(
@@ -650,11 +644,11 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::ClipToInternal(
     }
 
     for (int row = rect.top; row < rect.bottom; ++row) {
-      const uint8_t* src_scan =
-          GetScanline(row).subspan(offset.ValueOrDie()).data();
-      uint8_t* dest_scan =
-          pNewBitmap->GetWritableScanline(row - rect.top).data();
-      UNSAFE_TODO(FXSYS_memcpy(dest_scan, src_scan, copy_len.value()));
+      auto src_scan =
+          GetScanline(row).subspan(offset.ValueOrDie(), copy_len.value());
+      auto dest_scan = pNewBitmap->GetWritableScanline(row - rect.top)
+                           .first(copy_len.value());
+      fxcrt::Copy(src_scan, dest_scan);
     }
   }
   return pNewBitmap;
@@ -885,13 +879,11 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
   const int bytes_per_pixel = GetBPP() / 8;
   if (!bXFlip) {
     for (int row = 0; row < GetHeight(); ++row) {
-      UNSAFE_TODO({
-        const uint8_t* src_scan = GetScanline(row).data();
-        uint8_t* dest_scan =
-            pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-                .data();
-        FXSYS_memcpy(dest_scan, src_scan, GetPitch());
-      });
+      auto src_scan = GetScanline(row).first(GetPitch());
+      auto dest_scan =
+          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
+              .first(GetPitch());
+      fxcrt::Copy(src_scan, dest_scan);
     }
     return pFlipped;
   }
@@ -917,56 +909,37 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
 
   if (bytes_per_pixel == 1) {
     for (int row = 0; row < GetHeight(); ++row) {
-      UNSAFE_TODO({
-        const uint8_t* src_scan = GetScanline(row).data();
-        uint8_t* dest_scan =
-            pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-                .data();
-        dest_scan += (GetWidth() - 1) * bytes_per_pixel;
-        for (int col = 0; col < GetWidth(); ++col) {
-          *dest_scan = *src_scan;
-          --dest_scan;
-          ++src_scan;
-        }
-      });
+      auto src_scan = GetScanline(row).first(static_cast<size_t>(GetWidth()));
+      auto dest_scan =
+          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
+              .first(static_cast<size_t>(GetWidth()));
+      std::ranges::reverse_copy(src_scan, dest_scan.begin());
     }
     return pFlipped;
   }
 
   if (bytes_per_pixel == 3) {
     for (int row = 0; row < GetHeight(); ++row) {
-      UNSAFE_TODO({
-        const uint8_t* src_scan = GetScanline(row).data();
-        uint8_t* dest_scan =
-            pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-                .data();
-        dest_scan += (GetWidth() - 1) * bytes_per_pixel;
-        for (int col = 0; col < GetWidth(); ++col) {
-          FXSYS_memcpy(dest_scan, src_scan, 3);
-          dest_scan -= 3;
-          src_scan += 3;
-        }
-      });
+      auto src_scan = GetScanlineAs<FX_BGR_STRUCT<uint8_t>>(row).first(
+          static_cast<size_t>(GetWidth()));
+      auto dest_scan = pFlipped
+                           ->GetWritableScanlineAs<FX_BGR_STRUCT<uint8_t>>(
+                               bYFlip ? GetHeight() - row - 1 : row)
+                           .first(static_cast<size_t>(GetWidth()));
+      std::ranges::reverse_copy(src_scan, dest_scan.begin());
     }
     return pFlipped;
   }
 
   CHECK_EQ(bytes_per_pixel, 4);
   for (int row = 0; row < GetHeight(); ++row) {
-    UNSAFE_TODO({
-      const uint8_t* src_scan = GetScanline(row).data();
-      uint8_t* dest_scan =
-          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-              .data();
-      dest_scan += (GetWidth() - 1) * bytes_per_pixel;
-      for (int col = 0; col < GetWidth(); ++col) {
-        const auto* src_scan32 = reinterpret_cast<const uint32_t*>(src_scan);
-        uint32_t* dest_scan32 = reinterpret_cast<uint32_t*>(dest_scan);
-        *dest_scan32 = *src_scan32;
-        dest_scan -= 4;
-        src_scan += 4;
-      }
-    });
+    auto src_scan =
+        GetScanlineAs<uint32_t>(row).first(static_cast<size_t>(GetWidth()));
+    auto dest_scan = pFlipped
+                         ->GetWritableScanlineAs<uint32_t>(
+                             bYFlip ? GetHeight() - row - 1 : row)
+                         .first(static_cast<size_t>(GetWidth()));
+    std::ranges::reverse_copy(src_scan, dest_scan.begin());
   }
   return pFlipped;
 }
