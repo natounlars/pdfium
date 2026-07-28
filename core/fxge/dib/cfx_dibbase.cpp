@@ -180,19 +180,28 @@ void ConvertBuffer_Rgb2Gray(pdfium::span<uint8_t> dest_buf,
                             const RetainPtr<const CFX_DIBBase>& pSrcBitmap,
                             int src_left,
                             int src_top) {
-  const int bytes_per_pixel = pSrcBitmap->GetBPP() / 8;
-  const size_t x_offset = Fx2DSizeOrDie(src_left, bytes_per_pixel);
+  const int bpp = pSrcBitmap->GetBPP();
+  CHECK(bpp == 24 || bpp == 32);
   for (int row = 0; row < height; ++row) {
-    uint8_t* dest_scan =
-        dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch)).data();
-    const uint8_t* src_scan =
-        pSrcBitmap->GetScanline(src_top + row).subspan(x_offset).data();
-    UNSAFE_TODO({
-      for (int col = 0; col < width; ++col) {
-        *dest_scan++ = FXRGB2GRAY(src_scan[2], src_scan[1], src_scan[0]);
-        src_scan += bytes_per_pixel;
+    auto dest_scan = dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch))
+                         .first(static_cast<size_t>(width));
+    if (bpp == 24) {
+      auto src_scan =
+          pSrcBitmap->GetScanlineAs<FX_BGR_STRUCT<uint8_t>>(src_top + row)
+              .subspan(static_cast<size_t>(src_left),
+                       static_cast<size_t>(width));
+      for (auto [src_pix, dest_pix] : fxcrt::Zip(src_scan, dest_scan)) {
+        dest_pix = FXRGB2GRAY(src_pix.red, src_pix.green, src_pix.blue);
       }
-    });
+    } else {
+      auto src_scan =
+          pSrcBitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(src_top + row)
+              .subspan(static_cast<size_t>(src_left),
+                       static_cast<size_t>(width));
+      for (auto [src_pix, dest_pix] : fxcrt::Zip(src_scan, dest_scan)) {
+        dest_pix = FXRGB2GRAY(src_pix.red, src_pix.green, src_pix.blue);
+      }
+    }
   }
 }
 
