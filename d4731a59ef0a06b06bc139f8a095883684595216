@@ -83,6 +83,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacee52b_7070fc16",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:19:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the AI recommended that, but I would say it\u0027s situational. I noticed the existing test cases are a mess ordering-wise, so ok.",
+      "parentUuid": "555e44e1_df9d2c8b",
+      "revId": "d4731a59ef0a06b06bc139f8a095883684595216",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c99547f7_c6db7c7b",
