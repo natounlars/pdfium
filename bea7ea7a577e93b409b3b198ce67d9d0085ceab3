@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eee6e68_fde982e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:18:32Z",
+      "side": 1,
+      "message": "Also since the only way to CTOR the class involves having a valid dict_ means that most if (!dicts_) aren\u0027t really needed. Removing in the process.",
+      "revId": "bea7ea7a577e93b409b3b198ce67d9d0085ceab3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a0ff88a_9e5eb45b",
