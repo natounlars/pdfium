@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a15dedf_a8aee4e5",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-28T20:20:11Z",
+      "side": 1,
+      "message": "default return. If GetTextDirection() returns a value not covered by switch cases, no return value.",
+      "range": {
+        "startLine": 993,
+        "startChar": 29,
+        "endLine": 993,
+        "endChar": 30
+      },
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af3dbab_fe8cf547",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-28T20:20:11Z",
+      "side": 1,
+      "message": "refactor if-else block for switch, to be consistent with FORM_GetTextDirection",
+      "range": {
+        "startLine": 1006,
+        "startChar": 2,
+        "endLine": 1006,
+        "endChar": 8
+      },
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
