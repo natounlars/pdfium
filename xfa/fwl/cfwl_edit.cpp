@@ -1077,6 +1077,9 @@ void CFWL_Edit::OnChar(CFWL_MessageKey* pMsg) {
       if (pdfium::IsPlatformShortcutKey(pMsg->flags_)) {
         break;
       }
+      if (c < 32) {
+        break;
+      }
 
       edit_engine_->Insert(cursor_position_, WideString(c));
       SetCursorPosition(cursor_position_ + 1);
