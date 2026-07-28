@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11be7677_e6e5ad57",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:23:34Z",
+      "side": 1,
+      "message": "We dont need root as a local, since doc is already checked earlier.",
+      "revId": "ad6c80a90c47a6d4e99f4059f1487b33e73ff987",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8218aee0_a5bafaa1",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-28T02:23:34Z",
+      "side": 1,
+      "message": "Here too",
+      "revId": "ad6c80a90c47a6d4e99f4059f1487b33e73ff987",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
