@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558dc04a_1fcbdb87",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "Please consider reviewing your own CL and avoid silly things like this.",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3433bd68_a16bc11f",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "PDFium adds `// static` comments for static methods to make it more obvious without having to read the header.",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fec4bc1_2f416bb4",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "Use pdfium:WrapUnique() here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce93ac0a_04d761ed",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "The class would be easier to reason about if its factory method refused to create an instance when there\u0027s no /PieceInfo dictionary.",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fafe3fb_f9f3fc60",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "Please either move this into the public or private section.",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d0fbb8_2066f01d",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "Please follow the style guide here: https://google.github.io/styleguide/cppguide.html#Declaration_Order",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df34bcf5_8970342d",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "If there\u0027s no other \"Create\" methods, then just shorten this name to \"Create\" since there is nothing else to distinguish this method from.",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562b1ba1_783dcb26",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T00:55:11Z",
+      "side": 1,
+      "message": "Newline after.",
+      "revId": "185589f3ef1f127b968893c7b7793dc262b617a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
