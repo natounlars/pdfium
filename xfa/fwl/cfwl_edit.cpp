@@ -1077,6 +1077,14 @@ void CFWL_Edit::OnChar(CFWL_MessageKey* pMsg) {
       if (pdfium::IsPlatformShortcutKey(pMsg->flags_)) {
         break;
       }
+      // A modifier chord may produce a control character even when the
+      // modifier is not the platform shortcut key, e.g. Ctrl-C on Apple
+      // platforms, where the shortcut key is Command. Never type such
+      // characters. See https://crbug.com/528342021.
+      if (c < 32 && (pMsg->flags_ & XFA_FWL_KeyFlag::kCtrl ||
+                     pMsg->flags_ & XFA_FWL_KeyFlag::kCommand)) {
+        break;
+      }
 
       edit_engine_->Insert(cursor_position_, WideString(c));
       SetCursorPosition(cursor_position_ + 1);
