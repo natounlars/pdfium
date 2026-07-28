@@ -39,7 +39,6 @@ class JpegProgressiveDecoder {
   static int ReadScanline(ProgressiveDecoderContext* context,
                           uint8_t* dest_buf);
 
-
   // Only `static` methods.
   JpegProgressiveDecoder() = delete;
   JpegProgressiveDecoder(const JpegProgressiveDecoder&) = delete;
