@@ -4,7 +4,12 @@
 
 #include "fpdfsdk/formfiller/cffl_combobox.h"
 
+#include "core/fpdfdoc/cpdf_formfield.h"
+#include "core/fxcrt/cfx_bidi_resolver.h"
+#include "fpdfsdk/cpdfsdk_widget.h"
+#include "fpdfsdk/pwl/cpwl_combo_box.h"
 #include "fpdfsdk/pwl/cpwl_combo_box_embeddertest.h"
+#include "fpdfsdk/pwl/cpwl_edit.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 class CFFLComboBoxEmbedderTest : public CPWLComboBoxEmbedderTest {};
