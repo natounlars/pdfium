@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e1976b_626eae06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T21:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b2e790_51901a12",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "6b8bbfb42bc92790baec236ce27fe912c25519bb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41bffe19_5b35e4a4",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-28T21:12:29Z",
       "side": 1,
       "message": "I think LoadFrame() can just be folded into DecodeImage() here.",
+      "revId": "6b8bbfb42bc92790baec236ce27fe912c25519bb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca3768e_455a3d56",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T21:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41bffe19_5b35e4a4",
       "revId": "6b8bbfb42bc92790baec236ce27fe912c25519bb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38fe6154_4450083c",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T21:31:45Z",
+      "side": 1,
+      "message": "I\u0027ll document 0 in the next comment.",
+      "parentUuid": "589fb983_8c35f954",
+      "range": {
+        "startLine": 375,
+        "startChar": 69,
+        "endLine": 375,
+        "endChar": 70
+      },
+      "revId": "6b8bbfb42bc92790baec236ce27fe912c25519bb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6e412f_06cb15e2",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-07-28T21:12:29Z",
       "side": 1,
       "message": "Mention `frame_index` may not be applicable to certain decoders?",
+      "revId": "6b8bbfb42bc92790baec236ce27fe912c25519bb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16330195_02b618a8",
+        "filename": "core/fxcodec/progressive_decoder_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-28T21:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab6e412f_06cb15e2",
       "revId": "6b8bbfb42bc92790baec236ce27fe912c25519bb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
