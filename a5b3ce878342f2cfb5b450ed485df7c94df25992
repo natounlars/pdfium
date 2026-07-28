@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b3f696a_12ae217c",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-28T21:27:20Z",
+      "side": 1,
+      "message": "Lines 188-194 and lines 196-202 are essentially the same. The caller can do `ConvertBuffer_Rgb2Gray\u003cFX_BGRA_STRUCT\u003cuint8_t\u003e\u003e(...);` and such.",
+      "parentUuid": "b45295ce_49155d67",
+      "revId": "a5b3ce878342f2cfb5b450ed485df7c94df25992",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c85f205_a63d46ff",
         "filename": "core/fxge/dib/cfx_dibbase.cpp",
         "patchSetId": 2
