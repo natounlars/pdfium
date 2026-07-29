@@ -1,0 +1,248 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69881810_313c730b",
+        "filename": "core/fxcodec/bmp/bmp_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "Pre-existing: No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a72bbc0_67287cb0",
+        "filename": "core/fxcodec/bmp/bmp_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac273a03_1d6de221",
+        "filename": "core/fxcodec/bmp/cfx_bmpcontext.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "Forward declare instead.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ec3dc4_2d127b5d",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0dd8aa_eba6e431",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78307bb9_e5ffa788",
+        "filename": "core/fxcodec/gif/gif_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6438a7_98c0a45e",
+        "filename": "core/fxcodec/jpeg/jpeg_progressive_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "Pre-existing: No longer used.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c552d57_70974de6",
+        "filename": "core/fxcodec/jpeg/jpeg_progressive_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2a2884_cf879ab8",
+        "filename": "core/fxcodec/png/cpngcontext.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "Not needed.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a301f20_83b37a05",
+        "filename": "core/fxcodec/png/libpng_png_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16d1e61_00d33c75",
+        "filename": "core/fxcodec/png/skia_png_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b28dbfe_b6b5cd82",
+        "filename": "core/fxcodec/png/skia_png_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b0ebbd_a89ba2e2",
+        "filename": "core/fxcodec/png/skia_png_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143f84bf_313ea947",
+        "filename": "core/fxcodec/png/skia_png_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T21:29:27Z",
+      "side": 1,
+      "message": "Forward declare?",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
