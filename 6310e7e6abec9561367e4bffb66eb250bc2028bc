@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f70ef5_09bca366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-29T17:44:37Z",
+      "side": 1,
+      "message": "Hey guys, added a CL to add getters for the Private subdictionary in the PieceInfo dictionary. Thanks!",
+      "revId": "6310e7e6abec9561367e4bffb66eb250bc2028bc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
