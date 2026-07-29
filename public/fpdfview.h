@@ -1420,7 +1420,7 @@ FPDFPieceInfo_DocHasApplicationName(FPDF_DOCUMENT document,
 // Experimental API.
 // Function: FPDFPieceInfo_GetDocLastModifiedDate
 //          Function that returns the date created entry for the specific
-//          application name present in the /Pieceinfo dictionary.
+//          application name present in the /PieceInfo dictionary.
 // Parameters:
 //          document         - Handle to a document.
 //          application_name - The name of the particular application, the data
@@ -1431,15 +1431,84 @@ FPDFPieceInfo_DocHasApplicationName(FPDF_DOCUMENT document,
 // Return Value:
 //          An unsigned long representing the length of the string (hence the
 //          minimum buffer size needed to hold the string).
-//          Returns 0u if the /Pieceinfo dictionary is not present directly in
+//          Returns 0u if the /PieceInfo dictionary is not present directly in
 //          the root dictionary, if the application_name is not present within
-//          the /Pieceinfo dictionary, or if the string for LastModifiedDate is
+//          the /PieceInfo dictionary, or if the string for LastModifiedDate is
 //          not present in the dictionary.
 FPDF_EXPORT unsigned long FPDF_CALLCONV
 FPDFPieceInfo_GetDocLastModifiedDate(FPDF_DOCUMENT document,
                              FPDF_BYTESTRING application_name,
                              void* buffer,
                              unsigned long buflen);
+
+// Experimental API.
+// Function: FPDFPieceInfo_GetDocPrivateString
+//          Function that returns the string for the specific key in the
+//          /Private dictionary for a specified application name present in the
+//          /PieceInfo dictionary.
+// Parameters:
+//          document         - Handle to a document.
+//          application_name - The name of the particular application, the data
+//          for which is saved in the dictionary.
+//          key              - The key in the dictionary to get the string for.
+//          buffer           - The address of a buffer that receives the
+//          string.
+//          buflen           - The size of the buffer as an unsigned long.
+// Return Value:
+//          An unsigned long representing the length of the string (hence the
+//          minimum buffer size needed to hold the string).
+//          Returns 0u if the /PieceInfo dictionary is not present directly in
+//          the root dictionary or the application_name is not present within
+//          the /PieceInfo dictionary.
+//          Also returns 1u if the string for `key` is empty, the /Private
+//          nested dictionary isn't present, `key` doesn't exist in the
+//          dictionary or if the value for `key` is not a string.
+FPDF_EXPORT unsigned long FPDF_CALLCONV
+FPDFPieceInfo_GetDocPrivateString(FPDF_DOCUMENT document,
+                                  FPDF_BYTESTRING application_name,
+                                  FPDF_BYTESTRING key,
+                                  void* buffer,
+                                  unsigned long buflen);
+
+// Experimental API.
+// Function: FPDFPieceInfo_GetDocPrivateInt
+//          Function that returns the int for the specific key in the
+//          /Private dictionary for a specified application name present in the
+//          /PieceInfo dictionary.
+// Parameters:
+//          document         - Handle to a document.
+//          application_name - The name of the particular application, the data
+//          for which is saved in the dictionary.
+//          key              - The key in the dictionary to get the int for.
+// Return Value:
+//          An integer denoting the value of the specific key. In the case of an
+//          error (such as application_name not being present), -1 is returned.
+//          If the key is not found or if the specific application_name doesn't
+//          have a /Private sub-dictionary, 0 is returned.
+FPDF_EXPORT int FPDF_CALLCONV
+FPDFPieceInfo_GetDocPrivateInt(FPDF_DOCUMENT document,
+                               FPDF_BYTESTRING application_name,
+                               FPDF_BYTESTRING key);
+
+// Experimental API.
+// Function: FPDFPieceInfo_GetDocPrivateBool
+//          Function that returns a boolean for the specific key in the
+//          /Private dictionary for a specified application name present in the
+//          /PieceInfo dictionary.
+// Parameters:
+//          document         - Handle to a document.
+//          application_name - The name of the particular application, the data
+//          for which is saved in the dictionary.
+//          key              - The key in the dictionary to get the bool for.
+// Return Value:
+//          An FPDF_BOOL denoting the value of the specific key. In the case of an
+//          error (such as application_name not being present), false is returned.
+//          If the key is not found or if the specific application_name doesn't
+//          have a /Private sub-dictionary, false is returned.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPieceInfo_GetDocPrivateBool(FPDF_DOCUMENT document,
+                               FPDF_BYTESTRING application_name,
+                               FPDF_BYTESTRING key);
 
 // Experimental API.
 // Function: FPDF_GetXFAPacketCount
