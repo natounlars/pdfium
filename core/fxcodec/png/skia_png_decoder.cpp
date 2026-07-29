@@ -16,12 +16,6 @@
 namespace fxcodec {
 
 // static
-std::unique_ptr<ProgressiveDecoderContext> SkiaPngDecoder::StartDecode(
-    PngDecoderDelegate* delegate) {
-  return std::make_unique<SkiaPngContext>(delegate);
-}
-
-// static
 bool SkiaPngDecoder::ContinueDecode(ProgressiveDecoderContext* context,
                                     RetainPtr<CFX_CodecMemory> codec_memory) {
   auto* ctx = static_cast<SkiaPngContext*>(context);

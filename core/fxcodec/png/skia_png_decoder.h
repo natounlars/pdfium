@@ -8,7 +8,10 @@
 #include <memory>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/png/png_decoder_delegate.h"
+#include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/unowned_ptr.h"
 
 #ifndef PDF_ENABLE_XFA_PNG
 #error "PNG must be enabled"
@@ -20,17 +23,11 @@
 
 namespace fxcodec {
 
-class PngDecoderDelegate;
-class ProgressiveDecoderContext;
-
 // PNG decoder that uses the Skia library to decode pixels.  (Whether
 // `SkPngDecoder` vs `SkPngRustDecoder` is used depends on whether the build
 // configuration sets certain macro definitions like `PDF_ENABLE_RUST_PNG`).
 class SkiaPngDecoder {
  public:
-  static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
-      PngDecoderDelegate* delegate);
-
   static bool ContinueDecode(ProgressiveDecoderContext* context,
                              RetainPtr<CFX_CodecMemory> codec_memory);
 
