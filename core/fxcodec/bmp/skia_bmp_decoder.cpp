@@ -11,12 +11,6 @@
 namespace fxcodec {
 
 // static
-std::unique_ptr<ProgressiveDecoderContext> SkiaBmpDecoder::StartDecode(
-    BmpDecoderDelegate* pDelegate) {
-  return std::make_unique<SkiaBmpContext>(pDelegate);
-}
-
-// static
 ProgressiveDecoderContext::Status SkiaBmpDecoder::ReadHeader(
     ProgressiveDecoderContext* context,
     int32_t* width,
