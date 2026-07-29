@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62aabc24_e040b7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:36:19Z",
+      "side": 1,
+      "message": "needs re-stamp following file set change, assuming it builds this time ...",
+      "revId": "ad896e97e99d13bddf60d70a4694c81338e78e59",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
