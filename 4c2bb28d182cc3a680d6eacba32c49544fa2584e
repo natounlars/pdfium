@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33981612_cc448692",
+        "filename": "core/fxcodec/jpeg/cjpegcontext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T19:34:19Z",
+      "side": 1,
+      "message": "Since this is now a header file, please remove this `using` declaration to avoid polluting the global namespace. The code using `CJpegContext` in `jpeg_progressive_decoder.cpp` is already inside `namespace fxcodec`, so it won\u0027t require any changes.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "4c2bb28d182cc3a680d6eacba32c49544fa2584e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016e0f72_ddf1d024",
+        "filename": "core/fxcodec/png/cpngcontext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T19:34:19Z",
+      "side": 1,
+      "message": "Since this is now a header file, please remove this `using` declaration to avoid polluting the global namespace. For the usages in `libpng_png_decoder.cpp` that are inside `extern \"C\"` blocks, you can explicitly use `fxcodec::CPngContext` instead.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "4c2bb28d182cc3a680d6eacba32c49544fa2584e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
