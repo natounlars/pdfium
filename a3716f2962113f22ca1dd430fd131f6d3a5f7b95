@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4a08df_bbdedd62",
+        "filename": "core/fxcodec/jpeg/cjpegcontext.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T20:12:15Z",
+      "side": 1,
+      "message": "Since you are explicitly keeping track of whether the decompress struct was successfully created, it might be safer to wrap this in an `if (create_ok_)` block to avoid passing an uninitialized or partially initialized struct to `jpeg_destroy_decompress`.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "a3716f2962113f22ca1dd430fd131f6d3a5f7b95",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4548a56_feffb3ca",
+        "filename": "core/fxcodec/jpeg/jpeg_progressive_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T20:12:15Z",
+      "side": 1,
+      "message": "`ReadScanline` returns an `int` representing one of the status codes (`kOk`, `kError`, `kFatal`, etc.). \nReturning `false` here evaluates to `0`, which corresponds to `kOk`. This means the caller might assume the scanline was successfully read and proceed with uninitialized data. \nYou should probably return `kError` instead.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "a3716f2962113f22ca1dd430fd131f6d3a5f7b95",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e3dfee_32f8872e",
+        "filename": "core/fxcodec/png/cpngcontext.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T20:12:15Z",
+      "side": 1,
+      "message": "Since `png_` and `info_` have both been verified to be non-null directly above this code, you don\u0027t need the ternary operators here. You can just pass their addresses directly:\n```cpp\npng_destroy_read_struct(\u0026png_, \u0026info_, nullptr);\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "a3716f2962113f22ca1dd430fd131f6d3a5f7b95",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
