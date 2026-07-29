@@ -507,6 +507,9 @@ int CheckPDFiumCApi() {
     CHK(FPDFBitmap_GetWidth);
     CHK(FPDFPieceInfo_DocHasApplicationName);
     CHK(FPDFPieceInfo_GetDocLastModifiedDate);
+    CHK(FPDFPieceInfo_GetDocPrivateBool);
+    CHK(FPDFPieceInfo_GetDocPrivateInt);
+    CHK(FPDFPieceInfo_GetDocPrivateString);
 #ifdef PDF_ENABLE_XFA
     CHK(FPDF_BStr_Clear);
     CHK(FPDF_BStr_Init);
