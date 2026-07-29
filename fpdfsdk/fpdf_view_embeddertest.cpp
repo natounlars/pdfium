@@ -2185,3 +2185,77 @@ TEST_F(FPDFViewEmbedderTest, PieceInfoGetLastModifiedDate) {
   EXPECT_EQ(0u, FPDFPieceInfo_GetDocLastModifiedDate(
                     document(), "NotARealApplication", buf.data(), buf.size()));
 }
+
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetStringFromPrivateDict) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+  std::vector<char> buf(128);
+  ASSERT_TRUE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "RealApplication"));
+  constexpr char test_data[] = "Potato";
+
+  EXPECT_EQ(1u, FPDFPieceInfo_GetDocPrivateString(document(), "RealApplication",
+                                                  "InvalidKey", buf.data(), 5));
+  EXPECT_STREQ("", buf.data());
+
+  // Since the buffer is too small, it remains empty, with the required length
+  // being returned.
+  EXPECT_EQ(sizeof(test_data),
+            FPDFPieceInfo_GetDocPrivateString(document(), "RealApplication",
+                                              "Codename", buf.data(), 5));
+  EXPECT_STREQ("", buf.data());
+
+  EXPECT_EQ(sizeof(test_data), FPDFPieceInfo_GetDocPrivateString(
+                                   document(), "RealApplication", "Codename",
+                                   buf.data(), buf.size()));
+  EXPECT_STREQ("Potato", buf.data());
+
+  ASSERT_FALSE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "NotARealApplication"));
+  EXPECT_EQ(0u, FPDFPieceInfo_GetDocPrivateString(
+                    document(), "NotARealApplication", "Codename", buf.data(),
+                    buf.size()));
+}
+
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetIntFromPrivateDict) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+
+  ASSERT_TRUE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "RealApplication"));
+  ASSERT_FALSE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "NotARealApplication"));
+
+  EXPECT_EQ(-1, FPDFPieceInfo_GetDocPrivateInt(
+                    document(), "NotARealApplication", "Codename"));
+
+  EXPECT_EQ(0, FPDFPieceInfo_GetDocPrivateInt(document(), "RealApplication",
+                                              "InvalidKey"));
+
+  // The key is not an int.
+  EXPECT_EQ(0, FPDFPieceInfo_GetDocPrivateInt(document(), "RealApplication",
+                                              "Codename"));
+
+  EXPECT_EQ(2147483647, FPDFPieceInfo_GetDocPrivateInt(
+                            document(), "RealApplication", "InternalRevision"));
+}
+
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetBoolFromPrivateDict) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+
+  ASSERT_TRUE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "RealApplication"));
+  ASSERT_FALSE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "NotARealApplication"));
+
+  EXPECT_FALSE(FPDFPieceInfo_GetDocPrivateBool(
+      document(), "NotARealApplication", "Codename"));
+
+  EXPECT_FALSE(FPDFPieceInfo_GetDocPrivateInt(document(), "RealApplication",
+                                              "InvalidKey"));
+
+  // The key is not a boolean.
+  EXPECT_FALSE(FPDFPieceInfo_GetDocPrivateBool(document(), "RealApplication",
+                                               "Codename"));
+
+  EXPECT_TRUE(FPDFPieceInfo_GetDocPrivateInt(document(), "RealApplication",
+                                             "ValidBoolKey"));
+}

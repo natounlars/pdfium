@@ -1586,3 +1586,71 @@ FPDFPieceInfo_GetDocLastModifiedDate(FPDF_DOCUMENT document,
       info->GetLastModifiedDate(application_name),
       UNSAFE_BUFFERS(SpanFromFPDFApiArgs(buffer, buflen)));
 }
+
+FPDF_EXPORT unsigned long FPDF_CALLCONV
+FPDFPieceInfo_GetDocPrivateString(FPDF_DOCUMENT document,
+                                  FPDF_BYTESTRING application_name,
+                                  FPDF_BYTESTRING key,
+                                  void* buffer,
+                                  unsigned long buflen) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(document);
+  if (!doc) {
+    return 0;
+  }
+
+  std::unique_ptr<CPDF_PieceInfo> info =
+      CPDF_PieceInfo::CreateFromDocument(doc);
+  if (!info) {
+    return 0;
+  }
+  if (!info->IsApplicationNamePresent(application_name)) {
+    return 0;
+  }
+
+  // SAFETY: required from caller.
+  return NulTerminateMaybeCopyAndReturnLength(
+      info->GetStringFromKey(application_name, key),
+      UNSAFE_BUFFERS(SpanFromFPDFApiArgs(buffer, buflen)));
+}
+
+FPDF_EXPORT int FPDF_CALLCONV
+FPDFPieceInfo_GetDocPrivateInt(FPDF_DOCUMENT document,
+                               FPDF_BYTESTRING application_name,
+                               FPDF_BYTESTRING key) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(document);
+  if (!doc) {
+    return -1;
+  }
+
+  std::unique_ptr<CPDF_PieceInfo> info =
+      CPDF_PieceInfo::CreateFromDocument(doc);
+  if (!info) {
+    return -1;
+  }
+  if (!info->IsApplicationNamePresent(application_name)) {
+    return -1;
+  }
+
+  return info->GetIntFromKey(application_name, key);
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPieceInfo_GetDocPrivateBool(FPDF_DOCUMENT document,
+                                FPDF_BYTESTRING application_name,
+                                FPDF_BYTESTRING key) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(document);
+  if (!doc) {
+    return false;
+  }
+
+  std::unique_ptr<CPDF_PieceInfo> info =
+      CPDF_PieceInfo::CreateFromDocument(doc);
+  if (!info) {
+    return false;
+  }
+  if (!info->IsApplicationNamePresent(application_name)) {
+    return false;
+  }
+
+  return info->GetBoolFromKey(application_name, key);
+}
