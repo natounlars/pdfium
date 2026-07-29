@@ -1,4 +1,8 @@
 specific_include_rules = {
+  "skia_bmp_context\.cpp": [
+    '+third_party/skia/experimental/rust_bmp',
+    '+third_party/skia/include',
+  ],
   "skia_bmp_decoder\.cpp": [
     '+third_party/skia/experimental/rust_bmp',
     '+third_party/skia/include',
