@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19df719_6b74675e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:07:02Z",
+      "side": 1,
+      "message": "Addressing comments from: https://pdfium-review.googlesource.com/c/151971\nNamely:\n1. \"Should you make sure line_start \u003e 0 as well? the CheckAdd doesn\u0027t do that you could get a negative number in safe_line_end.\"\n2. \"Does this check the bounds of the utf16_text_? I don\u0027t see anywhere else that line_start and line_length are checked to be within the bounds. Might be good to comment where it\u0027s checked that the indexes are in bounds.\"\n3. \"It would be good to test some of the other failure cases. I think maybe invalid utf16 bytes would do it for one.\"",
+      "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
