@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d81268_a1f5dc88",
+        "filename": "core/fxcodec/bmp/skia_bmp_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T20:34:06Z",
+      "side": 1,
+      "message": "Forward declare?",
+      "revId": "b3fa5a059efa94987be169bc1e7523fdd5cfd156",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ab29f0_194dd4ec",
+        "filename": "core/fxcodec/png/cpngcontext.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T20:34:06Z",
+      "side": 1,
+      "message": "Should this be part of CPngContext?",
+      "revId": "b3fa5a059efa94987be169bc1e7523fdd5cfd156",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
