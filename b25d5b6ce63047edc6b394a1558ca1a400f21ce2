@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4e13fb_a5e20f59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5038960
+      },
+      "writtenOn": "2026-07-29T14:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91141ce6_bae57750",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "b25d5b6ce63047edc6b394a1558ca1a400f21ce2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa4c8ce_abc111a2",
@@ -47,6 +71,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8591ed_4484b1fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5038960
+      },
+      "writtenOn": "2026-07-29T14:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa4c8ce_abc111a2",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "b25d5b6ce63047edc6b394a1558ca1a400f21ce2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74e2337_6e915c08",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-07-27T16:21:43Z",
       "side": 1,
       "message": "redundant, discard this paragraph please given bug link and tests.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "b25d5b6ce63047edc6b394a1558ca1a400f21ce2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9312aabe_25dfe419",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5038960
+      },
+      "writtenOn": "2026-07-29T14:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74e2337_6e915c08",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -100,6 +172,30 @@
       "writtenOn": "2026-07-27T16:21:43Z",
       "side": 1,
       "message": "insert actual bug number.",
+      "range": {
+        "startLine": 104,
+        "startChar": 32,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "b25d5b6ce63047edc6b394a1558ca1a400f21ce2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd743dee_0c887d2b",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5038960
+      },
+      "writtenOn": "2026-07-29T14:25:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c50547_2b0a75e8",
       "range": {
         "startLine": 104,
         "startChar": 32,
