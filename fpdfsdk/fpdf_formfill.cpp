@@ -7,6 +7,7 @@
 #include "public/fpdf_formfill.h"
 
 #include <memory>
+#include <optional>
 #include <utility>
 #include <variant>
 
@@ -21,6 +22,7 @@
 #include "core/fpdfdoc/cpdf_formcontrol.h"
 #include "core/fpdfdoc/cpdf_formfield.h"
 #include "core/fpdfdoc/cpdf_interactiveform.h"
+#include "core/fxcrt/notreached.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
@@ -29,6 +31,7 @@
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/cpdfsdk_interactiveform.h"
 #include "fpdfsdk/cpdfsdk_pageview.h"
+#include "fpdfsdk/cpdfsdk_widget.h"
 #include "public/fpdfview.h"
 
 #ifdef PDF_ENABLE_XFA
@@ -166,6 +169,41 @@ static_assert(static_cast<int>(CPDF_AAction::kDocumentPrinted) ==
               "DocumentPrinted action must match");
 
 namespace {
+
+struct WidgetContext {
+  CPDFSDK_FormFillEnvironment* form_fill_env = nullptr;
+  CPDFSDK_PageView* page_view = nullptr;
+  CPDFSDK_Widget* widget = nullptr;
+  CPDF_FormField* form_field = nullptr;
+};
+
+std::optional<WidgetContext> GetWidgetContext(FPDF_FORMHANDLE handle,
+                                              FPDF_ANNOTATION annot) {
+  auto* form_fill_env = CPDFSDKFormFillEnvironmentFromFPDFFormHandle(handle);
+  if (!form_fill_env) {
+    return std::nullopt;
+  }
+  auto* annot_context = CPDFAnnotContextFromFPDFAnnotation(annot);
+  if (!annot_context) {
+    return std::nullopt;
+  }
+  auto* page_view =
+      form_fill_env->GetOrCreatePageView(annot_context->GetPage());
+  if (!page_view->IsValid()) {
+    return std::nullopt;
+  }
+  auto* sdk_annot = page_view->GetAnnotByDict(annot_context->GetAnnotDict());
+  if (!sdk_annot ||
+      sdk_annot->GetAnnotSubtype() != CPDF_Annot::Subtype::WIDGET) {
+    return std::nullopt;
+  }
+  auto* widget = ToCPDFSDKWidget(sdk_annot);
+  auto* form_field = widget->GetFormField();
+  if (!form_field) {
+    return std::nullopt;
+  }
+  return WidgetContext{form_fill_env, page_view, widget, form_field};
+}
 
 CPDFSDK_PageView* FormHandleToPageView(FPDF_FORMHANDLE hHandle,
                                        FPDF_PAGE fpdf_page) {
@@ -935,4 +973,57 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
 FORM_IsIndexSelected(FPDF_FORMHANDLE hHandle, FPDF_PAGE page, int index) {
   CPDFSDK_PageView* pPageView = FormHandleToPageView(hHandle, page);
   return pPageView && pPageView->IsIndexSelected(index);
+}
+
+FPDF_EXPORT FPDF_TEXT_DIRECTION FPDF_CALLCONV
+FORM_GetTextDirection(FPDF_FORMHANDLE handle, FPDF_ANNOTATION annot) {
+  std::optional<WidgetContext> context = GetWidgetContext(handle, annot);
+  if (!context.has_value()) {
+    return FPDF_TEXTDIR_UNKNOWN;
+  }
+
+  switch (context->form_field->GetTextDirection()) {
+    case CFX_BidiResolver::ParagraphDirection::kAuto:
+      return FPDF_TEXTDIR_AUTO;
+    case CFX_BidiResolver::ParagraphDirection::kLeftToRight:
+      return FPDF_TEXTDIR_LTR;
+    case CFX_BidiResolver::ParagraphDirection::kRightToLeft:
+      return FPDF_TEXTDIR_RTL;
+  }
+  NOTREACHED();
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FORM_SetTextDirection(FPDF_FORMHANDLE handle,
+                      FPDF_ANNOTATION annot,
+                      FPDF_TEXT_DIRECTION direction) {
+  std::optional<WidgetContext> context = GetWidgetContext(handle, annot);
+  if (!context.has_value()) {
+    return false;
+  }
+
+  CFX_BidiResolver::ParagraphDirection paragraph_direction;
+  switch (direction) {
+    case FPDF_TEXTDIR_AUTO:
+      paragraph_direction = CFX_BidiResolver::ParagraphDirection::kAuto;
+      break;
+    case FPDF_TEXTDIR_LTR:
+      paragraph_direction = CFX_BidiResolver::ParagraphDirection::kLeftToRight;
+      break;
+    case FPDF_TEXTDIR_RTL:
+      paragraph_direction = CFX_BidiResolver::ParagraphDirection::kRightToLeft;
+      break;
+    default:
+      return false;
+  }
+
+  context->form_field->SetTextDirection(paragraph_direction);
+
+  CFFL_InteractiveFormFiller* form_filler =
+      context->form_fill_env->GetInteractiveFormFiller();
+  if (form_filler) {
+    form_filler->UpdateFormFieldTextDirection(context->widget);
+  }
+
+  return true;
 }

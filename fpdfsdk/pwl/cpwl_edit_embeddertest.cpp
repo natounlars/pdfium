@@ -7,6 +7,8 @@
 #include <utility>
 
 #include "constants/ascii.h"
+#include "core/fpdfdoc/cpdf_formfield.h"
+#include "core/fxcrt/cfx_bidi_resolver.h"
 #include "fpdfsdk/cpdfsdk_annotiterator.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
@@ -801,6 +803,37 @@ TEST_F(CPWLEditEmbedderTest, DeleteSelectionUndoRedo) {
   EXPECT_EQ(L"", GetCPWLEdit()->GetText());
   EXPECT_EQ(L"", GetCPWLEdit()->GetSelectedText());
   EXPECT_FALSE(GetCPWLEdit()->CanRedo());
+}
+
+TEST_F(CPWLEditEmbedderTest, TextDirectionPassedToPWLEdit) {
+  ScopedPage page = CreateAndInitializeFormPDF();
+  ASSERT_TRUE(page);
+
+  CPDFSDK_Widget* annot = GetCPDFSDKAnnot();
+  CPDF_FormField* form_field = annot->GetFormField();
+
+  // Test Initialization Path:
+  // Set the text direction on the form field before the PWL window is created.
+  form_field->SetTextDirection(
+      CFX_BidiResolver::ParagraphDirection::kRightToLeft);
+
+  // Creating the window should seed the internal CPWL_Edit with the RTL
+  // direction.
+  FormFillerAndWindowSetup(annot);
+  CPWL_Edit* edit = GetCPWLEdit();
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kRightToLeft,
+            edit->GetTextDirection());
+
+  // Test Dynamic Update Path:
+  // Change the text direction on the form field after the PWL window already
+  // exists.
+  form_field->SetTextDirection(
+      CFX_BidiResolver::ParagraphDirection::kLeftToRight);
+  GetCFFLFormFiller()->UpdatePWLWindowTextDirection();
+
+  // The internal CPWL_Edit should be dynamically updated to the LTR direction.
+  EXPECT_EQ(CFX_BidiResolver::ParagraphDirection::kLeftToRight,
+            edit->GetTextDirection());
 }
 
 TEST_F(CPWLEditMultilineEmbedderTest, ReturnUndoRedo) {
