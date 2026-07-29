@@ -33,5 +33,4 @@ class CPngContext final : public ProgressiveDecoderContext {
 };
 
 }  // namespace fxcodec
-
 #endif  // CORE_FXCODEC_PNG_CPNGCONTEXT_H_

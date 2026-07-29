@@ -11,7 +11,6 @@
 
 #include <memory>
 
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/fx_system.h"
@@ -30,8 +29,6 @@ class CFX_DIBAttribute;
 
 class BmpDecoder {
  public:
-  static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
-      BmpDecoderDelegate* pDelegate);
   static ProgressiveDecoderContext::Status ReadHeader(
       ProgressiveDecoderContext* context,
       int32_t* width,

@@ -32,17 +32,6 @@ static void JpegLoadAttribute(const jpeg_decompress_struct& info,
 namespace fxcodec {
 
 // static
-std::unique_ptr<ProgressiveDecoderContext> JpegProgressiveDecoder::Start() {
-  auto context = std::make_unique<CJpegContext>();
-  if (!jpeg_common_create_decompress(&context->common_)) {
-    return nullptr;
-  }
-  context->common_.cinfo.src = &context->common_.source_mgr;
-  context->common_.skip_size = 0;
-  return context;
-}
-
-// static
 int JpegProgressiveDecoder::ReadHeader(ProgressiveDecoderContext* context,
                                        int* width,
                                        int* height,
@@ -51,6 +40,9 @@ int JpegProgressiveDecoder::ReadHeader(ProgressiveDecoderContext* context,
   DCHECK(pAttribute);
 
   auto* ctx = static_cast<CJpegContext*>(context);
+  if (!ctx->create_ok_) {
+    return kError;
+  }
   int ret = jpeg_common_read_header(&ctx->common_, TRUE);
   if (ret == -1) {
     return kFatal;
@@ -71,6 +63,9 @@ int JpegProgressiveDecoder::ReadHeader(ProgressiveDecoderContext* context,
 // static
 bool JpegProgressiveDecoder::StartScanline(ProgressiveDecoderContext* context) {
   auto* ctx = static_cast<CJpegContext*>(context);
+  if (!ctx->create_ok_) {
+    return false;
+  }
   ctx->common_.cinfo.scale_denom = 1;
   return !!jpeg_common_start_decompress(&ctx->common_);
 }
@@ -79,12 +74,14 @@ bool JpegProgressiveDecoder::StartScanline(ProgressiveDecoderContext* context) {
 int JpegProgressiveDecoder::ReadScanline(ProgressiveDecoderContext* context,
                                          unsigned char* dest_buf) {
   auto* ctx = static_cast<CJpegContext*>(context);
+  if (!ctx->create_ok_) {
+    return false;
+  }
   int nlines = jpeg_common_read_scanlines(&ctx->common_, &dest_buf, 1);
   if (nlines == -1) {
     return kFatal;
   }
   return nlines == 1 ? kOk : kError;
 }
-
 
 }  // namespace fxcodec
