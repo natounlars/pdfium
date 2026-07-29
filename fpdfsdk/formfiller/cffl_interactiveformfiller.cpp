@@ -610,6 +610,20 @@ bool CFFL_InteractiveFormFiller::Redo(CPDFSDK_Widget* pWidget) {
   return pFormField && pFormField->Redo();
 }
 
+void CFFL_InteractiveFormFiller::UpdateFormFieldTextDirection(
+    CPDFSDK_Widget* widget) {
+  CFFL_FormField* cffl_form_field = GetFormField(widget);
+  if (cffl_form_field) {
+    cffl_form_field->UpdatePWLWindowTextDirection();
+  }
+
+  CPDFSDK_PageView* page_view = widget->GetPageView();
+  if (page_view) {
+    widget->UpdateField();
+    page_view->UpdateRects({widget->GetRect()});
+  }
+}
+
 void CFFL_InteractiveFormFiller::UnregisterFormField(CPDFSDK_Widget* pWidget) {
   auto it = map_.find(pWidget);
   if (it == map_.end()) {
