@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb4c876_a41115f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T20:49:37Z",
+      "side": 1,
+      "message": "Addressing comments from: https://pdfium-review.googlesource.com/c/151971\nNamely:\n1. \"It probably would be good to mark this final since none of the methods are virtual. Not having a virtual destructor can cause problems in the event someone decides to subclass it.\"\n2. \"It would be good to document that if this fails it will return nullptr\"\n3. \"You could make both constructors take a const ref to avoid the move until the very end so it only happens once instead of potentially 3 times. string_view is also an option but I think const ref works fine.\"\n4. \"/*maxRunCount\u003d*/ would be nice. Same in the function below too.\"\n5. \"/*embeddingLevels\u003d*/ would be nice\"",
+      "revId": "fa814d56925f0403202715948a2165f419236998",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
