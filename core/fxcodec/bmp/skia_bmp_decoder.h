@@ -32,8 +32,6 @@ class CFX_DIBAttribute;
 // BMP decoder that uses Skia's Rust BMP decoder to decode pixels.
 class SkiaBmpDecoder {
  public:
-  static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
-      BmpDecoderDelegate* delegate);
   static ProgressiveDecoderContext::Status ReadHeader(
       ProgressiveDecoderContext* context,
       int32_t* width,

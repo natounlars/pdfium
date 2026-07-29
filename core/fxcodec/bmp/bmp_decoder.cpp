@@ -17,12 +17,6 @@
 namespace fxcodec {
 
 // static
-std::unique_ptr<ProgressiveDecoderContext> BmpDecoder::StartDecode(
-    BmpDecoderDelegate* pDelegate) {
-  return std::make_unique<CFX_BmpContext>(pDelegate);
-}
-
-// static
 ProgressiveDecoderContext::Status BmpDecoder::ReadHeader(
     ProgressiveDecoderContext* context,
     int32_t* width,
