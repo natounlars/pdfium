@@ -16,6 +16,131 @@
       "message": "method placements were a bit messy so tried to be as consistent as I saw fit",
       "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce2d6a2_b0cb3534",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "Why store this value in CPDF_FormField? Why not in CPDFSDK_Widget?",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811451d2_991ac9a4",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "I think if all the other comments get addressed, then `widget` will be the only field left.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a20eaf9_ad907600",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "Not needed, since this is used to get CFFL_InteractiveFormFiller, but `widget` can get that as well.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9c4aa9_06462cd6",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "Now unused.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2906fac9_7c480fe8",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "This is redundant with the ToCPDFSDKWidget() call below. Just check if `widget` is null instead. No need to even have `sdk_annot`.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 68
+      },
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabc8f20_8b8f4171",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "Can CFFL_InteractiveFormFiller::UpdateFormFieldTextDirection() take care of this as well via a second parameter? For comparison, SetIndexSelected() takes multiple parameters.\n\nNote that `form_field` in WidgetContext probably isn\u0027t necessary if you delegate the work to the layer(s) below. Will need to plumb through CPDFSDK_Widget or move the direction storage into CPDFSDK_Widget.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773ae622_f67eafa5",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "This is always true.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

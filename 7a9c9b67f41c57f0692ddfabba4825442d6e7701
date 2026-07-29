@@ -212,6 +212,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9292a095_428c017d",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "Thanks for doing that. If WidgetContext was truly necessary, this would have indeed been a good way to ensure it\u0027s always fully initialized, or nullopt. See other comments about maybe getting rid of it.",
+      "parentUuid": "fe001b1d_d79abf59",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "251ff7d8_4ec2cfc6",

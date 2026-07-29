@@ -261,6 +261,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9a37a77_23409de8",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "Please preserve this comment at the new location.",
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75aed626_76f84f0e",
         "filename": "fpdfsdk/pwl/cpwl_combo_box_edit_embeddertest.cpp",
         "patchSetId": 19
@@ -290,6 +307,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "75aed626_76f84f0e",
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42de0fb8_5cfa477b",
+        "filename": "fpdfsdk/pwl/cpwl_combo_box_edit_embeddertest.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-29T06:04:27Z",
+      "side": 1,
+      "message": "If you\u0027d like, you can preserve this in the comment with more context. e.g. \"Set the text direction ... is created, to test FooClass\u0027s initialization path.\"",
+      "parentUuid": "d4eff4b0_1e20fad7",
       "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
