@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b10676a_4b14ba43",
+        "filename": "fpdfsdk/formfiller/cffl_formfield.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T20:33:18Z",
+      "side": 1,
+      "message": "I would argue to iterate over all of `maps_`. Because text direction is a property of the underlying widget itself, if that widget happens to be rendered simultaneously in multiple page views (and therefore have multiple PWL windows), would want to make sure the text direction updates consistently across all active views of the field",
+      "parentUuid": "019f7d78_83a5d63a",
+      "revId": "6b74e5004ba76a27ffc86a238e2195e8ef1eb966",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c5f25dc_09e4a5db",
         "filename": "fpdfsdk/fpdf_formfill.cpp",
         "patchSetId": 25
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-29T20:09:22Z",
       "side": 1,
       "message": "No longer used.",
+      "revId": "6b74e5004ba76a27ffc86a238e2195e8ef1eb966",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6d3c3b_04b3080e",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T20:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c5f25dc_09e4a5db",
       "revId": "6b74e5004ba76a27ffc86a238e2195e8ef1eb966",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7c3606_b19a15f0",
+        "filename": "fpdfsdk/pwl/cpwl_edit_embeddertest.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T20:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef406f7_8dbc3f99",
+      "revId": "6b74e5004ba76a27ffc86a238e2195e8ef1eb966",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5add309_a7b6874d",
@@ -65,6 +119,30 @@
       "writtenOn": "2026-07-29T20:14:58Z",
       "side": 1,
       "message": "Not sure this word adds that much value.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "6b74e5004ba76a27ffc86a238e2195e8ef1eb966",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56abed1d_7302e494",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T20:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5add309_a7b6874d",
       "range": {
         "startLine": 51,
         "startChar": 5,
