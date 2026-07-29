@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dac3d17_9446a50c",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T23:25:27Z",
+      "side": 1,
+      "message": "I see, thanks! https://pdfium-review.googlesource.com/c/153650",
+      "parentUuid": "f5fad759_712e3f6b",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "668c520763dab6d408878b29b3fc0d99f5c29ba1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca87bb93_d92745f8",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-07-24T21:33:11Z",
       "side": 1,
       "message": "Putting the test body in a helper function is also kind of an anti-pattern. Maybe parameterized testing or really just inlining it would be the right thing. I haven\u0027t fully worked out a proper replacement for this case. Usually I try to avoid parameterized testing too but it looks like that\u0027s what you\u0027re going for here.",
+      "revId": "668c520763dab6d408878b29b3fc0d99f5c29ba1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e201de_0b9cd978",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T23:25:27Z",
+      "side": 1,
+      "message": "decided to parameterize https://pdfium-review.googlesource.com/c/153650",
+      "parentUuid": "ca87bb93_d92745f8",
       "revId": "668c520763dab6d408878b29b3fc0d99f5c29ba1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
