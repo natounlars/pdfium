@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04497be8_607a6780",
+        "filename": "core/fxcodec/jpeg/cjpegcontext.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Are you sure it\u0027s safe to skip `jpeg_destroy_decompress` if `create_ok_` is false? \n\nIf `jpeg_common_create_decompress` partially initializes the struct and then fails (e.g., by `longjmp`ing out due to an internal libjpeg error), skipping `jpeg_destroy_decompress` will leak the partially allocated memory pools attached to `cinfo.mem`.\n\nLibjpeg\u0027s `jpeg_destroy_decompress` is designed to be safe to call on partially-initialized or zero-initialized structs (it checks if `cinfo-\u003emem !\u003d NULL` before freeing). Keeping the unconditional call as it was in the old code should be safer to avoid memory leaks.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "59f16bf83faa244f97b5f2f51f297bd6b86cf2af",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d9249b_a25e2917",
+        "filename": "core/fxcodec/jpeg/cjpegcontext.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Are you sure it\u0027s safe to skip `jpeg_destroy_decompress` if `create_ok_` is false? \n\nIf `jpeg_common_create_decompress` partially initializes the struct and then fails (e.g., by `longjmp`ing out due to an internal libjpeg error), skipping `jpeg_destroy_decompress` will leak the partially allocated memory pools attached to `cinfo.mem`.\n\nLibjpeg\u0027s `jpeg_destroy_decompress` is designed to be safe to call on partially-initialized or zero-initialized structs (it checks if `cinfo-\u003emem !\u003d NULL` before freeing). Keeping the unconditional call as it was in the old code should be safer to avoid memory leaks.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "59f16bf83faa244f97b5f2f51f297bd6b86cf2af",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

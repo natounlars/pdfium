@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e6a734_57fd0371",
+        "filename": "core/fxcodec/bmp/bmp_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69881810_313c730b",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a72bbc0_67287cb0",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-29T21:29:27Z",
       "side": 1,
       "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7fc6c31_20aa8185",
+        "filename": "core/fxcodec/bmp/bmp_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done. Also several others.",
+      "parentUuid": "5a72bbc0_67287cb0",
       "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25e9a41_6577beb4",
+        "filename": "core/fxcodec/bmp/cfx_bmpcontext.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac273a03_1d6de221",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8ec3dc4_2d127b5d",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-07-29T21:29:27Z",
       "side": 1,
       "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b163a11a_ec414416",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ec3dc4_2d127b5d",
       "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -86,6 +158,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d14df8_ce4a8b4a",
+        "filename": "core/fxcodec/bmp/skia_bmp_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0dd8aa_eba6e431",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78307bb9_e5ffa788",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-07-29T21:29:27Z",
       "side": 1,
       "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0e4b5e_040c4590",
+        "filename": "core/fxcodec/gif/gif_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78307bb9_e5ffa788",
       "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -126,6 +234,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eabdce9_623bb9db",
+        "filename": "core/fxcodec/jpeg/jpeg_progressive_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd6438a7_98c0a45e",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c552d57_70974de6",
@@ -139,6 +271,24 @@
       "writtenOn": "2026-07-29T21:29:27Z",
       "side": 1,
       "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd5a615_12aa8f5c",
+        "filename": "core/fxcodec/jpeg/jpeg_progressive_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c552d57_70974de6",
       "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -160,6 +310,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f8e86c_6cb682e1",
+        "filename": "core/fxcodec/png/cpngcontext.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2a2884_cf879ab8",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a301f20_83b37a05",
@@ -173,6 +341,24 @@
       "writtenOn": "2026-07-29T21:29:27Z",
       "side": 1,
       "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239604eb_9df43547",
+        "filename": "core/fxcodec/png/libpng_png_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a301f20_83b37a05",
       "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -194,6 +380,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfe40df_61ee4a28",
+        "filename": "core/fxcodec/png/skia_png_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16d1e61_00d33c75",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b28dbfe_b6b5cd82",
@@ -207,6 +411,24 @@
       "writtenOn": "2026-07-29T21:29:27Z",
       "side": 1,
       "message": "No longer used.",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c89ea55_0a101f1a",
+        "filename": "core/fxcodec/png/skia_png_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b28dbfe_b6b5cd82",
       "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -228,6 +450,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac140643_81772f4f",
+        "filename": "core/fxcodec/png/skia_png_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b0ebbd_a89ba2e2",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143f84bf_313ea947",
@@ -241,6 +481,24 @@
       "writtenOn": "2026-07-29T21:29:27Z",
       "side": 1,
       "message": "Forward declare?",
+      "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3cddf9_a1252d97",
+        "filename": "core/fxcodec/png/skia_png_decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143f84bf_313ea947",
       "revId": "4c1b67a327fa59d1f2378dce0653a57e78910be5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
