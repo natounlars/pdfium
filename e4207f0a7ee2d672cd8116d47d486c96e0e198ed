@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b49313a_c74d5503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:28:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e08249_55dc6ed2",
+      "revId": "e4207f0a7ee2d672cd8116d47d486c96e0e198ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcd6fca3_e455c572",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-29T22:23:59Z",
       "side": 1,
       "message": "\"Look at that non-existent header!\"",
+      "revId": "e4207f0a7ee2d672cd8116d47d486c96e0e198ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2c9446_aea54213",
+        "filename": "core/fxcodec/bmp/cfx_bmpcontext.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-29T22:28:25Z",
+      "side": 1,
+      "message": "Yeah yeah, compiler noticed that too somehow.",
+      "parentUuid": "dcd6fca3_e455c572",
       "revId": "e4207f0a7ee2d672cd8116d47d486c96e0e198ed",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
