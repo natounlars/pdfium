@@ -306,6 +306,20 @@ bool CFFL_InteractiveFormFiller::IsIndexSelected(
   return pFormField && pFormField->IsIndexSelected(index);
 }
 
+void CFFL_InteractiveFormFiller::UpdateFormFieldTextDirection(
+    CPDFSDK_Widget* widget) {
+  CFFL_FormField* cffl_form_field = GetFormField(widget);
+  if (cffl_form_field) {
+    cffl_form_field->UpdatePWLWindowTextDirection();
+  }
+
+  CPDFSDK_PageView* page_view = widget->GetPageView();
+  if (page_view) {
+    widget->UpdateField();
+    page_view->UpdateRects({widget->GetRect()});
+  }
+}
+
 bool CFFL_InteractiveFormFiller::OnLButtonDblClk(
     CPDFSDK_PageView* pPageView,
     ObservedPtr<CPDFSDK_Widget>& pWidget,

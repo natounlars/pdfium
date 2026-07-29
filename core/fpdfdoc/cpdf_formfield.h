@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "core/fpdfdoc/cpdf_aaction.h"
+#include "core/fxcrt/cfx_bidi_resolver.h"
 #include "core/fxcrt/fx_string.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -82,6 +83,13 @@ class CPDF_FormField final : public Retainable {
 
   WideString GetFullName() const;
   Type GetType() const { return type_; }
+
+  CFX_BidiResolver::ParagraphDirection GetTextDirection() const {
+    return text_direction_;
+  }
+  void SetTextDirection(CFX_BidiResolver::ParagraphDirection direction) {
+    text_direction_ = direction;
+  }
 
   RetainPtr<const CPDF_Object> GetFieldAttr(ByteStringView name) const;
   RetainPtr<const CPDF_Dictionary> GetFieldDict() const;
@@ -182,6 +190,8 @@ class CPDF_FormField final : public Retainable {
   bool use_selected_indices_ = false;
   UnownedPtr<CPDF_InteractiveForm> const form_;
   RetainPtr<CPDF_Dictionary> const dict_;
+  CFX_BidiResolver::ParagraphDirection text_direction_ =
+      CFX_BidiResolver::ParagraphDirection::kAuto;
 };
 
 #endif  // CORE_FPDFDOC_CPDF_FORMFIELD_H_
