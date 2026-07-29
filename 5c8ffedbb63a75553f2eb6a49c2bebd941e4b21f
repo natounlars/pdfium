@@ -16,6 +16,24 @@
       "message": "Git cl format on an unrelated cl seems to be flagging this. Pushing a CL to clean up formatting here a bit.",
       "revId": "5c8ffedbb63a75553f2eb6a49c2bebd941e4b21f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1f77eb_d0e6e501",
+        "filename": "core/fxcodec/bmp/bmp_decoder.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-07-29T17:04:51Z",
+      "side": 1,
+      "message": "Published: https://pdfium-review.googlesource.com/c/pdfium/+/153530",
+      "parentUuid": "9a64f310_42795791",
+      "revId": "5c8ffedbb63a75553f2eb6a49c2bebd941e4b21f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
