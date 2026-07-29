@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe001b1d_d79abf59",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Removed `IsValid()` to keep it a pure struct. `GetWidgetContext()` now gathers the fields into local variables and returns a `std::optional\u003cWidgetContext\u003e`. This guarantees that if a context is returned, all pointers inside it are fully initialized and non-null",
+      "parentUuid": "b5be8938_3a497369",
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "251ff7d8_4ec2cfc6",
         "filename": "fpdfsdk/fpdf_formfill.cpp",
         "patchSetId": 17
@@ -484,6 +502,30 @@
       "side": 1,
       "message": "Still feeling a bit confused when reading this. It makes me think some key/value pair in the form field is going to determine this. OTOH, I thought such a key/value pair doesn\u0027t exist, which is why setting LTR or RTL only applies in-memory.",
       "parentUuid": "873d2493_9eb461ce",
+      "range": {
+        "startLine": 52,
+        "startChar": 62,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "7a9c9b67f41c57f0692ddfabba4825442d6e7701",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2198ce25_7b09069c",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c4187bd_ed5b8a48",
       "range": {
         "startLine": 52,
         "startChar": 62,

@@ -94,6 +94,30 @@
       },
       "revId": "d8861b21d7213d321c92cf424e6f53aa0db76e6a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e1be4d_778b0431",
+        "filename": "fpdfsdk/formfiller/cffl_interactiveformfiller.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Moved the UpdateField() and UpdateRects() calls into `CFFL_InteractiveFormFiller::UpdateFormFieldTextDirection()`",
+      "parentUuid": "f72e783a_18e4da14",
+      "range": {
+        "startLine": 160,
+        "startChar": 47,
+        "endLine": 160,
+        "endChar": 56
+      },
+      "revId": "d8861b21d7213d321c92cf424e6f53aa0db76e6a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

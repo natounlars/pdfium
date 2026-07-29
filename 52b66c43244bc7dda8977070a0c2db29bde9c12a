@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0427e9e5_94a6d499",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8831000a_7d7f9a81",
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed86967f_fbd21d2d",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-29T00:31:52Z",
       "side": 1,
       "message": "The changes in this file are now just unnecessary leftovers.",
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc03e8ae_be7d97e0",
+        "filename": "fpdfsdk/formfiller/cffl_combobox_embeddertest.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed86967f_fbd21d2d",
       "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +94,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56aeadc_20984843",
+        "filename": "fpdfsdk/formfiller/cffl_interactiveformfiller.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "sorry, autopiloted while seeing methods above",
+      "parentUuid": "8cab32f1_939bacc2",
+      "range": {
+        "startLine": 160,
+        "startChar": 61,
+        "endLine": 160,
+        "endChar": 68
+      },
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25e3e231_44a3363d",
@@ -71,6 +131,30 @@
       "writtenOn": "2026-07-29T00:31:52Z",
       "side": 1,
       "message": "As previously discussed, this can\u0027t happen.",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 24
+      },
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84881b96_30d1ed1d",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e3e231_44a3363d",
       "range": {
         "startLine": 193,
         "startChar": 6,
@@ -130,6 +214,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1aaa8614_4a9b0b11",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3eb2f56_0f5bf082",
+      "range": {
+        "startLine": 993,
+        "startChar": 29,
+        "endLine": 993,
+        "endChar": 30
+      },
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0af3dbab_fe8cf547",
         "filename": "fpdfsdk/fpdf_formfill.cpp",
         "patchSetId": 19
@@ -168,6 +276,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4eff4b0_1e20fad7",
+        "filename": "fpdfsdk/pwl/cpwl_combo_box_edit_embeddertest.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75aed626_76f84f0e",
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d27687ed_daf9d4d1",
@@ -191,6 +317,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ba0112_fb1e65ca",
+        "filename": "fpdfsdk/pwl/cpwl_combo_box_edit_embeddertest.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27687ed_daf9d4d1",
+      "range": {
+        "startLine": 353,
+        "startChar": 32,
+        "endLine": 353,
+        "endChar": 36
+      },
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d7a71a_9f473881",
@@ -204,6 +354,30 @@
       "writtenOn": "2026-07-29T00:31:52Z",
       "side": 1,
       "message": "Omit this part. It\u0027s essentially repeating the front part of the sentence.",
+      "range": {
+        "startLine": 1838,
+        "startChar": 68,
+        "endLine": 1839,
+        "endChar": 24
+      },
+      "revId": "52b66c43244bc7dda8977070a0c2db29bde9c12a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3955dc59_7fb369ad",
+        "filename": "public/fpdf_formfill.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T03:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d7a71a_9f473881",
       "range": {
         "startLine": 1838,
         "startChar": 68,
