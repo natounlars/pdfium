@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1aab7249_15f6eacd",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153570",
+      "parentUuid": "f006dab3_bb863758",
+      "range": {
+        "startLine": 48,
+        "startChar": 64,
+        "endLine": 48,
+        "endChar": 65
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "877d1e1d_d2065e82",
         "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
         "patchSetId": 23
@@ -87,6 +111,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ddfa41_70b346c5",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153570",
+      "parentUuid": "795f2193_84057211",
+      "range": {
+        "startLine": 61,
+        "startChar": 70,
+        "endLine": 61,
+        "endChar": 77
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d442ade3_d2148ace",
@@ -100,6 +148,24 @@
       "writtenOn": "2026-07-24T20:48:40Z",
       "side": 1,
       "message": "Should you make sure line_start \u003e 0 as well? the CheckAdd doesn\u0027t do that you could get a negative number in safe_line_end.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf24dfc_8a9133a8",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153590",
+      "parentUuid": "d442ade3_d2148ace",
       "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -121,6 +187,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "226846d9_3773b29b",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153590",
+      "parentUuid": "9a12f88a_2b4bac12",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efe9a935_9fd695c1",
@@ -134,6 +218,24 @@
       "writtenOn": "2026-07-24T20:48:40Z",
       "side": 1,
       "message": "It probably would be good to mark this final since none of the methods are virtual. Not having a virtual destructor can cause problems in the event someone decides to subclass it.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b33a88_e182e0f7",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153570",
+      "parentUuid": "efe9a935_9fd695c1",
       "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -155,6 +257,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb4213b_d418a8a1",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153570",
+      "parentUuid": "99c0b5e8_100af547",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d5bdf3_334d5018",
@@ -168,6 +288,30 @@
       "writtenOn": "2026-07-24T20:48:40Z",
       "side": 1,
       "message": "You could make both constructors take a const ref to avoid the move until the very end so it only happens once instead of potentially 3 times. string_view is also an option but I think const ref works fine.",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e34caf_5ab7b4db",
+        "filename": "core/fxcrt/cfx_bidi_resolver.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153570",
+      "parentUuid": "68d5bdf3_334d5018",
       "range": {
         "startLine": 42,
         "startChar": 19,
@@ -218,6 +362,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3023792e_3ba6b007",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Thanks! Done. https://pdfium-review.googlesource.com/c/153610",
+      "parentUuid": "12d0c542_c39f1efe",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58cbd554_add11419",
@@ -231,6 +399,24 @@
       "writtenOn": "2026-07-24T20:48:40Z",
       "side": 1,
       "message": "It would be good to test some of the other failure cases. I think maybe invalid utf16 bytes would do it for one.",
+      "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd824951_8c4a60ea",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T21:10:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153590",
+      "parentUuid": "58cbd554_add11419",
       "revId": "4403278d51fb1eba2f466dd7abaeab5b493969a2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
