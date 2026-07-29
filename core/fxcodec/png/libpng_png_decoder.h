@@ -18,15 +18,11 @@
 
 namespace fxcodec {
 
-class PngDecoderDelegate;
 class ProgressiveDecoderContext;
 
 // PNG decoder that uses the `libpng` library to decode pixels.
 class LibpngPngDecoder {
  public:
-  static std::unique_ptr<ProgressiveDecoderContext> StartDecode(
-      PngDecoderDelegate* pDelegate);
-
   static bool ContinueDecode(ProgressiveDecoderContext* context,
                              RetainPtr<CFX_CodecMemory> codec_memory);
 
