@@ -2258,6 +2258,81 @@ TEST_F(FPDFViewEmbedderTest, PieceInfoGetLastModifiedDate) {
                     document(), "NotARealApplication", buf.data(), buf.size()));
 }
 
+<<<<<<< PATCH SET (357fbd61978e5100abe8d8d2d02cb287ca9d4264 Add getter APIs for document /PieceInfo /Private dictionarie)
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetStringFromPrivateDict) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+  std::vector<char> buf(128);
+  ASSERT_TRUE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "RealApplication"));
+  constexpr char test_data[] = "Potato";
+
+  EXPECT_EQ(1u, FPDFPieceInfo_GetDocPrivateString(document(), "RealApplication",
+                                                  "InvalidKey", buf.data(), 5));
+  EXPECT_STREQ("", buf.data());
+
+  // Since the buffer is too small, it remains empty, with the required length
+  // being returned.
+  EXPECT_EQ(sizeof(test_data),
+            FPDFPieceInfo_GetDocPrivateString(document(), "RealApplication",
+                                              "Codename", buf.data(), 5));
+  EXPECT_STREQ("", buf.data());
+
+  EXPECT_EQ(sizeof(test_data), FPDFPieceInfo_GetDocPrivateString(
+                                   document(), "RealApplication", "Codename",
+                                   buf.data(), buf.size()));
+  EXPECT_STREQ("Potato", buf.data());
+
+  ASSERT_FALSE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "NotARealApplication"));
+  EXPECT_EQ(0u, FPDFPieceInfo_GetDocPrivateString(
+                    document(), "NotARealApplication", "Codename", buf.data(),
+                    buf.size()));
+}
+
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetIntFromPrivateDict) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+
+  ASSERT_TRUE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "RealApplication"));
+  ASSERT_FALSE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "NotARealApplication"));
+
+  EXPECT_EQ(-1, FPDFPieceInfo_GetDocPrivateInt(
+                    document(), "NotARealApplication", "Codename"));
+
+  EXPECT_EQ(0, FPDFPieceInfo_GetDocPrivateInt(document(), "RealApplication",
+                                              "InvalidKey"));
+
+  // The key is not an int.
+  EXPECT_EQ(0, FPDFPieceInfo_GetDocPrivateInt(document(), "RealApplication",
+                                              "Codename"));
+
+  EXPECT_EQ(2147483647, FPDFPieceInfo_GetDocPrivateInt(
+                            document(), "RealApplication", "InternalRevision"));
+}
+
+TEST_F(FPDFViewEmbedderTest, PieceInfoGetBoolFromPrivateDict) {
+  ASSERT_TRUE(OpenDocument("hello_world_pieceinfo.pdf"));
+
+  ASSERT_TRUE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "RealApplication"));
+  ASSERT_FALSE(
+      FPDFPieceInfo_DocHasApplicationName(document(), "NotARealApplication"));
+
+  EXPECT_FALSE(FPDFPieceInfo_GetDocPrivateBool(
+      document(), "NotARealApplication", "Codename"));
+
+  EXPECT_FALSE(FPDFPieceInfo_GetDocPrivateBool(document(), "RealApplication",
+                                               "InvalidKey"));
+
+  // The key is not a boolean.
+  EXPECT_FALSE(FPDFPieceInfo_GetDocPrivateBool(document(), "RealApplication",
+                                               "Codename"));
+
+  EXPECT_TRUE(FPDFPieceInfo_GetDocPrivateBool(document(), "RealApplication",
+                                              "ValidBoolKey"));
+||||||| BASE      (63b7b4a22ec8570acf90a5fae8dceca5c9c308bb Add backend API to access keys in the /Private dictionary)
+=======
 TEST_F(FPDFViewEmbedderTest, RenderPageToDisplayList) {
   static const char kExpectedDisplayList[] =
       "SaveState\n"
@@ -2347,4 +2422,5 @@ TEST_F(FPDFViewEmbedderTest, RenderImageToDisplayList) {
             display_list.find("StartDIBits size=[109,88] bpp=24"));
   EXPECT_NE(std::string::npos,
             display_list.find("StartDIBits size=[92,68] bpp=1"));
+>>>>>>> BASE      (93a10501b6ac69ec950011725a89af573d2ca36e Add backend API to access keys in the /Private dictionary)
 }
