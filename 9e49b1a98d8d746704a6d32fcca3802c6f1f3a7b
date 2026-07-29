@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e4fde2_2a296985",
+        "filename": "core/fpdfdoc/cpdf_formfield.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T17:55:27Z",
+      "side": 1,
+      "message": "moved text direction and accessors to `CPDFSDK_Widget`",
+      "parentUuid": "5ce2d6a2_b0cb3534",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "811451d2_991ac9a4",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-29T06:04:27Z",
       "side": 1,
       "message": "I think if all the other comments get addressed, then `widget` will be the only field left.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3404204_c5d549b6",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T17:55:27Z",
+      "side": 1,
+      "message": "Since `widget` would be the only field, removed the struct and use `GetWidget()` instead",
+      "parentUuid": "811451d2_991ac9a4",
       "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -69,6 +105,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b211ad28_ae8d19e5",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T17:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a20eaf9_ad907600",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c9c4aa9_06462cd6",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-07-29T06:04:27Z",
       "side": 1,
       "message": "Now unused.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b574378_62d52dbc",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T17:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9c4aa9_06462cd6",
       "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -109,6 +181,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87ac4c8_fd01721b",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T17:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2906fac9_7c480fe8",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 68
+      },
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dabc8f20_8b8f4171",
@@ -126,6 +222,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f70061_3cb6f7d4",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T17:55:27Z",
+      "side": 1,
+      "message": "`UpdateFormFieldTextDirection()` now takes the direction as a second parameter. Since all the state was moved into `CPDFSDK_Widget`, plumbing is cleaner now",
+      "parentUuid": "dabc8f20_8b8f4171",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "773ae622_f67eafa5",
@@ -139,6 +253,24 @@
       "writtenOn": "2026-07-29T06:04:27Z",
       "side": 1,
       "message": "This is always true.",
+      "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee84126_a51fa067",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-29T17:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773ae622_f67eafa5",
       "revId": "9e49b1a98d8d746704a6d32fcca3802c6f1f3a7b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
