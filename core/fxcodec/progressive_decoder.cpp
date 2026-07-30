@@ -36,14 +36,12 @@
 #include "core/fxcodec/bmp/skia_bmp_context.h"
 #include "core/fxcodec/bmp/skia_bmp_decoder.h"
 #else
-#include "core/fxcodec/bmp/bmp_decoder.h"
 #include "core/fxcodec/bmp/cfx_bmpcontext.h"
 #endif
 #endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
 #include "core/fxcodec/gif/cfx_gifcontext.h"
-#include "core/fxcodec/gif/gif_decoder.h"
 #endif  // PDF_ENABLE_XFA_GIF
 
 #ifdef PDF_ENABLE_XFA_PNG
@@ -325,7 +323,7 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
   pBmcontext->Input(codec_memory_);
 
   pdfium::span<const FX_ARGB> palette;
-  ProgressiveDecoderContext::Status read_result = BmpDecoder::ReadHeader(
+  ProgressiveDecoderContext::Status read_result = BmpReadHeader(
       pBmcontext.get(), &src_width_, &src_height_, &bmp_is_top_bottom_,
       &src_components_count_, &palette, pAttribute);
   while (read_result == ProgressiveDecoderContext::Status::kContinue) {
@@ -334,9 +332,9 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
       status_ = error_status;
       return false;
     }
-    read_result = BmpDecoder::ReadHeader(
-        pBmcontext.get(), &src_width_, &src_height_, &bmp_is_top_bottom_,
-        &src_components_count_, &palette, pAttribute);
+    read_result = BmpReadHeader(pBmcontext.get(), &src_width_, &src_height_,
+                                &bmp_is_top_bottom_, &src_components_count_,
+                                &palette, pAttribute);
   }
 
   if (read_result != ProgressiveDecoderContext::Status::kSuccess) {
@@ -463,7 +461,7 @@ bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
   context_ = CreateDecoderContext(FXCODEC_IMAGE_GIF, this);
   context_->Input(codec_memory_);
   src_components_count_ = 1;
-  ProgressiveDecoderContext::Status readResult = GifDecoder::ReadHeader(
+  ProgressiveDecoderContext::Status readResult = GifReadHeader(
       context_.get(), &src_width_, &src_height_, &gif_palette_, &gif_bg_index_);
   while (readResult == ProgressiveDecoderContext::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
@@ -472,8 +470,7 @@ bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
       status_ = error_status;
       return false;
     }
-    readResult =
-        GifDecoder::ReadHeader(context_.get(), &src_width_, &src_height_,
+    readResult = GifReadHeader(context_.get(), &src_width_, &src_height_,
                                &gif_palette_, &gif_bg_index_);
   }
   if (readResult == ProgressiveDecoderContext::Status::kSuccess) {
@@ -1157,8 +1154,7 @@ std::pair<FXCODEC_STATUS, size_t> ProgressiveDecoder::GetFrames() {
     case FXCODEC_IMAGE_GIF: {
       while (true) {
         ProgressiveDecoderContext::Status readResult;
-        std::tie(readResult, frame_number_) =
-            GifDecoder::LoadFrameInfo(context_.get());
+        std::tie(readResult, frame_number_) = GifLoadFrameInfo(context_.get());
         while (readResult == ProgressiveDecoderContext::Status::kContinue) {
           FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
           if (!GifReadMoreData(&error_status)) {
@@ -1166,7 +1162,7 @@ std::pair<FXCODEC_STATUS, size_t> ProgressiveDecoder::GetFrames() {
           }
 
           std::tie(readResult, frame_number_) =
-              GifDecoder::LoadFrameInfo(context_.get());
+              GifLoadFrameInfo(context_.get());
         }
         if (readResult == ProgressiveDecoderContext::Status::kSuccess) {
           status_ = FXCODEC_STATUS::kDecodeReady;
