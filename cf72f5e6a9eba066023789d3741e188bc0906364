@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1131a2a_4e3883b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:58:08Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "24cf16e8_fbd01e82",
@@ -14,6 +37,63 @@
       "writtenOn": "2026-07-30T00:06:46Z",
       "side": 1,
       "message": "Addressing comments in https://pdfium-review.googlesource.com/c/152251\nNamely:\n1. \"Is this condition meant to be a proxy for an empty string check? There\u0027s more reasons bidi_resolver can be null than just that.\"\n2. \"It\u0027s possible bidi_resolver is null here. Shouldn\u0027t there be a check right after it\u0027s made?\"",
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0512253_dbde2d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:58:08Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fdcd70_1110ac6d",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:58:08Z",
+      "side": 1,
+      "message": "I would have expected this check to be `paragraph_text.empty()` but it does seem like this is maybe equivalent. Maybe this is a more relevant check.",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 25
+      },
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693474b3_5c36489e",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:58:08Z",
+      "side": 1,
+      "message": "Kind of a nice fallback to just say the whole line is LTR. I would like to understand better why the ICU library could return errors though. It\u0027s possible that in this case the text would just be broken invalid unicode or something so a fallback wouldn\u0027t really help.\n\nI think it\u0027s safe to go with this behavior though.",
       "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
