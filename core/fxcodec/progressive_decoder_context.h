@@ -9,15 +9,25 @@
 
 #include <stdint.h>
 
+#include <utility>
+
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcrt/fx_types.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/span.h"
+#include "core/fxge/dib/fx_dib.h"
 
 #ifndef PDF_ENABLE_XFA
 #error "XFA Only"
 #endif
 
+#ifdef PDF_ENABLE_XFA_GIF
+struct CFX_GifPalette;
+#endif  // PDF_ENABLE_XFA_GIF
+
 namespace fxcodec {
+
+class CFX_DIBAttribute;
 
 class ProgressiveDecoderContext {
  public:
@@ -35,6 +45,25 @@ class ProgressiveDecoderContext {
   // Decoders that do not handle multiple frames will ignore the
   // `frame_index` argument. Callers should pass 0 in such cases.
   virtual Status DecodeImage(size_t frame_index);
+
+#ifdef PDF_ENABLE_XFA_BMP
+  virtual Status ReadHeaderWithPaletteAndAttribute(
+      int32_t* width,
+      int32_t* height,
+      bool* tb_flag,
+      int32_t* components,
+      pdfium::span<const FX_ARGB>* palette,
+      CFX_DIBAttribute* pAttribute);
+#endif  // PDF_ENABLE_XFA_BMP
+
+#ifdef PDF_ENABLE_XFA_GIF
+  virtual Status ReadHeaderWithGifPalette(int* width,
+                                          int* height,
+                                          pdfium::span<CFX_GifPalette>* pal_pp,
+                                          int* bg_index);
+
+  virtual std::pair<Status, size_t> ReadFrameInfo();
+#endif  // PDF_ENABLE_XFA_GIF
 };
 
 }  // namespace fxcodec

@@ -22,4 +22,33 @@ ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeImage(
   return Status::kError;
 }
 
+#ifdef PDF_ENABLE_XFA_BMP
+ProgressiveDecoderContext::Status
+ProgressiveDecoderContext::ReadHeaderWithPaletteAndAttribute(
+    int32_t* width,
+    int32_t* height,
+    bool* tb_flag,
+    int32_t* components,
+    pdfium::span<const FX_ARGB>* palette,
+    CFX_DIBAttribute* pAttribute) {
+  return Status::kError;
+}
+#endif  // PDF_ENABLE_XFA_BMP
+
+#ifdef PDF_ENABLE_XFA_GIF
+ProgressiveDecoderContext::Status
+ProgressiveDecoderContext::ReadHeaderWithGifPalette(
+    int* width,
+    int* height,
+    pdfium::span<CFX_GifPalette>* pal_pp,
+    int* bg_index) {
+  return Status::kError;
+}
+
+std::pair<ProgressiveDecoderContext::Status, size_t>
+ProgressiveDecoderContext::ReadFrameInfo() {
+  return {Status::kError, 0};
+}
+#endif  // PDF_ENABLE_XFA_GIF
+
 }  // namespace fxcodec

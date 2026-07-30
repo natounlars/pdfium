@@ -34,7 +34,8 @@ ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage(
   return bmp_.DecodeImage();
 }
 
-ProgressiveDecoderContext::Status CFX_BmpContext::ReadHeader(
+ProgressiveDecoderContext::Status
+CFX_BmpContext::ReadHeaderWithPaletteAndAttribute(
     int32_t* width,
     int32_t* height,
     bool* tb_flag,

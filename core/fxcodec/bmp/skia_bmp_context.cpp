@@ -72,7 +72,8 @@ void SkiaBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   SetCodecMemory(std::move(codec_memory));
 }
 
-ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
+ProgressiveDecoderContext::Status
+SkiaBmpContext::ReadHeaderWithPaletteAndAttribute(
     int32_t* width,
     int32_t* height,
     bool* tb_flag,

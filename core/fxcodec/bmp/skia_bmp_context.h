@@ -35,13 +35,13 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
 
-  ProgressiveDecoderContext::Status ReadHeader(
+  ProgressiveDecoderContext::Status ReadHeaderWithPaletteAndAttribute(
       int32_t* width,
       int32_t* height,
       bool* tb_flag,
       int32_t* components,
       pdfium::span<const FX_ARGB>* palette,
-      CFX_DIBAttribute* pAttribute);
+      CFX_DIBAttribute* pAttribute) override;
 
   ProgressiveDecoderContext::Status DecodeImage(size_t frame_index) override;
 

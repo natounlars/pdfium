@@ -46,7 +46,7 @@ CFX_GifContext::CFX_GifContext(Delegate* delegate) : delegate_(delegate) {}
 
 CFX_GifContext::~CFX_GifContext() = default;
 
-ProgressiveDecoderContext::Status CFX_GifContext::ReadHeader(
+ProgressiveDecoderContext::Status CFX_GifContext::ReadHeaderWithGifPalette(
     int* width,
     int* height,
     pdfium::span<CFX_GifPalette>* pal_pp,
@@ -60,6 +60,15 @@ ProgressiveDecoderContext::Status CFX_GifContext::ReadHeader(
   *pal_pp = global_palette_;
   *bg_index = bc_index_;
   return ProgressiveDecoderContext::Status::kSuccess;
+}
+
+std::pair<ProgressiveDecoderContext::Status, size_t>
+CFX_GifContext::ReadFrameInfo() {
+  ProgressiveDecoderContext::Status ret = GetFrame();
+  if (ret != ProgressiveDecoderContext::Status::kSuccess) {
+    return {ret, 0};
+  }
+  return {ProgressiveDecoderContext::Status::kSuccess, GetFrameNum()};
 }
 
 void CFX_GifContext::ReadScanline(int32_t row_num,
