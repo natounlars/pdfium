@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef CORE_FXCODEC_JPEG_CJPEGCONTEXT_H_
-#define CORE_FXCODEC_JPEG_CJPEGCONTEXT_H_
+#ifndef CORE_FXCODEC_JPEG_C_JPEG_CONTEXT_H_
+#define CORE_FXCODEC_JPEG_C_JPEG_CONTEXT_H_
 
 #include "core/fxcodec/jpeg/jpeg_common.h"
 #include "core/fxcodec/progressive_decoder_context.h"
@@ -19,6 +19,9 @@ class CJpegContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  Status ReadHeaderMetadata(ImageHeaderMetadata* metadata) override;
+  bool JpegStartScanline() override;
+  int JpegReadScanline(unsigned char* dest_buf) override;
 
   JpegCommon common_ = {};
   bool create_ok_ = false;
@@ -26,4 +29,4 @@ class CJpegContext final : public ProgressiveDecoderContext {
 
 }  // namespace fxcodec
 
-#endif  // CORE_FXCODEC_JPEG_CJPEGCONTEXT_H_
+#endif  // CORE_FXCODEC_JPEG_C_JPEG_CONTEXT_H_

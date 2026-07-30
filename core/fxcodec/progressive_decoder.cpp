@@ -12,8 +12,7 @@
 
 #include "build/build_config.h"
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/jpeg/cjpegcontext.h"
-#include "core/fxcodec/jpeg/jpeg_progressive_decoder.h"
+#include "core/fxcodec/jpeg/c_jpeg_context.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
@@ -550,34 +549,33 @@ bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
   }
   context_->Input(codec_memory_);
 
-  while (1) {
-    int read_result = JpegProgressiveDecoder::ReadHeader(
-        context_.get(), &src_width_, &src_height_, &src_components_count_,
-        pAttribute);
-    switch (read_result) {
-      case JpegProgressiveDecoder::kFatal:
-      case JpegProgressiveDecoder::kError:
-        status_ = FXCODEC_STATUS::kError;
-        return false;
-      case JpegProgressiveDecoder::kOk:
-        src_bits_per_component_ = 8;
-        return true;
-      case JpegProgressiveDecoder::kNeedsMoreInput: {
-        FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
-        if (!JpegReadMoreData(&error_status)) {
-          status_ = error_status;
-          return false;
-        }
-        break;
-      }
-      default:
-        NOTREACHED();
+  ImageHeaderMetadata metadata;
+  metadata.pAttribute = pAttribute;
+  ProgressiveDecoderContext::Status read_result =
+      context_->ReadHeaderMetadata(&metadata);
+  while (read_result == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+    if (!JpegReadMoreData(&error_status)) {
+      status_ = error_status;
+      return false;
     }
+    read_result = context_->ReadHeaderMetadata(&metadata);
   }
+
+  if (read_result != ProgressiveDecoderContext::Status::kSuccess) {
+    status_ = FXCODEC_STATUS::kError;
+    return false;
+  }
+
+  src_width_ = metadata.width;
+  src_height_ = metadata.height;
+  src_components_count_ = metadata.components;
+  src_bits_per_component_ = metadata.bpc;
+  return true;
 }
 
 FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
-  while (!JpegProgressiveDecoder::StartScanline(context_.get())) {
+  while (!context_->JpegStartScanline()) {
     // Maybe it needs more data.
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
     if (!JpegReadMoreData(&error_status)) {
@@ -610,14 +608,13 @@ FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
 
 FXCODEC_STATUS ProgressiveDecoder::JpegContinueDecode() {
   while (true) {
-    int err_code = JpegProgressiveDecoder::ReadScanline(context_.get(),
-                                                        decode_buf_.data());
-    if (err_code == JpegProgressiveDecoder::kFatal) {
+    int err_code = context_->JpegReadScanline(decode_buf_.data());
+    if (err_code == ProgressiveDecoderContext::kJpegFatal) {
       context_.reset();
       status_ = FXCODEC_STATUS::kError;
       return FXCODEC_STATUS::kError;
     }
-    if (err_code != JpegProgressiveDecoder::kOk) {
+    if (err_code != ProgressiveDecoderContext::kJpegOk) {
       // Maybe it needs more data.
       FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
       if (JpegReadMoreData(&error_status)) {
