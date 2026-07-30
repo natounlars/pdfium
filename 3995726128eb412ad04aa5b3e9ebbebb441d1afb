@@ -81,6 +81,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36743bbd_7d06e9a9",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-30T20:35:30Z",
+      "side": 1,
+      "message": "Not in PDFium.",
+      "parentUuid": "4c4b039a_a8e7cda5",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "3995726128eb412ad04aa5b3e9ebbebb441d1afb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f061f2a_3c9df9f2",
