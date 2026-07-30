@@ -98,11 +98,15 @@ void CXFA_FFComboBox::UpdateWidgetProperty() {
   dwExtendedStyle |= UpdateUIProperty();
   if (node_->IsChoiceListAllowTextEntry()) {
     dwEditStyles &= ~FWL_STYLEEXT_EDT_ReadOnly;
-    dwExtendedStyle |= FWL_STYLEEXT_CMB_DropDown;
+    dwExtendedStyle |=
+        Mask<pdfium::FWLComboxStyles>(pdfium::FWLComboxStyles::kDropDown)
+            .UncheckedValue();
   }
   if (!node_->IsOpenAccess() || !GetDoc()->GetXFADoc()->IsInteractive()) {
     dwEditStyles |= FWL_STYLEEXT_EDT_ReadOnly;
-    dwExtendedStyle |= FWL_STYLEEXT_CMB_ReadOnly;
+    dwExtendedStyle |=
+        fxcrt::Mask<pdfium::FWLComboxStyles>(pdfium::FWLComboxStyles::kReadOnly)
+            .UncheckedValue();
   }
   dwExtendedStyle |= GetAlignment();
   GetNormalWidget()->ModifyStyleExts(dwExtendedStyle, 0xFFFFFFFF);
@@ -175,14 +179,16 @@ uint32_t CXFA_FFComboBox::GetAlignment() {
     return 0;
   }
 
-  uint32_t dwExtendedStyle = 0;
+  fxcrt::Mask<pdfium::FWLComboxStyles> dwExtendedStyle = {};
   switch (para->GetHorizontalAlign()) {
     case XFA_AttributeValue::Center:
-      dwExtendedStyle |=
-          FWL_STYLEEXT_CMB_EditHCenter | FWL_STYLEEXT_CMB_ListItemCenterAlign;
+      dwExtendedStyle |= fxcrt::Mask<pdfium::FWLComboxStyles>(
+          pdfium::FWLComboxStyles::kEditHCenter,
+          pdfium::FWLComboxStyles::kListItemCenterAlign);
       break;
     case XFA_AttributeValue::Justify:
-      dwExtendedStyle |= FWL_STYLEEXT_CMB_EditJustified;
+      dwExtendedStyle |= fxcrt::Mask<pdfium::FWLComboxStyles>(
+          pdfium::FWLComboxStyles::kEditJustified);
       break;
     case XFA_AttributeValue::JustifyAll:
       break;
@@ -191,23 +197,27 @@ uint32_t CXFA_FFComboBox::GetAlignment() {
     case XFA_AttributeValue::Right:
       break;
     default:
-      dwExtendedStyle |=
-          FWL_STYLEEXT_CMB_EditHNear | FWL_STYLEEXT_CMB_ListItemLeftAlign;
+      dwExtendedStyle |= fxcrt::Mask<pdfium::FWLComboxStyles>(
+          pdfium::FWLComboxStyles::kEditHNear,
+          pdfium::FWLComboxStyles::kListItemLeftAlign);
       break;
   }
 
   switch (para->GetVerticalAlign()) {
     case XFA_AttributeValue::Middle:
-      dwExtendedStyle |= FWL_STYLEEXT_CMB_EditVCenter;
+      dwExtendedStyle |= fxcrt::Mask<pdfium::FWLComboxStyles>(
+          pdfium::FWLComboxStyles::kEditVCenter);
       break;
     case XFA_AttributeValue::Bottom:
-      dwExtendedStyle |= FWL_STYLEEXT_CMB_EditVFar;
+      dwExtendedStyle |= fxcrt::Mask<pdfium::FWLComboxStyles>(
+          pdfium::FWLComboxStyles::kEditVCenter);
       break;
     default:
-      dwExtendedStyle |= FWL_STYLEEXT_CMB_EditVNear;
+      dwExtendedStyle |= fxcrt::Mask<pdfium::FWLComboxStyles>(
+          pdfium::FWLComboxStyles::kEditVNear);
       break;
   }
-  return dwExtendedStyle;
+  return dwExtendedStyle.UncheckedValue();
 }
 
 void CXFA_FFComboBox::UpdateFWLData() {

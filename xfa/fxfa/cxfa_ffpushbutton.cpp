@@ -221,8 +221,8 @@ void CXFA_FFPushButton::OnProcessEvent(pdfium::CFWL_Event* pEvent) {
 void CXFA_FFPushButton::OnDrawWidget(CFGAS_GEGraphics* pGraphics,
                                      const CFX_Matrix& matrix) {
   auto* pWidget = GetNormalWidget();
-  auto exts_mask =
-      Mask<HighlightStyle>::FromUnderlyingUnchecked(pWidget->GetStyleExts());
+  auto exts_mask = Mask<HighlightStyle>::FromUnderlyingUnchecked(
+      pWidget->GetStyleExts().UncheckedValue());
   if (exts_mask & HighlightStyle::kInverted) {
     if ((pWidget->GetStates() & pdfium::WidgetState::kPressed) &&
         (pWidget->GetStates() & pdfium::WidgetState::kHovered)) {

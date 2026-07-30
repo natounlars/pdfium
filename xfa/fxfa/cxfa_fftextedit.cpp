@@ -382,14 +382,15 @@ bool CXFA_FFTextEdit::CanCopy() {
 }
 
 bool CXFA_FFTextEdit::CanCut() {
-  if (ToEdit(GetNormalWidget())->GetStyleExts() & FWL_STYLEEXT_EDT_ReadOnly) {
+  if (ToEdit(GetNormalWidget())->GetStyleExts().UncheckedValue() &
+      FWL_STYLEEXT_EDT_ReadOnly) {
     return false;
   }
   return ToEdit(GetNormalWidget())->HasSelection();
 }
 
 bool CXFA_FFTextEdit::CanPaste() {
-  return !(ToEdit(GetNormalWidget())->GetStyleExts() &
+  return !(ToEdit(GetNormalWidget())->GetStyleExts().UncheckedValue() &
            FWL_STYLEEXT_EDT_ReadOnly);
 }
 

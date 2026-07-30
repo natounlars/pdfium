@@ -6,6 +6,7 @@
 
 #include "xfa/fwl/cfwl_datetimepicker.h"
 
+#include "cfwl_widget.h"
 #include "xfa/fwl/cfwl_app.h"
 #include "xfa/fwl/cfwl_event.h"
 #include "xfa/fwl/cfwl_eventselectchanged.h"
@@ -25,9 +26,7 @@ constexpr int kDateTimePickerHeight = 20;
 }  // namespace
 
 CFWL_DateTimePicker::CFWL_DateTimePicker(CFWL_App* app)
-    : CFWL_Widget(app,
-                  Properties{{}, FWL_STYLEEXT_DTP_ShortDateFormat, {}},
-                  nullptr),
+    : CFWL_Widget(app, Properties{{}, {FWLComboxStyles::kSort}, {}}, nullptr),
       edit_(cppgc::MakeGarbageCollected<CFWL_DateTimeEdit>(
           app->GetHeap()->GetAllocationHandle(),
           app,
@@ -37,7 +36,7 @@ CFWL_DateTimePicker::CFWL_DateTimePicker(CFWL_App* app)
           app->GetHeap()->GetAllocationHandle(),
           app,
           Properties{{WidgetStyle::kPopup, WidgetStyle::kBorder},
-                     0,
+                     {},
                      WidgetState::kInvisible},
           this)) {
   month_cal_->SetWidgetRect(
@@ -212,7 +211,8 @@ void CFWL_DateTimePicker::DrawDropDownButton(CFGAS_GEGraphics* pGraphics,
 WideString CFWL_DateTimePicker::FormatDateString(int32_t iYear,
                                                  int32_t iMonth,
                                                  int32_t iDay) {
-  if (properties_.style_exts_ & FWL_STYLEEXT_DTP_ShortDateFormat) {
+  if (properties_.style_exts_.UncheckedValue() &
+      FWL_STYLEEXT_DTP_ShortDateFormat) {
     return WideString::Format(L"%d-%d-%d", iYear, iMonth, iDay);
   }
 
@@ -271,7 +271,8 @@ void CFWL_DateTimePicker::ResetEditAlignment() {
   }
 
   uint32_t dwAdd = 0;
-  switch (properties_.style_exts_ & FWL_STYLEEXT_DTP_EditHAlignMask) {
+  switch (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_DTP_EditHAlignMask) {
     case FWL_STYLEEXT_DTP_EditHCenter: {
       dwAdd |= FWL_STYLEEXT_EDT_HCenter;
       break;
@@ -285,7 +286,8 @@ void CFWL_DateTimePicker::ResetEditAlignment() {
       break;
     }
   }
-  switch (properties_.style_exts_ & FWL_STYLEEXT_DTP_EditVAlignMask) {
+  switch (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_DTP_EditVAlignMask) {
     case FWL_STYLEEXT_DTP_EditVCenter: {
       dwAdd |= FWL_STYLEEXT_EDT_VCenter;
       break;
@@ -299,7 +301,8 @@ void CFWL_DateTimePicker::ResetEditAlignment() {
       break;
     }
   }
-  if (properties_.style_exts_ & FWL_STYLEEXT_DTP_EditJustified) {
+  if (properties_.style_exts_.UncheckedValue() &
+      FWL_STYLEEXT_DTP_EditJustified) {
     dwAdd |= FWL_STYLEEXT_EDT_Justified;
   }
 
@@ -379,7 +382,8 @@ void CFWL_DateTimePicker::OnDrawWidget(CFGAS_GEGraphics* pGraphics,
 
 void CFWL_DateTimePicker::OnFocusGained(CFWL_Message* pMsg) {
   properties_.states_ |= WidgetState::kFocused;
-  if (edit_ && !(edit_->GetStyleExts() & FWL_STYLEEXT_EDT_ReadOnly)) {
+  if (edit_ &&
+      !(edit_->GetStyleExts().UncheckedValue() & FWL_STYLEEXT_EDT_ReadOnly)) {
     btn_rect_ = CFX_RectF(widget_rect_.width, 0, btn_, widget_rect_.height - 1);
   }
   CFX_RectF rtInvalidate(btn_rect_);

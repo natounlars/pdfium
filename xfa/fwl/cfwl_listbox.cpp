@@ -10,6 +10,7 @@
 #include <memory>
 #include <utility>
 
+#include "cfwl_widget.h"
 #include "core/fxcrt/containers/unique_ptr_adapters.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/stl_util.h"
@@ -56,7 +57,8 @@ void CFWL_ListBox::Update() {
     return;
   }
 
-  switch (properties_.style_exts_ & FWL_STYLEEXT_LTB_AlignMask) {
+  switch (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_LTB_AlignMask) {
     case FWL_STYLEEXT_LTB_LeftAlign:
       ttoaligns_ = FDE_TextAlignment::kCenterLeft;
       break;
@@ -229,7 +231,8 @@ void CFWL_ListBox::SetSelection(Item* hStart, Item* hEnd, bool bSelected) {
 }
 
 bool CFWL_ListBox::IsMultiSelection() const {
-  return properties_.style_exts_ & FWL_STYLEEXT_LTB_MultiSelection;
+  return properties_.style_exts_.UncheckedValue() &
+         FWL_STYLEEXT_LTB_MultiSelection;
 }
 
 void CFWL_ListBox::ClearSelection() {
@@ -517,7 +520,8 @@ CFX_SizeF CFWL_ListBox::CalcSize() {
     float fPos = std::clamp(vert_scroll_bar_->GetPos(), 0.0f, fMax);
     vert_scroll_bar_->SetPos(fPos);
     vert_scroll_bar_->SetTrackPos(fPos);
-    if ((properties_.style_exts_ & FWL_STYLEEXT_LTB_ShowScrollBarFocus) == 0 ||
+    if ((properties_.style_exts_.UncheckedValue() &
+         FWL_STYLEEXT_LTB_ShowScrollBarFocus) == 0 ||
         (properties_.states_ & WidgetState::kFocused)) {
       vert_scroll_bar_->ClearStates(WidgetState::kInvisible);
     }
@@ -548,7 +552,8 @@ CFX_SizeF CFWL_ListBox::CalcSize() {
     float fPos = std::clamp(horz_scroll_bar_->GetPos(), 0.0f, fMax);
     horz_scroll_bar_->SetPos(fPos);
     horz_scroll_bar_->SetTrackPos(fPos);
-    if ((properties_.style_exts_ & FWL_STYLEEXT_LTB_ShowScrollBarFocus) == 0 ||
+    if ((properties_.style_exts_.UncheckedValue() &
+         FWL_STYLEEXT_LTB_ShowScrollBarFocus) == 0 ||
         (properties_.states_ & WidgetState::kFocused)) {
       horz_scroll_bar_->ClearStates(WidgetState::kInvisible);
     }
@@ -609,7 +614,9 @@ void CFWL_ListBox::InitVerticalScrollBar() {
 
   vert_scroll_bar_ = cppgc::MakeGarbageCollected<CFWL_ScrollBar>(
       GetFWLApp()->GetHeap()->GetAllocationHandle(), GetFWLApp(),
-      Properties{{}, FWL_STYLEEXT_SCB_Vert, WidgetState::kInvisible}, this);
+      Properties{
+          {}, {pdfium::FWLComboxStyles::kDropDown}, WidgetState::kInvisible},
+      this);
 }
 
 void CFWL_ListBox::InitHorizontalScrollBar() {
@@ -619,7 +626,7 @@ void CFWL_ListBox::InitHorizontalScrollBar() {
 
   horz_scroll_bar_ = cppgc::MakeGarbageCollected<CFWL_ScrollBar>(
       GetFWLApp()->GetHeap()->GetAllocationHandle(), GetFWLApp(),
-      Properties{{}, FWL_STYLEEXT_SCB_Horz, WidgetState::kInvisible}, this);
+      Properties{{}, {}, WidgetState::kInvisible}, this);
 }
 
 bool CFWL_ListBox::IsShowVertScrollBar() const {
@@ -633,7 +640,8 @@ bool CFWL_ListBox::IsShowHorzScrollBar() const {
 }
 
 bool CFWL_ListBox::ScrollBarPropertiesPresent() const {
-  return !(properties_.style_exts_ & FWL_STYLEEXT_LTB_ShowScrollBarFocus) ||
+  return !(properties_.style_exts_.UncheckedValue() &
+           FWL_STYLEEXT_LTB_ShowScrollBarFocus) ||
          (properties_.states_ & WidgetState::kFocused);
 }
 
@@ -703,7 +711,7 @@ void CFWL_ListBox::OnDrawWidget(CFGAS_GEGraphics* pGraphics,
 }
 
 void CFWL_ListBox::OnFocusGained() {
-  if (GetStyleExts() & FWL_STYLEEXT_LTB_ShowScrollBarFocus) {
+  if (GetStyleExts().UncheckedValue() & FWL_STYLEEXT_LTB_ShowScrollBarFocus) {
     if (vert_scroll_bar_) {
       vert_scroll_bar_->ClearStates(WidgetState::kInvisible);
     }
@@ -716,7 +724,7 @@ void CFWL_ListBox::OnFocusGained() {
 }
 
 void CFWL_ListBox::OnFocusLost() {
-  if (GetStyleExts() & FWL_STYLEEXT_LTB_ShowScrollBarFocus) {
+  if (GetStyleExts().UncheckedValue() & FWL_STYLEEXT_LTB_ShowScrollBarFocus) {
     if (vert_scroll_bar_) {
       vert_scroll_bar_->SetStates(WidgetState::kInvisible);
     }

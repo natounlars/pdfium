@@ -102,7 +102,7 @@ void CFWL_CheckBox::SetCheckState(int32_t iCheck) {
       properties_.states_ |= WidgetState::kCheckboxChecked;
       break;
     case 2:
-      if (properties_.style_exts_ & FWL_STYLEEXT_CKB_3State) {
+      if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_CKB_3State) {
         properties_.states_ |= WidgetState::kCheckboxNeutral;
       }
       break;
@@ -165,7 +165,7 @@ void CFWL_CheckBox::UpdateTextOutStyles() {
 
 void CFWL_CheckBox::NextStates() {
   Mask<WidgetState> first_states = properties_.states_;
-  if (properties_.style_exts_ & FWL_STYLEEXT_CKB_RadioButton) {
+  if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_CKB_RadioButton) {
     if (!(properties_.states_ & WidgetState::kCheckboxCheckMask)) {
       properties_.states_ |= WidgetState::kCheckboxChecked;
     }
@@ -173,14 +173,14 @@ void CFWL_CheckBox::NextStates() {
     if ((properties_.states_ & WidgetState::kCheckboxCheckMask) ==
         WidgetState::kCheckboxNeutral) {
       properties_.states_.Clear(WidgetState::kCheckboxCheckMask);
-      if (properties_.style_exts_ & FWL_STYLEEXT_CKB_3State) {
+      if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_CKB_3State) {
         properties_.states_ |= WidgetState::kCheckboxChecked;
       }
     } else if ((properties_.states_ & WidgetState::kCheckboxCheckMask) ==
                WidgetState::kCheckboxChecked) {
       properties_.states_.Clear(WidgetState::kCheckboxCheckMask);
     } else {
-      if (properties_.style_exts_ & FWL_STYLEEXT_CKB_3State) {
+      if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_CKB_3State) {
         properties_.states_ |= WidgetState::kCheckboxNeutral;
       } else {
         properties_.states_ |= WidgetState::kCheckboxChecked;

@@ -38,7 +38,7 @@ CFWL_ComboBox::CFWL_ComboBox(CFWL_App* app)
           app->GetHeap()->GetAllocationHandle(),
           app,
           Properties{{WidgetStyle::kBorder, WidgetStyle::kVScroll},
-                     0,
+                     {},
                      WidgetState::kInvisible},
           this)) {}
 
@@ -68,17 +68,27 @@ void CFWL_ComboBox::RemoveAll() {
 
 void CFWL_ComboBox::ModifyStyleExts(uint32_t dwStyleExtsAdded,
                                     uint32_t dwStyleExtsRemoved) {
-  bool bAddDropDown = !!(dwStyleExtsAdded & FWL_STYLEEXT_CMB_DropDown);
-  bool bDelDropDown = !!(dwStyleExtsRemoved & FWL_STYLEEXT_CMB_DropDown);
-  dwStyleExtsRemoved &= ~FWL_STYLEEXT_CMB_DropDown;
-  properties_.style_exts_ |= FWL_STYLEEXT_CMB_DropDown;
+  auto added_mask =
+      Mask<pdfium::FWLComboxStyles>::FromUnderlyingUnchecked(dwStyleExtsAdded);
+  auto removed_mask = Mask<pdfium::FWLComboxStyles>::FromUnderlyingUnchecked(
+      dwStyleExtsRemoved);
+  bool bAddDropDown = !!(added_mask & Mask<pdfium::FWLComboxStyles>(
+                                          pdfium::FWLComboxStyles::kDropDown));
+  bool bDelDropDown =
+      !!(removed_mask &
+         Mask<pdfium::FWLComboxStyles>(pdfium::FWLComboxStyles::kDropDown));
+  removed_mask &=
+      ~Mask<pdfium::FWLComboxStyles>(pdfium::FWLComboxStyles::kDropDown);
+  properties_.style_exts_ |=
+      Mask<pdfium::FWLComboxStyles>(pdfium::FWLComboxStyles::kDropDown);
   if (bAddDropDown) {
     edit_->ModifyStyleExts(0, FWL_STYLEEXT_EDT_ReadOnly);
   } else if (bDelDropDown) {
     edit_->ModifyStyleExts(FWL_STYLEEXT_EDT_ReadOnly, 0);
   }
 
-  CFWL_Widget::ModifyStyleExts(dwStyleExtsAdded, dwStyleExtsRemoved);
+  CFWL_Widget::ModifyStyleExts(added_mask.UncheckedValue(),
+                               removed_mask.UncheckedValue());
 }
 
 void CFWL_ComboBox::Update() {
@@ -297,7 +307,7 @@ void CFWL_ComboBox::Layout() {
   IFWL_ThemeProvider* theme = GetThemeProvider();
   float borderWidth = 1;
   float fBtn = theme->GetScrollBarWidth();
-  if (!(GetStyleExts() & FWL_STYLEEXT_CMB_ReadOnly)) {
+  if (!(GetStyleExts() & pdfium::FWLComboxStyles::kReadOnly)) {
     btn_rect_ =
         CFX_RectF(client_rect_.right() - fBtn, client_rect_.top + borderWidth,
                   fBtn - borderWidth, client_rect_.height - 2 * borderWidth);
@@ -330,22 +340,25 @@ void CFWL_ComboBox::ResetEditAlignment() {
   }
 
   uint32_t dwAdd = 0;
-  switch (properties_.style_exts_ & FWL_STYLEEXT_CMB_EditHAlignMask) {
-    case FWL_STYLEEXT_CMB_EditHCenter: {
-      dwAdd |= FWL_STYLEEXT_EDT_HCenter;
+  switch (static_cast<bool>(properties_.style_exts_ & kEditHAlignMask)) {
+    case static_cast<int>(pdfium::FWLComboxStyles::kEditHCenter): {
+      dwAdd |=
+          fxcrt::Mask<pdfium::FWLComboxStyles>(FWLComboxStyles::kEditHCenter)
+              .UncheckedValue();
       break;
     }
     default: {
-      dwAdd |= FWL_STYLEEXT_EDT_HNear;
+      dwAdd |= fxcrt::Mask<pdfium::FWLComboxStyles>(FWLComboxStyles::kEditHNear)
+                   .UncheckedValue();
       break;
     }
   }
-  switch (properties_.style_exts_ & FWL_STYLEEXT_CMB_EditVAlignMask) {
-    case FWL_STYLEEXT_CMB_EditVCenter: {
+  switch (static_cast<bool>(properties_.style_exts_ & kEditVAlignMask)) {
+    case static_cast<int>(pdfium::FWLComboxStyles::kEditVCenter): {
       dwAdd |= FWL_STYLEEXT_EDT_VCenter;
       break;
     }
-    case FWL_STYLEEXT_CMB_EditVFar: {
+    case static_cast<int>(pdfium::FWLComboxStyles::kEditVFar): {
       dwAdd |= FWL_STYLEEXT_EDT_VFar;
       break;
     }
@@ -354,7 +367,7 @@ void CFWL_ComboBox::ResetEditAlignment() {
       break;
     }
   }
-  if (properties_.style_exts_ & FWL_STYLEEXT_CMB_EditJustified) {
+  if (properties_.style_exts_ & pdfium::FWLComboxStyles::kEditJustified) {
     dwAdd |= FWL_STYLEEXT_EDT_Justified;
   }
 
@@ -369,8 +382,8 @@ void CFWL_ComboBox::ResetListItemAlignment() {
   }
 
   uint32_t dwAdd = 0;
-  switch (properties_.style_exts_ & FWL_STYLEEXT_CMB_ListItemAlignMask) {
-    case FWL_STYLEEXT_CMB_ListItemCenterAlign: {
+  switch (static_cast<bool>(properties_.style_exts_ & kEditHAlignMask)) {
+    case static_cast<int>(pdfium::FWLComboxStyles::kListItemCenterAlign): {
       dwAdd |= FWL_STYLEEXT_LTB_CenterAlign;
       break;
     }
@@ -379,7 +392,7 @@ void CFWL_ComboBox::ResetListItemAlignment() {
       break;
     }
   }
-  list_box_->ModifyStyleExts(dwAdd, FWL_STYLEEXT_CMB_ListItemAlignMask);
+  list_box_->ModifyStyleExts(dwAdd, kListItemAlignMask.UncheckedValue());
 }
 
 void CFWL_ComboBox::ProcessSelChanged(bool bLButtonUp) {
