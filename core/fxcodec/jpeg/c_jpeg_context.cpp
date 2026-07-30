@@ -94,17 +94,19 @@ ProgressiveDecoderContext::Status CJpegContext::ReadHeaderMetadata(
   return Status::kSuccess;
 }
 
-bool CJpegContext::JpegStartScanline() {
+bool CJpegContext::StartScanline() {
   common_.cinfo.scale_denom = 1;
   return !!jpeg_common_start_decompress(&common_);
 }
 
-int CJpegContext::JpegReadScanline(unsigned char* dest_buf) {
-  int nlines = jpeg_common_read_scanlines(&common_, &dest_buf, 1);
+ProgressiveDecoderContext::Status CJpegContext::DecodeScanline(
+    pdfium::span<uint8_t> dest_buf) {
+  unsigned char* ptr = dest_buf.data();
+  int nlines = jpeg_common_read_scanlines(&common_, &ptr, 1);
   if (nlines == -1) {
-    return kJpegFatal;
+    return Status::kError;
   }
-  return nlines == 1 ? kJpegOk : kJpegError;
+  return nlines == 1 ? Status::kSuccess : Status::kContinue;
 }
 
 }  // namespace fxcodec

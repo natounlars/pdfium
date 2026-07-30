@@ -573,7 +573,7 @@ bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
 }
 
 FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
-  while (!context_->JpegStartScanline()) {
+  while (!context_->StartScanline()) {
     // Maybe it needs more data.
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
     if (!JpegReadMoreData(&error_status)) {
@@ -606,13 +606,14 @@ FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
 
 FXCODEC_STATUS ProgressiveDecoder::JpegContinueDecode() {
   while (true) {
-    int err_code = context_->JpegReadScanline(decode_buf_.data());
-    if (err_code == ProgressiveDecoderContext::kJpegFatal) {
+    ProgressiveDecoderContext::Status err_code =
+        context_->DecodeScanline(decode_buf_);
+    if (err_code == ProgressiveDecoderContext::Status::kError) {
       context_.reset();
       status_ = FXCODEC_STATUS::kError;
       return FXCODEC_STATUS::kError;
     }
-    if (err_code != ProgressiveDecoderContext::kJpegOk) {
+    if (err_code == ProgressiveDecoderContext::Status::kContinue) {
       // Maybe it needs more data.
       FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
       if (JpegReadMoreData(&error_status)) {
@@ -644,7 +645,7 @@ bool ProgressiveDecoder::PngReadMoreData() {
     return false;
   }
 
-  return context_->PngContinueDecode(codec_memory_);
+  return context_->ContinueDecode(codec_memory_);
 }
 
 bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
@@ -656,7 +657,7 @@ bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
 
   // Keep feeding more input into the decoder until either the decoder 1) fails,
   // or 2) calls `PngReadHeader` to indicate that it `got_png_metadata_`.
-  if (context_->PngContinueDecode(codec_memory_)) {
+  if (context_->ContinueDecode(codec_memory_)) {
     while (!got_png_metadata_ && PngReadMoreData()) {
     }
   }
@@ -740,7 +741,7 @@ FXCODEC_STATUS ProgressiveDecoder::TiffContinueDecode() {
   // TODO(crbug.com/355630556): Consider adding support for
   // `FXDIB_Format::kBgraPremul`
   CHECK_EQ(device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
-  status_ = context_->TiffDecode(std::move(device_bitmap_))
+  status_ = context_->DecodeBitmap(std::move(device_bitmap_))
                 ? FXCODEC_STATUS::kDecodeFinished
                 : FXCODEC_STATUS::kError;
   file_ = nullptr;

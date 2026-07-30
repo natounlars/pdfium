@@ -34,7 +34,7 @@ class CTiffContext final : public ProgressiveDecoderContext {
   ~CTiffContext() override;
 
   Status ReadHeaderMetadata(ImageHeaderMetadata* metadata) override;
-  bool TiffDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  bool DecodeBitmap(RetainPtr<CFX_DIBitmap> bitmap) override;
 
   bool InitDecoder(const RetainPtr<IFX_SeekableReadStream>& file_ptr);
 
