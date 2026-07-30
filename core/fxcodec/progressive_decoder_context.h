@@ -25,6 +25,8 @@
 struct CFX_GifPalette;
 #endif  // PDF_ENABLE_XFA_GIF
 
+class CFX_DIBitmap;
+
 namespace fxcodec {
 
 class CFX_DIBAttribute;
@@ -68,6 +70,16 @@ class ProgressiveDecoderContext {
 #ifdef PDF_ENABLE_XFA_PNG
   virtual bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
 #endif  // PDF_ENABLE_XFA_PNG
+
+#ifdef PDF_ENABLE_XFA_TIFF
+  virtual bool TiffLoadFrameInfo(int32_t frame,
+                                 int32_t* width,
+                                 int32_t* height,
+                                 int32_t* comps,
+                                 int32_t* bpc,
+                                 CFX_DIBAttribute* pAttribute);
+  virtual bool TiffDecode(RetainPtr<CFX_DIBitmap> bitmap);
+#endif  // PDF_ENABLE_XFA_TIFF
 
   // Result codes for JpegReadHeader()/JpegReadScanline():
   static constexpr int kJpegFatal = -1;

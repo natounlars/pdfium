@@ -6,6 +6,8 @@
 
 #include "core/fxcodec/progressive_decoder_context.h"
 
+#include "core/fxge/dib/cfx_dibitmap.h"
+
 namespace fxcodec {
 
 ProgressiveDecoderContext::~ProgressiveDecoderContext() = default;
@@ -57,6 +59,22 @@ bool ProgressiveDecoderContext::PngContinueDecode(
   return false;
 }
 #endif  // PDF_ENABLE_XFA_PNG
+
+#ifdef PDF_ENABLE_XFA_TIFF
+bool ProgressiveDecoderContext::TiffLoadFrameInfo(
+    int32_t frame,
+    int32_t* width,
+    int32_t* height,
+    int32_t* comps,
+    int32_t* bpc,
+    CFX_DIBAttribute* pAttribute) {
+  return false;
+}
+
+bool ProgressiveDecoderContext::TiffDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return false;
+}
+#endif  // PDF_ENABLE_XFA_TIFF
 
 int ProgressiveDecoderContext::JpegReadHeader(int* width,
                                               int* height,
