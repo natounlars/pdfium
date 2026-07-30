@@ -72,20 +72,17 @@ void SkiaBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   SetCodecMemory(std::move(codec_memory));
 }
 
-ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
-    int32_t* width,
-    int32_t* height,
-    bool* tb_flag,
-    int32_t* components,
-    pdfium::span<const FX_ARGB>* palette,
-    CFX_DIBAttribute* pAttribute) {
+ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeaderMetadata(
+    ImageHeaderMetadata* metadata) {
+  DCHECK(metadata);
+  DCHECK(metadata->pAttribute);
   if (header_read_) {
     SkImageInfo info = decoder_->getInfo();
-    *width = info.width();
-    *height = info.height();
-    *tb_flag = top_down_;
-    *components = components_;
-    *palette = {};
+    metadata->width = info.width();
+    metadata->height = info.height();
+    metadata->is_top_down = top_down_;
+    metadata->components = components_;
+    metadata->palette = {};
     return ProgressiveDecoderContext::Status::kSuccess;
   }
 
@@ -158,15 +155,13 @@ ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
   bi_compression_ = bi_compression;
   bi_clr_used_ = bi_clr_used;
 
-  *tb_flag = top_down_;
+  metadata->is_top_down = top_down_;
   components_ = (bpp == 32) ? 4 : 3;
-  *components = components_;
-  *palette = {};
-  if (pAttribute) {
-    pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
-    pAttribute->x_dpi_ = 0;
-    pAttribute->y_dpi_ = 0;
-  }
+  metadata->components = components_;
+  metadata->palette = {};
+  metadata->pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
+  metadata->pAttribute->x_dpi_ = 0;
+  metadata->pAttribute->y_dpi_ = 0;
   header_read_ = true;
   return ProgressiveDecoderContext::Status::kSuccess;
 }

@@ -34,28 +34,24 @@ ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage(
   return bmp_.DecodeImage();
 }
 
-ProgressiveDecoderContext::Status CFX_BmpContext::ReadHeader(
-    int32_t* width,
-    int32_t* height,
-    bool* tb_flag,
-    int32_t* components,
-    pdfium::span<const FX_ARGB>* palette,
-    CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
+ProgressiveDecoderContext::Status CFX_BmpContext::ReadHeaderMetadata(
+    ImageHeaderMetadata* metadata) {
+  DCHECK(metadata);
+  DCHECK(metadata->pAttribute);
 
   ProgressiveDecoderContext::Status status = bmp_.ReadHeader();
   if (status != ProgressiveDecoderContext::Status::kSuccess) {
     return status;
   }
 
-  *width = bmp_.width();
-  *height = bmp_.height();
-  *tb_flag = bmp_.img_tb_flag();
-  *components = bmp_.components();
-  *palette = bmp_.palette();
-  pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
-  pAttribute->x_dpi_ = bmp_.dpi_x();
-  pAttribute->y_dpi_ = bmp_.dpi_y();
+  metadata->width = bmp_.width();
+  metadata->height = bmp_.height();
+  metadata->is_top_down = bmp_.img_tb_flag();
+  metadata->components = bmp_.components();
+  metadata->palette = bmp_.palette();
+  metadata->pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
+  metadata->pAttribute->x_dpi_ = bmp_.dpi_x();
+  metadata->pAttribute->y_dpi_ = bmp_.dpi_y();
   return ProgressiveDecoderContext::Status::kSuccess;
 }
 
