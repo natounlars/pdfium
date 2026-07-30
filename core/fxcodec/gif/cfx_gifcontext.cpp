@@ -46,20 +46,29 @@ CFX_GifContext::CFX_GifContext(Delegate* delegate) : delegate_(delegate) {}
 
 CFX_GifContext::~CFX_GifContext() = default;
 
-ProgressiveDecoderContext::Status CFX_GifContext::ReadHeader(
-    int* width,
-    int* height,
-    pdfium::span<CFX_GifPalette>* pal_pp,
-    int* bg_index) {
+ProgressiveDecoderContext::Status CFX_GifContext::ReadHeaderMetadata(
+    ImageHeaderMetadata* metadata) {
+  DCHECK(metadata);
   ProgressiveDecoderContext::Status ret = ReadHeader();
   if (ret != ProgressiveDecoderContext::Status::kSuccess) {
     return ret;
   }
-  *width = width_;
-  *height = height_;
-  *pal_pp = global_palette_;
-  *bg_index = bc_index_;
+  metadata->width = width_;
+  metadata->height = height_;
+  metadata->gif_palette = global_palette_;
+  metadata->gif_bg_index = bc_index_;
+  metadata->components = 1;
+  metadata->bpc = 8;
   return ProgressiveDecoderContext::Status::kSuccess;
+}
+
+std::pair<ProgressiveDecoderContext::Status, size_t>
+CFX_GifContext::ReadFrameInfo() {
+  ProgressiveDecoderContext::Status ret = GetFrame();
+  if (ret != ProgressiveDecoderContext::Status::kSuccess) {
+    return {ret, 0};
+  }
+  return {ProgressiveDecoderContext::Status::kSuccess, GetFrameNum()};
 }
 
 void CFX_GifContext::ReadScanline(int32_t row_num,
