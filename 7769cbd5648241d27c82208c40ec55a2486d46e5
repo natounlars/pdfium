@@ -16,6 +16,40 @@
       "message": "Addressing comment in: https://pdfium-review.googlesource.com/c/150850\nNamely: \"This return value should probably be checked. I\u0027m not sure what the intended result is here if you\u0027re at the end of the line and this returns false. Maybe it\u0027s already correct and just makes is_rtl false.\"",
       "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c1328c_9d9129cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:30:50Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e00a16f_87379caa",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:30:50Z",
+      "side": 1,
+      "message": "Personally I might have written this with an inverted condition and an early return to reduce nesting. It\u0027s fine as it is though in this case. The inverted condition would require an extra ternary statement too.",
+      "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
