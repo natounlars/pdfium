@@ -34,7 +34,7 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
   // Communicates image metadata (once read/available) via
   // `PngDecoderDelegate::PngReadHeader`.  Writes decoded BGRA pixels to the
   // buffer provided via `PngDecoderDelegate::PngAskImageBuf`.
-  bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
+  bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) override;
 
  private:
   enum class State {

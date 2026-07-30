@@ -2,13 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef CORE_FXCODEC_PNG_CPNGCONTEXT_H_
-#define CORE_FXCODEC_PNG_CPNGCONTEXT_H_
+#ifndef CORE_FXCODEC_PNG_C_PNG_CONTEXT_H_
+#define CORE_FXCODEC_PNG_C_PNG_CONTEXT_H_
 
 #include <stdint.h>
 
+#include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/png/png_decoder_delegate.h"
 #include "core/fxcodec/progressive_decoder_context.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxcrt/unowned_ptr_exclusion.h"
 
@@ -24,6 +26,11 @@ class CPngContext final : public ProgressiveDecoderContext {
   explicit CPngContext(PngDecoderDelegate* pDelegate);
   ~CPngContext() override;
 
+  // ProgressiveDecoderContext:
+  FX_FILESIZE GetAvailInput() const override;
+  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) override;
+
   UNOWNED_PTR_EXCLUSION png_struct_def* png_ = nullptr;
   UNOWNED_PTR_EXCLUSION png_info_def* info_ = nullptr;
   UnownedPtr<PngDecoderDelegate> const delegate_;
@@ -34,4 +41,4 @@ class CPngContext final : public ProgressiveDecoderContext {
 
 }  // namespace fxcodec
 
-#endif  // CORE_FXCODEC_PNG_CPNGCONTEXT_H_
+#endif  // CORE_FXCODEC_PNG_C_PNG_CONTEXT_H_

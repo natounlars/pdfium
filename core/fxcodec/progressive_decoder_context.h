@@ -67,6 +67,10 @@ class ProgressiveDecoderContext {
   virtual std::pair<Status, size_t> ReadFrameInfo();
 #endif  // PDF_ENABLE_XFA_GIF
 
+#ifdef PDF_ENABLE_XFA_PNG
+  virtual bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
+#endif  // PDF_ENABLE_XFA_PNG
+
   // Result codes for JpegReadHeader()/JpegReadScanline():
   static constexpr int kJpegFatal = -1;
   static constexpr int kJpegOk = 0;

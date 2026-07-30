@@ -1,10 +1,8 @@
-// Copyright 2014 The PDFium Authors
+// Copyright 2026 The PDFium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Original code copyright 2014 Foxit Software Inc. http://www.foxitsoftware.com
-
-#include "core/fxcodec/png/libpng_png_decoder.h"
+#include "core/fxcodec/png/c_png_context.h"
 
 #include <setjmp.h>
 #include <stddef.h>
@@ -13,7 +11,6 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
-#include "core/fxcodec/png/cpngcontext.h"
 #include "core/fxcodec/png/png_decoder_delegate.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/check.h"
@@ -29,8 +26,6 @@
 #ifdef PDF_ENABLE_RUST_PNG
 #error "If Rust PNG is enabled, then `libpng` should not be used."
 #endif
-
-using PngDecoderDelegate = fxcodec::PngDecoderDelegate;
 
 extern "C" {
 
@@ -147,13 +142,38 @@ bool _png_continue_decode(png_structrp png_ptr,
 
 namespace fxcodec {
 
-// static
-bool LibpngPngDecoder::ContinueDecode(ProgressiveDecoderContext* context,
-                                      RetainPtr<CFX_CodecMemory> codec_memory) {
-  auto* ctx = static_cast<CPngContext*>(context);
+CPngContext::CPngContext(PngDecoderDelegate* pDelegate) : delegate_(pDelegate) {
+  png_ =
+      png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
+  if (!png_) {
+    return;
+  }
+  info_ = png_create_info_struct(png_);
+  if (!info_) {
+    return;
+  }
+  if (!_png_set_read_and_error_fns(png_, this, last_error_)) {
+    png_destroy_read_struct(&png_, &info_, nullptr);
+    png_ = nullptr;
+    info_ = nullptr;
+  }
+}
+
+CPngContext::~CPngContext() {
+  png_destroy_read_struct(png_ ? &png_ : nullptr, info_ ? &info_ : nullptr,
+                          nullptr);
+}
+
+FX_FILESIZE CPngContext::GetAvailInput() const {
+  return 0;
+}
+
+void CPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {}
+
+bool CPngContext::PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
-  bool result = _png_continue_decode(ctx->png_, ctx->info_, src_buf.data(),
-                                     src_buf.size());
+  bool result =
+      _png_continue_decode(png_, info_, src_buf.data(), src_buf.size());
 
   // `libpng` always consumes all the data from `src_buf`, so
   // advance/seek `codec_memory` to the end of the buffer.
