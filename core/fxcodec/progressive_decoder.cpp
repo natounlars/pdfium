@@ -48,11 +48,15 @@
 // condition below once this build mode has been tested and stabilized.
 // (Chromium already sets `pdf_use_skia_override = true` so having an extra
 // condition avoids affecting the Chromium behavior.)
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
+#include "core/fxcodec/png/skia_png_context.h"
+#else
 #include "core/fxcodec/png/cpngcontext.h"
+#endif
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_TIFF
-#include "core/fxcodec/tiff/tiff_decoder.h"
+#include "core/fxcodec/tiff/ctiffcontext.h"
 #endif  // PDF_ENABLE_XFA_TIFF
 
 namespace fxcodec {
@@ -711,21 +715,24 @@ FXCODEC_STATUS ProgressiveDecoder::PngContinueDecode() {
 #ifdef PDF_ENABLE_XFA_TIFF
 bool ProgressiveDecoder::TiffDetectImageTypeFromFile(
     CFX_DIBAttribute* pAttribute) {
-  context_ = TiffDecoder::CreateDecoder(file_);
+  context_ = CTiffContext::Create(file_);
   if (!context_) {
     status_ = FXCODEC_STATUS::kError;
     return false;
   }
-  int32_t dummy_bpc;
-  bool ret = TiffDecoder::LoadFrameInfo(context_.get(), 0, &src_width_,
-                                        &src_height_, &src_components_count_,
-                                        &dummy_bpc, pAttribute);
-  src_components_count_ = 4;
-  if (!ret) {
+  ImageHeaderMetadata metadata;
+  metadata.pAttribute = pAttribute;
+  ProgressiveDecoderContext::Status status =
+      context_->ReadHeaderMetadata(&metadata);
+  if (status != ProgressiveDecoderContext::Status::kSuccess) {
     context_.reset();
     status_ = FXCODEC_STATUS::kError;
     return false;
   }
+  src_width_ = metadata.width;
+  src_height_ = metadata.height;
+  src_components_count_ = metadata.components;
+  src_bits_per_component_ = metadata.bpc;
   return true;
 }
 
@@ -733,7 +740,7 @@ FXCODEC_STATUS ProgressiveDecoder::TiffContinueDecode() {
   // TODO(crbug.com/355630556): Consider adding support for
   // `FXDIB_Format::kBgraPremul`
   CHECK_EQ(device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
-  status_ = TiffDecoder::Decode(context_.get(), std::move(device_bitmap_))
+  status_ = context_->TiffDecode(std::move(device_bitmap_))
                 ? FXCODEC_STATUS::kDecodeFinished
                 : FXCODEC_STATUS::kError;
   file_ = nullptr;
