@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc57f86_6793c482",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:46:46Z",
+      "side": 1,
+      "message": "Ack. We can just leave it. It\u0027s probably not ideal but works for what we need it to do.",
+      "parentUuid": "4f2fdf09_7d4d4f92",
+      "revId": "bf829f047aeb55bc83cc2e8dd25f7b8952f9ee87",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "952514ca_a1d48c3c",
