@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13353acd_39e2d247",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-30T00:07:31Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153690",
+      "parentUuid": "85cbb55a_0cbd6fe7",
+      "revId": "d0d349d9a7000c9e348e1172a1a87dc391b842f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5332b496_b5f57005",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-24T21:00:56Z",
       "side": 1,
       "message": "It\u0027s possible bidi_resolver is null here. Shouldn\u0027t there be a check right after it\u0027s made?",
+      "revId": "d0d349d9a7000c9e348e1172a1a87dc391b842f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3161158e_e37674aa",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-30T00:07:31Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/153690",
+      "parentUuid": "5332b496_b5f57005",
       "revId": "d0d349d9a7000c9e348e1172a1a87dc391b842f7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
