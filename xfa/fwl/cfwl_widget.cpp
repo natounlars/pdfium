@@ -10,6 +10,7 @@
 #include <utility>
 #include <vector>
 
+#include "cfwl_widget.h"
 #include "core/fxcrt/check.h"
 #include "v8/include/cppgc/visitor.h"
 #include "xfa/fde/cfde_textout.h"
@@ -100,8 +101,12 @@ void CFWL_Widget::SetStyles(Mask<WidgetStyle> styles) {
 
 void CFWL_Widget::ModifyStyleExts(uint32_t dwStyleExtsAdded,
                                   uint32_t dwStyleExtsRemoved) {
-  properties_.style_exts_ &= ~dwStyleExtsRemoved;
-  properties_.style_exts_ |= dwStyleExtsAdded;
+  properties_.style_exts_ &=
+      ~fxcrt::Mask<pdfium::FWLComboxStyles>::FromUnderlyingUnchecked(
+          dwStyleExtsRemoved);
+  properties_.style_exts_ |=
+      fxcrt::Mask<pdfium::FWLComboxStyles>::FromUnderlyingUnchecked(
+          dwStyleExtsAdded);
 }
 
 static void NotifyHideChildWidget(CFWL_WidgetMgr* widgetMgr,

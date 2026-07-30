@@ -7,6 +7,7 @@
 #ifndef XFA_FWL_CFWL_COMBOBOX_H_
 #define XFA_FWL_CFWL_COMBOBOX_H_
 
+#include "core/fxcrt/mask.h"
 #include "xfa/fgas/graphics/cfgas_gegraphics.h"
 #include "xfa/fwl/cfwl_comboedit.h"
 #include "xfa/fwl/cfwl_combolist.h"
@@ -14,22 +15,6 @@
 #include "xfa/fwl/cfwl_widget.h"
 
 namespace pdfium {
-
-#define FWL_STYLEEXT_CMB_DropDown (1L << 0)
-#define FWL_STYLEEXT_CMB_Sort (1L << 1)
-#define FWL_STYLEEXT_CMB_OwnerDraw (1L << 3)
-#define FWL_STYLEEXT_CMB_EditHNear 0
-#define FWL_STYLEEXT_CMB_EditHCenter (1L << 4)
-#define FWL_STYLEEXT_CMB_EditVNear 0
-#define FWL_STYLEEXT_CMB_EditVCenter (1L << 6)
-#define FWL_STYLEEXT_CMB_EditVFar (2L << 6)
-#define FWL_STYLEEXT_CMB_EditJustified (1L << 8)
-#define FWL_STYLEEXT_CMB_EditHAlignMask (3L << 4)
-#define FWL_STYLEEXT_CMB_EditVAlignMask (3L << 6)
-#define FWL_STYLEEXT_CMB_ListItemLeftAlign 0
-#define FWL_STYLEEXT_CMB_ListItemCenterAlign (1L << 10)
-#define FWL_STYLEEXT_CMB_ListItemAlignMask (3L << 10)
-#define FWL_STYLEEXT_CMB_ReadOnly (1L << 13)
 
 class CFWL_ComboBox final : public CFWL_Widget {
  public:
@@ -69,7 +54,7 @@ class CFWL_ComboBox final : public CFWL_Widget {
   bool EditRedo() { return edit_->Redo(); }
   bool EditCanCopy() const { return edit_->HasSelection(); }
   bool EditCanCut() const {
-    if (edit_->GetStyleExts() & FWL_STYLEEXT_EDT_ReadOnly) {
+    if (edit_->GetStyleExts().UncheckedValue() & FWL_STYLEEXT_EDT_ReadOnly) {
       return false;
     }
     return EditCanCopy();
@@ -97,7 +82,8 @@ class CFWL_ComboBox final : public CFWL_Widget {
   explicit CFWL_ComboBox(CFWL_App* pApp);
 
   bool IsDropDownStyle() const {
-    return !!(GetStyleExts() & FWL_STYLEEXT_CMB_DropDown);
+    return !!(GetStyleExts() & Mask<pdfium::FWLComboxStyles>(
+                                   pdfium::FWLComboxStyles::kDropDown));
   }
   void MatchEditText();
   void SyncEditText(int32_t iListItem);

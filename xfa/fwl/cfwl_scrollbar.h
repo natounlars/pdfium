@@ -62,7 +62,9 @@ class CFWL_ScrollBar final : public CFWL_Widget,
                  const Properties& properties,
                  CFWL_Widget* pOuter);
 
-  bool IsVertical() const { return !!(GetStyleExts() & FWL_STYLEEXT_SCB_Vert); }
+  bool IsVertical() const {
+    return !!(GetStyleExts().UncheckedValue() & FWL_STYLEEXT_SCB_Vert);
+  }
   void DrawUpperTrack(CFGAS_GEGraphics* pGraphics, const CFX_Matrix& mtMatrix);
   void DrawLowerTrack(CFGAS_GEGraphics* pGraphics, const CFX_Matrix& mtMatrix);
   void DrawMaxArrowBtn(CFGAS_GEGraphics* pGraphics, const CFX_Matrix& mtMatrix);

@@ -32,6 +32,31 @@ class CFWL_Event;
 class CFWL_Widget;
 class IFWL_ThemeProvider;
 
+enum class FWLComboxStyles : uint16_t {
+  kDropDown = 1L << 0,
+  kSort = 1L << 1,
+  kOwnerDraw = 1L << 3,
+  kEditHNear = 0,
+  kEditHCenter = 1L << 4,
+  kEditHFar = 1L << 5,
+  kEditVNear = 0,
+  kEditVCenter = 1L << 6,
+  kEditVFar = 1L << 7,
+  kEditJustified = 1L << 8,
+  kListItemLeftAlign = 0,
+  kListItemCenterAlign = 1L << 10,
+  kListItemRightAlign = 1L << 11,
+  kReadOnly = 1L << 13
+};
+
+constexpr fxcrt::Mask<pdfium::FWLComboxStyles> kEditHAlignMask = {
+    pdfium::FWLComboxStyles::kEditHCenter, pdfium::FWLComboxStyles::kEditHFar};
+constexpr fxcrt::Mask<pdfium::FWLComboxStyles> kEditVAlignMask = {
+    pdfium::FWLComboxStyles::kEditVCenter, pdfium::FWLComboxStyles::kEditVFar};
+constexpr fxcrt::Mask<pdfium::FWLComboxStyles> kListItemAlignMask = {
+    pdfium::FWLComboxStyles::kListItemCenterAlign,
+    pdfium::FWLComboxStyles::kListItemRightAlign};
+
 enum class WidgetStyle : uint32_t {
   kOverLapper = 0,
   kPopup = 1L << 0,
@@ -101,7 +126,8 @@ class CFWL_Widget : public cppgc::GarbageCollected<CFWL_Widget>,
   class Properties {
    public:
     Mask<WidgetStyle> styles_ = WidgetStyle::kChild;
-    uint32_t style_exts_ = 0;  // Mask of FWL_STYLEEXT_*_*.
+    Mask<pdfium::FWLComboxStyles> style_exts_ =
+        {};  // Mask of FWL_STYLEEXT_*_*.
     Mask<WidgetState> states_;
   };
 
@@ -153,7 +179,9 @@ class CFWL_Widget : public cppgc::GarbageCollected<CFWL_Widget>,
   CFWL_Widget* GetOutmost() const;
 
   void SetStyles(Mask<WidgetStyle> styles);
-  uint32_t GetStyleExts() const { return properties_.style_exts_; }
+  Mask<pdfium::FWLComboxStyles> GetStyleExts() const {
+    return properties_.style_exts_;
+  }
   Mask<WidgetState> GetStates() const { return properties_.states_; }
 
   CFX_PointF TransformTo(CFWL_Widget* pWidget, const CFX_PointF& point);

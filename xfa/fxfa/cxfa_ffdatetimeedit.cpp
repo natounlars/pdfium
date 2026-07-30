@@ -241,14 +241,16 @@ bool CXFA_FFDateTimeEdit::CanCopy() {
 }
 
 bool CXFA_FFDateTimeEdit::CanCut() {
-  if (GetPickerWidget()->GetStyleExts() & FWL_STYLEEXT_EDT_ReadOnly) {
+  if (GetPickerWidget()->GetStyleExts().UncheckedValue() &
+      FWL_STYLEEXT_EDT_ReadOnly) {
     return false;
   }
   return GetPickerWidget()->HasSelection();
 }
 
 bool CXFA_FFDateTimeEdit::CanPaste() {
-  return !(GetPickerWidget()->GetStyleExts() & FWL_STYLEEXT_EDT_ReadOnly);
+  return !(GetPickerWidget()->GetStyleExts().UncheckedValue() &
+           FWL_STYLEEXT_EDT_ReadOnly);
 }
 
 bool CXFA_FFDateTimeEdit::CanSelectAll() {

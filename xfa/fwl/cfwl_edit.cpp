@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "build/build_config.h"
+#include "cfwl_widget.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxge/cfx_renderdevice.h"
@@ -73,7 +74,8 @@ FWL_Type CFWL_Edit::GetClassID() const {
 
 CFX_RectF CFWL_Edit::GetWidgetRect() {
   CFX_RectF rect = widget_rect_;
-  if (properties_.style_exts_ & FWL_STYLEEXT_EDT_OuterScrollbar) {
+  if (properties_.style_exts_.UncheckedValue() &
+      FWL_STYLEEXT_EDT_OuterScrollbar) {
     float scrollbarWidth = GetThemeProvider()->GetScrollBarWidth();
     if (IsShowVertScrollBar()) {
       rect.width += scrollbarWidth;
@@ -86,9 +88,9 @@ CFX_RectF CFWL_Edit::GetWidgetRect() {
 CFX_RectF CFWL_Edit::GetAutosizedWidgetRect() {
   CFX_RectF rect;
   if (edit_engine_->GetLength() > 0) {
-    CFX_SizeF size =
-        CalcTextSize(edit_engine_->GetText(),
-                     !!(properties_.style_exts_ & FWL_STYLEEXT_EDT_MultiLine));
+    CFX_SizeF size = CalcTextSize(edit_engine_->GetText(),
+                                  !!(properties_.style_exts_.UncheckedValue() &
+                                     FWL_STYLEEXT_EDT_MultiLine));
     rect = CFX_RectF(0, 0, size);
   }
   InflateWidgetRect(rect);
@@ -120,7 +122,8 @@ void CFWL_Edit::Update() {
 }
 
 FWL_WidgetHit CFWL_Edit::HitTest(const CFX_PointF& point) {
-  if (properties_.style_exts_ & FWL_STYLEEXT_EDT_OuterScrollbar) {
+  if (properties_.style_exts_.UncheckedValue() &
+      FWL_STYLEEXT_EDT_OuterScrollbar) {
     if (IsShowVertScrollBar()) {
       if (vert_scroll_bar_->GetWidgetRect().Contains(point)) {
         return FWL_WidgetHit::VScrollBar;
@@ -269,7 +272,7 @@ void CFWL_Edit::OnCaretChanged() {
   UpdateCaret();
   CFX_RectF rtInvalid;
   bool bRepaintScroll = false;
-  if (properties_.style_exts_ & FWL_STYLEEXT_EDT_MultiLine) {
+  if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_MultiLine) {
     CFWL_ScrollBar* pScroll = UpdateScroll();
     if (pScroll) {
       rtInvalid = pScroll->GetWidgetRect();
@@ -297,7 +300,7 @@ void CFWL_Edit::OnTextWillChange(CFDE_TextEditEngine::TextChange* change) {
 }
 
 void CFWL_Edit::OnTextChanged() {
-  if (properties_.style_exts_ & FWL_STYLEEXT_EDT_VAlignMask) {
+  if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_VAlignMask) {
     UpdateVAlignment();
   }
 
@@ -322,7 +325,7 @@ void CFWL_Edit::SetScrollOffset(float fScrollOffset) {
 void CFWL_Edit::DrawContent(CFGAS_GEGraphics* pGraphics,
                             const CFX_Matrix& mtMatrix) {
   DrawContentNonComb(pGraphics, mtMatrix);
-  if (properties_.style_exts_ & FWL_STYLEEXT_EDT_CombText) {
+  if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_CombText) {
     CFGAS_GEGraphics::StateRestorer restorer(pGraphics);
     CFGAS_GEPath path;
     const int32_t iLimit = limit_ > 0 ? limit_ : 1;
@@ -421,15 +424,16 @@ void CFWL_Edit::UpdateEditEngine() {
 void CFWL_Edit::UpdateEditParams() {
   edit_engine_->SetAvailableWidth(engine_rect_.width);
   edit_engine_->SetCombText(
-      !!(properties_.style_exts_ & FWL_STYLEEXT_EDT_CombText));
+      !!(properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_CombText));
 
   edit_engine_->EnableValidation(
-      !!(properties_.style_exts_ & FWL_STYLEEXT_EDT_Validate));
+      !!(properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_Validate));
   edit_engine_->EnablePasswordMode(
-      !!(properties_.style_exts_ & FWL_STYLEEXT_EDT_Password));
+      !!(properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_Password));
 
   uint32_t alignment = 0;
-  switch (properties_.style_exts_ & FWL_STYLEEXT_EDT_HAlignMask) {
+  switch (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_EDT_HAlignMask) {
     case FWL_STYLEEXT_EDT_HNear: {
       alignment |= CFX_TxtLineAlignment_Left;
       break;
@@ -445,7 +449,8 @@ void CFWL_Edit::UpdateEditParams() {
     default:
       break;
   }
-  switch (properties_.style_exts_ & FWL_STYLEEXT_EDT_HAlignModeMask) {
+  switch (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_EDT_HAlignModeMask) {
     case FWL_STYLEEXT_EDT_Justified: {
       alignment |= CFX_TxtLineAlignment_Justified;
       break;
@@ -455,14 +460,15 @@ void CFWL_Edit::UpdateEditParams() {
   }
   edit_engine_->SetAlignment(alignment);
 
-  bool auto_hscroll =
-      !!(properties_.style_exts_ & FWL_STYLEEXT_EDT_AutoHScroll);
-  if (properties_.style_exts_ & FWL_STYLEEXT_EDT_MultiLine) {
+  bool auto_hscroll = !!(properties_.style_exts_.UncheckedValue() &
+                         FWL_STYLEEXT_EDT_AutoHScroll);
+  if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_MultiLine) {
     edit_engine_->EnableMultiLine(true);
     edit_engine_->EnableLineWrap(!auto_hscroll);
     edit_engine_->LimitVerticalScroll(
         !(properties_.styles_ & WidgetStyle::kVScroll) &&
-        (properties_.style_exts_ & FWL_STYLEEXT_EDT_AutoVScroll) == 0);
+        (properties_.style_exts_.UncheckedValue() &
+         FWL_STYLEEXT_EDT_AutoVScroll) == 0);
   } else {
     edit_engine_->EnableMultiLine(false);
     edit_engine_->EnableLineWrap(false);
@@ -552,14 +558,14 @@ void CFWL_Edit::UpdateVAlignment() {
   const float fSpaceBelow = pSpace.height >= 0.1f ? pSpace.height : 0.0f;
   float fOffsetY = 0.0f;
   CFX_RectF contents_bounds = edit_engine_->GetContentsBoundingBox();
-  if (properties_.style_exts_ & FWL_STYLEEXT_EDT_VCenter) {
+  if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_VCenter) {
     fOffsetY = (engine_rect_.height - contents_bounds.height) / 2.0f;
     if (fOffsetY < (fSpaceAbove + fSpaceBelow) / 2.0f &&
         fSpaceAbove < fSpaceBelow) {
       return;
     }
     fOffsetY += (fSpaceAbove - fSpaceBelow) / 2.0f;
-  } else if (properties_.style_exts_ & FWL_STYLEEXT_EDT_VFar) {
+  } else if (properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_VFar) {
     fOffsetY = (engine_rect_.height - contents_bounds.height);
     fOffsetY -= fSpaceBelow;
   } else {
@@ -620,11 +626,12 @@ CFWL_ScrollBar* CFWL_Edit::UpdateScroll() {
 }
 
 bool CFWL_Edit::IsShowVertScrollBar() const {
-  const bool bShow =
-      !(properties_.style_exts_ & FWL_STYLEEXT_EDT_ShowScrollbarFocus) ||
-      (properties_.states_ & WidgetState::kFocused);
+  const bool bShow = !(properties_.style_exts_.UncheckedValue() &
+                       FWL_STYLEEXT_EDT_ShowScrollbarFocus) ||
+                     (properties_.states_ & WidgetState::kFocused);
   return bShow && (properties_.styles_ & WidgetStyle::kVScroll) &&
-         (properties_.style_exts_ & FWL_STYLEEXT_EDT_MultiLine) &&
+         (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_EDT_MultiLine) &&
          IsContentHeightOverflow();
 }
 
@@ -656,7 +663,8 @@ void CFWL_Edit::Layout() {
     InitVerticalScrollBar();
 
     CFX_RectF rtVertScr;
-    if (properties_.style_exts_ & FWL_STYLEEXT_EDT_OuterScrollbar) {
+    if (properties_.style_exts_.UncheckedValue() &
+        FWL_STYLEEXT_EDT_OuterScrollbar) {
       rtVertScr = CFX_RectF(client_rect_.right() + kEditMargin,
                             client_rect_.top, fWidth, client_rect_.height);
     } else {
@@ -674,7 +682,8 @@ void CFWL_Edit::Layout() {
 }
 
 void CFWL_Edit::LayoutScrollBar() {
-  if (!(properties_.style_exts_ & FWL_STYLEEXT_EDT_ShowScrollbarFocus)) {
+  if (!(properties_.style_exts_.UncheckedValue() &
+        FWL_STYLEEXT_EDT_ShowScrollbarFocus)) {
     return;
   }
 
@@ -685,7 +694,8 @@ void CFWL_Edit::LayoutScrollBar() {
     if (!vert_scroll_bar_) {
       InitVerticalScrollBar();
       CFX_RectF rtVertScr;
-      if (properties_.style_exts_ & FWL_STYLEEXT_EDT_OuterScrollbar) {
+      if (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_EDT_OuterScrollbar) {
         rtVertScr = CFX_RectF(client_rect_.right() + kEditMargin,
                               client_rect_.top, fWidth, client_rect_.height);
       } else {
@@ -717,7 +727,7 @@ void CFWL_Edit::InitVerticalScrollBar() {
   vert_scroll_bar_ = cppgc::MakeGarbageCollected<CFWL_ScrollBar>(
       GetFWLApp()->GetHeap()->GetAllocationHandle(), GetFWLApp(),
       Properties{{},
-                 FWL_STYLEEXT_SCB_Vert,
+                 {FWLComboxStyles::kDropDown},
                  {WidgetState::kDisabled, WidgetState::kInvisible}},
       this);
 }
@@ -1020,7 +1030,8 @@ void CFWL_Edit::OnKeyDown(CFWL_MessageKey* pMsg) {
                 : edit_engine_->GetIndexAtEndOfLine(cursor_position_));
       break;
     case XFA_FWL_VKEY_Delete: {
-      if ((properties_.style_exts_ & FWL_STYLEEXT_EDT_ReadOnly) ||
+      if ((properties_.style_exts_.UncheckedValue() &
+           FWL_STYLEEXT_EDT_ReadOnly) ||
           (properties_.states_ & WidgetState::kDisabled)) {
         break;
       }
@@ -1045,7 +1056,7 @@ void CFWL_Edit::OnKeyDown(CFWL_MessageKey* pMsg) {
 }
 
 void CFWL_Edit::OnChar(CFWL_MessageKey* pMsg) {
-  if ((properties_.style_exts_ & FWL_STYLEEXT_EDT_ReadOnly) ||
+  if ((properties_.style_exts_.UncheckedValue() & FWL_STYLEEXT_EDT_ReadOnly) ||
       (properties_.states_ & WidgetState::kDisabled)) {
     return;
   }
@@ -1068,7 +1079,8 @@ void CFWL_Edit::OnChar(CFWL_MessageKey* pMsg) {
       SetCursorPosition(cursor_position_ + 1);
       break;
     case L'\r':
-      if (properties_.style_exts_ & FWL_STYLEEXT_EDT_WantReturn) {
+      if (properties_.style_exts_.UncheckedValue() &
+          FWL_STYLEEXT_EDT_WantReturn) {
         edit_engine_->Insert(cursor_position_, L"\n");
         SetCursorPosition(cursor_position_ + 1);
       }
