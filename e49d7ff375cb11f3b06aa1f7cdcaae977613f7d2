@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440dbbe8_2165f308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-30T17:59:52Z",
+      "side": 1,
+      "message": "Since this is your first CL, please also add yourself to the AUTHORS file.",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cae219_e94f1583",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-30T17:59:52Z",
+      "side": 1,
+      "message": "Using this test expectation update as a talking point. Yes, the stream size goes down, but reduction is very small. Not sure how noticible it will be, especially after compression.",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74bbd08_c76b6e2e",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-30T17:59:52Z",
+      "side": 1,
+      "message": "Please avoid adding new code with Hungarian notation when it\u0027s easy to avoid. i.e. Rename to \"page_dict\" here. More below.",
+      "range": {
+        "startLine": 334,
+        "startChar": 29,
+        "endLine": 334,
+        "endChar": 38
+      },
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
