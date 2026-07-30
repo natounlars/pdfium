@@ -51,6 +51,13 @@ ProgressiveDecoderContext::ReadFrameInfo() {
 }
 #endif  // PDF_ENABLE_XFA_GIF
 
+#ifdef PDF_ENABLE_XFA_PNG
+bool ProgressiveDecoderContext::PngContinueDecode(
+    RetainPtr<CFX_CodecMemory> codec_memory) {
+  return false;
+}
+#endif  // PDF_ENABLE_XFA_PNG
+
 int ProgressiveDecoderContext::JpegReadHeader(int* width,
                                               int* height,
                                               int* nComps,
