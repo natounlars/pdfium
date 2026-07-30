@@ -22,4 +22,16 @@ ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeImage(
   return Status::kError;
 }
 
+ProgressiveDecoderContext::Status ProgressiveDecoderContext::ReadHeaderMetadata(
+    ImageHeaderMetadata* metadata) {
+  return Status::kError;
+}
+
+#ifdef PDF_ENABLE_XFA_GIF
+std::pair<ProgressiveDecoderContext::Status, size_t>
+ProgressiveDecoderContext::ReadFrameInfo() {
+  return {Status::kError, 0};
+}
+#endif  // PDF_ENABLE_XFA_GIF
+
 }  // namespace fxcodec
