@@ -29,7 +29,7 @@ class CPngContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) override;
 
   UNOWNED_PTR_EXCLUSION png_struct_def* png_ = nullptr;
   UNOWNED_PTR_EXCLUSION png_info_def* info_ = nullptr;

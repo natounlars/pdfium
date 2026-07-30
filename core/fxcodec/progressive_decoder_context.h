@@ -65,26 +65,11 @@ class ProgressiveDecoderContext {
 
   virtual Status ReadHeaderMetadata(ImageHeaderMetadata* metadata);
 
-#ifdef PDF_ENABLE_XFA_GIF
   virtual std::pair<Status, size_t> ReadFrameInfo();
-#endif  // PDF_ENABLE_XFA_GIF
-
-#ifdef PDF_ENABLE_XFA_PNG
-  virtual bool PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
-#endif  // PDF_ENABLE_XFA_PNG
-
-#ifdef PDF_ENABLE_XFA_TIFF
-  virtual bool TiffDecode(RetainPtr<CFX_DIBitmap> bitmap);
-#endif  // PDF_ENABLE_XFA_TIFF
-
-  // Result codes for JpegReadHeader()/JpegReadScanline():
-  static constexpr int kJpegFatal = -1;
-  static constexpr int kJpegOk = 0;
-  static constexpr int kJpegError = 1;
-  static constexpr int kJpegNeedsMoreInput = 2;
-
-  virtual bool JpegStartScanline();
-  virtual int JpegReadScanline(unsigned char* dest_buf);
+  virtual bool StartScanline();
+  virtual Status DecodeScanline(pdfium::span<uint8_t> dest_buf);
+  virtual bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
+  virtual bool DecodeBitmap(RetainPtr<CFX_DIBitmap> bitmap);
 };
 
 }  // namespace fxcodec

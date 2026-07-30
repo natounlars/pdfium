@@ -29,32 +29,27 @@ ProgressiveDecoderContext::Status ProgressiveDecoderContext::ReadHeaderMetadata(
   return Status::kError;
 }
 
-#ifdef PDF_ENABLE_XFA_GIF
 std::pair<ProgressiveDecoderContext::Status, size_t>
 ProgressiveDecoderContext::ReadFrameInfo() {
   return {Status::kError, 0};
 }
-#endif  // PDF_ENABLE_XFA_GIF
 
-#ifdef PDF_ENABLE_XFA_PNG
-bool ProgressiveDecoderContext::PngContinueDecode(
+bool ProgressiveDecoderContext::StartScanline() {
+  return false;
+}
+
+ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeScanline(
+    pdfium::span<uint8_t> dest_buf) {
+  return Status::kError;
+}
+
+bool ProgressiveDecoderContext::ContinueDecode(
     RetainPtr<CFX_CodecMemory> codec_memory) {
   return false;
 }
-#endif  // PDF_ENABLE_XFA_PNG
 
-#ifdef PDF_ENABLE_XFA_TIFF
-bool ProgressiveDecoderContext::TiffDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+bool ProgressiveDecoderContext::DecodeBitmap(RetainPtr<CFX_DIBitmap> bitmap) {
   return false;
-}
-#endif  // PDF_ENABLE_XFA_TIFF
-
-bool ProgressiveDecoderContext::JpegStartScanline() {
-  return false;
-}
-
-int ProgressiveDecoderContext::JpegReadScanline(unsigned char* dest_buf) {
-  return kJpegError;
 }
 
 }  // namespace fxcodec

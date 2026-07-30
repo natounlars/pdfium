@@ -44,8 +44,7 @@ SkiaPngContext::SkiaPngContext(PngDecoderDelegate* delegate)
 
 SkiaPngContext::~SkiaPngContext() = default;
 
-bool SkiaPngContext::PngContinueDecode(
-    RetainPtr<CFX_CodecMemory> codec_memory) {
+bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   // `ProgressiveDecoder` guarantees that all calls to `ContinueDecode` use the
   // same `codec_memory`.  Therefore `SkiaPngContext` expects that
   // `codec_memory` passed to `CodecMemorySkStream` below remains the right one

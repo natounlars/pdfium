@@ -249,7 +249,7 @@ ProgressiveDecoderContext::Status CTiffContext::ReadHeaderMetadata(
   return Status::kSuccess;
 }
 
-bool CTiffContext::TiffDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+bool CTiffContext::DecodeBitmap(RetainPtr<CFX_DIBitmap> bitmap) {
   // TODO(crbug.com/355630556): Consider adding support for
   // `FXDIB_Format::kBgraPremul`
   CHECK_EQ(bitmap->GetFormat(), FXDIB_Format::kBgra);

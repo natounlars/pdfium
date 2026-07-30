@@ -170,7 +170,7 @@ FX_FILESIZE CPngContext::GetAvailInput() const {
 
 void CPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {}
 
-bool CPngContext::PngContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
+bool CPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   pdfium::span<uint8_t> src_buf = codec_memory->GetUnconsumedSpan();
   bool result =
       _png_continue_decode(png_, info_, src_buf.data(), src_buf.size());
