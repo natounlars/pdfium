@@ -48,6 +48,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a8d788_01d6e04d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T21:08:01Z",
+      "side": 1,
+      "message": "Oh you\u0027re right. We can drop the const ref part of this CL. I was imagining it would be a reference until the final step which would be a move but you can\u0027t move out of a const ref.",
+      "parentUuid": "ba22540e_312928a5",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "fa814d56925f0403202715948a2165f419236998",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bbb4c876_a41115f3",
