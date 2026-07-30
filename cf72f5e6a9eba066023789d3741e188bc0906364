@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cf16e8_fbd01e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-30T00:06:46Z",
+      "side": 1,
+      "message": "Addressing comments in https://pdfium-review.googlesource.com/c/152251\nNamely:\n1. \"Is this condition meant to be a proxy for an empty string check? There\u0027s more reasons bidi_resolver can be null than just that.\"\n2. \"It\u0027s possible bidi_resolver is null here. Shouldn\u0027t there be a check right after it\u0027s made?\"",
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
