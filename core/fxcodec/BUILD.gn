@@ -114,8 +114,6 @@ source_set("fxcodec") {
         deps += [ "//skia" ]
       } else {
         sources += [
-          "bmp/bmp_decoder.cpp",
-          "bmp/bmp_decoder.h",
           "bmp/cfx_bmpcontext.cpp",
           "bmp/cfx_bmpcontext.h",
           "bmp/cfx_bmpdecompressor.cpp",
@@ -130,8 +128,6 @@ source_set("fxcodec") {
         "gif/cfx_gif.h",
         "gif/cfx_gifcontext.cpp",
         "gif/cfx_gifcontext.h",
-        "gif/gif_decoder.cpp",
-        "gif/gif_decoder.h",
         "gif/lzw_decompressor.cpp",
         "gif/lzw_decompressor.h",
       ]
