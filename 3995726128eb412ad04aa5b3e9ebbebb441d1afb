@@ -16,6 +16,69 @@
       "message": "Addressing comment from: https://pdfium-review.googlesource.com/c/151971\n\n\"Could you rewrite these using testing::ElementsAre or ElementsAreArray as the matcher? That checks the size automatically with no manual asserts or indexing.\n\nYou\u0027d have to add an operator\u003d\u003d for the struct though I think. Maybe a printer too. Usually you can do something like that just in the test file.\"",
       "revId": "3995726128eb412ad04aa5b3e9ebbebb441d1afb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380e3e95_c1f7ef72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:33:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3995726128eb412ad04aa5b3e9ebbebb441d1afb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4b039a_a8e7cda5",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:33:43Z",
+      "side": 1,
+      "message": "You can use base::ToString() for this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "3995726128eb412ad04aa5b3e9ebbebb441d1afb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f061f2a_3c9df9f2",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:33:43Z",
+      "side": 1,
+      "message": "Add `using testing::ElementsAre;` at the top so you can drop the testing:: qualification here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "3995726128eb412ad04aa5b3e9ebbebb441d1afb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
