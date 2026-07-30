@@ -7,9 +7,23 @@
 #include <stdint.h>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec.h"
+#include "core/fxcrt/check.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/fx_dib.h"
 
 namespace fxcodec {
+namespace {
+
+void JpegLoadAttribute(const jpeg_decompress_struct& info,
+                       CFX_DIBAttribute* pAttribute) {
+  pAttribute->x_dpi_ = info.X_density;
+  pAttribute->y_dpi_ = info.Y_density;
+  pAttribute->dpi_unit_ =
+      static_cast<CFX_DIBAttribute::ResUnit>(info.density_unit);
+}
+
+}  // namespace
 
 CJpegContext::CJpegContext() {
   common_.cinfo.client_data = &common_;
@@ -55,6 +69,42 @@ void CJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   }
   common_.source_mgr.next_input_byte = src_buf.data();
   common_.source_mgr.bytes_in_buffer = src_buf.size();
+}
+
+ProgressiveDecoderContext::Status CJpegContext::ReadHeaderMetadata(
+    ImageHeaderMetadata* metadata) {
+  DCHECK(metadata);
+  DCHECK(metadata->pAttribute);
+
+  int ret = jpeg_common_read_header(&common_, TRUE);
+  if (ret == -1) {
+    return Status::kError;
+  }
+  if (ret == JPEG_SUSPENDED) {
+    return Status::kContinue;
+  }
+  if (ret != JPEG_HEADER_OK) {
+    return Status::kError;
+  }
+  metadata->width = common_.cinfo.image_width;
+  metadata->height = common_.cinfo.image_height;
+  metadata->components = common_.cinfo.num_components;
+  metadata->bpc = 8;
+  JpegLoadAttribute(common_.cinfo, metadata->pAttribute);
+  return Status::kSuccess;
+}
+
+bool CJpegContext::JpegStartScanline() {
+  common_.cinfo.scale_denom = 1;
+  return !!jpeg_common_start_decompress(&common_);
+}
+
+int CJpegContext::JpegReadScanline(unsigned char* dest_buf) {
+  int nlines = jpeg_common_read_scanlines(&common_, &dest_buf, 1);
+  if (nlines == -1) {
+    return kJpegFatal;
+  }
+  return nlines == 1 ? kJpegOk : kJpegError;
 }
 
 }  // namespace fxcodec

@@ -66,6 +66,15 @@ class ProgressiveDecoderContext {
 #ifdef PDF_ENABLE_XFA_GIF
   virtual std::pair<Status, size_t> ReadFrameInfo();
 #endif  // PDF_ENABLE_XFA_GIF
+
+  // Result codes for JpegReadHeader()/JpegReadScanline():
+  static constexpr int kJpegFatal = -1;
+  static constexpr int kJpegOk = 0;
+  static constexpr int kJpegError = 1;
+  static constexpr int kJpegNeedsMoreInput = 2;
+
+  virtual bool JpegStartScanline();
+  virtual int JpegReadScanline(unsigned char* dest_buf);
 };
 
 }  // namespace fxcodec

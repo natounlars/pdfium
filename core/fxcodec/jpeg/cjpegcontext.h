@@ -19,6 +19,9 @@ class CJpegContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  Status ReadHeaderMetadata(ImageHeaderMetadata* metadata) override;
+  bool JpegStartScanline() override;
+  int JpegReadScanline(unsigned char* dest_buf) override;
 
   JpegCommon common_ = {};
   bool create_ok_ = false;

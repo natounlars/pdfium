@@ -34,4 +34,12 @@ ProgressiveDecoderContext::ReadFrameInfo() {
 }
 #endif  // PDF_ENABLE_XFA_GIF
 
+bool ProgressiveDecoderContext::JpegStartScanline() {
+  return false;
+}
+
+int ProgressiveDecoderContext::JpegReadScanline(unsigned char* dest_buf) {
+  return kJpegError;
+}
+
 }  // namespace fxcodec
