@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f987b0ab_5bf417df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-07-30T18:33:42Z",
+      "side": 1,
+      "message": "Addressing comment in: https://pdfium-review.googlesource.com/c/150850\nNamely: \"This return value should probably be checked. I\u0027m not sure what the intended result is here if you\u0027re at the end of the line and this returns false. Maybe it\u0027s already correct and just makes is_rtl false.\"",
+      "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
