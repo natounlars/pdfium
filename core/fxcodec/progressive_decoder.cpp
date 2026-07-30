@@ -48,13 +48,7 @@
 // condition below once this build mode has been tested and stabilized.
 // (Chromium already sets `pdf_use_skia_override = true` so having an extra
 // condition avoids affecting the Chromium behavior.)
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
-#include "core/fxcodec/png/skia_png_context.h"
-#include "core/fxcodec/png/skia_png_decoder.h"
-#else
 #include "core/fxcodec/png/cpngcontext.h"
-#include "core/fxcodec/png/libpng_png_decoder.h"
-#endif
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_TIFF
@@ -646,7 +640,7 @@ bool ProgressiveDecoder::PngReadMoreData() {
     return false;
   }
 
-  return PngDecoder::ContinueDecode(context_.get(), codec_memory_);
+  return context_->PngContinueDecode(codec_memory_);
 }
 
 bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
@@ -658,7 +652,7 @@ bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
 
   // Keep feeding more input into the decoder until either the decoder 1) fails,
   // or 2) calls `PngReadHeader` to indicate that it `got_png_metadata_`.
-  if (PngDecoder::ContinueDecode(context_.get(), codec_memory_)) {
+  if (context_->PngContinueDecode(codec_memory_)) {
     while (!got_png_metadata_ && PngReadMoreData()) {
     }
   }
