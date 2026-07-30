@@ -16,6 +16,40 @@
       "message": "Addressing comments from: https://pdfium-review.googlesource.com/c/151971\nNamely:\n1. \"Should you make sure line_start \u003e 0 as well? the CheckAdd doesn\u0027t do that you could get a negative number in safe_line_end.\"\n2. \"Does this check the bounds of the utf16_text_? I don\u0027t see anywhere else that line_start and line_length are checked to be within the bounds. Might be good to comment where it\u0027s checked that the indexes are in bounds.\"\n3. \"It would be good to test some of the other failure cases. I think maybe invalid utf16 bytes would do it for one.\"",
       "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3320794_51d503ba",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:40:34Z",
+      "side": 1,
+      "message": "What I was really looking for is a test case that makes one of these error returns happen. It would be interesting to have a case that makes Create() return from an error and also one that makes GetVisualRunsForLine() return early from an error.\n\nMaybe we can submit this CL as-is and find a way to get those branches tested later.",
+      "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ce581f_3a7867c6",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-07-30T20:40:34Z",
+      "side": 1,
+      "message": "I would think this should be ASSERT_TRUE or ASSERT_FALSE whichever we expect it to be.\n\nTo be honest I thought ICU would return an error in this case but apparently they substitute it?",
+      "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
