@@ -303,7 +303,7 @@ TEST_F(CPDFPageContentGeneratorTest, ProcessStandardText) {
   // Color RGB values used are integers divided by 255.
   const ByteString kCompareString2 = " gs BT 1 0 0 1 100 100 Tm /";
   const ByteString kCompareString3 =
-      " 10 Tf 0 Tr [<48656C6C6F20576F726C64>] TJ ET Q\n";
+      " 10 Tf 0 Tr <48656C6C6F20576F726C64> Tj ET Q\n";
   EXPECT_LT(kCompareString1.GetLength() + kCompareString2.GetLength() +
                 kCompareString3.GetLength(),
             text_string.GetLength());
@@ -325,6 +325,30 @@ TEST_F(CPDFPageContentGeneratorTest, ProcessStandardText) {
   EXPECT_EQ("Font", font_dict->GetNameFor("Type"));
   EXPECT_EQ("Type1", font_dict->GetNameFor("Subtype"));
   EXPECT_EQ("Times-Roman", font_dict->GetNameFor("BaseFont"));
+}
+
+TEST_F(CPDFPageContentGeneratorTest, ProcessTextWithKerning) {
+  auto doc = std::make_unique<CPDF_TestDocument>();
+  doc->CreateNewDoc();
+
+  RetainPtr<CPDF_Dictionary> pPageDict(doc->CreateNewPage(0));
+  auto pTestPage = pdfium::MakeRetain<CPDF_Page>(doc.get(), pPageDict);
+  CPDF_PageContentGenerator generator(pTestPage.Get());
+
+  auto pTextObj = std::make_unique<CPDF_TextObject>();
+  pTextObj->mutable_text_state().SetFont(
+      CPDF_Font::GetStockFont(doc.get(), "Times-Roman"));
+  pTextObj->mutable_text_state().SetFontSize(10.0f);
+
+  const std::vector<ByteString> strings = {"Hello", "World"};
+  const std::vector<float> kernings = {120.0f};
+  pTextObj->SetSegments(strings, kernings);
+
+  fxcrt::ostringstream buf;
+  TestProcessText(&generator, &buf, pTextObj.get());
+
+  const ByteString text_string(buf);
+  EXPECT_TRUE(text_string.Contains("[<48656C6C6F> 120 <576F726C64>] TJ ET"));
 }
 
 TEST_F(CPDFPageContentGeneratorTest, ProcessText) {
@@ -381,7 +405,7 @@ TEST_F(CPDFPageContentGeneratorTest, ProcessText) {
   // q and Q must be outside the BT .. ET operations
   ByteString compare_string1 = "q 0 0 5 4 re W* n BT /";
   ByteString compare_string2 =
-      " 15.5 Tf 4 Tr [<4920616D20696E646972656374>] TJ ET Q\n";
+      " 15.5 Tf 4 Tr <4920616D20696E646972656374> Tj ET Q\n";
   EXPECT_LT(compare_string1.GetLength() + compare_string2.GetLength(),
             text_string.GetLength());
   EXPECT_EQ(compare_string1, text_string.First(compare_string1.GetLength()));

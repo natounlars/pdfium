@@ -6,6 +6,7 @@
 
 #include "core/fpdfapi/edit/cpdf_pagecontentgenerator.h"
 
+#include <algorithm>
 #include <map>
 #include <memory>
 #include <optional>
@@ -939,7 +940,8 @@ ByteString CPDF_PageContentGenerator::GetOrCreateDefaultGraphics() const {
 // Tm sets the text matrix (allows positioning and transforming text).
 // Tf sets the font name (from Font in Resources) and font size.
 // Tr sets the text rendering mode.
-// TJ sets the actual text, <####...> is used when specifying charcodes.
+// Tj sets text without positioning adjustments, while TJ allows per-character
+// positioning adjustments. <####...> is used when specifying charcodes.
 void CPDF_PageContentGenerator::ProcessText(fxcrt::ostringstream* buf,
                                             CPDF_TextObject* pTextObj) {
   ProcessGraphics(buf, pTextObj);
@@ -998,10 +1000,27 @@ void CPDF_PageContentGenerator::ProcessText(fxcrt::ostringstream* buf,
   WriteFloat(*buf, pTextObj->GetFontSize()) << " Tf ";
   *buf << static_cast<int>(pTextObj->GetTextRenderMode()) << " Tr ";
 
-  *buf << "[";
+  const auto char_codes = pTextObj->GetCharCodes();
+  const auto char_kernings = pTextObj->GetCharKernings();
+
+  // Use the simpler Tj operator when no character positioning adjustments are
+  // needed. This avoids the additional array syntax required by TJ and reduces
+  // the generated content stream size.
+  const bool has_kerning = std::ranges::any_of(
+      char_kernings, [](float kerning) { return kerning != 0; });
+
   ByteString text;
-  for (auto [char_code, char_kerning] :
-       fxcrt::Zip(pTextObj->GetCharCodes(), pTextObj->GetCharKernings())) {
+  if (!has_kerning) {
+    for (uint32_t char_code : char_codes) {
+      font->AppendChar(&text, char_code);
+    }
+    *buf << PDF_HexEncodeString(text.AsStringView()) << " Tj ET";
+    EndProcessGraphics(*buf);
+    return;
+  }
+
+  *buf << "[";
+  for (auto [char_code, char_kerning] : fxcrt::Zip(char_codes, char_kernings)) {
     font->AppendChar(&text, char_code);
     if (char_kerning != 0) {
       *buf << PDF_HexEncodeString(text.AsStringView()) << " ";
