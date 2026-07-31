@@ -82,7 +82,7 @@ std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
       return std::make_unique<CFX_GifContext>(delegate);
 #endif  // PDF_ENABLE_XFA_GIF
     case FXCODEC_IMAGE_JPG: {
-      auto context = std::make_unique<LibjpegJpegContext>();
+      auto context = std::make_unique<LibjpegJpegContext>(delegate);
       if (!context->create_ok_) {
         return nullptr;
       }
@@ -683,14 +683,6 @@ bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
 }
 
 FXCODEC_STATUS ProgressiveDecoder::PngStartDecode() {
-  context_ = CreateDecoderContext(FXCODEC_IMAGE_PNG, this);
-  if (!context_) {
-    device_bitmap_ = nullptr;
-    file_ = nullptr;
-    status_ = FXCODEC_STATUS::kError;
-    return status_;
-  }
-
   // No need to resample/transform pixels when decoding PNGs, because 1)
   // `device_bitmap_` for PNGs is always kBgra and 2) the decoder always outputs
   // `FXCodec_Argb` (the same format).  In other words, PNG code path doesn't
@@ -743,18 +735,6 @@ bool ProgressiveDecoder::TiffDetectImageTypeFromFile(
   }
   context_ = std::move(ctx);
   return true;
-}
-
-FXCODEC_STATUS ProgressiveDecoder::TiffContinueDecode() {
-  // TODO(crbug.com/355630556): Consider adding support for
-  // `FXDIB_Format::kBgraPremul`
-  CHECK_EQ(device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
-  auto* ctx = static_cast<LibtiffTiffContext*>(context_.get());
-  status_ = ctx->Decode(std::move(device_bitmap_))
-                ? FXCODEC_STATUS::kDecodeFinished
-                : FXCODEC_STATUS::kError;
-  file_ = nullptr;
-  return status_;
 }
 #endif  // PDF_ENABLE_XFA_TIFF
 
@@ -1226,29 +1206,17 @@ FXCODEC_STATUS ProgressiveDecoder::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
 
   frame_cur_ = 0;
   device_bitmap_ = std::move(bitmap);
-  switch (image_type_) {
-#ifdef PDF_ENABLE_XFA_BMP
-    case FXCODEC_IMAGE_BMP:
-      return BmpStartDecode();
-#endif  // PDF_ENABLE_XFA_BMP
-#ifdef PDF_ENABLE_XFA_GIF
-    case FXCODEC_IMAGE_GIF:
-      return GifStartDecode();
-#endif  // PDF_ENABLE_XFA_GIF
-    case FXCODEC_IMAGE_JPG:
-      return JpegStartDecode();
-#ifdef PDF_ENABLE_XFA_PNG
-    case FXCODEC_IMAGE_PNG:
-      return PngStartDecode();
-#endif  // PDF_ENABLE_XFA_PNG
-#ifdef PDF_ENABLE_XFA_TIFF
-    case FXCODEC_IMAGE_TIFF:
-      status_ = FXCODEC_STATUS::kDecodeToBeContinued;
+  if (!context_) {
+    context_ = CreateDecoderContext(image_type_, this);
+    if (!context_) {
+      device_bitmap_ = nullptr;
+      file_ = nullptr;
+      status_ = FXCODEC_STATUS::kError;
       return status_;
-#endif  // PDF_ENABLE_XFA_TIFF
-    default:
-      return FXCODEC_STATUS::kError;
+    }
   }
+  status_ = context_->StartDecode(device_bitmap_);
+  return status_;
 }
 
 FXCODEC_STATUS ProgressiveDecoder::ContinueDecode() {
@@ -1256,28 +1224,8 @@ FXCODEC_STATUS ProgressiveDecoder::ContinueDecode() {
     return FXCODEC_STATUS::kError;
   }
 
-  switch (image_type_) {
-    case FXCODEC_IMAGE_JPG:
-      return JpegContinueDecode();
-#ifdef PDF_ENABLE_XFA_BMP
-    case FXCODEC_IMAGE_BMP:
-      return BmpContinueDecode();
-#endif  // PDF_ENABLE_XFA_BMP
-#ifdef PDF_ENABLE_XFA_GIF
-    case FXCODEC_IMAGE_GIF:
-      return GifContinueDecode();
-#endif  // PDF_ENABLE_XFA_GIF
-#ifdef PDF_ENABLE_XFA_PNG
-    case FXCODEC_IMAGE_PNG:
-      return PngContinueDecode();
-#endif  // PDF_ENABLE_XFA_PNG
-#ifdef PDF_ENABLE_XFA_TIFF
-    case FXCODEC_IMAGE_TIFF:
-      return TiffContinueDecode();
-#endif  // PDF_ENABLE_XFA_TIFF
-    default:
-      return FXCODEC_STATUS::kError;
-  }
+  status_ = context_->ContinueDecode();
+  return status_;
 }
 
 int ProgressiveDecoder::GetScanlineSize() const {

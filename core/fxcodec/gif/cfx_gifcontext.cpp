@@ -20,6 +20,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/to_underlying.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 namespace fxcodec {
 
@@ -480,6 +481,14 @@ ProgressiveDecoderContext::Status CFX_GifContext::DecodeExtension() {
 
   SaveDecodingStatus(GifDecoderStatus::kSig);
   return ProgressiveDecoderContext::Status::kSuccess;
+}
+
+FXCODEC_STATUS CFX_GifContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return delegate_->GifStartDecode();
+}
+
+FXCODEC_STATUS CFX_GifContext::ContinueDecode() {
+  return delegate_->GifContinueDecode();
 }
 
 ProgressiveDecoderContext::Status CFX_GifContext::DecodeImageInfo() {

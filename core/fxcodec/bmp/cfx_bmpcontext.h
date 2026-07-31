@@ -10,6 +10,7 @@
 #include "core/fxcodec/bmp/cfx_bmpdecompressor.h"
 #include "core/fxcodec/bmp/fx_bmp.h"
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -28,6 +29,8 @@ class CFX_BmpContext final : public ProgressiveDecoderContext {
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
   Status DecodeImage(size_t frame_index) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   Status ReadHeader(int32_t* width,
                     int32_t* height,

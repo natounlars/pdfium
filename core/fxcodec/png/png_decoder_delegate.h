@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/span.h"
 
 namespace fxcodec {
@@ -37,10 +38,13 @@ class PngDecoderDelegate {
   // Called by `PngDecoder` to ask where to write decoded BGRA/8 pixels.
   // Implementation should return a span to the buffer where decoder can write
   // all the decoded pixels (i.e. covering all rows/lines of the image).
+  //
+  // Called by `PngDecoder` to communicate that all pixels have been decoded.
   virtual pdfium::span<uint8_t> PngAskImageBuf() = 0;
 
-  // Called by `PngDecoder` to communicate that all pixels have been decoded.
   virtual void PngFinishedDecoding() = 0;
+  virtual FXCODEC_STATUS PngStartDecode() = 0;
+  virtual FXCODEC_STATUS PngContinueDecode() = 0;
 };
 
 }  // namespace fxcodec

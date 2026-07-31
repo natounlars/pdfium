@@ -30,6 +30,8 @@
 #include "core/fxcodec/gif/cfx_gifcontext.h"
 #endif  // PDF_ENABLE_XFA_GIF
 
+#include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
+
 #ifdef PDF_ENABLE_XFA_PNG
 #include "core/fxcodec/png/png_decoder_delegate.h"
 #endif  // PDF_ENABLE_XFA_PNG
@@ -51,6 +53,7 @@ class ProgressiveDecoder final :
 #ifdef PDF_ENABLE_XFA_GIF
     public CFX_GifContext::Delegate,
 #endif  // PDF_ENABLE_XFA_GIF
+    public LibjpegJpegContext::Delegate,
 #ifdef PDF_ENABLE_XFA_PNG
     public PngDecoderDelegate,
 #endif  // PDF_ENABLE_XFA_PNG
@@ -90,6 +93,8 @@ class ProgressiveDecoder final :
   pdfium::span<uint8_t> PngAskScanlineBuf(int line) override;
   pdfium::span<uint8_t> PngAskImageBuf() override;
   void PngFinishedDecoding() override;
+  FXCODEC_STATUS PngStartDecode() override;
+  FXCODEC_STATUS PngContinueDecode() override;
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_GIF
@@ -100,6 +105,8 @@ class ProgressiveDecoder final :
                                  pdfium::span<CFX_GifPalette> pal_span,
                                  int32_t trans_index) override;
   void GifReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf) override;
+  FXCODEC_STATUS GifStartDecode() override;
+  FXCODEC_STATUS GifContinueDecode() override;
 #endif  // PDF_ENABLE_XFA_GIF
 
 #ifdef PDF_ENABLE_XFA_BMP
@@ -107,7 +114,13 @@ class ProgressiveDecoder final :
   bool BmpInputImagePositionBuf(uint32_t rcd_pos) override;
   void BmpReadScanline(uint32_t row_num,
                        pdfium::span<const uint8_t> row_buf) override;
+  FXCODEC_STATUS BmpStartDecode() override;
+  FXCODEC_STATUS BmpContinueDecode() override;
 #endif  // PDF_ENABLE_XFA_BMP
+
+  // LibjpegJpegContext::Delegate
+  FXCODEC_STATUS JpegStartDecode() override;
+  FXCODEC_STATUS JpegContinueDecode() override;
 
  private:
   using WeightTable = CStretchEngine::WeightTable;
@@ -126,33 +139,24 @@ class ProgressiveDecoder final :
   bool BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
                        FXCODEC_STATUS* err_status);
   bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS BmpStartDecode();
-  FXCODEC_STATUS BmpContinueDecode();
 #endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
   bool GifReadMoreData(FXCODEC_STATUS* err_status);
   bool GifDetectImageTypeInBuffer();
-  FXCODEC_STATUS GifStartDecode();
-  FXCODEC_STATUS GifContinueDecode();
 #endif  // PDF_ENABLE_XFA_GIF
 
 #ifdef PDF_ENABLE_XFA_PNG
   bool PngReadMoreData();
   bool PngDetectImageTypeInBuffer();
-  FXCODEC_STATUS PngStartDecode();
-  FXCODEC_STATUS PngContinueDecode();
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_TIFF
   bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS TiffContinueDecode();
 #endif  // PDF_ENABLE_XFA_TIFF
 
   bool JpegReadMoreData(FXCODEC_STATUS* err_status);
   bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS JpegStartDecode();
-  FXCODEC_STATUS JpegContinueDecode();
 
   int32_t GetBitsPerPixel() const {
     return src_components_count_ * src_bits_per_component_;

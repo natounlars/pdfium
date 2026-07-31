@@ -12,6 +12,7 @@
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkColorSpace.h"
 #include "third_party/skia/include/core/SkColorType.h"
@@ -138,6 +139,14 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
       state_ = State::kError;
       return false;  // fatal error
   }
+}
+
+FXCODEC_STATUS SkiaPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return delegate_->PngStartDecode();
+}
+
+FXCODEC_STATUS SkiaPngContext::ContinueDecode() {
+  return delegate_->PngContinueDecode();
 }
 
 }  // namespace fxcodec

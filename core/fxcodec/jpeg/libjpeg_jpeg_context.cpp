@@ -11,6 +11,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/cfx_dibbase.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/fx_dib.h"
 
 namespace fxcodec {
@@ -27,7 +28,8 @@ void JpegLoadAttribute(const jpeg_decompress_struct& info,
 
 }  // namespace
 
-LibjpegJpegContext::LibjpegJpegContext() {
+LibjpegJpegContext::LibjpegJpegContext(Delegate* delegate)
+    : delegate_(delegate) {
   common_.cinfo.client_data = &common_;
   common_.cinfo.err = &common_.error_mgr;
 
@@ -107,6 +109,14 @@ int LibjpegJpegContext::ReadScanline(uint8_t* dest_buf) {
     return kFatal;
   }
   return nlines == 1 ? kOk : kError;
+}
+
+FXCODEC_STATUS LibjpegJpegContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return delegate_->JpegStartDecode();
+}
+
+FXCODEC_STATUS LibjpegJpegContext::ContinueDecode() {
+  return delegate_->JpegContinueDecode();
 }
 
 }  // namespace fxcodec

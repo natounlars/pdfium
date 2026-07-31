@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/png/png_decoder_delegate.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -23,6 +24,10 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
   // `SkiaPngContext`.
   explicit SkiaPngContext(PngDecoderDelegate* delegate);
   ~SkiaPngContext() override;
+
+  // ProgressiveDecoderContext:
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   // Starts or resumes decoding `codec_memory`.
   //

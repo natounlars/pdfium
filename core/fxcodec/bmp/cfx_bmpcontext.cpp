@@ -13,6 +13,7 @@
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/check.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 namespace fxcodec {
 
@@ -32,6 +33,14 @@ void CFX_BmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
 ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage(
     size_t frame_index) {
   return bmp_.DecodeImage();
+}
+
+FXCODEC_STATUS CFX_BmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return delegate_->BmpStartDecode();
+}
+
+FXCODEC_STATUS CFX_BmpContext::ContinueDecode() {
+  return delegate_->BmpContinueDecode();
 }
 
 ProgressiveDecoderContext::Status CFX_BmpContext::ReadHeader(

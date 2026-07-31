@@ -360,4 +360,12 @@ void SkiaBmpContext::Forward3ComponentRow(uint32_t dest_row,
   delegate_->BmpReadScanline(dest_row, row_buffer);
 }
 
+FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return delegate_->BmpStartDecode();
+}
+
+FXCODEC_STATUS SkiaBmpContext::ContinueDecode() {
+  return delegate_->BmpContinueDecode();
+}
+
 }  // namespace fxcodec

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
@@ -44,6 +45,8 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
       CFX_DIBAttribute* pAttribute);
 
   ProgressiveDecoderContext::Status DecodeImage(size_t frame_index) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
  private:
   bool ValidatePaletteIndices();

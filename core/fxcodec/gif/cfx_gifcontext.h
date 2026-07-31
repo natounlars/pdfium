@@ -10,6 +10,7 @@
 #include <memory>
 #include <vector>
 
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/gif/cfx_gif.h"
 #include "core/fxcodec/gif/lzw_decompressor.h"
 #include "core/fxcodec/progressive_decoder_context.h"
@@ -28,7 +29,6 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   class Delegate {
    public:
     virtual ~Delegate() = default;
-
     virtual uint32_t GifCurrentPosition() const = 0;
     virtual bool GifInputRecordPositionBuf(uint32_t rcd_pos,
                                            const FX_RECT& img_rc,
@@ -36,6 +36,8 @@ class CFX_GifContext : public ProgressiveDecoderContext {
                                            int32_t trans_index) = 0;
     virtual void GifReadScanline(int32_t row_num,
                                  pdfium::span<uint8_t> row_buf) = 0;
+    virtual FXCODEC_STATUS GifStartDecode() = 0;
+    virtual FXCODEC_STATUS GifContinueDecode() = 0;
   };
 
   explicit CFX_GifContext(Delegate* delegate);
@@ -62,6 +64,8 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
   Status DecodeImage(size_t frame_index) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
   size_t GetFrameNum() const { return images_.size(); }

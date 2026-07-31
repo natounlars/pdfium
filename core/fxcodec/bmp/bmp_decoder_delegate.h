@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/span.h"
 
 namespace fxcodec {
@@ -18,6 +19,8 @@ class BmpDecoderDelegate {
   virtual bool BmpInputImagePositionBuf(uint32_t rcd_pos) = 0;
   virtual void BmpReadScanline(uint32_t row_num,
                                pdfium::span<const uint8_t> row_buf) = 0;
+  virtual FXCODEC_STATUS BmpStartDecode() = 0;
+  virtual FXCODEC_STATUS BmpContinueDecode() = 0;
 };
 
 }  // namespace fxcodec

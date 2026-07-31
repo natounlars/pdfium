@@ -12,6 +12,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 #ifdef USE_SYSTEM_LIBPNG
 #include <png.h>
@@ -160,6 +161,14 @@ bool LibpngPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   CHECK(codec_memory->GetUnconsumedSpan().empty());
 
   return true;
+}
+
+FXCODEC_STATUS LibpngPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return delegate_->PngStartDecode();
+}
+
+FXCODEC_STATUS LibpngPngContext::ContinueDecode() {
+  return delegate_->PngContinueDecode();
 }
 
 }  // namespace fxcodec
