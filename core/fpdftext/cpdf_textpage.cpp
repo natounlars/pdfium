@@ -994,7 +994,7 @@ CPDF_TextPage::MarkedContentState CPDF_TextPage::PreMarkedContent(
   return MarkedContentState::kDelay;
 }
 
-void CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
+bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
   CPDF_TextObject* const text_obj = obj.text_obj_;
   const CPDF_ContentMarks* marks = text_obj->GetContentMarks();
   const size_t content_marks_count = marks->CountItems();
@@ -1007,10 +1007,14 @@ void CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
     }
   }
   if (actual_text.IsEmpty()) {
-    return;
+    return false;
   }
 
-  const bool is_rtl = IsRightToLeft(*text_obj);
+  const bool is_rtl =
+      IsRightToLeft(*text_obj) ||
+      (prev_text_obj_ && IsRightToLeft(*prev_text_obj_) &&
+       CFX_BidiString(actual_text, /*auto_order=*/true).OverallDirection() ==
+           CFX_BidiChar::Direction::kRight);
   CFX_Matrix matrix = text_obj->GetTextMatrix() * obj.form_matrix_;
   CFX_FloatRect rect = text_obj->GetRect();
   float step = 0;
@@ -1040,6 +1044,7 @@ void CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
         CharInfo(CharType::kPiece, CPDF_Font::kInvalidCharCode, wc,
                  text_obj->GetPos(), char_box, matrix, text_obj));
   }
+  return is_rtl;
 }
 
 void CPDF_TextPage::FindPreviousTextObject() {
@@ -1099,8 +1104,13 @@ void CPDF_TextPage::ProcessTransformedTextObjects() {
       curline_rect_ = text_obj->GetRect();
     }
 
+    // Save these before ProcessTextObjectItems() modifies the containers.
+    const size_t orig_char_list_index = temp_char_list_.size();
+    const size_t orig_buf_index = temp_text_buf_.GetLength();
     if (ePreMKC == MarkedContentState::kDelay) {
-      ProcessMarkedContent(obj);
+      if (ProcessMarkedContent(obj)) {
+        ReverseTempTextBufs(orig_char_list_index, orig_buf_index);
+      }
       prev_text_obj_ = text_obj;
       prev_matrix_ = form_matrix;
       continue;
@@ -1110,10 +1120,6 @@ void CPDF_TextPage::ProcessTransformedTextObjects() {
     prev_matrix_ = form_matrix;
 
     const CFX_Matrix matrix = text_obj->GetTextMatrix() * form_matrix;
-    // Save these before ProcessTextObjectItems() modifies the containers.
-    const size_t orig_char_list_index = temp_char_list_.size();
-    const size_t orig_buf_index = temp_text_buf_.GetLength();
-
     if (ProcessTextObjectItems(text_obj, form_matrix, matrix)) {
       ReverseTempTextBufs(orig_char_list_index, orig_buf_index);
     }
