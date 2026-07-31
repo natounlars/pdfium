@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "64f5e762_219ce432",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-07-31T18:33:07Z",
+      "side": 1,
+      "message": "I didn\u0027t bother with the Hungarian notation variables. They can be mass-renamed later.",
+      "parentUuid": "c58aeded_82bfca28",
+      "range": {
+        "startLine": 1205,
+        "startChar": 9,
+        "endLine": 1205,
+        "endChar": 14
+      },
+      "revId": "0202c5cf3265c5b309058fdff2265201689f28f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1dc994ea_571c8a9c",
         "filename": "core/fpdftext/cpdf_textpage.cpp",
         "patchSetId": 2
