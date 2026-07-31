@@ -18,7 +18,7 @@ class FileAccessIface {
   virtual ~FileAccessIface() = default;
 
   // Opens in read-only mode. `fileName` is UTF-8 on all platforms.
-  virtual bool Open(ByteStringView fileName) = 0;
+  virtual bool Open(ByteString file_name) = 0;
   virtual void Close() = 0;
   virtual FX_FILESIZE GetSize() const = 0;
   virtual FX_FILESIZE GetPosition() const = 0;
