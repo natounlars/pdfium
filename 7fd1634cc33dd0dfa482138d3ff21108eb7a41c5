@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb90d14_65f2f55e",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-31T16:51:11Z",
+      "side": 1,
+      "message": "NOTE: the name of the game is that I can theoretically put a run-time if() here and have them co-exist ...",
+      "range": {
+        "startLine": 650,
+        "startChar": 1,
+        "endLine": 653,
+        "endChar": 6
+      },
+      "revId": "7fd1634cc33dd0dfa482138d3ff21108eb7a41c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
