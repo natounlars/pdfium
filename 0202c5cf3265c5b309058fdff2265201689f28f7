@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58aeded_82bfca28",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-31T18:32:12Z",
+      "side": 1,
+      "message": "Could also be renamed.",
+      "range": {
+        "startLine": 1205,
+        "startChar": 9,
+        "endLine": 1205,
+        "endChar": 14
+      },
+      "revId": "0202c5cf3265c5b309058fdff2265201689f28f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc994ea_571c8a9c",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-31T18:32:12Z",
+      "side": 1,
+      "message": "Could also be renamed.",
+      "range": {
+        "startLine": 1236,
+        "startChar": 6,
+        "endLine": 1236,
+        "endChar": 16
+      },
+      "revId": "0202c5cf3265c5b309058fdff2265201689f28f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afec6f4_5f6aa922",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-07-31T18:32:12Z",
+      "side": 1,
+      "message": "Could also be renamed.",
+      "range": {
+        "startLine": 1240,
+        "startChar": 6,
+        "endLine": 1240,
+        "endChar": 16
+      },
+      "revId": "0202c5cf3265c5b309058fdff2265201689f28f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
