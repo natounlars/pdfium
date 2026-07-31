@@ -16,6 +16,24 @@
       "message": "Probably should become an enum later.",
       "revId": "fca0ac2b58699b5c5f3789e099b76feed91d88b5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80d09a9_c1780f29",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-07-31T21:29:52Z",
+      "side": 1,
+      "message": "Yep.  But this is the last of the 5.  Now real consolidation can happen.",
+      "parentUuid": "1b9b6b47_afd39e90",
+      "revId": "fca0ac2b58699b5c5f3789e099b76feed91d88b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
