@@ -24,6 +24,7 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
   explicit SkiaPngContext(PngDecoderDelegate* delegate);
   ~SkiaPngContext() override;
 
+  using ProgressiveDecoderContext::ContinueDecode;
   // Starts or resumes decoding `codec_memory`.
   //
   // Returns `false` upon failure.  Returns `true` when either 1) the whole

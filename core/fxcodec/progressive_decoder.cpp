@@ -744,18 +744,6 @@ bool ProgressiveDecoder::TiffDetectImageTypeFromFile(
   context_ = std::move(ctx);
   return true;
 }
-
-FXCODEC_STATUS ProgressiveDecoder::TiffContinueDecode() {
-  // TODO(crbug.com/355630556): Consider adding support for
-  // `FXDIB_Format::kBgraPremul`
-  CHECK_EQ(device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
-  auto* ctx = static_cast<LibtiffTiffContext*>(context_.get());
-  status_ = ctx->Decode(std::move(device_bitmap_))
-                ? FXCODEC_STATUS::kDecodeFinished
-                : FXCODEC_STATUS::kError;
-  file_ = nullptr;
-  return status_;
-}
 #endif  // PDF_ENABLE_XFA_TIFF
 
 bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
@@ -1243,7 +1231,7 @@ FXCODEC_STATUS ProgressiveDecoder::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
 #endif  // PDF_ENABLE_XFA_PNG
 #ifdef PDF_ENABLE_XFA_TIFF
     case FXCODEC_IMAGE_TIFF:
-      status_ = FXCODEC_STATUS::kDecodeToBeContinued;
+      status_ = context_->StartDecode(device_bitmap_);
       return status_;
 #endif  // PDF_ENABLE_XFA_TIFF
     default:
@@ -1273,7 +1261,8 @@ FXCODEC_STATUS ProgressiveDecoder::ContinueDecode() {
 #endif  // PDF_ENABLE_XFA_PNG
 #ifdef PDF_ENABLE_XFA_TIFF
     case FXCODEC_IMAGE_TIFF:
-      return TiffContinueDecode();
+      status_ = context_->ContinueDecode();
+      return status_;
 #endif  // PDF_ENABLE_XFA_TIFF
     default:
       return FXCODEC_STATUS::kError;

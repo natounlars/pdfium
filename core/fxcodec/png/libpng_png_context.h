@@ -26,6 +26,7 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
   explicit LibpngPngContext(PngDecoderDelegate* pDelegate);
   ~LibpngPngContext() override;
 
+  using ProgressiveDecoderContext::ContinueDecode;
   bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
 
   UNOWNED_PTR_EXCLUSION png_struct_def* png_ = nullptr;

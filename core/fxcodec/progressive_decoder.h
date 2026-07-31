@@ -146,7 +146,6 @@ class ProgressiveDecoder final :
 
 #ifdef PDF_ENABLE_XFA_TIFF
   bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS TiffContinueDecode();
 #endif  // PDF_ENABLE_XFA_TIFF
 
   bool JpegReadMoreData(FXCODEC_STATUS* err_status);
