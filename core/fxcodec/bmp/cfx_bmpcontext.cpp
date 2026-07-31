@@ -8,7 +8,6 @@
 
 #include <utility>
 
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
@@ -17,7 +16,7 @@
 
 namespace fxcodec {
 
-CFX_BmpContext::CFX_BmpContext(BmpDecoderDelegate* pDelegate)
+CFX_BmpContext::CFX_BmpContext(ProgressiveDecoderContext::Delegate* pDelegate)
     : bmp_(this), delegate_(pDelegate) {}
 
 CFX_BmpContext::~CFX_BmpContext() = default;

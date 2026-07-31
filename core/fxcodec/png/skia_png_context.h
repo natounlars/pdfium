@@ -9,7 +9,6 @@
 
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec_def.h"
-#include "core/fxcodec/png/png_decoder_delegate.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -22,7 +21,7 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
  public:
   // Caller needs to guarantee that `delegate` lives longer than
   // `SkiaPngContext`.
-  explicit SkiaPngContext(PngDecoderDelegate* delegate);
+  explicit SkiaPngContext(ProgressiveDecoderContext::Delegate* delegate);
   ~SkiaPngContext() override;
 
   // ProgressiveDecoderContext:
@@ -74,7 +73,7 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
   };
   State state_ = State::kNoDecoder;
 
-  UnownedPtr<PngDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderContext::Delegate> const delegate_;
   std::unique_ptr<SkCodec> decoder_;
   double target_gamma_ = 0.0;
 

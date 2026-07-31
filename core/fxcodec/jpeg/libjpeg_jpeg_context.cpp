@@ -28,7 +28,8 @@ void JpegLoadAttribute(const jpeg_decompress_struct& info,
 
 }  // namespace
 
-LibjpegJpegContext::LibjpegJpegContext(Delegate* delegate)
+LibjpegJpegContext::LibjpegJpegContext(
+    ProgressiveDecoderContext::Delegate* delegate)
     : delegate_(delegate) {
   common_.cinfo.client_data = &common_;
   common_.cinfo.err = &common_.error_mgr;

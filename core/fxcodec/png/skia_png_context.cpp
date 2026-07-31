@@ -40,7 +40,7 @@ sk_sp<SkColorSpace> GetTargetColorSpace(double gamma) {
 
 }  // namespace
 
-SkiaPngContext::SkiaPngContext(PngDecoderDelegate* delegate)
+SkiaPngContext::SkiaPngContext(ProgressiveDecoderContext::Delegate* delegate)
     : delegate_(delegate) {}
 
 SkiaPngContext::~SkiaPngContext() = default;

@@ -17,20 +17,13 @@ class CFX_DIBAttribute;
 
 class LibjpegJpegContext final : public ProgressiveDecoderContext {
  public:
-  class Delegate {
-   public:
-    virtual ~Delegate() = default;
-    virtual FXCODEC_STATUS JpegStartDecode() = 0;
-    virtual FXCODEC_STATUS JpegContinueDecode() = 0;
-  };
-
   // Result codes for ReadHeader()/ReadScanline():
   static constexpr int kFatal = -1;
   static constexpr int kOk = 0;
   static constexpr int kError = 1;
   static constexpr int kNeedsMoreInput = 2;
 
-  explicit LibjpegJpegContext(Delegate* delegate);
+  explicit LibjpegJpegContext(ProgressiveDecoderContext::Delegate* delegate);
   ~LibjpegJpegContext() override;
 
   // ProgressiveDecoderContext:
@@ -47,7 +40,7 @@ class LibjpegJpegContext final : public ProgressiveDecoderContext {
   int ReadScanline(uint8_t* dest_buf);
 
   JpegCommon common_ = {};
-  UnownedPtr<Delegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderContext::Delegate> const delegate_;
   bool create_ok_ = false;
 };
 

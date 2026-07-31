@@ -125,7 +125,8 @@ int _png_set_read_and_error_fns(png_structrp png_ptr,
 
 namespace fxcodec {
 
-LibpngPngContext::LibpngPngContext(PngDecoderDelegate* pDelegate)
+LibpngPngContext::LibpngPngContext(
+    ProgressiveDecoderContext::Delegate* pDelegate)
     : delegate_(pDelegate) {
   png_ =
       png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);

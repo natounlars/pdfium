@@ -8,7 +8,6 @@
 #include <optional>
 #include <utility>
 
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
 #include "core/fxcodec/fx_codec.h"
@@ -52,7 +51,7 @@ void ClampBmpHeaderOffset(pdfium::span<uint8_t, kMinHeaderBytes> header,
 
 }  // namespace
 
-SkiaBmpContext::SkiaBmpContext(BmpDecoderDelegate* delegate)
+SkiaBmpContext::SkiaBmpContext(ProgressiveDecoderContext::Delegate* delegate)
     : delegate_(delegate) {}
 
 SkiaBmpContext::~SkiaBmpContext() = default;

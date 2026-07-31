@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/png/png_decoder_delegate.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -23,7 +22,7 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
  public:
   static constexpr size_t kPngErrorSize = 256;
 
-  explicit LibpngPngContext(PngDecoderDelegate* pDelegate);
+  explicit LibpngPngContext(ProgressiveDecoderContext::Delegate* pDelegate);
   ~LibpngPngContext() override;
 
   // ProgressiveDecoderContext:
@@ -34,7 +33,7 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
 
   UNOWNED_PTR_EXCLUSION png_struct_def* png_ = nullptr;
   UNOWNED_PTR_EXCLUSION png_info_def* info_ = nullptr;
-  UnownedPtr<PngDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderContext::Delegate> const delegate_;
   char last_error_[kPngErrorSize] = {};
   uint32_t height_ = 0;
   int number_of_passes_ = 0;

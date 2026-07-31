@@ -26,21 +26,7 @@ namespace fxcodec {
 
 class CFX_GifContext : public ProgressiveDecoderContext {
  public:
-  class Delegate {
-   public:
-    virtual ~Delegate() = default;
-    virtual uint32_t GifCurrentPosition() const = 0;
-    virtual bool GifInputRecordPositionBuf(uint32_t rcd_pos,
-                                           const FX_RECT& img_rc,
-                                           pdfium::span<CFX_GifPalette> pal_ptr,
-                                           int32_t trans_index) = 0;
-    virtual void GifReadScanline(int32_t row_num,
-                                 pdfium::span<uint8_t> row_buf) = 0;
-    virtual FXCODEC_STATUS GifStartDecode() = 0;
-    virtual FXCODEC_STATUS GifContinueDecode() = 0;
-  };
-
-  explicit CFX_GifContext(Delegate* delegate);
+  explicit CFX_GifContext(ProgressiveDecoderContext::Delegate* delegate);
   ~CFX_GifContext() override;
 
   void ReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf);
@@ -70,7 +56,7 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
   size_t GetFrameNum() const { return images_.size(); }
 
-  UnownedPtr<Delegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderContext::Delegate> const delegate_;
   std::vector<CFX_GifPalette> global_palette_;
   uint8_t global_palette_exp_ = 0;
   uint32_t img_row_offset_ = 0;

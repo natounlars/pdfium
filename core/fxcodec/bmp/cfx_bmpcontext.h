@@ -17,12 +17,11 @@
 
 namespace fxcodec {
 
-class BmpDecoderDelegate;
 class CFX_DIBAttribute;
 
 class CFX_BmpContext final : public ProgressiveDecoderContext {
  public:
-  explicit CFX_BmpContext(BmpDecoderDelegate* pDelegate);
+  explicit CFX_BmpContext(ProgressiveDecoderContext::Delegate* pDelegate);
   ~CFX_BmpContext() override;
 
   // ProgressiveDecoderContext:
@@ -40,7 +39,7 @@ class CFX_BmpContext final : public ProgressiveDecoderContext {
                     CFX_DIBAttribute* attribute);
 
   CFX_BmpDecompressor bmp_;
-  UnownedPtr<BmpDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderContext::Delegate> const delegate_;
 };
 
 }  // namespace fxcodec

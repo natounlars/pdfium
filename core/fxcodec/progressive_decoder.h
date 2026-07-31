@@ -15,26 +15,13 @@
 
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
+#include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr_exclusion.h"
 #include "core/fxge/dib/cstretchengine.h"
 #include "core/fxge/dib/fx_dib.h"
-
-#ifdef PDF_ENABLE_XFA_BMP
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
-#endif  // PDF_ENABLE_XFA_BMP
-
-#ifdef PDF_ENABLE_XFA_GIF
-#include "core/fxcodec/gif/cfx_gifcontext.h"
-#endif  // PDF_ENABLE_XFA_GIF
-
-#include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
-
-#ifdef PDF_ENABLE_XFA_PNG
-#include "core/fxcodec/png/png_decoder_delegate.h"
-#endif  // PDF_ENABLE_XFA_PNG
 
 class CFX_DIBitmap;
 class IFX_SeekableReadStream;
@@ -46,18 +33,8 @@ class ProgressiveDecoderContext;
 
 class Dummy {};  // Placeholder to work around C++ syntax issues
 
-class ProgressiveDecoder final :
-#ifdef PDF_ENABLE_XFA_BMP
-    public BmpDecoderDelegate,
-#endif  // PDF_ENABLE_XFA_BMP
-#ifdef PDF_ENABLE_XFA_GIF
-    public CFX_GifContext::Delegate,
-#endif  // PDF_ENABLE_XFA_GIF
-    public LibjpegJpegContext::Delegate,
-#ifdef PDF_ENABLE_XFA_PNG
-    public PngDecoderDelegate,
-#endif  // PDF_ENABLE_XFA_PNG
-    public Dummy {
+class ProgressiveDecoder final : public ProgressiveDecoderContext::Delegate,
+                                 public Dummy {
  public:
   enum FXCodec_Format {
     FXCodec_Invalid = 0,
@@ -88,7 +65,7 @@ class ProgressiveDecoder final :
   FXCODEC_STATUS ContinueDecode();
 
 #ifdef PDF_ENABLE_XFA_PNG
-  // PngDecoderDelegate
+  // ProgressiveDecoderContext::Delegate (PNG)
   bool PngReadHeader(int width, int height, double* gamma) override;
   pdfium::span<uint8_t> PngAskScanlineBuf(int line) override;
   pdfium::span<uint8_t> PngAskImageBuf() override;
@@ -98,7 +75,7 @@ class ProgressiveDecoder final :
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_GIF
-  // CFX_GifContext::Delegate
+  // ProgressiveDecoderContext::Delegate (GIF)
   uint32_t GifCurrentPosition() const override;
   bool GifInputRecordPositionBuf(uint32_t rcd_pos,
                                  const FX_RECT& img_rc,
@@ -110,7 +87,7 @@ class ProgressiveDecoder final :
 #endif  // PDF_ENABLE_XFA_GIF
 
 #ifdef PDF_ENABLE_XFA_BMP
-  // BmpDecoder::Delegate
+  // ProgressiveDecoderContext::Delegate (BMP)
   bool BmpInputImagePositionBuf(uint32_t rcd_pos) override;
   void BmpReadScanline(uint32_t row_num,
                        pdfium::span<const uint8_t> row_buf) override;
@@ -118,7 +95,7 @@ class ProgressiveDecoder final :
   FXCODEC_STATUS BmpContinueDecode() override;
 #endif  // PDF_ENABLE_XFA_BMP
 
-  // LibjpegJpegContext::Delegate
+  // ProgressiveDecoderContext::Delegate (JPEG)
   FXCODEC_STATUS JpegStartDecode() override;
   FXCODEC_STATUS JpegContinueDecode() override;
 

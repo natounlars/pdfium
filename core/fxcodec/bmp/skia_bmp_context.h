@@ -22,12 +22,11 @@ class SkCodec;
 
 namespace fxcodec {
 
-class BmpDecoderDelegate;
 class CFX_DIBAttribute;
 
 class SkiaBmpContext final : public ProgressiveDecoderContext {
  public:
-  explicit SkiaBmpContext(BmpDecoderDelegate* delegate);
+  explicit SkiaBmpContext(ProgressiveDecoderContext::Delegate* delegate);
   ~SkiaBmpContext() override;
 
   void SetCodecMemory(RetainPtr<CFX_CodecMemory> codec_memory);
@@ -56,7 +55,7 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
                             pdfium::span<uint8_t> row_buffer,
                             int width);
 
-  UnownedPtr<BmpDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderContext::Delegate> const delegate_;
   std::unique_ptr<SkCodec> decoder_;
   RetainPtr<CFX_CodecMemory> codec_memory_;
   std::vector<uint8_t> decoded_image_buf_;

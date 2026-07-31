@@ -43,7 +43,8 @@ std::optional<GifSignature> GifSignatureFromByte(uint8_t signature) {
 
 }  // namespace
 
-CFX_GifContext::CFX_GifContext(Delegate* delegate) : delegate_(delegate) {}
+CFX_GifContext::CFX_GifContext(ProgressiveDecoderContext::Delegate* delegate)
+    : delegate_(delegate) {}
 
 CFX_GifContext::~CFX_GifContext() = default;
 
