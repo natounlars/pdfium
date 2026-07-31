@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24be7c70_603cfe32",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5050298
+      },
+      "writtenOn": "2026-07-31T03:09:13Z",
+      "side": 1,
+      "message": "Good point. will revisit the test case \u0026 update it to better demonstrate the cumulative impact of this change in the next patch set.",
+      "parentUuid": "47cae219_e94f1583",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a74bbd08_c76b6e2e",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
