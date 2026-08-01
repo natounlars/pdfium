@@ -33,6 +33,8 @@ class CFX_Path {
     CFX_PointF point_;
     Type type_ = Type::kLine;
     bool close_figure_ = false;
+    // Position within the three points that represent a cubic Bezier curve.
+    uint8_t bezier_point_index_ = 0;
   };
 
   CFX_Path();
@@ -67,6 +69,8 @@ class CFX_Path {
   void ClosePath();
 
  private:
+  void UpdateBezierPointIndex(size_t index);
+
   std::vector<Point> points_;
 };
 

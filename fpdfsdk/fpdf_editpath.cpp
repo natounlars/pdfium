@@ -213,6 +213,34 @@ FPDFPathSegment_GetPoint(FPDF_PATHSEGMENT segment, float* x, float* y) {
   return true;
 }
 
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPathSegment_GetBezierControlPoints(FPDF_PATHSEGMENT segment,
+                                       float* cp1_x,
+                                       float* cp1_y,
+                                       float* cp2_x,
+                                       float* cp2_y) {
+  auto* path_point = FXPathPointFromFPDFPathSegment(segment);
+  if (!path_point || path_point->type_ != CFX_Path::Point::Type::kBezier ||
+      !cp1_x || !cp1_y || !cp2_x || !cp2_y) {
+    return false;
+  }
+
+  // Bezier curves are represented by three consecutive points. The stored
+  // index identifies which point the opaque segment handle refers to.
+  DCHECK_LE(path_point->bezier_point_index_, 2u);
+  auto bezier_points = UNSAFE_BUFFERS(
+      pdfium::span(path_point - path_point->bezier_point_index_, 3u));
+  DCHECK_EQ(bezier_points[0].type_, CFX_Path::Point::Type::kBezier);
+  DCHECK_EQ(bezier_points[1].type_, CFX_Path::Point::Type::kBezier);
+  DCHECK_EQ(bezier_points[2].type_, CFX_Path::Point::Type::kBezier);
+
+  *cp1_x = bezier_points[0].point_.x;
+  *cp1_y = bezier_points[0].point_.y;
+  *cp2_x = bezier_points[1].point_.x;
+  *cp2_y = bezier_points[1].point_.y;
+  return true;
+}
+
 FPDF_EXPORT int FPDF_CALLCONV
 FPDFPathSegment_GetType(FPDF_PATHSEGMENT segment) {
   auto* pPathPoint = FXPathPointFromFPDFPathSegment(segment);

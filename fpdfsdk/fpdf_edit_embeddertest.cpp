@@ -2730,6 +2730,79 @@ TEST_F(FPDFEditEmbedderTest, PathsPoints) {
   EXPECT_FALSE(FPDFPathSegment_GetClose(nullptr));
 }
 
+TEST_F(FPDFEditEmbedderTest, PathBezierControlPoints) {
+  float cp1_x = 11.0f;
+  float cp1_y = 12.0f;
+  float cp2_x = 13.0f;
+  float cp2_y = 14.0f;
+
+  EXPECT_FALSE(FPDFPathSegment_GetBezierControlPoints(nullptr, &cp1_x, &cp1_y,
+                                                      &cp2_x, &cp2_y));
+  EXPECT_FLOAT_EQ(11.0f, cp1_x);
+  EXPECT_FLOAT_EQ(12.0f, cp1_y);
+  EXPECT_FLOAT_EQ(13.0f, cp2_x);
+  EXPECT_FLOAT_EQ(14.0f, cp2_y);
+
+  ScopedFPDFPageObject path(FPDFPageObj_CreateNewPath(1.0f, 2.0f));
+  ASSERT_TRUE(path);
+  ASSERT_TRUE(
+      FPDFPath_BezierTo(path.get(), 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f));
+  ASSERT_TRUE(
+      FPDFPath_BezierTo(path.get(), 9.0f, 10.0f, 11.0f, 12.0f, 13.0f, 14.0f));
+  ASSERT_EQ(7, FPDFPath_CountSegments(path.get()));
+
+  FPDF_PATHSEGMENT move_segment = FPDFPath_GetPathSegment(path.get(), 0);
+  ASSERT_TRUE(move_segment);
+  EXPECT_FALSE(FPDFPathSegment_GetBezierControlPoints(move_segment, &cp1_x,
+                                                      &cp1_y, &cp2_x, &cp2_y));
+  EXPECT_FLOAT_EQ(11.0f, cp1_x);
+  EXPECT_FLOAT_EQ(12.0f, cp1_y);
+  EXPECT_FLOAT_EQ(13.0f, cp2_x);
+  EXPECT_FLOAT_EQ(14.0f, cp2_y);
+
+  for (int i = 1; i <= 3; ++i) {
+    FPDF_PATHSEGMENT bezier_segment = FPDFPath_GetPathSegment(path.get(), i);
+    ASSERT_TRUE(bezier_segment);
+    EXPECT_TRUE(FPDFPathSegment_GetBezierControlPoints(bezier_segment, &cp1_x,
+                                                       &cp1_y, &cp2_x, &cp2_y));
+    EXPECT_FLOAT_EQ(3.0f, cp1_x);
+    EXPECT_FLOAT_EQ(4.0f, cp1_y);
+    EXPECT_FLOAT_EQ(5.0f, cp2_x);
+    EXPECT_FLOAT_EQ(6.0f, cp2_y);
+  }
+
+  for (int i = 4; i <= 6; ++i) {
+    FPDF_PATHSEGMENT bezier_segment = FPDFPath_GetPathSegment(path.get(), i);
+    ASSERT_TRUE(bezier_segment);
+    EXPECT_TRUE(FPDFPathSegment_GetBezierControlPoints(bezier_segment, &cp1_x,
+                                                       &cp1_y, &cp2_x, &cp2_y));
+    EXPECT_FLOAT_EQ(9.0f, cp1_x);
+    EXPECT_FLOAT_EQ(10.0f, cp1_y);
+    EXPECT_FLOAT_EQ(11.0f, cp2_x);
+    EXPECT_FLOAT_EQ(12.0f, cp2_y);
+  }
+
+  FPDF_PATHSEGMENT bezier_segment = FPDFPath_GetPathSegment(path.get(), 1);
+  ASSERT_TRUE(bezier_segment);
+  EXPECT_FALSE(FPDFPathSegment_GetBezierControlPoints(bezier_segment, nullptr,
+                                                      &cp1_y, &cp2_x, &cp2_y));
+  EXPECT_FALSE(FPDFPathSegment_GetBezierControlPoints(bezier_segment, &cp1_x,
+                                                      nullptr, &cp2_x, &cp2_y));
+  EXPECT_FALSE(FPDFPathSegment_GetBezierControlPoints(bezier_segment, &cp1_x,
+                                                      &cp1_y, nullptr, &cp2_y));
+
+  cp1_x = 11.0f;
+  cp1_y = 12.0f;
+  cp2_x = 13.0f;
+  cp2_y = 14.0f;
+  EXPECT_FALSE(FPDFPathSegment_GetBezierControlPoints(bezier_segment, &cp1_x,
+                                                      &cp1_y, &cp2_x, nullptr));
+  EXPECT_FLOAT_EQ(11.0f, cp1_x);
+  EXPECT_FLOAT_EQ(12.0f, cp1_y);
+  EXPECT_FLOAT_EQ(13.0f, cp2_x);
+  EXPECT_FLOAT_EQ(14.0f, cp2_y);
+}
+
 TEST_F(FPDFEditEmbedderTest, PathOnTopOfText) {
   // Load document with some text
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
