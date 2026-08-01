@@ -145,6 +145,50 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFPath_BezierTo(FPDF_PAGEOBJECT path,
   return true;
 }
 
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPath_GetBezierControlPoints(FPDF_PAGEOBJECT path,
+                                size_t index,
+                                FS_POINTF* first_control_point,
+                                FS_POINTF* second_control_point) {
+  auto* path_object = CPDFPathObjectFromFPDFPageObject(path);
+  if (!path_object || !first_control_point || !second_control_point) {
+    return false;
+  }
+
+  pdfium::span<const CFX_Path::Point> points = path_object->path().GetPoints();
+  if (!fxcrt::IndexInBounds(points, index)) {
+    return false;
+  }
+
+  const CFX_Path::Point& path_point = points[index];
+  if (path_point.type_ != CFX_Path::Point::Type::kBezier) {
+    return false;
+  }
+
+  // Consecutive cubic curves are stored as runs of three Bezier points. Find
+  // the start of the run to determine which group contains `index`.
+  size_t first_point_index = index;
+  while (first_point_index > 0 && points[first_point_index - 1].type_ ==
+                                      CFX_Path::Point::Type::kBezier) {
+    --first_point_index;
+  }
+
+  const size_t bezier_point_index = (index - first_point_index) % 3;
+  first_point_index = index - bezier_point_index;
+  if (points.size() - first_point_index < 3u ||
+      points[first_point_index].type_ != CFX_Path::Point::Type::kBezier ||
+      points[first_point_index + 1].type_ != CFX_Path::Point::Type::kBezier ||
+      points[first_point_index + 2].type_ != CFX_Path::Point::Type::kBezier) {
+    return false;
+  }
+
+  first_control_point->x = points[first_point_index].point_.x;
+  first_control_point->y = points[first_point_index].point_.y;
+  second_control_point->x = points[first_point_index + 1].point_.x;
+  second_control_point->y = points[first_point_index + 1].point_.y;
+  return true;
+}
+
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFPath_Close(FPDF_PAGEOBJECT path) {
   auto* pPathObj = CPDFPathObjectFromFPDFPageObject(path);
   if (!pPathObj) {
