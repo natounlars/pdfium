@@ -6,9 +6,11 @@
 
 #include <memory>
 #include <utility>
+#include <vector>
 
 #include "core/fpdfapi/page/cpdf_path.h"
 #include "core/fpdfapi/page/cpdf_pathobject.h"
+#include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
@@ -142,6 +144,48 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFPath_BezierTo(FPDF_PAGEOBJECT path,
   cpath.AppendPoint(CFX_PointF(x2, y2), CFX_Path::Point::Type::kBezier);
   cpath.AppendPoint(CFX_PointF(x3, y3), CFX_Path::Point::Type::kBezier);
   pPathObj->SetDirty(true);
+  return true;
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPath_GetBezierControlPoints(FPDF_PAGEOBJECT path,
+                                int index,
+                                float* cp1_x,
+                                float* cp1_y,
+                                float* cp2_x,
+                                float* cp2_y) {
+  auto* path_object = CPDFPathObjectFromFPDFPageObject(path);
+  if (!path_object || !cp1_x || !cp1_y || !cp2_x || !cp2_y) {
+    return false;
+  }
+
+  const std::vector<CFX_Path::Point>& points = path_object->path().GetPoints();
+  if (!fxcrt::IndexInBounds(points, index)) {
+    return false;
+  }
+
+  const size_t segment_index = static_cast<size_t>(index);
+  const CFX_Path::Point& path_point = points[segment_index];
+  if (path_point.type_ != CFX_Path::Point::Type::kBezier) {
+    return false;
+  }
+
+  const size_t bezier_point_index = path_point.bezier_point_index_;
+  CHECK_LE(bezier_point_index, 2u);
+  CHECK_LE(bezier_point_index, segment_index);
+
+  const size_t first_point_index = segment_index - bezier_point_index;
+  if (points.size() - first_point_index < 3u ||
+      points[first_point_index].type_ != CFX_Path::Point::Type::kBezier ||
+      points[first_point_index + 1].type_ != CFX_Path::Point::Type::kBezier ||
+      points[first_point_index + 2].type_ != CFX_Path::Point::Type::kBezier) {
+    return false;
+  }
+
+  *cp1_x = points[first_point_index].point_.x;
+  *cp1_y = points[first_point_index].point_.y;
+  *cp2_x = points[first_point_index + 1].point_.x;
+  *cp2_y = points[first_point_index + 1].point_.y;
   return true;
 }
 
