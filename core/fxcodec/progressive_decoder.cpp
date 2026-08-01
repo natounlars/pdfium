@@ -138,7 +138,6 @@ ProgressiveDecoder::~ProgressiveDecoder() = default;
 #ifdef PDF_ENABLE_XFA_PNG
 bool ProgressiveDecoder::PngReadHeader(int width, int height, double* gamma) {
   if (!device_bitmap_) {
-    got_png_metadata_ = true;
     src_width_ = width;
     src_height_ = height;
 
@@ -187,6 +186,7 @@ bool ProgressiveDecoder::GifInputRecordPositionBuf(
     uint32_t rcd_pos,
     const FX_RECT& img_rc,
     pdfium::span<CFX_GifPalette> pal_span,
+    int32_t bg_index,
     int32_t trans_index) {
   offset_ = rcd_pos;
 
@@ -197,9 +197,6 @@ bool ProgressiveDecoder::GifInputRecordPositionBuf(
   }
 
   if (pal_span.empty()) {
-    pal_span = gif_palette_;
-  }
-  if (pal_span.empty()) {
     return false;
   }
   src_palette_.resize(pal_span.size());
@@ -209,7 +206,8 @@ bool ProgressiveDecoder::GifInputRecordPositionBuf(
   }
   gif_trans_index_ = trans_index;
   gif_frame_rect_ = img_rc;
-  int32_t pal_index = gif_bg_index_;
+  gif_bg_index_ = bg_index;
+  int32_t pal_index = bg_index;
   RetainPtr<CFX_DIBitmap> pDevice = device_bitmap_;
   if (trans_index >= static_cast<int>(pal_span.size())) {
     trans_index = -1;
@@ -323,9 +321,10 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
   auto* ctx = static_cast<CFX_BmpContext*>(pBmcontext.get());
 #endif
 
+  bool is_top_bottom = false;
   pdfium::span<const FX_ARGB> palette;
   ProgressiveDecoderContext::Status read_result =
-      ctx->ReadHeader(&src_width_, &src_height_, &bmp_is_top_bottom_,
+      ctx->ReadHeader(&src_width_, &src_height_, &is_top_bottom,
                       &src_components_count_, &palette, pAttribute);
   while (read_result == ProgressiveDecoderContext::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
@@ -333,9 +332,8 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
       status_ = error_status;
       return false;
     }
-    read_result =
-        ctx->ReadHeader(&src_width_, &src_height_, &bmp_is_top_bottom_,
-                        &src_components_count_, &palette, pAttribute);
+    read_result = ctx->ReadHeader(&src_width_, &src_height_, &is_top_bottom,
+                                  &src_components_count_, &palette, pAttribute);
   }
 
   if (read_result != ProgressiveDecoderContext::Status::kSuccess) {
@@ -464,7 +462,7 @@ bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
   src_components_count_ = 1;
   auto* ctx = static_cast<CFX_GifContext*>(context_.get());
   ProgressiveDecoderContext::Status readResult =
-      ctx->ReadHeader(&src_width_, &src_height_, &gif_palette_, &gif_bg_index_);
+      ctx->ReadHeader(&src_width_, &src_height_);
   while (readResult == ProgressiveDecoderContext::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
     if (!GifReadMoreData(&error_status)) {
@@ -472,8 +470,7 @@ bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
       status_ = error_status;
       return false;
     }
-    readResult = ctx->ReadHeader(&src_width_, &src_height_, &gif_palette_,
-                                 &gif_bg_index_);
+    readResult = ctx->ReadHeader(&src_width_, &src_height_);
   }
   if (readResult == ProgressiveDecoderContext::Status::kSuccess) {
     src_bits_per_component_ = 8;
@@ -667,18 +664,19 @@ bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
 #endif
 
   // Keep feeding more input into the decoder until either the decoder 1) fails,
-  // or 2) calls `PngReadHeader` to indicate that it `got_png_metadata_`.
+  // or 2) calls `PngReadHeader` to set `src_width_` and `src_height_`.
   if (ctx->ContinueDecode(codec_memory_)) {
-    while (!got_png_metadata_ && PngReadMoreData()) {
+    while (src_width_ <= 0 && PngReadMoreData()) {
     }
   }
 
-  // Return `got_png_metadata_` and ignore any failures that the decoder may
-  // have reported.  (In particular ignore the failure that `PngReadHeader`
+  // Return whether metadata was read and ignore any failures that the decoder
+  // may have reported. (In particular ignore the failure that `PngReadHeader`
   // reports when there is no `device_bitmap_` - e.g. during image type
   // detection.)
+  bool got_metadata = src_width_ > 0 && src_height_ > 0;
   context_.reset();
-  return got_png_metadata_;
+  return got_metadata;
 }
 
 FXCODEC_STATUS ProgressiveDecoder::PngStartDecode() {

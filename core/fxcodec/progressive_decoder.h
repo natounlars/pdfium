@@ -80,6 +80,7 @@ class ProgressiveDecoder final : public ProgressiveDecoderContext::Delegate,
   bool GifInputRecordPositionBuf(uint32_t rcd_pos,
                                  const FX_RECT& img_rc,
                                  pdfium::span<CFX_GifPalette> pal_span,
+                                 int32_t bg_index,
                                  int32_t trans_index) override;
   void GifReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf) override;
   FXCODEC_STATUS GifStartDecode() override;
@@ -178,9 +179,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderContext::Delegate,
   DataVector<uint8_t> decode_buf_;
   DataVector<FX_ARGB> src_palette_;
   std::unique_ptr<ProgressiveDecoderContext> context_;
-#ifdef PDF_ENABLE_XFA_PNG
-  bool got_png_metadata_ = false;
-#endif  // PDF_ENABLE_XFA_PNG
   uint32_t offset_ = 0;
   WeightTable weight_horz_;
   int src_width_ = 0;
@@ -194,13 +192,9 @@ class ProgressiveDecoder final : public ProgressiveDecoderContext::Delegate,
   size_t frame_cur_ = 0;
 #ifdef PDF_ENABLE_XFA_GIF
   int gif_bg_index_ = 0;
-  pdfium::span<CFX_GifPalette> gif_palette_;
   int gif_trans_index_ = -1;
   FX_RECT gif_frame_rect_;
 #endif  // PDF_ENABLE_XFA_GIF
-#ifdef PDF_ENABLE_XFA_BMP
-  bool bmp_is_top_bottom_ = false;
-#endif  // PDF_ENABLE_XFA_BMP
 };
 
 }  // namespace fxcodec

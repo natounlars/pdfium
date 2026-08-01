@@ -45,6 +45,7 @@ class ProgressiveDecoderContext {
         uint32_t rcd_pos,
         const FX_RECT& img_rc,
         pdfium::span<CFX_GifPalette> pal_span,
+        int32_t bg_index,
         int32_t trans_index) = 0;
     virtual void GifReadScanline(int32_t row_num,
                                  pdfium::span<uint8_t> row_buf) = 0;

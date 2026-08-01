@@ -37,11 +37,7 @@ class CFX_GifContext : public ProgressiveDecoderContext {
                          int32_t height,
                          pdfium::span<CFX_GifPalette> pal,
                          int32_t trans_index);
-  ProgressiveDecoderContext::Status ReadHeader(
-      int* width,
-      int* height,
-      pdfium::span<CFX_GifPalette>* pal_pp,
-      int* bg_index);
+  ProgressiveDecoderContext::Status ReadHeader(int* width, int* height);
   ProgressiveDecoderContext::Status ReadHeader();
   ProgressiveDecoderContext::Status GetFrame();
   ProgressiveDecoderContext::Status LoadFrame(size_t frame_num);

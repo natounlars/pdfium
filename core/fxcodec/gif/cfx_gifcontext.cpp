@@ -48,19 +48,14 @@ CFX_GifContext::CFX_GifContext(ProgressiveDecoderContext::Delegate* delegate)
 
 CFX_GifContext::~CFX_GifContext() = default;
 
-ProgressiveDecoderContext::Status CFX_GifContext::ReadHeader(
-    int* width,
-    int* height,
-    pdfium::span<CFX_GifPalette>* pal_pp,
-    int* bg_index) {
+ProgressiveDecoderContext::Status CFX_GifContext::ReadHeader(int* width,
+                                                             int* height) {
   ProgressiveDecoderContext::Status ret = ReadHeader();
   if (ret != ProgressiveDecoderContext::Status::kSuccess) {
     return ret;
   }
   *width = width_;
   *height = height_;
-  *pal_pp = global_palette_;
-  *bg_index = bc_index_;
   return ProgressiveDecoderContext::Status::kSuccess;
 }
 
@@ -76,9 +71,12 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
                                        int32_t height,
                                        pdfium::span<CFX_GifPalette> pal,
                                        int32_t trans_index) {
+  if (pal.empty()) {
+    pal = global_palette_;
+  }
   return delegate_->GifInputRecordPositionBuf(
       cur_pos, FX_RECT(left, top, left + width, top + height), pal,
-      trans_index);
+      static_cast<int32_t>(bc_index_), trans_index);
 }
 
 ProgressiveDecoderContext::Status CFX_GifContext::ReadHeader() {
