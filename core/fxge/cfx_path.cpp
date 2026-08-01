@@ -299,6 +299,10 @@ void CFX_Path::Append(const CFX_Path& src, const CFX_Matrix* matrix) {
   size_t cur_size = points_.size();
   points_.insert(points_.end(), src.points_.begin(), src.points_.end());
 
+  for (size_t i = cur_size; i < points_.size(); ++i) {
+    UpdateBezierPointIndex(i);
+  }
+
   if (!matrix) {
     return;
   }
@@ -310,10 +314,23 @@ void CFX_Path::Append(const CFX_Path& src, const CFX_Matrix* matrix) {
 
 void CFX_Path::AppendPoint(const CFX_PointF& point, Point::Type type) {
   points_.emplace_back(point, type, /*close=*/false);
+  UpdateBezierPointIndex(points_.size() - 1);
 }
 
 void CFX_Path::AppendPointAndClose(const CFX_PointF& point, Point::Type type) {
   points_.emplace_back(point, type, /*close=*/true);
+  UpdateBezierPointIndex(points_.size() - 1);
+}
+
+void CFX_Path::UpdateBezierPointIndex(size_t index) {
+  Point& point = points_[index];
+  point.bezier_point_index_ = 0;
+  if (point.type_ == Point::Type::kBezier && index > 0) {
+    const Point& previous_point = points_[index - 1];
+    if (previous_point.type_ == Point::Type::kBezier) {
+      point.bezier_point_index_ = (previous_point.bezier_point_index_ + 1) % 3;
+    }
+  }
 }
 
 void CFX_Path::AppendLine(const CFX_PointF& pt1, const CFX_PointF& pt2) {
