@@ -65,6 +65,30 @@ TEST(CFXPath, BasicTest) {
   EXPECT_EQ(CFX_FloatRect(1, 2, 3, 5), path.GetBoundingBox());
 }
 
+TEST(CFXPath, BezierPointIndices) {
+  CFX_Path path;
+  path.AppendPoint({0, 0}, CFX_Path::Point::Type::kMove);
+  for (int i = 0; i < 6; ++i) {
+    path.AppendPoint({0, 0}, CFX_Path::Point::Type::kBezier);
+  }
+  path.AppendPointAndClose({0, 0}, CFX_Path::Point::Type::kLine);
+
+  ASSERT_EQ(8u, path.GetPoints().size());
+  EXPECT_EQ(0u, path.GetPoints()[0].bezier_point_index_);
+  for (size_t i = 1; i < 7; ++i) {
+    EXPECT_EQ((i - 1) % 3, path.GetPoints()[i].bezier_point_index_);
+  }
+  EXPECT_EQ(0u, path.GetPoints()[7].bezier_point_index_);
+
+  CFX_Path appended_path;
+  appended_path.Append(path, nullptr);
+  ASSERT_EQ(path.GetPoints().size(), appended_path.GetPoints().size());
+  for (size_t i = 0; i < path.GetPoints().size(); ++i) {
+    EXPECT_EQ(path.GetPoints()[i].bezier_point_index_,
+              appended_path.GetPoints()[i].bezier_point_index_);
+  }
+}
+
 TEST(CFXPath, ShearTransform) {
   CFX_Path path;
   path.AppendRect(/*left=*/1, /*bottom=*/2, /*right=*/3, /*top=*/5);

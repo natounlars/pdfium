@@ -1219,6 +1219,28 @@ FPDFPath_GetPathSegment(FPDF_PAGEOBJECT path, int index);
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
 FPDFPathSegment_GetPoint(FPDF_PATHSEGMENT segment, float* x, float* y);
 
+// Experimental API.
+// Get the two control points of a cubic Bezier segment in |path| at |index|.
+//
+//   path  - handle to a path.
+//   index - the index of a segment.
+//   cp1_x - the horizontal position of the first control point.
+//   cp1_y - the vertical position of the first control point.
+//   cp2_x - the horizontal position of the second control point.
+//   cp2_y - the vertical position of the second control point.
+//
+// Returns TRUE on success. Returns FALSE when |path| is not a valid path,
+// |index| is out of bounds, the indexed segment is not a Bezier segment, or
+// any output pointer is NULL. On failure, the output parameters are not
+// modified.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFPath_GetBezierControlPoints(FPDF_PAGEOBJECT path,
+                                int index,
+                                float* cp1_x,
+                                float* cp1_y,
+                                float* cp2_x,
+                                float* cp2_y);
+
 // Get type of |segment|.
 //
 //   segment - handle to a segment.
