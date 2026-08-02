@@ -18,6 +18,41 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0faff758_15678a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050298
+      },
+      "writtenOn": "2026-08-02T11:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "440dbbe8_2165f308",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2943cc14_d2760349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050298
+      },
+      "writtenOn": "2026-08-02T11:21:39Z",
+      "side": 1,
+      "message": "can add with next PatchSet",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47cae219_e94f1583",
