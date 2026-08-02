@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb73978_e36ea7d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-02T14:23:46Z",
+      "side": 1,
+      "message": "Hey guys, added a PRESUBMIT check to make sure IOStream hasn\u0027t been included. It might be helpful if someone (probably me :)) decides to import it but forgets to remove it without uploading. Thanks!",
+      "revId": "21b0968f07ee96e44bddc6379b384d8f70b7f515",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
