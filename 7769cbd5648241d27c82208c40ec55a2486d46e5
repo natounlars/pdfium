@@ -50,6 +50,24 @@
       "message": "Personally I might have written this with an inverted condition and an early return to reduce nesting. It\u0027s fine as it is though in this case. The inverted condition would require an extra ternary statement too.",
       "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91c0e09_59082f4b",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T20:11:45Z",
+      "side": 1,
+      "message": "I had thought about inverting the condition, I believe the proposed change is slightly cleaner given what it does. Open to rewriting it for the early return",
+      "parentUuid": "0e00a16f_87379caa",
+      "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
