@@ -42,9 +42,6 @@ class ProgressiveDecoderContext;
 class Dummy {};  // Placeholder to work around C++ syntax issues
 
 class ProgressiveDecoder final : public ProgressiveDecoderDelegate,
-#ifdef PDF_ENABLE_XFA_GIF
-                                 public CFX_GifContext::Delegate,
-#endif  // PDF_ENABLE_XFA_GIF
 #ifdef PDF_ENABLE_XFA_PNG
                                  public PngDecoderDelegate,
 #endif  // PDF_ENABLE_XFA_PNG
@@ -76,16 +73,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate,
   pdfium::span<uint8_t> PngAskImageBuf() override;
   void PngFinishedDecoding() override;
 #endif  // PDF_ENABLE_XFA_PNG
-
-#ifdef PDF_ENABLE_XFA_GIF
-  // CFX_GifContext::Delegate
-  uint32_t GifCurrentPosition() const override;
-  bool GifInputRecordPositionBuf(uint32_t rcd_pos,
-                                 const FX_RECT& img_rc,
-                                 pdfium::span<CFX_GifPalette> pal_span,
-                                 int32_t trans_index) override;
-  void GifReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf) override;
-#endif  // PDF_ENABLE_XFA_GIF
 
   // ProgressiveDecoderDelegate:
   bool ReadMoreData(FXCODEC_STATUS* err_status,
@@ -205,12 +192,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate,
   FXCodec_Format src_format_ = FXCodec_Invalid;
   size_t frame_number_ = 0;
   size_t frame_cur_ = 0;
-#ifdef PDF_ENABLE_XFA_GIF
-  int gif_bg_index_ = 0;
-  pdfium::span<CFX_GifPalette> gif_palette_;
-  int gif_trans_index_ = -1;
-  FX_RECT gif_frame_rect_;
-#endif  // PDF_ENABLE_XFA_GIF
 #ifdef PDF_ENABLE_XFA_BMP
   bool bmp_is_top_bottom_ = false;
 #endif  // PDF_ENABLE_XFA_BMP
