@@ -11,10 +11,12 @@
 #include <stdint.h>
 
 #include <memory>
+#include <optional>
 #include <utility>
 
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
+#include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -23,21 +25,15 @@
 #include "core/fxge/dib/cstretchengine.h"
 #include "core/fxge/dib/fx_dib.h"
 
-#ifdef PDF_ENABLE_XFA_GIF
-#include "core/fxcodec/gif/cfx_gifcontext.h"
-#endif  // PDF_ENABLE_XFA_GIF
-
 class CFX_DIBitmap;
 class IFX_SeekableReadStream;
 
 namespace fxcodec {
 
 class CFX_DIBAttribute;
-class ProgressiveDecoderContext;
 
 class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
  public:
-
   ProgressiveDecoder();
   ~ProgressiveDecoder() override;
 
@@ -88,36 +84,22 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
   };
 
 #ifdef PDF_ENABLE_XFA_BMP
-  bool BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
-                       FXCODEC_STATUS* err_status);
   bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS BmpStartDecode();
-  FXCODEC_STATUS BmpContinueDecode();
 #endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
-  bool GifReadMoreData(FXCODEC_STATUS* err_status);
   bool GifDetectImageTypeInBuffer();
-  FXCODEC_STATUS GifStartDecode();
-  FXCODEC_STATUS GifContinueDecode();
 #endif  // PDF_ENABLE_XFA_GIF
 
 #ifdef PDF_ENABLE_XFA_PNG
-  bool PngReadMoreData();
   bool PngDetectImageTypeInBuffer();
-  FXCODEC_STATUS PngStartDecode();
-  FXCODEC_STATUS PngContinueDecode();
 #endif  // PDF_ENABLE_XFA_PNG
 
 #ifdef PDF_ENABLE_XFA_TIFF
   bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS TiffContinueDecode();
 #endif  // PDF_ENABLE_XFA_TIFF
 
-  bool JpegReadMoreData(FXCODEC_STATUS* err_status);
   bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS JpegStartDecode();
-  FXCODEC_STATUS JpegContinueDecode();
 
   int32_t GetBitsPerPixel() const {
     return src_components_count_ * src_bits_per_component_;
@@ -143,10 +125,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
                         int32_t dest_line,
                         pdfium::span<uint8_t> src_span,
                         FXCodec_Format src_format);
-  void Resample(const RetainPtr<CFX_DIBitmap>& pDeviceBitmap,
-                int32_t src_line,
-                uint8_t* src_scan,
-                FXCodec_Format src_format);
 
   // Computes the size of a single decoded image row (in bytes).
   //
@@ -172,9 +150,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
   FXCodec_Format src_format_ = FXCodec_Invalid;
   size_t frame_number_ = 0;
   size_t frame_cur_ = 0;
-#ifdef PDF_ENABLE_XFA_BMP
-  bool bmp_is_top_bottom_ = false;
-#endif  // PDF_ENABLE_XFA_BMP
 };
 
 }  // namespace fxcodec
