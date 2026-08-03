@@ -12,7 +12,6 @@
 #include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
-#include "core/fxge/dib/cfx_dibitmap.h"
 
 namespace fxcodec {
 
@@ -32,9 +31,8 @@ class LibjpegJpegContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-
-  FXCODEC_STATUS StartDecode();
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   int ReadHeader(int* width,
                  int* height,

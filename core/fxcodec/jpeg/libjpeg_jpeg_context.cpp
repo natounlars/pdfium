@@ -84,7 +84,8 @@ void LibjpegJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   common_.source_mgr.bytes_in_buffer = src_buf.size();
 }
 
-FXCODEC_STATUS LibjpegJpegContext::StartDecode() {
+FXCODEC_STATUS LibjpegJpegContext::StartDecode(
+    RetainPtr<CFX_DIBitmap> /*bitmap*/) {
   decode_row_ = 0;
   while (!StartScanline()) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
