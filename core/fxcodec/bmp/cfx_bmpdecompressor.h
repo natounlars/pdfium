@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "core/fxcodec/bmp/fx_bmp.h"
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -39,6 +40,7 @@ class CFX_BmpDecompressor {
   uint32_t width() const { return width_; }
   uint32_t height() const { return height_; }
   int32_t components() const { return components_; }
+  FXCodec_Format GetCodecFormat() const;
   bool img_tb_flag() const { return img_tb_flag_; }
   int32_t dpi_x() const { return dpi_x_; }
   int32_t dpi_y() const { return dpi_y_; }

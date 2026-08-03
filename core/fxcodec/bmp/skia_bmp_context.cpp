@@ -8,7 +8,6 @@
 #include <optional>
 #include <utility>
 
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
 #include "core/fxcodec/fx_codec.h"
@@ -52,7 +51,7 @@ void ClampBmpHeaderOffset(pdfium::span<uint8_t, kMinHeaderBytes> header,
 
 }  // namespace
 
-SkiaBmpContext::SkiaBmpContext(BmpDecoderDelegate* delegate)
+SkiaBmpContext::SkiaBmpContext(ProgressiveDecoderDelegate* delegate)
     : delegate_(delegate) {}
 
 SkiaBmpContext::~SkiaBmpContext() = default;
@@ -225,7 +224,7 @@ ProgressiveDecoderContext::Status SkiaBmpContext::DecodeImage(
                          .subspan(src_row_start, src_row_bytes);
       uint32_t dest_row = static_cast<uint32_t>(r);
       if (components_ == 4) {
-        delegate_->BmpReadScanline(dest_row, src_row);
+        delegate_->ResampleScanline(dest_row, src_row, FXCodec_8bppRgb);
       } else {
         Forward3ComponentRow(dest_row, src_row, row_buffer, width);
       }
@@ -357,7 +356,38 @@ void SkiaBmpContext::Forward3ComponentRow(uint32_t dest_row,
     row_buffer[x * 3 + 1] = src_row[x * 4 + 1];
     row_buffer[x * 3 + 2] = src_row[x * 4 + 2];
   }
-  delegate_->BmpReadScanline(dest_row, row_buffer);
+  delegate_->ResampleScanline(dest_row, row_buffer, FXCodec_8bppRgb);
+}
+
+FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  bitmap_ = std::move(bitmap);
+  int32_t dummy_width;
+  int32_t dummy_height;
+  bool dummy_tb;
+  int32_t dummy_comps;
+  pdfium::span<const FX_ARGB> dummy_pal;
+  CFX_DIBAttribute dummy_attr;
+  ReadHeader(&dummy_width, &dummy_height, &dummy_tb, &dummy_comps, &dummy_pal,
+             &dummy_attr);
+  delegate_->PrepareScanlineResampling(dummy_width, dummy_height,
+                                       BmpComponentsToFormat(dummy_comps));
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS SkiaBmpContext::ContinueDecode() {
+  ProgressiveDecoderContext::Status read_res = DecodeImage(0);
+  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->ReadMoreData(&error_status)) {
+      bitmap_ = nullptr;
+      return error_status;
+    }
+    read_res = DecodeImage(0);
+  }
+  bitmap_ = nullptr;
+  return read_res == ProgressiveDecoderContext::Status::kSuccess
+             ? FXCODEC_STATUS::kDecodeFinished
+             : FXCODEC_STATUS::kError;
 }
 
 }  // namespace fxcodec
