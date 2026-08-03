@@ -290,27 +290,85 @@ void ProgressiveDecoder::GifReadScanline(int32_t row_num,
 }
 #endif  // PDF_ENABLE_XFA_GIF
 
-#ifdef PDF_ENABLE_XFA_BMP
-bool ProgressiveDecoder::BmpInputImagePositionBuf(uint32_t rcd_pos) {
-  offset_ = rcd_pos;
-  FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
-  return BmpReadMoreData(context_.get(), &error_status);
+bool ProgressiveDecoder::ReadMoreData(FXCODEC_STATUS* err_status,
+                                      std::optional<uint32_t> rcd_pos) {
+  if (rcd_pos.has_value()) {
+    offset_ = rcd_pos.value();
+  }
+  size_t unconsumed_bytes = codec_memory_->GetUnconsumedSpan().size();
+  if (!ReadMoreData(unconsumed_bytes, err_status)) {
+    return false;
+  }
+  if (context_) {
+    context_->Input(codec_memory_);
+  }
+  return true;
 }
 
-void ProgressiveDecoder::BmpReadScanline(uint32_t row_num,
-                                         pdfium::span<const uint8_t> row_buf) {
-  RetainPtr<CFX_DIBitmap> pDIBitmap = device_bitmap_;
-  DCHECK(pDIBitmap);
+uint32_t ProgressiveDecoder::GetCurrentInputPosition() const {
+  return offset_;
+}
 
-  int scanline_size = GetScanlineSize();
-  fxcrt::Copy(row_buf.first(static_cast<size_t>(scanline_size)), decode_buf_);
-
-  if (row_num >= static_cast<uint32_t>(src_height_)) {
-    return;
+bool ProgressiveDecoder::PrepareScanlineResampling(
+    int src_width,
+    int src_height,
+    FXCodec_Format src_format,
+    pdfium::span<const FX_ARGB> palette,
+    std::optional<FX_ARGB> fill_argb) {
+  src_width_ = src_width;
+  src_height_ = src_height;
+  src_format_ = src_format;
+  if (src_format_ == FXCodec_Argb) {
+    src_bits_per_component_ = 8;
+    src_components_count_ = 4;
+  }
+  if (!device_bitmap_) {
+    return false;
   }
 
-  ResampleScanline(pDIBitmap, row_num, decode_buf_, src_format_);
+  SetTransMethod();
+  decode_buf_.resize(GetScanlineSize());
+  FXDIB_ResampleOptions options;
+  options.bInterpolateBilinear = true;
+  weight_horz_.CalculateWeights(src_width_, 0, src_width_, src_width_, 0,
+                                src_width_, options);
+
+  if (!palette.empty()) {
+    device_bitmap_->SetPalette(palette);
+  }
+  if (fill_argb.has_value()) {
+    device_bitmap_->Clear(fill_argb.value());
+  }
+  return true;
 }
+
+void ProgressiveDecoder::ResampleScanline(int line,
+                                          pdfium::span<const uint8_t> src_span,
+                                          FXCodec_Format src_format) {
+  DCHECK(device_bitmap_);
+  int scanline_size = GetScanlineSize();
+  fxcrt::Copy(src_span.first(static_cast<size_t>(scanline_size)), decode_buf_);
+  if (line >= src_height_) {
+    return;
+  }
+  ResampleScanline(device_bitmap_, line, decode_buf_, src_format);
+}
+
+pdfium::span<uint8_t> ProgressiveDecoder::AskScanlineBuf(int line) {
+  CHECK_GE(line, 0);
+  CHECK_LT(line, src_height_);
+  CHECK_EQ(device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  CHECK_EQ(src_format_, FXCodec_Argb);
+  return device_bitmap_->GetWritableScanline(line);
+}
+
+pdfium::span<uint8_t> ProgressiveDecoder::AskImageBuf() {
+  CHECK_EQ(device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  CHECK_EQ(src_format_, FXCodec_Argb);
+  return device_bitmap_->GetWritableBuffer();
+}
+
+#ifdef PDF_ENABLE_XFA_BMP
 
 bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
     CFX_DIBAttribute* pAttribute) {
