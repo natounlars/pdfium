@@ -15,16 +15,13 @@
 
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
+#include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr_exclusion.h"
 #include "core/fxge/dib/cstretchengine.h"
 #include "core/fxge/dib/fx_dib.h"
-
-#ifdef PDF_ENABLE_XFA_BMP
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
-#endif  // PDF_ENABLE_XFA_BMP
 
 #ifdef PDF_ENABLE_XFA_GIF
 #include "core/fxcodec/gif/cfx_gifcontext.h"
@@ -44,27 +41,15 @@ class ProgressiveDecoderContext;
 
 class Dummy {};  // Placeholder to work around C++ syntax issues
 
-class ProgressiveDecoder final :
-#ifdef PDF_ENABLE_XFA_BMP
-    public BmpDecoderDelegate,
-#endif  // PDF_ENABLE_XFA_BMP
+class ProgressiveDecoder final : public ProgressiveDecoderDelegate,
 #ifdef PDF_ENABLE_XFA_GIF
-    public CFX_GifContext::Delegate,
+                                 public CFX_GifContext::Delegate,
 #endif  // PDF_ENABLE_XFA_GIF
 #ifdef PDF_ENABLE_XFA_PNG
-    public PngDecoderDelegate,
+                                 public PngDecoderDelegate,
 #endif  // PDF_ENABLE_XFA_PNG
-    public Dummy {
+                                 public Dummy {
  public:
-  enum FXCodec_Format {
-    FXCodec_Invalid = 0,
-    FXCodec_8bppGray = 0x108,
-    FXCodec_8bppRgb = 0x008,
-    FXCodec_Rgb = 0x018,
-    FXCodec_Rgb32 = 0x020,
-    FXCodec_Argb = 0x220,
-    FXCodec_Cmyk = 0x120
-  };
 
   ProgressiveDecoder();
   ~ProgressiveDecoder() override;
@@ -102,12 +87,20 @@ class ProgressiveDecoder final :
   void GifReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf) override;
 #endif  // PDF_ENABLE_XFA_GIF
 
-#ifdef PDF_ENABLE_XFA_BMP
-  // BmpDecoder::Delegate
-  bool BmpInputImagePositionBuf(uint32_t rcd_pos) override;
-  void BmpReadScanline(uint32_t row_num,
-                       pdfium::span<const uint8_t> row_buf) override;
-#endif  // PDF_ENABLE_XFA_BMP
+  // ProgressiveDecoderDelegate:
+  bool ReadMoreData(FXCODEC_STATUS* err_status,
+                    std::optional<uint32_t> rcd_pos) override;
+  uint32_t GetCurrentInputPosition() const override;
+  bool PrepareScanlineResampling(int src_width,
+                                 int src_height,
+                                 FXCodec_Format src_format,
+                                 pdfium::span<const FX_ARGB> palette,
+                                 std::optional<FX_ARGB> fill_argb) override;
+  void ResampleScanline(int line,
+                        pdfium::span<const uint8_t> src_span,
+                        FXCodec_Format src_format) override;
+  pdfium::span<uint8_t> AskScanlineBuf(int line) override;
+  pdfium::span<uint8_t> AskImageBuf() override;
 
  private:
   using WeightTable = CStretchEngine::WeightTable;
