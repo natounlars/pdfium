@@ -5,16 +5,18 @@
 #include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
 
 #include <stdint.h>
+#include <utility>
+#include <vector>
 
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/cfx_dibbase.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/fx_dib.h"
 
 namespace fxcodec {
-
 namespace {
 
 void JpegLoadAttribute(const jpeg_decompress_struct& info,
@@ -25,9 +27,16 @@ void JpegLoadAttribute(const jpeg_decompress_struct& info,
       static_cast<CFX_DIBAttribute::ResUnit>(info.density_unit);
 }
 
+void RGB2BGR(pdfium::span<uint8_t> buffer) {
+  for (size_t i = 0; i + 2 < buffer.size(); i += 3) {
+    std::swap(buffer[i], buffer[i + 2]);
+  }
+}
+
 }  // namespace
 
-LibjpegJpegContext::LibjpegJpegContext() {
+LibjpegJpegContext::LibjpegJpegContext(ProgressiveDecoderDelegate* delegate)
+    : delegate_(delegate) {
   common_.cinfo.client_data = &common_;
   common_.cinfo.err = &common_.error_mgr;
 
@@ -51,7 +60,9 @@ LibjpegJpegContext::LibjpegJpegContext() {
 }
 
 LibjpegJpegContext::~LibjpegJpegContext() {
-  jpeg_destroy_decompress(&common_.cinfo);
+  if (create_ok_) {
+    jpeg_destroy_decompress(&common_.cinfo);
+  }
 }
 
 FX_FILESIZE LibjpegJpegContext::GetAvailInput() const {
@@ -73,19 +84,89 @@ void LibjpegJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   common_.source_mgr.bytes_in_buffer = src_buf.size();
 }
 
+FXCODEC_STATUS LibjpegJpegContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  bitmap_ = std::move(bitmap);
+  while (!StartScanline()) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+    if (!delegate_->ReadMoreData(&error_status)) {
+      bitmap_ = nullptr;
+      return error_status;
+    }
+  }
+  FXCodec_Format src_format = FXCodec_Invalid;
+  switch (common_.cinfo.num_components) {
+    case 1:
+      src_format = FXCodec_8bppGray;
+      break;
+    case 3:
+      src_format = FXCodec_Rgb;
+      break;
+    case 4:
+      src_format = FXCodec_Cmyk;
+      break;
+  }
+  delegate_->PrepareScanlineResampling(common_.cinfo.image_width,
+                                       common_.cinfo.image_height, src_format);
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS LibjpegJpegContext::ContinueDecode() {
+  FXCodec_Format src_format = FXCodec_Invalid;
+  switch (common_.cinfo.num_components) {
+    case 1:
+      src_format = FXCodec_8bppGray;
+      break;
+    case 3:
+      src_format = FXCodec_Rgb;
+      break;
+    case 4:
+      src_format = FXCodec_Cmyk;
+      break;
+  }
+  int row = 0;
+  std::vector<uint8_t> line_buf(
+      static_cast<size_t>(common_.cinfo.image_width) *
+      static_cast<size_t>(common_.cinfo.num_components));
+  while (true) {
+    int err_code = ReadScanline(line_buf.data());
+    if (err_code == LibjpegJpegContext::kFatal) {
+      bitmap_ = nullptr;
+      return FXCODEC_STATUS::kError;
+    }
+    if (err_code != LibjpegJpegContext::kOk) {
+      FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+      if (delegate_->ReadMoreData(&error_status)) {
+        continue;
+      }
+      bitmap_ = nullptr;
+      return error_status;
+    }
+    if (src_format == FXCodec_Rgb) {
+      RGB2BGR(line_buf);
+    }
+    delegate_->ResampleScanline(row++, line_buf, src_format);
+    if (row >= static_cast<int>(common_.cinfo.image_height)) {
+      bitmap_ = nullptr;
+      return FXCODEC_STATUS::kDecodeFinished;
+    }
+  }
+}
+
 int LibjpegJpegContext::ReadHeader(int* width,
                                    int* height,
                                    int* nComps,
                                    CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
-
-  int ret = jpeg_common_read_header(&common_, TRUE);
-  if (ret == -1) {
+  if (setjmp(common_.jmpbuf)) {
     return kFatal;
   }
-  if (ret == JPEG_SUSPENDED) {
-    return kNeedsMoreInput;
+  if (!create_ok_) {
+    jpeg_create_decompress(&common_.cinfo);
+    common_.cinfo.src = &common_.source_mgr;
+    common_.cinfo.image_width = 0;
+    common_.cinfo.image_height = 0;
+    create_ok_ = true;
   }
+  int ret = jpeg_read_header(&common_.cinfo, true);
   if (ret != JPEG_HEADER_OK) {
     return kError;
   }
