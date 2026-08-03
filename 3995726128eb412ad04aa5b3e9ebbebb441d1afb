@@ -58,6 +58,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c55aaef_d3cb53d8",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T21:20:45Z",
+      "side": 1,
+      "message": "I tried putting the operators into an anonymous namespace and it did not compile",
+      "parentUuid": "43f7587e_b586227e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "3995726128eb412ad04aa5b3e9ebbebb441d1afb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c4b039a_a8e7cda5",
@@ -118,6 +142,30 @@
       "writtenOn": "2026-07-30T20:33:43Z",
       "side": 1,
       "message": "Add `using testing::ElementsAre;` at the top so you can drop the testing:: qualification here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "3995726128eb412ad04aa5b3e9ebbebb441d1afb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63f9c66_b8831862",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T21:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f061f2a_3c9df9f2",
       "range": {
         "startLine": 30,
         "startChar": 14,
