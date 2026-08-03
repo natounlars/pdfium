@@ -151,8 +151,7 @@ void SkiaPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
 }
 
 FXCODEC_STATUS SkiaPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
-  bitmap_ = std::move(bitmap);
-  CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  CHECK_EQ(bitmap->GetFormat(), FXDIB_Format::kBgra);
   FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;
   if (!delegate_->ReadMoreData(&status, 0)) {
     return status;
@@ -163,7 +162,6 @@ FXCODEC_STATUS SkiaPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
 FXCODEC_STATUS SkiaPngContext::ContinueDecode() {
   while (state_ != State::kFinishedDecoding) {
     if (!ContinueDecode(codec_memory_)) {
-      bitmap_ = nullptr;
       return FXCODEC_STATUS::kError;
     }
     if (state_ == State::kFinishedDecoding) {
@@ -171,11 +169,9 @@ FXCODEC_STATUS SkiaPngContext::ContinueDecode() {
     }
     FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;
     if (!delegate_->ReadMoreData(&status)) {
-      bitmap_ = nullptr;
       return status;
     }
   }
-  bitmap_ = nullptr;
   return FXCODEC_STATUS::kDecodeFinished;
 }
 
