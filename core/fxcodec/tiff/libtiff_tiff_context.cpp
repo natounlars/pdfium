@@ -284,4 +284,18 @@ bool LibtiffTiffContext::Decode(RetainPtr<CFX_DIBitmap> bitmap) {
   return true;
 }
 
+FXCODEC_STATUS LibtiffTiffContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  device_bitmap_ = std::move(bitmap);
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS LibtiffTiffContext::ContinueDecode() {
+  DCHECK_EQ(device_bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  FXCODEC_STATUS status = Decode(std::move(device_bitmap_))
+                              ? FXCODEC_STATUS::kDecodeFinished
+                              : FXCODEC_STATUS::kError;
+  io_in_ = nullptr;
+  return status;
+}
+
 }  // namespace fxcodec
