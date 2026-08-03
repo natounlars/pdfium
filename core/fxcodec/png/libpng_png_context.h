@@ -8,8 +8,8 @@
 #include <stdint.h>
 
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/png/png_decoder_delegate.h"
 #include "core/fxcodec/progressive_decoder_context.h"
+#include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxcrt/unowned_ptr_exclusion.h"
@@ -23,17 +23,25 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
  public:
   static constexpr size_t kPngErrorSize = 256;
 
-  explicit LibpngPngContext(PngDecoderDelegate* pDelegate);
+  explicit LibpngPngContext(ProgressiveDecoderDelegate* delegate);
   ~LibpngPngContext() override;
+
+  // ProgressiveDecoderContext:
+  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
 
   UNOWNED_PTR_EXCLUSION png_struct_def* png_ = nullptr;
   UNOWNED_PTR_EXCLUSION png_info_def* info_ = nullptr;
-  UnownedPtr<PngDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderDelegate> const delegate_;
+  RetainPtr<CFX_DIBitmap> bitmap_;
+  RetainPtr<CFX_CodecMemory> codec_memory_;
   char last_error_[kPngErrorSize] = {};
   uint32_t height_ = 0;
   int number_of_passes_ = 0;
+  bool finished_ = false;
 };
 
 }  // namespace fxcodec

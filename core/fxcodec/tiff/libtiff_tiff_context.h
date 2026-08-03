@@ -47,11 +47,16 @@ class LibtiffTiffContext final : public ProgressiveDecoderContext {
   // `bitmap` must be `FXDIB_Format::kBgra`.
   bool Decode(RetainPtr<CFX_DIBitmap> bitmap);
 
+  // ProgressiveDecoderContext:
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
+
   RetainPtr<IFX_SeekableReadStream> io_in() const { return io_in_; }
   uint32_t offset() const { return offset_; }
   void set_offset(uint32_t offset) { offset_ = offset; }
 
  private:
+  RetainPtr<CFX_DIBitmap> device_bitmap_;
   RetainPtr<IFX_SeekableReadStream> io_in_;
   uint32_t offset_ = 0;
   std::unique_ptr<TIFF, TiffDeleter> tif_ctx_;
