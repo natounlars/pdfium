@@ -8,7 +8,6 @@
 #include <optional>
 #include <utility>
 
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
 #include "core/fxcodec/fx_codec.h"
@@ -52,7 +51,7 @@ void ClampBmpHeaderOffset(pdfium::span<uint8_t, kMinHeaderBytes> header,
 
 }  // namespace
 
-SkiaBmpContext::SkiaBmpContext(BmpDecoderDelegate* delegate)
+SkiaBmpContext::SkiaBmpContext(ProgressiveDecoderDelegate* delegate)
     : delegate_(delegate) {}
 
 SkiaBmpContext::~SkiaBmpContext() = default;
@@ -225,7 +224,7 @@ ProgressiveDecoderContext::Status SkiaBmpContext::DecodeImage(
                          .subspan(src_row_start, src_row_bytes);
       uint32_t dest_row = static_cast<uint32_t>(r);
       if (components_ == 4) {
-        delegate_->BmpReadScanline(dest_row, src_row);
+        delegate_->ResampleScanline(dest_row, src_row, FXCodec_Rgb32);
       } else {
         Forward3ComponentRow(dest_row, src_row, row_buffer, width);
       }
@@ -357,7 +356,7 @@ void SkiaBmpContext::Forward3ComponentRow(uint32_t dest_row,
     row_buffer[x * 3 + 1] = src_row[x * 4 + 1];
     row_buffer[x * 3 + 2] = src_row[x * 4 + 2];
   }
-  delegate_->BmpReadScanline(dest_row, row_buffer);
+  delegate_->ResampleScanline(dest_row, row_buffer, FXCodec_Rgb);
 }
 
 }  // namespace fxcodec

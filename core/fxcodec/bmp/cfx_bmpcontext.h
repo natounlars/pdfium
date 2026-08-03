@@ -11,17 +11,17 @@
 #include "core/fxcodec/bmp/fx_bmp.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/progressive_decoder_context.h"
+#include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
 
 namespace fxcodec {
 
-class BmpDecoderDelegate;
 class CFX_DIBAttribute;
 
 class CFX_BmpContext final : public ProgressiveDecoderContext {
  public:
-  explicit CFX_BmpContext(BmpDecoderDelegate* pDelegate);
+  explicit CFX_BmpContext(ProgressiveDecoderDelegate* pDelegate);
   ~CFX_BmpContext() override;
 
   // ProgressiveDecoderContext:
@@ -37,7 +37,7 @@ class CFX_BmpContext final : public ProgressiveDecoderContext {
                     CFX_DIBAttribute* attribute);
 
   CFX_BmpDecompressor bmp_;
-  UnownedPtr<BmpDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderDelegate> const delegate_;
 };
 
 }  // namespace fxcodec
