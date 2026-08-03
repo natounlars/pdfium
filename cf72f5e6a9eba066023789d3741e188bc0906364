@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8ecd6fa9_961eb2bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T20:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1131a2a_4e3883b8",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "24cf16e8_fbd01e82",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -83,6 +107,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3e41989c_2796ffdc",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T20:02:20Z",
+      "side": 1,
+      "message": "I\u0027d say checking `line_start \u003c 0` is better since it catches empty lines within an non-empty paragraph",
+      "parentUuid": "f1fdcd70_1110ac6d",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 25
+      },
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "693474b3_5c36489e",
         "filename": "core/fpdfdoc/cpvt_section.cpp",
         "patchSetId": 1
@@ -94,6 +142,24 @@
       "writtenOn": "2026-07-30T20:58:08Z",
       "side": 1,
       "message": "Kind of a nice fallback to just say the whole line is LTR. I would like to understand better why the ICU library could return errors though. It\u0027s possible that in this case the text would just be broken invalid unicode or something so a fallback wouldn\u0027t really help.\n\nI think it\u0027s safe to go with this behavior though.",
+      "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19506a1_294fe733",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T20:02:20Z",
+      "side": 1,
+      "message": "From what I gathered, the ICU library returning errors is usually regarding memory allocation, integer overflows on strings with many bidirectional transitions (e.g. crbug.com/504629701).",
+      "parentUuid": "693474b3_5c36489e",
       "revId": "cf72f5e6a9eba066023789d3741e188bc0906364",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
