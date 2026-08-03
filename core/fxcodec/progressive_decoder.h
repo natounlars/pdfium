@@ -27,10 +27,6 @@
 #include "core/fxcodec/gif/cfx_gifcontext.h"
 #endif  // PDF_ENABLE_XFA_GIF
 
-#ifdef PDF_ENABLE_XFA_PNG
-#include "core/fxcodec/png/png_decoder_delegate.h"
-#endif  // PDF_ENABLE_XFA_PNG
-
 class CFX_DIBitmap;
 class IFX_SeekableReadStream;
 
@@ -42,9 +38,6 @@ class ProgressiveDecoderContext;
 class Dummy {};  // Placeholder to work around C++ syntax issues
 
 class ProgressiveDecoder final : public ProgressiveDecoderDelegate,
-#ifdef PDF_ENABLE_XFA_PNG
-                                 public PngDecoderDelegate,
-#endif  // PDF_ENABLE_XFA_PNG
                                  public Dummy {
  public:
 
@@ -65,14 +58,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate,
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
 
   FXCODEC_STATUS ContinueDecode();
-
-#ifdef PDF_ENABLE_XFA_PNG
-  // PngDecoderDelegate
-  bool PngReadHeader(int width, int height, double* gamma) override;
-  pdfium::span<uint8_t> PngAskScanlineBuf(int line) override;
-  pdfium::span<uint8_t> PngAskImageBuf() override;
-  void PngFinishedDecoding() override;
-#endif  // PDF_ENABLE_XFA_PNG
 
   // ProgressiveDecoderDelegate:
   bool ReadMoreData(FXCODEC_STATUS* err_status,
@@ -178,9 +163,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate,
   DataVector<uint8_t> decode_buf_;
   DataVector<FX_ARGB> src_palette_;
   std::unique_ptr<ProgressiveDecoderContext> context_;
-#ifdef PDF_ENABLE_XFA_PNG
-  bool got_png_metadata_ = false;
-#endif  // PDF_ENABLE_XFA_PNG
   uint32_t offset_ = 0;
   WeightTable weight_horz_;
   int src_width_ = 0;
