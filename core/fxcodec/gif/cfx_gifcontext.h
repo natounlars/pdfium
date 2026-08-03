@@ -22,7 +22,6 @@
 #include "core/fxcrt/unowned_ptr.h"
 
 class CFX_CodecMemory;
-class CFX_DIBitmap;
 
 namespace fxcodec {
 
@@ -48,9 +47,8 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
   Status DecodeImage(size_t frame_index) override;
-
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
   size_t GetFrameNum() const { return images_.size(); }

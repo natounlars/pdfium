@@ -16,6 +16,7 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxge/calculate_pitch.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "third_party/skia/experimental/rust_bmp/decoder/SkBmpRustDecoder.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkAlphaType.h"
@@ -26,6 +27,19 @@
 namespace fxcodec {
 
 namespace {
+
+FXCodec_Format BmpComponentsToFormat(int32_t components) {
+  switch (components) {
+    case 1:
+      return FXCodec_8bppRgb;
+    case 3:
+      return FXCodec_Rgb;
+    case 4:
+      return FXCodec_Rgb32;
+    default:
+      return FXCodec_Invalid;
+  }
+}
 
 constexpr size_t kMinHeaderBytes = 18;
 constexpr size_t kHeaderSizeOffset = 14;
