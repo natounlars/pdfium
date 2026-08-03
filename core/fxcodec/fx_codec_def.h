@@ -34,6 +34,16 @@ enum FXCODEC_IMAGE_TYPE {
 #endif  // PDF_ENABLE_XFA_TIFF
   FXCODEC_IMAGE_MAX
 };
+
+enum FXCodec_Format {
+  FXCodec_Invalid = 0,
+  FXCodec_8bppGray = 0x108,
+  FXCodec_8bppRgb = 0x008,
+  FXCodec_Rgb = 0x018,
+  FXCodec_Rgb32 = 0x020,
+  FXCodec_Argb = 0x220,
+  FXCodec_Cmyk = 0x120
+};
 #endif  // PDF_ENABLE_XFA
 
 #endif  // CORE_FXCODEC_FX_CODEC_DEF_H_
