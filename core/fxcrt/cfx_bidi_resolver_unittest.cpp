@@ -69,3 +69,33 @@ TEST(fxcrt, BidiResolverEmpty) {
   // Just proving it doesn't crash or leak memory.
   EXPECT_FALSE(resolver);
 }
+
+TEST(fxcrt, BidiResolverOutOfBounds) {
+  auto resolver = CFX_BidiResolver::Create(
+      u"abc", CFX_BidiResolver::ParagraphDirection::kLeftToRight);
+  ASSERT_TRUE(resolver);
+
+  // Negative start
+  EXPECT_TRUE(resolver->GetVisualRunsForLine(-1, 3).empty());
+
+  // Negative length
+  EXPECT_TRUE(resolver->GetVisualRunsForLine(0, -1).empty());
+
+  // Zero length
+  EXPECT_TRUE(resolver->GetVisualRunsForLine(0, 0).empty());
+
+  // Past the end
+  EXPECT_TRUE(resolver->GetVisualRunsForLine(1, 3).empty());
+}
+
+TEST(fxcrt, BidiResolverInvalidUTF16) {
+  // Pass an isolated trailing surrogate (invalid UTF-16 sequence)
+  auto resolver = CFX_BidiResolver::Create(
+      u"\xDC00\xDC00", CFX_BidiResolver::ParagraphDirection::kLeftToRight);
+
+  ASSERT_TRUE(resolver);
+  auto runs = resolver->GetVisualRunsForLine(0, 2);
+  // ICU typically substitutes invalid bytes or treats them as neutral,
+  // so it might return 1 run or 0 runs.
+  EXPECT_LE(runs.size(), 1u);
+}
