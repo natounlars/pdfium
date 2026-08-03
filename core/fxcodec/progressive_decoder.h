@@ -27,10 +27,6 @@
 #include "core/fxcodec/gif/cfx_gifcontext.h"
 #endif  // PDF_ENABLE_XFA_GIF
 
-#ifdef PDF_ENABLE_XFA_PNG
-#include "core/fxcodec/png/png_decoder_delegate.h"
-#endif  // PDF_ENABLE_XFA_PNG
-
 class CFX_DIBitmap;
 class IFX_SeekableReadStream;
 
@@ -39,11 +35,7 @@ namespace fxcodec {
 class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
-class ProgressiveDecoder final :
-#ifdef PDF_ENABLE_XFA_PNG
-    public PngDecoderDelegate,
-#endif  // PDF_ENABLE_XFA_PNG
-    public ProgressiveDecoderDelegate {
+class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
  public:
 
   ProgressiveDecoder();
@@ -64,17 +56,12 @@ class ProgressiveDecoder final :
 
   FXCODEC_STATUS ContinueDecode();
 
-#ifdef PDF_ENABLE_XFA_PNG
-  // PngDecoderDelegate
-  bool PngReadHeader(int width, int height, double* gamma) override;
-  pdfium::span<uint8_t> PngAskScanlineBuf(int line) override;
-  pdfium::span<uint8_t> PngAskImageBuf() override;
-  void PngFinishedDecoding() override;
-#endif  // PDF_ENABLE_XFA_PNG
-
   // ProgressiveDecoderDelegate:
   bool ReadMoreData(FXCODEC_STATUS* err_status,
                     std::optional<uint32_t> rcd_pos) override;
+  bool ReadMoreData(FXCODEC_STATUS* err_status) {
+    return ReadMoreData(err_status, std::nullopt);
+  }
   uint32_t GetCurrentInputPosition() const override;
   bool PrepareScanlineResampling(int src_width,
                                  int src_height,
@@ -175,9 +162,6 @@ class ProgressiveDecoder final :
   DataVector<uint8_t> decode_buf_;
   DataVector<FX_ARGB> src_palette_;
   std::unique_ptr<ProgressiveDecoderContext> context_;
-#ifdef PDF_ENABLE_XFA_PNG
-  bool got_png_metadata_ = false;
-#endif  // PDF_ENABLE_XFA_PNG
   uint32_t offset_ = 0;
   WeightTable weight_horz_;
   int src_width_ = 0;
