@@ -12,7 +12,6 @@
 #include <vector>
 
 #include "core/fxcodec/bmp/fx_bmp.h"
-#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
