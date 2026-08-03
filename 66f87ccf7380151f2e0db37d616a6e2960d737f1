@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d07cdd2_021afa15",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-08-03T20:27:26Z",
+      "side": 0,
+      "message": "It might be helpful to try to preserve these comments (this one and the one below in the HebrewAndEnglish function). Maybe it would help make this more clear to make the expected_visual_order arrays 4 different constants. What do you think?\n\nMaybe you could make the arrays not a parameter in the TEST_P and just select which of the 4 from the other params? I\u0027m not sure what is best.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "66f87ccf7380151f2e0db37d616a6e2960d737f1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

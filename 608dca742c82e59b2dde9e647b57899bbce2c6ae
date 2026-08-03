@@ -16,6 +16,23 @@
       "message": "Addressing comments in: https://pdfium-review.googlesource.com/c/152270\n\nNamely:\n1. \"Asserts in helper functions don\u0027t really work right in gtest see https://google.github.io/googletest/advanced.html#assertion-placement\n\nThere\u0027s lots of options for ways to do it see https://google.github.io/googletest/advanced.html#using-assertions-in-sub-routines\"\n\n2. \"Putting the test body in a helper function is also kind of an anti-pattern. Maybe parameterized testing or really just inlining it would be the right thing. I haven\u0027t fully worked out a proper replacement for this case. Usually I try to avoid parameterized testing too but it looks like that\u0027s what you\u0027re going for here.\"",
       "revId": "608dca742c82e59b2dde9e647b57899bbce2c6ae",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7343789_fa3d9409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-08-03T20:27:26Z",
+      "side": 1,
+      "message": "This definitely looks nicer than before",
+      "revId": "608dca742c82e59b2dde9e647b57899bbce2c6ae",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
