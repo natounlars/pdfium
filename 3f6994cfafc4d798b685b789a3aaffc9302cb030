@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "468681c6_c349cb02",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T21:10:25Z",
+      "side": 1,
+      "message": "Ok, sounds good. Will leave CL as is",
+      "parentUuid": "e3320794_51d503ba",
+      "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67ce581f_3a7867c6",
         "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2026-07-30T20:40:34Z",
       "side": 1,
       "message": "I would think this should be ASSERT_TRUE or ASSERT_FALSE whichever we expect it to be.\n\nTo be honest I thought ICU would return an error in this case but apparently they substitute it?",
+      "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb99bb0_2136f5fc",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T21:10:25Z",
+      "side": 1,
+      "message": "After some investigating, ICU\u0027s BiDi engine treats invalid byte sequences as neutral characters or substitutes them to render something over crashing.\n\nDone, changed to `ASSERT_TRUE()`",
+      "parentUuid": "67ce581f_3a7867c6",
       "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
