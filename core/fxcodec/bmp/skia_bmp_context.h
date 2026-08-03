@@ -35,6 +35,8 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
   Status DecodeImage(size_t frame_index) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   Status ReadHeader(int32_t* width,
                     int32_t* height,
@@ -43,16 +45,23 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
                     pdfium::span<const FX_ARGB>* palette,
                     CFX_DIBAttribute* attribute);
 
+ private:
+  enum class State {
+    kInitial,
+    kStartedDecode,
+    kFinishedDecoding,
+    kError,
+  };
+
+  bool ValidatePaletteIndices();
   ProgressiveDecoderContext::Status StartIncrementalDecode();
   void Forward3ComponentRow(uint32_t dest_row,
                             pdfium::span<const uint8_t> src_row,
                             pdfium::span<uint8_t> row_buffer,
                             int width);
 
- private:
-  bool ValidatePaletteIndices();
-
   UnownedPtr<ProgressiveDecoderDelegate> const delegate_;
+  RetainPtr<CFX_DIBitmap> bitmap_;
   std::unique_ptr<SkCodec> decoder_;
   RetainPtr<CFX_CodecMemory> codec_memory_;
   std::vector<uint8_t> decoded_image_buf_;
