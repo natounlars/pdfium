@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63c2c11_618a12b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-03T22:29:03Z",
+      "side": 1,
+      "message": "Reference the PDF spec, i.e. ISO 32000-1:2008, Table 165.",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7c968358_357100a1",
@@ -66,6 +89,97 @@
       "writtenOn": "2026-07-07T18:17:00Z",
       "side": 1,
       "message": "Hi @andyphan@chromium.org can you please help me review and merge this CL. Thanks!",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9aee54_d0020a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-03T22:29:03Z",
+      "side": 1,
+      "message": "Some of the test PNGs can still be optimized, i.e. use `optipng`.",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74423670_6cce4717",
+        "filename": "fpdfsdk/fpdf_flatten.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-03T22:29:03Z",
+      "side": 1,
+      "message": "While we\u0027re here, want to do the Hidden flag too? ISO 32000-1:2008, Table 165.",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b884d61b_702cc2ff",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-03T22:29:03Z",
+      "side": 1,
+      "message": "Can we check the annotation count here? I think it should be equal to initial_annot_count?",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f105d664_fc1dde11",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-03T22:29:03Z",
+      "side": 1,
+      "message": "Same here, but I think it should be 0?",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94cf213e_8d2d84ce",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-03T22:29:03Z",
+      "side": 1,
+      "message": "Is having both `_print` suffixes redundant?",
+      "range": {
+        "startLine": 236,
+        "startChar": 70,
+        "endLine": 236,
+        "endChar": 76
+      },
       "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
