@@ -16,6 +16,7 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxge/calculate_pitch.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "third_party/skia/experimental/rust_bmp/decoder/SkBmpRustDecoder.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkAlphaType.h"
@@ -26,6 +27,19 @@
 namespace fxcodec {
 
 namespace {
+
+FXCodec_Format BmpComponentsToFormat(int32_t components) {
+  switch (components) {
+    case 1:
+      return FXCodec_8bppRgb;
+    case 3:
+      return FXCodec_Rgb;
+    case 4:
+      return FXCodec_Rgb32;
+    default:
+      return FXCodec_Invalid;
+  }
+}
 
 constexpr size_t kMinHeaderBytes = 18;
 constexpr size_t kHeaderSizeOffset = 14;
@@ -356,6 +370,27 @@ void SkiaBmpContext::Forward3ComponentRow(int dest_row,
     row_buffer[x * 3 + 2] = src_row[x * 4 + 2];
   }
   delegate_->ResampleScanline(dest_row, row_buffer, FXCodec_Rgb);
+}
+
+FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> /*bitmap*/) {
+  delegate_->PrepareScanlineResampling(decoder_->getInfo().width(),
+                                       decoder_->getInfo().height(),
+                                       BmpComponentsToFormat(components_));
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS SkiaBmpContext::ContinueDecode() {
+  ProgressiveDecoderContext::Status read_res = DecodeImage(0);
+  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->ReadMoreData(&error_status)) {
+      return error_status;
+    }
+    read_res = DecodeImage(0);
+  }
+  return read_res == ProgressiveDecoderContext::Status::kSuccess
+             ? FXCODEC_STATUS::kDecodeFinished
+             : FXCODEC_STATUS::kError;
 }
 
 }  // namespace fxcodec
