@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "55e151b5_2bba01b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-03T20:51:27Z",
+      "side": 1,
+      "message": "reverted",
+      "parentUuid": "07a8d788_01d6e04d",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "fa814d56925f0403202715948a2165f419236998",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bbb4c876_a41115f3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
