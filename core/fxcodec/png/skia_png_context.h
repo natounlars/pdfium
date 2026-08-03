@@ -12,7 +12,6 @@
 #include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
-#include "core/fxge/dib/cfx_dibitmap.h"
 
 class SkCodec;
 
@@ -27,8 +26,8 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
 
   // ProgressiveDecoderContext:
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
 
