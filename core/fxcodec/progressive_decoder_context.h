@@ -10,12 +10,16 @@
 #include <stdint.h>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec_def.h"
+#include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/fx_types.h"
 #include "core/fxcrt/retain_ptr.h"
 
 #ifndef PDF_ENABLE_XFA
 #error "XFA Only"
 #endif
+
+class CFX_DIBitmap;
 
 namespace fxcodec {
 
@@ -35,6 +39,9 @@ class ProgressiveDecoderContext {
   // Decoders that do not handle multiple frames will ignore the
   // `frame_index` argument. Callers should pass 0 in such cases.
   virtual Status DecodeImage(size_t frame_index);
+
+  virtual FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
+  virtual FXCODEC_STATUS ContinueDecode();
 };
 
 }  // namespace fxcodec
