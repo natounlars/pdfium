@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "017e8cb0_b30d824e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-04T13:06:38Z",
+      "side": 1,
+      "message": "@amit180889@gmail.com not yet. Try making your changes locally, commiting them and then cl uploading again, it should detect and push to the same change ID, after the patchset has been pushed the comment can be resolved. This makes it easier to keep track of when a comment has been completed.",
+      "parentUuid": "0faff758_15678a21",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47cae219_e94f1583",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
@@ -160,6 +178,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "a74bbd08_c76b6e2e",
+      "range": {
+        "startLine": 334,
+        "startChar": 29,
+        "endLine": 334,
+        "endChar": 38
+      },
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21558148_276b6c9f",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-04T13:06:38Z",
+      "side": 1,
+      "message": "Again not quite, refer to the instructions in my other comment and do let me know if you need any help or if there are any issues with uploading your changes.",
+      "parentUuid": "4c5af6b6_7d806daf",
       "range": {
         "startLine": 334,
         "startChar": 29,
