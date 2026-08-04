@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2aa927_b6eb56b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T21:01:20Z",
+      "side": 1,
+      "message": "Nit: this is more than just a refactoring, since it alters external behavior. `Update`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3b7d80_bcb0881f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T21:01:20Z",
+      "side": 1,
+      "message": "Maybe something like:\n\n```\nNow, word positioning is skipped for empty lines instead.\n```",
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f32f95_a39e33e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T21:01:20Z",
+      "side": 1,
+      "message": "default",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d80b1f18_1819e946",
@@ -14,6 +77,29 @@
       "writtenOn": "2026-08-04T20:27:33Z",
       "side": 1,
       "message": "LGTM. Adding another reviewer so this might get submitted before Lei is back",
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aea1877_374e47de",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T21:01:20Z",
+      "side": 1,
+      "message": "No longer possible.",
+      "range": {
+        "startLine": 733,
+        "startChar": 38,
+        "endLine": 736,
+        "endChar": 34
+      },
       "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
