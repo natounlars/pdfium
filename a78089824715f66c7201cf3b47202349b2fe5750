@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df83687a_06c81291",
+        "filename": "core/fxcodec/bmp/skia_bmp_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-04T17:09:24Z",
+      "side": 1,
+      "message": "`FXCodec_8bppRgb` is incorrect for 4 components. Since `SkiaBmpContext` converts the image to `kBGRA_8888_SkColorType` and `components_` is 4, this should be `FXCodec_Rgb32`.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 0
+      },
+      "revId": "a78089824715f66c7201cf3b47202349b2fe5750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d6b39c_7d0a5f84",
+        "filename": "core/fxcodec/bmp/skia_bmp_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-04T17:09:24Z",
+      "side": 1,
+      "message": "This function extracts 3 components (BGR) from the 32bpp Skia output. The corresponding format should be `FXCodec_Rgb` instead of `FXCodec_8bppRgb`.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 0
+      },
+      "revId": "a78089824715f66c7201cf3b47202349b2fe5750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f654a6d_e5c65d5f",
+        "filename": "core/fxcodec/bmp/skia_bmp_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-04T17:09:24Z",
+      "side": 1,
+      "message": "`BmpComponentsToFormat` appears to be undefined and will cause a build error.\n\nConsider adding a helper function in this file\u0027s anonymous namespace to map `dummy_comps` (which is either 3 or 4) to `FXCodec_Rgb` or `FXCodec_Rgb32`, and use it here and in the `ResampleScanline` calls above.",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "a78089824715f66c7201cf3b47202349b2fe5750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

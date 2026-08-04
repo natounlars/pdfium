@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04983fd_0efbbf73",
+        "filename": "core/fxcodec/bmp/skia_bmp_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-04T17:09:24Z",
+      "side": 1,
+      "message": "It looks like the `private:` access specifier was accidentally moved down, exposing `StartIncrementalDecode()` and `Forward3ComponentRow(...)` as public methods. They should remain private.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "6adb45d335f5bdb3cd40e501e431edecc45db9a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
