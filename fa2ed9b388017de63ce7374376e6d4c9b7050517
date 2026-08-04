@@ -33,6 +33,24 @@
       "message": "You can use testing::IsEmpty() instead of EXPECT_TRUE(x.empty())",
       "revId": "fa2ed9b388017de63ce7374376e6d4c9b7050517",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50bd67d_c6fdcb42",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-04T22:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef61731_67179b55",
+      "revId": "fa2ed9b388017de63ce7374376e6d4c9b7050517",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
