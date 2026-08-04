@@ -51,6 +51,80 @@
       "message": "Correction: The fixes are present in the latest Patch Set 6. My previous reference to Patch Set 5 was a typo. Sorry for the confusion.",
       "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806fde00_b21bc8d9",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T19:08:23Z",
+      "side": 1,
+      "message": "Could combine the two loops into one like so:\n\n```\nfor (size_t i \u003d cur_size; i \u003c points_.size(); ++i) {\n  UpdateBezierPointIndex(i);\n  if (matrix) {\n     points_[i].point_ \u003d matrix-\u003eTransform(points_[i].point_);\n  }\n}\n```",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a73c38_7ee3c3aa",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T19:08:23Z",
+      "side": 1,
+      "message": "Optionally add a comment mentioning this is reliant on being called sequentially from start to end.",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0423b06b_46a5d20a",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T19:08:23Z",
+      "side": 1,
+      "message": "How about upgrading these DCHECKs to CHECKs, since these operations aren\u0027t expensive to check.",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be889c9d_bce2bbd8",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-04T19:08:23Z",
+      "side": 1,
+      "message": "UNSAFE_BUFFERS usually requires a `// SAFETY:` comment to explain why it\u0027s ok to use.",
+      "range": {
+        "startLine": 231,
+        "startChar": 23,
+        "endLine": 231,
+        "endChar": 37
+      },
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
