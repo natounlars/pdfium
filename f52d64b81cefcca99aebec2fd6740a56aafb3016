@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731eefdf_472e1aca",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-04T16:59:53Z",
+      "side": 1,
+      "message": "Thoughts on fxcrt::to_underlying() instead?",
+      "revId": "f52d64b81cefcca99aebec2fd6740a56aafb3016",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
