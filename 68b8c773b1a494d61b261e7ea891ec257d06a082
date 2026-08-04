@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f4e18c_388383bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-04T22:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a2aa927_b6eb56b6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c3b7d80_bcb0881f",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff2e09f_3304673d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-04T22:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c3b7d80_bcb0881f",
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2f32f95_a39e33e0",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-08-04T21:01:20Z",
       "side": 1,
       "message": "default",
+      "range": {
+        "startLine": 14,
+        "startChar": 57,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800b15a0_eb2ce406",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-04T22:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2f32f95_a39e33e0",
       "range": {
         "startLine": 14,
         "startChar": 57,
@@ -94,6 +160,30 @@
       "writtenOn": "2026-08-04T21:01:20Z",
       "side": 1,
       "message": "No longer possible.",
+      "range": {
+        "startLine": 733,
+        "startChar": 38,
+        "endLine": 736,
+        "endChar": 34
+      },
+      "revId": "68b8c773b1a494d61b261e7ea891ec257d06a082",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f52ee42_9f07b339",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-04T22:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aea1877_374e47de",
       "range": {
         "startLine": 733,
         "startChar": 38,
