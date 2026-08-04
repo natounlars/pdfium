@@ -40,6 +40,9 @@ class ProgressiveDecoderDelegate {
   // Returns the current reading offset in the underlying input stream.
   virtual uint32_t GetCurrentInputPosition() const = 0;
 
+  // Returns the total size in bytes of the underlying input stream.
+  virtual uint32_t GetTotalInputSize() const = 0;
+
   // Codec decoders use one of two mutually exclusive output paths:
   //
   // A. Scanline Resampling (Methods 1 and 2; e.g., BMP, GIF, JPEG):
