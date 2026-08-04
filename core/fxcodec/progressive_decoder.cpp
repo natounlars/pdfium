@@ -14,6 +14,7 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
 #include "core/fxcodec/progressive_decoder_context.h"
+#include "core/fxcrt/autorestorer.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -24,6 +25,7 @@
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
+#include "core/fxcrt/pauseindicator_iface.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/to_underlying.h"
@@ -247,6 +249,11 @@ bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
 
 bool ProgressiveDecoder::ReadMoreData(size_t unconsumed_bytes,
                                       FXCODEC_STATUS* err_status) {
+  if (pause_ && pause_->NeedToPauseNow()) {
+    *err_status = FXCODEC_STATUS::kDecodeToBeContinued;
+    return false;
+  }
+
   // Check for EOF.
   if (offset_ >= static_cast<uint32_t>(file_->GetSize())) {
     *err_status = FXCODEC_STATUS::kError;
@@ -588,7 +595,8 @@ std::pair<FXCODEC_STATUS, size_t> ProgressiveDecoder::GetFrames() {
   return result;
 }
 
-FXCODEC_STATUS ProgressiveDecoder::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+FXCODEC_STATUS ProgressiveDecoder::StartDecode(RetainPtr<CFX_DIBitmap> bitmap,
+                                               PauseIndicatorIface* pause) {
   CHECK(bitmap);
   CHECK_EQ(bitmap->GetWidth(), src_width_);
   CHECK_EQ(bitmap->GetHeight(), src_height_);
@@ -611,17 +619,21 @@ FXCODEC_STATUS ProgressiveDecoder::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
     return FXCODEC_STATUS::kError;
   }
 
+  AutoRestorer<UnownedPtr<PauseIndicatorIface>> restorer(&pause_);
+  pause_ = pause;
   frame_cur_ = 0;
   device_bitmap_ = std::move(bitmap);
   status_ = context_->StartDecode(device_bitmap_);
   return status_;
 }
 
-FXCODEC_STATUS ProgressiveDecoder::ContinueDecode() {
+FXCODEC_STATUS ProgressiveDecoder::ContinueDecode(PauseIndicatorIface* pause) {
   if (status_ != FXCODEC_STATUS::kDecodeToBeContinued) {
     return FXCODEC_STATUS::kError;
   }
 
+  AutoRestorer<UnownedPtr<PauseIndicatorIface>> restorer(&pause_);
+  pause_ = pause;
   status_ = context_->ContinueDecode();
   if (status_ != FXCODEC_STATUS::kDecodeToBeContinued) {
     device_bitmap_ = nullptr;

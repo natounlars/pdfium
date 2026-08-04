@@ -18,12 +18,14 @@
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
+#include "core/fxcrt/unowned_ptr.h"
 #include "core/fxge/dib/cstretchengine.h"
 #include "core/fxge/dib/fx_dib.h"
 
 class CFX_CodecMemory;
 class CFX_DIBitmap;
 class IFX_SeekableReadStream;
+class PauseIndicatorIface;
 
 namespace fxcodec {
 
@@ -48,9 +50,10 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
   FXDIB_Format GetBitmapFormat() const;
 
   std::pair<FXCODEC_STATUS, size_t> GetFrames();
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap,
+                             PauseIndicatorIface* pause = nullptr);
 
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS ContinueDecode(PauseIndicatorIface* pause = nullptr);
 
   // ProgressiveDecoderDelegate:
   bool ReadMoreData(FXCODEC_STATUS* err_status,
@@ -138,6 +141,8 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
 
   size_t frame_number_ = 0;
   size_t frame_cur_ = 0;
+
+  UnownedPtr<PauseIndicatorIface> pause_;
 };
 
 }  // namespace fxcodec
