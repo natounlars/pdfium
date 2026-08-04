@@ -147,11 +147,44 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   }
 }
 
+FX_FILESIZE SkiaPngContext::GetAvailInput() const {
+  return codec_memory_ ? codec_memory_->GetUnconsumedSpan().size() : 0;
+}
+
 void SkiaPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }
 
+bool SkiaPngContext::DetectImageType(ImageInfo* info,
+                                     CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  if (ContinueDecode(codec_memory_)) {
+    FXCODEC_STATUS status = FXCODEC_STATUS::kError;
+    while (!decoder_ && delegate_->ReadMoreData(&status)) {
+      if (!ContinueDecode(codec_memory_)) {
+        break;
+      }
+    }
+  }
+  if (!decoder_) {
+    return false;
+  }
+  SkImageInfo sk_info = decoder_->getInfo();
+  if (sk_info.width() == 0 || sk_info.height() == 0) {
+    return false;
+  }
+  info->width = sk_info.width();
+  info->height = sk_info.height();
+  info->components_count = 4;
+  info->bits_per_component = 8;
+  info->format = ProgressiveDecoderDelegate::Format::kArgb;
+  info->palette = {};
+  return true;
+}
+
 FXCODEC_STATUS SkiaPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  decoder_.reset();
+  state_ = State::kNoDecoder;
   bitmap_ = std::move(bitmap);
   CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
   FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;

@@ -15,7 +15,10 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxge/calculate_pitch.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
+#include "core/fxge/dib/fx_dib.h"
 #include "third_party/skia/experimental/rust_bmp/decoder/SkBmpRustDecoder.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkAlphaType.h"
@@ -24,7 +27,6 @@
 #include "third_party/skia/include/core/SkStream.h"
 
 namespace fxcodec {
-
 namespace {
 
 constexpr size_t kMinHeaderBytes = 18;
@@ -69,6 +71,107 @@ FX_FILESIZE SkiaBmpContext::GetAvailInput() const {
 
 void SkiaBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   SetCodecMemory(std::move(codec_memory));
+}
+
+bool SkiaBmpContext::DetectImageType(ImageInfo* info,
+                                     CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  pdfium::span<const FX_ARGB> palette;
+  int width = 0;
+  int height = 0;
+  int components = 0;
+  ProgressiveDecoderContext::Status read_result =
+      ReadHeader(&width, &height, &components, &palette, attribute);
+  while (read_result == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+    if (!delegate_->ReadMoreData(&error_status)) {
+      return false;
+    }
+    read_result = ReadHeader(&width, &height, &components, &palette, attribute);
+  }
+  if (read_result != ProgressiveDecoderContext::Status::kSuccess) {
+    return false;
+  }
+  FXDIB_Format format = FXDIB_Format::kInvalid;
+  ProgressiveDecoderDelegate::Format src_format =
+      ProgressiveDecoderDelegate::Format::kInvalid;
+  switch (components) {
+    case 1:
+      src_format = ProgressiveDecoderDelegate::Format::k8bppRgb;
+      format = FXDIB_Format::k8bppRgb;
+      break;
+    case 3:
+      src_format = ProgressiveDecoderDelegate::Format::kRgb;
+      format = FXDIB_Format::kBgr;
+      break;
+    case 4:
+      src_format = ProgressiveDecoderDelegate::Format::kRgb32;
+      format = FXDIB_Format::kBgrx;
+      break;
+    default:
+      return false;
+  }
+
+  static constexpr uint32_t kNoPitch = 0;
+  std::optional<CFX_DIBitmap::PitchAndSize> needed_data =
+      CFX_DIBitmap::CalculatePitchAndSize(width, height, format, kNoPitch);
+  if (!needed_data.has_value()) {
+    return false;
+  }
+  uint32_t available_data = pdfium::checked_cast<uint32_t>(
+      delegate_->GetTotalInputSize() - delegate_->GetCurrentInputPosition() +
+      GetAvailInput());
+  if (needed_data.value().size / components > available_data) {
+    return false;
+  }
+  info->width = width;
+  info->height = height;
+  info->components_count = components;
+  info->bits_per_component = 8;
+  info->format = src_format;
+  info->palette = palette;
+  return true;
+}
+
+FXDIB_Format SkiaBmpContext::GetBitmapFormat(int bits_per_pixel) const {
+  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
+FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  ProgressiveDecoderDelegate::Format format =
+      ProgressiveDecoderDelegate::Format::kInvalid;
+  switch (components_) {
+    case 1:
+      format = ProgressiveDecoderDelegate::Format::k8bppRgb;
+      break;
+    case 3:
+      format = ProgressiveDecoderDelegate::Format::kRgb;
+      break;
+    case 4:
+      format = ProgressiveDecoderDelegate::Format::kRgb32;
+      break;
+    default:
+      return FXCODEC_STATUS::kError;
+  }
+  if (!delegate_->PrepareScanlineResampling(
+          decoder_->getInfo().width(), decoder_->getInfo().height(), format)) {
+    return FXCODEC_STATUS::kError;
+  }
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS SkiaBmpContext::ContinueDecode() {
+  ProgressiveDecoderContext::Status read_res = DecodeImage(0);
+  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->ReadMoreData(&error_status)) {
+      return error_status;
+    }
+    read_res = DecodeImage(0);
+  }
+  return read_res == ProgressiveDecoderContext::Status::kSuccess
+             ? FXCODEC_STATUS::kDecodeFinished
+             : FXCODEC_STATUS::kError;
 }
 
 ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
