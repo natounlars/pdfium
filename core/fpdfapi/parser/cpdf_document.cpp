@@ -69,14 +69,30 @@ NodeType GetNodeType(RetainPtr<CPDF_Dictionary> kid_dict) {
 std::optional<int> CountPages(
     RetainPtr<CPDF_Dictionary> pages_dict,
     std::set<RetainPtr<CPDF_Dictionary>>* visited_pages) {
-  // Required. See ISO 32000-1:2008 spec, table 29, but tolerate page tree nodes
-  // that violate the spec.
+  RetainPtr<CPDF_Array> kids_array = pages_dict->GetMutableArrayFor("Kids");
+
+  // Required. See ISO 32000-1:2008 spec, table 29, but tolerate page tree
+  // nodes that violate the spec. Only trust /Count when every /Kids entry
+  // resolves: a kid that references a null / non-existent object means the
+  // node is inconsistent, and its /Count may include the missing pages.
+  // Counting from /Kids below keeps CountPages() consistent with what
+  // TraversePDFPages() can actually traverse.
   int count_from_dict = pages_dict->GetIntegerFor("Count");
   if (count_from_dict > 0 && count_from_dict < CPDF_Document::kPageMaxNum) {
-    return count_from_dict;
+    bool all_kids_resolve = true;
+    if (kids_array) {
+      for (size_t i = 0; i < kids_array->size(); i++) {
+        if (!kids_array->GetMutableDictAt(i)) {
+          all_kids_resolve = false;
+          break;
+        }
+      }
+    }
+    if (all_kids_resolve) {
+      return count_from_dict;
+    }
   }
 
-  RetainPtr<CPDF_Array> kids_array = pages_dict->GetMutableArrayFor("Kids");
   if (!kids_array) {
     return 0;
   }
@@ -290,7 +306,6 @@ RetainPtr<CPDF_Dictionary> CPDF_Document::TraversePDFPages(int iPage,
     pKidList->ConvertToIndirectObjectAt(i, this);
     RetainPtr<CPDF_Dictionary> pKid = pKidList->GetMutableDictAt(i);
     if (!pKid) {
-      (*nPagesToGo)--;
       tree_traversal_[level].child_index++;
       continue;
     }
