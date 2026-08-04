@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f6be73_09e8489d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-04T13:05:27Z",
+      "side": 1,
+      "message": "unittest?",
+      "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8ae611_137f7e58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-04T13:05:27Z",
+      "side": 1,
+      "message": "You don\u0027t need a newline between Bug: and Change-Id.",
+      "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7dd6ee2_aa8d5968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-04T13:05:27Z",
+      "side": 1,
+      "message": "Had a quick look and have a few small suggestions. Thanks!",
+      "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac068199_b353782d",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-04T13:05:27Z",
+      "side": 1,
+      "message": "While the sorrounding code does use Hungarian, it might be better to use snake_case here since it is a new API.",
+      "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
