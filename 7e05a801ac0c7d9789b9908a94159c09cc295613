@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae64cce_1ac458da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-04T14:57:07Z",
+      "side": 1,
+      "message": "Done. Updated the commit message to say “unit test coverage”.",
+      "parentUuid": "a5f6be73_09e8489d",
+      "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e8ae611_137f7e58",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-04T13:05:27Z",
       "side": 1,
       "message": "You don\u0027t need a newline between Bug: and Change-Id.",
+      "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115f28f7_c1daa39a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-04T14:57:07Z",
+      "side": 1,
+      "message": "Done. Removed the blank line between Bug: and Change-Id:.",
+      "parentUuid": "1e8ae611_137f7e58",
       "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2026-08-04T13:05:27Z",
       "side": 1,
       "message": "While the sorrounding code does use Hungarian, it might be better to use snake_case here since it is a new API.",
+      "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f25db9_0ace600e",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-04T14:57:07Z",
+      "side": 1,
+      "message": "Done. Renamed pPathPoint to path_point to follow snake_case for the new API.",
+      "parentUuid": "ac068199_b353782d",
       "revId": "7e05a801ac0c7d9789b9908a94159c09cc295613",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
