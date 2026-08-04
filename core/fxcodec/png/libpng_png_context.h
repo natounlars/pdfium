@@ -13,7 +13,6 @@
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxcrt/unowned_ptr_exclusion.h"
-#include "core/fxge/dib/cfx_dibitmap.h"
 
 struct png_info_def;
 struct png_struct_def;
@@ -29,8 +28,8 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
 
   // ProgressiveDecoderContext:
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
 
