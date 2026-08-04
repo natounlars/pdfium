@@ -16,6 +16,41 @@
       "message": "Addressed all comments in Patch Set 5. Thanks for the review!",
       "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064d220c_1d56f4cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-04T15:01:48Z",
+      "side": 1,
+      "message": "Correction: The fixes are present in the latest Patch Set 6. My previous reference to Patch Set 5 was a typo. Sorry for the confusion.",
+      "parentUuid": "f0f0fff1_6caa9b41",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cabc2117_defe0ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-04T15:01:48Z",
+      "side": 1,
+      "message": "Correction: The fixes are present in the latest Patch Set 6. My previous reference to Patch Set 5 was a typo. Sorry for the confusion.",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
