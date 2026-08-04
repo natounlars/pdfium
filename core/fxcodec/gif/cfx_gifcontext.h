@@ -8,6 +8,7 @@
 #define CORE_FXCODEC_GIF_CFX_GIFCONTEXT_H_
 
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include "core/fxcodec/gif/cfx_gif.h"
@@ -43,14 +44,15 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   ProgressiveDecoderContext::Status ReadHeader();
   ProgressiveDecoderContext::Status GetFrame();
   ProgressiveDecoderContext::Status LoadFrame(size_t frame_num);
+  ProgressiveDecoderContext::Status DecodeImage(size_t frame_index);
 
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  Status DecodeImage(size_t frame_index) override;
-
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  std::pair<FXCODEC_STATUS, size_t> GetFrames() override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
   size_t GetFrameNum() const { return images_.size(); }

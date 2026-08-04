@@ -35,7 +35,14 @@ struct TiffDeleter {
 class LibtiffTiffContext final : public ProgressiveDecoderContext {
  public:
   LibtiffTiffContext();
+  explicit LibtiffTiffContext(
+      const RetainPtr<IFX_SeekableReadStream>& file_ptr);
   ~LibtiffTiffContext() override;
+
+  // ProgressiveDecoderContext:
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   bool InitDecoder(const RetainPtr<IFX_SeekableReadStream>& file_ptr);
   bool LoadFrameInfo(int32_t frame,
@@ -53,6 +60,7 @@ class LibtiffTiffContext final : public ProgressiveDecoderContext {
 
  private:
   RetainPtr<IFX_SeekableReadStream> io_in_;
+  RetainPtr<CFX_DIBitmap> bitmap_;
   uint32_t offset_ = 0;
   std::unique_ptr<TIFF, TiffDeleter> tif_ctx_;
 };

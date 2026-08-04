@@ -64,6 +64,7 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
     return ReadMoreData(err_status, std::nullopt);
   }
   uint32_t GetCurrentInputPosition() const override;
+  uint32_t GetTotalInputSize() const override;
   bool PrepareScanlineResampling(int src_width,
                                  int src_height,
                                  Format src_format,
@@ -87,38 +88,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderDelegate {
     kCmykToRgbMaybeAlpha,
     kArgbToArgb,
   };
-
-#ifdef PDF_ENABLE_XFA_BMP
-  bool BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
-                       FXCODEC_STATUS* err_status);
-  bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS BmpStartDecode();
-  FXCODEC_STATUS BmpContinueDecode();
-#endif  // PDF_ENABLE_XFA_BMP
-
-#ifdef PDF_ENABLE_XFA_GIF
-  bool GifReadMoreData(FXCODEC_STATUS* err_status);
-  bool GifDetectImageTypeInBuffer();
-  FXCODEC_STATUS GifStartDecode();
-  FXCODEC_STATUS GifContinueDecode();
-#endif  // PDF_ENABLE_XFA_GIF
-
-#ifdef PDF_ENABLE_XFA_PNG
-  bool PngReadMoreData();
-  bool PngDetectImageTypeInBuffer();
-  FXCODEC_STATUS PngStartDecode();
-  FXCODEC_STATUS PngContinueDecode();
-#endif  // PDF_ENABLE_XFA_PNG
-
-#ifdef PDF_ENABLE_XFA_TIFF
-  bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS TiffContinueDecode();
-#endif  // PDF_ENABLE_XFA_TIFF
-
-  bool JpegReadMoreData(FXCODEC_STATUS* err_status);
-  bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS JpegStartDecode();
-  FXCODEC_STATUS JpegContinueDecode();
 
   int32_t GetBitsPerPixel() const {
     return src_components_count_ * src_bits_per_component_;

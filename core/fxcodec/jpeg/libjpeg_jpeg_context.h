@@ -32,9 +32,12 @@ class LibjpegJpegContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   FXCODEC_STATUS StartDecode();
-  FXCODEC_STATUS ContinueDecode();
 
   int ReadHeader(int* width,
                  int* height,
