@@ -23,10 +23,6 @@
 #include "core/fxge/dib/cstretchengine.h"
 #include "core/fxge/dib/fx_dib.h"
 
-#ifdef PDF_ENABLE_XFA_BMP
-#include "core/fxcodec/bmp/bmp_decoder_delegate.h"
-#endif  // PDF_ENABLE_XFA_BMP
-
 #ifdef PDF_ENABLE_XFA_GIF
 #include "core/fxcodec/gif/cfx_gifcontext.h"
 #endif  // PDF_ENABLE_XFA_GIF
@@ -44,9 +40,6 @@ class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 class ProgressiveDecoder final :
-#ifdef PDF_ENABLE_XFA_BMP
-    public BmpDecoderDelegate,
-#endif  // PDF_ENABLE_XFA_BMP
 #ifdef PDF_ENABLE_XFA_GIF
     public CFX_GifContext::Delegate,
 #endif  // PDF_ENABLE_XFA_GIF
@@ -93,12 +86,20 @@ class ProgressiveDecoder final :
   void GifReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf) override;
 #endif  // PDF_ENABLE_XFA_GIF
 
-#ifdef PDF_ENABLE_XFA_BMP
-  // BmpDecoder::Delegate
-  bool BmpInputImagePositionBuf(uint32_t rcd_pos) override;
-  void BmpReadScanline(uint32_t row_num,
-                       pdfium::span<const uint8_t> row_buf) override;
-#endif  // PDF_ENABLE_XFA_BMP
+  // ProgressiveDecoderDelegate:
+  bool ReadMoreData(FXCODEC_STATUS* err_status,
+                    std::optional<uint32_t> rcd_pos) override;
+  uint32_t GetCurrentInputPosition() const override;
+  bool PrepareScanlineResampling(int src_width,
+                                 int src_height,
+                                 Format src_format,
+                                 pdfium::span<const FX_ARGB> palette,
+                                 std::optional<FX_ARGB> fill_argb) override;
+  void ResampleScanline(int line,
+                        pdfium::span<const uint8_t> src_span,
+                        Format src_format) override;
+  pdfium::span<uint8_t> AskScanlineBuf(int line) override;
+  pdfium::span<uint8_t> AskImageBuf() override;
 
  private:
   using WeightTable = CStretchEngine::WeightTable;
