@@ -7,11 +7,15 @@
 #include <setjmp.h>
 #include <string.h>
 
+#include <utility>
+
+#include "build/build_config.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 #ifdef USE_SYSTEM_LIBPNG
 #include <png.h>
@@ -59,8 +63,14 @@ void _png_get_header_func(png_structp png_ptr, png_infop info_ptr) {
   context->number_of_passes_ = png_set_interlace_handling(png_ptr);
   context->height_ = height;
 
-  double gamma = 1.0;
-  if (!context->delegate_->PngReadHeader(width, height, &gamma)) {
+#if BUILDFLAG(IS_APPLE)
+  const double kPngGamma = 1.7;
+#else
+  const double kPngGamma = 2.2;
+#endif  // BUILDFLAG(IS_APPLE)
+  double gamma = kPngGamma;
+  if (!context->delegate_->PrepareScanlineResampling(
+          width, height, fxcodec::ProgressiveDecoderDelegate::Format::kArgb)) {
     // Note that `png_error` function is marked as `PNG_NORETURN`.
     png_error(context->png_, "Read Header Callback Error");
   }
@@ -97,14 +107,13 @@ void _png_get_row_func(png_structp png_ptr,
     return;
   }
 
-  pdfium::span<uint8_t> dst_buf =
-      context->delegate_->PngAskScanlineBuf(row_num);
+  pdfium::span<uint8_t> dst_buf = context->delegate_->AskScanlineBuf(row_num);
   CHECK(!dst_buf.empty());
   png_progressive_combine_row(png_ptr, dst_buf.data(), new_row);
 
   if ((pass == (context->number_of_passes_ - 1)) &&
       (row_num == (context->height_ - 1))) {
-    context->delegate_->PngFinishedDecoding();
+    context->finished_ = true;
   }
 }
 
@@ -124,8 +133,8 @@ int _png_set_read_and_error_fns(png_structrp png_ptr,
 
 namespace fxcodec {
 
-LibpngPngContext::LibpngPngContext(PngDecoderDelegate* pDelegate)
-    : delegate_(pDelegate) {
+LibpngPngContext::LibpngPngContext(ProgressiveDecoderDelegate* delegate)
+    : delegate_(delegate) {
   png_ =
       png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
   if (!png_) {
@@ -145,6 +154,39 @@ LibpngPngContext::LibpngPngContext(PngDecoderDelegate* pDelegate)
 LibpngPngContext::~LibpngPngContext() {
   png_destroy_read_struct(png_ ? &png_ : nullptr, info_ ? &info_ : nullptr,
                           nullptr);
+}
+
+void LibpngPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
+  codec_memory_ = std::move(codec_memory);
+}
+
+FXCODEC_STATUS LibpngPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  bitmap_ = std::move(bitmap);
+  CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;
+  if (!delegate_->ReadMoreData(&status, 0)) {
+    return status;
+  }
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS LibpngPngContext::ContinueDecode() {
+  while (!finished_) {
+    if (!ContinueDecode(codec_memory_)) {
+      bitmap_ = nullptr;
+      return FXCODEC_STATUS::kError;
+    }
+    if (finished_) {
+      break;
+    }
+    FXCODEC_STATUS status = FXCODEC_STATUS::kError;
+    if (!delegate_->ReadMoreData(&status)) {
+      bitmap_ = nullptr;
+      return status;
+    }
+  }
+  bitmap_ = nullptr;
+  return FXCODEC_STATUS::kDecodeFinished;
 }
 
 bool LibpngPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
