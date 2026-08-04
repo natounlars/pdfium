@@ -53,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d863db21_594fb4b6",
+        "filename": "core/fxcrt/cfx_bidi_resolver.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-08-04T20:32:27Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "468681c6_c349cb02",
+      "revId": "3f6994cfafc4d798b685b789a3aaffc9302cb030",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ce581f_3a7867c6",
