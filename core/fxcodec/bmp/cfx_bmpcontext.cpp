@@ -12,6 +12,7 @@
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/check.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 namespace fxcodec {
 
@@ -31,6 +32,26 @@ void CFX_BmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
 ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage(
     size_t frame_index) {
   return bmp_.DecodeImage();
+}
+
+FXCODEC_STATUS CFX_BmpContext::StartDecode(RetainPtr<CFX_DIBitmap> /*bitmap*/) {
+  delegate_->PrepareScanlineResampling(bmp_.width(), bmp_.height(),
+                                       bmp_.GetCodecFormat());
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS CFX_BmpContext::ContinueDecode() {
+  ProgressiveDecoderContext::Status read_res = DecodeImage(0);
+  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->ReadMoreData(&error_status)) {
+      return error_status;
+    }
+    read_res = DecodeImage(0);
+  }
+  return read_res == ProgressiveDecoderContext::Status::kSuccess
+             ? FXCODEC_STATUS::kDecodeFinished
+             : FXCODEC_STATUS::kError;
 }
 
 ProgressiveDecoderContext::Status CFX_BmpContext::ReadHeader(
