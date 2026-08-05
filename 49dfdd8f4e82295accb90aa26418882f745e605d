@@ -168,6 +168,24 @@
       "parentUuid": "2740da34_1662945c",
       "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b1e871_d8d8bae6",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T22:13:26Z",
+      "side": 1,
+      "message": "Can do this without introducing the 3rd, explicitly not reachable path:\n\n```\nif (bool_var \u003d\u003d kTrueVal) {\n  ...;\n} else {\n  CHECK_EQ(bool_var, kFalseVal);\n  ...;\n}\n```",
+      "parentUuid": "79d7352e_4ed43ab9",
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
