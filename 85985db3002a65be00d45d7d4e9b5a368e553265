@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d76e7548_9f1a37c5",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T19:19:52Z",
+      "side": 1,
+      "message": "Is `inline` necessary?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "85985db3002a65be00d45d7d4e9b5a368e553265",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e575eef_37a8b384",
         "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
         "patchSetId": 3
