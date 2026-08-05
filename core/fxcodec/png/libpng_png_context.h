@@ -28,9 +28,11 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
   ~LibpngPngContext() override;
 
   // ProgressiveDecoderContext:
+  FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   bool ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory);
 
@@ -41,6 +43,7 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
   RetainPtr<CFX_CodecMemory> codec_memory_;
   char last_error_[kPngErrorSize] = {};
   uint32_t height_ = 0;
+  uint32_t width_ = 0;
   int number_of_passes_ = 0;
   bool finished_ = false;
 };
