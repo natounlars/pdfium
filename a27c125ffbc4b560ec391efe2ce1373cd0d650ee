@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd76eae_04bc970b",
+        "filename": "core/fxcodec/bmp/cfx_bmpcontext.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "Not quite:\n../../core/fxcodec/bmp/cfx_bmpdecompressor.h:58:3: error: incomplete type \u0027fxcodec::ProgressiveDecoderDelegate\u0027 named in nested name specifier\n   58 |   ProgressiveDecoderDelegate::Format GetCodecFormat() const;\n   \n We though we would be removing this, but see later.",
+      "parentUuid": "3709e3a8_5c02f6c7",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "953f2658_93194fbc",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-05T18:12:15Z",
       "side": 1,
       "message": "Only caller got deleted.",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daef963_97facd75",
+        "filename": "core/fxcodec/bmp/cfx_bmpdecompressor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "Not quite:\n../../core/fxcodec/bmp/cfx_bmpdecompressor.cpp:66:63: error: use of undeclared identifier \u0027GetCodecFormat\u0027\n   66 |   context_-\u003edelegate_-\u003eResampleScanline(row, out_row_buffer_, GetCodecFormat());\n   \n\nMade private instead.",
+      "parentUuid": "953f2658_93194fbc",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2adbca_5b4b7884",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53da58ec_b3893f12",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a2738f_e378999a",
@@ -69,6 +123,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08296f6b_01f1de2c",
+        "filename": "core/fxcodec/progressive_decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "Handy internal helper, already private.",
+      "parentUuid": "06a2738f_e378999a",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd8366fd_ad339373",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-08-05T18:12:15Z",
       "side": 1,
       "message": "Newline after.",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e167ba_aa191ec7",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd8366fd_ad339373",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -109,6 +199,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7d698c_363eedd1",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "Specifying the API up front. Leaving as-is to avoid merge conflicts across chain as new decoders are added.",
+      "parentUuid": "bc203110_bddf187f",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4bf92e1_c956947d",
@@ -122,6 +236,24 @@
       "writtenOn": "2026-08-05T18:12:15Z",
       "side": 1,
       "message": "Not used in this CL?",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18893c8_a26e8d60",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "Specifying the API up front to minimize later disrupton.",
+      "parentUuid": "c4bf92e1_c956947d",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -143,6 +275,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16b3ea9_91020173",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "ec45b4ec_c4be4baf",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3214ecda_33b58cf8",
@@ -156,6 +306,24 @@
       "writtenOn": "2026-08-05T18:12:15Z",
       "side": 1,
       "message": "Not called, but ResampleScanline() is?",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb34d4ad_22e89496",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T18:43:31Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "3214ecda_33b58cf8",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
