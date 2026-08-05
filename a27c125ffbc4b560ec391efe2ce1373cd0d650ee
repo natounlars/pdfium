@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebbd026e_17f96b20",
+        "filename": "core/fxcodec/bmp/cfx_bmpcontext.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T22:08:16Z",
+      "side": 1,
+      "message": "Then cfx_bmpdecompressor.h needs to IWYU and not rely on this header for a transitive include.",
+      "parentUuid": "1dd76eae_04bc970b",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "953f2658_93194fbc",
         "filename": "core/fxcodec/bmp/cfx_bmpdecompressor.h",
         "patchSetId": 13
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Not quite:\n../../core/fxcodec/bmp/cfx_bmpdecompressor.cpp:66:63: error: use of undeclared identifier \u0027GetCodecFormat\u0027\n   66 |   context_-\u003edelegate_-\u003eResampleScanline(row, out_row_buffer_, GetCodecFormat());\n   \n\nMade private instead.",
       "parentUuid": "953f2658_93194fbc",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f250ce_fb032153",
+        "filename": "core/fxcodec/bmp/cfx_bmpdecompressor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T22:08:16Z",
+      "side": 1,
+      "message": "The comment is for img_tb_flag().",
+      "parentUuid": "0daef963_97facd75",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -143,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97ceccd5_c81c5405",
+        "filename": "core/fxcodec/progressive_decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T22:08:16Z",
+      "side": 1,
+      "message": "I mean, there are 2 ReadMoreData() methods and that can be confusing.",
+      "parentUuid": "08296f6b_01f1de2c",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd8366fd_ad339373",
         "filename": "core/fxcodec/progressive_decoder_delegate.h",
         "patchSetId": 13
@@ -172,6 +226,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "cd8366fd_ad339373",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8feefb24_c19791cc",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T22:08:16Z",
+      "side": 1,
+      "message": "Not there.",
+      "parentUuid": "e7e167ba_aa191ec7",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -213,6 +285,30 @@
       "side": 1,
       "message": "Specifying the API up front. Leaving as-is to avoid merge conflicts across chain as new decoders are added.",
       "parentUuid": "bc203110_bddf187f",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05156f0b_520fe744",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T22:08:16Z",
+      "side": 1,
+      "message": "How about the out-param ordering?\n\nNote to self: Read through the CL chain.",
+      "parentUuid": "bc7d698c_363eedd1",
       "range": {
         "startLine": 37,
         "startChar": 28,
