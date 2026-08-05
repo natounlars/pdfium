@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3ac5fd_ee3f210a",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T20:57:04Z",
+      "side": 1,
+      "message": "Added second check ti explicitly test both `start \u003e length` and `start + length \u003e length`\nDone.",
+      "parentUuid": "9d9d8fb4_5cf02073",
+      "revId": "d34f0da561bafa19e8074a7b728b49eaf15c3602",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5931d31_1fec2886",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-05T19:13:09Z",
       "side": 1,
       "message": "Why can\u0027t this check use `EXPECT_EQ()`? Is the ICU behavior non-deterministic? Or is the behavior different depending on the platform?",
+      "revId": "d34f0da561bafa19e8074a7b728b49eaf15c3602",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3b1a81_e62c7b16",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T20:57:04Z",
+      "side": 1,
+      "message": "Found that ICU behavior is deterministic across all platforms, originally wrote it that way to account for potential differences in ICU\u0027s internal fallback logic. \n\nChanged to `EXPECT_EQ()`",
+      "parentUuid": "c5931d31_1fec2886",
       "revId": "d34f0da561bafa19e8074a7b728b49eaf15c3602",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
