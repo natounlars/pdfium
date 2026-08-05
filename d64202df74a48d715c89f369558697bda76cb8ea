@@ -16,6 +16,24 @@
       "message": "Does it make sense for this test to check the values in `runs[0]`, or is the goal here to not crash, or something else?",
       "revId": "d64202df74a48d715c89f369558697bda76cb8ea",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc97382e_35bffe76",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T21:15:31Z",
+      "side": 1,
+      "message": "The goal was just to ensure it doesn\u0027t crash or fail when fed invalid surrogates. But since ICU\u0027s fallback behavior is fully deterministic, maybe I can assert the actual contents of the run?",
+      "parentUuid": "b04c4c69_637bd767",
+      "revId": "d64202df74a48d715c89f369558697bda76cb8ea",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
