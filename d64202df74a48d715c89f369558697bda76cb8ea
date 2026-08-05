@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04c4c69_637bd767",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T21:00:59Z",
+      "side": 1,
+      "message": "Does it make sense for this test to check the values in `runs[0]`, or is the goal here to not crash, or something else?",
+      "revId": "d64202df74a48d715c89f369558697bda76cb8ea",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
