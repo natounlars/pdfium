@@ -22,6 +22,30 @@
       },
       "revId": "cf1f458deba26ef2a96a3e04a251f46b2aa8fbe3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f340b1_9994eebe",
+        "filename": "core/fxcodec/progressive_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T17:49:46Z",
+      "side": 1,
+      "message": "I guess the name makes more sense later in the CL chain, once ProgressiveDecoderDelegate starts replacing other delegates.",
+      "parentUuid": "984a0177_7346eb7b",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "cf1f458deba26ef2a96a3e04a251f46b2aa8fbe3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
