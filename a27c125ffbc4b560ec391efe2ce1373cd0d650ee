@@ -54,6 +54,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b24a42_6c95d3fc",
+        "filename": "core/fxcodec/bmp/cfx_bmpcontext.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T23:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebbd026e_17f96b20",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "953f2658_93194fbc",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "The comment is for img_tb_flag().",
       "parentUuid": "0daef963_97facd75",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b896e9_798e43cd",
+        "filename": "core/fxcodec/bmp/cfx_bmpdecompressor.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T23:11:43Z",
+      "side": 1,
+      "message": "ah, removed.",
+      "parentUuid": "40f250ce_fb032153",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -195,6 +231,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "691e1e70_9a5783fb",
+        "filename": "core/fxcodec/progressive_decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T23:11:43Z",
+      "side": 1,
+      "message": "Renamed to ReadMoreDataInternal().",
+      "parentUuid": "97ceccd5_c81c5405",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd8366fd_ad339373",
@@ -244,6 +298,24 @@
       "side": 1,
       "message": "Not there.",
       "parentUuid": "e7e167ba_aa191ec7",
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7ce5f6_3cfb7d3c",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T23:11:43Z",
+      "side": 1,
+      "message": "Was there till I reverted :).",
+      "parentUuid": "8feefb24_c19791cc",
       "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -309,6 +381,30 @@
       "side": 1,
       "message": "How about the out-param ordering?\n\nNote to self: Read through the CL chain.",
       "parentUuid": "bc7d698c_363eedd1",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "a27c125ffbc4b560ec391efe2ce1373cd0d650ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac7b1a7_5870796e",
+        "filename": "core/fxcodec/progressive_decoder_delegate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T23:11:43Z",
+      "side": 1,
+      "message": "Sure, I can fix this.  Done.  Just some small merges down the road.",
+      "parentUuid": "05156f0b_520fe744",
       "range": {
         "startLine": 37,
         "startChar": 28,
