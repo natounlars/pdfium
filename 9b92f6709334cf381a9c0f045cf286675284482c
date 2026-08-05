@@ -70,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d413a83b_255278ae",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-05T14:07:44Z",
+      "side": 1,
+      "message": "Done. Combined the index update and matrix transformation into a single loop.",
+      "parentUuid": "806fde00_b21bc8d9",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6a73c38_7ee3c3aa",
@@ -83,6 +101,24 @@
       "writtenOn": "2026-08-04T19:08:23Z",
       "side": 1,
       "message": "Optionally add a comment mentioning this is reliant on being called sequentially from start to end.",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3aa966_d68c7f0c",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-05T14:07:44Z",
+      "side": 1,
+      "message": "Done. Added a comment explaining that the points must be updated sequentially because each Bezier point index depends on the previous point.",
+      "parentUuid": "d6a73c38_7ee3c3aa",
       "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -104,6 +140,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b740d499_626cd0fe",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-05T14:07:44Z",
+      "side": 1,
+      "message": "Done. Upgraded the relevant DCHECKs to CHECKs.",
+      "parentUuid": "0423b06b_46a5d20a",
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be889c9d_bce2bbd8",
@@ -117,6 +171,30 @@
       "writtenOn": "2026-08-04T19:08:23Z",
       "side": 1,
       "message": "UNSAFE_BUFFERS usually requires a `// SAFETY:` comment to explain why it\u0027s ok to use.",
+      "range": {
+        "startLine": 231,
+        "startChar": 23,
+        "endLine": 231,
+        "endChar": 37
+      },
+      "revId": "9b92f6709334cf381a9c0f045cf286675284482c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653583a2_8bf2fb99",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-05T14:07:44Z",
+      "side": 1,
+      "message": "Done. Added a // SAFETY: comment explaining why the three-point span is valid.",
+      "parentUuid": "be889c9d_bce2bbd8",
       "range": {
         "startLine": 231,
         "startChar": 23,

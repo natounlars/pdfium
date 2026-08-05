@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4963ede_4815ec41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-05T14:07:44Z",
+      "side": 1,
+      "message": "Addressed all comments in the latest patch set. Thanks for the review!",
+      "revId": "793eb725527667d52a773398fb4c7958f35d9d1d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
