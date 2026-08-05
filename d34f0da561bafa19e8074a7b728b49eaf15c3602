@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9d8fb4_5cf02073",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T19:13:09Z",
+      "side": 1,
+      "message": "Should this test both of these cases?\n\n1. The start is past the end.\n2. start + length is past the end.",
+      "revId": "d34f0da561bafa19e8074a7b728b49eaf15c3602",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5931d31_1fec2886",
+        "filename": "core/fxcrt/cfx_bidi_resolver_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T19:13:09Z",
+      "side": 1,
+      "message": "Why can\u0027t this check use `EXPECT_EQ()`? Is the ICU behavior non-deterministic? Or is the behavior different depending on the platform?",
+      "revId": "d34f0da561bafa19e8074a7b728b49eaf15c3602",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
