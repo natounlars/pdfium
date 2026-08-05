@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de893039_3f72df00",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T20:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f9d977_0710ca60",
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8308eb_39bbbb60",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-08-05T18:26:22Z",
       "side": 1,
       "message": "Local var not needed?",
+      "range": {
+        "startLine": 127,
+        "startChar": 25,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39764252_78bddbcd",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T20:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8308eb_39bbbb60",
       "range": {
         "startLine": 127,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d436eb_a0e19414",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T20:04:48Z",
+      "side": 1,
+      "message": "Turns out this is actaully the current behaviour.  While it parses all the frames, progressivedecoder, even on origin/main only ever renders the first frame.  Make sense as it is unclear how animiation would proceed without some notion of dispaly loop/.",
+      "parentUuid": "a766bde8_a636af2d",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 29
+      },
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9ca3423_8207b1b3",
@@ -81,6 +147,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e569f48_eac3a20d",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T20:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9ca3423_8207b1b3",
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "560a1d82_713f554f",
@@ -94,6 +178,24 @@
       "writtenOn": "2026-08-05T18:26:22Z",
       "side": 1,
       "message": "Not used?",
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f566c736_24e327a8",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-05T20:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560a1d82_713f554f",
       "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
