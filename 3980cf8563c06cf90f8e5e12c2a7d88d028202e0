@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f9d977_0710ca60",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T18:26:22Z",
+      "side": 1,
+      "message": "zip?",
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8308eb_39bbbb60",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T18:26:22Z",
+      "side": 1,
+      "message": "Local var not needed?",
+      "range": {
+        "startLine": 127,
+        "startChar": 25,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a766bde8_a636af2d",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T18:26:22Z",
+      "side": 1,
+      "message": "The frame number never increases?",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 29
+      },
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ca3423_8207b1b3",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T18:26:22Z",
+      "side": 1,
+      "message": "Forward declare.",
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560a1d82_713f554f",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T18:26:22Z",
+      "side": 1,
+      "message": "Not used?",
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
