@@ -16,6 +16,80 @@
       "message": "LGTM",
       "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e661f7_27a29e8c",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T21:02:00Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b46022_3d9d1959",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T21:02:00Z",
+      "side": 1,
+      "message": "Probably should either be plain English, or TextContent::kEnglishAndHebrew in backticks to refer to the actual enum value.",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712fd626_3168f7aa",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T21:02:00Z",
+      "side": 1,
+      "message": "Add newline after line 21 to balance out this line.",
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2740da34_1662945c",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-05T21:02:00Z",
+      "side": 1,
+      "message": "Make sure this path has `data.content \u003d\u003d TextContent::kHebrewAndEnglish` to preserve the previous \"not reached\" check.",
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
