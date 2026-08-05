@@ -16,6 +16,24 @@
       "message": "Does this line have test coverage?",
       "revId": "8278c0e25632356333690c475426cba36d50a94c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad28b532_b8c33f06",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T23:03:19Z",
+      "side": 1,
+      "message": "`bidi_resolver` is only ever null if `word_array_` is empty. But if `word_array_` is empty, the loop that reaches line 750 is skipped. So `bidi_resolver` is always valid up to this point. `GetVisualRunsForLine()` only returns an empty vector if:\nA. `line_length \u003c\u003d 0`: But cpvt_section guarantees `line_length` to always be at least 1. \nB. Out of bounds error in ICU: But the line indices are strictly bounded by word_array_.size(), which is the length of the string given to ICU.\n\nShould I replace it with `CHECK(!visual_runs.empty());`",
+      "parentUuid": "b554cbda_a63e392a",
+      "revId": "8278c0e25632356333690c475426cba36d50a94c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
