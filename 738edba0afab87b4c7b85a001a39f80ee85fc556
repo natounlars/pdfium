@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2328edf9_9fd2069e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T19:11:06Z",
+      "side": 1,
+      "message": "will either add baseline images for selecting\n\nor add other tests",
+      "range": {
+        "startLine": 16,
+        "startChar": 59,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "738edba0afab87b4c7b85a001a39f80ee85fc556",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
