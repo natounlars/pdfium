@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "692d53f4_e176173b",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T22:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e661f7_27a29e8c",
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b46022_3d9d1959",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-08-05T21:02:00Z",
       "side": 1,
       "message": "Probably should either be plain English, or TextContent::kEnglishAndHebrew in backticks to refer to the actual enum value.",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e21715c_7bdaa1b3",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T22:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b46022_3d9d1959",
       "range": {
         "startLine": 34,
         "startChar": 7,
@@ -75,6 +117,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf55886_c83860bc",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T22:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "712fd626_3168f7aa",
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2740da34_1662945c",
@@ -88,6 +148,24 @@
       "writtenOn": "2026-08-05T21:02:00Z",
       "side": 1,
       "message": "Make sure this path has `data.content \u003d\u003d TextContent::kHebrewAndEnglish` to preserve the previous \"not reached\" check.",
+      "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d7352e_4ed43ab9",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-05T22:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2740da34_1662945c",
       "revId": "49dfdd8f4e82295accb90aa26418882f745e605d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
