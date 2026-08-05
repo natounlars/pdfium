@@ -18,6 +18,7 @@
 #include "core/fxcrt/cfx_read_only_container_stream.h"
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/data_vector.h"
+#include "core/fxcrt/pauseindicator_iface.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
@@ -38,6 +39,23 @@ constexpr std::array<uint8_t, Size> IotaArray(uint8_t start) {
   std::iota(result.begin(), result.end(), start);
   return result;
 }
+
+class TestPauseIndicator : public PauseIndicatorIface {
+ public:
+  explicit TestPauseIndicator(int pause_after_calls)
+      : pause_after_calls_(pause_after_calls) {}
+
+  bool NeedToPauseNow() override {
+    if (pause_after_calls_ > 0) {
+      --pause_after_calls_;
+      return false;
+    }
+    return true;
+  }
+
+ private:
+  int pause_after_calls_;
+};
 
 FXCODEC_STATUS DecodeToBitmap(ProgressiveDecoder& decoder,
                               RetainPtr<CFX_DIBitmap> bitmap) {
@@ -310,6 +328,47 @@ TEST_F(ProgressiveDecoderTest, LargeBmp) {
     // Last byte is padding to a 32-bit boundary.
     EXPECT_EQ(0, scanline[kScanlineSize - 1]);
   }
+}
+
+TEST_F(ProgressiveDecoderTest, LargeBmpWithPause) {
+  static constexpr uint8_t kWidth = 37;
+  static constexpr uint8_t kHeight = 38;
+  static constexpr size_t kScanlineSize = kWidth * 3 + 1;
+  DataVector<uint8_t> input = {
+      0x42,    0x4d, 0xd6, 0x10, 0x00, 0x00, 0x00, 0x00,   0x00, 0x00, 0x36,
+      0x00,    0x00, 0x00, 0x28, 0x00, 0x00, 0x00, kWidth, 0x00, 0x00, 0x00,
+      kHeight, 0x00, 0x00, 0x00, 0x01, 0x00, 0x18, 0x00,   0x00, 0x00, 0x00,
+      0x00,    0xa0, 0x10, 0x00, 0x00, 0x13, 0x0b, 0x00,   0x00, 0x13, 0x0b,
+      0x00,    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,   0x00, 0x00};
+  input.resize(54 + kScanlineSize * kHeight);
+  std::iota(input.begin() + 54, input.end(), 0);
+
+  ProgressiveDecoder decoder;
+
+  auto source =
+      pdfium::MakeRetain<CFX_ReadOnlyDataVectorStream>(std::move(input));
+  CFX_DIBAttribute attr;
+  FXCODEC_STATUS status =
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+  ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
+
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(decoder.GetWidth(), decoder.GetHeight(),
+                             decoder.GetBitmapFormat()));
+
+  size_t frames;
+  std::tie(status, frames) = decoder.GetFrames();
+  ASSERT_EQ(FXCODEC_STATUS::kDecodeReady, status);
+
+  TestPauseIndicator pause(1);
+  status = decoder.StartDecode(bitmap, &pause);
+  ASSERT_EQ(FXCODEC_STATUS::kDecodeToBeContinued, status);
+
+  status = decoder.ContinueDecode(nullptr);
+  while (status == FXCODEC_STATUS::kDecodeToBeContinued) {
+    status = decoder.ContinueDecode(nullptr);
+  }
+  EXPECT_EQ(FXCODEC_STATUS::kDecodeFinished, status);
 }
 #endif  // PDF_ENABLE_XFA_BMP
 
