@@ -16,6 +16,23 @@
       "message": "Hey guys, added a CL to add getters for the Private subdictionary in the PieceInfo dictionary. Thanks!",
       "revId": "6310e7e6abec9561367e4bffb66eb250bc2028bc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8b6fcf_f0c45149",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T04:49:40Z",
+      "side": 1,
+      "message": "Should be capital (PieceInfo)",
+      "revId": "6310e7e6abec9561367e4bffb66eb250bc2028bc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
