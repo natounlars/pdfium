@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46239534_421b4426",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T02:24:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fffd6cc9_7457e281",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "35b30136d45191fb53c67bdbb4ff815d865a761e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e7f1757_691f40c6",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-08-06T02:23:19Z",
       "side": 1,
       "message": "Thats not how forward declarations work.",
+      "revId": "35b30136d45191fb53c67bdbb4ff815d865a761e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bc3a11_a40ccb8c",
+        "filename": "core/fpdfapi/parser/cpdf_pieceinfo.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T02:24:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7f1757_691f40c6",
       "revId": "35b30136d45191fb53c67bdbb4ff815d865a761e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
