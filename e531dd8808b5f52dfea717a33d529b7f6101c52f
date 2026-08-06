@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20e5786_742f1567",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-06T23:56:46Z",
+      "side": 1,
+      "message": "Maybe fix crbug.com/542675553 first?",
+      "revId": "e531dd8808b5f52dfea717a33d529b7f6101c52f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
