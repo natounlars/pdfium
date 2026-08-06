@@ -16,6 +16,24 @@
       "message": "Hey guys, another CL as a part of the PieceInfo set.\n\nSince we don\u0027t have the public API able to read Dictionaries yet, the API is query-style for any key (Which was one of the ideas I had for general dictionary access which we can look further into, but keeping it out of scope here).\n\nThis is because PieceInfo can have any keys as decided by the application.\n\nAfter this the goal might be to add test support and Public API for this in a follow up.\n\nLeaving this unresolved because I am not sure about whether query based API\u0027s are a good idea in PDFium as there are not many APIs designed like this it seems like. Thanks!",
       "revId": "e3a69267a71c4abc123fe75c7e2411f1ddec9428",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53d62ca_aed3f7f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T04:49:30Z",
+      "side": 1,
+      "message": "Closing this - reopen if we need to discuss the api design.",
+      "parentUuid": "471450aa_7bf36720",
+      "revId": "e3a69267a71c4abc123fe75c7e2411f1ddec9428",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
