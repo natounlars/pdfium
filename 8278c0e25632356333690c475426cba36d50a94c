@@ -34,6 +34,24 @@
       "parentUuid": "b554cbda_a63e392a",
       "revId": "8278c0e25632356333690c475426cba36d50a94c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d869b1a_4874e929",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-06T01:52:28Z",
+      "side": 1,
+      "message": "If you think the CHECK() will hold, then you should add it and delete this code since the CHECK() implies it is not reachable.\n\nI uploaded https://pdfium-review.googlesource.com/154270 which shows `line_array_` may not be empty, so loop that iterates through it is not skipped. However, the `line_start` check from this CL does cause the loop to continue early.",
+      "parentUuid": "ad28b532_b8c33f06",
+      "revId": "8278c0e25632356333690c475426cba36d50a94c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
