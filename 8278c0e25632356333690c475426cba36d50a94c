@@ -52,6 +52,24 @@
       "parentUuid": "ad28b532_b8c33f06",
       "revId": "8278c0e25632356333690c475426cba36d50a94c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbe7ead_660e58a9",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-06T18:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d869b1a_4874e929",
+      "revId": "8278c0e25632356333690c475426cba36d50a94c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
