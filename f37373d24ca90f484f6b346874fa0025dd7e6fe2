@@ -16,6 +16,120 @@
       "message": "Merge conflict",
       "revId": "f37373d24ca90f484f6b346874fa0025dd7e6fe2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fb4fb9_efb2a5a2",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T12:44:03Z",
+      "side": 1,
+      "message": "can remove maybe",
+      "revId": "f37373d24ca90f484f6b346874fa0025dd7e6fe2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0326aa4_d3f83ad3",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T12:44:03Z",
+      "side": 1,
+      "message": "Unneeded now.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 5
+      },
+      "revId": "f37373d24ca90f484f6b346874fa0025dd7e6fe2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866a1b76_42a90110",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T12:44:03Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "f37373d24ca90f484f6b346874fa0025dd7e6fe2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af831462_92e0c117",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T12:44:03Z",
+      "side": 1,
+      "message": "3. It already is DCHECKED() above.",
+      "revId": "f37373d24ca90f484f6b346874fa0025dd7e6fe2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159f5831_a8c75d71",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T12:44:03Z",
+      "side": 1,
+      "message": "Remove and then just use -\u003eGetElementAt()",
+      "range": {
+        "startLine": 787,
+        "startChar": 3,
+        "endLine": 789,
+        "endChar": 76
+      },
+      "revId": "f37373d24ca90f484f6b346874fa0025dd7e6fe2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec8b42c_c695e38c",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T12:44:03Z",
+      "side": 1,
+      "message": "Order of operations and also add 127 to prevent rounding errors.",
+      "revId": "f37373d24ca90f484f6b346874fa0025dd7e6fe2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

@@ -128,6 +128,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8ac6dd7b_3e3a29d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T12:44:03Z",
+      "side": 1,
+      "message": "Took some time to think about this, and it seems the function name \"ConvertArgbJpxBitmapToRgb\" suggests the input here is in ARGB. I.e. the matte array would always have 3 elements and wouldn\u0027t need to be preconverted beforehand. Hence, color_space_ may not be needed here.\n\nFurther components_ is DCHECKED() to 3 earlier in the function.\n\nDo let me know if I didn\u0027t interpret the function name correctly.",
+      "parentUuid": "cea68c9c_a2087888",
+      "revId": "af1ee7bc2700a67144d3542eddcfa632827ec98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59db6ad5_c3c60739",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 19
