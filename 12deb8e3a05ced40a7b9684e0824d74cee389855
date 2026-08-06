@@ -16,6 +16,24 @@
       "message": "Oops BGR like the previous one.",
       "revId": "12deb8e3a05ced40a7b9684e0824d74cee389855",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e63b46_7fcd2a55",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-06T13:17:35Z",
+      "side": 1,
+      "message": "Seems like it should be BGR not RGB here. Would probably want to (js for my understanding) see why the old version used RGB not BGR but should be matching acrobat now, without the color_space_ thing.",
+      "parentUuid": "6dd60832_b3dbcdfb",
+      "revId": "12deb8e3a05ced40a7b9684e0824d74cee389855",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
