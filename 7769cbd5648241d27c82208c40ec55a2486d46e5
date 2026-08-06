@@ -68,6 +68,24 @@
       "parentUuid": "0e00a16f_87379caa",
       "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6af7190_0c0c782a",
+        "filename": "core/fpdfdoc/cpvt_variabletext.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-06T22:30:20Z",
+      "side": 1,
+      "message": "I\u0027m ok either way.",
+      "parentUuid": "c91c0e09_59082f4b",
+      "revId": "7769cbd5648241d27c82208c40ec55a2486d46e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
