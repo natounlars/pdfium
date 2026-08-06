@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2035b9aa_d9edcc70",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-06T17:48:52Z",
+      "side": 1,
+      "message": "I think this could still stay as a CHECK, since if the invariant failed, it means PDFium did something horribly wrong, and not the user/PDF.",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 29
+      },
+      "revId": "438bf6beabcfc812fb41c1c3fc1e153af0d22f20",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c674a613_081604e5",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-06T17:48:52Z",
+      "side": 1,
+      "message": "Maybe move this to below FPDFPath_BezierTo(). Same in fpdfsdk/fpdf_editpath.cpp.",
+      "revId": "438bf6beabcfc812fb41c1c3fc1e153af0d22f20",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
