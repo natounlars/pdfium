@@ -655,13 +655,15 @@ void CPWL_EditImpl::DrawEdit(CFX_RenderDevice* pDevice,
         pIterator->GetLine(line);
         if (pFillerNotify->IsSelectionImplemented()) {
           CFX_FloatRect rc(word.location().x, line.ptLine.y + line.fLineDescent,
-                           word.CaretX(), line.ptLine.y + line.fLineAscent);
+                           word.location().x + word.width(),
+                           line.ptLine.y + line.fLineAscent);
           rc.Intersect(rcClip);
           pFillerNotify->OutputSelectedRect(pSystemData, rc);
         } else {
           CFX_Path pathSelBK;
           pathSelBK.AppendRect(word.location().x,
-                               line.ptLine.y + line.fLineDescent, word.CaretX(),
+                               line.ptLine.y + line.fLineDescent,
+                               word.location().x + word.width(),
                                line.ptLine.y + line.fLineAscent);
 
           pDevice->DrawPath(pathSelBK, &mtUser2Device, nullptr, crSelBK, 0,
@@ -1355,9 +1357,10 @@ void CPWL_EditImpl::RefreshWordRange(const CPVT_WordRange& wr) {
     pIterator->GetLine(lineinfo);
     if (place.LineCmp(wrTemp.BeginPos) == 0 ||
         place.LineCmp(wrTemp.EndPos) == 0) {
-      CFX_FloatRect rcWord(
-          wordinfo.location().x, lineinfo.ptLine.y + lineinfo.fLineDescent,
-          wordinfo.CaretX(), lineinfo.ptLine.y + lineinfo.fLineAscent);
+      CFX_FloatRect rcWord(wordinfo.location().x,
+                           lineinfo.ptLine.y + lineinfo.fLineDescent,
+                           wordinfo.location().x + wordinfo.width(),
+                           lineinfo.ptLine.y + lineinfo.fLineAscent);
 
       if (notify_) {
         if (!notify_flag_) {
