@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2c2415_b7e892f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-07T19:24:06Z",
+      "side": 1,
+      "message": "Curious.  I\u0027d have expected some pixel diffs.  No matter.",
+      "revId": "19d1a60446453e049b2333274ba56f7df9bd15d0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
