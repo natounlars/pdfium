@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003ad678_3b057052",
+        "filename": "core/fxcodec/png/libpng_png_context.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "Just use `kPngGamma` everywhere directly.",
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc000d7_55bae9b9",
+        "filename": "core/fxcodec/png/libpng_png_context.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "Instead of doing this on every return path, just `break` and do it once.",
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ddab47_cac68b7d",
+        "filename": "core/fxcodec/png/libpng_png_context.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "nit: Newline above to separate from overrides.",
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed967b82_6d1b25b8",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "Still need to be updated.",
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a385140d_86c0be89",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "I thought PNG was going to use only AskScanlineBuf() and AskImageBuf(), and PrepareScanlineResampling() was for the other codecs.",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de5d8f7_15b59261",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "Same as libpng.",
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61c8e06_49c97d95",
+        "filename": "core/fxcodec/png/skia_png_context.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "Same newline here.",
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2670c485_a435e53e",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:28:07Z",
+      "side": 1,
+      "message": "Will this cause any weird behaviors for the other codecs?",
+      "revId": "0d33678548dfa5c8bb5195e37248761279bf9a5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
