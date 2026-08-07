@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89de85e8_8712347c",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-07T22:42:25Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e06c938d_f6ae057a",
+      "revId": "68fccd35447c802525fff0c45023bda85694f3aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2078a57b_bf61813b",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-07T21:44:37Z",
       "side": 0,
       "message": "What\u0027s the replacement for this code?",
+      "revId": "68fccd35447c802525fff0c45023bda85694f3aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff28011_5baa973d",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-07T22:42:25Z",
+      "side": 0,
+      "message": "The replacement code is cfx_dibitmap.cpp, which handles background filling across   \n  all supported formats and eliminates the old custom pixel-by-pixel loop.",
+      "parentUuid": "2078a57b_bf61813b",
       "revId": "68fccd35447c802525fff0c45023bda85694f3aa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
