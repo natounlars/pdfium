@@ -99,7 +99,7 @@ source_set("fxcodec") {
       "progressive_decoder.h",
       "progressive_decoder_context.cpp",
       "progressive_decoder_context.h",
-      "progressive_decoder_delegate.h",
+      "progressive_decoder_context_delegate.h",
     ]
     if (pdf_enable_xfa_bmp) {
       if (pdf_enable_rust_bmp) {

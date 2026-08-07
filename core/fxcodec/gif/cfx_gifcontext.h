@@ -26,11 +26,11 @@ class CFX_DIBitmap;
 
 namespace fxcodec {
 
-class ProgressiveDecoderDelegate;
+class ProgressiveDecoderContextDelegate;
 
 class CFX_GifContext : public ProgressiveDecoderContext {
  public:
-  explicit CFX_GifContext(ProgressiveDecoderDelegate* delegate);
+  explicit CFX_GifContext(ProgressiveDecoderContextDelegate* delegate);
   ~CFX_GifContext() override;
 
   void ReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf);
@@ -57,7 +57,7 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
   size_t GetFrameNum() const { return images_.size(); }
 
-  UnownedPtr<ProgressiveDecoderDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderContextDelegate> const delegate_;
   RetainPtr<CFX_DIBitmap> bitmap_;
   std::vector<CFX_GifPalette> global_palette_;
   uint8_t global_palette_exp_ = 0;
