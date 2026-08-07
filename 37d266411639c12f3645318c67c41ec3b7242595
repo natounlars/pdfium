@@ -16,6 +16,29 @@
       "message": "Bots ran in previous patchset, added suppression to ignore gdi",
       "revId": "37d266411639c12f3645318c67c41ec3b7242595",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c07ec7_9eb13757",
+        "filename": "testing/SUPPRESSIONS",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T17:41:49Z",
+      "side": 1,
+      "message": "Just consistently use a \u0027*\u0027 here like the surrounding entries.",
+      "range": {
+        "startLine": 552,
+        "startChar": 31,
+        "endLine": 552,
+        "endChar": 34
+      },
+      "revId": "37d266411639c12f3645318c67c41ec3b7242595",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
