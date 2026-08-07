@@ -51,6 +51,24 @@
       "parentUuid": "00378747_f7650fec",
       "revId": "32741b7113841eb6cc8dc41238e312d7771adc22",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9174dc7_0c2a8640",
+        "filename": "fpdfsdk/pwl/cpwl_edit_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T18:19:16Z",
+      "side": 1,
+      "message": "Can the refactoring be its own CL?",
+      "parentUuid": "73256848_e83380cf",
+      "revId": "32741b7113841eb6cc8dc41238e312d7771adc22",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
