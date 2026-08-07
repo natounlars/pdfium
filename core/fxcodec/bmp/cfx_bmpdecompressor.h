@@ -13,6 +13,7 @@
 
 #include "core/fxcodec/bmp/fx_bmp.h"
 #include "core/fxcodec/progressive_decoder_context.h"
+#include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
@@ -39,7 +40,6 @@ class CFX_BmpDecompressor {
   uint32_t width() const { return width_; }
   uint32_t height() const { return height_; }
   int32_t components() const { return components_; }
-  bool img_tb_flag() const { return img_tb_flag_; }
   int32_t dpi_x() const { return dpi_x_; }
   int32_t dpi_y() const { return dpi_y_; }
 
@@ -54,6 +54,7 @@ class CFX_BmpDecompressor {
 
   enum class PalType : bool { kNew, kOld };
 
+  ProgressiveDecoderContextDelegate::Format GetCodecFormat() const;
   ProgressiveDecoderContext::Status ReadBmpHeader();
   ProgressiveDecoderContext::Status ReadBmpHeaderIfh();
   ProgressiveDecoderContext::Status ReadBmpHeaderDimensions();
