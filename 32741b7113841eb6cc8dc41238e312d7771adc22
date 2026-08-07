@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f53b709_88da1a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-07T17:22:43Z",
+      "side": 1,
+      "message": "Bots ran in previous patchset, added suppression to ignore gdi",
+      "revId": "32741b7113841eb6cc8dc41238e312d7771adc22",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
