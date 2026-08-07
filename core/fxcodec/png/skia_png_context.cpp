@@ -6,12 +6,14 @@
 
 #include <utility>
 
+#include "build/build_config.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkColorSpace.h"
 #include "third_party/skia/include/core/SkColorType.h"
@@ -39,7 +41,7 @@ sk_sp<SkColorSpace> GetTargetColorSpace(double gamma) {
 
 }  // namespace
 
-SkiaPngContext::SkiaPngContext(PngDecoderDelegate* delegate)
+SkiaPngContext::SkiaPngContext(ProgressiveDecoderContextDelegate* delegate)
     : delegate_(delegate) {}
 
 SkiaPngContext::~SkiaPngContext() = default;
@@ -68,8 +70,14 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
       switch (result) {
         case SkCodec::kSuccess: {
           SkImageInfo info = decoder_->getInfo();
-          if (!delegate_->PngReadHeader(info.width(), info.height(),
-                                        &target_gamma_)) {
+#if BUILDFLAG(IS_APPLE)
+          target_gamma_ = 1.7;
+#else
+          target_gamma_ = 2.2;
+#endif  // BUILDFLAG(IS_APPLE)
+          if (!delegate_->PrepareScanlineResampling(
+                  info.width(), info.height(),
+                  ProgressiveDecoderContextDelegate::Format::kArgb)) {
             decoder_.reset();
             state_ = State::kError;
             return false;
@@ -104,7 +112,7 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
             .makeColorSpace(GetTargetColorSpace(target_gamma_))
             .makeColorType(kBGRA_8888_SkColorType);
 
-    pdfium::span<uint8_t> dst_buffer = delegate_->PngAskImageBuf();
+    pdfium::span<uint8_t> dst_buffer = delegate_->AskImageBuf();
     FX_SAFE_SIZE_T row_bytes = dst_buffer.size();
     row_bytes /= dst_info.height();
 
@@ -128,7 +136,6 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
   switch (result) {
     case SkCodec::kSuccess:
       decoder_.reset();
-      delegate_->PngFinishedDecoding();
       state_ = State::kFinishedDecoding;
       return true;  // finished decoding
     case SkCodec::kIncompleteInput:
@@ -138,6 +145,39 @@ bool SkiaPngContext::ContinueDecode(RetainPtr<CFX_CodecMemory> codec_memory) {
       state_ = State::kError;
       return false;  // fatal error
   }
+}
+
+void SkiaPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
+  codec_memory_ = std::move(codec_memory);
+}
+
+FXCODEC_STATUS SkiaPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  bitmap_ = std::move(bitmap);
+  CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;
+  if (!delegate_->ReadMoreData(&status, 0)) {
+    return status;
+  }
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS SkiaPngContext::ContinueDecode() {
+  while (state_ != State::kFinishedDecoding) {
+    if (!ContinueDecode(codec_memory_)) {
+      bitmap_ = nullptr;
+      return FXCODEC_STATUS::kError;
+    }
+    if (state_ == State::kFinishedDecoding) {
+      break;
+    }
+    FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;
+    if (!delegate_->ReadMoreData(&status)) {
+      bitmap_ = nullptr;
+      return status;
+    }
+  }
+  bitmap_ = nullptr;
+  return FXCODEC_STATUS::kDecodeFinished;
 }
 
 }  // namespace fxcodec
