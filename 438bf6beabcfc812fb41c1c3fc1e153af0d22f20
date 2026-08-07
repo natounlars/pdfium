@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3913fdd_fad2a5f0",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-07T13:02:53Z",
+      "side": 1,
+      "message": "Done. Kept invalid caller input as a normal failure and changed the internal Bezier point index invariants to CHECKs.",
+      "parentUuid": "2035b9aa_d9edcc70",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 29
+      },
+      "revId": "438bf6beabcfc812fb41c1c3fc1e153af0d22f20",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c674a613_081604e5",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-08-06T17:48:52Z",
       "side": 1,
       "message": "Maybe move this to below FPDFPath_BezierTo(). Same in fpdfsdk/fpdf_editpath.cpp.",
+      "revId": "438bf6beabcfc812fb41c1c3fc1e153af0d22f20",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5135e1a7_4c4db0a8",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-07T13:02:53Z",
+      "side": 1,
+      "message": "Done. Moved the declaration and implementation directly below FPDFPath_BezierTo().",
+      "parentUuid": "c674a613_081604e5",
       "revId": "438bf6beabcfc812fb41c1c3fc1e153af0d22f20",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
