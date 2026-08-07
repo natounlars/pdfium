@@ -12,6 +12,7 @@
 
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/progressive_decoder_context.h"
+#include "core/fxcodec/progressive_decoder_delegate.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -22,11 +23,10 @@ class SkCodec;
 namespace fxcodec {
 
 class CFX_DIBAttribute;
-class ProgressiveDecoderContextDelegate;
 
 class SkiaBmpContext final : public ProgressiveDecoderContext {
  public:
-  explicit SkiaBmpContext(ProgressiveDecoderContextDelegate* delegate);
+  explicit SkiaBmpContext(ProgressiveDecoderDelegate* delegate);
   ~SkiaBmpContext() override;
 
   void SetCodecMemory(RetainPtr<CFX_CodecMemory> codec_memory);
@@ -51,7 +51,7 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
                             pdfium::span<uint8_t> row_buffer,
                             int width);
 
-  UnownedPtr<ProgressiveDecoderContextDelegate> const delegate_;
+  UnownedPtr<ProgressiveDecoderDelegate> const delegate_;
   std::unique_ptr<SkCodec> decoder_;
   RetainPtr<CFX_CodecMemory> codec_memory_;
   std::vector<uint8_t> decoded_image_buf_;

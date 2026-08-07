@@ -15,7 +15,7 @@
 
 namespace fxcodec {
 
-CFX_BmpContext::CFX_BmpContext(ProgressiveDecoderContextDelegate* pDelegate)
+CFX_BmpContext::CFX_BmpContext(ProgressiveDecoderDelegate* pDelegate)
     : bmp_(this), delegate_(pDelegate) {}
 
 CFX_BmpContext::~CFX_BmpContext() = default;

@@ -2,8 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef CORE_FXCODEC_PROGRESSIVE_DECODER_CONTEXT_DELEGATE_H_
-#define CORE_FXCODEC_PROGRESSIVE_DECODER_CONTEXT_DELEGATE_H_
+// Original code copyright 2014 Foxit Software Inc. http://www.foxitsoftware.com
+
+#ifndef CORE_FXCODEC_PROGRESSIVE_DECODER_DELEGATE_H_
+#define CORE_FXCODEC_PROGRESSIVE_DECODER_DELEGATE_H_
 
 #include <stdint.h>
 
@@ -12,10 +14,9 @@
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/fx_dib.h"
-
 namespace fxcodec {
 
-class ProgressiveDecoderContextDelegate {
+class ProgressiveDecoderDelegate {
  public:
   // Do not use `FXDIB_Format` here since these decoders can return pixel
   // formats not supported by it.
@@ -29,12 +30,12 @@ class ProgressiveDecoderContextDelegate {
     kCmyk = 0x120,
   };
 
-  virtual ~ProgressiveDecoderContextDelegate() = default;
+  virtual ~ProgressiveDecoderDelegate() = default;
 
   // I/O: Refills input buffer from the file stream when decoder runs out of
   // data. If rcd_pos has a value, sets offset_ to rcd_pos before refilling.
-  virtual bool ReadMoreData(std::optional<uint32_t> rcd_pos,
-                            FXCODEC_STATUS* err_status) = 0;
+  virtual bool ReadMoreData(FXCODEC_STATUS* err_status,
+                            std::optional<uint32_t> rcd_pos = std::nullopt) = 0;
 
   // Returns the current reading offset in the underlying input stream.
   virtual uint32_t GetCurrentInputPosition() const = 0;
@@ -66,7 +67,8 @@ class ProgressiveDecoderContextDelegate {
 
   // 2. Scaling: Resamples a single decoded scanline into the device bitmap.
   virtual void ResampleScanline(int line,
-                                pdfium::span<const uint8_t> src_span) = 0;
+                                pdfium::span<const uint8_t> src_span,
+                                Format src_format) = 0;
 
   // 3. Direct Output: Returns a writable span for a scanline in the device
   // bitmap.
@@ -78,4 +80,4 @@ class ProgressiveDecoderContextDelegate {
 
 }  // namespace fxcodec
 
-#endif  // CORE_FXCODEC_PROGRESSIVE_DECODER_CONTEXT_DELEGATE_H_
+#endif  // CORE_FXCODEC_PROGRESSIVE_DECODER_DELEGATE_H_
