@@ -16,6 +16,23 @@
       "message": "Bots ran in previous patchset, added suppression to ignore gdi",
       "revId": "32741b7113841eb6cc8dc41238e312d7771adc22",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00378747_f7650fec",
+        "filename": "fpdfsdk/pwl/cpwl_edit_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T17:58:06Z",
+      "side": 1,
+      "message": "How about first refactor to add a helper that creates the rect from CPVT_Word+CPVT_Line? Then the fix will only need to applied in one place.",
+      "revId": "32741b7113841eb6cc8dc41238e312d7771adc22",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
