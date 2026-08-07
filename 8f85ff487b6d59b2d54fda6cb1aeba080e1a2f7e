@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272090a2_5b327426",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:05:16Z",
+      "side": 1,
+      "message": "CHECK()",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "8f85ff487b6d59b2d54fda6cb1aeba080e1a2f7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3602804_ba9c3f0b",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:05:16Z",
+      "side": 1,
+      "message": "Hard to tell what pre-existing code this maps to.",
+      "revId": "8f85ff487b6d59b2d54fda6cb1aeba080e1a2f7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b21c8e0_a0507a1c",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T22:05:16Z",
+      "side": 1,
+      "message": "Can store `bool is_rgb` instead.",
+      "revId": "8f85ff487b6d59b2d54fda6cb1aeba080e1a2f7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
