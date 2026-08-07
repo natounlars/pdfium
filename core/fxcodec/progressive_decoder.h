@@ -15,7 +15,7 @@
 
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
-#include "core/fxcodec/progressive_decoder_delegate.h"
+#include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
@@ -40,9 +40,9 @@ class ProgressiveDecoder final :
 #ifdef PDF_ENABLE_XFA_PNG
     public PngDecoderDelegate,
 #endif  // PDF_ENABLE_XFA_PNG
-    public ProgressiveDecoderDelegate {
+    public ProgressiveDecoderContextDelegate {
  public:
-  using Format = ProgressiveDecoderDelegate::Format;
+  using Format = ProgressiveDecoderContextDelegate::Format;
 
   ProgressiveDecoder();
   ~ProgressiveDecoder() override;
@@ -70,9 +70,9 @@ class ProgressiveDecoder final :
   void PngFinishedDecoding() override;
 #endif  // PDF_ENABLE_XFA_PNG
 
-  // ProgressiveDecoderDelegate:
-  bool ReadMoreData(FXCODEC_STATUS* err_status,
-                    std::optional<uint32_t> rcd_pos) override;
+  // ProgressiveDecoderContextDelegate:
+  bool ReadMoreData(std::optional<uint32_t> rcd_pos,
+                    FXCODEC_STATUS* err_status) override;
   uint32_t GetCurrentInputPosition() const override;
   bool PrepareScanlineResampling(int src_width,
                                  int src_height,
@@ -80,8 +80,7 @@ class ProgressiveDecoder final :
                                  pdfium::span<const FX_ARGB> palette,
                                  std::optional<FX_ARGB> fill_argb) override;
   void ResampleScanline(int line,
-                        pdfium::span<const uint8_t> src_span,
-                        Format src_format) override;
+                        pdfium::span<const uint8_t> src_span) override;
   pdfium::span<uint8_t> AskScanlineBuf(int line) override;
   pdfium::span<uint8_t> AskImageBuf() override;
 
@@ -146,7 +145,8 @@ class ProgressiveDecoder final :
   //
   // Reads start at `offset_` inside the file.  The `offset_` will be update as
   // needed.
-  bool ReadMoreData(size_t unconsumed_bytes, FXCODEC_STATUS* err_status);
+  bool ReadMoreDataInternal(size_t unconsumed_bytes,
+                            FXCODEC_STATUS* err_status);
 
   void SetTransMethod();
 
@@ -183,8 +183,8 @@ class ProgressiveDecoder final :
   int src_components_count_ = 0;    // e.g. 4 for RGBA, or 3 for RGB
   int src_bits_per_component_ = 0;  // how many bits per channel
   TransformMethod trans_method_;
-  int src_row_ = 0;
   Format src_format_ = Format::kInvalid;
+
   size_t frame_number_ = 0;
   size_t frame_cur_ = 0;
 };

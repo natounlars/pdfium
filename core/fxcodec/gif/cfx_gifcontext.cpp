@@ -16,7 +16,7 @@
 #include <utility>
 
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/progressive_decoder_delegate.h"
+#include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
@@ -48,7 +48,7 @@ std::optional<GifSignature> GifSignatureFromByte(uint8_t signature) {
 
 }  // namespace
 
-CFX_GifContext::CFX_GifContext(ProgressiveDecoderDelegate* delegate)
+CFX_GifContext::CFX_GifContext(ProgressiveDecoderContextDelegate* delegate)
     : delegate_(delegate) {}
 
 CFX_GifContext::~CFX_GifContext() = default;
@@ -66,6 +66,10 @@ ProgressiveDecoderContext::Status CFX_GifContext::ReadHeader(int* width,
 
 void CFX_GifContext::ReadScanline(int32_t row_num,
                                   pdfium::span<uint8_t> row_buf) {
+  int32_t line = row_num + img_top_;
+  if (line < 0 || line >= height_) {
+    return;
+  }
   const size_t img_width = static_cast<size_t>(img_width_);
   const pdfium::span<uint8_t> row_span = row_buf.first(img_width);
   if (!bitmap_->IsAlphaFormat()) {
@@ -83,12 +87,7 @@ void CFX_GifContext::ReadScanline(int32_t row_num,
   fxcrt::Copy(
       row_span,
       pdfium::span(scanline_buf_).subspan(static_cast<size_t>(img_left_)));
-  int32_t line = row_num + img_top_;
-  if (line < 0 || line >= height_) {
-    return;
-  }
-  delegate_->ResampleScanline(line, scanline_buf_,
-                              ProgressiveDecoderDelegate::Format::k8bppRgb);
+  delegate_->ResampleScanline(line, scanline_buf_);
 }
 
 bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
@@ -126,12 +125,12 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
     return false;
   }
   if (!delegate_->PrepareScanlineResampling(
-          width_, height_, ProgressiveDecoderDelegate::Format::k8bppRgb,
+          width_, height_, ProgressiveDecoderContextDelegate::Format::k8bppRgb,
           argb_pal, argb_pal[pal_index])) {
     return false;
   }
   FXCODEC_STATUS dummy_status = FXCODEC_STATUS::kError;
-  return delegate_->ReadMoreData(&dummy_status, cur_pos);
+  return delegate_->ReadMoreData(cur_pos, &dummy_status);
 }
 
 FXCODEC_STATUS CFX_GifContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
@@ -143,7 +142,7 @@ FXCODEC_STATUS CFX_GifContext::ContinueDecode() {
   ProgressiveDecoderContext::Status read_res = DecodeImage(0);
   while (read_res == ProgressiveDecoderContext::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
-    if (!delegate_->ReadMoreData(&error_status)) {
+    if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
       bitmap_ = nullptr;
       return error_status;
     }

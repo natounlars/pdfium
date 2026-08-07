@@ -11,12 +11,13 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
 #include "core/fxcodec/fx_codec.h"
+#include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxge/calculate_pitch.h"
-#include "third_party/skia/experimental/rust_bmp/decoder/SkBmpRustDecoder.h"
+#include "third_party/skia/include/codec/SkBmpRustDecoder.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkAlphaType.h"
 #include "third_party/skia/include/core/SkColorType.h"
@@ -51,7 +52,7 @@ void ClampBmpHeaderOffset(pdfium::span<uint8_t, kMinHeaderBytes> header,
 
 }  // namespace
 
-SkiaBmpContext::SkiaBmpContext(ProgressiveDecoderDelegate* delegate)
+SkiaBmpContext::SkiaBmpContext(ProgressiveDecoderContextDelegate* delegate)
     : delegate_(delegate) {}
 
 SkiaBmpContext::~SkiaBmpContext() = default;
@@ -220,8 +221,7 @@ ProgressiveDecoderContext::Status SkiaBmpContext::DecodeImage(
       auto src_row = pdfium::span(decoded_image_buf_)
                          .subspan(src_row_start, src_row_bytes);
       if (components_ == 4) {
-        delegate_->ResampleScanline(r, src_row,
-                                    ProgressiveDecoderDelegate::Format::kRgb32);
+        delegate_->ResampleScanline(r, src_row);
       } else {
         Forward3ComponentRow(r, src_row, row_buffer, width);
       }
@@ -353,8 +353,7 @@ void SkiaBmpContext::Forward3ComponentRow(int dest_row,
     row_buffer[x * 3 + 1] = src_row[x * 4 + 1];
     row_buffer[x * 3 + 2] = src_row[x * 4 + 2];
   }
-  delegate_->ResampleScanline(dest_row, row_buffer,
-                              ProgressiveDecoderDelegate::Format::kRgb);
+  delegate_->ResampleScanline(dest_row, row_buffer);
 }
 
 }  // namespace fxcodec

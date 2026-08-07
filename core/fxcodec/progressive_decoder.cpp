@@ -83,7 +83,7 @@ std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
       return std::make_unique<CFX_GifContext>(delegate);
 #endif  // PDF_ENABLE_XFA_GIF
     case FXCODEC_IMAGE_JPG: {
-      auto context = std::make_unique<LibjpegJpegContext>();
+      auto context = std::make_unique<LibjpegJpegContext>(delegate);
       if (!context->create_ok_) {
         return nullptr;
       }
@@ -115,21 +115,6 @@ const double kPngGamma = 1.7;
 const double kPngGamma = 2.2;
 #endif  // BUILDFLAG(IS_APPLE)
 #endif  // PDF_ENABLE_XFA_PNG
-
-void RGB2BGR(uint8_t* buffer, int width = 1) {
-  if (buffer && width > 0) {
-    uint8_t temp;
-    int i = 0;
-    int j = 0;
-    UNSAFE_TODO({
-      for (; i < width; i++, j += 3) {
-        temp = buffer[j];
-        buffer[j] = buffer[j + 2];
-        buffer[j + 2] = temp;
-      }
-    });
-  }
-}
 
 }  // namespace
 
@@ -178,14 +163,14 @@ void ProgressiveDecoder::PngFinishedDecoding() {
 }
 #endif  // PDF_ENABLE_XFA_PNG
 
-bool ProgressiveDecoder::ReadMoreData(FXCODEC_STATUS* err_status,
-                                      std::optional<uint32_t> rcd_pos) {
+bool ProgressiveDecoder::ReadMoreData(std::optional<uint32_t> rcd_pos,
+                                      FXCODEC_STATUS* err_status) {
   if (rcd_pos.has_value()) {
     offset_ = rcd_pos.value();
     codec_memory_->Seek(codec_memory_->GetSize());
   }
   size_t unconsumed_bytes = codec_memory_->GetUnconsumedSpan().size();
-  if (!ReadMoreData(unconsumed_bytes, err_status)) {
+  if (!ReadMoreDataInternal(unconsumed_bytes, err_status)) {
     return false;
   }
   if (context_) {
@@ -212,6 +197,8 @@ bool ProgressiveDecoder::PrepareScanlineResampling(
   src_width_ = src_width;
   src_height_ = src_height;
   src_format_ = src_format;
+  // For formats other than kArgb, these values are already reliably set
+  // during the header reading phase.
   if (src_format_ == Format::kArgb) {
     src_bits_per_component_ = 8;
     src_components_count_ = 4;
@@ -233,16 +220,16 @@ bool ProgressiveDecoder::PrepareScanlineResampling(
   return true;
 }
 
-void ProgressiveDecoder::ResampleScanline(int line,
-                                          pdfium::span<const uint8_t> src_span,
-                                          Format src_format) {
-  DCHECK(device_bitmap_);
-  int scanline_size = GetScanlineSize();
-  fxcrt::Copy(src_span.first(static_cast<size_t>(scanline_size)), decode_buf_);
-  if (line >= src_height_) {
+void ProgressiveDecoder::ResampleScanline(
+    int line,
+    pdfium::span<const uint8_t> src_span) {
+  CHECK(device_bitmap_);
+  if (line < 0 || line >= src_height_) {
     return;
   }
-  ResampleScanline(device_bitmap_, line, decode_buf_, src_format);
+  int scanline_size = GetScanlineSize();
+  fxcrt::Copy(src_span.first(static_cast<size_t>(scanline_size)), decode_buf_);
+  ResampleScanline(device_bitmap_, line, decode_buf_, src_format_);
 }
 
 pdfium::span<uint8_t> ProgressiveDecoder::AskScanlineBuf(int line) {
@@ -348,7 +335,7 @@ bool ProgressiveDecoder::BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
   if (!avail_input.IsValid()) {
     return false;
   }
-  if (!ReadMoreData(avail_input.ValueOrDie(), err_status)) {
+  if (!ReadMoreDataInternal(avail_input.ValueOrDie(), err_status)) {
     return false;
   }
   bmp_context->Input(codec_memory_);
@@ -398,7 +385,7 @@ bool ProgressiveDecoder::GifReadMoreData(FXCODEC_STATUS* err_status) {
   if (!avail_input.IsValid()) {
     return false;
   }
-  if (!ReadMoreData(avail_input.ValueOrDie(), err_status)) {
+  if (!ReadMoreDataInternal(avail_input.ValueOrDie(), err_status)) {
     return false;
   }
 
@@ -461,7 +448,7 @@ bool ProgressiveDecoder::JpegReadMoreData(FXCODEC_STATUS* err_status) {
   if (!avail_input.IsValid()) {
     return false;
   }
-  if (!ReadMoreData(avail_input.ValueOrDie(), err_status)) {
+  if (!ReadMoreDataInternal(avail_input.ValueOrDie(), err_status)) {
     return false;
   }
   context_->Input(codec_memory_);
@@ -505,75 +492,32 @@ bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
 
 FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
   auto* ctx = static_cast<LibjpegJpegContext*>(context_.get());
-  while (!ctx->StartScanline()) {
-    // Maybe it needs more data.
-    FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
-    if (!JpegReadMoreData(&error_status)) {
-      device_bitmap_ = nullptr;
-      file_ = nullptr;
-      status_ = error_status;
-      return status_;
-    }
+  status_ = ctx->StartDecode();
+  if (status_ == FXCODEC_STATUS::kError) {
+    device_bitmap_ = nullptr;
+    file_ = nullptr;
+    context_.reset();
   }
-  decode_buf_.resize(GetScanlineSize());
-  FXDIB_ResampleOptions options;
-  options.bInterpolateBilinear = true;
-  weight_horz_.CalculateWeights(src_width_, 0, src_width_, src_width_, 0,
-                                src_width_, options);
-  switch (src_components_count_) {
-    case 1:
-      src_format_ = Format::k8bppGray;
-      break;
-    case 3:
-      src_format_ = Format::kRgb;
-      break;
-    case 4:
-      src_format_ = Format::kCmyk;
-      break;
-  }
-  SetTransMethod();
-  status_ = FXCODEC_STATUS::kDecodeToBeContinued;
   return status_;
 }
 
 FXCODEC_STATUS ProgressiveDecoder::JpegContinueDecode() {
   auto* ctx = static_cast<LibjpegJpegContext*>(context_.get());
-  while (true) {
-    int err_code = ctx->ReadScanline(decode_buf_.data());
-    if (err_code == LibjpegJpegContext::kFatal) {
-      context_.reset();
-      status_ = FXCODEC_STATUS::kError;
-      return FXCODEC_STATUS::kError;
-    }
-    if (err_code != LibjpegJpegContext::kOk) {
-      // Maybe it needs more data.
-      FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
-      if (JpegReadMoreData(&error_status)) {
-        continue;
-      }
-      device_bitmap_ = nullptr;
-      file_ = nullptr;
-      status_ = error_status;
-      return status_;
-    }
-    if (src_format_ == Format::kRgb) {
-      RGB2BGR(UNSAFE_TODO(decode_buf_.data()), src_width_);
-    }
-    if (src_row_ >= src_height_) {
-      device_bitmap_ = nullptr;
-      file_ = nullptr;
-      status_ = FXCODEC_STATUS::kDecodeFinished;
-      return status_;
-    }
-    Resample(device_bitmap_, src_row_, decode_buf_.data(), src_format_);
-    src_row_++;
+  status_ = ctx->ContinueDecode();
+  if (status_ == FXCODEC_STATUS::kError) {
+    context_.reset();
   }
+  if (status_ != FXCODEC_STATUS::kDecodeToBeContinued) {
+    device_bitmap_ = nullptr;
+    file_ = nullptr;
+  }
+  return status_;
 }
 
 #ifdef PDF_ENABLE_XFA_PNG
 bool ProgressiveDecoder::PngReadMoreData() {
   size_t unconsumed_bytes = codec_memory_->GetUnconsumedSpan().size();
-  if (!ReadMoreData(unconsumed_bytes, &status_)) {
+  if (!ReadMoreDataInternal(unconsumed_bytes, &status_)) {
     return false;
   }
 
@@ -734,8 +678,8 @@ bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
   return false;
 }
 
-bool ProgressiveDecoder::ReadMoreData(size_t unconsumed_bytes,
-                                      FXCODEC_STATUS* err_status) {
+bool ProgressiveDecoder::ReadMoreDataInternal(size_t unconsumed_bytes,
+                                              FXCODEC_STATUS* err_status) {
   // Check for EOF.
   if (offset_ >= static_cast<uint32_t>(file_->GetSize())) {
     return false;
