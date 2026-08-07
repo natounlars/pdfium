@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bb25127_3ae50f85",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-07T21:44:37Z",
+      "side": 1,
+      "message": "Would be easier to see if a CL first cleaned up `frame_cur_`.",
+      "parentUuid": "92d436eb_a0e19414",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 29
+      },
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9ca3423_8207b1b3",
         "filename": "core/fxcodec/gif/cfx_gifcontext.h",
         "patchSetId": 14
