@@ -3489,6 +3489,43 @@ TEST_F(FPDFFormFillTextFormEmbedderTest, SelectAllWithKeyboardShortcut) {
   EXPECT_EQ(Selection(), "");
 }
 
+TEST_F(FPDFFormFillTextFormEmbedderTest, SelectAllWithOnKeyDown) {
+  // Start with a couple of letters in the text form.
+  TypeTextIntoTextField(2, RegularFormBegin());
+  EXPECT_EQ(FocusedFieldText(), "AB");
+  EXPECT_EQ(Selection(), "");
+
+  // Select all with the keyboard shortcut via OnKeyDown.
+#if BUILDFLAG(IS_APPLE)
+  static constexpr int kCorrectModifier = FWL_EVENTFLAG_MetaKey;
+#else
+  static constexpr int kCorrectModifier = FWL_EVENTFLAG_ControlKey;
+#endif
+  // TODO(crbug.com/537870008): FORM_OnKeyDown with FWL_VKEY_A should select all
+  // text in the field.
+  EXPECT_FALSE(
+      FORM_OnKeyDown(form_handle(), page(), FWL_VKEY_A, kCorrectModifier));
+  EXPECT_EQ(Selection(), "");
+}
+
+TEST_F(FPDFFormFillTextFormEmbedderTest, UndoWithOnKeyDown) {
+  // Start with a couple of letters in the text form.
+  TypeTextIntoTextField(2, RegularFormBegin());
+  EXPECT_EQ(FocusedFieldText(), "AB");
+
+  // Undo with the keyboard shortcut via OnKeyDown.
+#if BUILDFLAG(IS_APPLE)
+  static constexpr int kCorrectModifier = FWL_EVENTFLAG_MetaKey;
+#else
+  static constexpr int kCorrectModifier = FWL_EVENTFLAG_ControlKey;
+#endif
+  // TODO(crbug.com/537870008): FORM_OnKeyDown with FWL_VKEY_Z should undo
+  // field text.
+  EXPECT_FALSE(
+      FORM_OnKeyDown(form_handle(), page(), FWL_VKEY_Z, kCorrectModifier));
+  EXPECT_EQ(FocusedFieldText(), "AB");
+}
+
 class FPDFXFAFormBug1055869EmbedderTest
     : public FPDFFormFillInteractiveEmbedderTest {
  protected:
