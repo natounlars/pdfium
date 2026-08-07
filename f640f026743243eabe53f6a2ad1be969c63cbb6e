@@ -16,6 +16,24 @@
       "message": "will run `optipng` after getting images",
       "revId": "f640f026743243eabe53f6a2ad1be969c63cbb6e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee40061_26b6e491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-07T16:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094633bb_03c8f321",
+      "revId": "f640f026743243eabe53f6a2ad1be969c63cbb6e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
