@@ -178,6 +178,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d34d02d_072ce672",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-07T23:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86206d31_1e1bce97",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 29
+      },
+      "revId": "3980cf8563c06cf90f8e5e12c2a7d88d028202e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9ca3423_8207b1b3",
