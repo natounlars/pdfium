@@ -16,6 +16,24 @@
       "message": "Should the caller pass in `src_format` to PrepareScanlineResampling() once and not require ResampleScanline() to take the same parameter?",
       "revId": "108c4c8af117b73b5a062293b4caf660d3a4479d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bfb3773_5cb1d0fe",
+        "filename": "core/fxcodec/progressive_decoder_context_delegate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-07T01:10:08Z",
+      "side": 1,
+      "message": "Done. Interestingly this made CFX_BmpDecompressor::GetCodecFormat() dead code, too.",
+      "parentUuid": "d4d901b9_717305a5",
+      "revId": "108c4c8af117b73b5a062293b4caf660d3a4479d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
