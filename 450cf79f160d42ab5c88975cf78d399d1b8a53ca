@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cde6821_f20982de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-07T00:35:05Z",
+      "side": 1,
+      "message": "Yeah, do this first, and let me rebase past this in my CL chain.",
+      "revId": "450cf79f160d42ab5c88975cf78d399d1b8a53ca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
