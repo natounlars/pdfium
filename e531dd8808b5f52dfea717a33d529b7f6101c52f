@@ -16,6 +16,24 @@
       "message": "Maybe fix crbug.com/542675553 first?",
       "revId": "e531dd8808b5f52dfea717a33d529b7f6101c52f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc4eb18_340d5257",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-07T21:15:56Z",
+      "side": 1,
+      "message": "https://pdfium-review.googlesource.com/154510.",
+      "parentUuid": "c20e5786_742f1567",
+      "revId": "e531dd8808b5f52dfea717a33d529b7f6101c52f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
