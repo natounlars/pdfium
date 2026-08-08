@@ -16,6 +16,24 @@
       "message": "No need to move?",
       "revId": "53ff80e0c7c8944cb183bac4a51abefbf2c3421b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab800e92_38e2dded",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-08T00:53:19Z",
+      "side": 1,
+      "message": "Yes, need to move. Setting src_width_, src_height_, and src_format_ must occur before early return, since as noted the PNG decoder invokes PrepareScanlineResampling() to communicate discovered dimensions.  Maybe I\u0027ll rename it after this mess lands.",
+      "parentUuid": "184adea9_f16495d3",
+      "revId": "53ff80e0c7c8944cb183bac4a51abefbf2c3421b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
