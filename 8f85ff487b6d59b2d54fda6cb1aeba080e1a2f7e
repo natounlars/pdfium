@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31345db4_602f6799",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-08T00:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272090a2_5b327426",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "8f85ff487b6d59b2d54fda6cb1aeba080e1a2f7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3602804_ba9c3f0b",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90fabe39_c38a3eae",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-08T00:03:05Z",
+      "side": 1,
+      "message": "Its smarter than me I am afraid ,,,\n ]\n ### 2. Explanation: Mapping of LibjpegJpegContext::SyncCodecMemory()\n  \n  In the prior architecture:\n  \n  1. ProgressiveDecoder::JpegReadMoreData() retrieved the unconsumed byte count from libjpeg\u0027s source manager via:\n    FX_SAFE_SIZE_T avail_input \u003d context_-\u003eGetAvailInput(); // returns common_.source_mgr.bytes_in_buffer\n    ReadMoreDataInternal(avail_input.ValueOrDie(), err_status);\n  \n  2. ReadMoreDataInternal(unconsumed_bytes, ...) preserved the trailing unconsumed_bytes at the end of codec_memory_ before      \n  reading the next chunk from file into memory.\n  \n  In the new delegate architecture:\n  \n  1. ProgressiveDecoder::ReadMoreData() inspects codec_memory_-\u003eGetUnconsumedSpan().size() to determine how many unread bytes    \n  remain in the buffer:\n    size_t unconsumed_bytes \u003d codec_memory_-\u003eGetUnconsumedSpan().size();\n    ReadMoreDataInternal(unconsumed_bytes, err_status);\n  \n  2. Because libjpeg consumes bytes directly out of common_.source_mgr (decrementing bytes_in_buffer as scanlines are decoded)   \n  without modifying codec_memory_\u0027s internal seek position, libjpeg_jpeg_context.cpp synchronizes codec_memory_\u0027s offset prior to\n  asking the delegate for more data:\n    codec_memory_-\u003eSeek(codec_memory_-\u003eGetSize() - common_.source_mgr.bytes_in_buffer);\n  \n  \n  This ensures that codec_memory_-\u003eGetUnconsumedSpan().size() matches common_.source_mgr.bytes_in_buffer, mapping directly to the\n  old context_-\u003eGetAvailInput() count passed to ReadMoreDataInternal().",
+      "parentUuid": "e3602804_ba9c3f0b",
+      "revId": "8f85ff487b6d59b2d54fda6cb1aeba080e1a2f7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b21c8e0_a0507a1c",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-08-07T22:05:16Z",
       "side": 1,
       "message": "Can store `bool is_rgb` instead.",
+      "revId": "8f85ff487b6d59b2d54fda6cb1aeba080e1a2f7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c528635_779e29c0",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-08T00:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b21c8e0_a0507a1c",
       "revId": "8f85ff487b6d59b2d54fda6cb1aeba080e1a2f7e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
