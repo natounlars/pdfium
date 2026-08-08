@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184adea9_f16495d3",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-08T00:41:13Z",
+      "side": 1,
+      "message": "No need to move?",
+      "revId": "53ff80e0c7c8944cb183bac4a51abefbf2c3421b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
