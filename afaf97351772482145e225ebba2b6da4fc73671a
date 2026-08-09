@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fadc521_6890c30d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-09T06:48:53Z",
+      "side": 1,
+      "message": "Turn 2 dashes into 1?\n\n```suggestion\ndescribes an embedded file\u0027s role - for example a ZUGFeRD/Factur-X\n```",
+      "revId": "afaf97351772482145e225ebba2b6da4fc73671a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a6089f_8fbf02fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-09T06:48:53Z",
+      "side": 1,
+      "message": "nit: if bug is none, perhaps this line can be removed.",
+      "revId": "afaf97351772482145e225ebba2b6da4fc73671a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8afcc4_8e4cddf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-09T06:48:53Z",
+      "side": 1,
+      "message": "A few quick comments. Thanks!",
+      "revId": "afaf97351772482145e225ebba2b6da4fc73671a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56551cae_7c3f2b5e",
+        "filename": "AUTHORS",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-09T06:48:53Z",
+      "side": 1,
+      "message": "Nit: Capitalize as everything else mosty is. Or (if you would prefer it) add your name here instead.",
+      "revId": "afaf97351772482145e225ebba2b6da4fc73671a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7691bbb7_ce1de739",
+        "filename": "fpdfsdk/fpdf_attachment.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-09T06:48:53Z",
+      "side": 1,
+      "message": "Would this be needed? or will returning `relationship.unsigned_span()` anyway give you an empty string if relationship is empty iirc?",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 3
+      },
+      "revId": "afaf97351772482145e225ebba2b6da4fc73671a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392cc5b4_203f6304",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-09T06:48:53Z",
+      "side": 1,
+      "message": "Also maybe worth `EXPECT_EQ(\"\", GetPlatformString(buf.data()));` after this?",
+      "revId": "afaf97351772482145e225ebba2b6da4fc73671a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91c4532_62b693c8",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-09T06:48:53Z",
+      "side": 1,
+      "message": "Maybe add a comment to explain here that the. buffer should be unmodified.",
+      "revId": "afaf97351772482145e225ebba2b6da4fc73671a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
