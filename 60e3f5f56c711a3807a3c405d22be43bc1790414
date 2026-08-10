@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adab6fec_bb971811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T18:04:02Z",
+      "side": 1,
+      "message": "Sure, I understand the desire to pull windows.h in early as it tends to get messed up by other namespace pollution, but let\u0027s see if this works with it later.",
+      "revId": "60e3f5f56c711a3807a3c405d22be43bc1790414",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
