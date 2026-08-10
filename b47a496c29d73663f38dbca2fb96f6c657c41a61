@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57dc89e_d3b71969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-10T22:03:54Z",
+      "side": 1,
+      "message": "I see Chromium has this as well. Maybe we can try removing the Chromium version first and see if anyone complains.",
+      "revId": "b47a496c29d73663f38dbca2fb96f6c657c41a61",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
