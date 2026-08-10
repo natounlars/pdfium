@@ -62,6 +62,8 @@ source_set("fxcodec") {
     "jpeg/jpeg_common.h",
     "jpeg/jpegmodule.cpp",
     "jpeg/jpegmodule.h",
+    "jpeg/libjpeg_scanline_decoder.cpp",
+    "jpeg/libjpeg_scanline_decoder.h",
     "jpx/cjpx_decoder.cpp",
     "jpx/cjpx_decoder.h",
     "jpx/jpx_decode_utils.cpp",
