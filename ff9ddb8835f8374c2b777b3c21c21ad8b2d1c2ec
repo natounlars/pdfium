@@ -16,6 +16,29 @@
       "message": "Hi guys, quick CL To replace LoadSavedPage() with LoadScopedSavedPage() in a few places and then make CloseSavedPage() private. This should likely fix the issue as there seems to be no additional usage of this. Thanks!",
       "revId": "ff9ddb8835f8374c2b777b3c21c21ad8b2d1c2ec",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e037905e_49bead87",
+        "filename": "fpdfsdk/fpdf_ppo_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-10T13:10:15Z",
+      "side": 1,
+      "message": "2 Many brackets on line 222.\n\n```suggestion\n    EXPECT_EQ(1, FPDFPage_CountObjects(saved_pages[i].get()));\n```",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 64
+      },
+      "revId": "ff9ddb8835f8374c2b777b3c21c21ad8b2d1c2ec",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
