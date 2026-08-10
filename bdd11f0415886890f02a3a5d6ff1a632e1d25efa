@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1fd0a5_ab113e96",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T21:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953dcab4_6ea2a3ae",
+      "revId": "bdd11f0415886890f02a3a5d6ff1a632e1d25efa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a75038cd_f760f58a",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6332fedb_a9872f98",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T21:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75038cd_f760f58a",
+      "revId": "bdd11f0415886890f02a3a5d6ff1a632e1d25efa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb02819_453aeade",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-08-10T21:43:49Z",
       "side": 1,
       "message": "obsolete?",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 25
+      },
+      "revId": "bdd11f0415886890f02a3a5d6ff1a632e1d25efa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1502f1_107407ca",
+        "filename": "third_party/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T21:57:07Z",
+      "side": 1,
+      "message": "Indeed, this will just break under some conditions.  Will follow-up.",
+      "parentUuid": "6eb02819_453aeade",
       "range": {
         "startLine": 335,
         "startChar": 4,
