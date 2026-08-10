@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5c3eca_22e484f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-10T01:44:43Z",
+      "side": 1,
+      "message": "Hi guys, quick CL To replace LoadSavedPage() with LoadScopedSavedPage() in a few places and then make CloseSavedPage() private. This should likely fix the issue as there seems to be no additional usage of this. Thanks!",
+      "revId": "ff9ddb8835f8374c2b777b3c21c21ad8b2d1c2ec",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
