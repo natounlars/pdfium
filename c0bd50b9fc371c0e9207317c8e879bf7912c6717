@@ -70,6 +70,30 @@
       },
       "revId": "c0bd50b9fc371c0e9207317c8e879bf7912c6717",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b313d0e_667dee2c",
+        "filename": "testing/embedder_test.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-10T17:12:00Z",
+      "side": 1,
+      "message": "More so the \"internal use only\". I don\u0027t mind it mentioning to prefer the Scoped methods instead.",
+      "parentUuid": "584f4c36_d3e52b7d",
+      "range": {
+        "startLine": 429,
+        "startChar": 37,
+        "endLine": 430,
+        "endChar": 78
+      },
+      "revId": "c0bd50b9fc371c0e9207317c8e879bf7912c6717",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
