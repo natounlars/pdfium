@@ -67,6 +67,24 @@
       "message": "This should go after line 25.",
       "revId": "b1a5026af75f7c25411d1b8c904139de76f18aaa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3f26a5_7ee00aef",
+        "filename": "core/fxge/cfx_renderdevice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-08-10T18:02:32Z",
+      "side": 1,
+      "message": "Fixed in patch set 2, thanks.",
+      "parentUuid": "fbb10f86_58b1ca24",
+      "revId": "b1a5026af75f7c25411d1b8c904139de76f18aaa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
