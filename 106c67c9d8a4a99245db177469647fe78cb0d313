@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c164c47f_3b9041a4",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-10T22:14:57Z",
+      "side": 1,
+      "message": "This needs a TODO as well. Otherwise, if one only readers this CL, they will get the impression that both FORM_OnChar() and FORM_OnKeyDown() will handle Ctrl+A.",
+      "revId": "106c67c9d8a4a99245db177469647fe78cb0d313",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbb870a_4c3b1909",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-10T22:14:57Z",
+      "side": 1,
+      "message": "Should this be in the new test cases as well?",
+      "revId": "106c67c9d8a4a99245db177469647fe78cb0d313",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
