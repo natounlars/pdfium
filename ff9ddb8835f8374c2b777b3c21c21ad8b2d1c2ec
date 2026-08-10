@@ -39,6 +39,30 @@
       },
       "revId": "ff9ddb8835f8374c2b777b3c21c21ad8b2d1c2ec",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18d10cb_63f5d8c1",
+        "filename": "fpdfsdk/fpdf_ppo_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-10T13:10:48Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e037905e_49bead87",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 64
+      },
+      "revId": "ff9ddb8835f8374c2b777b3c21c21ad8b2d1c2ec",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
