@@ -116,6 +116,30 @@
       },
       "revId": "bdd11f0415886890f02a3a5d6ff1a632e1d25efa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec339ec6_e14ce036",
+        "filename": "third_party/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-10T22:02:32Z",
+      "side": 1,
+      "message": "Oh, I guess Chromium has this as well. Maybe just leave it.",
+      "parentUuid": "4d1502f1_107407ca",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 25
+      },
+      "revId": "bdd11f0415886890f02a3a5d6ff1a632e1d25efa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
