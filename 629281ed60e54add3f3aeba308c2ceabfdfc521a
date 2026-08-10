@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3053fb4_fb3469cf",
+        "filename": "core/fxcodec/png/libpng_png_context.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T20:15:05Z",
+      "side": 1,
+      "message": "Done. renamed and added private helper.",
+      "parentUuid": "a93f2311_f25d740f",
+      "revId": "629281ed60e54add3f3aeba308c2ceabfdfc521a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7d6d237_d7e3c42e",
@@ -52,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5104ab4_ef60d631",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T20:15:05Z",
+      "side": 1,
+      "message": "Done. Removed the relic.",
+      "parentUuid": "a7d6d237_d7e3c42e",
+      "revId": "629281ed60e54add3f3aeba308c2ceabfdfc521a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7331ea24_4ca3fa2c",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-08-10T19:08:48Z",
       "side": 1,
       "message": "Use the same ordering as progressive_decoder_context_delegate.h.",
+      "revId": "629281ed60e54add3f3aeba308c2ceabfdfc521a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5306f99c_31bbf6fd",
+        "filename": "core/fxcodec/progressive_decoder.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T20:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7331ea24_4ca3fa2c",
       "revId": "629281ed60e54add3f3aeba308c2ceabfdfc521a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

@@ -16,6 +16,24 @@
       "message": "Any of this worth keeping?",
       "revId": "f560bd62cda5bd877b94767985a67e2f273a4bd9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef74e7bd_8e7c569b",
+        "filename": "core/fxcodec/png/skia_png_context.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T20:15:05Z",
+      "side": 0,
+      "message": "No, the names are different, already described where the virtuals are introduced, and the bool replaced by kDecodeToBeContinued, kDecodeFinished, kError.",
+      "parentUuid": "d02b05df_b240389e",
+      "revId": "f560bd62cda5bd877b94767985a67e2f273a4bd9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
