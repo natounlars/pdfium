@@ -46,6 +46,30 @@
       },
       "revId": "c0bd50b9fc371c0e9207317c8e879bf7912c6717",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584f4c36_d3e52b7d",
+        "filename": "testing/embedder_test.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-10T17:10:12Z",
+      "side": 1,
+      "message": "*already been repeated a couple times above anyway?",
+      "parentUuid": "5eab9a4a_7a867e45",
+      "range": {
+        "startLine": 429,
+        "startChar": 37,
+        "endLine": 430,
+        "endChar": 78
+      },
+      "revId": "c0bd50b9fc371c0e9207317c8e879bf7912c6717",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
