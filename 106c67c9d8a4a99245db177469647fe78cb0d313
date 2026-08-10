@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0798ec_86b759a9",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-10T22:46:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c164c47f_3b9041a4",
+      "revId": "106c67c9d8a4a99245db177469647fe78cb0d313",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddbb870a_4c3b1909",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03b1c2c_6d7dad58",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-10T22:46:32Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "ddbb870a_4c3b1909",
+      "revId": "106c67c9d8a4a99245db177469647fe78cb0d313",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21c8ffb_d71ab039",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-08-10T22:21:16Z",
       "side": 1,
       "message": "BTW, `kCorrectModifier` makes more sense in test cases where there is also a `kWrongModifier` constant. If a test case only has 1 modifier, then just use the pre-existing `kModifier`.",
+      "range": {
+        "startLine": 3500,
+        "startChar": 23,
+        "endLine": 3500,
+        "endChar": 39
+      },
+      "revId": "106c67c9d8a4a99245db177469647fe78cb0d313",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54e038d_4edc6da0",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-10T22:46:32Z",
+      "side": 1,
+      "message": "Added kWrongModifier addressing comment above.",
+      "parentUuid": "e21c8ffb_d71ab039",
       "range": {
         "startLine": 3500,
         "startChar": 23,
