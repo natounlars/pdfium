@@ -16,6 +16,24 @@
       "message": "Move after `State`.",
       "revId": "839ece87ae08c06c0b3578ae777b9bff7d0bafe9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01919666_d4f572b6",
+        "filename": "core/fxcodec/png/skia_png_context.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T21:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ceca669_e3336ca7",
+      "revId": "839ece87ae08c06c0b3578ae777b9bff7d0bafe9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
