@@ -546,6 +546,16 @@ bool CPWL_Edit::OnKeyDownInternal(FWL_VKEYCODE nKeyCode,
         return true;
       }
       return false;
+      // Non-Apple platforms use Ctrl+Y for Redo. Apple platforms use
+      // Cmd+Shift+Z.
+#if !BUILDFLAG(IS_APPLE)
+    case FWL_VKEY_Y:
+      if (IsPlatformShortcutKey(nFlag) && !IsALTKeyDown(nFlag)) {
+        Redo();
+        return true;
+      }
+      return false;
+#endif
     case FWL_VKEY_Z:
       if (IsPlatformShortcutKey(nFlag) && !IsALTKeyDown(nFlag)) {
         if (IsSHIFTKeyDown(nFlag)) {
