@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106567ed_5e755a53",
+        "filename": "testing/embedder_test.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-10T16:59:27Z",
+      "side": 1,
+      "message": "The callers above already have similar comments, but I would just omit since it\u0027s already private and callers can\u0027t even access it.",
+      "range": {
+        "startLine": 429,
+        "startChar": 37,
+        "endLine": 430,
+        "endChar": 78
+      },
+      "revId": "c0bd50b9fc371c0e9207317c8e879bf7912c6717",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
