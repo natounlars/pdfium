@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb53ae8_c6dc65f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-10T23:29:37Z",
+      "side": 1,
+      "message": "Slightly out of date.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "d9c9ee331832f73fb5077ba946b45b5a7d61c64d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f575f006_e4ae4e11",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-10T23:29:37Z",
+      "side": 1,
+      "message": "Should I just land https://pdfium-review.googlesource.com/c/154270, which is slightly more comprehensive?",
+      "revId": "d9c9ee331832f73fb5077ba946b45b5a7d61c64d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
