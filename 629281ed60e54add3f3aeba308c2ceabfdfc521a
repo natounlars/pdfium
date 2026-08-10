@@ -88,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd7c443_22e7efa6",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-10T20:23:34Z",
+      "side": 1,
+      "message": "More context: \n    The changes in skia_png_context.cpp separate header parsing from pixel\n    decoding while implementing the ProgressiveDecoderContext interface.\n    Header parsing and codec initialization are isolated in ReadHeader() so\n    that image type detection no longer passes through the pixel decoding\n    state machine with an implicit `if (!bitmap_)` check. ProcessData()\n    handles incremental pixel decoding and asserts CHECK(bitmap_) in\n    State::kGotDecoder before starting incremental decode. Input(),\n    StartDecode(), and ContinueDecode() implement ProgressiveDecoderContext\n    and coordinate reading additional chunks via delegate_-\u003eReadMoreData().",
+      "parentUuid": "c5104ab4_ef60d631",
+      "revId": "629281ed60e54add3f3aeba308c2ceabfdfc521a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7331ea24_4ca3fa2c",
