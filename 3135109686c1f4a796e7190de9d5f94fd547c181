@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe05e6e_81fa2f1f",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3539,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-10T23:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c433f4_e4c468fe",
+      "range": {
+        "startLine": 3539,
+        "startChar": 23,
+        "endLine": 3539,
+        "endChar": 39
+      },
+      "revId": "3135109686c1f4a796e7190de9d5f94fd547c181",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d3acc1_d928acc7",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-08-10T22:22:50Z",
       "side": 1,
       "message": "Maybe put Y above Z, and add a brief comment to explain why it is platform-specific.",
+      "revId": "3135109686c1f4a796e7190de9d5f94fd547c181",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06e13b5_091fb5ec",
+        "filename": "fpdfsdk/pwl/cpwl_edit.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-10T23:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d3acc1_d928acc7",
       "revId": "3135109686c1f4a796e7190de9d5f94fd547c181",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
