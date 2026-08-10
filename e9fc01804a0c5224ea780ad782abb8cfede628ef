@@ -16,6 +16,24 @@
       "message": "I tried the ClusterFuzz inputs and they do not violate this check, so can it stay?",
       "revId": "e9fc01804a0c5224ea780ad782abb8cfede628ef",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a4c495_472b0190",
+        "filename": "core/fpdfdoc/cpvt_section.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-10T23:23:20Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a81758c6_687c418f",
+      "revId": "e9fc01804a0c5224ea780ad782abb8cfede628ef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
