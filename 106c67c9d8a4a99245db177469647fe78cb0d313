@@ -33,6 +33,29 @@
       "message": "Should this be in the new test cases as well?",
       "revId": "106c67c9d8a4a99245db177469647fe78cb0d313",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21c8ffb_d71ab039",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-10T22:21:16Z",
+      "side": 1,
+      "message": "BTW, `kCorrectModifier` makes more sense in test cases where there is also a `kWrongModifier` constant. If a test case only has 1 modifier, then just use the pre-existing `kModifier`.",
+      "range": {
+        "startLine": 3500,
+        "startChar": 23,
+        "endLine": 3500,
+        "endChar": 39
+      },
+      "revId": "106c67c9d8a4a99245db177469647fe78cb0d313",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
