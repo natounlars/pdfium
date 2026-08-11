@@ -21,7 +21,6 @@
 #include "core/fpdfapi/parser/cpdf_object.h"
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fxcrt/byteorder.h"
-#include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_random.h"
@@ -338,7 +337,7 @@ bool CPDF_SecurityHandler::LoadDict(const CPDF_Dictionary* pEncryptDict,
 bool CPDF_SecurityHandler::AES256_CheckPassword(const ByteString& password,
                                                 bool bOwner) {
   DCHECK(encrypt_dict_);
-  DCHECK(revision_ >= 5);
+  DCHECK_GE(revision_, 5);
 
   ByteString okey = encrypt_dict_->GetByteStringFor("O");
   if (okey.GetLength() < 48) {
