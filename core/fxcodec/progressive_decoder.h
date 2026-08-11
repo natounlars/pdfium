@@ -60,6 +60,7 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
   bool ReadMoreData(std::optional<uint32_t> rcd_pos,
                     FXCODEC_STATUS* err_status) override;
   uint32_t GetCurrentInputPosition() const override;
+  uint32_t GetTotalInputSize() const override;
   bool PrepareScanlineResampling(int src_width,
                                  int src_height,
                                  Format src_format,
@@ -85,29 +86,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
     kCmykToRgbMaybeAlpha,
     kArgbToArgb,
   };
-
-  bool BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
-                       FXCODEC_STATUS* err_status);
-  bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS BmpStartDecode();
-  FXCODEC_STATUS BmpContinueDecode();
-
-  bool GifReadMoreData(FXCODEC_STATUS* err_status);
-  bool GifDetectImageTypeInBuffer();
-  FXCODEC_STATUS GifStartDecode();
-  FXCODEC_STATUS GifContinueDecode();
-
-  bool PngDetectImageTypeInBuffer();
-  FXCODEC_STATUS PngStartDecode();
-  FXCODEC_STATUS PngContinueDecode();
-
-  bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS TiffContinueDecode();
-
-  bool JpegReadMoreData(FXCODEC_STATUS* err_status);
-  bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS JpegStartDecode();
-  FXCODEC_STATUS JpegContinueDecode();
 
   int32_t GetBitsPerPixel() const {
     return src_components_count_ * src_bits_per_component_;
