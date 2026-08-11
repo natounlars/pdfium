@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c4eb65_8a088b2c",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-11T00:35:23Z",
+      "side": 1,
+      "message": "I applied this test case into my local branch, but not the cpvt_section.cpp fix, and the test case still passed.",
+      "revId": "5c6fd9d712714eac5957cdce46154256e5bd3f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
