@@ -103,6 +103,10 @@ void LibjpegJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   common_.source_mgr.bytes_in_buffer = src_buf.size();
 }
 
+FXDIB_Format LibjpegJpegContext::GetBitmapFormat(int bits_per_pixel) const {
+  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
 void LibjpegJpegContext::SyncCodecMemory() {
   codec_memory_->Seek(codec_memory_->GetSize() -
                       common_.source_mgr.bytes_in_buffer);

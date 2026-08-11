@@ -72,6 +72,10 @@ void SkiaBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   SetCodecMemory(std::move(codec_memory));
 }
 
+FXDIB_Format SkiaBmpContext::GetBitmapFormat(int bits_per_pixel) const {
+  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
 ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
     int32_t* width,
     int32_t* height,

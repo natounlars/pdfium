@@ -34,6 +34,7 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
   ProgressiveDecoderContext::Status DecodeImage() override;
 
   ProgressiveDecoderContext::Status ReadHeader(
