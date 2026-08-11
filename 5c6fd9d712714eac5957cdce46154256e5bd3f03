@@ -16,6 +16,24 @@
       "message": "I applied this test case into my local branch, but not the cpvt_section.cpp fix, and the test case still passed.",
       "revId": "5c6fd9d712714eac5957cdce46154256e5bd3f03",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4927e51f_8cdefd4d",
+        "filename": "core/fpdfdoc/cpvt_section_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-11T01:02:16Z",
+      "side": 1,
+      "message": "Looked into it and found that crash occurred when line wrapping (`SetAutoReturn(true)`) creates a 0-length line (`nBeginWordIndex \u003d 0`, `nEndWordIndex \u003d -1`) when open punctuation is wrapped. `GetVisualRunsForLine(0, 0)` then returns an empty vector, triggering the check. Updated the test case to OutputLines_WrappedPunctuation. If you try the test without the fix, it fails.",
+      "parentUuid": "e3c4eb65_8a088b2c",
+      "revId": "5c6fd9d712714eac5957cdce46154256e5bd3f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
