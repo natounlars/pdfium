@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640a940d_12b71814",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3577,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-11T21:53:39Z",
+      "side": 1,
+      "message": "It occurred to me that it would be good to ensure Cmd+Shift+Y is not handled on Apple platforms. So this code should become cross-platform.",
+      "range": {
+        "startLine": 3574,
+        "startChar": 0,
+        "endLine": 3577,
+        "endChar": 36
+      },
+      "revId": "7bca47059b5e9e3a1fd143ba76459e5d3874cbc0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
