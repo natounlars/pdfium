@@ -26,8 +26,6 @@ class IFX_SeekableReadStream;
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
-
 struct TiffDeleter {
   void operator()(TIFF* context);
 };
@@ -40,7 +38,7 @@ class LibtiffTiffContext final : public ProgressiveDecoderContext {
   ~LibtiffTiffContext() override;
 
   // ProgressiveDecoderContext:
-  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  bool DetectImageType(ImageInfo* info) override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode() override;
 
@@ -50,12 +48,7 @@ class LibtiffTiffContext final : public ProgressiveDecoderContext {
 
  private:
   bool InitDecoder(const RetainPtr<IFX_SeekableReadStream>& file_ptr);
-  bool LoadFrameInfo(int32_t frame,
-                     int32_t* width,
-                     int32_t* height,
-                     int32_t* comps,
-                     int32_t* bpc,
-                     CFX_DIBAttribute* pAttribute);
+  bool LoadFrameInfo(int32_t frame, ImageInfo* info);
   // `bitmap` must be `FXDIB_Format::kBgra`.
   bool Decode(RetainPtr<CFX_DIBitmap> bitmap);
 

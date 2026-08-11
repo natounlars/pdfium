@@ -25,8 +25,7 @@ FX_FILESIZE ProgressiveDecoderContext::GetAvailInput() const {
 void ProgressiveDecoderContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
 }
 
-bool ProgressiveDecoderContext::DetectImageType(ImageInfo* info,
-                                                CFX_DIBAttribute* attribute) {
+bool ProgressiveDecoderContext::DetectImageType(ImageInfo* info) {
   return false;
 }
 

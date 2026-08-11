@@ -9,7 +9,6 @@
 #include <vector>
 
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_memory.h"
@@ -23,13 +22,13 @@
 namespace fxcodec {
 namespace {
 
-void JpegLoadAttribute(const jpeg_decompress_struct& info,
-                       CFX_DIBAttribute* attribute) {
-  CHECK(attribute);
-  attribute->x_dpi_ = info.X_density;
-  attribute->y_dpi_ = info.Y_density;
-  attribute->dpi_unit_ =
-      static_cast<CFX_DIBAttribute::ResUnit>(info.density_unit);
+void JpegLoadAttribute(const jpeg_decompress_struct& cinfo,
+                       ProgressiveDecoderContext::ImageInfo* info) {
+  DCHECK(info);
+  info->x_dpi = cinfo.X_density;
+  info->y_dpi = cinfo.Y_density;
+  info->dpi_unit =
+      static_cast<ProgressiveDecoderContext::ResUnit>(cinfo.density_unit);
 }
 
 void RGB2BGR(pdfium::span<uint8_t> buffer) {
@@ -109,25 +108,15 @@ void LibjpegJpegContext::SyncCodecMemory() {
                       common_.source_mgr.bytes_in_buffer);
 }
 
-bool LibjpegJpegContext::DetectImageType(ImageInfo* info,
-                                         CFX_DIBAttribute* attribute) {
+bool LibjpegJpegContext::DetectImageType(ImageInfo* info) {
   DCHECK(info);
   while (true) {
-    int width = 0;
-    int height = 0;
-    int components = 0;
-    int read_result = ReadHeader(&width, &height, &components, attribute);
+    int read_result = ReadHeader(info);
     switch (read_result) {
       case kFatal:
       case kError:
         return false;
       case kOk:
-        info->width = width;
-        info->height = height;
-        info->components_count = components;
-        info->bits_per_component = 8;
-        info->format = GetCodecFormat(components);
-        info->palette = {};
         return true;
       case kNeedsMoreInput: {
         FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
@@ -198,10 +187,7 @@ FXCODEC_STATUS LibjpegJpegContext::ContinueDecode() {
   }
 }
 
-int LibjpegJpegContext::ReadHeader(int* width,
-                                   int* height,
-                                   int* nComps,
-                                   CFX_DIBAttribute* attribute) {
+int LibjpegJpegContext::ReadHeader(ImageInfo* info) {
   DCHECK(create_ok_);
   if (setjmp(common_.jmpbuf)) {
     return kFatal;
@@ -213,10 +199,13 @@ int LibjpegJpegContext::ReadHeader(int* width,
   if (ret != JPEG_HEADER_OK) {
     return kError;
   }
-  *width = common_.cinfo.image_width;
-  *height = common_.cinfo.image_height;
-  *nComps = common_.cinfo.num_components;
-  JpegLoadAttribute(common_.cinfo, attribute);
+  info->width = common_.cinfo.image_width;
+  info->height = common_.cinfo.image_height;
+  info->components_count = common_.cinfo.num_components;
+  info->bits_per_component = 8;
+  info->format = GetCodecFormat(info->components_count);
+  info->palette = {};
+  JpegLoadAttribute(common_.cinfo, info);
   return kOk;
 }
 

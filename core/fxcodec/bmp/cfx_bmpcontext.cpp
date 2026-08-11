@@ -10,7 +10,6 @@
 #include <utility>
 
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_safe_types.h"
@@ -33,21 +32,15 @@ void CFX_BmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   bmp_.SetInputBuffer(std::move(codec_memory));
 }
 
-bool CFX_BmpContext::DetectImageType(ImageInfo* info,
-                                     CFX_DIBAttribute* attribute) {
+bool CFX_BmpContext::DetectImageType(ImageInfo* info) {
   DCHECK(info);
-  pdfium::span<const FX_ARGB> palette;
-  int width = 0;
-  int height = 0;
-  int components = 0;
-  ProgressiveDecoderContext::Status read_result =
-      ReadHeader(&width, &height, &components, &palette, attribute);
+  ProgressiveDecoderContext::Status read_result = ReadHeader(info);
   while (read_result == ProgressiveDecoderContext::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
     if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
       return false;
     }
-    read_result = ReadHeader(&width, &height, &components, &palette, attribute);
+    read_result = ReadHeader(info);
   }
   if (read_result != ProgressiveDecoderContext::Status::kSuccess) {
     return false;
@@ -55,7 +48,7 @@ bool CFX_BmpContext::DetectImageType(ImageInfo* info,
   FXDIB_Format format = FXDIB_Format::kInvalid;
   ProgressiveDecoderContextDelegate::Format src_format =
       ProgressiveDecoderContextDelegate::Format::kInvalid;
-  switch (components) {
+  switch (info->components_count) {
     case 1:
       src_format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
       format = FXDIB_Format::k8bppRgb;
@@ -74,22 +67,19 @@ bool CFX_BmpContext::DetectImageType(ImageInfo* info,
 
   static constexpr uint32_t kNoPitch = 0;
   std::optional<CFX_DIBitmap::PitchAndSize> needed_data =
-      CFX_DIBitmap::CalculatePitchAndSize(width, height, format, kNoPitch);
+      CFX_DIBitmap::CalculatePitchAndSize(info->width, info->height, format,
+                                          kNoPitch);
   if (!needed_data.has_value()) {
     return false;
   }
   uint32_t available_data = pdfium::checked_cast<uint32_t>(
       delegate_->GetTotalInputSize() - delegate_->GetCurrentInputPosition() +
       GetAvailInput());
-  if (needed_data.value().size / components > available_data) {
+  if (needed_data.value().size / info->components_count > available_data) {
     return false;
   }
-  info->width = width;
-  info->height = height;
-  info->components_count = components;
   info->bits_per_component = 8;
   info->format = src_format;
-  info->palette = palette;
   return true;
 }
 
@@ -138,26 +128,21 @@ ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage() {
   return bmp_.DecodeImage();
 }
 
-ProgressiveDecoderContext::Status CFX_BmpContext::ReadHeader(
-    int32_t* width,
-    int32_t* height,
-    int32_t* components,
-    pdfium::span<const FX_ARGB>* palette,
-    CFX_DIBAttribute* attribute) {
-  DCHECK(attribute);
+ProgressiveDecoderContext::Status CFX_BmpContext::ReadHeader(ImageInfo* info) {
+  DCHECK(info);
 
   ProgressiveDecoderContext::Status status = bmp_.ReadHeader();
   if (status != ProgressiveDecoderContext::Status::kSuccess) {
     return status;
   }
 
-  *width = bmp_.width();
-  *height = bmp_.height();
-  *components = bmp_.components();
-  *palette = bmp_.palette();
-  attribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
-  attribute->x_dpi_ = bmp_.dpi_x();
-  attribute->y_dpi_ = bmp_.dpi_y();
+  info->width = bmp_.width();
+  info->height = bmp_.height();
+  info->components_count = bmp_.components();
+  info->palette = bmp_.palette();
+  info->dpi_unit = ResUnit::kMeter;
+  info->x_dpi = bmp_.dpi_x();
+  info->y_dpi = bmp_.dpi_y();
   return ProgressiveDecoderContext::Status::kSuccess;
 }
 

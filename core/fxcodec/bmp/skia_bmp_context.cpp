@@ -10,7 +10,6 @@
 
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/codec_memory_sk_stream.h"
-#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/check.h"
@@ -74,21 +73,15 @@ void SkiaBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   SetCodecMemory(std::move(codec_memory));
 }
 
-bool SkiaBmpContext::DetectImageType(ImageInfo* info,
-                                     CFX_DIBAttribute* attribute) {
+bool SkiaBmpContext::DetectImageType(ImageInfo* info) {
   DCHECK(info);
-  pdfium::span<const FX_ARGB> palette;
-  int width = 0;
-  int height = 0;
-  int components = 0;
-  ProgressiveDecoderContext::Status read_result =
-      ReadHeader(&width, &height, &components, &palette, attribute);
+  ProgressiveDecoderContext::Status read_result = ReadHeader(info);
   while (read_result == ProgressiveDecoderContext::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
     if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
       return false;
     }
-    read_result = ReadHeader(&width, &height, &components, &palette, attribute);
+    read_result = ReadHeader(info);
   }
   if (read_result != ProgressiveDecoderContext::Status::kSuccess) {
     return false;
@@ -96,7 +89,7 @@ bool SkiaBmpContext::DetectImageType(ImageInfo* info,
   FXDIB_Format format = FXDIB_Format::kInvalid;
   ProgressiveDecoderContextDelegate::Format src_format =
       ProgressiveDecoderContextDelegate::Format::kInvalid;
-  switch (components) {
+  switch (info->components_count) {
     case 1:
       src_format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
       format = FXDIB_Format::k8bppRgb;
@@ -115,22 +108,19 @@ bool SkiaBmpContext::DetectImageType(ImageInfo* info,
 
   static constexpr uint32_t kNoPitch = 0;
   std::optional<CFX_DIBitmap::PitchAndSize> needed_data =
-      CFX_DIBitmap::CalculatePitchAndSize(width, height, format, kNoPitch);
+      CFX_DIBitmap::CalculatePitchAndSize(info->width, info->height, format,
+                                          kNoPitch);
   if (!needed_data.has_value()) {
     return false;
   }
   uint32_t available_data = pdfium::checked_cast<uint32_t>(
       delegate_->GetTotalInputSize() - delegate_->GetCurrentInputPosition() +
       GetAvailInput());
-  if (needed_data.value().size / components > available_data) {
+  if (needed_data.value().size / info->components_count > available_data) {
     return false;
   }
-  info->width = width;
-  info->height = height;
-  info->components_count = components;
   info->bits_per_component = 8;
   info->format = src_format;
-  info->palette = palette;
   return true;
 }
 
@@ -139,6 +129,9 @@ FXDIB_Format SkiaBmpContext::GetBitmapFormat(int bits_per_pixel) const {
 }
 
 FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  if (!header_read_) {
+    return FXCODEC_STATUS::kError;
+  }
   ProgressiveDecoderContextDelegate::Format format =
       ProgressiveDecoderContextDelegate::Format::kInvalid;
   switch (components_) {
@@ -162,31 +155,26 @@ FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
 }
 
 FXCODEC_STATUS SkiaBmpContext::ContinueDecode() {
-  ProgressiveDecoderContext::Status read_res = DecodeImage();
-  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
+  ProgressiveDecoderContext::Status status = DecodeImage();
+  while (status == ProgressiveDecoderContext::Status::kContinue) {
     FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
     if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
       return error_status;
     }
-    read_res = DecodeImage();
+    status = DecodeImage();
   }
-  return read_res == ProgressiveDecoderContext::Status::kSuccess
+  return status == ProgressiveDecoderContext::Status::kSuccess
              ? FXCODEC_STATUS::kDecodeFinished
              : FXCODEC_STATUS::kError;
 }
 
-ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
-    int32_t* width,
-    int32_t* height,
-    int32_t* components,
-    pdfium::span<const FX_ARGB>* palette,
-    CFX_DIBAttribute* attribute) {
+ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(ImageInfo* info) {
   if (header_read_) {
-    SkImageInfo info = decoder_->getInfo();
-    *width = info.width();
-    *height = info.height();
-    *components = components_;
-    *palette = {};
+    SkImageInfo sk_info = decoder_->getInfo();
+    info->width = sk_info.width();
+    info->height = sk_info.height();
+    info->components_count = components_;
+    info->palette = {};
     return ProgressiveDecoderContext::Status::kSuccess;
   }
 
@@ -216,9 +204,9 @@ ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
     }
   }
 
-  SkImageInfo info = decoder_->getInfo();
-  *width = info.width();
-  *height = info.height();
+  SkImageInfo sk_info = decoder_->getInfo();
+  info->width = sk_info.width();
+  info->height = sk_info.height();
 
   // Extract metadata from the DIB header.
   uint32_t bpp = 24;
@@ -226,6 +214,8 @@ ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
       fxcrt::GetUInt32LSBFirst(span.subspan<kHeaderSizeOffset, 4>());
   uint32_t bi_compression = 0;
   uint32_t bi_clr_used = 0;
+  int32_t dpi_x = 0;
+  int32_t dpi_y = 0;
   if (bi_size == 12) {
     if (span.size() < 26) {
       return ProgressiveDecoderContext::Status::kContinue;
@@ -239,6 +229,10 @@ ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
                     fxcrt::GetUInt32LSBFirst(span.subspan<22, 4>())) < 0;
     bpp = fxcrt::GetUInt16LSBFirst(span.subspan<28, 2>());
     bi_compression = fxcrt::GetUInt32LSBFirst(span.subspan<30, 4>());
+    dpi_x =
+        static_cast<int32_t>(fxcrt::GetUInt32LSBFirst(span.subspan<38, 4>()));
+    dpi_y =
+        static_cast<int32_t>(fxcrt::GetUInt32LSBFirst(span.subspan<42, 4>()));
     bi_clr_used = fxcrt::GetUInt32LSBFirst(span.subspan<46, 4>());
   } else {
     return ProgressiveDecoderContext::Status::kError;
@@ -260,13 +254,11 @@ ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
   bi_clr_used_ = bi_clr_used;
 
   components_ = (bpp == 32) ? 4 : 3;
-  *components = components_;
-  *palette = {};
-  if (attribute) {
-    attribute->dpi_unit_ = CFX_DIBAttribute::kResUnitMeter;
-    attribute->x_dpi_ = 0;
-    attribute->y_dpi_ = 0;
-  }
+  info->components_count = components_;
+  info->palette = {};
+  info->dpi_unit = ResUnit::kMeter;
+  info->x_dpi = dpi_x;
+  info->y_dpi = dpi_y;
   header_read_ = true;
   return ProgressiveDecoderContext::Status::kSuccess;
 }

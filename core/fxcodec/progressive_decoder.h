@@ -13,7 +13,7 @@
 #include <memory>
 #include <utility>
 
-#include "core/fxcodec/fx_codec_def.h"
+#include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -33,23 +33,25 @@ class PauseIndicatorIface;
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContext;
 
 class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
  public:
   using Format = ProgressiveDecoderContextDelegate::Format;
+  using ResUnit = ProgressiveDecoderContext::ResUnit;
 
   ProgressiveDecoder();
   ~ProgressiveDecoder() override;
 
   FXCODEC_STATUS LoadImageInfo(RetainPtr<IFX_SeekableReadStream> pFile,
                                FXCODEC_IMAGE_TYPE imageType,
-                               CFX_DIBAttribute* pAttribute,
                                bool bSkipImageTypeCheck);
 
   int32_t GetWidth() const { return src_width_; }
   int32_t GetHeight() const { return src_height_; }
+  int32_t GetXDpi() const { return x_dpi_; }
+  int32_t GetYDpi() const { return y_dpi_; }
+  ResUnit GetDpiUnit() const { return dpi_unit_; }
 
   FXDIB_Format GetBitmapFormat() const;
 
@@ -94,8 +96,7 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
     return src_components_count_ * src_bits_per_component_;
   }
 
-  bool DetectImageType(FXCODEC_IMAGE_TYPE imageType,
-                       CFX_DIBAttribute* pAttribute);
+  bool DetectImageType(FXCODEC_IMAGE_TYPE imageType);
 
   // Reads more data from `file_` into `codec_memory_`.
   //
@@ -140,6 +141,9 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
   int src_height_ = 0;
   int src_components_count_ = 0;    // e.g. 4 for RGBA, or 3 for RGB
   int src_bits_per_component_ = 0;  // how many bits per channel
+  int32_t x_dpi_ = -1;
+  int32_t y_dpi_ = -1;
+  ResUnit dpi_unit_ = ResUnit::kNone;
   TransformMethod trans_method_;
   Format src_format_ = Format::kInvalid;
   size_t frame_number_ = 0;
