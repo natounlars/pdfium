@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4499f5b5_632ae7b0",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-11T20:58:53Z",
+      "side": 1,
+      "message": "This comment got separated from line 3580-3581.",
+      "revId": "59bf5b5ed39d4792aa5cf025a15712357ae0cd15",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
