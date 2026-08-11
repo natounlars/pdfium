@@ -30,12 +30,12 @@ class SkiaPngContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode() override;
 
-  bool ReadHeader(RetainPtr<CFX_CodecMemory> codec_memory);
-
  private:
+  bool ReadHeader(RetainPtr<CFX_CodecMemory> codec_memory);
   enum class State {
     // `decoder_` is null.
     //
