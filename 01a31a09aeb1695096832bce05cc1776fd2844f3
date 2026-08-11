@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e5a9ae_078843f8",
+        "filename": "fpdfsdk/pwl/cpwl_edit.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-11T01:51:23Z",
+      "side": 1,
+      "message": "How about just \"Only non-Apple platforms use Ctrl+Y for Redo.\"",
+      "revId": "01a31a09aeb1695096832bce05cc1776fd2844f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9a2e9b_872d5221",
+        "filename": "fpdfsdk/pwl/cpwl_edit.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-11T01:51:23Z",
+      "side": 1,
+      "message": "Move above the comments.",
+      "revId": "01a31a09aeb1695096832bce05cc1776fd2844f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdda0fd9_2082d5d1",
+        "filename": "fpdfsdk/pwl/cpwl_edit.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-11T01:51:23Z",
+      "side": 1,
+      "message": "Should this check shift as well?",
+      "revId": "01a31a09aeb1695096832bce05cc1776fd2844f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
