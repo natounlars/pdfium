@@ -17,7 +17,7 @@
 
 #include "core/fxcodec/data_and_bytes_consumed.h"
 #include "core/fxcodec/scanlinedecoder.h"
-#include "core/fxcrt/check.h"
+#include "core/fxcrt/check_op.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fixed_size_data_vector.h"
 #include "core/fxcrt/fx_2d_size.h"
@@ -267,7 +267,8 @@ bool CLZWDecoder::Decode() {
       return false;
     }
 
-    DCHECK(old_code < 256 || old_code >= 258);
+    DCHECK_LT(old_code, 256);
+    DCHECK_GE(old_code, 258);
     stack_len_ = 0;
     if (code - 258 >= current_code_) {
       if (stack_len_ < decode_stack_.size()) {
