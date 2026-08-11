@@ -16,6 +16,24 @@
       "message": "Is this necessary? I think with the other check this CL added, Create() will return false.",
       "revId": "54bfd2577425638977c8074656f9119c8896be38",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c82207_d41528a9",
+        "filename": "core/fxcodec/jpeg/jpegmodule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-11T18:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a120da2c_a9e28d74",
+      "revId": "54bfd2577425638977c8074656f9119c8896be38",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
