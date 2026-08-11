@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db552cdf_093ba9bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T11:33:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4fadc521_6890c30d",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cbb6dd_3f45f58e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T11:33:50Z",
+      "side": 1,
+      "message": "Done — removed.",
+      "parentUuid": "a6a6089f_8fbf02fe",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b575c294_3b7a9e59",
+        "filename": "AUTHORS",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T11:33:50Z",
+      "side": 1,
+      "message": "Done — capitalized to `Xonaman` (kept the handle rather than my legal name), and capitalized the commit author name to match.",
+      "parentUuid": "56551cae_7c3f2b5e",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f165ca8_6168e1a1",
+        "filename": "fpdfsdk/fpdf_attachment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T11:33:50Z",
+      "side": 1,
+      "message": "Good catch — removed. When /AFRelationship is absent, `GetNameFor` returns an empty `ByteString`, which `PDF_DecodeText` turns into an empty `WideString`, so `Utf16EncodeMaybeCopyAndReturnLength` returns length 2 — identical to the guarded path.",
+      "parentUuid": "7691bbb7_ce1de739",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b47a23f_46439ae9",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T11:33:50Z",
+      "side": 1,
+      "message": "Done — the absent case now reads into a buffer and asserts `EXPECT_EQ(\"\", GetPlatformString(buf.data()))`.",
+      "parentUuid": "392cc5b4_203f6304",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a35dc3_d29671e8",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T11:33:50Z",
+      "side": 1,
+      "message": "Done — added a comment noting the too-small buffer must be left unmodified.",
+      "parentUuid": "f91c4532_62b693c8",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
