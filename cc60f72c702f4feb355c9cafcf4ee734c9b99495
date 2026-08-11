@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e6a872_f4637e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-11T18:47:04Z",
+      "side": 1,
+      "message": "Trying to minimize diffs, this and the next CL in chain are a single step, so to speak.",
+      "revId": "cc60f72c702f4feb355c9cafcf4ee734c9b99495",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
