@@ -16,6 +16,24 @@
       "message": "Preserve?",
       "revId": "4b50258beb731ff21ad259c70a03c7dea19c751d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf3563b_2746e47c",
+        "filename": "core/fxcodec/jpeg/libjpeg_scanline_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-11T20:01:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "64bfbc48_dab26dde",
+      "revId": "4b50258beb731ff21ad259c70a03c7dea19c751d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
