@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d2b90f_5f9b044b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T16:28:28Z",
+      "side": 1,
+      "message": "You\u0027re right, thanks — the amend never reached Gerrit; git cl upload kept the cached message. Fixed it directly this time, so it\u0027s a single dash now (patchset 6).",
+      "parentUuid": "b655c2a2_49b8cdaa",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54974e1e_25ef16ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T16:28:28Z",
+      "side": 1,
+      "message": "Removed — same cause; the commit message is updated on Gerrit now (patchset 6).",
+      "parentUuid": "0cb5557c_863184f8",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c197ead_0f0c925f",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T16:28:28Z",
+      "side": 1,
+      "message": "Good catch — dropped the redundant length-only call. The buffered read returns 2 and lets us assert the empty content in one call.",
+      "parentUuid": "5b09e4ed_33f42c07",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7c83be_216284dc",
+        "filename": "public/fpdf_attachment.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T16:28:28Z",
+      "side": 1,
+      "message": "Done — condensed to a single sentence and left out the section number (kept \"PDF 2.0, ISO 32000-2\"). Thanks for double-checking.",
+      "parentUuid": "a1db1a2d_140f2738",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230014d6_3a0da5af",
+        "filename": "public/fpdf_attachment.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-11T16:28:28Z",
+      "side": 1,
+      "message": "Done — reworded to \"|buffer| is not modified\".",
+      "parentUuid": "60551482_76a950c6",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
