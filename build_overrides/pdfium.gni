@@ -55,3 +55,6 @@ pdf_enable_rust_png_override = false
 
 # Build PDFium with Wuffs-based GIF decoder via Skia.
 pdf_enable_wuffs_gif_override = false
+
+# Build PDFium with Skia/Rust-based JPEG decoder.
+pdf_enable_rust_jpeg_override = false

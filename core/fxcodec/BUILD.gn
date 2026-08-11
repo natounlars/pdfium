@@ -93,14 +93,24 @@ source_set("fxcodec") {
     sources += [
       "cfx_codec_memory.cpp",
       "cfx_codec_memory.h",
-      "jpeg/libjpeg_jpeg_context.cpp",
-      "jpeg/libjpeg_jpeg_context.h",
       "progressive_decoder.cpp",
       "progressive_decoder.h",
       "progressive_decoder_context.cpp",
       "progressive_decoder_context.h",
       "progressive_decoder_context_delegate.h",
     ]
+    if (pdf_use_skia && pdf_enable_rust_jpeg) {
+      sources += [
+        "jpeg/skia_jpeg_context.cpp",
+        "jpeg/skia_jpeg_context.h",
+      ]
+      deps += [ "//skia" ]
+    } else {
+      sources += [
+        "jpeg/libjpeg_jpeg_context.cpp",
+        "jpeg/libjpeg_jpeg_context.h",
+      ]
+    }
     if (pdf_enable_rust_bmp) {
       sources += [
         "bmp/skia_bmp_context.cpp",
