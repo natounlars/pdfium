@@ -37,6 +37,9 @@ class LibtiffTiffContext final : public ProgressiveDecoderContext {
   LibtiffTiffContext();
   ~LibtiffTiffContext() override;
 
+  // ProgressiveDecoderContext:
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+
   bool InitDecoder(const RetainPtr<IFX_SeekableReadStream>& file_ptr);
   bool LoadFrameInfo(int32_t frame,
                      int32_t* width,

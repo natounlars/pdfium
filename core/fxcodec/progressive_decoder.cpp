@@ -284,17 +284,6 @@ bool ProgressiveDecoder::BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
   return true;
 }
 
-FXCODEC_STATUS ProgressiveDecoder::BmpStartDecode() {
-  SetTransMethod();
-  decode_buf_.resize(GetScanlineSize());
-  FXDIB_ResampleOptions options;
-  options.bInterpolateBilinear = true;
-  weight_horz_.CalculateWeights(src_width_, 0, src_width_, src_width_, 0,
-                                src_width_, options);
-  status_ = FXCODEC_STATUS::kDecodeToBeContinued;
-  return status_;
-}
-
 FXCODEC_STATUS ProgressiveDecoder::BmpContinueDecode() {
   ProgressiveDecoderContext::Status read_res = context_->DecodeImage();
   while (read_res == ProgressiveDecoderContext::Status::kContinue) {
@@ -358,19 +347,6 @@ bool ProgressiveDecoder::GifDetectImageTypeInBuffer() {
   return false;
 }
 
-FXCODEC_STATUS ProgressiveDecoder::GifStartDecode() {
-  src_format_ = Format::k8bppRgb;
-  SetTransMethod();
-  decode_buf_.resize(GetScanlineSize());
-  FXDIB_ResampleOptions options;
-  options.bInterpolateBilinear = true;
-  weight_horz_.CalculateWeights(src_width_, 0, src_width_, src_width_, 0,
-                                src_width_, options);
-  auto* ctx = static_cast<CFX_GifContext*>(context_.get());
-  status_ = ctx->StartDecode(device_bitmap_);
-  return status_;
-}
-
 FXCODEC_STATUS ProgressiveDecoder::GifContinueDecode() {
   auto* ctx = static_cast<CFX_GifContext*>(context_.get());
   status_ = ctx->ContinueDecode();  // Success or error, never continue.
@@ -426,16 +402,6 @@ bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
   }
 }
 
-FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
-  status_ = static_cast<LibjpegJpegContext*>(context_.get())->StartDecode();
-  if (status_ == FXCODEC_STATUS::kError) {
-    device_bitmap_ = nullptr;
-    file_ = nullptr;
-    context_.reset();
-  }
-  return status_;
-}
-
 FXCODEC_STATUS ProgressiveDecoder::JpegContinueDecode() {
   status_ = static_cast<LibjpegJpegContext*>(context_.get())->ContinueDecode();
   if (status_ == FXCODEC_STATUS::kError) {
@@ -475,24 +441,6 @@ bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
   bool got_metadata = (src_width_ > 0 && src_height_ > 0);
   context_.reset();
   return got_metadata;
-}
-
-FXCODEC_STATUS ProgressiveDecoder::PngStartDecode() {
-  context_ = CreateDecoderContext(FXCODEC_IMAGE_PNG, this);
-  if (!context_) {
-    device_bitmap_ = nullptr;
-    file_ = nullptr;
-    status_ = FXCODEC_STATUS::kError;
-    return status_;
-  }
-  context_->Input(codec_memory_);
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
-  auto* ctx = static_cast<SkiaPngContext*>(context_.get());
-#else
-  auto* ctx = static_cast<LibpngPngContext*>(context_.get());
-#endif
-  status_ = ctx->StartDecode(device_bitmap_);
-  return status_;
 }
 
 FXCODEC_STATUS ProgressiveDecoder::PngContinueDecode() {
@@ -942,21 +890,28 @@ FXCODEC_STATUS ProgressiveDecoder::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
   }
 
   device_bitmap_ = std::move(bitmap);
-  switch (image_type_) {
-    case FXCODEC_IMAGE_JPG:
-      return JpegStartDecode();
-    case FXCODEC_IMAGE_BMP:
-      return BmpStartDecode();
-    case FXCODEC_IMAGE_GIF:
-      return GifStartDecode();
-    case FXCODEC_IMAGE_PNG:
-      return PngStartDecode();
-    case FXCODEC_IMAGE_TIFF:
-      status_ = FXCODEC_STATUS::kDecodeToBeContinued;
-      return status_;
-    default:
+  if (!context_) {
+    if (image_type_ == FXCODEC_IMAGE_PNG) {
+      context_ = CreateDecoderContext(FXCODEC_IMAGE_PNG, this);
+      if (!context_) {
+        device_bitmap_ = nullptr;
+        file_ = nullptr;
+        status_ = FXCODEC_STATUS::kError;
+        return status_;
+      }
+      context_->Input(codec_memory_);
+    } else {
       return FXCODEC_STATUS::kError;
+    }
   }
+
+  status_ = context_->StartDecode(device_bitmap_);
+  if (status_ == FXCODEC_STATUS::kError) {
+    device_bitmap_ = nullptr;
+    file_ = nullptr;
+    context_.reset();
+  }
+  return status_;
 }
 
 FXCODEC_STATUS ProgressiveDecoder::ContinueDecode() {

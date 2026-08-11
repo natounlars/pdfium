@@ -17,6 +17,7 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxge/calculate_pitch.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "third_party/skia/include/codec/SkBmpRustDecoder.h"
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/core/SkAlphaType.h"
@@ -74,6 +75,29 @@ void SkiaBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
 
 FXDIB_Format SkiaBmpContext::GetBitmapFormat(int bits_per_pixel) const {
   return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
+FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  ProgressiveDecoderContextDelegate::Format format =
+      ProgressiveDecoderContextDelegate::Format::kInvalid;
+  switch (components_) {
+    case 1:
+      format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
+      break;
+    case 3:
+      format = ProgressiveDecoderContextDelegate::Format::kRgb;
+      break;
+    case 4:
+      format = ProgressiveDecoderContextDelegate::Format::kRgb32;
+      break;
+    default:
+      return FXCODEC_STATUS::kError;
+  }
+  if (!delegate_->PrepareScanlineResampling(
+          decoder_->getInfo().width(), decoder_->getInfo().height(), format)) {
+    return FXCODEC_STATUS::kError;
+  }
+  return FXCODEC_STATUS::kDecodeToBeContinued;
 }
 
 ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(

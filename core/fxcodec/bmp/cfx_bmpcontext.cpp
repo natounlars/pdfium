@@ -32,6 +32,29 @@ FXDIB_Format CFX_BmpContext::GetBitmapFormat(int bits_per_pixel) const {
   return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
 }
 
+FXCODEC_STATUS CFX_BmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  ProgressiveDecoderContextDelegate::Format format =
+      ProgressiveDecoderContextDelegate::Format::kInvalid;
+  switch (bmp_.GetComponent()) {
+    case 1:
+      format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
+      break;
+    case 3:
+      format = ProgressiveDecoderContextDelegate::Format::kRgb;
+      break;
+    case 4:
+      format = ProgressiveDecoderContextDelegate::Format::kRgb32;
+      break;
+    default:
+      return FXCODEC_STATUS::kError;
+  }
+  if (!delegate_->PrepareScanlineResampling(bmp_.GetWidth(), bmp_.GetHeight(),
+                                            format, bmp_.GetPalette())) {
+    return FXCODEC_STATUS::kError;
+  }
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
 ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage() {
   return bmp_.DecodeImage();
 }

@@ -89,16 +89,13 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
   bool BmpReadMoreData(ProgressiveDecoderContext* bmp_context,
                        FXCODEC_STATUS* err_status);
   bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS BmpStartDecode();
   FXCODEC_STATUS BmpContinueDecode();
 
   bool GifReadMoreData(FXCODEC_STATUS* err_status);
   bool GifDetectImageTypeInBuffer();
-  FXCODEC_STATUS GifStartDecode();
   FXCODEC_STATUS GifContinueDecode();
 
   bool PngDetectImageTypeInBuffer();
-  FXCODEC_STATUS PngStartDecode();
   FXCODEC_STATUS PngContinueDecode();
 
   bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
@@ -106,7 +103,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
 
   bool JpegReadMoreData(FXCODEC_STATUS* err_status);
   bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  FXCODEC_STATUS JpegStartDecode();
   FXCODEC_STATUS JpegContinueDecode();
 
   int32_t GetBitsPerPixel() const {

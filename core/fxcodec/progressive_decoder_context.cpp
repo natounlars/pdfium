@@ -6,6 +6,8 @@
 
 #include "core/fxcodec/progressive_decoder_context.h"
 
+#include "core/fxge/dib/cfx_dibitmap.h"
+
 namespace fxcodec {
 
 ProgressiveDecoderContext::~ProgressiveDecoderContext() = default;
@@ -24,6 +26,11 @@ FXDIB_Format ProgressiveDecoderContext::GetBitmapFormat(
 
 std::pair<FXCODEC_STATUS, size_t> ProgressiveDecoderContext::GetFrames() {
   return {FXCODEC_STATUS::kDecodeReady, 1};
+}
+
+FXCODEC_STATUS ProgressiveDecoderContext::StartDecode(
+    RetainPtr<CFX_DIBitmap> bitmap) {
+  return FXCODEC_STATUS::kError;
 }
 
 ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeImage() {
