@@ -304,3 +304,18 @@ TEST_F(CPVT_SectionTest, OutputLines_EmptySection) {
   EXPECT_EQ(-1, line->line_info_.nEndWordIndex);
   EXPECT_FLOAT_EQ(0.0f, line->line_info_.fLineWidth);
 }
+
+TEST_F(CPVT_SectionTest, OutputLines_ZeroLengthLine) {
+  CPVT_VariableText vt(provider_.get());
+  vt.SetFontSize(10.0f);
+  // Narrow width so that the word after punctuation wraps.
+  vt.SetPlateRect(CFX_FloatRect(0, 0, 0.05f, 1000));
+  vt.SetAutoReturn(true);
+  vt.Initialize();
+
+  CPVT_Section section(&vt);
+  PopulateSectionWithText(section, {'(', 'A'});
+  section.Rearrange();
+
+  EXPECT_EQ(2, section.GetWordArraySize());
+}
