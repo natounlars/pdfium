@@ -16,7 +16,6 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/jpeg/jpeg_common.h"
 #include "core/fxcodec/scanlinedecoder.h"
-#include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
@@ -385,7 +384,7 @@ bool JpegDecoder::IsSofSegment(size_t marker_offset) const {
 
 void JpegDecoder::PatchUpKnownBadHeaderWithInvalidHeight(
     size_t dimension_offset) {
-  DCHECK(src_span_.size() > dimension_offset + 1u);
+  DCHECK_GT(src_span_.size(), dimension_offset + 1u);
   auto pData = GetWritableSrcData().subspan(dimension_offset);
   pData[0] = (orig_height_ >> 8) & 0xff;
   pData[1] = orig_height_ & 0xff;
