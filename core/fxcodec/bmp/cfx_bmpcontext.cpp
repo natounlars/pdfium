@@ -55,6 +55,20 @@ FXCODEC_STATUS CFX_BmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
   return FXCODEC_STATUS::kDecodeToBeContinued;
 }
 
+FXCODEC_STATUS CFX_BmpContext::ContinueDecode() {
+  ProgressiveDecoderContext::Status read_res = DecodeImage();
+  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
+      return error_status;
+    }
+    read_res = DecodeImage();
+  }
+  return read_res == ProgressiveDecoderContext::Status::kSuccess
+             ? FXCODEC_STATUS::kDecodeFinished
+             : FXCODEC_STATUS::kError;
+}
+
 ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage() {
   return bmp_.DecodeImage();
 }

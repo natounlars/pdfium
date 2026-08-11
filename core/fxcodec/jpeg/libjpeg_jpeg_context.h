@@ -36,7 +36,7 @@ class LibjpegJpegContext final : public ProgressiveDecoderContext {
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
 
   FXCODEC_STATUS StartDecode();
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS ContinueDecode() override;
 
   int ReadHeader(int* width,
                  int* height,

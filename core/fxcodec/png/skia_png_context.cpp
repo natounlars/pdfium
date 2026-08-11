@@ -154,6 +154,10 @@ bool SkiaPngContext::ProcessData(RetainPtr<CFX_CodecMemory> codec_memory) {
   }
 }
 
+FX_FILESIZE SkiaPngContext::GetAvailInput() const {
+  return codec_memory_ ? codec_memory_->GetUnconsumedSpan().size() : 0;
+}
+
 void SkiaPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }

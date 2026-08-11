@@ -171,7 +171,15 @@ LibtiffTiffContext::LibtiffTiffContext() = default;
 LibtiffTiffContext::~LibtiffTiffContext() = default;
 
 FXCODEC_STATUS LibtiffTiffContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  bitmap_ = std::move(bitmap);
   return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS LibtiffTiffContext::ContinueDecode() {
+  if (!Decode(bitmap_)) {
+    return FXCODEC_STATUS::kError;
+  }
+  return FXCODEC_STATUS::kDecodeFinished;
 }
 
 void TiffDeleter::operator()(TIFF* context) {
