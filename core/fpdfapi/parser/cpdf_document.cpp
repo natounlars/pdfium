@@ -25,7 +25,6 @@
 #include "core/fpdfapi/parser/cpdf_stream_acc.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fxcodec/jbig2/jbig2_document_context.h"
-#include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fx_codepage.h"
@@ -251,7 +250,7 @@ void CPDF_Document::LoadPages() {
 
   uint32_t first_page_num = linearized_header->GetFirstPageNo();
   uint32_t page_count = linearized_header->GetPageCount();
-  DCHECK(first_page_num < page_count);
+  DCHECK_LT(first_page_num, page_count);
   page_list_.resize(page_count);
   page_list_[first_page_num] = objnum;
 }

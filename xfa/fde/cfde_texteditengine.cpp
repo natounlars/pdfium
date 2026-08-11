@@ -9,7 +9,6 @@
 #include <algorithm>
 #include <utility>
 
-#include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_extension.h"
@@ -1205,8 +1204,8 @@ void CFDE_TextEditEngine::RebuildPieces() {
 
 std::pair<int32_t, CFX_RectF> CFDE_TextEditEngine::GetCharacterInfo(
     int32_t start_idx) {
-  DCHECK(start_idx >= 0);
-  DCHECK(static_cast<size_t>(start_idx) <= text_length_);
+  DCHECK_GE(start_idx, 0);
+  DCHECK_LE(static_cast<size_t>(start_idx), text_length_);
 
   // Make sure the current available data is fresh.
   Layout();

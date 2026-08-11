@@ -27,7 +27,7 @@
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fpdfapi/parser/object_tree_traversal_util.h"
-#include "core/fxcrt/check.h"
+#include "core/fxcrt/check_op.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fixed_size_data_vector.h"
 #include "core/fxcrt/fx_extension.h"
@@ -241,7 +241,8 @@ void CPDF_Creator::InitNewObjNumOffsets() {
 }
 
 CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage1() {
-  DCHECK(stage_ > Stage::kInvalid || stage_ < Stage::kInitWriteObjs20);
+  DCHECK_GT(stage_, Stage::kInvalid);
+  DCHECK_LT(stage_, Stage::kInitWriteObjs20);
   if (stage_ == Stage::kInit0) {
     if (!parser_ || (security_changed_ && is_original_)) {
       is_incremental_ = false;
@@ -294,8 +295,8 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage1() {
 }
 
 CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage2() {
-  DCHECK(stage_ >= Stage::kInitWriteObjs20 ||
-         stage_ < Stage::kInitWriteXRefs80);
+  DCHECK_GE(stage_, Stage::kInitWriteObjs20);
+  DCHECK_LT(stage_, Stage::kInitWriteXRefs80);
   if (stage_ == Stage::kInitWriteObjs20) {
     if (!is_incremental_ && parser_) {
       cur_obj_num_ = 0;
@@ -341,8 +342,8 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage2() {
 }
 
 CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage3() {
-  DCHECK(stage_ >= Stage::kInitWriteXRefs80 ||
-         stage_ < Stage::kWriteTrailerAndFinish90);
+  DCHECK_GE(stage_, Stage::kInitWriteXRefs80);
+  DCHECK_LT(stage_, Stage::kWriteTrailerAndFinish90);
 
   uint32_t dwLastObjNum = last_obj_num_;
   if (stage_ == Stage::kInitWriteXRefs80) {
@@ -453,7 +454,7 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage3() {
 }
 
 CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage4() {
-  DCHECK(stage_ >= Stage::kWriteTrailerAndFinish90);
+  DCHECK_GE(stage_, Stage::kWriteTrailerAndFinish90);
 
   bool bXRefStream = is_incremental_ && parser_->IsXRefStream();
   if (!bXRefStream) {
