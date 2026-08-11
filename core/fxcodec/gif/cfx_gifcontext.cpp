@@ -18,7 +18,6 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/byteorder.h"
-#include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_safe_types.h"
@@ -136,60 +135,7 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
   return delegate_->ReadMoreData(cur_pos, &dummy_status);
 }
 
-bool CFX_GifContext::DetectImageType(ImageInfo* info,
-                                     CFX_DIBAttribute* attribute) {
-  DCHECK(info);
-  int width = 0;
-  int height = 0;
-  ProgressiveDecoderContext::Status read_res = ReadHeader(&width, &height);
-  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
-    FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
-    if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
-      return false;
-    }
-    read_res = ReadHeader(&width, &height);
-  }
-  if (read_res != ProgressiveDecoderContext::Status::kSuccess) {
-    return false;
-  }
-  info->width = width;
-  info->height = height;
-  info->components_count = 1;
-  info->bits_per_component = 8;
-  info->format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
-  info->palette = {};
-  return true;
-}
-
-std::pair<FXCODEC_STATUS, size_t> CFX_GifContext::GetFrames() {
-  while (true) {
-    ProgressiveDecoderContext::Status read_res = GetFrame();
-    size_t frame_num = read_res == ProgressiveDecoderContext::Status::kSuccess
-                           ? GetFrameNum()
-                           : 0;
-    while (read_res == ProgressiveDecoderContext::Status::kContinue) {
-      FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
-      if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
-        return {error_status, 0};
-      }
-      read_res = GetFrame();
-      frame_num = read_res == ProgressiveDecoderContext::Status::kSuccess
-                      ? GetFrameNum()
-                      : 0;
-    }
-    if (read_res == ProgressiveDecoderContext::Status::kSuccess) {
-      return {FXCODEC_STATUS::kDecodeReady, frame_num};
-    }
-    return {FXCODEC_STATUS::kError, 0};
-  }
-}
-
 FXCODEC_STATUS CFX_GifContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
-  if (!delegate_->PrepareScanlineResampling(
-          width_, height_,
-          ProgressiveDecoderContextDelegate::Format::k8bppRgb)) {
-    return FXCODEC_STATUS::kError;
-  }
   bitmap_ = std::move(bitmap);
   return FXCODEC_STATUS::kDecodeToBeContinued;
 }
