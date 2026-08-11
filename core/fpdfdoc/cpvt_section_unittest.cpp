@@ -304,3 +304,23 @@ TEST_F(CPVT_SectionTest, OutputLines_EmptySection) {
   EXPECT_EQ(-1, line->line_info_.nEndWordIndex);
   EXPECT_FLOAT_EQ(0.0f, line->line_info_.fLineWidth);
 }
+
+TEST_F(CPVT_SectionTest, OutputLines_UnpairedSurrogates) {
+  CPVT_VariableText vt(provider_.get());
+  SetVariableTextDefaults(vt);
+  vt.Initialize();
+
+  CPVT_Section section(&vt);
+  // Unpaired low surrogate (0xDC00) and high surrogate (0xD800) mixed with
+  // ASCII.
+  PopulateSectionWithText(section, {0xDC00, 'A', 0xD800, 'B'});
+  section.Rearrange();
+
+  ASSERT_EQ(4, section.GetWordArraySize());
+  // Layout should safely fall back to sequential LTR ordering (monotonically
+  // increasing X coordinates) without crashing.
+  for (int i = 0; i < 3; ++i) {
+    EXPECT_LT(section.GetWordFromArray(i)->fWordX,
+              section.GetWordFromArray(i + 1)->fWordX);
+  }
+}
