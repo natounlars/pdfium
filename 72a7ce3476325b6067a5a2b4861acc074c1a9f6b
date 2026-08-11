@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b655c2a2_49b8cdaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-11T14:38:46Z",
+      "side": 1,
+      "message": "Not yet, still seems to be 2 dashes on the gerrit end.",
+      "parentUuid": "db552cdf_093ba9bd",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "04cbb6dd_3f45f58e",
@@ -33,6 +51,41 @@
       "side": 1,
       "message": "Done — removed.",
       "parentUuid": "a6a6089f_8fbf02fe",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb5557c_863184f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-11T14:38:46Z",
+      "side": 1,
+      "message": "Not yet. `git cl upload` generally doesn\u0027t push your local commit message changes.",
+      "parentUuid": "04cbb6dd_3f45f58e",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d91748_f8912f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-11T14:38:46Z",
+      "side": 1,
+      "message": "Thanks! A few more suggestions.",
       "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -91,6 +144,29 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b09e4ed_33f42c07",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-11T14:38:46Z",
+      "side": 1,
+      "message": "Is this call a duplicate? Seems like length is already fetched earlier?",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 79
+      },
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8a35dc3_d29671e8",
@@ -105,6 +181,52 @@
       "side": 1,
       "message": "Done — added a comment noting the too-small buffer must be left unmodified.",
       "parentUuid": "f91c4532_62b693c8",
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec676b5_826b92d2",
+        "filename": "public/fpdf_attachment.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-11T14:38:46Z",
+      "side": 1,
+      "message": "Maybe something like:\n\n\"Get the associated file relationship string (/AFRelationship entry, ISO 32000-2:2020, Section 7.11.3)\"\n\nInstead of having to repeat it in the next like to just mention that it is in the specification.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 76
+      },
+      "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60551482_76a950c6",
+        "filename": "public/fpdf_attachment.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-11T14:38:46Z",
+      "side": 1,
+      "message": "\"|buffer| is not modified\" maybe?",
+      "range": {
+        "startLine": 230,
+        "startChar": 32,
+        "endLine": 230,
+        "endChar": 60
+      },
       "revId": "72a7ce3476325b6067a5a2b4861acc074c1a9f6b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
