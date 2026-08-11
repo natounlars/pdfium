@@ -24,7 +24,9 @@ namespace fxcodec {
 namespace {
 
 pdfium::span<const uint8_t> JpegScanSOI(pdfium::span<const uint8_t> src_span) {
-  DCHECK(!src_span.empty());
+  if (src_span.size() < 2) {
+    return src_span;
+  }
   for (size_t offset = 0; offset + 1 < src_span.size(); ++offset) {
     if (src_span[offset] == 0xff && src_span[offset + 1] == 0xd8) {
       return src_span.subspan(offset);
@@ -47,7 +49,9 @@ std::unique_ptr<ScanlineDecoder> SkiaScanlineDecoder::Create(
     int nComps,
     bool ColorTransform,
     uint32_t scale_denom) {
-  DCHECK(!src_span.empty());
+  if (src_span.empty()) {
+    return nullptr;
+  }
   auto decoder = std::make_unique<SkiaScanlineDecoder>();
   if (!decoder->CreateImpl(src_span, width, height, nComps, ColorTransform,
                            scale_denom)) {
