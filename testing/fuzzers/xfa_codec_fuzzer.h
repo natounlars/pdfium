@@ -8,7 +8,6 @@
 #include <memory>
 #include <utility>
 
-#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/progressive_decoder.h"
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -32,9 +31,8 @@ class XFACodecFuzzer {
     // SAFETY: required from caller, enforced by UNSAFE_BUFFER_USAGE.
     auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(
         UNSAFE_BUFFERS(pdfium::span(data, size)));
-    CFX_DIBAttribute attr;
     FXCODEC_STATUS status =
-        decoder->LoadImageInfo(std::move(source), type, &attr, true);
+        decoder->LoadImageInfo(std::move(source), type, true);
     if (status != FXCODEC_STATUS::kFrameReady) {
       return 0;
     }

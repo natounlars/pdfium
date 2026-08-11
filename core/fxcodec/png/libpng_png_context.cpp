@@ -167,8 +167,7 @@ void LibpngPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }
 
-bool LibpngPngContext::DetectImageType(ImageInfo* info,
-                                       CFX_DIBAttribute* attribute) {
+bool LibpngPngContext::DetectImageType(ImageInfo* info) {
   DCHECK(info);
   width_ = 0;
   height_ = 0;

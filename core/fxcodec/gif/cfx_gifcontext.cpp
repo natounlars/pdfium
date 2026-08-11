@@ -136,8 +136,7 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
   return delegate_->ReadMoreData(cur_pos, &dummy_status);
 }
 
-bool CFX_GifContext::DetectImageType(ImageInfo* info,
-                                     CFX_DIBAttribute* attribute) {
+bool CFX_GifContext::DetectImageType(ImageInfo* info) {
   DCHECK(info);
   int width = 0;
   int height = 0;

@@ -15,9 +15,7 @@
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
 class ProgressiveDecoderContextDelegate;
-
 class LibjpegJpegContext final : public ProgressiveDecoderContext {
  public:
   // Result codes for ReadHeader()/ReadScanline():
@@ -32,7 +30,7 @@ class LibjpegJpegContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  bool DetectImageType(ImageInfo* info) override;
   FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode() override;
@@ -42,10 +40,7 @@ class LibjpegJpegContext final : public ProgressiveDecoderContext {
 
  private:
   FXCODEC_STATUS StartDecode();
-  int ReadHeader(int* width,
-                 int* height,
-                 int* nComps,
-                 CFX_DIBAttribute* attribute);
+  int ReadHeader(ImageInfo* info);
   bool StartScanline();
   int ReadScanline(uint8_t* dest_buf);
   void SyncCodecMemory();

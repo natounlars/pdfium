@@ -155,8 +155,7 @@ void SkiaPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }
 
-bool SkiaPngContext::DetectImageType(ImageInfo* info,
-                                     CFX_DIBAttribute* attribute) {
+bool SkiaPngContext::DetectImageType(ImageInfo* info) {
   DCHECK(info);
   if (ContinueDecode(codec_memory_)) {
     FXCODEC_STATUS status = FXCODEC_STATUS::kError;

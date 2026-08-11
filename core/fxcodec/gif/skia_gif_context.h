@@ -27,7 +27,7 @@ class SkiaGifContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  bool DetectImageType(ImageInfo* info) override;
   std::pair<FXCODEC_STATUS, size_t> GetFrames() override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode() override;

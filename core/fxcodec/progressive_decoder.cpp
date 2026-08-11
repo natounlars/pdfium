@@ -218,8 +218,7 @@ pdfium::span<uint8_t> ProgressiveDecoder::AskImageBuf() {
   return device_bitmap_->GetWritableBuffer();
 }
 
-bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
-                                         CFX_DIBAttribute* pAttribute) {
+bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType) {
   context_ = CreateDecoderContext(imageType, this, file_);
   if (!context_) {
     status_ = FXCODEC_STATUS::kError;
@@ -239,7 +238,7 @@ bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
     context_->Input(codec_memory_);
   }
   ProgressiveDecoderContext::ImageInfo info;
-  if (!context_->DetectImageType(&info, pAttribute)) {
+  if (!context_->DetectImageType(&info)) {
     context_.reset();
     status_ = FXCODEC_STATUS::kError;
     return false;
@@ -249,6 +248,9 @@ bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
   src_components_count_ = info.components_count;
   src_bits_per_component_ = info.bits_per_component;
   src_format_ = info.format;
+  x_dpi_ = info.x_dpi;
+  y_dpi_ = info.y_dpi;
+  dpi_unit_ = info.dpi_unit;
   if (!info.palette.empty()) {
     src_palette_.assign(info.palette.begin(), info.palette.end());
   } else {
@@ -309,10 +311,7 @@ bool ProgressiveDecoder::ReadMoreDataInternal(size_t unconsumed_bytes,
 FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
     RetainPtr<IFX_SeekableReadStream> pFile,
     FXCODEC_IMAGE_TYPE imageType,
-    CFX_DIBAttribute* pAttribute,
     bool bSkipImageTypeCheck) {
-  DCHECK(pAttribute);
-
   switch (status_) {
     case FXCODEC_STATUS::kFrameReady:
     case FXCODEC_STATUS::kFrameToBeContinued:
@@ -333,8 +332,10 @@ FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
   src_height_ = 0;
   src_components_count_ = 0;
   src_bits_per_component_ = 0;
-  if (imageType != FXCODEC_IMAGE_UNKNOWN &&
-      DetectImageType(imageType, pAttribute)) {
+  x_dpi_ = -1;
+  y_dpi_ = -1;
+  dpi_unit_ = ResUnit::kNone;
+  if (imageType != FXCODEC_IMAGE_UNKNOWN && DetectImageType(imageType)) {
     image_type_ = imageType;
     status_ = FXCODEC_STATUS::kFrameReady;
     return status_;
@@ -347,7 +348,7 @@ FXCODEC_STATUS ProgressiveDecoder::LoadImageInfo(
   }
 
   for (int type = FXCODEC_IMAGE_UNKNOWN + 1; type < FXCODEC_IMAGE_MAX; type++) {
-    if (DetectImageType(static_cast<FXCODEC_IMAGE_TYPE>(type), pAttribute)) {
+    if (DetectImageType(static_cast<FXCODEC_IMAGE_TYPE>(type))) {
       image_type_ = static_cast<FXCODEC_IMAGE_TYPE>(type);
       status_ = FXCODEC_STATUS::kFrameReady;
       return status_;

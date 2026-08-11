@@ -28,15 +28,23 @@ class CFX_DIBitmap;
 
 namespace fxcodec {
 
-class CFX_DIBAttribute;
-
 class ProgressiveDecoderContext {
  public:
+  enum class ResUnit : uint16_t {
+    kNone = 0,
+    kInch,
+    kCentimeter,
+    kMeter,
+  };
+
   struct ImageInfo {
     int width = 0;
     int height = 0;
     int components_count = 0;
     int bits_per_component = 0;
+    int32_t x_dpi = -1;
+    int32_t y_dpi = -1;
+    ResUnit dpi_unit = ResUnit::kNone;
     ProgressiveDecoderContextDelegate::Format format =
         ProgressiveDecoderContextDelegate::Format::kInvalid;
     pdfium::span<const FX_ARGB> palette;
@@ -53,7 +61,7 @@ class ProgressiveDecoderContext {
   virtual FX_FILESIZE GetAvailInput() const;
   virtual void Input(RetainPtr<CFX_CodecMemory> codec_memory);
 
-  virtual bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute);
+  virtual bool DetectImageType(ImageInfo* info);
   virtual FXDIB_Format GetBitmapFormat(int bits_per_pixel) const;
   virtual std::pair<FXCODEC_STATUS, size_t> GetFrames();
   virtual FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);

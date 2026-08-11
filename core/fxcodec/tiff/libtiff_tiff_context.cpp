@@ -10,7 +10,6 @@
 #include <utility>
 
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/check.h"
@@ -175,26 +174,12 @@ LibtiffTiffContext::LibtiffTiffContext(
 
 LibtiffTiffContext::~LibtiffTiffContext() = default;
 
-bool LibtiffTiffContext::DetectImageType(ImageInfo* info,
-                                         CFX_DIBAttribute* attribute) {
+bool LibtiffTiffContext::DetectImageType(ImageInfo* info) {
   DCHECK(info);
   if (!tif_ctx_) {
     return false;
   }
-  int32_t width = 0;
-  int32_t height = 0;
-  int32_t comps = 0;
-  int32_t bpc = 0;
-  if (!LoadFrameInfo(0, &width, &height, &comps, &bpc, attribute)) {
-    return false;
-  }
-  info->width = width;
-  info->height = height;
-  info->components_count = 4;
-  info->bits_per_component = bpc;
-  info->format = ProgressiveDecoderContextDelegate::Format::kInvalid;
-  info->palette = {};
-  return true;
+  return LoadFrameInfo(0, info);
 }
 
 FXCODEC_STATUS LibtiffTiffContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
@@ -230,13 +215,8 @@ bool LibtiffTiffContext::InitDecoder(
   return !!tif_ctx_;
 }
 
-bool LibtiffTiffContext::LoadFrameInfo(int32_t frame,
-                                       int32_t* width,
-                                       int32_t* height,
-                                       int32_t* comps,
-                                       int32_t* bpc,
-                                       CFX_DIBAttribute* pAttribute) {
-  DCHECK(pAttribute);
+bool LibtiffTiffContext::LoadFrameInfo(int32_t frame, ImageInfo* info) {
+  DCHECK(info);
 
   if (!TIFFSetDirectory(tif_ctx_.get(), (uint16_t)frame)) {
     return false;
@@ -255,22 +235,21 @@ bool LibtiffTiffContext::LoadFrameInfo(int32_t frame,
 
   uint16_t tif_resunit = 0;
   if (TIFFGetField(tif_ctx_.get(), TIFFTAG_RESOLUTIONUNIT, &tif_resunit)) {
-    pAttribute->dpi_unit_ =
-        static_cast<CFX_DIBAttribute::ResUnit>(tif_resunit - 1);
+    info->dpi_unit = static_cast<ResUnit>(tif_resunit - 1);
   } else {
-    pAttribute->dpi_unit_ = CFX_DIBAttribute::kResUnitInch;
+    info->dpi_unit = ResUnit::kInch;
   }
 
   float tif_xdpi = 0.0f;
   TIFFGetField(tif_ctx_.get(), TIFFTAG_XRESOLUTION, &tif_xdpi);
   if (tif_xdpi) {
-    pAttribute->x_dpi_ = static_cast<int32_t>(tif_xdpi + 0.5f);
+    info->x_dpi = static_cast<int32_t>(tif_xdpi + 0.5f);
   }
 
   float tif_ydpi = 0.0f;
   TIFFGetField(tif_ctx_.get(), TIFFTAG_YRESOLUTION, &tif_ydpi);
   if (tif_ydpi) {
-    pAttribute->y_dpi_ = static_cast<int32_t>(tif_ydpi + 0.5f);
+    info->y_dpi = static_cast<int32_t>(tif_ydpi + 0.5f);
   }
 
   FX_SAFE_INT32 checked_width = tif_width;
@@ -279,10 +258,12 @@ bool LibtiffTiffContext::LoadFrameInfo(int32_t frame,
     return false;
   }
 
-  *width = checked_width.ValueOrDie();
-  *height = checked_height.ValueOrDie();
-  *comps = tif_comps;
-  *bpc = tif_bpc;
+  info->width = checked_width.ValueOrDie();
+  info->height = checked_height.ValueOrDie();
+  info->components_count = 4;
+  info->bits_per_component = tif_bpc;
+  info->format = ProgressiveDecoderContextDelegate::Format::kInvalid;
+  info->palette = {};
   if (tif_rps > tif_height) {
     tif_rps = tif_height;
     TIFFSetField(tif_ctx_.get(), TIFFTAG_ROWSPERSTRIP, tif_rps);
