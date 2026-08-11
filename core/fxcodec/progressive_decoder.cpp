@@ -911,46 +911,11 @@ std::pair<FXCODEC_STATUS, size_t> ProgressiveDecoder::GetFrames() {
     return {FXCODEC_STATUS::kError, 0};
   }
 
-  switch (image_type_) {
-    case FXCODEC_IMAGE_JPG:
-    case FXCODEC_IMAGE_BMP:
-    case FXCODEC_IMAGE_PNG:
-    case FXCODEC_IMAGE_TIFF:
-      frame_number_ = 1;
-      status_ = FXCODEC_STATUS::kDecodeReady;
-      return {status_, 1};
-    case FXCODEC_IMAGE_GIF: {
-      auto* ctx = static_cast<CFX_GifContext*>(context_.get());
-      while (true) {
-        ProgressiveDecoderContext::Status readResult = ctx->GetFrame();
-        frame_number_ =
-            readResult == ProgressiveDecoderContext::Status::kSuccess
-                ? ctx->GetFrameNum()
-                : 0;
-        while (readResult == ProgressiveDecoderContext::Status::kContinue) {
-          FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
-          if (!GifReadMoreData(&error_status)) {
-            return {error_status, 0};
-          }
-
-          readResult = ctx->GetFrame();
-          frame_number_ =
-              readResult == ProgressiveDecoderContext::Status::kSuccess
-                  ? ctx->GetFrameNum()
-                  : 0;
-        }
-        if (readResult == ProgressiveDecoderContext::Status::kSuccess) {
-          status_ = FXCODEC_STATUS::kDecodeReady;
-          return {status_, frame_number_};
-        }
-        context_ = nullptr;
-        status_ = FXCODEC_STATUS::kError;
-        return {status_, 0};
-      }
-    }
-    default:
-      return {FXCODEC_STATUS::kError, 0};
-  }
+  auto result = context_ ? context_->GetFrames()
+                         : std::pair{FXCODEC_STATUS::kDecodeReady, size_t{1}};
+  status_ = result.first;
+  frame_number_ = result.second;
+  return result;
 }
 
 FXCODEC_STATUS ProgressiveDecoder::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
