@@ -12,7 +12,6 @@
 
 #include "build/build_config.h"
 #include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/gif/cfx_gifcontext.h"
 #include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcodec/tiff/libtiff_tiff_context.h"
@@ -44,6 +43,11 @@
 #else
 #include "core/fxcodec/bmp/cfx_bmpcontext.h"
 #endif
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_WUFFS_GIF)
+#include "core/fxcodec/gif/skia_gif_context.h"
+#else
+#include "core/fxcodec/gif/cfx_gifcontext.h"
+#endif
 // TODO(https://crbug.com/444045690): Remove `pdf_enable_rust_png` from the
 // condition below once this build mode has been tested and stabilized.
 // (Chromium already sets `pdf_use_skia_override = true` so having an extra
@@ -72,7 +76,11 @@ std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
       return std::make_unique<CFX_BmpContext>(delegate);
 #endif
     case FXCODEC_IMAGE_GIF:
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_WUFFS_GIF)
+      return std::make_unique<SkiaGifContext>(delegate);
+#else
       return std::make_unique<CFX_GifContext>(delegate);
+#endif
     case FXCODEC_IMAGE_JPG: {
       auto context = std::make_unique<LibjpegJpegContext>(delegate);
       if (!context->create_ok_) {
