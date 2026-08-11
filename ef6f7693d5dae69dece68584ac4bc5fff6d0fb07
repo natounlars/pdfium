@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f08215_99785f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-11T05:46:16Z",
+      "side": 1,
+      "message": "Hey guys quick cl to replace check with specific variants. This should be all of them. Do let me know if you want to make this change smaller by splitting it for each individual type (I made this CL slightly larger, 112 locations) because I saw a previous CL for this issue do the same. Thanks!",
+      "revId": "ef6f7693d5dae69dece68584ac4bc5fff6d0fb07",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
