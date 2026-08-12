@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94be1512_3d80abdd",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2683617_47b390be",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df51d5e8_98a88fba",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-11T23:48:07Z",
       "side": 1,
       "message": "Not used?",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872a43f5_d428d7ba",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df51d5e8_98a88fba",
       "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b633b4_e8ba9b48",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "Can be consolidated later after resolving build switch issues.",
+      "parentUuid": "392874a2_ea06023f",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef275878_949e0018",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-08-11T23:48:07Z",
       "side": 1,
       "message": "Not needed, as previously discussed.",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288029f8_916ed756",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef275878_949e0018",
       "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -86,6 +158,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36c548d_2803ca44",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "Support for untransformed/CMYK JPEG streams via SkiaScanlineDecoder can be added as Skia\u0027s JPEG color space capabilities expand.",
+      "parentUuid": "05fdf054_662ebdec",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5afaf2c7_af40baac",
@@ -103,6 +193,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6434f7a_c1c928b0",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5afaf2c7_af40baac",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c56e0c47_d2b1dcdc",
@@ -116,6 +224,24 @@
       "writtenOn": "2026-08-11T23:48:07Z",
       "side": 1,
       "message": "Duplicate code?",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c956e560_51a8684b",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "yes, for the moment.  It is intentionally mirrored to ensure identical memory stride layout when LibjpegScanlineDecoder is stripped from the build.",
+      "parentUuid": "c56e0c47_d2b1dcdc",
       "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -143,6 +269,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6d75ec_7ff9b217",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ec6fc5_45c4cc93",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c0272f_fdbca469",
@@ -156,6 +306,24 @@
       "writtenOn": "2026-08-11T23:48:07Z",
       "side": 1,
       "message": "So SkiaScanlineDecoder still needs libjpeg-turbo underneath?",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad60ff27_4a622561",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T00:08:24Z",
+      "side": 1,
+      "message": "For the moment, yes. Once we land the follow-on CL to rewire ProgressiveDecoder, libjpeg-turbo will no longer be linked or used when the Rust JPEG flag is active.",
+      "parentUuid": "a7c0272f_fdbca469",
       "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
