@@ -210,6 +210,15 @@ config("skia_config") {
       "SK_CODEC_ENCODES_PNG_WITH_RUST",
     ]
   }
+
+  if (pdf_enable_rust_jpeg) {
+    defines += [
+      "SK_CODEC_DECODES_JPEG",
+      "SK_CODEC_DECODES_JPEG_WITH_RUST",
+    ]
+  } else {
+    defines += [ "SK_CODEC_DECODES_JPEG" ]
+  }
 }
 
 # Internal-facing config for Skia library code.
