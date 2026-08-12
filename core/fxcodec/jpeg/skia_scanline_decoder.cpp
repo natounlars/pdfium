@@ -4,7 +4,6 @@
 
 #include "core/fxcodec/jpeg/skia_scanline_decoder.h"
 
-#include <algorithm>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -49,15 +48,12 @@ std::unique_ptr<ScanlineDecoder> SkiaScanlineDecoder::Create(
     pdfium::span<const uint8_t> src_span,
     uint32_t width,
     uint32_t height,
-    int nComps,
+    int num_components,
     bool ColorTransform,
     uint32_t scale_denom) {
-  if (src_span.empty()) {
-    return nullptr;
-  }
   auto decoder = std::make_unique<SkiaScanlineDecoder>();
-  if (!decoder->CreateImpl(src_span, width, height, nComps, ColorTransform,
-                           scale_denom)) {
+  if (!decoder->CreateImpl(src_span, width, height, num_components,
+                           ColorTransform, scale_denom)) {
     return nullptr;
   }
   return decoder;
@@ -70,7 +66,7 @@ SkiaScanlineDecoder::~SkiaScanlineDecoder() = default;
 bool SkiaScanlineDecoder::CreateImpl(pdfium::span<const uint8_t> src_span,
                                      uint32_t width,
                                      uint32_t height,
-                                     int nComps,
+                                     int num_components,
                                      bool ColorTransform,
                                      uint32_t scale_denom) {
   DCHECK(scale_denom == 1 || scale_denom == 2 || scale_denom == 4 ||
@@ -78,7 +74,7 @@ bool SkiaScanlineDecoder::CreateImpl(pdfium::span<const uint8_t> src_span,
   if (!ColorTransform) {
     return false;
   }
-  if (nComps != 1 && nComps != 3) {
+  if (num_components != 1 && num_components != 3) {
     return false;
   }
 
@@ -102,7 +98,7 @@ bool SkiaScanlineDecoder::CreateImpl(pdfium::span<const uint8_t> src_span,
     return false;
   }
 
-  comps_ = nComps;
+  comps_ = num_components;
   bpc_ = 8;
   output_width_ = ScaledJpegSize(orig_width_, scale_denom_);
   output_height_ = ScaledJpegSize(orig_height_, scale_denom_);
@@ -133,7 +129,7 @@ bool SkiaScanlineDecoder::Rewind() {
       color_type = kRGB_888x_SkColorType;
       break;
     default:
-      return false;
+      NOTREACHED();
   }
 
   SkImageInfo dst_info = SkImageInfo::Make(output_width_, output_height_,

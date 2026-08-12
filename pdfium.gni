@@ -71,6 +71,9 @@ declare_args() {
   # Note that `pdf_enable_rust_png` requires Skia and Rust support.
   pdf_enable_rust_png = pdf_enable_rust_png_override
 
+  # Build PDFium with Skia/Rust-based JPEG decoder.
+  pdf_enable_rust_jpeg = pdf_enable_rust_jpeg_override
+
   # Build PDFium standalone. Now only controls whether the test binaries
   # are built. Most logic is conditioned by build_with_chromium.
   pdf_is_standalone = false

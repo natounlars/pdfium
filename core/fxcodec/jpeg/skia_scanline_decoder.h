@@ -25,7 +25,7 @@ class SkiaScanlineDecoder final : public ScanlineDecoder {
       pdfium::span<const uint8_t> src_span,
       uint32_t width,
       uint32_t height,
-      int nComps,
+      int num_components,
       bool ColorTransform,
       uint32_t scale_denom);
 
@@ -44,7 +44,7 @@ class SkiaScanlineDecoder final : public ScanlineDecoder {
   bool CreateImpl(pdfium::span<const uint8_t> src_span,
                   uint32_t width,
                   uint32_t height,
-                  int nComps,
+                  int num_components,
                   bool ColorTransform,
                   uint32_t scale_denom);
   void CalcPitch();
