@@ -5439,6 +5439,84 @@ TEST_F(FPDFEditEmbedderTest, GetRenderedBitmapForTextWithBadParameters) {
                                              text_object, 1));
 }
 
+TEST_F(FPDFEditEmbedderTest, GetRenderedStrokePattern) {
+  ASSERT_TRUE(OpenDocument("pattern_stroke.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  FPDF_PAGEOBJECT path_object = FPDFPage_GetObject(page.get(), 0);
+  ASSERT_EQ(FPDF_PAGEOBJ_PATH, FPDFPageObj_GetType(path_object));
+
+  ScopedFPDFBitmap bitmap(
+      FPDFPageObj_GetRenderedStrokePattern(document(), path_object));
+  ASSERT_TRUE(bitmap);
+
+  // The pattern cell is 72x72 units, and is rendered at a 1:1 scale.
+  ASSERT_EQ(72, FPDFBitmap_GetWidth(bitmap.get()));
+  ASSERT_EQ(72, FPDFBitmap_GetHeight(bitmap.get()));
+  ASSERT_EQ(FPDFBitmap_BGRA, FPDFBitmap_GetFormat(bitmap.get()));
+
+  // This is the case when a colored pattern has a color of its own.
+  auto buffer = UNSAFE_TODO(pdfium::span(
+      static_cast<const uint8_t*>(FPDFBitmap_GetBuffer(bitmap.get())), 4u));
+  EXPECT_EQ(0x2c, buffer[0]);  // Blue.
+  EXPECT_EQ(0x1b, buffer[1]);  // Green.
+  EXPECT_EQ(0xee, buffer[2]);  // Red.
+  EXPECT_EQ(0xff, buffer[3]);  // Alpha.
+}
+
+TEST_F(FPDFEditEmbedderTest, GetRenderedStrokePatternUncolored) {
+  ASSERT_TRUE(OpenDocument("pattern_stroke_uncolored.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  FPDF_PAGEOBJECT path_object = FPDFPage_GetObject(page.get(), 0);
+  ASSERT_EQ(FPDF_PAGEOBJ_PATH, FPDFPageObj_GetType(path_object));
+
+  ScopedFPDFBitmap bitmap(
+      FPDFPageObj_GetRenderedStrokePattern(document(), path_object));
+  ASSERT_TRUE(bitmap);
+
+  ASSERT_EQ(72, FPDFBitmap_GetWidth(bitmap.get()));
+  ASSERT_EQ(72, FPDFBitmap_GetHeight(bitmap.get()));
+  ASSERT_EQ(FPDFBitmap_BGRA, FPDFBitmap_GetFormat(bitmap.get()));
+
+  // This is the case when an uncolored pattern has no color of its own.
+  auto buffer = UNSAFE_TODO(pdfium::span(
+      static_cast<const uint8_t*>(FPDFBitmap_GetBuffer(bitmap.get())), 4u));
+  EXPECT_EQ(0xff, buffer[0]);  // Blue.
+  EXPECT_EQ(0x00, buffer[1]);  // Green.
+  EXPECT_EQ(0x00, buffer[2]);  // Red.
+  EXPECT_EQ(0xff, buffer[3]);  // Alpha.
+}
+
+TEST_F(FPDFEditEmbedderTest, GetRenderedStrokePatternBadParams) {
+  ASSERT_TRUE(OpenDocument("pattern_stroke.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  FPDF_PAGEOBJECT path_object = FPDFPage_GetObject(page.get(), 0);
+  ASSERT_TRUE(path_object);
+
+  // Simple bad parameters testing.
+  EXPECT_FALSE(FPDFPageObj_GetRenderedStrokePattern(nullptr, nullptr));
+  EXPECT_FALSE(FPDFPageObj_GetRenderedStrokePattern(document(), nullptr));
+  EXPECT_FALSE(FPDFPageObj_GetRenderedStrokePattern(nullptr, path_object));
+  EXPECT_FALSE(FPDFPageObj_GetRenderedStrokePattern(document(), nullptr));
+}
+
+TEST_F(FPDFEditEmbedderTest, GetRenderedStrokePatternNoPattern) {
+  ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  FPDF_PAGEOBJECT path_object = FPDFPage_GetObject(page.get(), 0);
+  ASSERT_EQ(FPDF_PAGEOBJ_PATH, FPDFPageObj_GetType(path_object));
+
+  // The stroke color is a plain color, not a pattern.
+  EXPECT_FALSE(FPDFPageObj_GetRenderedStrokePattern(document(), path_object));
+}
+
 TEST_F(FPDFEditEmbedderTest, GetRenderedBitmapForRotatedImage) {
   ScopedFPDFDocument doc(FPDF_CreateNewDocument());
   ScopedFPDFPage page(FPDFPage_New(doc.get(), 0, 100, 100));

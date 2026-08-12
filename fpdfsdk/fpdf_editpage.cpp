@@ -25,12 +25,15 @@
 #include "core/fpdfapi/page/cpdf_pathobject.h"
 #include "core/fpdfapi/page/cpdf_shadingobject.h"
 #include "core/fpdfapi/page/cpdf_textobject.h"
+#include "core/fpdfapi/page/cpdf_tilingpattern.h"
 #include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_number.h"
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/render/cpdf_docrenderdata.h"
+#include "core/fpdfapi/render/cpdf_rendercontext.h"
+#include "core/fpdfapi/render/cpdf_renderoptions.h"
 #include "core/fpdfdoc/cpdf_annot.h"
 #include "core/fpdfdoc/cpdf_annotlist.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -42,6 +45,8 @@
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/unowned_ptr.h"
+#include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "public/fpdf_formfill.h"
 
@@ -191,6 +196,89 @@ ByteString FormatPDFDate(time_t current_time, const tm& local_time) {
                              abs_offset_minutes / kMinutesPerHour,
                              abs_offset_minutes % kMinutesPerHour);
   return date;
+}
+
+FPDF_BITMAP RenderTilingPatternToBitmap(CPDF_Pattern& pattern,
+                                        CPDF_Document& doc,
+                                        CPDF_PageObject& page_obj) {
+  CPDF_TilingPattern* tiling_pattern = pattern.AsTilingPattern();
+  if (!tiling_pattern) {
+    return nullptr;
+  }
+  const std::unique_ptr<CPDF_Form> pattern_form =
+      tiling_pattern->Load(&page_obj);
+  if (!pattern_form) {
+    return nullptr;
+  }
+  const CFX_FloatRect& pattern_bbox = tiling_pattern->bbox();
+
+  const FX_RECT rect = pattern_bbox.GetOuterRect();
+  if (rect.IsEmpty() || !rect.Valid()) {
+    return nullptr;
+  }
+
+  // An uncolored pattern gets its color from the stroke color operands.
+  const bool colored = tiling_pattern->colored();
+  auto cell_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  if (!cell_bitmap->Create(
+          rect.Width(), rect.Height(),
+          colored ? FXDIB_Format::kBgra : FXDIB_Format::k8bppMask)) {
+    return nullptr;
+  }
+  CFX_FloatRect cell_bbox =
+      pattern.pattern_to_form().TransformRect(pattern_bbox);
+  CFX_FloatRect bitmap_rect(0.0f, 0.0f, rect.Width(), rect.Height());
+  CFX_Matrix matrix;
+  matrix.MatchRect(bitmap_rect, cell_bbox);
+
+  auto bitmap_device =
+      CFX_RenderDevice::CreateForBitmapWithBackdropAndGroupKnockout(
+          cell_bitmap, /*backdrop_bitmap=*/nullptr, /*group_knockout=*/true);
+  if (!bitmap_device) {
+    return nullptr;
+  }
+
+  CPDF_RenderOptions options;
+  if (!colored) {
+    options.SetColorMode(CPDF_RenderOptions::kAlpha);
+  }
+  options.GetOptions().bForceHalftone = true;
+
+  CPDF_RenderContext context(&doc, nullptr, nullptr);
+  context.AppendLayer(pattern_form.get(), matrix);
+  context.Render(bitmap_device.get(), nullptr, &options, nullptr);
+
+  if (colored) {
+    ValidateBitmapPremultiplyState(cell_bitmap);
+
+    // Caller takes ownership.
+    return FPDFBitmapFromCFXDIBitmap(cell_bitmap.Leak());
+  }
+
+  const FX_COLORREF stroke_colorref =
+      page_obj.color_state().GetStrokeColorRef();
+  if (stroke_colorref == 0xFFFFFFFF) {
+    return nullptr;
+  }
+
+  auto result_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  if (!result_bitmap->Create(rect.Width(), rect.Height(),
+                             FXDIB_Format::kBgra)) {
+    return nullptr;
+  }
+  const int stroke_alpha =
+      static_cast<int>(page_obj.general_state().GetStrokeAlpha() * 255);
+  if (!result_bitmap->CompositeMask(
+          /*dest_left=*/0, /*dest_top=*/0, rect.Width(), rect.Height(),
+          cell_bitmap, AlphaAndColorRefToArgb(stroke_alpha, stroke_colorref),
+          /*src_left=*/0, /*src_top=*/0, BlendMode::kNormal)) {
+    return nullptr;
+  }
+
+  ValidateBitmapPremultiplyState(result_bitmap);
+
+  // Caller takes ownership.
+  return FPDFBitmapFromCFXDIBitmap(result_bitmap.Leak());
 }
 
 }  // namespace
@@ -1051,6 +1139,32 @@ FPDFPageObj_GetStrokeColor(FPDF_PAGEOBJECT page_object,
   *B = FXSYS_GetBValue(stroke_color);
   *A = FXSYS_GetUnsignedAlpha(pPageObj->general_state().GetStrokeAlpha());
   return true;
+}
+
+FPDF_EXPORT FPDF_BITMAP FPDF_CALLCONV
+FPDFPageObj_GetRenderedStrokePattern(FPDF_DOCUMENT document,
+                                     FPDF_PAGEOBJECT page_object) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(document);
+  if (!doc) {
+    return nullptr;
+  }
+
+  CPDF_PageObject* object = CPDFPageObjectFromFPDFPageObject(page_object);
+  if (!object) {
+    return nullptr;
+  }
+
+  const CPDF_Color* stroke = object->color_state().GetStrokeColor();
+  if (!stroke || !stroke->IsPattern()) {
+    return nullptr;
+  }
+
+  RetainPtr<CPDF_Pattern> pattern = stroke->GetPattern();
+  if (!pattern) {
+    return nullptr;
+  }
+
+  return RenderTilingPatternToBitmap(*pattern, *doc, *object);
 }
 
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
