@@ -39,6 +39,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "680b3920_95d37199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-12T02:16:51Z",
+      "side": 1,
+      "message": "Thanks! Another small suggestion for testing.",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c197ead_0f0c925f",
         "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
         "patchSetId": 6
@@ -87,6 +104,23 @@
       "side": 1,
       "message": "Done — reworded to \"|buffer| is not modified\".",
       "parentUuid": "60551482_76a950c6",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc2ceeb_bc6197ef",
+        "filename": "testing/resources/embedded_attachments_with_af.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-12T02:16:51Z",
+      "side": 1,
+      "message": "The sample is looking great, but maybe we could have one more test case to see what happens if /AFRelationship is a number (like 5).",
       "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
