@@ -11,9 +11,6 @@
 #include <utility>
 
 #include "build/build_config.h"
-#include "core/fxcodec/cfx_codec_memory.h"
-#include "core/fxcodec/gif/cfx_gifcontext.h"
-#include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcodec/tiff/libtiff_tiff_context.h"
 #include "core/fxcrt/check.h"
@@ -41,6 +38,12 @@
 #include "core/fxcodec/bmp/skia_bmp_context.h"
 #else
 #include "core/fxcodec/bmp/cfx_bmpcontext.h"
+#endif
+#include "core/fxcodec/gif/cfx_gifcontext.h"
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_JPEG)
+#include "core/fxcodec/jpeg/skia_jpeg_context.h"
+#else
+#include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
 #endif
 // TODO(https://crbug.com/444045690): Remove `pdf_enable_rust_png` from the
 // condition below once this build mode has been tested and stabilized.
@@ -71,11 +74,15 @@ std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
     case FXCODEC_IMAGE_GIF:
       return std::make_unique<CFX_GifContext>(delegate);
     case FXCODEC_IMAGE_JPG: {
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_JPEG)
+      return std::make_unique<SkiaJpegContext>(delegate);
+#else
       auto context = std::make_unique<LibjpegJpegContext>(delegate);
       if (!context->create_ok_) {
         return nullptr;
       }
       return context;
+#endif
     }
     case FXCODEC_IMAGE_PNG:
 #if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
