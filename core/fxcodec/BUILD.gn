@@ -96,8 +96,6 @@ source_set("fxcodec") {
       "gif/cfx_gifcontext.h",
       "gif/lzw_decompressor.cpp",
       "gif/lzw_decompressor.h",
-      "jpeg/libjpeg_jpeg_context.cpp",
-      "jpeg/libjpeg_jpeg_context.h",
       "progressive_decoder.cpp",
       "progressive_decoder.h",
       "progressive_decoder_context.cpp",
@@ -107,6 +105,18 @@ source_set("fxcodec") {
       "tiff/libtiff_tiff_context.h",
     ]
     deps += [ "../../third_party:tiff" ]
+    if (pdf_enable_rust_jpeg) {
+      sources += [
+        "jpeg/skia_jpeg_context.cpp",
+        "jpeg/skia_jpeg_context.h",
+      ]
+      deps += [ "//skia" ]
+    } else {
+      sources += [
+        "jpeg/libjpeg_jpeg_context.cpp",
+        "jpeg/libjpeg_jpeg_context.h",
+      ]
+    }
     if (pdf_enable_rust_bmp) {
       sources += [
         "bmp/skia_bmp_context.cpp",
@@ -147,6 +157,16 @@ source_set("fxcodec") {
       ]
     }
   }
+
+  # Windows requires libjpeg for JpegModule::JpegEncode (used for EMF printing)
+  # regardless of whether Rust JPEG is enabled for decoding.
+  if (is_win || !pdf_enable_rust_jpeg) {
+    sources += [
+      "jpeg/jpeg_common.c",
+      "jpeg/jpeg_common.h",
+    ]
+    deps += [ "//third_party:jpeg" ]
+  }
   if (pdf_enable_rust_jpeg) {
     sources += [
       "jpeg/skia_scanline_decoder.cpp",
@@ -155,12 +175,9 @@ source_set("fxcodec") {
     deps += [ "//skia" ]
   } else {
     sources += [
-      "jpeg/jpeg_common.c",
-      "jpeg/jpeg_common.h",
       "jpeg/libjpeg_scanline_decoder.cpp",
       "jpeg/libjpeg_scanline_decoder.h",
     ]
-    deps += [ "//third_party:jpeg" ]
   }
   visibility = [ "../../*" ]
 }
