@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "af8d23de_891a30cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-12T16:22:28Z",
+      "side": 1,
+      "message": "Will update. May take a while, though (have some other schoolwork to get done for the next few weeks, so replies and patches may be a bit slower).",
+      "parentUuid": "8c107af1_dfbeb267",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "914ba021f35b21975c94dd489e7ac5faa5045001",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ee98164_d4cb8cfe",
@@ -37,6 +61,23 @@
       "writtenOn": "2026-08-11T06:09:20Z",
       "side": 1,
       "message": "Maybe we need a DCHECK_NB() (Not Between)",
+      "revId": "914ba021f35b21975c94dd489e7ac5faa5045001",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4b775b_04dc19af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-12T16:22:28Z",
+      "side": 1,
+      "message": "WIP-ing due to merge conflict. Will fix that soon as well.",
       "revId": "914ba021f35b21975c94dd489e7ac5faa5045001",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
