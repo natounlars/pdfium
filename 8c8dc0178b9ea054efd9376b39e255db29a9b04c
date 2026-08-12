@@ -16,6 +16,40 @@
       "message": "Move above pdf_enable_rust_png everywhere.",
       "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85babb5_65b09202",
+        "filename": "pdfium.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T17:49:17Z",
+      "side": 1,
+      "message": "Maybe the recipe not turn this on until it\u0027s ready?",
+      "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a008b03f_77d8f817",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T17:49:17Z",
+      "side": 1,
+      "message": "Just define this unconditionally?",
+      "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
