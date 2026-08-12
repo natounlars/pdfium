@@ -16,6 +16,23 @@
       "message": "Nearly no-op change to show recipes still green after update.",
       "revId": "647f828ba0f225f794fc0a128023caa29c7c9480",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12142ce8_73df7169",
+        "filename": "pdfium.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T21:05:46Z",
+      "side": 1,
+      "message": "Move above png.",
+      "revId": "647f828ba0f225f794fc0a128023caa29c7c9480",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
