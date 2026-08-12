@@ -38,9 +38,12 @@ declare_args() {
   # Build PDFium to use AGG (fully supported).
   pdf_use_agg = true
 
-  # Build PDFium to use Skia (experimental) for all PDFium graphics.
+  # Build PDFium to use Skia (experimental) for all PDFium graphics rendering.
   # If `pdf_use_agg` is enabled as well, coexists in build with AGG graphics
   # and the default renderer is selectable at runtime.
+  # Note: `pdf_use_skia` controls graphics rendering, not image decoding.
+  # Skia is only used for image decoding when combined with `pdf_enable_rust_*`,
+  # and is never used for C++ library decoding.
   pdf_use_skia = pdf_use_skia_override
 
   # When building PDFium with Skia enabled, use a custom font manager if there
@@ -61,17 +64,19 @@ declare_args() {
   # developing locally.
   pdf_enable_skia_typeface_checks = false
 
-  # Build PDFium with Rust-based BMP decoder. If enabled, it ensures that PDFium
-  # doesn't depend on its native C++ BMP decoder. Note that
-  # `pdf_enable_rust_bmp` requires Skia and Rust support.
+  # Build PDFium with Rust-based BMP decoder (via Skia). If enabled, ensures
+  # PDFium does not depend on its native C++ BMP decoder.
+  # Requires `enable_rust`, `enable_rust_cxx`, and `pdf_use_skia`.
   pdf_enable_rust_bmp = pdf_enable_rust_bmp_override
 
-  # Build PDFium with Rust-based PNG decoder and encoder.
-  # If enabled, it ensures that PDFium doesn't depend on `libpng`.
-  # Note that `pdf_enable_rust_png` requires Skia and Rust support.
+  # Build PDFium with Rust-based PNG decoder and encoder (via Skia). If enabled,
+  # ensures PDFium does not depend on `libpng`.
+  # Requires `enable_rust`, `enable_rust_cxx`, and `pdf_use_skia`.
   pdf_enable_rust_png = pdf_enable_rust_png_override
 
-  # Build PDFium with Skia/Rust-based JPEG decoder.
+  # Build PDFium with Rust-based JPEG decoder (via Skia). If enabled, ensures
+  # PDFium does not depend on `libjpeg-turbo`.
+  # Requires `enable_rust`, `enable_rust_cxx`, and `pdf_use_skia`.
   pdf_enable_rust_jpeg = pdf_enable_rust_jpeg_override
 
   # Build PDFium standalone. Now only controls whether the test binaries
@@ -117,3 +122,7 @@ assert(
 assert(
     !pdf_enable_rust_png || (enable_rust && enable_rust_cxx && pdf_use_skia),
     "pdf_enable_rust_png=true requires enable_rust=true, enable_rust_cxx=true, and pdf_use_skia=true")
+
+assert(
+    !pdf_enable_rust_jpeg || (enable_rust && enable_rust_cxx && pdf_use_skia),
+    "pdf_enable_rust_jpeg=true requires enable_rust=true, enable_rust_cxx=true, and pdf_use_skia=true")
