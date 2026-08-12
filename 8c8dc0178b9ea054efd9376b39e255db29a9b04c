@@ -18,6 +18,47 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61baf240_b8643bb1",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T18:00:50Z",
+      "side": 1,
+      "message": "Most places.  See fxcodec/BUILD.gn",
+      "parentUuid": "a4a784b6_05b95112",
+      "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a342089_54557c82",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T18:00:50Z",
+      "side": 1,
+      "message": "NOTE: this did not move, as it may be used without XFA, so must be outside the xfa block.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 29
+      },
+      "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85babb5_65b09202",
@@ -35,6 +76,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f161fc8_17f79e51",
+        "filename": "pdfium.gni",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T18:00:50Z",
+      "side": 1,
+      "message": "Chicken and egg problem.  Landing the recipe won\u0027t trigger the bot run, but will break build unless this arg is declared.  So we need to pull out the override arg in a PDFium-side CL to ensure the world continues to build since I haven\u0027t tested against win/mac builds run by bots.  And bots won\u0027t run them until recipe enabled.",
+      "parentUuid": "f85babb5_65b09202",
+      "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a008b03f_77d8f817",
@@ -48,6 +107,24 @@
       "writtenOn": "2026-08-12T17:49:17Z",
       "side": 1,
       "message": "Just define this unconditionally?",
+      "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344a0705_e3511435",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T18:00:50Z",
+      "side": 1,
+      "message": "re-ordered above pgn, removed else clause, but left conditional to match other coded defines.",
+      "parentUuid": "a008b03f_77d8f817",
       "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
