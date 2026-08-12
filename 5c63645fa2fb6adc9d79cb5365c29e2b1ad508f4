@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b232bc96_cf87bc0f",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T22:50:00Z",
+      "side": 1,
+      "message": "Consider adding a comment documenting why we iterate over the markers to find the max sampling factors, as the raw marker codes (e.g., `0xd8`, `0xff`) can be hard to follow at a glance.\n\n```cpp\n// Manually parse JPEG markers to find the Start of Frame (SOF) marker\n// to extract the horizontal and vertical sampling factors. This is used\n// to determine the Maximum Coded Unit (MCU) size.\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "5c63645fa2fb6adc9d79cb5365c29e2b1ad508f4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4805ca1_2f3a92da",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T22:50:00Z",
+      "side": 1,
+      "message": "Since this logic forces `scale_denom_` to 1, it would be helpful to add a comment explaining why this is necessary. Something like:\n\n```cpp\n// Skia\u0027s JPEG decoder does not support downscaling if the image dimensions\n// are not aligned to the Maximum Coded Unit (MCU) boundaries.\n```",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "5c63645fa2fb6adc9d79cb5365c29e2b1ad508f4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736af9ac_2b25854a",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T22:50:00Z",
+      "side": 1,
+      "message": "It would be good to add a brief comment explaining why we no longer explicitly return `kBgr`/`kBgrx` when the Skia/Rust decoder is active. For example:\n\n```cpp\n// When using the Skia/Rust decoder, Skia prefers standard 32-bit BGRA\n// buffers, so we fall through to return FXDIB_Format::kBgra.\n```",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 0
+      },
+      "revId": "5c63645fa2fb6adc9d79cb5365c29e2b1ad508f4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
