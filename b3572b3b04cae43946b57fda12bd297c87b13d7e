@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c52330e_7d816e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-08-12T15:40:55Z",
+      "side": 1,
+      "message": "Lei: could you please review this? Thanks.\n\nSee https://groups.google.com/g/pdfium/c/Ej8jqMnnuTA where I also attached more \"real world\" documents. This is just the stroke pattern (no fill pattern) to avoid a too large patch.",
+      "revId": "b3572b3b04cae43946b57fda12bd297c87b13d7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
