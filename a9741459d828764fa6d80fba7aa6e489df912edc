@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d7839c_e5d14095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T18:15:45Z",
+      "side": 1,
+      "message": "Thanks for the fix.  I don\u0027t think either of my questions are blockers but maybe think about them.",
+      "revId": "a9741459d828764fa6d80fba7aa6e489df912edc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2975ca3a_8dc26d75",
+        "filename": "xfa/fwl/cfwl_edit.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T18:15:45Z",
+      "side": 1,
+      "message": "What happens if we just treat either CMD/SPLAT or CTRL the same on all platforms.",
+      "range": {
+        "startLine": 1077,
+        "startChar": 18,
+        "endLine": 1077,
+        "endChar": 39
+      },
+      "revId": "a9741459d828764fa6d80fba7aa6e489df912edc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5474c7ff_3f389bf9",
+        "filename": "xfa/fwl/cfwl_edit.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-12T18:15:45Z",
+      "side": 1,
+      "message": "Trying to think about whether we care about allowing a ^G (bell) say in some field, or other ctrl keys (Form Feed maybe).",
+      "range": {
+        "startLine": 1084,
+        "startChar": 14,
+        "endLine": 1084,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14b33daa_92b43c56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "xfa/fwl/cfwl_edit.cpp",
+              "range": {
+                "startLine": 1080,
+                "startChar": 0,
+                "endLine": 1086,
+                "endChar": 0
+              },
+              "replacement": "      if (c \u003c 32) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9741459d828764fa6d80fba7aa6e489df912edc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
