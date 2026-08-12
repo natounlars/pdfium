@@ -16,6 +16,24 @@
       "message": "This is the fist rendering, but presumably the FORM_SetTextDirection() changed the rendering appearance. So shouldn\u0027t there be a `bitmap_auto` rendering before FORM_SetTextDirection() to compare against?",
       "revId": "24a44bd3bc318571e6229e32e0646efb5ed4e413",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a88146_ff7877f4",
+        "filename": "fpdfsdk/fpdf_formfill_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 4893529
+      },
+      "writtenOn": "2026-08-12T17:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28cbcc63_c811cdde",
+      "revId": "24a44bd3bc318571e6229e32e0646efb5ed4e413",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
