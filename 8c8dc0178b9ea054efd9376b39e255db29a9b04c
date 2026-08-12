@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a784b6_05b95112",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T17:46:17Z",
+      "side": 1,
+      "message": "Move above pdf_enable_rust_png everywhere.",
+      "revId": "8c8dc0178b9ea054efd9376b39e255db29a9b04c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
