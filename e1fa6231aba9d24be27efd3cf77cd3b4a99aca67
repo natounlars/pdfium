@@ -176,6 +176,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2cac9f_6a6373bd",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T00:22:02Z",
+      "side": 1,
+      "message": "Does Skia have plans to do this? Is there a FR?",
+      "parentUuid": "f36c548d_2803ca44",
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5afaf2c7_af40baac",
@@ -283,6 +301,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "82ec6fc5_45c4cc93",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "e1fa6231aba9d24be27efd3cf77cd3b4a99aca67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90aa6fb9_63d94a16",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T00:22:02Z",
+      "side": 1,
+      "message": "Also var on next line everywhere.",
+      "parentUuid": "4d6d75ec_7ff9b217",
       "range": {
         "startLine": 28,
         "startChar": 10,
