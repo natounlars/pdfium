@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac43d6e1_929a0767",
+        "filename": "build_overrides/pdfium.gni",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T18:40:23Z",
+      "side": 1,
+      "message": "Move this up too.",
+      "revId": "6de13ca0ac17660101be69bbfb8c4ac7e7c86842",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bd5a87_8b0fff46",
+        "filename": "pdfium.gni",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-12T18:40:23Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "6de13ca0ac17660101be69bbfb8c4ac7e7c86842",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
