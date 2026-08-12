@@ -46,7 +46,7 @@
 // condition below once this build mode has been tested and stabilized.
 // (Chromium already sets `pdf_use_skia_override = true` so having an extra
 // condition avoids affecting the Chromium behavior.)
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
+#if defined(PDF_ENABLE_RUST_PNG)
 #include "core/fxcodec/png/skia_png_context.h"
 #else
 #include "core/fxcodec/png/libpng_png_context.h"
@@ -78,7 +78,7 @@ std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
       return context;
     }
     case FXCODEC_IMAGE_PNG:
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
+#if defined(PDF_ENABLE_RUST_PNG)
       return std::make_unique<SkiaPngContext>(delegate);
 #else
     {
@@ -455,7 +455,7 @@ bool ProgressiveDecoder::PngDetectImageTypeInBuffer() {
     return false;
   }
 
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
+#if defined(PDF_ENABLE_RUST_PNG)
   auto* ctx = static_cast<SkiaPngContext*>(context_.get());
 #else
   auto* ctx = static_cast<LibpngPngContext*>(context_.get());
@@ -486,7 +486,7 @@ FXCODEC_STATUS ProgressiveDecoder::PngStartDecode() {
     return status_;
   }
   context_->Input(codec_memory_);
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
+#if defined(PDF_ENABLE_RUST_PNG)
   auto* ctx = static_cast<SkiaPngContext*>(context_.get());
 #else
   auto* ctx = static_cast<LibpngPngContext*>(context_.get());
@@ -496,7 +496,7 @@ FXCODEC_STATUS ProgressiveDecoder::PngStartDecode() {
 }
 
 FXCODEC_STATUS ProgressiveDecoder::PngContinueDecode() {
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_PNG)
+#if defined(PDF_ENABLE_RUST_PNG)
   auto* ctx = static_cast<SkiaPngContext*>(context_.get());
 #else
   auto* ctx = static_cast<LibpngPngContext*>(context_.get());

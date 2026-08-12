@@ -13,7 +13,7 @@
 #include "core/fxcodec/scanlinedecoder.h"
 #include "core/fxcrt/span.h"
 
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_JPEG)
+#if defined(PDF_ENABLE_RUST_JPEG)
 #include "core/fxcodec/jpeg/skia_scanline_decoder.h"
 #else
 #include "core/fxcodec/jpeg/libjpeg_scanline_decoder.h"
@@ -42,7 +42,7 @@ std::unique_ptr<ScanlineDecoder> JpegModule::CreateDecoder(
     int nComps,
     bool ColorTransform,
     uint32_t scale_denom) {
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_JPEG)
+#if defined(PDF_ENABLE_RUST_JPEG)
   return SkiaScanlineDecoder::Create(src_span, width, height, nComps,
                                      ColorTransform, scale_denom);
 #else
@@ -54,7 +54,7 @@ std::unique_ptr<ScanlineDecoder> JpegModule::CreateDecoder(
 // static
 std::optional<JpegModule::ImageInfo> JpegModule::LoadInfo(
     pdfium::span<const uint8_t> src_span) {
-#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_RUST_JPEG)
+#if defined(PDF_ENABLE_RUST_JPEG)
   return SkiaScanlineDecoder::LoadInfo(src_span);
 #else
   return LibjpegScanlineDecoder::LoadInfo(src_span);
