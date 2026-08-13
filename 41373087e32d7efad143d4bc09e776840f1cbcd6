@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a920d7e_4cdf96c5",
+        "filename": "docs/test-expectation-suffixes.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-13T23:51:53Z",
+      "side": 1,
+      "message": "Is this file actually meant to be checked in, or is this just uploaded to share the plan?",
+      "revId": "41373087e32d7efad143d4bc09e776840f1cbcd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ff135b_8efc6863",
+        "filename": "docs/test-expectation-suffixes.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-13T23:51:53Z",
+      "side": 1,
+      "message": "If checking in, this information will soon be no longer relevant.",
+      "revId": "41373087e32d7efad143d4bc09e776840f1cbcd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
