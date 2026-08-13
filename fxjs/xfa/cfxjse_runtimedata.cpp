@@ -4,19 +4,35 @@
 
 // Original code copyright 2014 Foxit Software Inc. http://www.foxitsoftware.com
 
+#include "fxjs/xfa/cfxjse_runtimedata.h"
+
 #include <utility>
 
 #include "core/fxcrt/check_op.h"
 #include "fxjs/cfxjs_engine.h"
 #include "fxjs/fxv8.h"
+#include "fxjs/xfa/cfxjse_engine.h"
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
-#include "fxjs/xfa/cfxjse_runtimedata.h"
 #include "v8/include/v8-context.h"
 #include "v8/include/v8-external.h"
 #include "v8/include/v8-isolate.h"
 #include "v8/include/v8-object.h"
 #include "v8/include/v8-primitive.h"
 #include "v8/include/v8-template.h"
+
+CFXJSE_RuntimeData::ScopedEngine::ScopedEngine(CFXJSE_RuntimeData* data,
+                                               CFXJSE_Engine* engine)
+    : data_(data), prev_engine_(data ? data->active_engine_ : nullptr) {
+  if (data_) {
+    data_->active_engine_ = engine;
+  }
+}
+
+CFXJSE_RuntimeData::ScopedEngine::~ScopedEngine() {
+  if (data_) {
+    data_->active_engine_ = prev_engine_;
+  }
+}
 
 CFXJSE_RuntimeData::CFXJSE_RuntimeData() = default;
 

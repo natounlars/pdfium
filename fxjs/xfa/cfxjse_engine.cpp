@@ -21,6 +21,7 @@
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
 #include "fxjs/xfa/cfxjse_nodehelper.h"
 #include "fxjs/xfa/cfxjse_resolveprocessor.h"
+#include "fxjs/xfa/cfxjse_runtimedata.h"
 #include "fxjs/xfa/cjx_object.h"
 #include "v8/include/v8-function-callback.h"
 #include "v8/include/v8-function.h"
@@ -129,9 +130,24 @@ CXFA_Object* CFXJSE_Engine::ToObject(v8::Isolate* pIsolate,
     return nullptr;
   }
 
-  return ToObject(FXJSE_RetrieveObjectBinding(value.As<v8::Object>()));
-}
+  CXFA_Object* xfa_obj =
+      ToObject(FXJSE_RetrieveObjectBinding(value.As<v8::Object>()));
+  if (!xfa_obj) {
+    return nullptr;
+  }
 
+  CFXJSE_RuntimeData* runtime_data = CFXJSE_RuntimeData::Get(pIsolate);
+  if (!runtime_data || !runtime_data->GetActiveEngine()) {
+    return nullptr;
+  }
+
+  if (xfa_obj->GetDocument() !=
+      runtime_data->GetActiveEngine()->GetDocument()) {
+    return nullptr;
+  }
+
+  return xfa_obj;
+}
 
 // static
 CXFA_Object* CFXJSE_Engine::ToObject(CFXJSE_HostObject* pHostObj) {
@@ -217,6 +233,8 @@ CFXJSE_Context::ExecutionResult CFXJSE_Engine::RunScript(
   } else {
     btScript = FX_UTF8Encode(wsScript);
   }
+  CFXJSE_RuntimeData::ScopedEngine engine_scope(
+      CFXJSE_RuntimeData::Get(GetIsolate()), this);
   AutoRestorer<cppgc::Persistent<CXFA_Object>> nodeRestorer(&this_object_);
   this_object_ = pThisObject;
 
@@ -288,6 +306,10 @@ void CFXJSE_Engine::GlobalPropertySetter(v8::Isolate* pIsolate,
                                          ByteStringView szPropName,
                                          v8::Local<v8::Value> pValue) {
   CXFA_Object* pOriginalNode = ToObject(pIsolate, pObject);
+  if (!pOriginalNode) {
+    return;
+  }
+
   CXFA_Document* doc = pOriginalNode->GetDocument();
   CFXJSE_Engine* pScriptContext = doc->GetScriptContext();
   CXFA_Node* pRefNode = ToNode(pScriptContext->GetThisObject());
@@ -330,6 +352,10 @@ v8::Local<v8::Value> CFXJSE_Engine::GlobalPropertyGetter(
     v8::Local<v8::Object> pObject,
     ByteStringView szPropName) {
   CXFA_Object* pOriginalObject = ToObject(pIsolate, pObject);
+  if (!pOriginalObject) {
+    return fxv8::NewUndefinedHelper(pIsolate);
+  }
+
   CXFA_Document* doc = pOriginalObject->GetDocument();
   CFXJSE_Engine* pScriptContext = doc->GetScriptContext();
   WideString wsPropName = WideString::FromUTF8(szPropName);
@@ -677,6 +703,8 @@ void CFXJSE_Engine::RunVariablesScript(CXFA_Script* pScriptNode) {
   CXFA_Node* pThisObject = pParent->GetParent();
   CFXJSE_Context* pVariablesContext =
       CreateVariablesContext(pScriptNode, pThisObject);
+  CFXJSE_RuntimeData::ScopedEngine engine_scope(
+      CFXJSE_RuntimeData::Get(GetIsolate()), this);
   AutoRestorer<cppgc::Persistent<CXFA_Object>> nodeRestorer(&this_object_);
   this_object_ = pThisObject;
   pVariablesContext->ExecuteScript(btScript.AsStringView(),
