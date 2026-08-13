@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2bdd058_0ea0fbb5",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-13T23:06:16Z",
+      "side": 1,
+      "message": "I would like to better understand your real life use case where this CL can make a meaningful difference in the output PDFs.",
+      "parentUuid": "9e9a4fd0_7dccafcc",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a74bbd08_c76b6e2e",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
