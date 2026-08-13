@@ -29,7 +29,13 @@ source_set("image_diff") {
 }
 
 pdfium_unittest_source_set("unittests") {
-  sources = [ "image_diff_png_unittests.cpp" ]
-  deps = [ ":image_diff" ]
+  sources = [
+    "../utils/pixel_diff_util_unittest.cpp",
+    "image_diff_png_unittests.cpp",
+  ]
+  deps = [
+    ":image_diff",
+    "../:pixel_diff_utils",
+  ]
   pdfium_root_dir = "../../"
 }
