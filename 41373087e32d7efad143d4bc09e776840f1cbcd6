@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f052260_4a16944c",
+        "filename": "docs/test-expectation-suffixes.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-13T23:52:59Z",
+      "side": 1,
+      "message": "it is a share of the plan.  I was thinking about checking in a revised version at the end once we settle on what it is, though.",
+      "parentUuid": "2a920d7e_4cdf96c5",
+      "revId": "41373087e32d7efad143d4bc09e776840f1cbcd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ff135b_8efc6863",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-13T23:51:53Z",
       "side": 1,
       "message": "If checking in, this information will soon be no longer relevant.",
+      "revId": "41373087e32d7efad143d4bc09e776840f1cbcd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5102658a_2c490a67",
+        "filename": "docs/test-expectation-suffixes.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-13T23:52:59Z",
+      "side": 1,
+      "message": "yeah, this gets trimmed in the end.",
+      "parentUuid": "37ff135b_8efc6863",
       "revId": "41373087e32d7efad143d4bc09e776840f1cbcd6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
