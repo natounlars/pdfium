@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384389d6_83723fc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-13T23:57:16Z",
+      "side": 1,
+      "message": "yeah, I\u0027ll abandon this once I get a +1 or so.",
+      "revId": "98261329add620a6539486f114abca6b6a1e4b2a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
