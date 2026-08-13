@@ -16,6 +16,57 @@
       "message": "Patch looks good to me!",
       "revId": "82773807b523303b15ea46ce31403b5b52fa3392",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "205cbae9_4e5f81d9",
+        "filename": "core/fpdfapi/parser/cpdf_cross_ref_table.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-13T23:19:51Z",
+      "side": 1,
+      "message": "nit: No longer needed since this CL got rid of all the CHECK_LE() usage.",
+      "revId": "82773807b523303b15ea46ce31403b5b52fa3392",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e363ccd_5cfc26b7",
+        "filename": "core/fpdfapi/parser/cpdf_parser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-13T23:19:51Z",
+      "side": 1,
+      "message": "Can just call AddNormal() and decide what to do using the return value.",
+      "revId": "82773807b523303b15ea46ce31403b5b52fa3392",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af0903a_4a77fac4",
+        "filename": "core/fpdfapi/parser/cpdf_parser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-13T23:19:51Z",
+      "side": 1,
+      "message": "Can remove this check.",
+      "revId": "82773807b523303b15ea46ce31403b5b52fa3392",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
