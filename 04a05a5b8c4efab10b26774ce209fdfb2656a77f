@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1471c74_0311155a",
+        "filename": "build_overrides/pdfium.gni",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-14T20:15:39Z",
+      "side": 1,
+      "message": "Need to add this on the Chromium side. Otherwise, DEPS rolls fail. e.g. crrev.com/c/8253335",
+      "revId": "04a05a5b8c4efab10b26774ce209fdfb2656a77f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
