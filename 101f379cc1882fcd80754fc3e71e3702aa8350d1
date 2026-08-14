@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15eb2a4_d4ec8e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-14T18:42:37Z",
+      "side": 1,
+      "message": "Hm, any ideas for anything else that can be done in this area to help (maybe something that\u0027s not that big so we don\u0027t do too many things at once)? Or do we maybe shelve this CL for another day?",
+      "parentUuid": "2c4688dc_9fd5b422",
+      "revId": "101f379cc1882fcd80754fc3e71e3702aa8350d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5327c0e9_bb51aa4c",
@@ -52,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce96b75_c83e2528",
+        "filename": "core/fxge/cfx_folderfontinfo.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-14T18:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5327c0e9_bb51aa4c",
+      "revId": "101f379cc1882fcd80754fc3e71e3702aa8350d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "913dabb8_efe846d2",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-08-13T23:01:51Z",
       "side": 1,
       "message": "Given the current changes here, how about just leaving this file alone?",
+      "revId": "101f379cc1882fcd80754fc3e71e3702aa8350d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7f3d33_ed46abfd",
+        "filename": "core/fxge/cfx_fontmapper.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-14T18:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "913dabb8_efe846d2",
       "revId": "101f379cc1882fcd80754fc3e71e3702aa8350d1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
