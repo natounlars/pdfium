@@ -158,6 +158,10 @@ LibpngPngContext::~LibpngPngContext() {
                           nullptr);
 }
 
+FX_FILESIZE LibpngPngContext::GetAvailInput() const {
+  return codec_memory_ ? codec_memory_->GetUnconsumedSpan().size() : 0;
+}
+
 void LibpngPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }
