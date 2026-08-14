@@ -18,3 +18,16 @@ TEST_F(CPDFXFAContextEmbedderTest, HasHeap) {
   auto* context = static_cast<CPDFXFA_Context*>(pDocument->GetExtension());
   EXPECT_TRUE(context->GetGCHeap());
 }
+
+TEST_F(CPDFXFAContextEmbedderTest, RenderImageMultipleTimes) {
+  ASSERT_TRUE(OpenDocument("xfa/xfa_image_edit.pdf"));
+
+  for (int i = 0; i < 3; ++i) {
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+    ASSERT_TRUE(bitmap);
+    EXPECT_EQ(612, FPDFBitmap_GetWidth(bitmap.get()));
+    EXPECT_EQ(792, FPDFBitmap_GetHeight(bitmap.get()));
+  }
+}
