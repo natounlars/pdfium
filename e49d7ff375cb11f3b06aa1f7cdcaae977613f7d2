@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a759d2fb_87ece24d",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5050298
+      },
+      "writtenOn": "2026-08-14T02:34:40Z",
+      "side": 1,
+      "message": "A real life example I have in mind is engineering drawings with dense text, such as BOMs, notes/specification tables, title blocks \u0026 annotations. They can contain hundreds or thousands of text objects, many without positioning adjustments, so the small saving from TJ to Tj can accumulate across the document.",
+      "parentUuid": "b2bdd058_0ea0fbb5",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a74bbd08_c76b6e2e",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
