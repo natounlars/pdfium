@@ -60,6 +60,7 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
   bool ReadMoreData(std::optional<uint32_t> rcd_pos,
                     FXCODEC_STATUS* err_status) override;
   uint32_t GetCurrentInputPosition() const override;
+  uint32_t GetTotalInputSize() const override;
   bool PrepareScanlineResampling(int src_width,
                                  int src_height,
                                  Format src_format,
@@ -85,12 +86,6 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
     kCmykToRgbMaybeAlpha,
     kArgbToArgb,
   };
-
-  bool BmpDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
-  bool GifDetectImageTypeInBuffer();
-  bool PngDetectImageTypeInBuffer();
-  bool TiffDetectImageTypeFromFile(CFX_DIBAttribute* pAttribute);
-  bool JpegDetectImageTypeInBuffer(CFX_DIBAttribute* pAttribute);
 
   int32_t GetBitsPerPixel() const {
     return src_components_count_ * src_bits_per_component_;

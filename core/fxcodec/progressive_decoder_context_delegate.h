@@ -39,6 +39,9 @@ class ProgressiveDecoderContextDelegate {
   // Returns the current reading offset in the underlying input stream.
   virtual uint32_t GetCurrentInputPosition() const = 0;
 
+  // Returns the total size in bytes of the underlying input stream.
+  virtual uint32_t GetTotalInputSize() const = 0;
+
   // Scanline Resampling Output:
   // Prepares resampling weights and scanline buffer (for codecs that perform
   // resampling), and optionally sets the color palette and fills the

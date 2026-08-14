@@ -30,6 +30,7 @@ class SkiaJpegContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
 
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode() override;
 
