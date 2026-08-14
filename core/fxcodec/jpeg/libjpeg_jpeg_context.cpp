@@ -112,6 +112,10 @@ void LibjpegJpegContext::SyncCodecMemory() {
                       common_.source_mgr.bytes_in_buffer);
 }
 
+FXCODEC_STATUS LibjpegJpegContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return StartDecode();
+}
+
 FXCODEC_STATUS LibjpegJpegContext::StartDecode() {
   decode_row_ = 0;
   while (!StartScanline()) {
