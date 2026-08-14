@@ -948,24 +948,10 @@ void ProgressiveDecoder::Resample(const RetainPtr<CFX_DIBitmap>& pDeviceBitmap,
 }
 
 FXDIB_Format ProgressiveDecoder::GetBitmapFormat() const {
-  switch (image_type_) {
-    case FXCODEC_IMAGE_JPG:
-#if defined(PDF_ENABLE_RUST_JPEG)
-      // When using the Skia/Rust decoder, Skia prefers standard 32-bit BGRA
-      // buffers.
-      return FXDIB_Format::kBgra;
-#else
-      return GetBitsPerPixel() <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
-#endif
-    case FXCODEC_IMAGE_BMP:
-      return GetBitsPerPixel() <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
-    case FXCODEC_IMAGE_PNG:
-    case FXCODEC_IMAGE_TIFF:
-    default:
-      // TODO(crbug.com/355630556): Consider adding support for
-      // `FXDIB_Format::kBgraPremul`
-      return FXDIB_Format::kBgra;
+  if (context_) {
+    return context_->GetBitmapFormat(GetBitsPerPixel());
   }
+  return FXDIB_Format::kBgra;
 }
 
 std::pair<FXCODEC_STATUS, size_t> ProgressiveDecoder::GetFrames() {
