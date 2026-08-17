@@ -14,6 +14,7 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/numerics/checked_math.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/raw_span.h"
 #include "core/fxcrt/stl_util.h"
@@ -81,11 +82,13 @@ bool RLScanlineDecoder::CheckDestSize() {
       break;
     }
   }
-  if (((uint32_t)orig_width_ * comps_ * bpc_ * orig_height_ + 7) / 8 >
-      dest_size) {
-    return false;
-  }
-  return true;
+  pdfium::CheckedNumeric<uint64_t> bytes = orig_width_;
+  bytes *= comps_;
+  bytes *= bpc_;
+  bytes *= orig_height_;
+  bytes += 7;
+  bytes /= 8;
+  return bytes.IsValid() && bytes.ValueOrDie() <= dest_size;
 }
 
 bool RLScanlineDecoder::Create(pdfium::span<const uint8_t> src_buf,
@@ -187,7 +190,7 @@ void RLScanlineDecoder::UpdateOperator(uint8_t used_bytes) {
     return;
   }
   if (operator_ < 128) {
-    DCHECK_GE((uint32_t)operator_ + 1, used_bytes);
+    DCHECK_GE(operator_ + 1, used_bytes);
     if (used_bytes == operator_ + 1) {
       src_offset_ += used_bytes;
       GetNextOperator();
@@ -201,7 +204,7 @@ void RLScanlineDecoder::UpdateOperator(uint8_t used_bytes) {
     return;
   }
   uint8_t count = 257 - operator_;
-  DCHECK_GE((uint32_t)count, used_bytes);
+  DCHECK_GE(count, used_bytes);
   if (used_bytes == count) {
     src_offset_++;
     GetNextOperator();
@@ -361,7 +364,7 @@ DataVector<uint8_t> BasicModule::A85Encode(
     uint32_t val = 0;
     int count = 0;
     while (pos < src_span.size()) {
-      val += (uint32_t)(src_span[pos]) << (8 * (3 - count));
+      val += static_cast<uint32_t>(src_span[pos]) << (8 * (3 - count));
       count++;
       pos++;
     }
