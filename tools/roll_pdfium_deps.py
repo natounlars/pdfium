@@ -16,6 +16,7 @@ ALL_DEPS_ENTRIES = (
     'buildtools_revision',
     'clang_format_revision',
     'clang_revision',
+    'cpython3_version',
     'cpu_features_revision',
     'dragonbox_revision',
     'fast_float_revision',
