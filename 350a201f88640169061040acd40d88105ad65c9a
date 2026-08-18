@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d709e71_95d278b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-18T15:18:27Z",
+      "side": 1,
+      "message": "nit: no chromium:",
+      "revId": "350a201f88640169061040acd40d88105ad65c9a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa33927_5bc4ee5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-18T15:18:27Z",
+      "side": 1,
+      "message": "Hi, quick suggestion. Thanks!",
+      "revId": "350a201f88640169061040acd40d88105ad65c9a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
