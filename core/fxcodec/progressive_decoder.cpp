@@ -43,6 +43,12 @@
 #include "core/fxcodec/bmp/cfx_bmpcontext.h"
 #endif
 
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_WUFFS_GIF)
+#include "core/fxcodec/gif/skia_gif_context.h"
+#else
+#include "core/fxcodec/gif/cfx_gifcontext.h"
+#endif
+
 #if defined(PDF_ENABLE_RUST_JPEG)
 #include "core/fxcodec/jpeg/skia_jpeg_context.h"
 #else
@@ -73,7 +79,11 @@ std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
       return std::make_unique<CFX_BmpContext>(delegate);
 #endif
     case FXCODEC_IMAGE_GIF:
+#if defined(PDF_USE_SKIA) && defined(PDF_ENABLE_WUFFS_GIF)
+      return std::make_unique<SkiaGifContext>(delegate);
+#else
       return std::make_unique<CFX_GifContext>(delegate);
+#endif
     case FXCODEC_IMAGE_JPG: {
 #if defined(PDF_ENABLE_RUST_JPEG)
       return std::make_unique<SkiaJpegContext>(delegate);
