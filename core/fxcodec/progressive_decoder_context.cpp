@@ -22,6 +22,10 @@ FXDIB_Format ProgressiveDecoderContext::GetBitmapFormat(
   return FXDIB_Format::kBgra;
 }
 
+std::pair<FXCODEC_STATUS, size_t> ProgressiveDecoderContext::GetFrames() {
+  return {FXCODEC_STATUS::kDecodeReady, 1};
+}
+
 ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeImage() {
   return Status::kError;
 }
