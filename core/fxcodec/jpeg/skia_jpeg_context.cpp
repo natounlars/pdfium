@@ -146,4 +146,34 @@ FXCODEC_STATUS SkiaJpegContext::ContinueDecode() {
                                             : status;
 }
 
+bool SkiaJpegContext::DetectImageType(ImageInfo* info,
+                                      CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  if (!ReadHeader(codec_memory_)) {
+    return false;
+  }
+  if (!decoder_) {
+    FXCODEC_STATUS status = FXCODEC_STATUS::kError;
+    while (!decoder_ && delegate_->ReadMoreData(std::nullopt, &status)) {
+      if (!ReadHeader(codec_memory_)) {
+        break;
+      }
+    }
+  }
+  if (!decoder_) {
+    return false;
+  }
+  SkImageInfo sk_info = decoder_->getInfo();
+  if (sk_info.width() == 0 || sk_info.height() == 0) {
+    return false;
+  }
+  info->width = sk_info.width();
+  info->height = sk_info.height();
+  info->components_count = 3;
+  info->bits_per_component = 8;
+  info->format = ProgressiveDecoderContextDelegate::Format::kArgb;
+  info->palette = {};
+  return true;
+}
+
 }  // namespace fxcodec

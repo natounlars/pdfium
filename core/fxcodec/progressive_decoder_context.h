@@ -14,8 +14,10 @@
 
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec_def.h"
+#include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/fx_types.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/span.h"
 #include "core/fxge/dib/fx_dib.h"
 
 #ifndef PDF_ENABLE_XFA
@@ -26,8 +28,20 @@ class CFX_DIBitmap;
 
 namespace fxcodec {
 
+class CFX_DIBAttribute;
+
 class ProgressiveDecoderContext {
  public:
+  struct ImageInfo {
+    int width = 0;
+    int height = 0;
+    int components_count = 0;
+    int bits_per_component = 0;
+    ProgressiveDecoderContextDelegate::Format format =
+        ProgressiveDecoderContextDelegate::Format::kInvalid;
+    pdfium::span<const FX_ARGB> palette;
+  };
+
   enum class Status : uint8_t {
     kError,
     kSuccess,
@@ -39,11 +53,11 @@ class ProgressiveDecoderContext {
   virtual FX_FILESIZE GetAvailInput() const;
   virtual void Input(RetainPtr<CFX_CodecMemory> codec_memory);
 
+  virtual bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute);
   virtual FXDIB_Format GetBitmapFormat(int bits_per_pixel) const;
   virtual std::pair<FXCODEC_STATUS, size_t> GetFrames();
   virtual FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
   virtual FXCODEC_STATUS ContinueDecode();
-  virtual Status DecodeImage();
 };
 
 }  // namespace fxcodec

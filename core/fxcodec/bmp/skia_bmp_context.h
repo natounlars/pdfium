@@ -34,19 +34,19 @@ class SkiaBmpContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
   FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode() override;
-  ProgressiveDecoderContext::Status DecodeImage() override;
 
+ private:
   ProgressiveDecoderContext::Status ReadHeader(
       int32_t* width,
       int32_t* height,
       int32_t* components,
       pdfium::span<const FX_ARGB>* palette,
       CFX_DIBAttribute* attribute);
-
- private:
+  ProgressiveDecoderContext::Status DecodeImage();
   bool ValidatePaletteIndices();
   ProgressiveDecoderContext::Status StartIncrementalDecode();
   void Forward3ComponentRow(int dest_row,

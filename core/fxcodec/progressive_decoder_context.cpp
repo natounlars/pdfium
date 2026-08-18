@@ -6,7 +6,13 @@
 
 #include "core/fxcodec/progressive_decoder_context.h"
 
+#include <utility>
+
+#include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec_def.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
+#include "core/fxge/dib/fx_dib.h"
 
 namespace fxcodec {
 
@@ -17,6 +23,11 @@ FX_FILESIZE ProgressiveDecoderContext::GetAvailInput() const {
 }
 
 void ProgressiveDecoderContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
+}
+
+bool ProgressiveDecoderContext::DetectImageType(ImageInfo* info,
+                                                CFX_DIBAttribute* attribute) {
+  return false;
 }
 
 FXDIB_Format ProgressiveDecoderContext::GetBitmapFormat(
@@ -35,10 +46,6 @@ FXCODEC_STATUS ProgressiveDecoderContext::StartDecode(
 
 FXCODEC_STATUS ProgressiveDecoderContext::ContinueDecode() {
   return FXCODEC_STATUS::kError;
-}
-
-ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeImage() {
-  return Status::kError;
 }
 
 }  // namespace fxcodec

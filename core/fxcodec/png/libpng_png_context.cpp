@@ -68,6 +68,7 @@ void _png_get_header_func(png_structp png_ptr, png_infop info_ptr) {
 
   context->number_of_passes_ = png_set_interlace_handling(png_ptr);
   context->height_ = height;
+  context->width_ = width;
 
   // Notifies the delegate of image dimensions and metadata.
   if (!context->delegate_->PrepareDirectOutput(
@@ -166,7 +167,55 @@ void LibpngPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }
 
+bool LibpngPngContext::DetectImageType(ImageInfo* info,
+                                       CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  width_ = 0;
+  height_ = 0;
+  if (ProcessData(codec_memory_)) {
+    FXCODEC_STATUS status = FXCODEC_STATUS::kError;
+    while (width_ == 0 && delegate_->ReadMoreData(std::nullopt, &status)) {
+      if (!ProcessData(codec_memory_)) {
+        break;
+      }
+    }
+  }
+  if (width_ == 0 || height_ == 0) {
+    return false;
+  }
+  info->width = width_;
+  info->height = height_;
+  info->components_count = 4;
+  info->bits_per_component = 8;
+  info->format = ProgressiveDecoderContextDelegate::Format::kArgb;
+  info->palette = {};
+  return true;
+}
+
 FXCODEC_STATUS LibpngPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  if (png_) {
+    png_destroy_read_struct(&png_, info_ ? &info_ : nullptr, nullptr);
+    png_ = nullptr;
+    info_ = nullptr;
+  }
+  png_ =
+      png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
+  if (!png_) {
+    return FXCODEC_STATUS::kError;
+  }
+  info_ = png_create_info_struct(png_);
+  if (!info_) {
+    png_destroy_read_struct(&png_, nullptr, nullptr);
+    png_ = nullptr;
+    return FXCODEC_STATUS::kError;
+  }
+  if (!_png_set_read_and_error_fns(png_, this, last_error_)) {
+    png_destroy_read_struct(&png_, &info_, nullptr);
+    png_ = nullptr;
+    info_ = nullptr;
+    return FXCODEC_STATUS::kError;
+  }
+
   bitmap_ = std::move(bitmap);
   CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
   FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;
@@ -193,10 +242,6 @@ FXCODEC_STATUS LibpngPngContext::ContinueDecode() {
   }
   bitmap_ = nullptr;
   return finished_ ? FXCODEC_STATUS::kDecodeFinished : status;
-}
-
-bool LibpngPngContext::ReadHeader(RetainPtr<CFX_CodecMemory> codec_memory) {
-  return ProcessData(std::move(codec_memory));
 }
 
 bool LibpngPngContext::ProcessData(RetainPtr<CFX_CodecMemory> codec_memory) {
