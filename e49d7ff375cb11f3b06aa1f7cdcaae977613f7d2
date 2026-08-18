@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "770aab8b_55dd4631",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T23:54:05Z",
+      "side": 1,
+      "message": "Can you provide some concrete file size numbers?",
+      "parentUuid": "a759d2fb_87ece24d",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a74bbd08_c76b6e2e",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
