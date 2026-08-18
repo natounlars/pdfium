@@ -41,6 +41,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "118c490f_b0ef28fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T21:19:10Z",
+      "side": 1,
+      "message": "BTW, while this CL hasn\u0027t made progress, someone else uploaded https://pdfium-review.googlesource.com/c/154050 to implement this API.",
+      "revId": "351770d8b6722a0c6d3b103a6bde4cf6d331d7ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "159159e8_9bbce99b",
