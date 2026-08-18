@@ -33,6 +33,10 @@ FXCODEC_STATUS ProgressiveDecoderContext::StartDecode(
   return FXCODEC_STATUS::kError;
 }
 
+FXCODEC_STATUS ProgressiveDecoderContext::ContinueDecode() {
+  return FXCODEC_STATUS::kError;
+}
+
 ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeImage() {
   return Status::kError;
 }

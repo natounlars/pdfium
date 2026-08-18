@@ -100,6 +100,20 @@ FXCODEC_STATUS SkiaBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
   return FXCODEC_STATUS::kDecodeToBeContinued;
 }
 
+FXCODEC_STATUS SkiaBmpContext::ContinueDecode() {
+  ProgressiveDecoderContext::Status read_res = DecodeImage();
+  while (read_res == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
+      return error_status;
+    }
+    read_res = DecodeImage();
+  }
+  return read_res == ProgressiveDecoderContext::Status::kSuccess
+             ? FXCODEC_STATUS::kDecodeFinished
+             : FXCODEC_STATUS::kError;
+}
+
 ProgressiveDecoderContext::Status SkiaBmpContext::ReadHeader(
     int32_t* width,
     int32_t* height,
