@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0104a9f1_817ce9e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-08-18T06:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ddf3f78_7ad66c27",
+      "revId": "bf99c154161ea711685ee6dccbad956f4866d803",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff27920f_70db338e",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-18T06:58:04Z",
       "side": 1,
       "message": "\"host\" above \"linux\" if this is going to be sorted.",
+      "revId": "bf99c154161ea711685ee6dccbad956f4866d803",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ed5a65_982097e5",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-08-18T06:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff27920f_70db338e",
       "revId": "bf99c154161ea711685ee6dccbad956f4866d803",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
