@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddf3f78_7ad66c27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T06:58:04Z",
+      "side": 1,
+      "message": "Now there\u0027s room on the previous line.",
+      "revId": "bf99c154161ea711685ee6dccbad956f4866d803",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff27920f_70db338e",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T06:58:04Z",
+      "side": 1,
+      "message": "\"host\" above \"linux\" if this is going to be sorted.",
+      "revId": "bf99c154161ea711685ee6dccbad956f4866d803",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
