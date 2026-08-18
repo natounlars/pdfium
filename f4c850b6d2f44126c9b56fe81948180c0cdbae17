@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce11c8c7_8a548a66",
+        "filename": "DEPS",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T00:21:26Z",
+      "side": 1,
+      "message": "Reminder to update before submitting.",
+      "revId": "f4c850b6d2f44126c9b56fe81948180c0cdbae17",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62245dc0_11983ead",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T00:21:26Z",
+      "side": 1,
+      "message": "Change not needed for function-level comment?",
+      "revId": "f4c850b6d2f44126c9b56fe81948180c0cdbae17",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
