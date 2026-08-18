@@ -246,6 +246,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "482a28b9_870a347a",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T21:07:18Z",
+      "side": 1,
+      "message": "Will Skia accept a patch to do that? Then this code can hopefully go away.",
+      "parentUuid": "07d39ebe_36db9b95",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6ef1a1_e79a64c6",
