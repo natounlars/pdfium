@@ -16,6 +16,63 @@
       "message": "Hi Lei, could you please take a look at this CL when you have a chance? Your review would be greatly appreciated. Thank you!",
       "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7d3766_22e0679b",
+        "filename": "core/fxge/cfx_path.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T21:31:23Z",
+      "side": 1,
+      "message": "Smething to consider: There exists PDFs that contain millions of points. Each point translate to a `Point` object. So storing this additional field has a non-trivial cost. OTOH, the majority of PDFium usage won\u0027t involve FPDFPath_GetBezierControlPoints(), so this field is being stored and updated, but rarely read.",
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137dd2d6_b8548e03",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T21:31:23Z",
+      "side": 1,
+      "message": "Why not use size_t as the type here?",
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5694cf_5dff3cb6",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T21:31:23Z",
+      "side": 1,
+      "message": "Instead of taking 4 floats, how about 2 FS_POINTFs?",
+      "range": {
+        "startLine": 1301,
+        "startChar": 0,
+        "endLine": 1304,
+        "endChar": 46
+      },
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
