@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fec3ec_606ac836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T00:26:25Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "9e87319902597e7c87faaa60b8861efe2cbbed0e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79548667_2313a45e",
+        "filename": "core/fpdfapi/edit/cpdf_contentstream_write_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T00:26:25Z",
+      "side": 1,
+      "message": "Maybe std::numeric_limits\u003cfloat\u003e::lowest()",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b634deb5_5ee17c4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/edit/cpdf_contentstream_write_utils.cpp",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    value \u003d std::numeric_limits\u003cfloat\u003e::lowest();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e87319902597e7c87faaa60b8861efe2cbbed0e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a88afe1_4cd6467c",
+        "filename": "core/fpdfapi/edit/cpdf_contentstream_write_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T00:26:25Z",
+      "side": 1,
+      "message": "span indexing should catch this.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "9e87319902597e7c87faaa60b8861efe2cbbed0e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
