@@ -94,6 +94,30 @@
       },
       "revId": "0b07ea9cdd7872ebe7d5255bdf92285343301ddc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41207235_db9b9524",
+        "filename": "core/fxcodec/basic/basicmodule.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T05:25:04Z",
+      "side": 1,
+      "message": "And then, it can go back to FX_SAFE_UINT32, since the bit to byte calculations have been done elsewhere.",
+      "parentUuid": "72d9e8a5_df915131",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "0b07ea9cdd7872ebe7d5255bdf92285343301ddc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
