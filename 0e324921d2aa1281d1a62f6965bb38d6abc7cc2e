@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d72d562_46eb5ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-18T05:35:36Z",
+      "side": 1,
+      "message": "Perhaps then the first c-style cast can be a in a seperate, less mechanical CL.",
+      "revId": "0e324921d2aa1281d1a62f6965bb38d6abc7cc2e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
