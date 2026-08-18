@@ -54,6 +54,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe0c4953_82471f95",
+        "filename": "core/fxcodec/jpeg/skia_jpeg_context.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T00:46:22Z",
+      "side": 1,
+      "message": "Why does this reset the state, and not just simply return true like SkiaPngContext::ProcessData()?",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e09b11c_44971555",
+        "filename": "core/fxcodec/jpeg/skia_jpeg_context.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T00:46:22Z",
+      "side": 1,
+      "message": "Forward declare.",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6856c7dd_eaf266ec",
+        "filename": "core/fxcodec/jpeg/skia_jpeg_context.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T00:46:22Z",
+      "side": 1,
+      "message": "Forward declare.",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3247c9ac_dbb9c73d",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T00:46:22Z",
+      "side": 1,
+      "message": "Should this code be in Skia? I imagine it may be useful for Blink as well.",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6ef1a1_e79a64c6",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T00:46:22Z",
+      "side": 1,
+      "message": "Does this need to be in sync with ProgressiveDecoder::GetBitmapFormat()?",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bb3f324_fe3ca326",
         "filename": "core/fxcodec/progressive_decoder.cpp",
         "patchSetId": 12
