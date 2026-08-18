@@ -272,6 +272,38 @@ TEST_F(CFWLEditEmbedderTest, ImageEditTest) {
   CompareBitmapWithFuzzyExpectationSuffix(page_bitmap.get(), kFilledBasename);
 }
 
+TEST_F(CFWLEditEmbedderTest, ImageEditMultipleRenders) {
+  CreateAndInitializeFormPDF("xfa/xfa_image_edit.pdf");
+  constexpr char kFilledBasename[] = "xfa_image_edit";
+
+  {
+    ScopedPage page = LoadScopedPage(0);
+    FORM_OnLButtonDown(form_handle(), page.get(), 0, 115, 58);
+
+    // First render
+    ScopedFPDFBitmap page_bitmap1 =
+        RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
+    CompareBitmapWithFuzzyExpectationSuffix(page_bitmap1.get(),
+                                            kFilledBasename);
+
+    // Second render of the exact same loaded page
+    ScopedFPDFBitmap page_bitmap2 =
+        RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
+    CompareBitmapWithFuzzyExpectationSuffix(page_bitmap2.get(),
+                                            kFilledBasename);
+  }
+
+  // Third render after page was unloaded and re-loaded
+  {
+    ScopedPage page = LoadScopedPage(0);
+    FORM_OnLButtonDown(form_handle(), page.get(), 0, 115, 58);
+    ScopedFPDFBitmap page_bitmap3 =
+        RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
+    CompareBitmapWithFuzzyExpectationSuffix(page_bitmap3.get(),
+                                            kFilledBasename);
+  }
+}
+
 TEST_F(CFWLEditEmbedderTest, ComboBoxTest) {
   CreateAndInitializeFormPDF("xfa/xfa_combobox.pdf");
   ScopedPage page = LoadScopedPage(0);
