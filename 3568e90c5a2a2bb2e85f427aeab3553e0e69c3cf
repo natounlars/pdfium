@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "565dc551_f232bf3e",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18e274c_df7c446b",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfa24a07_34dc2f57",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-18T00:33:32Z",
       "side": 1,
       "message": "Is this temporarily?",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c7d9c1_199643d7",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Matter of discussion at the moment (some folks still OOO).",
+      "parentUuid": "bfa24a07_34dc2f57",
       "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "386f283c_2707dc9d",
+        "filename": "core/fxcodec/jpeg/jpegmodule.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02f4ebf_e27fa02a",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe0c4953_82471f95",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-08-18T00:46:22Z",
       "side": 1,
       "message": "Why does this reset the state, and not just simply return true like SkiaPngContext::ProcessData()?",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f797382_d416197b",
+        "filename": "core/fxcodec/jpeg/skia_jpeg_context.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "SkiaPngContext uses SkCodec\u0027s incremental decoding API. SkJpegDecoder does not support incremental decoding, so we do it in one shot.  If incomplete, we have to try again from the beginning.  Added comment to clarify this.",
+      "parentUuid": "fe0c4953_82471f95",
       "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -86,6 +158,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bd5e55_01e05d6b",
+        "filename": "core/fxcodec/jpeg/skia_jpeg_context.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e09b11c_44971555",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6856c7dd_eaf266ec",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-08-18T00:46:22Z",
       "side": 1,
       "message": "Forward declare.",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f139a2be_62ec31c6",
+        "filename": "core/fxcodec/jpeg/skia_jpeg_context.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6856c7dd_eaf266ec",
       "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -120,6 +228,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d39ebe_36db9b95",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Ideally yes, but skia doesn\u0027t support exposing the sampling factors for downscaling.",
+      "parentUuid": "3247c9ac_dbb9c73d",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6ef1a1_e79a64c6",
@@ -133,6 +259,24 @@
       "writtenOn": "2026-08-18T00:46:22Z",
       "side": 1,
       "message": "Does this need to be in sync with ProgressiveDecoder::GetBitmapFormat()?",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa398ac0_1d098f87",
+        "filename": "core/fxcodec/jpeg/skia_scanline_decoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "No, these represent two distinct things:\n\n1. SkiaScanlineDecoder implements scanlinedecoder.h (used by JpegModule::CreateDecoder), whose interface contract yields 24-bit RGB (or 8-bit Gray) scanlines. SkiaScanlineDecoder requests kRGBA_8888_SkColorType from Skia into an intermediate row  buffer and converts/packs the pixels into 24-bit FX_RGB_STRUCT in GetNextLine().\n\n2. ProgressiveDecoder::GetBitmapFormat() defines the format for the destination CFX_DIBitmap buffer used during progressive whole-image decoding. In PDF_ENABLE_RUST_JPEG, SkiaJpegContext passes kBGRA_8888_SkColorType directly to getPixels() into a  32-bit BGRA destination bitmap (FXDIB_Format::kBgra).",
+      "parentUuid": "ab6ef1a1_e79a64c6",
       "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -154,6 +298,47 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd41eaf2_8a6b0b5d",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb3f324_fe3ca326",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1078bc1a_936558c8",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Also removed this comment as the related bug is fixed, and tidied ifdef.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 75
+      },
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73e8876f_94e12d5d",
@@ -167,6 +352,24 @@
       "writtenOn": "2026-08-18T00:33:32Z",
       "side": 1,
       "message": "Change not needed?",
+      "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d48c7a_a48c5d98",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T18:03:21Z",
+      "side": 1,
+      "message": "Probably wrong to begin with.  We do the conversion and then ignore the converted foo.",
+      "parentUuid": "73e8876f_94e12d5d",
       "revId": "3568e90c5a2a2bb2e85f427aeab3553e0e69c3cf",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
