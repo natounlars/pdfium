@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658372ac_c2dd331c",
+        "filename": "core/fpdfapi/edit/cpdf_contentstream_write_utils_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-18T00:18:05Z",
+      "side": 1,
+      "message": "presumably this is for INFINTY and such?  Also do we prefer \u003cmath.h\u003e?",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c1b7cd0_e2fd9471",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/edit/cpdf_contentstream_write_utils_unittest.cpp",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmath.h\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04f02ae9fe9162a02301b4e79c5f17b116b2654a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
