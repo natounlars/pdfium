@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8baef58_a9e38051",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T04:37:40Z",
+      "side": 1,
+      "message": "Wrap at 72 columns.",
+      "revId": "54b8980dbc6b4f08801e1fe6caf9c0fe262874c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b379a8fa_889d8736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T04:37:40Z",
+      "side": 1,
+      "message": "Please also fix tools/roll_pdfium_deps_test.py so it passes.",
+      "revId": "54b8980dbc6b4f08801e1fe6caf9c0fe262874c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a91abb6_24efeeb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T04:37:40Z",
+      "side": 1,
+      "message": "Prefix not needed.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "54b8980dbc6b4f08801e1fe6caf9c0fe262874c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1d869e_76314c36",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-18T04:37:40Z",
+      "side": 1,
+      "message": "Keep the entries sorted.",
+      "revId": "54b8980dbc6b4f08801e1fe6caf9c0fe262874c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
