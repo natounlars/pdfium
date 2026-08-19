@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7cf5168_b7f22646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-08-19T02:38:35Z",
+      "side": 1,
+      "message": "I think I found the bug in the rust.star, will submit fix upstream",
+      "revId": "9d95b595f7723f7d6e634bd22428a94243da019c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
