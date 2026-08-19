@@ -16,6 +16,23 @@
       "message": "Omer, band-aid for our favorite issue.  Thoughts?",
       "revId": "30ee58a5f547806f0eaf4bef76f416b29b6869f7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be58c29_5694be93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8631
+      },
+      "writtenOn": "2026-08-19T15:35:20Z",
+      "side": 1,
+      "message": "Thanks for the CL Thomas. I took sometime to think it through and I\u0027m concerned that checking the CXFA_Object is already to late (it might break the current POC but it doesn\u0027t prevent the UAF in the general case).\nLooking `FXJSE_RetrieveObjectBinding`, I see that we first get a `CFXJSE_HostObject` from the V8 object via `GetAlignedPointerFromInternalField` (see [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/pdfium/fxjs/xfa/cfxjse_context.cpp;drc\u003d3a8d48aa68e2686a875b6832f3764e481512ff87;l\u003d156)). We then convert the `CFXJSE_HostObject` to `CJX_Object` and get the `CXFA_Object` from it.\nMy concern is that original read of the `CFXJSE_HostObject` is already a UAF (although I\u0027m not sure how easy it is to weaponize it).\nAlso, I suspect this added check in `ToObject` doesn\u0027t apply to the setters mentioned in comment #8 of the attached bug (which should be the actual out-of-sandbox right) since `ToObject` would only address reads iiuc.",
+      "revId": "30ee58a5f547806f0eaf4bef76f416b29b6869f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
