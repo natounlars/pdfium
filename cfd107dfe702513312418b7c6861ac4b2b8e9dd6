@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef67c473_c5cf7551",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T20:43:04Z",
+      "side": 1,
+      "message": "Add a brief comment to explain why the first point doesn\u0027t work.",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06e9cbb_9c89d7dc",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T20:43:04Z",
+      "side": 1,
+      "message": "Move this up and group with the size_t max call, since both of these are trying to test some boundary condition \u003e\u003d segment count.",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846e92fa_7425d616",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T20:43:04Z",
+      "side": 1,
+      "message": "No need to use IndexInBounds(), since `index` can no longer be negative.",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f3b3c9_d5d7dd90",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T20:43:04Z",
+      "side": 1,
+      "message": "The bug reporter tried to implement this API as well. In their version pdfium-review.googlesource.com/c/147810, the API only worked when the index is for the end point of a cubic Bezier segment. Thoughts on whether that behavior is better?",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
