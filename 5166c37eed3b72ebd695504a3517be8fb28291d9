@@ -88,6 +88,24 @@
       "parentUuid": "f4fc2b8c_5238f3bf",
       "revId": "5166c37eed3b72ebd695504a3517be8fb28291d9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcf7bd1_ad7f37a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T19:54:53Z",
+      "side": 1,
+      "message": "https://pdfium-review.googlesource.com/c/155450 is as far as I can roll //build. If I roll it one more commit to the one you want, like in https://pdfium-review.googlesource.com/c/155450/1, then it fails: https://ci.chromium.org/ui/p/pdfium/builders/try/linux_skia_rust/5338/overview",
+      "parentUuid": "8a703fbe_b9d68e64",
+      "revId": "5166c37eed3b72ebd695504a3517be8fb28291d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
