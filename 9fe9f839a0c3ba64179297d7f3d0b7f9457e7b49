@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6312266a_aab9039e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-19T16:28:31Z",
+      "side": 1,
+      "message": "Hey guys, another quick CL to remove the remaining C-style casts to uint8_t. Decided to use checked_cast here, but not sure if the value can really ever be \u003e 255; if it can\u0027t, static_cast\u003c\u003e might work too. Do let me know if you\u0027d like me to use that instead, though. Thanks!",
+      "revId": "9fe9f839a0c3ba64179297d7f3d0b7f9457e7b49",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
