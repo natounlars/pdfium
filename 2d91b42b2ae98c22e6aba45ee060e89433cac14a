@@ -52,6 +52,24 @@
       "parentUuid": "3368f786_85bc0fd0",
       "revId": "2d91b42b2ae98c22e6aba45ee060e89433cac14a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3ca7fc_97b5aa10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T01:34:34Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s how it works. The second CL is chained to the first CL, so from its perspective, the first CL has landed.\n\nHere\u0027s the failing bot: https://ci.chromium.org/ui/p/pdfium/builders/try/linux_skia_rust/5323/overview\n\nIf one looks at the bot_update step, the logs contain:\n\n```\npdfium/third_party/cpython3/host:infra/3pp/tools/cpython3/${platform} (Elapsed: 0:00:00)\n----------------------------------------\n[0:00:02] Started.\n[0:00:02] Finished.\n----------------------------------------\n\npdfium/third_party/cpython3/linux-amd64:infra/3pp/tools/cpython3/linux-amd64 (Elapsed: 0:00:00)\n----------------------------------------\n[0:00:02] Started.\n[0:00:02] Finished.\n```",
+      "parentUuid": "2457dcdc_b72bdb5e",
+      "revId": "2d91b42b2ae98c22e6aba45ee060e89433cac14a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
