@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8897cd9_76028ed4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-08-19T02:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "460b121d_9935179f",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "347900a8d5888df7aa2e232a3c26ed815f13c7c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f0631c_cafb17bb",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-08-19T02:05:14Z",
       "side": 1,
       "message": "- Mention the new version numbers.\n- Briefly mention why PDFium needs the new versions now.",
+      "revId": "347900a8d5888df7aa2e232a3c26ed815f13c7c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3019d33e_ef5f957c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-08-19T02:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f0631c_cafb17bb",
       "revId": "347900a8d5888df7aa2e232a3c26ed815f13c7c5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
