@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb7d65f1_3715540a",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-19T05:56:55Z",
+      "side": 1,
+      "message": "Considering this uses CHECK_LE() isntead of just CHECK() this should be check_op.h\n\n```suggestion\n#include \"core/fxcrt/check_op.h\"\n```",
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "137dd2d6_b8548e03",
         "filename": "public/fpdf_edit.h",
         "patchSetId": 9
