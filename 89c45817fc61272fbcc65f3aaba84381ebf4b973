@@ -18,6 +18,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4ce6ee_6036e0c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-19T15:19:26Z",
+      "side": 1,
+      "message": "Addressed all comments in the latest patch set. The implementation now derives Bezier groups on demand without adding per-point storage, and the public API uses size_t and two FS_POINTF* outputs. Thanks for the review!",
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7d3766_22e0679b",
@@ -31,6 +48,24 @@
       "writtenOn": "2026-08-18T21:31:23Z",
       "side": 1,
       "message": "Smething to consider: There exists PDFs that contain millions of points. Each point translate to a `Point` object. So storing this additional field has a non-trivial cost. OTOH, the majority of PDFium usage won\u0027t involve FPDFPath_GetBezierControlPoints(), so this field is being stored and updated, but rarely read.",
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c6451e_d9eb0e01",
+        "filename": "core/fxge/cfx_path.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-19T15:19:26Z",
+      "side": 1,
+      "message": "Done. Removed the per-point bezier_point_index_ field and its maintenance logic. The API now derives the containing three-point Bezier group on demand from the existing point types, so CFX_Path::Point has no additional storage cost.",
+      "parentUuid": "2e7d3766_22e0679b",
       "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +87,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14811b9b_f699c610",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-19T15:19:26Z",
+      "side": 1,
+      "message": "Done. The CHECK_LE() calls and the check header are no longer needed after removing the stored Bezier point index.",
+      "parentUuid": "eb7d65f1_3715540a",
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "137dd2d6_b8548e03",
@@ -69,6 +122,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d41879_44e9787e",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-19T15:19:26Z",
+      "side": 1,
+      "message": "Done. Changed the segment index type to size_t in the public declaration, implementation, and tests.",
+      "parentUuid": "137dd2d6_b8548e03",
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f5694cf_5dff3cb6",
@@ -82,6 +153,30 @@
       "writtenOn": "2026-08-18T21:31:23Z",
       "side": 1,
       "message": "Instead of taking 4 floats, how about 2 FS_POINTFs?",
+      "range": {
+        "startLine": 1301,
+        "startChar": 0,
+        "endLine": 1304,
+        "endChar": 46
+      },
+      "revId": "89c45817fc61272fbcc65f3aaba84381ebf4b973",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f2d741_3f619528",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-19T15:19:26Z",
+      "side": 1,
+      "message": "Done. Changed the API to return the two control points through two FS_POINTF* output parameters and updated the documentation and tests accordingly.",
+      "parentUuid": "5f5694cf_5dff3cb6",
       "range": {
         "startLine": 1301,
         "startChar": 0,
