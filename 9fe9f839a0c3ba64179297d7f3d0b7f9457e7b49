@@ -16,6 +16,24 @@
       "message": "Hey guys, another quick CL to remove the remaining C-style casts to uint8_t. Decided to use checked_cast here, but not sure if the value can really ever be \u003e 255; if it can\u0027t, static_cast\u003c\u003e might work too. Do let me know if you\u0027d like me to use that instead, though. Thanks!",
       "revId": "9fe9f839a0c3ba64179297d7f3d0b7f9457e7b49",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42bd2a8_882c573f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T20:10:17Z",
+      "side": 1,
+      "message": "The values always fit in uint8_t, but it is not obvious and one has to read the code to figure it out. I guess it doesn\u0027t hurt too much, considering the method is already using checked_cast(),",
+      "parentUuid": "6312266a_aab9039e",
+      "revId": "9fe9f839a0c3ba64179297d7f3d0b7f9457e7b49",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
