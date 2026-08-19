@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5db883_5ae9ee3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T02:13:12Z",
+      "side": 1,
+      "message": "Can omit. Since this is in the PDFium repo, everything is for PDFium by default.",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "eee45a59f86f57add60a0bb21d82bce1f6d14c5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab971f97_738c59fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T02:13:12Z",
+      "side": 1,
+      "message": "Remove extra newline.",
+      "revId": "eee45a59f86f57add60a0bb21d82bce1f6d14c5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
