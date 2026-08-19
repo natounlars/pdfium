@@ -34,6 +34,24 @@
       "parentUuid": "348a1231_2c9e2e0b",
       "revId": "5166c37eed3b72ebd695504a3517be8fb28291d9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24532372_be1cd044",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-08-19T05:26:42Z",
+      "side": 1,
+      "message": "Oh, I need anything later than https://chromium-review.git.corp.google.com/c/chromium/src/+/8160801 so August 14",
+      "parentUuid": "a015bce6_1d3b9002",
+      "revId": "5166c37eed3b72ebd695504a3517be8fb28291d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
