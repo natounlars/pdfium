@@ -70,6 +70,24 @@
       "parentUuid": "24532372_be1cd044",
       "revId": "5166c37eed3b72ebd695504a3517be8fb28291d9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a703fbe_b9d68e64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-19T06:20:29Z",
+      "side": 1,
+      "message": "Oh, this build DEPS roll may be a bit harder than normal:\n\nI tried to do this roll: https://pdfium-review.googlesource.com/c/pdfium/+/154390/2//COMMIT_MSG\nBut it failed: https://pdfium-review.googlesource.com/c/pdfium/+/154390/2?tab\u003dchecks\nSo I ended up not rolling that far and called it a day for now. https://pdfium-review.googlesource.com/c/pdfium/+/154390",
+      "parentUuid": "f4fc2b8c_5238f3bf",
+      "revId": "5166c37eed3b72ebd695504a3517be8fb28291d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
