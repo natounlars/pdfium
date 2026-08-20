@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427a4f86_4d396f7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:17:09Z",
+      "side": 1,
+      "message": "Didn\u0027t read the CL in detail yet.",
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759dd02f_9c28d958",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:17:09Z",
+      "side": 1,
+      "message": "Just reassign to `src_span` instead of adding a second src span.",
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69164f0_ceb04c44",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:17:09Z",
+      "side": 1,
+      "message": "It would be more obvious to readers if this is `src_size`.",
+      "range": {
+        "startLine": 351,
+        "startChar": 15,
+        "endLine": 351,
+        "endChar": 16
+      },
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5acf60_0d8d522e",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:17:09Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000cda75_eebcee5a",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:17:09Z",
+      "side": 1,
+      "message": "Same. Just reuse `last_span`.",
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
