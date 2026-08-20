@@ -69,6 +69,23 @@
       "parentUuid": "7a2eade9_8b149fc6",
       "revId": "38d66001eca520447cd9f35dda59b11c43b4d38d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a08941_cd099d8c",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T22:02:01Z",
+      "side": 1,
+      "message": "Maybe `accum` and `accum_span` can be constructed inside the line 513 for-loop? Maybe use `FixedSizeDataVector::Zeroed()`?",
+      "revId": "38d66001eca520447cd9f35dda59b11c43b4d38d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
