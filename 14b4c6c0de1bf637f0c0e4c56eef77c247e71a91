@@ -1,0 +1,335 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd50ba4f_ac887866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "There\u0027s a lot to read here and some of it is already in the associated report in the issue tracker. Please shorten and focus on describing the CL itself.",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1892be40_0f014491",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Pre-existing: Mark this as const so it doesn\u0027t accidentally change below.",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9a6816_7ca9d843",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "To help make sure this is safe, SetStartEnd() should `CHECK_GE(src_start, 0)` before assigning to `src_start_`.",
+      "range": {
+        "startLine": 352,
+        "startChar": 35,
+        "endLine": 352,
+        "endChar": 54
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac99022c_7cabf9aa",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "This happens in several places. Maybe add a PixelWeight getter to do this?",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a73055_eec9a59c",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "There\u0027s room to write out `pdfium::span\u003cconst uint32_t\u003e`, so prefer that over `auto` for readability.",
+      "range": {
+        "startLine": 353,
+        "startChar": 10,
+        "endLine": 353,
+        "endChar": 14
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe40cb8d_dcc1f322",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Can probably use `i`, since none of the outer loops use it.",
+      "range": {
+        "startLine": 355,
+        "startChar": 22,
+        "endLine": 355,
+        "endChar": 23
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1c0605_c3b18043",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Calculate this once.",
+      "range": {
+        "startLine": 356,
+        "startChar": 29,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ef192c_8124efd2",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "No need to explain how Zip() works.",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d60a0b8_e443c3cf",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Can replace this check with:\n\n```\nif (Bpp \u003d\u003d 3) {\n  ...\n} else {\n  CHECK_EQ(Bpp, 4);\n  ...\n}\n```",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f739cb34_87973b62",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Can this explicitly capture what it needs?",
+      "range": {
+        "startLine": 421,
+        "startChar": 32,
+        "endLine": 421,
+        "endChar": 35
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533a1b80_e3fe6e5e",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Maybe as a follow-up, can `dest_span` be reinterpreted just like how the caller reinterpreted `src_row_span`? Do this for all the cases where appropriate.",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2f024a_bb2f0c16",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Should this just return early if this is non-positive?",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c94bf9c_0e84de09",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "No need to discuss the previous implementation. Future readers probably won\u0027t care about the history.",
+      "range": {
+        "startLine": 508,
+        "startChar": 49,
+        "endLine": 508,
+        "endChar": 76
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f983ce_5e41e1ef",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Stick with `i` here as well?",
+      "range": {
+        "startLine": 529,
+        "startChar": 16,
+        "endLine": 529,
+        "endChar": 17
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938d4f41_f8b64f87",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Can the branching be avoided if `dest_row` got reinterpreted?",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115ef454_b48c35f6",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "This has no callers now except for the unit test. Get rid of it?",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f07e9b_89ed4bc3",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T19:57:44Z",
+      "side": 1,
+      "message": "Maybe this should be name GetWeights()? Also don\u0027t wedge it between GetWeightForPosition() and SetWeightForPosition().",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
