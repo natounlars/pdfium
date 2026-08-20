@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2915ac8_a1319cd2",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-20T22:56:32Z",
+      "side": 1,
+      "message": "nit: we can probably reverse these to make a saner ordering now that we have a local.",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 76
+      },
+      "revId": "f113a0cd5ed67793c4f5223157ffe41744078dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872cb356_cd0559a9",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-20T22:56:32Z",
+      "side": 1,
+      "message": "nit: might call out that what we are using here is called a \"generic lambda\" and that applying it to different types in each branch below gives a compile time source pixel size.",
+      "range": {
+        "startLine": 417,
+        "startChar": 57,
+        "endLine": 418,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04cb9dd7_9ca4fd46",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/dib/cstretchengine.cpp",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 419,
+                "endChar": 0
+              },
+              "replacement": "        // kBgrx (4 bytes, whose 4th byte this ignores). We use a template\n        // lambda here so applying it to different types in each branch below\n        // gives a compile-time source pixel size.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f113a0cd5ed67793c4f5223157ffe41744078dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbe3692_dada11fe",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-20T22:56:32Z",
+      "side": 1,
+      "message": "nit: maybe upgrade to CHECK().",
+      "range": {
+        "startLine": 453,
+        "startChar": 8,
+        "endLine": 453,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "97e33f81_d1d112b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/dib/cstretchengine.cpp",
+              "range": {
+                "startLine": 453,
+                "startChar": 0,
+                "endLine": 454,
+                "endChar": 0
+              },
+              "replacement": "        CHECK(has_alpha_);\n"
+            },
+            {
+              "path": "core/fxge/dib/cstretchengine.cpp",
+              "range": {
+                "startLine": 587,
+                "startChar": 0,
+                "endLine": 588,
+                "endChar": 0
+              },
+              "replacement": "        CHECK(has_alpha_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f113a0cd5ed67793c4f5223157ffe41744078dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c471f29_96948ca3",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-20T22:56:32Z",
+      "side": 1,
+      "message": "worry about overflow here on a 32-bit platform, maybe use Fx2DSizeOrDie() template.",
+      "range": {
+        "startLine": 510,
+        "startChar": 6,
+        "endLine": 510,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8e1ca76_5e40102d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/dib/cstretchengine.cpp",
+              "range": {
+                "startLine": 509,
+                "startChar": 0,
+                "endLine": 511,
+                "endChar": 0
+              },
+              "replacement": "  FX_SAFE_SIZE_T safe_row_bytes \u003d dest_cols;\n  safe_row_bytes *\u003d DestBpp;\n  if (!safe_row_bytes.IsValid()) {\n    return;\n  }\n  const size_t row_bytes \u003d safe_row_bytes.ValueOrDie();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f113a0cd5ed67793c4f5223157ffe41744078dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
