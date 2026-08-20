@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d3062c_b02676da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T12:30:23Z",
+      "side": 1,
+      "message": "Sorry, the performance improvement actually applies to native as well, my benchmark setup was broken and using a cached version of the native build, causing me to think there was no speed improvement...",
+      "revId": "994e4ea430d042c5f5a2dc5ba4e6c6795dc07488",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
