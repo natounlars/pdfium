@@ -95,7 +95,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling build
   # and whatever else without interference from each other.
-  'build_revision': '02e5d563d77fef191c552055f7ca861ee169c718',
+  'build_revision': 'b41029eab58b631c013703ca5aed32ca4ec86619',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling buildtools
   # and whatever else without interference from each other.
@@ -120,10 +120,6 @@ vars = {
   # the commit queue can handle CLs rolling cpu_features
   # and whatever else without interference from each other.
   'cpu_features_revision': '81d13c49649f0714dd41fb56bb246398b6584085',
-  # Three lines of non-changing comments so that
-  # the commit queue can handle CLs rolling cpython3_version
-  # and whatever else without interference from each other.
-  'cpython3_version': 'version:3@3.11.9.chromium.38',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling depot_tools
   # and whatever else without interference from each other.
@@ -221,7 +217,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling pdfium_tests
   # and whatever else without interference from each other.
-  'pdfium_tests_revision': 'd4ec3e1987a094b1eae612943b57782d3b0038ff',
+  'pdfium_tests_revision': 'cfac443cd7d0c5961815f36a63b5989b0a3fdf86',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling result_adapter_revision
   # and whatever else without interference from each other.
@@ -387,37 +383,15 @@ deps = {
     'condition': 'checkout_android',
   },
 
-  # Host platform package.
-  'third_party/cpython3/host': {
-    'packages': [
-      {
-        'package': 'infra/3pp/tools/cpython3/${{platform}}',
-        'version': Var('cpython3_version'),
-      },
-    ],
-    'condition': 'non_git_source',
-    'dep_type': 'cipd',
-  },
-
-  # Always download Linux x64 package regardless of host OS for RBE workers.
-  'third_party/cpython3/linux-amd64': {
-    'packages': [
-      {
-        'package': 'infra/3pp/tools/cpython3/linux-amd64',
-        'version': Var('cpython3_version'),
-      },
-    ],
-    'condition': 'non_git_source',
-    'dep_type': 'cipd',
-  },
-
   'third_party/depot_tools':
     Var('chromium_git') + '/chromium/tools/depot_tools.git@' +
         Var('depot_tools_revision'),
 
-  'third_party/dragonbox/src':
-    Var('chromium_git') + '/external/github.com/jk-jeon/dragonbox.git@' +
+  'third_party/dragonbox/src': {
+    'url': Var('chromium_git') + '/external/github.com/jk-jeon/dragonbox.git@' +
         Var('dragonbox_revision'),
+    'condition': 'checkout_v8',
+  },
 
   'third_party/fast_float/src':
     Var('chromium_git') + '/external/github.com/fastfloat/fast_float.git@' +
@@ -869,7 +843,7 @@ include_rules = [
 
 specific_include_rules = {
   # Allow embedder tests to use public APIs.
-  r'(.*embeddertest\.cpp)': [
+  '(.*embeddertest\.cpp)': [
     '+public',
   ]
 }
