@@ -412,18 +412,36 @@ void CompositeRow_Bgr2Bgra_NoBlend_Clip(pdfium::span<uint8_t> dest_span,
   });
 }
 
+template <typename DestPixelStruct, typename SrcPixelStruct>
+void CompositeRow_Bgr2Bgra_NoBlend_NoClip(
+    pdfium::span<DestPixelStruct> dest_span,
+    pdfium::span<const SrcPixelStruct> src_span) {
+  for (auto [dest, src] : fxcrt::Zip(dest_span, src_span)) {
+    dest.blue = src.blue;
+    dest.green = src.green;
+    dest.red = src.red;
+    dest.alpha = 255;
+  }
+}
+
+// Picks the source pixel layout for the row above. A kBgr source has 3-byte
+// pixels and a kBgrx source 4-byte ones, whose 4th byte is ignored.
 template <typename DestPixelStruct>
 void CompositeRow_Bgr2Bgra_NoBlend_NoClip(
     pdfium::span<DestPixelStruct> dest_span,
     pdfium::span<const uint8_t> src_span,
-    size_t src_Bpp) {
-  for (auto& dest : dest_span) {
-    dest.blue = src_span[0];
-    dest.green = src_span[1];
-    dest.red = src_span[2];
-    dest.alpha = 255;
-    src_span = src_span.subspan(src_Bpp);
+    int src_Bpp) {
+  const size_t width = dest_span.size();
+  if (src_Bpp == 3) {
+    CompositeRow_Bgr2Bgra_NoBlend_NoClip(
+        dest_span, fxcrt::reinterpret_span<const FX_BGR_STRUCT<uint8_t>>(
+                       src_span.first(width * 3)));
+    return;
   }
+  CHECK_EQ(src_Bpp, 4);
+  CompositeRow_Bgr2Bgra_NoBlend_NoClip(
+      dest_span, fxcrt::reinterpret_span<const FX_BGRA_STRUCT<uint8_t>>(
+                     src_span.first(width * 4)));
 }
 
 template <typename DestPixelStruct>
@@ -572,12 +590,50 @@ void CompositePixelBgra2BgraBlend(const FX_BGRA_STRUCT<uint8_t>& input,
   output.alpha = dest_alpha;
 }
 
+// Exact replacement for `n / d` with d in [1, 255] and n in [0, 65025]:
+// multiply by a precomputed 24-bit reciprocal, then correct the at most one
+// unit of underestimation. This avoids a hardware integer division on the
+// per-pixel alpha compositing path (the compiler already strength-reduces
+// the constant divisions by 255).
+class AlphaRatioTable {
+ public:
+  constexpr AlphaRatioTable() {
+    for (uint32_t d = 1; d < 256; ++d) {
+      inv_[d] = (1u << 24) / d;
+    }
+  }
+
+  // floor(n / d), exact for n in [0, 65025], d in [1, 255].
+  uint32_t Divide(uint32_t n, uint32_t d) const {
+    uint32_t q = (n * inv_[d]) >> 24;
+    q += (q + 1) * d <= n ? 1 : 0;
+    return q;
+  }
+
+ private:
+  uint32_t inv_[256] = {};
+};
+
+constexpr AlphaRatioTable kAlphaRatioTable;
+
+// Copies a fully opaque source pixel. AlphaUnion() would be 255, the ratio
+// 255, and AlphaMerge(..., 255) returns the source, so the general path in
+// CompositePixelBgra2BgraNoBlend() reduces to this without its divisions.
+template <typename DestPixelStruct>
+void CopyPixelBgra2Bgra(const FX_BGRA_STRUCT<uint8_t>& input,
+                        DestPixelStruct& output) {
+  output.blue = input.blue;
+  output.green = input.green;
+  output.red = input.red;
+  output.alpha = 255;
+}
+
 template <typename DestPixelStruct>
 void CompositePixelBgra2BgraNoBlend(const FX_BGRA_STRUCT<uint8_t>& input,
                                     uint8_t src_alpha,
                                     DestPixelStruct& output) {
   const uint8_t dest_alpha = AlphaUnion(output.alpha, src_alpha);
-  const int alpha_ratio = src_alpha * 255 / dest_alpha;
+  const int alpha_ratio = kAlphaRatioTable.Divide(src_alpha * 255, dest_alpha);
   AlphaMergeToDest(input, output, alpha_ratio);
   output.alpha = dest_alpha;
 }
@@ -613,7 +669,9 @@ void CompositeRowBgra2Bgra(pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src_span,
     for (auto [input, output] : fxcrt::Zip(src_span, dest_span)) {
       const uint8_t src_alpha =
           CompositePixelBgra2BgraCommon(input, /*clip=*/255, output);
-      if (src_alpha != 0) {
+      if (src_alpha == 255) {
+        CopyPixelBgra2Bgra(input, output);
+      } else if (src_alpha != 0) {
         CompositePixelBgra2BgraNoBlend(input, src_alpha, output);
       }
     }
@@ -647,7 +705,9 @@ void CompositeRowBgra2Bgra(pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src_span,
        fxcrt::Zip(src_span, clip_span, dest_span)) {
     const uint8_t src_alpha =
         CompositePixelBgra2BgraCommon(input, clip, output);
-    if (src_alpha != 0) {
+    if (src_alpha == 255) {
+      CopyPixelBgra2Bgra(input, output);
+    } else if (src_alpha != 0) {
       CompositePixelBgra2BgraNoBlend(input, src_alpha, output);
     }
   }
