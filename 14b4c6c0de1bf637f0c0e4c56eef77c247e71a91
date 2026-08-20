@@ -446,6 +446,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d06211_397ce334",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T21:10:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f46c263c_e0566bb0",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2f024a_bb2f0c16",
@@ -630,6 +648,24 @@
       "side": 1,
       "message": "Maybe also better to pick up in the follow-up?",
       "parentUuid": "938d4f41_f8b64f87",
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0519b0_137e6d6a",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T21:10:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cba13ed1_32afbbca",
       "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
