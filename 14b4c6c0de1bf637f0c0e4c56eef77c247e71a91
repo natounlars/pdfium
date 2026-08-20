@@ -575,6 +575,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78ed4be_4e65f291",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T20:50:31Z",
+      "side": 1,
+      "message": "Btw, also dropped the pixel_weight local and used weights[i] directly in the accumulation, since it reads fine at that length, happy to put the named local back if you prefer it.",
+      "parentUuid": "1f77de45_bbb762a6",
+      "range": {
+        "startLine": 529,
+        "startChar": 16,
+        "endLine": 529,
+        "endChar": 17
+      },
+      "revId": "14b4c6c0de1bf637f0c0e4c56eef77c247e71a91",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "938d4f41_f8b64f87",
