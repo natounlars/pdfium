@@ -70,6 +70,24 @@
       "parentUuid": "5323261d_a8c9fae1",
       "revId": "ea27c3f9651b0aba98e7a66253dc0e9e8a30161e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba1e54a_6c851097",
+        "filename": "DEPS",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T01:11:37Z",
+      "side": 1,
+      "message": "Actually, as previously mentioned, if one rolls DEPS before this CL, then the build also fails. So it has to be in this CL. Looks like it worked, yay!",
+      "parentUuid": "65262dc6_85a5cde3",
+      "revId": "ea27c3f9651b0aba98e7a66253dc0e9e8a30161e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
