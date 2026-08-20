@@ -95,7 +95,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling build
   # and whatever else without interference from each other.
-  'build_revision': '02e5d563d77fef191c552055f7ca861ee169c718',
+  'build_revision': 'b41029eab58b631c013703ca5aed32ca4ec86619',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling buildtools
   # and whatever else without interference from each other.
