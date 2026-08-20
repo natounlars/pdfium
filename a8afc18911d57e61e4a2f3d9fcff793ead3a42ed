@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664a7035_40b510a0",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:07:51Z",
+      "side": 1,
+      "message": "Can the caller reinterpret `src_span` instead?",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 21
+      },
+      "revId": "a8afc18911d57e61e4a2f3d9fcff793ead3a42ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ecdc62_e332e186",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:07:51Z",
+      "side": 1,
+      "message": "Can this happen here? It feels like the wrong place to handle it. The caller 2-4 levels up should have recognized this and returned earlier.",
+      "revId": "a8afc18911d57e61e4a2f3d9fcff793ead3a42ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7f2b6f_2f849ec6",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:07:51Z",
+      "side": 1,
+      "message": "The 2 callers are already checking for `src_alpha !\u003d 0`. Maybe they can handle this case as well?",
+      "revId": "a8afc18911d57e61e4a2f3d9fcff793ead3a42ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

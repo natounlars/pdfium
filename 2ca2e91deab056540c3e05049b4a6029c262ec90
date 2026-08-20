@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b74b844_c21631b0",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T20:07:51Z",
+      "side": 0,
+      "message": "`a * 255 / b` happens in many places in the code base. Can a separate CL try to optimize them all?",
+      "revId": "2ca2e91deab056540c3e05049b4a6029c262ec90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
