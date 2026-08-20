@@ -16,6 +16,23 @@
       "message": "Addressed all comments in Patch Set 13. The API now only accepts cubic Bezier endpoint indices, with the documentation and tests updated accordingly. I also simplified the bounds check, grouped the out-of-range tests, and added the requested explanatory comment. Lei, could you please take another look when you have a chance? Thanks for the review!",
       "revId": "809851bd4caacec108ad17dd266d44dbaa265c5d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cd36e1_2b0d233a",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T21:44:37Z",
+      "side": 1,
+      "message": "Similarly, add a comment to explain why indices 1,2,4,5 all return false.",
+      "revId": "809851bd4caacec108ad17dd266d44dbaa265c5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
