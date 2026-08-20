@@ -42,7 +42,7 @@
 #endif
 
 #if defined(PDF_ENABLE_RUST_JPEG)
-#include "core/fxcodec/jpeg/skia_jpeg_context.h"
+#include "core/fxcodec/jpeg/rust_jpeg_context.h"
 #else
 #include "core/fxcodec/jpeg/libjpeg_jpeg_context.h"
 #endif
@@ -73,7 +73,7 @@ std::unique_ptr<ProgressiveDecoderContext> CreateDecoderContext(
       return std::make_unique<CFX_GifContext>(delegate);
     case FXCODEC_IMAGE_JPG: {
 #if defined(PDF_ENABLE_RUST_JPEG)
-      return std::make_unique<SkiaJpegContext>(delegate);
+      return std::make_unique<RustJpegContext>(delegate);
 #else
       auto context = std::make_unique<LibjpegJpegContext>(delegate);
       if (!context->create_ok_) {
@@ -406,13 +406,13 @@ bool ProgressiveDecoder::JpegDetectImageTypeInBuffer(
   context_->Input(codec_memory_);
 
 #if defined(PDF_ENABLE_RUST_JPEG)
-  auto* ctx = static_cast<SkiaJpegContext*>(context_.get());
+  auto* ctx = static_cast<RustJpegContext*>(context_.get());
   src_width_ = 0;
   src_height_ = 0;
-  if (ctx->ReadHeader(codec_memory_)) {
+  if (ctx->ReadHeader()) {
     FXCODEC_STATUS status = FXCODEC_STATUS::kError;
     while (src_width_ == 0 && ReadMoreData(std::nullopt, &status)) {
-      if (!ctx->ReadHeader(codec_memory_)) {
+      if (!ctx->ReadHeader()) {
         break;
       }
     }
@@ -459,7 +459,7 @@ FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
     return status_;
   }
   context_->Input(codec_memory_);
-  auto* ctx = static_cast<SkiaJpegContext*>(context_.get());
+  auto* ctx = static_cast<RustJpegContext*>(context_.get());
   status_ = ctx->StartDecode(device_bitmap_);
   return status_;
 #else
@@ -475,7 +475,7 @@ FXCODEC_STATUS ProgressiveDecoder::JpegStartDecode() {
 
 FXCODEC_STATUS ProgressiveDecoder::JpegContinueDecode() {
 #if defined(PDF_ENABLE_RUST_JPEG)
-  auto* ctx = static_cast<SkiaJpegContext*>(context_.get());
+  auto* ctx = static_cast<RustJpegContext*>(context_.get());
   status_ = ctx->ContinueDecode();
   if (status_ != FXCODEC_STATUS::kDecodeToBeContinued) {
     device_bitmap_ = nullptr;
