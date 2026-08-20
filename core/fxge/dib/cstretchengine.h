@@ -66,6 +66,19 @@ class CStretchEngine {
       return UNSAFE_BUFFERS(weights_[position - src_start_]);
     }
 
+    // A checked view over all of this pixel's weights, one per source
+    // position in [src_start_, src_end_]. Empty for an empty range.
+    pdfium::span<const uint32_t> weights() const {
+      if (src_end_ < src_start_) {
+        return {};
+      }
+      // SAFETY: WeightTable::CalculateWeights() sizes each PixelWeight for
+      // exactly `src_end_ - src_start_ + 1` trailing weights, and
+      // SetStartEnd() CHECKs the range fits the allocation.
+      return UNSAFE_BUFFERS(pdfium::span(
+          weights_, static_cast<size_t>(src_end_ - src_start_ + 1)));
+    }
+
     void SetWeightForPosition(int position, uint32_t weight) {
       CHECK_GE(position, src_start_);
       CHECK_LE(position, src_end_);
