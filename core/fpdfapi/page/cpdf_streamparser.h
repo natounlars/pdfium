@@ -50,7 +50,7 @@ class CPDF_StreamParser {
   friend class CPDFStreamParserTest_ReadHexString_Test;
   static constexpr uint32_t kMaxWordLength = 255;
 
-  void GetNextWord(bool& bIsNumber);
+  bool GetNextWord();
   ByteString ReadString();
   DataVector<uint8_t> ReadHexString();
   bool PositionIsInBounds() const;
