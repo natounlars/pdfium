@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3fb5be_3b38774f",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T22:00:02Z",
+      "side": 1,
+      "message": "I folded the pixel_weight local into the subscript before, which was a mistake, weights and accum_span are both uint32_t spans, so the compiler can\u0027t prove the accumulation doesn\u0027t alias the weight, reloads it every iteration, and stops vectorizing. That cost almost the whole win. The local is back with a comment recording why it can\u0027t be folded away.",
+      "revId": "59faf60b3c612e3f952bc4c520aac75eae96d14a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b313213d_0da1ec13",
+        "filename": "core/fxge/dib/cstretchengine_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T22:00:02Z",
+      "side": 1,
+      "message": "CalculateWeights() can store a negative source position. In the area-average branch it clamps only from above, with std::min(start_i, src_max - 1), which is -1 when the source clip box is empty and src_max is 0. That was survivable while the position was only used to index a raw pointer: the tap\u0027s weight is 0, so the resulting out-of-bounds read was discarded. It is not survivable once the position becomes a span offset, so this clamps to the source scanline as well. The bound has to be the scanline and not the clip box, because src_min can equal src_width_, in which case clamping up to it yields a position one past the last pixel instead — I had that wrong in an earlier revision of this patch, which is why the third test below exists.\n\nThe three degenerate clip boxes that reach this weren\u0027t covered by any existing test, so I\u0027ve added them: an empty source range while downscaling, a horizontally mirrored destination, and a clip box degenerate at the source\u0027s right edge. Each one fails on a different plausible spelling of the clamp, the mirrored case catches clamping only from above, and the right-edge case catches clamping up to src_min.",
+      "revId": "59faf60b3c612e3f952bc4c520aac75eae96d14a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
