@@ -19,6 +19,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90cd5759_f2dd39a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:45:40Z",
+      "side": 1,
+      "message": "Addressed all comments in the latest patch set. The test now uses constexpr rectangle constants and CompareFS_RECTF() for the annotation rectangle and AP /BBox comparisons. Thanks for the review!",
+      "revId": "8461434822a313041b740427db2be4d0acafbbe9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e4d903_a623464c",
@@ -32,6 +49,24 @@
       "writtenOn": "2026-08-19T20:31:47Z",
       "side": 1,
       "message": "`constexpr FS_RECTF kRect{...};` Same for `larger_rect` below.",
+      "revId": "8461434822a313041b740427db2be4d0acafbbe9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d91f8c_ec089b79",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:45:40Z",
+      "side": 1,
+      "message": "Done. Changed both rectangles to constexpr FS_RECTF constants named kRect and kLargerRect.",
+      "parentUuid": "85e4d903_a623464c",
       "revId": "8461434822a313041b740427db2be4d0acafbbe9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -53,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "005cc1d1_0e48b721",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:45:40Z",
+      "side": 1,
+      "message": "Done. Replaced the individual /BBox field checks with CompareFS_RECTF() against kRect and removed the bbox variable.",
+      "parentUuid": "2145e8d3_a1252d44",
+      "revId": "8461434822a313041b740427db2be4d0acafbbe9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95a87b4b_ada5def5",
@@ -66,6 +119,24 @@
       "writtenOn": "2026-08-19T20:31:47Z",
       "side": 1,
       "message": "`CompareFS_RECTF()`",
+      "revId": "8461434822a313041b740427db2be4d0acafbbe9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78db3cfd_d8f6559d",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:45:40Z",
+      "side": 1,
+      "message": "Done. Replaced the individual field checks with CompareFS_RECTF(kLargerRect, updated_rect).",
+      "parentUuid": "95a87b4b_ada5def5",
       "revId": "8461434822a313041b740427db2be4d0acafbbe9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
