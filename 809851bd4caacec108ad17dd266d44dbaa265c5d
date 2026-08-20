@@ -33,6 +33,24 @@
       "message": "Similarly, add a comment to explain why indices 1,2,4,5 all return false.",
       "revId": "809851bd4caacec108ad17dd266d44dbaa265c5d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aff35d_642636ea",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T23:10:00Z",
+      "side": 1,
+      "message": "Would be nice, but this CL can land without it.",
+      "parentUuid": "27cd36e1_2b0d233a",
+      "revId": "809851bd4caacec108ad17dd266d44dbaa265c5d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
