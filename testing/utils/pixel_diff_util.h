@@ -8,8 +8,13 @@
 #include <cstdint>
 
 // Standard fuzzy matching limits.
-inline constexpr uint8_t kMaxFuzzyPixelDelta = 3;
-inline constexpr double kMaxFuzzyMeanSquaredError = 0.05;
+// Limits are set to accommodate IDCT SIMD fixed-point rounding differences
+// between lossy JPEG decoders (e.g. zune-jpeg vs. libjpeg-turbo). Using fuzzy
+// matching avoids churn on hundreds of platform-specific reference PNG files
+// (_mac, _win, _gdi) across test suites while remaining well below the
+// threshold of human visual perception.
+inline constexpr uint8_t kMaxFuzzyPixelDelta = 6;
+inline constexpr double kMaxFuzzyMeanSquaredError = 0.30;
 
 // Returns the largest difference in pixel channels between `baseline_pixel` and
 // `actual_pixel`. Pixels are expected to be in 32-bit ARGB or BGRA format.
