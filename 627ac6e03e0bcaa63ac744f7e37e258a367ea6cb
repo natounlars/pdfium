@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48131b2e_dd9317d3",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759dd02f_9c28d958",
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a69164f0_ceb04c44",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-08-20T20:17:09Z",
       "side": 1,
       "message": "It would be more obvious to readers if this is `src_size`.",
+      "range": {
+        "startLine": 351,
+        "startChar": 15,
+        "endLine": 351,
+        "endChar": 16
+      },
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe57d17_bc184719",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a69164f0_ceb04c44",
       "range": {
         "startLine": 351,
         "startChar": 15,
@@ -75,6 +117,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a466405a_4c3d3ff7",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e5acf60_0d8d522e",
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "000cda75_eebcee5a",
@@ -88,6 +148,24 @@
       "writtenOn": "2026-08-20T20:17:09Z",
       "side": 1,
       "message": "Same. Just reuse `last_span`.",
+      "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de5d64c_ec73292c",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:36:02Z",
+      "side": 1,
+      "message": "Done, though this one needs an if (!last_span.empty()) rather than an unconditional assignment: on the first row last_span is empty while src_size \u003e 0, so first(src_size) would fail its bounds check.",
+      "parentUuid": "000cda75_eebcee5a",
       "revId": "627ac6e03e0bcaa63ac744f7e37e258a367ea6cb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
