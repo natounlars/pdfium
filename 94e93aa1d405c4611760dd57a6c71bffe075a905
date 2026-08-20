@@ -16,6 +16,24 @@
       "message": "Add yourself to the AUTHORS file in the first CL that\u0027s going to land instead.",
       "revId": "94e93aa1d405c4611760dd57a6c71bffe075a905",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5b33ac_9dbb286a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:30:14Z",
+      "side": 1,
+      "message": "Sorry about that then, I misunderstood the contributor docs, it said \"Your first CL should add yourself to the AUTHORS file\", so I assumed I had to make a separate one for it. How would I know which one would land first though?",
+      "parentUuid": "9bdc7e61_02a194ca",
+      "revId": "94e93aa1d405c4611760dd57a6c71bffe075a905",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
