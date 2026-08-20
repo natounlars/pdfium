@@ -21,8 +21,8 @@ constexpr uint32_t kTooBigDestLen = 32 * 1024 * 1024 + 1;
 
 uint32_t PixelWeightSum(const CStretchEngine::PixelWeight* weights) {
   uint32_t sum = 0;
-  for (int i = weights->src_start_; i <= weights->src_end_; ++i) {
-    sum += weights->GetWeightForPosition(i);
+  for (uint32_t weight : weights->GetWeights()) {
+    sum += weight;
   }
   return sum;
 }
