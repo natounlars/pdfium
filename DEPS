@@ -95,7 +95,13 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling build
   # and whatever else without interference from each other.
+<<<<<<<  24765cea "Remove temporary pdf_enable_rust_jpeg override in pdfium.gni" (rebase destination)
   'build_revision': '0d8b711d97d1ec64909af024363817e480640fb7',
+|||||||  277d0d8b "[DEPS] Add CPython CIPD package for hermetic Python toolchain" (parents of rebased revision)
+  'build_revision': '02e5d563d77fef191c552055f7ca861ee169c718',
+=======
+  'build_revision': '617bbacedcc57e59660ab838d3686854822c6ea7',
+>>>>>>> yqxyplyk 82d53ac1 "[DEPS] replace internal python3 usage with DEPS provided one." (rebased revision)
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling buildtools
   # and whatever else without interference from each other.
