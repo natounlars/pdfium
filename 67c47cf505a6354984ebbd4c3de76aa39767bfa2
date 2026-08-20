@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f5dd73_e9ad5bb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:47:48Z",
+      "side": 1,
+      "message": "Also fixed up the CL description.",
+      "revId": "67c47cf505a6354984ebbd4c3de76aa39767bfa2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

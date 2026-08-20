@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2416f396_d305ea51",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:47:48Z",
+      "side": 1,
+      "message": "Done, the row now takes a typed source span and the caller picks the layout, which also let the src_Bpp CHECK go. I kept the dispatch in a thin same-named overload rather than inlining it at both call sites, since there are two destination types × two source types; happy to inline it if you\u0027d rather.",
+      "parentUuid": "664a7035_40b510a0",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 21
+      },
+      "revId": "a8afc18911d57e61e4a2f3d9fcff793ead3a42ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ecdc62_e332e186",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a464a7_23397c60",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:47:48Z",
+      "side": 1,
+      "message": "You\u0027re right that it was the wrong place. It only existed to stop (dest_span.size() - 1) * src_Bpp from underflowing in my own CHECK_GE — and that CHECK_GE turned out to be strictly weaker than the first(width * src_Bpp) immediately after it, so it never rejected anything first() would have accepted. Both are gone.",
+      "parentUuid": "b7ecdc62_e332e186",
+      "revId": "a8afc18911d57e61e4a2f3d9fcff793ead3a42ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f7f2b6f_2f849ec6",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-08-20T20:07:51Z",
       "side": 1,
       "message": "The 2 callers are already checking for `src_alpha !\u003d 0`. Maybe they can handle this case as well?",
+      "revId": "a8afc18911d57e61e4a2f3d9fcff793ead3a42ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0986c93_f8c82dce",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:47:48Z",
+      "side": 1,
+      "message": "Done, both callers now handle src_alpha \u003d\u003d 255 via a small CopyPixelBgra2Bgra() helper, which also leaves CompositePixelBgra2BgraNoBlend() branch-free.",
+      "parentUuid": "9f7f2b6f_2f849ec6",
       "revId": "a8afc18911d57e61e4a2f3d9fcff793ead3a42ed",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
