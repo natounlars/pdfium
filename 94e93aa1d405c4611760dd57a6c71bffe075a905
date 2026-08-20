@@ -52,6 +52,24 @@
       "parentUuid": "fe5b33ac_9dbb286a",
       "revId": "94e93aa1d405c4611760dd57a6c71bffe075a905",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7baa7d93_a9659d02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-20T21:44:24Z",
+      "side": 1,
+      "message": "Maybe just my brain that reads it too literally :D \n\nWant to contribute -\u003e read contribution guidelines -\u003e says I need to make a CL that adds myself to the AUTHORS file -\u003e makes that CL\n\n\u003e Just add it in the first CL that gets through code review.\n\nWill do, thanks :)",
+      "parentUuid": "3479965d_4f863d5a",
+      "revId": "94e93aa1d405c4611760dd57a6c71bffe075a905",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
