@@ -34,6 +34,24 @@
       "parentUuid": "9bdc7e61_02a194ca",
       "revId": "94e93aa1d405c4611760dd57a6c71bffe075a905",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3479965d_4f863d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-20T21:35:19Z",
+      "side": 1,
+      "message": "Chromium and PDFium does this the same way, and most developers correctly interpreted to mean their first CL that does something useful. Not the first CL which does nothing other than add their name.\n\nJust add it in the first CL that gets through code review.",
+      "parentUuid": "fe5b33ac_9dbb286a",
+      "revId": "94e93aa1d405c4611760dd57a6c71bffe075a905",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
