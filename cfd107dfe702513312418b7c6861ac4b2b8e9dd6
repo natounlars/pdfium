@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f29415_a1cb9d53",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef67c473_c5cf7551",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b06e9cbb_9c89d7dc",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-19T20:43:04Z",
       "side": 1,
       "message": "Move this up and group with the size_t max call, since both of these are trying to test some boundary condition \u003e\u003d segment count.",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8e3b95_6772040b",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b06e9cbb_9c89d7dc",
       "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e27a32_5c96d6a1",
+        "filename": "fpdfsdk/fpdf_editpath.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "846e92fa_7425d616",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6f3b3c9_d5d7dd90",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-08-19T20:43:04Z",
       "side": 1,
       "message": "The bug reporter tried to implement this API as well. In their version pdfium-review.googlesource.com/c/147810, the API only worked when the index is for the end point of a cubic Bezier segment. Thoughts on whether that behavior is better?",
+      "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cce89e_b9ef57cb",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-08-20T14:35:05Z",
+      "side": 1,
+      "message": "I agree that only accepting the endpoint index gives the API clearer semantics and avoids returning the same cubic Bezier for all three internal points. I’ll update the implementation, documentation, and tests accordingly.",
+      "parentUuid": "f6f3b3c9_d5d7dd90",
       "revId": "cfd107dfe702513312418b7c6861ac4b2b8e9dd6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
