@@ -33,7 +33,6 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
-#include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/to_underlying.h"
 #include "core/fxge/cfx_cttgsubtable.h"
 #include "core/fxge/fx_font.h"
@@ -245,7 +244,7 @@ void LoadMetricsArray(RetainPtr<const CPDF_Array> pArray,
         return;
       }
       if (first_code > std::numeric_limits<int>::max() -
-                           fxcrt::CollectionSize<int>(*pObjArray)) {
+                           pdfium::checked_cast<int>(pObjArray->size())) {
         width_status = 0;
         continue;
       }
