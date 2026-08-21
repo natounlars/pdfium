@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92561ec2_e9a8f6ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T20:24:48Z",
+      "side": 1,
+      "message": "Another possibility is to add FPDFBookmark_IsBold() and FPDFBookmark_IsItalic().",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a02433e_62ed6488",
+        "filename": "core/fpdfdoc/cpdf_bookmark.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T20:24:48Z",
+      "side": 1,
+      "message": "It may be better to just read those 2 bottom bits and ignore the rest. If a future PDF spec starts using the next bit, this code breaks. Unlikely, but could happen. See other comments as well.",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed5a231_6f648e41",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T20:24:48Z",
+      "side": 1,
+      "message": "\"Returns 0\"",
+      "range": {
+        "startLine": 160,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 62
+      },
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d253a7_54392bed",
+        "filename": "testing/resources/bookmarks_style.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T20:24:48Z",
+      "side": 1,
+      "message": "Try creating a PDF with the value `101b` here, and see if other PDF implementations treat that as normal or as italic.",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
