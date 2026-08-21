@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f57a27b_d41a2b42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-21T13:56:35Z",
+      "side": 1,
+      "message": "Hey guys another quick cl to get rid of more fxcrt::CollectionSize(). Thanks!",
+      "revId": "7c2fd5ec52625e5a1cb4c159e85f52964cc4d3be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
