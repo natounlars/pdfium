@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63186425_436fe2ab",
+        "filename": "core/fpdfapi/page/cpdf_streamparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-21T17:38:43Z",
+      "side": 1,
+      "message": "Also is always true from lines 432-458, so return true?",
+      "revId": "8f0b841b4b1a465aff8060902ff389ff58e4cf82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd78129_bd926837",
+        "filename": "core/fpdfapi/page/cpdf_streamparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-21T17:38:43Z",
+      "side": 1,
+      "message": "From lines 460-499, `is_number` is always false. Just return false?",
+      "revId": "8f0b841b4b1a465aff8060902ff389ff58e4cf82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30cae75_547c782b",
+        "filename": "core/fpdfapi/page/cpdf_streamparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-21T17:38:43Z",
+      "side": 1,
+      "message": "Want to add a comment explaining the return value? Then the other CL comments would make more sense.",
+      "revId": "8f0b841b4b1a465aff8060902ff389ff58e4cf82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
