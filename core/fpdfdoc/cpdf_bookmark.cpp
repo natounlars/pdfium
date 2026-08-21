@@ -68,6 +68,15 @@ std::optional<FX_RGB_STRUCT<float>> CPDF_Bookmark::GetColor() const {
   return {{red, green, blue}};
 }
 
+int CPDF_Bookmark::GetStyle() const {
+  if (!dict_) {
+    return 0;
+  }
+  // Extract the first 2 bits, one for whether the text is in italics and one
+  // for whether it has been bolded (ISO 32000-2008 Table 154).
+  return dict_->GetIntegerFor("F") & 3;
+}
+
 int CPDF_Bookmark::GetCount() const {
   return dict_->GetIntegerFor("Count");
 }
