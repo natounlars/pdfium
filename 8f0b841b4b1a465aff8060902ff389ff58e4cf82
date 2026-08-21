@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9202274_601b22cd",
+        "filename": "core/fpdfapi/page/cpdf_streamparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T18:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63186425_436fe2ab",
+      "revId": "8f0b841b4b1a465aff8060902ff389ff58e4cf82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bd78129_bd926837",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7716316_f93b4fb9",
+        "filename": "core/fpdfapi/page/cpdf_streamparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T18:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd78129_bd926837",
+      "revId": "8f0b841b4b1a465aff8060902ff389ff58e4cf82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a30cae75_547c782b",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-08-21T17:38:43Z",
       "side": 1,
       "message": "Want to add a comment explaining the return value? Then the other CL comments would make more sense.",
+      "revId": "8f0b841b4b1a465aff8060902ff389ff58e4cf82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfca93d_4e96cd5d",
+        "filename": "core/fpdfapi/page/cpdf_streamparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T18:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30cae75_547c782b",
       "revId": "8f0b841b4b1a465aff8060902ff389ff58e4cf82",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
