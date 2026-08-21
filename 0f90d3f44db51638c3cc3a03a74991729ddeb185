@@ -87,6 +87,24 @@
       "message": "Hey guys it might be time after some impl changes: https://pdfa.org/resource/extension-brotli/",
       "revId": "0f90d3f44db51638c3cc3a03a74991729ddeb185",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2cdd25_3792d0f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-21T17:22:41Z",
+      "side": 1,
+      "message": "So I read through the docs and there generally are a few changes before this can be flipped on. Furthermore there are a few more changes we probably should make before toggling this on:\n\n1. Fuzzing support - a DOS and just filling up a lot of ram is scary stuff, we would want to see if there is any way some of these issues can be triggered and test those.\n\n2. Clause 5.2 - Large window Brotli (in accordance with IETF RFC 9841) SHALL be supported. (Currently doesn\u0027t seem like it), There needs to be a flag passed in to the Brotli instance which isn\u0027t done so yet, which means these large files likely may not work.\n\n3. Predictor functions for PNGs - Quite sure these aren\u0027t supported yet by the brotli code.\n\n4. A slight bug with the implimentation\n\nL58: core/fxcodec/brotli/brotli_decoder.cpp\n```\n if (result \u003d\u003d BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT \u0026\u0026\n        decoded_buffer.size() \u003c\u003d kMaxDecodeBytes / 2) {\n      decoded_buffer.resize(decoded_buffer.size() * 2);\n      continue;\n    }\n```\n\nLet us say the uncompressed size is 952 MiB, but the expected size is 513 MiB\n\nSince 513 MiB \u003e kMaxDecodeBytes (1GiB) /2 , this falls through and fails when it shouldn\u0027t.\n\nSolution is to use \u003c kMaxDecodeBytes instead and then keep the std::max.\n\nPlease let me know if there is anything else I am missing, working on fixing up some of these at the moment before this can be enabled.",
+      "parentUuid": "405ec584_8ae8d648",
+      "revId": "0f90d3f44db51638c3cc3a03a74991729ddeb185",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
