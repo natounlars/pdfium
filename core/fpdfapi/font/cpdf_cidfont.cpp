@@ -32,7 +32,6 @@
 #include "core/fxcrt/fx_unicode.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
-#include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/to_underlying.h"
 #include "core/fxge/cfx_cttgsubtable.h"
 #include "core/fxge/fx_font.h"
@@ -243,8 +242,7 @@ void LoadMetricsArray(RetainPtr<const CPDF_Array> pArray,
       if (width_status != 1) {
         return;
       }
-      if (first_code > std::numeric_limits<int>::max() -
-                           fxcrt::CollectionSize<int>(*pObjArray)) {
+      if (first_code > std::numeric_limits<int>::max() - (*pObjArray).size()) {
         width_status = 0;
         continue;
       }
