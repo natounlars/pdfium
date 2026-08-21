@@ -35,9 +35,9 @@
 #include "core/fxcrt/fx_random.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/mask.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/raw_span.h"
 #include "core/fxcrt/span_util.h"
-#include "core/fxcrt/stl_util.h"
 
 namespace {
 
@@ -414,13 +414,13 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage3() {
   }
   if (stage_ == Stage::kWriteXrefsIncremental82) {
     ByteString str;
-    uint32_t iCount = fxcrt::CollectionSize<uint32_t>(new_obj_num_array_);
+    size_t count = new_obj_num_array_.size();
     uint32_t i = cur_obj_num_;
-    while (i < iCount) {
+    while (i < count) {
       size_t j = i;
       uint32_t objnum = new_obj_num_array_[i];
-      while (j < iCount) {
-        if (++j == iCount) {
+      while (j < count) {
+        if (++j == count) {
           break;
         }
         uint32_t dwCurrent = new_obj_num_array_[j];
@@ -567,8 +567,8 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage4() {
         }
       }
     } else {
-      int count = fxcrt::CollectionSize<int>(new_obj_num_array_);
-      int i = 0;
+      size_t count = new_obj_num_array_.size();
+      size_t i = 0;
       for (i = 0; i < count; i++) {
         if (!archive_->WriteDWord(new_obj_num_array_[i]) ||
             !archive_->WriteString(" 1 ")) {
@@ -576,7 +576,7 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage4() {
         }
       }
       if (!archive_->WriteString("]/Length ") ||
-          !archive_->WriteDWord(count * 5) ||
+          !archive_->WriteDWord(pdfium::checked_cast<uint32_t>(count * 5)) ||
           !archive_->WriteString(">>stream\r\n")) {
         return Stage::kInvalid;
       }
