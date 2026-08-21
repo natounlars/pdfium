@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40c64d0a_feb15800",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T00:18:26Z",
+      "side": 1,
+      "message": "But please avoid using \"we\" ...",
+      "parentUuid": "872cb356_cd0559a9",
+      "range": {
+        "startLine": 417,
+        "startChar": 57,
+        "endLine": 418,
+        "endChar": 61
+      },
+      "revId": "f113a0cd5ed67793c4f5223157ffe41744078dd6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fbe3692_dada11fe",
         "filename": "core/fxge/dib/cstretchengine.cpp",
         "patchSetId": 6

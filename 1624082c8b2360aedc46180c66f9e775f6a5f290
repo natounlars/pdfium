@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc32dd56_e4a78d12",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T00:18:26Z",
+      "side": 1,
+      "message": "Whereas here, use `auto` since the RHS already lets readers see the type.",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 519,
+        "endChar": 31
+      },
+      "revId": "1624082c8b2360aedc46180c66f9e775f6a5f290",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
