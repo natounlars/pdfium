@@ -16,6 +16,57 @@
       "message": "Also fixed up the CL description.",
       "revId": "6680303ea07987f133b85ca1e303b46d6c433bc2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83eb9b3e_99691035",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T00:59:32Z",
+      "side": 1,
+      "message": "Would it help to use the 3-params `Zip()`, with:\n\n1. the second part of `src_span.split_at(lead)`\n2. `dest_span` offset by `lead - bpp`\n3. `dest_span` offset by `lead`",
+      "revId": "6680303ea07987f133b85ca1e303b46d6c433bc2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537dde61_a353b22e",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T00:59:32Z",
+      "side": 1,
+      "message": "Similarly can use 3-params `Zip()` if that helps.",
+      "revId": "6680303ea07987f133b85ca1e303b46d6c433bc2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30543a7_d3d10ac0",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-21T00:59:32Z",
+      "side": 1,
+      "message": "Alas, no 4-params Zip().",
+      "revId": "6680303ea07987f133b85ca1e303b46d6c433bc2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
