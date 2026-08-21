@@ -168,7 +168,8 @@ TEST_F(FPDFThumbnailEmbedderTest, GetThumbnailAsBitmapFromPage) {
     ScopedFPDFBitmap thumb_bitmap(FPDFPage_GetThumbnailAsBitmap(page.get()));
 
     EXPECT_EQ(FPDFBitmap_BGR, FPDFBitmap_GetFormat(thumb_bitmap.get()));
-    CompareBitmap(thumb_bitmap.get(), "simple_thumbnail0");
+    CompareBitmapWithFuzzyExpectationSuffix(thumb_bitmap.get(),
+                                            "simple_thumbnail0");
   }
 
   {
@@ -178,7 +179,8 @@ TEST_F(FPDFThumbnailEmbedderTest, GetThumbnailAsBitmapFromPage) {
     ScopedFPDFBitmap thumb_bitmap(FPDFPage_GetThumbnailAsBitmap(page.get()));
 
     EXPECT_EQ(FPDFBitmap_BGR, FPDFBitmap_GetFormat(thumb_bitmap.get()));
-    CompareBitmap(thumb_bitmap.get(), "simple_thumbnail1");
+    CompareBitmapWithFuzzyExpectationSuffix(thumb_bitmap.get(),
+                                            "simple_thumbnail1");
   }
 }
 
@@ -238,7 +240,8 @@ TEST_F(FPDFThumbnailEmbedderTest, GetThumbnailDoesNotAlterPage) {
   ScopedFPDFBitmap thumb_bitmap(FPDFPage_GetThumbnailAsBitmap(page.get()));
 
   EXPECT_EQ(FPDFBitmap_BGR, FPDFBitmap_GetFormat(thumb_bitmap.get()));
-  CompareBitmap(thumb_bitmap.get(), "simple_thumbnail0");
+  CompareBitmapWithFuzzyExpectationSuffix(thumb_bitmap.get(),
+                                          "simple_thumbnail0");
 
   // Get the raw data again
   unsigned long new_raw_size =
