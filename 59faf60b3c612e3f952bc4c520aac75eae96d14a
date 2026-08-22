@@ -69,6 +69,24 @@
       "parentUuid": "b313213d_0da1ec13",
       "revId": "59faf60b3c612e3f952bc4c520aac75eae96d14a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3da141a_b1bb820c",
+        "filename": "core/fxge/dib/cstretchengine_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-22T07:18:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6f85e9_fc8295f2",
+      "revId": "59faf60b3c612e3f952bc4c520aac75eae96d14a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
