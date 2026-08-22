@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1fc52a_14c27f5c",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T00:09:09Z",
+      "side": 1,
+      "message": "Give this a different name and avoid overloading.",
+      "range": {
+        "startLine": 416,
+        "startChar": 5,
+        "endLine": 416,
+        "endChar": 41
+      },
+      "revId": "6dd931bce96f046600967ab06145138d86668c72",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1fa3b6_b3f515dc",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T00:09:09Z",
+      "side": 1,
+      "message": "Isn\u0027t this CopyPixelBgra2Bgra()?",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 21
+      },
+      "revId": "6dd931bce96f046600967ab06145138d86668c72",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
