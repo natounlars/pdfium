@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b174f4ea_f8371b9a",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-22T08:27:25Z",
+      "side": 1,
+      "message": "Thanks, I tried this one and would rather not take it.\n\n1: `lead - bpp` underflows: `lead` is `std::min(bpp, src_size)`, so when `src_size \u003c bpp` the subtraction wraps. The index loop is safe there because it never iterates, but Zip() evaluates `subspan(lead - bpp)` eagerly and trips span\u0027s bounds CHECK. That case is reachable from the public API rather than theoretical -- PNG_Predictor() sizes each row as `min(row_size, remaining_src_span.size() - 1)`, so a truncated stream whose only row is short is also its first row, where `last_span` is empty. Colors\u003d3/BitsPerComponent\u003d8/Columns\u003d10 with a 3-byte payload gives src_size\u003d2, bpp\u003d3, and the unguarded build dies with SIGTRAP on exactly that input. So it needs an `if (src_size \u003e lead)` guard, and a wrapped subtraction guarded at a distance is a worse invariant than a loop that simply doesn\u0027t run.\n\n2: this loop never actually runs. I instrumented PNG_PredictLine with per-site byte counters and decoded the 259 documents in a 5000-PDF corpus that use Average or Paeth at all: across 519,779,102 predictor bytes, the Average first-row loop handled 0 bytes, and so did the Paeth one. Encoders do not pick Average or Paeth for row 0.\n\nYou are right about the mechanism. For what it is worth: in the index form the checks on `src_span[i]` and `dest_span[i]` are elided and the one on the derived `dest_span[i - bpp]` is not, which is 10 instructions and 1 check per element against 6 and 0 under Zip(). But the loop is bound by store-to-load forwarding on `dest[i - bpp]`, not by instruction count, and measures within +/-1.3% against a +/-0.6% null control.",
+      "parentUuid": "83eb9b3e_99691035",
+      "revId": "6680303ea07987f133b85ca1e303b46d6c433bc2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "537dde61_a353b22e",
         "filename": "core/fxcodec/flate/flatemodule.cpp",
         "patchSetId": 10
@@ -48,6 +66,24 @@
       "writtenOn": "2026-08-21T00:59:32Z",
       "side": 1,
       "message": "Similarly can use 3-params `Zip()` if that helps.",
+      "revId": "6680303ea07987f133b85ca1e303b46d6c433bc2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0076662d_d0ba3eda",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-22T08:27:25Z",
+      "side": 1,
+      "message": "Done, and also in the Paeth case",
+      "parentUuid": "537dde61_a353b22e",
       "revId": "6680303ea07987f133b85ca1e303b46d6c433bc2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
