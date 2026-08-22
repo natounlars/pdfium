@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc57f5d_0942e335",
+        "filename": "core/fxcodec/bmp/skia_bmp_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T01:31:20Z",
+      "side": 0,
+      "message": "Comment worth preserving?",
+      "revId": "2e7f123a919ff72222c68224f74984b558bd09c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

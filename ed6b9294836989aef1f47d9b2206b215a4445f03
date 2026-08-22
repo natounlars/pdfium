@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf11e3fc_4310927c",
+        "filename": "core/fxcodec/bmp/rust_bmp_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T01:31:20Z",
+      "side": 1,
+      "message": "Unused in this impl? Is that planned for later?",
+      "revId": "ed6b9294836989aef1f47d9b2206b215a4445f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629b2ebc_26922c91",
+        "filename": "core/fxcodec/bmp/rust_bmp_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T01:31:20Z",
+      "side": 1,
+      "message": "kHeaderSizeOffset?",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "ed6b9294836989aef1f47d9b2206b215a4445f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7b18f2_cf76ed3b",
+        "filename": "core/fxcodec/bmp/rust_bmp_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T01:31:20Z",
+      "side": 1,
+      "message": "Take the span directly? More below.",
+      "range": {
+        "startLine": 91,
+        "startChar": 39,
+        "endLine": 91,
+        "endChar": 63
+      },
+      "revId": "ed6b9294836989aef1f47d9b2206b215a4445f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
