@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e13adf1_442eea71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-22T05:14:49Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, but there are a few reasons why I\u0027d like to keep it like this.\n\n1. The current approach only adds one API which returns an int which can pretty trivially be converted into bools with output \u0026 1 or \u0026 2. While converting from booleans back to these ints is a longer process, if anyone uses an enum/mask of some kind for styling, it might be easier.\n\n2. Effectively, this adds n APIs for n style options; if PDFa adds, say, strikethrough, we need a whole new API.\n\n3. More PDFium-side churn by adding an extra API.\n\nPlease let me know if I\u0027m missing anything that would suggest that seperate api\u0027s would be better. Further, do let me know if you\u0027d like me to add defines to prevent magic numbers like 1 and 2. Thanks!",
+      "parentUuid": "92561ec2_e9a8f6ad",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a02433e_62ed6488",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-21T20:24:48Z",
       "side": 1,
       "message": "It may be better to just read those 2 bottom bits and ignore the rest. If a future PDF spec starts using the next bit, this code breaks. Unlikely, but could happen. See other comments as well.",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6040d9f4_e19dfb97",
+        "filename": "core/fpdfdoc/cpdf_bookmark.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-22T05:14:49Z",
+      "side": 1,
+      "message": "Even -10 is bold.\n\nMaybe we should stay in line with that - just forget about the negative sign and then just take the last 2 bits and return this.\n\nDone.",
+      "parentUuid": "9a02433e_62ed6488",
       "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +94,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d9123e_3436ad75",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-22T05:14:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed5a231_6f648e41",
+      "range": {
+        "startLine": 160,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 62
+      },
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18d253a7_54392bed",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-08-21T20:24:48Z",
       "side": 1,
       "message": "Try creating a PDF with the value `101b` here, and see if other PDF implementations treat that as normal or as italic.",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c10c75b_ef285121",
+        "filename": "testing/resources/bookmarks_style.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-22T05:14:49Z",
+      "side": 1,
+      "message": "Done. Tried -10 (-1010b) and 15 (1111b); acorbat seems to (even for negatives) just take the last 2 bits. Updated PDFium to do that too.",
+      "parentUuid": "18d253a7_54392bed",
       "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
