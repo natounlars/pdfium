@@ -35,6 +35,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef9cad7_a637ac33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T01:53:50Z",
+      "side": 1,
+      "message": "BTW, I mentioned PDFium can start with Rust PNG by default on this conversation: https://groups.google.com/g/pdfium/c/BZmxwUBDRoY",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a5af73_1efef9a3",
