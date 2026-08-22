@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ff6196_b9edcb46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-22T19:04:11Z",
+      "side": 1,
+      "message": "Hey guys this CL updates the buffer expansion check to fix the specific edge case mentioned in the bug report. Thanks!",
+      "revId": "44081b4569ee37f1c92742d07c98d38b955f9415",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
