@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f64a28d_a301a6a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T05:34:50Z",
+      "side": 1,
+      "message": "I\u0027m ok with one API. Though if you are going to go with FPDFBookmark_GetStyle(), which makes the PDFium embedder interpret the value, then just return the raw value. Don\u0027t filter it. (Which is sort of interpreting the data) That way, if strikethrough uses the next bit, the API implementation does not need to change.\n\nWith FPDFBookmark_IsBold() and friends, the PDFium embedder would not need to know how to interpret the value, so it\u0027s simpler for them but does require more PDFium APIs. With this approach, then of course PDFium does all the interpreting.",
+      "parentUuid": "7e13adf1_442eea71",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a02433e_62ed6488",
         "filename": "core/fpdfdoc/cpdf_bookmark.cpp",
         "patchSetId": 3

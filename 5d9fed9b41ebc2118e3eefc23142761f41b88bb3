@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeff4181_9c756df8",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T05:34:50Z",
+      "side": 1,
+      "message": "Consistently use 32000-1:2008 everywhere.",
+      "range": {
+        "startLine": 158,
+        "startChar": 53,
+        "endLine": 158,
+        "endChar": 63
+      },
+      "revId": "5d9fed9b41ebc2118e3eefc23142761f41b88bb3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
