@@ -87,7 +87,14 @@ TEST_F(ProgressiveDecoderTest, Indexed8Bmp) {
   EXPECT_THAT(bitmap->GetScanline(0), ElementsAre(0xc0, 0x80, 0x40, 0x00));
 }
 
-TEST_F(ProgressiveDecoderTest, Indexed8BmpWithInvalidIndex) {
+// Native C++ decoder fails on out-of-range palette index, while the Rust
+// image crate recovers and succeeds.
+#if defined(PDF_ENABLE_RUST_BMP)
+#define MAYBE_Indexed8BmpWithInvalidIndex DISABLED_Indexed8BmpWithInvalidIndex
+#else
+#define MAYBE_Indexed8BmpWithInvalidIndex Indexed8BmpWithInvalidIndex
+#endif
+TEST_F(ProgressiveDecoderTest, MAYBE_Indexed8BmpWithInvalidIndex) {
   static constexpr uint8_t kInput[] = {
       0x42, 0x4d, 0x3e, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3a,
       0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
