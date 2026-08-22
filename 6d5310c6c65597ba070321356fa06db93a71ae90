@@ -16,6 +16,23 @@
       "message": "Is this going to conflict with the BMP CL? Chain?",
       "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ee15f3_016fcd8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-22T01:36:32Z",
+      "side": 1,
+      "message": "AI review says this version doesn\u0027t do gamma correction?",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
