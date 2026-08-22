@@ -159,6 +159,24 @@
       "parentUuid": "4e9b831e_9410d1f5",
       "revId": "0f90d3f44db51638c3cc3a03a74991729ddeb185",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82172c15_cd221058",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-22T06:37:37Z",
+      "side": 1,
+      "message": "IDs are:\ncrbug.com/550470373\ncrbug.com/550460310\ncrbug.com/550460311\ncrbug.com/550512275\n\nAll of which have been added as a child issue of the main crbug.com/475855993",
+      "parentUuid": "7c84405d_266c64ec",
+      "revId": "0f90d3f44db51638c3cc3a03a74991729ddeb185",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
