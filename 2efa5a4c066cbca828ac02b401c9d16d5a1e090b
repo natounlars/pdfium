@@ -54,6 +54,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5c93bf_622e749c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-22T06:45:35Z",
+      "side": 1,
+      "message": "Done - Went with GetStyle(), while this does mean more embedder responsibility, it reduces the churn if additional formatting modes are added.",
+      "parentUuid": "3f64a28d_a301a6a3",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a02433e_62ed6488",
