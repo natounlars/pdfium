@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4a88247_0456ae10",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5050298
+      },
+      "writtenOn": "2026-08-23T17:12:57Z",
+      "side": 1,
+      "message": "@thestig@chromium.org : tested a dense 4 page document with one text_obj edited on each page. Final PDF was 503,837B with TJ vs 482,493B with Tj, saving 21,344B.",
+      "parentUuid": "770aab8b_55dd4631",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a74bbd08_c76b6e2e",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
