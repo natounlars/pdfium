@@ -22,6 +22,30 @@
       },
       "revId": "98f454243f8bd454613f373b4653b465017602f6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a9fa1d_0f3bc71f",
+        "filename": "core/fxcodec/bmp/skia_bmp_context.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T23:29:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f2bba5c8_c8a52125",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "98f454243f8bd454613f373b4653b465017602f6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
