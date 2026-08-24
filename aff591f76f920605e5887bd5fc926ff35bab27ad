@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c1d777_e42f1645",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-24T20:11:40Z",
+      "side": 1,
+      "message": "CopyPixelToOpaqueBgra() now has multiple callers, so this comment that explains the refactoring in an earlier patchset doesn\u0027t make as such sense now.",
+      "range": {
+        "startLine": 416,
+        "startChar": 70,
+        "endLine": 419,
+        "endChar": 74
+      },
+      "revId": "aff591f76f920605e5887bd5fc926ff35bab27ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
