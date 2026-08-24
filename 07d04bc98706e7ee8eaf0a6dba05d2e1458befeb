@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14479cda_9a6efd68",
+        "filename": "core/fxcodec/png/rust_png_context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95cd4d5a_6e11f662",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "07d04bc98706e7ee8eaf0a6dba05d2e1458befeb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82c5de3b_6cee3334",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-08-24T17:29:59Z",
       "side": 1,
       "message": "During progressive decoding, `decode_png_to_buf` will be called repeatedly as new chunks of data arrive. \nBecause it creates a new `png::Decoder` and calls `next_frame()` on the entire buffer, it attempts to decode the image from the beginning every time a new chunk is received.\n\nIf the data is incomplete, `next_frame()` returns an error, the large `buf` allocation is dropped, and the next chunk will cause the decoder to start over from the beginning. For a large image downloaded in small chunks, this results in $O(N^2)$ time complexity and massive memory allocation overhead.\n\nConsider maintaining a persistent decoder state between calls (e.g., using `png::StreamingDecoder`), or accumulating data until the full image is available before attempting to decode.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "07d04bc98706e7ee8eaf0a6dba05d2e1458befeb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df50b83c_e98553d8",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:45:16Z",
+      "side": 1,
+      "message": "his is a known consequence of the current stateless whole-buffer bridge (vs. a stateful streaming row-by-row    \n  decoder). It is functional for the milestone, but can be evolved to a streaming state machine later if needed.",
+      "parentUuid": "82c5de3b_6cee3334",
       "range": {
         "startLine": 41,
         "startChar": 0,
