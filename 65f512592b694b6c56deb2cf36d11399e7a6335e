@@ -69,6 +69,24 @@
       "parentUuid": "470cbd73_18d984e6",
       "revId": "65f512592b694b6c56deb2cf36d11399e7a6335e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9896c65e_82eb407d",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-24T23:47:46Z",
+      "side": 1,
+      "message": "Various CLs/patchsets adds a newline here, or deletes a newline here.",
+      "parentUuid": "6d9c60db_6ffa4dd6",
+      "revId": "65f512592b694b6c56deb2cf36d11399e7a6335e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
