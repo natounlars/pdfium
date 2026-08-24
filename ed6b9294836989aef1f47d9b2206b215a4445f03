@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9ba96f_1c77c899",
+        "filename": "core/fxcodec/bmp/rust_bmp_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T23:09:13Z",
+      "side": 1,
+      "message": "Yeah, there\u0027s a parallel track to virutalize all the read headers to this signature.",
+      "parentUuid": "bf11e3fc_4310927c",
+      "revId": "ed6b9294836989aef1f47d9b2206b215a4445f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "629b2ebc_26922c91",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-08-22T01:31:20Z",
       "side": 1,
       "message": "kHeaderSizeOffset?",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "ed6b9294836989aef1f47d9b2206b215a4445f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de297562_4d88f63d",
+        "filename": "core/fxcodec/bmp/rust_bmp_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T23:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "629b2ebc_26922c91",
       "range": {
         "startLine": 84,
         "startChar": 20,
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71d320a_7881a6b5",
+        "filename": "core/fxcodec/bmp/rust_bmp_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T23:09:13Z",
+      "side": 1,
+      "message": "Indeed.  I have a patch pending to make rust::Slice() two-arg ctor unsafe buffers, even.",
+      "parentUuid": "fc7b18f2_cf76ed3b",
+      "range": {
+        "startLine": 91,
+        "startChar": 39,
+        "endLine": 91,
+        "endChar": 63
+      },
+      "revId": "ed6b9294836989aef1f47d9b2206b215a4445f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c0156f9_2ae83727",
@@ -77,6 +143,30 @@
       "writtenOn": "2026-08-22T01:42:23Z",
       "side": 1,
       "message": "1. Is this an out-param?\n2. Should in-params be before out-params?",
+      "range": {
+        "startLine": 67,
+        "startChar": 53,
+        "endLine": 67,
+        "endChar": 62
+      },
+      "revId": "ed6b9294836989aef1f47d9b2206b215a4445f03",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88df4120_ea9a69b8",
+        "filename": "core/fxcodec/bmp/rust_bmp_ffi.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T23:09:13Z",
+      "side": 1,
+      "message": "Renamed to dst and dst_pitch.  Ordering is OK for rust.",
+      "parentUuid": "2c0156f9_2ae83727",
       "range": {
         "startLine": 67,
         "startChar": 53,
