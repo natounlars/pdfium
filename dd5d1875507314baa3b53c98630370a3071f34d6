@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5664565_34207ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-08-24T09:49:06Z",
+      "side": 1,
+      "message": "Tom: seeing no reply from Lei, do you think I should just wait more or did I manage to not follow some process that\u0027s known by others, but not me? :-) \n\nI would hope that the patch is not hyper-complex, the real meat is in fpdfsk/fpdf_editpage.cpp and that part is mostly just exposing already implemented internal knowledge. Thanks.",
+      "revId": "dd5d1875507314baa3b53c98630370a3071f34d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
