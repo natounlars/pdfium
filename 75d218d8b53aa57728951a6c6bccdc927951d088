@@ -16,6 +16,24 @@
       "message": "Make this a constant.",
       "revId": "75d218d8b53aa57728951a6c6bccdc927951d088",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab60ff0_6d938539",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T19:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3adf4c_43a64557",
+      "revId": "75d218d8b53aa57728951a6c6bccdc927951d088",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
