@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cd4d5a_6e11f662",
+        "filename": "core/fxcodec/png/rust_png_context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:29:59Z",
+      "side": 1,
+      "message": "`ReadHeader()` only returns `true` if it successfully read the header (updating `state_` to `kGotHeader`). It never returns `true` while leaving `state_ \u003d\u003d State::kNoDecoder`. Therefore, this `if` block is dead code.\n\nAdditionally, because `ReadHeader()` returns `false` on incomplete data, `ProcessData()` immediately returns `false` at line 55. While `ContinueDecode` handles this gracefully by fetching more data, the initial check in `ProgressiveDecoder::PngReadHeader` does not, causing progressive decoding to abort early on the first chunk.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "07d04bc98706e7ee8eaf0a6dba05d2e1458befeb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c5de3b_6cee3334",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:29:59Z",
+      "side": 1,
+      "message": "During progressive decoding, `decode_png_to_buf` will be called repeatedly as new chunks of data arrive. \nBecause it creates a new `png::Decoder` and calls `next_frame()` on the entire buffer, it attempts to decode the image from the beginning every time a new chunk is received.\n\nIf the data is incomplete, `next_frame()` returns an error, the large `buf` allocation is dropped, and the next chunk will cause the decoder to start over from the beginning. For a large image downloaded in small chunks, this results in $O(N^2)$ time complexity and massive memory allocation overhead.\n\nConsider maintaining a persistent decoder state between calls (e.g., using `png::StreamingDecoder`), or accumulating data until the full image is available before attempting to decode.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "07d04bc98706e7ee8eaf0a6dba05d2e1458befeb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a99c3e_4f62c1ec",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:29:59Z",
+      "side": 1,
+      "message": "If `ctx-\u003eReadHeader()` returns `false` here because there isn\u0027t enough data yet, the `while` loop is completely skipped and decoding fails immediately.\n\nUnlike `LibpngPngContext`, `RustPngContext::ReadHeader()` returns `false` both on fatal errors and when it just needs more data. Consider rewriting this loop so it can fetch more data if the header is incomplete, similar to `ContinueDecode`:\n\n```cpp\n  FXCODEC_STATUS status \u003d FXCODEC_STATUS::kError;\n  while (src_width_ \u003d\u003d 0) {\n    ctx-\u003eReadHeader();\n    if (src_width_ \u003e 0) {\n      break;\n    }\n    if (!ReadMoreData(std::nullopt, \u0026status)) {\n      break;\n    }\n  }\n```",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 0
+      },
+      "revId": "07d04bc98706e7ee8eaf0a6dba05d2e1458befeb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
