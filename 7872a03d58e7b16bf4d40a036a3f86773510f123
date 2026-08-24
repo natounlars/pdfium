@@ -123,6 +123,24 @@
       "message": "The sample is looking great, but maybe we could have one more test case to see what happens if /AFRelationship is a number (like 5).",
       "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210b0ae6_f62a66fe",
+        "filename": "testing/resources/embedded_attachments_with_af.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-24T07:26:45Z",
+      "side": 1,
+      "message": "Done — added a third attachment (3.txt) with a numeric /AFRelationship (5) and a test asserting it returns the empty string, since GetNameFor doesn\u0027t read a non-name value. Modeled on the existing /Desc 256 case.",
+      "parentUuid": "efc2ceeb_bc6197ef",
+      "revId": "7872a03d58e7b16bf4d40a036a3f86773510f123",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
