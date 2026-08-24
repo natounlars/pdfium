@@ -52,6 +52,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a30379_ffa9c6cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 1,
+      "message": "Except for a corner case, this is an identity transformation.  But we shall code this to preserve pixel-perfect behavior, even though the resulting image is likely acceptable, as skia did this for us when it was acting as the shim to rust png.",
+      "parentUuid": "d3ee15f3_016fcd8f",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a5af73_1efef9a3",
@@ -69,6 +87,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e298c99_5296fa0d",
+        "filename": "core/fxcodec/png/rust_png_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a5af73_1efef9a3",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae52750f_f80767da",
@@ -82,6 +118,24 @@
       "writtenOn": "2026-08-22T01:47:15Z",
       "side": 1,
       "message": "Transition to `State::kError`?",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a65ca1_c3ea3204",
+        "filename": "core/fxcodec/png/rust_png_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 1,
+      "message": "No, just an incomplete buffer read. we don\u0027t transition to error until read more data fails in the loop above us.",
+      "parentUuid": "ae52750f_f80767da",
       "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -109,6 +163,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e4d5a8_a5dfefcc",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 1,
+      "message": "https://rust-lang.github.io/api-guidelines/ is preferred over google style, so the order of the params isn\u0027t as strict, but calling it dst and dst_pitch is clearer.  Done.",
+      "parentUuid": "ec8f0c16_ac7ac5c2",
+      "range": {
+        "startLine": 41,
+        "startChar": 53,
+        "endLine": 41,
+        "endChar": 62
+      },
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10015472_4ec56021",
@@ -122,6 +200,24 @@
       "writtenOn": "2026-08-22T01:47:15Z",
       "side": 1,
       "message": "Does this check 4 first instead of 1 because 4 is more common?",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1f1d8f_4a1a96cb",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 1,
+      "message": "No, it does this because gemini didn\u0027t care. Done.",
+      "parentUuid": "10015472_4ec56021",
       "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -143,6 +239,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "316a4535_37ab0823",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b84404d2_1b59f8e9",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77b09af1_825719c0",
@@ -156,6 +270,24 @@
       "writtenOn": "2026-08-22T01:47:15Z",
       "side": 1,
       "message": "Move down / combine.",
+      "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af13c4dc_04f65ff8",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b09af1_825719c0",
       "revId": "6d5310c6c65597ba070321356fa06db93a71ae90",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

@@ -16,6 +16,24 @@
       "message": "Comment worth preserving?",
       "revId": "2e7f123a919ff72222c68224f74984b558bd09c3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c51d9e2_3abb0bab",
+        "filename": "core/fxcodec/png/skia_png_context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-24T17:21:52Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5a827565_2ef32732",
+      "revId": "2e7f123a919ff72222c68224f74984b558bd09c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
