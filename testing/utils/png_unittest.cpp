@@ -1,4 +1,4 @@
-// Copyright 2025 The PDFium Authors
+// Copyright 2026 The PDFium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -7,9 +7,8 @@
 #include <vector>
 
 #include "testing/gtest/include/gtest/gtest.h"
-#include "testing/image_diff/image_diff_png.h"
-
-namespace image_diff_png {
+#include "testing/utils/png_decode.h"
+#include "testing/utils/png_encode.h"
 
 namespace {
 
@@ -23,7 +22,7 @@ std::vector<uint8_t> Decode1x1PNGToRGBA(pdfium::span<const uint8_t> input) {
   int output_width = -1;
   int output_height = -1;
   std::vector<uint8_t> rgba_output =
-      DecodePNG(input, kReverseByteOrder, &output_width, &output_height);
+      DecodePng(input, kReverseByteOrder, &output_width, &output_height);
   EXPECT_EQ(output_height, 1);
   EXPECT_EQ(output_width, 1);
   return rgba_output;
@@ -31,9 +30,9 @@ std::vector<uint8_t> Decode1x1PNGToRGBA(pdfium::span<const uint8_t> input) {
 
 }  // namespace
 
-TEST(ImageDiffPng, EncodeBGRAPNGAndDiscardTransparency) {
+TEST(PngTest, EncodeBGRAPngAndDiscardTransparency) {
   const std::vector<uint8_t> bgrx_input = {1, 2, 3, /*ignored_alpha=*/4};
-  std::vector<uint8_t> png = EncodeBGRAPNG(bgrx_input,
+  std::vector<uint8_t> png = EncodeBGRAPng(bgrx_input,
                                            /*width=*/1,
                                            /*height=*/1,
                                            /*row_byte_width=*/4,
@@ -53,9 +52,9 @@ TEST(ImageDiffPng, EncodeBGRAPNGAndDiscardTransparency) {
   EXPECT_EQ(rgba_output[3], 255);
 }
 
-TEST(ImageDiffPng, EncodeBGRAPNGAndPreserveTransparency) {
+TEST(PngTest, EncodeBGRAPngAndPreserveTransparency) {
   const std::vector<uint8_t> bgra_input = {1, 2, 3, 4};
-  std::vector<uint8_t> png = EncodeBGRAPNG(bgra_input,
+  std::vector<uint8_t> png = EncodeBGRAPng(bgra_input,
                                            /*width=*/1,
                                            /*height=*/1,
                                            /*row_byte_width=*/4,
@@ -72,9 +71,9 @@ TEST(ImageDiffPng, EncodeBGRAPNGAndPreserveTransparency) {
   EXPECT_EQ(rgba_output[3], bgra_input[3]);
 }
 
-TEST(ImageDiffPng, EncodeBGRPNG) {
+TEST(PngTest, EncodeBGRPng) {
   std::vector<uint8_t> bgr_input = {1, 2, 3};
-  std::vector<uint8_t> png = EncodeBGRPNG(bgr_input,
+  std::vector<uint8_t> png = EncodeBGRPng(bgr_input,
                                           /*width=*/1,
                                           /*height=*/1,
                                           /*row_byte_width=*/3);
@@ -92,9 +91,9 @@ TEST(ImageDiffPng, EncodeBGRPNG) {
   EXPECT_EQ(rgba_output[3], 255);
 }
 
-TEST(ImageDiffPng, EncodeRGBAPNG) {
+TEST(PngTest, EncodeRGBAPng) {
   std::vector<uint8_t> rgba_input = {1, 2, 3, 4};
-  std::vector<uint8_t> png = EncodeRGBAPNG(rgba_input,
+  std::vector<uint8_t> png = EncodeRGBAPng(rgba_input,
                                            /*width=*/1,
                                            /*height=*/1,
                                            /*row_byte_width=*/4);
@@ -110,9 +109,9 @@ TEST(ImageDiffPng, EncodeRGBAPNG) {
   EXPECT_EQ(rgba_output[3], rgba_input[3]);
 }
 
-TEST(ImageDiffPng, EncodeGrayPNG) {
+TEST(PngTest, EncodeGrayPng) {
   std::vector<uint8_t> grayscale_input = {123};
-  std::vector<uint8_t> png = EncodeGrayPNG(grayscale_input,
+  std::vector<uint8_t> png = EncodeGrayPng(grayscale_input,
                                            /*width=*/1,
                                            /*height=*/1,
                                            /*row_byte_width=*/1);
@@ -127,5 +126,3 @@ TEST(ImageDiffPng, EncodeGrayPNG) {
   EXPECT_EQ(rgba_output[2], grayscale_input[0]);  // B=gray
   EXPECT_EQ(rgba_output[3], 255);                 // A=opaque
 }
-
-}  // namespace image_diff_png
