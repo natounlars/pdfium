@@ -10,9 +10,12 @@ source_set("image_diff") {
   sources = [ "image_diff_png.h" ]
   deps = []
 
-  if (pdf_use_skia) {
-    sources += [ "image_diff_png_skia.cpp" ]
-    deps += [ "//skia" ]
+  if (pdf_enable_rust_png) {
+    sources += [ "image_diff_png_rust.cpp" ]
+    deps += [
+      "../../core/fxcodec:pdfium_rust_png_ffi",
+      "//build/rust:cxx_cppdeps",
+    ]
   } else {
     sources += [ "image_diff_png_libpng.cpp" ]
     deps += [
