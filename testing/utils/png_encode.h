@@ -17,6 +17,39 @@ std::vector<uint8_t> EncodePng(pdfium::span<const uint8_t> input,
                                int height,
                                int stride,
                                int format);
+
 std::vector<uint8_t> EncodePng(FPDF_BITMAP bitmap);
+
+// Encode a BGR pixel array into a PNG.
+std::vector<uint8_t> EncodeBGRPng(pdfium::span<const uint8_t> input,
+                                  int width,
+                                  int height,
+                                  int row_byte_width);
+
+// Encode an RGBA pixel array into a PNG.
+std::vector<uint8_t> EncodeRGBAPng(pdfium::span<const uint8_t> input,
+                                   int width,
+                                   int height,
+                                   int row_byte_width);
+
+// Encode a BGRA pixel array into a PNG.
+std::vector<uint8_t> EncodeBGRAPng(pdfium::span<const uint8_t> input,
+                                   int width,
+                                   int height,
+                                   int row_byte_width,
+                                   bool discard_transparency);
+
+// Encode a grayscale pixel array into a PNG.
+std::vector<uint8_t> EncodeGrayPng(pdfium::span<const uint8_t> input,
+                                   int width,
+                                   int height,
+                                   int row_byte_width);
+
+#ifdef PDF_ENABLE_SKIA
+std::vector<uint8_t> EncodeBGRAPremulPng(pdfium::span<const uint8_t> input,
+                                         int width,
+                                         int height,
+                                         int row_byte_width);
+#endif  // PDF_ENABLE_SKIA
 
 #endif  // TESTING_UTILS_PNG_ENCODE_H_
