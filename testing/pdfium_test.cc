@@ -44,11 +44,11 @@
 #include "testing/helpers/dump.h"
 #include "testing/helpers/event.h"
 #include "testing/helpers/page_renderer.h"
-#include "testing/helpers/write.h"
 #include "testing/test_loader.h"
 #include "testing/utils/file_util.h"
 #include "testing/utils/hash.h"
 #include "testing/utils/path_service.h"
+#include "testing/utils/write.h"
 
 #ifdef _WIN32
 #include <crtdbg.h>

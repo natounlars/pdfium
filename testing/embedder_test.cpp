@@ -38,8 +38,8 @@
 #include "testing/utils/hash.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
-#include "testing/utils/png_decode.h"
 #include "testing/utils/png_encode.h"
+#include "testing/utils/read.h"
 #include "third_party/simdutf/simdutf.h"
 
 namespace {
@@ -350,21 +350,6 @@ struct DecodedPng {
   std::vector<uint8_t> pixel_data;  // BGRA
 };
 
-DecodedPng DecodePngData(pdfium::span<const uint8_t> png_data) {
-  DecodedPng results;
-
-  int width = -1;
-  int height = -1;
-  std::vector<uint8_t> decoded_png =
-      DecodePng(png_data, /*reverse_byte_order=*/true, &width, &height);
-  if (width > 0 && height > 0 && !decoded_png.empty()) {
-    results.width = width;
-    results.height = height;
-    results.pixel_data = std::move(decoded_png);
-  }
-  return results;
-}
-
 int CompareBGRxBitmapToPng(pdfium::span<const uint8_t> bitmap_span,
                            size_t bitmap_stride,
                            const DecodedPng& decoded_png,
@@ -505,15 +490,15 @@ void CompareBitmapToPngFile(FPDF_BITMAP bitmap,
                             const std::string& png_path,
                             int max_pixel_per_channel_delta,
                             double max_mean_squared_error) {
-  std::vector<uint8_t> png_data = GetFileContents(png_path.c_str());
-  if (png_data.empty()) {
+  DecodedPng decoded_png;
+  decoded_png.pixel_data = ReadPng(png_path, /*reverse_byte_order=*/true,
+                                   &decoded_png.width, &decoded_png.height);
+  if (decoded_png.pixel_data.empty()) {
     ReportMissingExpectation(bitmap);
     return;
   }
-  DecodedPng decoded_png = DecodePngData(png_data);
   ASSERT_GT(decoded_png.width, 0);
   ASSERT_GT(decoded_png.height, 0);
-  ASSERT_FALSE(decoded_png.pixel_data.empty());
 
   const int stride = FPDFBitmap_GetStride(bitmap);
   const int width = FPDFBitmap_GetWidth(bitmap);
@@ -558,11 +543,12 @@ void CompareBitmapToPngFile(FPDF_BITMAP bitmap,
       // Support other formats as-needed.
       NOTREACHED();
   }
-  EXPECT_EQ(pixels_different, 0) << "Pixels do not match!\n"
-                                 << "Actual pixels (open in browser):\n"
-                                 << EncodeBase64Png(bitmap) << "\n"
-                                 << "Expected pixels (open in browser):\n"
-                                 << EncodeBase64(png_data) << "\n";
+  EXPECT_EQ(pixels_different, 0)
+      << "Pixels do not match!\n"
+      << "Actual pixels (open in browser):\n"
+      << EncodeBase64Png(bitmap) << "\n"
+      << "Expected pixels (open in browser):\n"
+      << EncodeBase64(GetFileContents(png_path.c_str())) << "\n";
 }
 
 }  // namespace

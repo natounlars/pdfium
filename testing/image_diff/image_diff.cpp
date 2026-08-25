@@ -22,8 +22,8 @@
 #include "core/fxcrt/span_io.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
-#include "testing/utils/png_decode.h"
 #include "testing/utils/png_encode.h"
+#include "testing/utils/read.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
@@ -85,25 +85,7 @@ class Image {
  private:
   bool CreateFromFilenameImpl(const std::string& path,
                               bool reverse_byte_order) {
-    FILE* f = fopen(path.c_str(), "rb");
-    if (!f) {
-      return false;
-    }
-
-    std::vector<uint8_t> compressed;
-    const size_t kBufSize = 1024;
-    uint8_t buf[kBufSize];
-    while (true) {
-      auto read_span = fxcrt::spanread(buf, f);
-      if (read_span.empty()) {
-        break;
-      }
-      compressed.insert(compressed.end(), read_span.begin(), read_span.end());
-    }
-
-    fclose(f);
-
-    data_ = DecodePng(compressed, reverse_byte_order, &w_, &h_);
+    data_ = ReadPng(path, reverse_byte_order, &w_, &h_);
     if (data_.empty()) {
       Clear();
       return false;
