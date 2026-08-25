@@ -61,7 +61,8 @@ bool RustPngContext::ProcessData() {
     pdfium::span<uint8_t> dst_buffer = delegate_->AskImageBuf();
     uint32_t pitch = bitmap_->GetPitch();
     rust::Slice<uint8_t> dst_slice(dst_buffer);
-    if (!rust_png::decode_png_to_buf(src_slice, dst_slice, pitch)) {
+    if (!rust_png::decode_png_to_buf(src_slice, dst_slice, pitch,
+                                     /*reverse_byte_order=*/true)) {
       return false;
     }
     state_ = State::kFinishedDecoding;
