@@ -422,7 +422,7 @@ test("pdfium_embeddertests") {
 executable("pdfium_diff") {
   visibility += [ "testing/tools:test_runner_py" ]
   testonly = true
-  sources = [ "testing/image_diff/image_diff.cpp" ]
+  sources = [ "testing/image_diff.cpp" ]
   deps = [
     "core/fxcrt",
     "testing:path_service",
