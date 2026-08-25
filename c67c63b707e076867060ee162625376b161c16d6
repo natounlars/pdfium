@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c312ed_9583a292",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-25T16:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5cfe5d_e714c898",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "c67c63b707e076867060ee162625376b161c16d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a13a8cae_7a5d8d50",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-08-24T18:35:18Z",
       "side": 1,
       "message": "Similar question re: How to test and make sure this works as expected.",
+      "revId": "c67c63b707e076867060ee162625376b161c16d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e547a5_18cc04ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-25T16:25:25Z",
+      "side": 1,
+      "message": "In this case, the test case for this is a hypercompressed sample: one with a very repetitive stream that brotli squashes into a tiny file, but one with a very large output size (~900MiB). Filling a lot of ram when you run it, so I am not sure if we\u0027d want to check this in. Made a doc with all of the images, output, what the output files are and a script to test it locally as well. Let me know if you want the file checked in, though.\n\nhttps://docs.google.com/document/d/16dAW-nCmiJda8ECAGSWBPMFLvohVk6k7jn9H_5UMWBU/edit?usp\u003dsharing - More details here",
+      "parentUuid": "a13a8cae_7a5d8d50",
       "revId": "c67c63b707e076867060ee162625376b161c16d6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
