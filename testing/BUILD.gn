@@ -42,6 +42,7 @@ source_set("test_support") {
   data = [ "resources/" ]
   public_deps = [
     ":path_service",
+    ":png_decode",
     "//third_party/test_fonts",
   ]
   deps = [
@@ -103,6 +104,22 @@ source_set("pixel_diff_utils") {
     "utils/pixel_diff_util.h",
   ]
   configs += [ "../:pdfium_strict_config" ]
+}
+
+source_set("png_decode") {
+  testonly = true
+  sources = [
+    "utils/png_decode.cpp",
+    "utils/png_decode.h",
+  ]
+  deps = [
+    "../core/fxcrt",
+    "image_diff",
+  ]
+  configs += [
+    "../:pdfium_strict_config",
+    "../:pdfium_noshorten_config",
+  ]
 }
 
 pdfium_unittest_source_set("unittests") {

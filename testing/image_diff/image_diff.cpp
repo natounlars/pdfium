@@ -23,6 +23,7 @@
 #include "testing/image_diff/image_diff_png.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
+#include "testing/utils/png_decode.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
@@ -102,7 +103,7 @@ class Image {
 
     fclose(f);
 
-    data_ = image_diff_png::DecodePNG(compressed, reverse_byte_order, &w_, &h_);
+    data_ = DecodePng(compressed, reverse_byte_order, &w_, &h_);
     if (data_.empty()) {
       Clear();
       return false;
