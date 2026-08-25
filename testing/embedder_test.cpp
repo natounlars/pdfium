@@ -32,13 +32,13 @@
 #include "public/fpdfview.h"
 #include "testing/embedder_test_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
-#include "testing/image_diff/image_diff_png.h"
 #include "testing/test_loader.h"
 #include "testing/utils/bitmap_saver.h"
 #include "testing/utils/file_util.h"
 #include "testing/utils/hash.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
+#include "testing/utils/png_decode.h"
 #include "testing/utils/png_encode.h"
 #include "third_party/simdutf/simdutf.h"
 
@@ -355,8 +355,8 @@ DecodedPng DecodePngData(pdfium::span<const uint8_t> png_data) {
 
   int width = -1;
   int height = -1;
-  std::vector<uint8_t> decoded_png = image_diff_png::DecodePNG(
-      png_data, /*reverse_byte_order=*/true, &width, &height);
+  std::vector<uint8_t> decoded_png =
+      DecodePng(png_data, /*reverse_byte_order=*/true, &width, &height);
   if (width > 0 && height > 0 && !decoded_png.empty()) {
     results.width = width;
     results.height = height;
