@@ -54,12 +54,15 @@ source_set("test_support") {
     "../core/fxge",
     "../fpdfsdk",
   ]
-  if (pdf_use_skia) {
+  if (pdf_enable_rust_png) {
     sources += [
-      "utils/png_decode_skia.cpp",
-      "utils/png_encode_skia.cpp",
+      "utils/png_decode_rust.cpp",
+      "utils/png_encode_rust.cpp",
     ]
-    deps += [ "//skia" ]
+    deps += [
+      "../core/fxcodec:pdfium_rust_png_ffi",
+      "//build/rust:cxx_cppdeps",
+    ]
   } else {
     sources += [
       "utils/png_decode_libpng.cpp",
