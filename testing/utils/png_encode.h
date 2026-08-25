@@ -17,6 +17,28 @@ std::vector<uint8_t> EncodePng(pdfium::span<const uint8_t> input,
                                int height,
                                int stride,
                                int format);
+
 std::vector<uint8_t> EncodePng(FPDF_BITMAP bitmap);
+
+std::vector<uint8_t> EncodeBGRPng(pdfium::span<const uint8_t> input,
+                                  int width,
+                                  int height,
+                                  int row_byte_width);
+
+std::vector<uint8_t> EncodeRGBAPng(pdfium::span<const uint8_t> input,
+                                   int width,
+                                   int height,
+                                   int row_byte_width);
+
+std::vector<uint8_t> EncodeBGRAPng(pdfium::span<const uint8_t> input,
+                                   int width,
+                                   int height,
+                                   int row_byte_width,
+                                   bool discard_transparency);
+
+std::vector<uint8_t> EncodeGrayPng(pdfium::span<const uint8_t> input,
+                                   int width,
+                                   int height,
+                                   int row_byte_width);
 
 #endif  // TESTING_UTILS_PNG_ENCODE_H_
