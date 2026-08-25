@@ -19,7 +19,9 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "public/fpdfview.h"
 
-#ifdef PDF_ENABLE_SKIA
+#ifdef PDF_ENABLE_RUST_PNG
+#include "core/fxcodec/png/rust_png_ffi.rs.h"
+#elif defined(PDF_ENABLE_SKIA)
 #include "core/fxcrt/numerics/checked_math.h"
 #include "core/fxcrt/span_util.h"
 #include "third_party/skia/include/core/SkAlphaType.h"
@@ -28,11 +30,7 @@
 #include "third_party/skia/include/core/SkImageInfo.h"
 #include "third_party/skia/include/core/SkPixmap.h"
 #include "third_party/skia/include/core/SkStream.h"
-#ifdef PDF_ENABLE_RUST_PNG
-#include "third_party/skia/include/encode/SkPngRustEncoder.h"
-#else
 #include "third_party/skia/include/encode/SkPngEncoder.h"
-#endif
 #else
 #ifdef USE_SYSTEM_ZLIB
 #include <zlib.h>
@@ -45,11 +43,15 @@
 #else
 #include "third_party/libpng/png.h"
 #endif
-#endif  // PDF_ENABLE_SKIA
+#endif  // PDF_ENABLE_RUST_PNG
 
 namespace {
 
-#ifdef PDF_ENABLE_SKIA
+#if defined(PDF_ENABLE_RUST_PNG)
+
+// Direct Rust PNG FFI is used.
+
+#elif defined(PDF_ENABLE_SKIA)
 
 std::vector<uint8_t> ConvertToStraightAlpha(pdfium::span<const uint8_t> input,
                                             int width,
@@ -83,11 +85,7 @@ std::vector<uint8_t> EncodeWithSkia(pdfium::span<const uint8_t> input,
   SkPixmap pixmap(info, input.data(), row_byte_width);
 
   SkDynamicMemoryWStream output;
-#ifdef PDF_ENABLE_RUST_PNG
-  bool success = SkPngRustEncoder::Encode(&output, pixmap, {});
-#else
   bool success = SkPngEncoder::Encode(&output, pixmap, {});
-#endif
   if (!success) {
     return {};
   }
@@ -304,7 +302,7 @@ std::vector<uint8_t> EncodeWithLibpng(pdfium::span<const uint8_t> input,
   return output;
 }
 
-#endif  // PDF_ENABLE_SKIA
+#endif  // PDF_ENABLE_RUST_PNG
 
 }  // namespace
 
@@ -312,7 +310,13 @@ std::vector<uint8_t> EncodeBGRPng(pdfium::span<const uint8_t> input,
                                   int width,
                                   int height,
                                   int row_byte_width) {
-#ifdef PDF_ENABLE_SKIA
+#if defined(PDF_ENABLE_RUST_PNG)
+  rust::Slice<const uint8_t> rust_input{input.data(), input.size()};
+  rust::Vec<uint8_t> rust_output = fxcodec::rust_png::encode_png(
+      rust_input, static_cast<uint32_t>(width), static_cast<uint32_t>(height),
+      static_cast<size_t>(row_byte_width), fxcodec::rust_png::ColorFormat::Bgr);
+  return std::vector<uint8_t>(rust_output.begin(), rust_output.end());
+#elif defined(PDF_ENABLE_SKIA)
   size_t row_byte_width_as_size_t =
       pdfium::checked_cast<size_t>(row_byte_width);
   FX_SAFE_SIZE_T expected_minimum_row_byte_width = 3;
@@ -363,7 +367,14 @@ std::vector<uint8_t> EncodeRGBAPng(pdfium::span<const uint8_t> input,
                                    int width,
                                    int height,
                                    int row_byte_width) {
-#ifdef PDF_ENABLE_SKIA
+#if defined(PDF_ENABLE_RUST_PNG)
+  rust::Slice<const uint8_t> rust_input{input.data(), input.size()};
+  rust::Vec<uint8_t> rust_output = fxcodec::rust_png::encode_png(
+      rust_input, static_cast<uint32_t>(width), static_cast<uint32_t>(height),
+      static_cast<size_t>(row_byte_width),
+      fxcodec::rust_png::ColorFormat::Rgba);
+  return std::vector<uint8_t>(rust_output.begin(), rust_output.end());
+#elif defined(PDF_ENABLE_SKIA)
   return EncodeWithSkia(input, kRGBA_8888_SkColorType, kUnpremul_SkAlphaType,
                         width, height,
                         pdfium::checked_cast<size_t>(row_byte_width));
@@ -378,7 +389,16 @@ std::vector<uint8_t> EncodeBGRAPng(pdfium::span<const uint8_t> input,
                                    int height,
                                    int row_byte_width,
                                    bool discard_transparency) {
-#ifdef PDF_ENABLE_SKIA
+#if defined(PDF_ENABLE_RUST_PNG)
+  rust::Slice<const uint8_t> rust_input{input.data(), input.size()};
+  rust::Vec<uint8_t> rust_output = fxcodec::rust_png::encode_png(
+      rust_input, static_cast<uint32_t>(width), static_cast<uint32_t>(height),
+      static_cast<size_t>(row_byte_width),
+      discard_transparency
+          ? fxcodec::rust_png::ColorFormat::BgraDiscardTransparency
+          : fxcodec::rust_png::ColorFormat::Bgra);
+  return std::vector<uint8_t>(rust_output.begin(), rust_output.end());
+#elif defined(PDF_ENABLE_SKIA)
   return EncodeWithSkia(
       input, kBGRA_8888_SkColorType,
       discard_transparency ? kOpaque_SkAlphaType : kUnpremul_SkAlphaType, width,
@@ -393,7 +413,14 @@ std::vector<uint8_t> EncodeGrayPng(pdfium::span<const uint8_t> input,
                                    int width,
                                    int height,
                                    int row_byte_width) {
-#ifdef PDF_ENABLE_SKIA
+#if defined(PDF_ENABLE_RUST_PNG)
+  rust::Slice<const uint8_t> rust_input{input.data(), input.size()};
+  rust::Vec<uint8_t> rust_output = fxcodec::rust_png::encode_png(
+      rust_input, static_cast<uint32_t>(width), static_cast<uint32_t>(height),
+      static_cast<size_t>(row_byte_width),
+      fxcodec::rust_png::ColorFormat::Gray);
+  return std::vector<uint8_t>(rust_output.begin(), rust_output.end());
+#elif defined(PDF_ENABLE_SKIA)
   return EncodeWithSkia(input, kGray_8_SkColorType, kOpaque_SkAlphaType, width,
                         height, pdfium::checked_cast<size_t>(row_byte_width));
 #else
@@ -425,7 +452,7 @@ std::vector<uint8_t> EncodePng(pdfium::span<const uint8_t> input,
       png = EncodeBGRAPng(input, width, height, stride,
                           /*discard_transparency=*/false);
       break;
-#ifdef PDF_ENABLE_SKIA
+#if !defined(PDF_ENABLE_RUST_PNG) && defined(PDF_ENABLE_SKIA)
     case FPDFBitmap_BGRA_Premul: {
       std::vector<uint8_t> input_with_straight_alpha =
           ConvertToStraightAlpha(input, width, height, stride);

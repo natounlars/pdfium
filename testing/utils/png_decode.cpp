@@ -16,7 +16,9 @@
 #include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/notreached.h"
 
-#ifdef PDF_ENABLE_SKIA
+#ifdef PDF_ENABLE_RUST_PNG
+#include "core/fxcodec/png/rust_png_ffi.rs.h"
+#elif defined(PDF_ENABLE_SKIA)
 #include "third_party/skia/include/codec/SkCodec.h"
 #include "third_party/skia/include/codec/SkPngDecoder.h"
 #include "third_party/skia/include/core/SkBitmap.h"
@@ -34,11 +36,15 @@
 #else
 #include "third_party/libpng/png.h"
 #endif
-#endif  // PDF_ENABLE_SKIA
+#endif  // PDF_ENABLE_RUST_PNG
 
 namespace {
 
-#ifdef PDF_ENABLE_SKIA
+#if defined(PDF_ENABLE_RUST_PNG)
+
+// Direct Rust PNG FFI is used.
+
+#elif defined(PDF_ENABLE_SKIA)
 
 std::vector<uint8_t> DecodeWithSkia(pdfium::span<const uint8_t> input,
                                     bool reverse_byte_order,
@@ -352,7 +358,7 @@ std::vector<uint8_t> DecodeWithLibpng(pdfium::span<const uint8_t> input,
   return output;
 }
 
-#endif  // PDF_ENABLE_SKIA
+#endif  // PDF_ENABLE_RUST_PNG
 
 }  // namespace
 
@@ -360,7 +366,22 @@ std::vector<uint8_t> DecodePng(pdfium::span<const uint8_t> input,
                                bool reverse_byte_order,
                                int* width,
                                int* height) {
-#ifdef PDF_ENABLE_SKIA
+#ifdef PDF_ENABLE_RUST_PNG
+  rust::Slice<const uint8_t> rust_input{input.data(), input.size()};
+  fxcodec::rust_png::PngHeaderInfo header_info;
+  if (!fxcodec::rust_png::read_png_info(rust_input, header_info)) {
+    return {};
+  }
+  std::vector<uint8_t> output(header_info.width * header_info.height * 4);
+  rust::Slice<uint8_t> rust_dst{output.data(), output.size()};
+  if (!fxcodec::rust_png::decode_png_to_buf(
+          rust_input, rust_dst, header_info.width * 4, reverse_byte_order)) {
+    return {};
+  }
+  *width = static_cast<int>(header_info.width);
+  *height = static_cast<int>(header_info.height);
+  return output;
+#elif defined(PDF_ENABLE_SKIA)
   return DecodeWithSkia(input, reverse_byte_order, width, height);
 #else
   return DecodeWithLibpng(input, reverse_byte_order ? FORMAT_BGRA : FORMAT_RGBA,

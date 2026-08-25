@@ -11,9 +11,29 @@ mod ffi {
         pub height: u32,
     }
 
+    pub enum ColorFormat {
+        Bgr,
+        Rgba,
+        Bgra,
+        BgraDiscardTransparency,
+        Gray,
+    }
+
     extern "Rust" {
         fn read_png_info(src: &[u8], info: &mut PngHeaderInfo) -> bool;
-        fn decode_png_to_buf(src: &[u8], dst: &mut [u8], dst_pitch: usize) -> bool;
+        fn decode_png_to_buf(
+            src: &[u8],
+            dst: &mut [u8],
+            dst_pitch: usize,
+            reverse_byte_order: bool,
+        ) -> bool;
+        fn encode_png(
+            src: &[u8],
+            width: u32,
+            height: u32,
+            src_pitch: usize,
+            format: ColorFormat,
+        ) -> Vec<u8>;
     }
 }
 
@@ -45,7 +65,12 @@ fn read_png_info(src: &[u8], info: &mut ffi::PngHeaderInfo) -> bool {
     true
 }
 
-fn decode_png_to_buf(src: &[u8], dst: &mut [u8], dst_pitch: usize) -> bool {
+fn decode_png_to_buf(
+    src: &[u8],
+    dst: &mut [u8],
+    dst_pitch: usize,
+    reverse_byte_order: bool,
+) -> bool {
     let cursor = Cursor::new(src);
     let mut decoder = png::Decoder::new(cursor);
     decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
@@ -154,9 +179,15 @@ fn decode_png_to_buf(src: &[u8], dst: &mut [u8], dst_pitch: usize) -> bool {
                 let r = gamma_lut[src_row[x * 3] as usize];
                 let g = gamma_lut[src_row[x * 3 + 1] as usize];
                 let b = gamma_lut[src_row[x * 3 + 2] as usize];
-                dst_slice[x * 4] = b;
-                dst_slice[x * 4 + 1] = g;
-                dst_slice[x * 4 + 2] = r;
+                if reverse_byte_order {
+                    dst_slice[x * 4] = b;
+                    dst_slice[x * 4 + 1] = g;
+                    dst_slice[x * 4 + 2] = r;
+                } else {
+                    dst_slice[x * 4] = r;
+                    dst_slice[x * 4 + 1] = g;
+                    dst_slice[x * 4 + 2] = b;
+                }
                 dst_slice[x * 4 + 3] = 255;
             }
         } else if bytes_per_pixel == 4 {
@@ -165,9 +196,15 @@ fn decode_png_to_buf(src: &[u8], dst: &mut [u8], dst_pitch: usize) -> bool {
                 let g = gamma_lut[src_row[x * 4 + 1] as usize];
                 let b = gamma_lut[src_row[x * 4 + 2] as usize];
                 let a = src_row[x * 4 + 3];
-                dst_slice[x * 4] = b;
-                dst_slice[x * 4 + 1] = g;
-                dst_slice[x * 4 + 2] = r;
+                if reverse_byte_order {
+                    dst_slice[x * 4] = b;
+                    dst_slice[x * 4 + 1] = g;
+                    dst_slice[x * 4 + 2] = r;
+                } else {
+                    dst_slice[x * 4] = r;
+                    dst_slice[x * 4 + 1] = g;
+                    dst_slice[x * 4 + 2] = b;
+                }
                 dst_slice[x * 4 + 3] = a;
             }
         } else {
@@ -175,4 +212,146 @@ fn decode_png_to_buf(src: &[u8], dst: &mut [u8], dst_pitch: usize) -> bool {
         }
     }
     true
+}
+
+fn encode_png(
+    src: &[u8],
+    width: u32,
+    height: u32,
+    src_pitch: usize,
+    format: ffi::ColorFormat,
+) -> Vec<u8> {
+    if width == 0 || height == 0 {
+        return Vec::new();
+    }
+    let w = width as usize;
+    let h = height as usize;
+
+    let (color_type, bytes_per_pixel) = match format {
+        ffi::ColorFormat::Bgr => (png::ColorType::Rgb, 3),
+        ffi::ColorFormat::Rgba => (png::ColorType::Rgba, 4),
+        ffi::ColorFormat::Bgra => (png::ColorType::Rgba, 4),
+        ffi::ColorFormat::BgraDiscardTransparency => (png::ColorType::Rgb, 3),
+        ffi::ColorFormat::Gray => (png::ColorType::Grayscale, 1),
+        _ => return Vec::new(),
+    };
+
+    let row_len = match w.checked_mul(bytes_per_pixel) {
+        Some(len) => len,
+        None => return Vec::new(),
+    };
+    let total_pixels_size = match row_len.checked_mul(h) {
+        Some(size) => size,
+        None => return Vec::new(),
+    };
+
+    let min_src_row_len = match format {
+        ffi::ColorFormat::Bgr => match w.checked_mul(3) {
+            Some(l) => l,
+            None => return Vec::new(),
+        },
+        ffi::ColorFormat::Rgba
+        | ffi::ColorFormat::Bgra
+        | ffi::ColorFormat::BgraDiscardTransparency => match w.checked_mul(4) {
+            Some(l) => l,
+            None => return Vec::new(),
+        },
+        ffi::ColorFormat::Gray => w,
+        _ => return Vec::new(),
+    };
+
+    if src_pitch < min_src_row_len {
+        return Vec::new();
+    }
+    let min_src_total = match src_pitch
+        .checked_mul(h.saturating_sub(1))
+        .and_then(|p| p.checked_add(min_src_row_len))
+    {
+        Some(total) => total,
+        None => return Vec::new(),
+    };
+    if src.len() < min_src_total {
+        return Vec::new();
+    }
+
+    let mut formatted_data = Vec::with_capacity(total_pixels_size);
+
+    match format {
+        ffi::ColorFormat::Bgr => {
+            for y in 0..h {
+                let row_start = y * src_pitch;
+                let row = &src[row_start..row_start + min_src_row_len];
+                for x in 0..w {
+                    let b = row[x * 3];
+                    let g = row[x * 3 + 1];
+                    let r = row[x * 3 + 2];
+                    formatted_data.push(r);
+                    formatted_data.push(g);
+                    formatted_data.push(b);
+                }
+            }
+        }
+        ffi::ColorFormat::Rgba => {
+            for y in 0..h {
+                let row_start = y * src_pitch;
+                let row = &src[row_start..row_start + min_src_row_len];
+                formatted_data.extend_from_slice(row);
+            }
+        }
+        ffi::ColorFormat::Bgra => {
+            for y in 0..h {
+                let row_start = y * src_pitch;
+                let row = &src[row_start..row_start + min_src_row_len];
+                for x in 0..w {
+                    let b = row[x * 4];
+                    let g = row[x * 4 + 1];
+                    let r = row[x * 4 + 2];
+                    let a = row[x * 4 + 3];
+                    formatted_data.push(r);
+                    formatted_data.push(g);
+                    formatted_data.push(b);
+                    formatted_data.push(a);
+                }
+            }
+        }
+        ffi::ColorFormat::BgraDiscardTransparency => {
+            for y in 0..h {
+                let row_start = y * src_pitch;
+                let row = &src[row_start..row_start + min_src_row_len];
+                for x in 0..w {
+                    let b = row[x * 4];
+                    let g = row[x * 4 + 1];
+                    let r = row[x * 4 + 2];
+                    formatted_data.push(r);
+                    formatted_data.push(g);
+                    formatted_data.push(b);
+                }
+            }
+        }
+        ffi::ColorFormat::Gray => {
+            for y in 0..h {
+                let row_start = y * src_pitch;
+                let row = &src[row_start..row_start + min_src_row_len];
+                formatted_data.extend_from_slice(row);
+            }
+        }
+        _ => return Vec::new(),
+    }
+
+    let mut out = Vec::new();
+    let mut encoder = png::Encoder::new(&mut out, width, height);
+    encoder.set_color(color_type);
+    encoder.set_depth(png::BitDepth::Eight);
+    encoder.set_source_srgb(png::SrgbRenderingIntent::Perceptual);
+    let mut writer = match encoder.write_header() {
+        Ok(w) => w,
+        Err(_) => return Vec::new(),
+    };
+    if writer.write_image_data(&formatted_data).is_err() {
+        return Vec::new();
+    }
+    if writer.finish().is_err() {
+        return Vec::new();
+    }
+    out
 }
