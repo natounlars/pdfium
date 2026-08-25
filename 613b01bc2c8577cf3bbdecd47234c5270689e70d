@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f303f5e1_8116cdec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-25T16:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b2bdf7_82b03a69",
+      "range": {
+        "startLine": 11,
+        "startChar": 51,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "613b01bc2c8577cf3bbdecd47234c5270689e70d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75962489_15f970df",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-08-24T18:33:32Z",
       "side": 1,
       "message": "Is there a good way to test large window mode works?",
+      "revId": "613b01bc2c8577cf3bbdecd47234c5270689e70d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f70c97_fdf38079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-25T16:27:08Z",
+      "side": 1,
+      "message": "So this is a decently long discussion - TLDR - yes I tested locally but the blob is too big to check in (~40MiB, I have a gdrive folder and document with both the test files, the output, the images etc):\n\nhttps://docs.google.com/document/d/16dAW-nCmiJda8ECAGSWBPMFLvohVk6k7jn9H_5UMWBU/edit?usp\u003dsharing - More details here",
+      "parentUuid": "75962489_15f970df",
       "revId": "613b01bc2c8577cf3bbdecd47234c5270689e70d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
