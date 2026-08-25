@@ -16,6 +16,24 @@
       "message": "Delete testing/image_diff/DEPS since it\u0027s redundant now.",
       "revId": "5ad47fee5ab5a6bcc9c8e0b819e52e9be890cb21",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406076fb_04a2d914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-25T21:27:33Z",
+      "side": 1,
+      "message": "I see it in a later CL in the chain, but might as well do it now.",
+      "parentUuid": "1ce4885e_f56873ad",
+      "revId": "5ad47fee5ab5a6bcc9c8e0b819e52e9be890cb21",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
