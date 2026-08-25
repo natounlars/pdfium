@@ -9,5 +9,5 @@ include_rules = [
   '+third_party/skia/include',
   '+third_party/zlib',
   '+v8',
-  '+xfa'
+  '+xfa',
 ]
