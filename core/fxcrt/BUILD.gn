@@ -15,7 +15,6 @@ source_set("fxcrt") {
     "../../fxjs:*",
     "../../testing:*",
     "../../testing/fuzzers/*",
-    "../../testing/image_diff/*",
     "../../third_party:fx_agg",
     "../../third_party:fx_lcms2",
     "../../third_party:fx_libopenjpeg",
