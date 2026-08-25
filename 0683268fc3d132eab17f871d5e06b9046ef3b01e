@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c0df06_3197ff34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-25T21:32:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3f5787_a2b2618b",
+      "revId": "0683268fc3d132eab17f871d5e06b9046ef3b01e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c36452_1fe4c8fc",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-25T21:29:42Z",
       "side": 1,
       "message": "Is there an easy way to convince git this is a copy/fork and not separately added new code? That would help preserve git history.",
+      "revId": "0683268fc3d132eab17f871d5e06b9046ef3b01e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2561846_57e4a34e",
+        "filename": "testing/utils/png_decode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-25T21:32:34Z",
+      "side": 1,
+      "message": "Alas I could not find one.  In turn, this makes the follow-on CL be mostly delete redundant copies vs. +1000/-800 before I extracted these prequels.",
+      "parentUuid": "29c36452_1fe4c8fc",
       "revId": "0683268fc3d132eab17f871d5e06b9046ef3b01e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
