@@ -16,6 +16,8 @@ source_set("test_support") {
     "font_renamer.h",
     "fx_string_testhelpers.cpp",
     "fx_string_testhelpers.h",
+    "helpers/read.cc",
+    "helpers/read.h",
     "invalid_seekable_read_stream.cpp",
     "invalid_seekable_read_stream.h",
     "pseudo_retainable.h",
