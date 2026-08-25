@@ -16,6 +16,24 @@
       "message": "Needs a rebase.",
       "revId": "ec3d4dc703b71f64323ebd3850744ed05d0bbb25",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3036952f_15ed4d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-25T22:36:30Z",
+      "side": 1,
+      "message": "Git thinks up-to-date.  Did we lose the nice format diffs?",
+      "parentUuid": "d1106fea_c86dd79f",
+      "revId": "ec3d4dc703b71f64323ebd3850744ed05d0bbb25",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
