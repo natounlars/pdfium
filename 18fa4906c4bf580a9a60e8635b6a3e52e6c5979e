@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0ec66b_e3de5317",
+        "filename": "testing/DEPS",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-25T21:35:38Z",
+      "side": 1,
+      "message": "Should do this in the grandparent CL.",
+      "revId": "18fa4906c4bf580a9a60e8635b6a3e52e6c5979e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee9c35b_4a5de562",
+        "filename": "testing/utils/png_encode_libpng.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-25T21:35:38Z",
+      "side": 1,
+      "message": "Avoid having copies in png_decode_libpng.cpp and here?",
+      "revId": "18fa4906c4bf580a9a60e8635b6a3e52e6c5979e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
