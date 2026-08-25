@@ -20,9 +20,10 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_io.h"
-#include "testing/image_diff/image_diff_png.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
+#include "testing/utils/png_decode.h"
+#include "testing/utils/png_encode.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
@@ -102,7 +103,7 @@ class Image {
 
     fclose(f);
 
-    data_ = image_diff_png::DecodePNG(compressed, reverse_byte_order, &w_, &h_);
+    data_ = DecodePng(compressed, reverse_byte_order, &w_, &h_);
     if (data_.empty()) {
       Clear();
       return false;
@@ -395,7 +396,7 @@ int DiffImages(const std::string& binary_name,
     return kStatusSame;
   }
 
-  std::vector<uint8_t> png_encoding = image_diff_png::EncodeRGBAPNG(
+  std::vector<uint8_t> png_encoding = EncodeRGBAPng(
       diff_image.span(), diff_image.w(), diff_image.h(), diff_image.w() * 4);
   if (png_encoding.empty()) {
     return kStatusError;
