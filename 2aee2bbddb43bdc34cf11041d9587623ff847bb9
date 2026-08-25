@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40712f72_5f3dcbe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-25T19:53:02Z",
+      "side": 1,
+      "message": "This is the indended state - prior two cls are mechanical junk to try to make these diffs saner, not sure if I succeeded.",
+      "revId": "2aee2bbddb43bdc34cf11041d9587623ff847bb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
