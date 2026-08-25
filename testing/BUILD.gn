@@ -37,6 +37,8 @@ source_set("test_support") {
     "utils/png_decode.h",
     "utils/png_encode.cpp",
     "utils/png_encode.h",
+    "utils/read.cc",
+    "utils/read.h",
     "utils/scoped_time_overrides.cpp",
     "utils/scoped_time_overrides.h",
   ]
@@ -324,9 +326,9 @@ executable("pdfium_test") {
     "helpers/event.h",
     "helpers/page_renderer.cc",
     "helpers/page_renderer.h",
-    "helpers/write.cc",
-    "helpers/write.h",
     "pdfium_test.cc",
+    "utils/write.cc",
+    "utils/write.h",
   ]
 
   # Note: One should write programs that depend on ../:pdfium. Whereas this
