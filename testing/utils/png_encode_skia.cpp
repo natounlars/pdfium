@@ -1,41 +1,59 @@
-// Copyright 2025 The PDFium Authors
+// Copyright 2026 The PDFium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include <algorithm>
-#include <memory>
-#include <utility>
+#include "testing/utils/png_encode.h"
+
+#include <stddef.h>
+#include <stdint.h>
+
 #include <vector>
 
+#include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/numerics/checked_math.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
-#include "testing/image_diff/image_diff_png.h"
+#include "third_party/skia/include/core/SkAlphaType.h"
 #include "third_party/skia/include/core/SkColorSpace.h"
 #include "third_party/skia/include/core/SkColorType.h"
 #include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkPixmap.h"
 #include "third_party/skia/include/core/SkStream.h"
 
 #ifdef PDF_ENABLE_RUST_PNG
-#include "third_party/skia/include/codec/SkPngRustDecoder.h"
 #include "third_party/skia/include/encode/SkPngRustEncoder.h"
 #else
-#include "third_party/skia/include/codec/SkPngDecoder.h"
 #include "third_party/skia/include/encode/SkPngEncoder.h"
 #endif
 
-namespace image_diff_png {
-
 namespace {
 
-std::vector<uint8_t> EncodePNG(pdfium::span<const uint8_t> input,
-                               SkColorType color,
-                               SkAlphaType alpha,
-                               int width,
-                               int height,
-                               size_t row_byte_width) {
+std::vector<uint8_t> ConvertToStraightAlpha(pdfium::span<const uint8_t> input,
+                                            int width,
+                                            int height,
+                                            int row_byte_width) {
+  SkImageInfo premul_alpha_image_info = SkImageInfo::Make(
+      width, height, kBGRA_8888_SkColorType, kPremul_SkAlphaType);
+  SkPixmap src_pixmap(premul_alpha_image_info, input.data(), row_byte_width);
+
+  std::vector<uint8_t> result(input.size());
+  SkImageInfo straight_alpha_image_info = SkImageInfo::Make(
+      width, height, kBGRA_8888_SkColorType, kUnpremul_SkAlphaType);
+  SkPixmap dst_pixmap(straight_alpha_image_info, result.data(), row_byte_width);
+
+  CHECK(src_pixmap.readPixels(dst_pixmap));
+  return result;
+}
+
+std::vector<uint8_t> EncodeWithSkia(pdfium::span<const uint8_t> input,
+                                    SkColorType color,
+                                    SkAlphaType alpha,
+                                    int width,
+                                    int height,
+                                    size_t row_byte_width) {
   SkImageInfo info =
       SkImageInfo::Make(width, height, color, alpha, SkColorSpace::MakeSRGB());
   CHECK_NE(info.minRowBytes(), 0);  // 0 means conversion problems.
@@ -58,47 +76,7 @@ std::vector<uint8_t> EncodePNG(pdfium::span<const uint8_t> input,
 
 }  // namespace
 
-std::vector<uint8_t> DecodePNG(pdfium::span<const uint8_t> input,
-                               bool reverse_byte_order,
-                               int* width,
-                               int* height) {
-  CHECK(width);
-  CHECK(height);
-
-  auto stream = std::make_unique<SkMemoryStream>(input.data(), input.size(),
-                                                 /*copyData=*/false);
-#ifdef PDF_ENABLE_RUST_PNG
-  std::unique_ptr<SkCodec> codec =
-      SkPngRustDecoder::Decode(std::move(stream), nullptr);
-#else
-  std::unique_ptr<SkCodec> codec =
-      SkPngDecoder::Decode(std::move(stream), nullptr);
-#endif
-  if (!codec) {
-    return {};
-  }
-
-  SkColorType format =
-      reverse_byte_order ? kBGRA_8888_SkColorType : kRGBA_8888_SkColorType;
-  SkImageInfo info = codec->getInfo();
-  info = info.makeColorType(format);
-  info = info.makeColorSpace(SkColorSpace::MakeSRGB());
-
-  std::vector<uint8_t> output;
-  output.resize(info.computeMinByteSize());
-
-  SkCodec::Result result =
-      codec->getPixels(info, output.data(), info.minRowBytes());
-  if (result != SkCodec::kSuccess) {
-    return {};
-  }
-
-  *width = info.width();
-  *height = info.height();
-  return output;
-}
-
-std::vector<uint8_t> EncodeBGRPNG(pdfium::span<const uint8_t> bgr_input,
+std::vector<uint8_t> EncodeBGRPng(pdfium::span<const uint8_t> input,
                                   int width,
                                   int height,
                                   int row_byte_width) {
@@ -115,9 +93,9 @@ std::vector<uint8_t> EncodeBGRPNG(pdfium::span<const uint8_t> bgr_input,
 
   FX_SAFE_SIZE_T expected_minimum_input_size = row_byte_width_as_size_t;
   expected_minimum_input_size *= height;
-  CHECK_LE(expected_minimum_input_size.ValueOrDie(), bgr_input.size());
+  CHECK_LE(expected_minimum_input_size.ValueOrDie(), input.size());
 
-  // Convert `bgr_input` into `intermediate_bgra_buf` (because Skia doesn't
+  // Convert `input` into `intermediate_bgra_buf` (because Skia doesn't
   // allow encoding BGR pixels - see the comment at the top of the function
   // that talks about limitations of `SkColorType`).
   SkImageInfo intermediate_bgra_info =
@@ -131,7 +109,7 @@ std::vector<uint8_t> EncodeBGRPNG(pdfium::span<const uint8_t> bgr_input,
   intermediate_bgra_buf.resize(intermediate_bgra_info.computeMinByteSize());
   CHECK_NE(0, intermediate_bgra_buf.size());  // 0 means conversion problems.
   {
-    pdfium::span<const uint8_t> src = bgr_input;
+    pdfium::span<const uint8_t> src = input;
     pdfium::span<uint8_t> dst = intermediate_bgra_buf;
     size_t height_as_size_t = pdfium::checked_cast<size_t>(height);
     size_t width_as_size_t = pdfium::checked_cast<size_t>(width);
@@ -141,7 +119,6 @@ std::vector<uint8_t> EncodeBGRPNG(pdfium::span<const uint8_t> bgr_input,
         // overflow won't happen in the `x * N` expressions below.
         pdfium::span<uint8_t> dst_pixel = dst.subspan(x * 4u).first(4u);
         pdfium::span<const uint8_t> src_pixel = src.subspan(x * 3u).first(3u);
-
         fxcrt::spancpy(dst_pixel.first(3u), src_pixel);  // Copy BGR channels.
         dst_pixel[3] = 0xFF;  // Set alpha channel to "opaque".
       }
@@ -150,36 +127,45 @@ std::vector<uint8_t> EncodeBGRPNG(pdfium::span<const uint8_t> bgr_input,
     }
   }
 
-  return EncodePNG(intermediate_bgra_buf, kBGRA_8888_SkColorType,
-                   kOpaque_SkAlphaType, width, height,
-                   intermediate_bgra_row_byte_width);
+  return EncodeWithSkia(intermediate_bgra_buf, kBGRA_8888_SkColorType,
+                        kOpaque_SkAlphaType, width, height,
+                        intermediate_bgra_row_byte_width);
 }
 
-std::vector<uint8_t> EncodeRGBAPNG(pdfium::span<const uint8_t> input,
+std::vector<uint8_t> EncodeRGBAPng(pdfium::span<const uint8_t> input,
                                    int width,
                                    int height,
                                    int row_byte_width) {
-  return EncodePNG(input, kRGBA_8888_SkColorType, kUnpremul_SkAlphaType, width,
-                   height, pdfium::checked_cast<size_t>(row_byte_width));
+  return EncodeWithSkia(input, kRGBA_8888_SkColorType, kUnpremul_SkAlphaType,
+                        width, height,
+                        pdfium::checked_cast<size_t>(row_byte_width));
 }
 
-std::vector<uint8_t> EncodeBGRAPNG(pdfium::span<const uint8_t> input,
+std::vector<uint8_t> EncodeBGRAPng(pdfium::span<const uint8_t> input,
                                    int width,
                                    int height,
                                    int row_byte_width,
                                    bool discard_transparency) {
-  return EncodePNG(
+  return EncodeWithSkia(
       input, kBGRA_8888_SkColorType,
       discard_transparency ? kOpaque_SkAlphaType : kUnpremul_SkAlphaType, width,
       height, pdfium::checked_cast<size_t>(row_byte_width));
 }
 
-std::vector<uint8_t> EncodeGrayPNG(pdfium::span<const uint8_t> input,
+std::vector<uint8_t> EncodeGrayPng(pdfium::span<const uint8_t> input,
                                    int width,
                                    int height,
                                    int row_byte_width) {
-  return EncodePNG(input, kGray_8_SkColorType, kOpaque_SkAlphaType, width,
-                   height, pdfium::checked_cast<size_t>(row_byte_width));
+  return EncodeWithSkia(input, kGray_8_SkColorType, kOpaque_SkAlphaType, width,
+                        height, pdfium::checked_cast<size_t>(row_byte_width));
 }
 
-}  // namespace image_diff_png
+std::vector<uint8_t> EncodeBGRAPremulPng(pdfium::span<const uint8_t> input,
+                                         int width,
+                                         int height,
+                                         int row_byte_width) {
+  std::vector<uint8_t> input_with_straight_alpha =
+      ConvertToStraightAlpha(input, width, height, row_byte_width);
+  return EncodeBGRAPng(input_with_straight_alpha, width, height, row_byte_width,
+                       /*discard_transparency=*/false);
+}
