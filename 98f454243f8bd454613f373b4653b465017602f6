@@ -70,6 +70,24 @@
       "parentUuid": "427fffeb_f60dac87",
       "revId": "98f454243f8bd454613f373b4653b465017602f6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e93aedc_79f45d25",
+        "filename": "core/fxcodec/png/rust_png_context.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-26T22:26:47Z",
+      "side": 1,
+      "message": "Uploaded https://pdfium-review.googlesource.com/c/155930 which more narrowly targets the FFI header users.",
+      "parentUuid": "c2898ff2_6045ad78",
+      "revId": "98f454243f8bd454613f373b4653b465017602f6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
