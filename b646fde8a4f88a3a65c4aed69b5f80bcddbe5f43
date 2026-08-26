@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3138fcc_8207322b",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-26T15:31:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931ec49f_5a47ebaa",
+      "range": {
+        "startLine": 162,
+        "startChar": 46,
+        "endLine": 162,
+        "endChar": 67
+      },
+      "revId": "b646fde8a4f88a3a65c4aed69b5f80bcddbe5f43",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08be2539_2c1f65c7",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-08-24T18:15:10Z",
       "side": 1,
       "message": "Since CPDF_Bookmark::GetStyle() onw just passes the value to the caller, the API can get away with fewer test cases.",
+      "revId": "b646fde8a4f88a3a65c4aed69b5f80bcddbe5f43",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41e9f11_de2b2ed7",
+        "filename": "testing/resources/bookmarks_style.in",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-26T15:31:08Z",
+      "side": 1,
+      "message": "Reduced the test cases. Let me know if you\u0027d like me to add some of them back.",
+      "parentUuid": "08be2539_2c1f65c7",
       "revId": "b646fde8a4f88a3a65c4aed69b5f80bcddbe5f43",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
