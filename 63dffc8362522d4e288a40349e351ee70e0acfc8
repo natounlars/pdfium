@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cfb27e6_4a6a4945",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-26T23:09:16Z",
+      "side": 1,
+      "message": "Double-check as you\u0027ve specified a count here, not an end index.",
+      "range": {
+        "startLine": 343,
+        "startChar": 34,
+        "endLine": 343,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90b3d180_2a050f8e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 343,
+                "startChar": 0,
+                "endLine": 344,
+                "endChar": 0
+              },
+              "replacement": "  src_span \u003d src_span.subspan(1u, std::min(row_size, src_span.size() - 1));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63dffc8362522d4e288a40349e351ee70e0acfc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11f869dd_275f44fd",
         "filename": "core/fxcodec/flate/flatemodule.cpp",
         "patchSetId": 11
