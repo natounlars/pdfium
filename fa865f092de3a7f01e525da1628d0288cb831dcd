@@ -39,6 +39,30 @@
       },
       "revId": "fa865f092de3a7f01e525da1628d0288cb831dcd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01450c68_cba2de8f",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-26T22:53:51Z",
+      "side": 1,
+      "message": "$target_gen_dir is out/foo/core/fxcodec or out/foo/embedder_pdfium_placement/core/fxcodec, so going up 2 levels makes the include dir the correct one relative to the #include.",
+      "parentUuid": "2bf569fb_dd3fc371",
+      "range": {
+        "startLine": 14,
+        "startChar": 39,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "fa865f092de3a7f01e525da1628d0288cb831dcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
