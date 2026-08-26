@@ -45,12 +45,12 @@ source_set("test_support") {
     "//third_party/test_fonts",
   ]
   deps = [
+    ":image_diff",
     "../:pdfium_public_headers",
     "../core/fdrm",
     "../core/fxcrt",
     "../core/fxge",
     "../fpdfsdk",
-    "image_diff",
   ]
   configs += [
     "../:pdfium_strict_config",
@@ -84,6 +84,29 @@ source_set("test_support") {
   }
 }
 
+source_set("image_diff") {
+  testonly = true
+  sources = [ "utils/image_diff_png.h" ]
+  deps = []
+
+  if (pdf_use_skia) {
+    sources += [ "utils/png_encode_skia.cpp" ]
+    deps += [ "//skia" ]
+  } else {
+    sources += [ "utils/png_encode_libpng.cpp" ]
+    deps += [
+      "../third_party:png",
+      "../third_party:zlib",
+    ]
+  }
+
+  configs += [
+    "../:pdfium_strict_config",
+    "../:pdfium_noshorten_config",
+  ]
+  public_deps = [ "../core/fxcrt" ]
+}
+
 if (build_with_chromium && pdf_use_skia) {
   source_set("discardable_memory_allocator") {
     testonly = true
@@ -106,8 +129,14 @@ source_set("pixel_diff_utils") {
 }
 
 pdfium_unittest_source_set("unittests") {
-  sources = [ "utils/pixel_diff_util_unittest.cpp" ]
-  deps = [ ":pixel_diff_utils" ]
+  sources = [
+    "utils/pixel_diff_util_unittest.cpp",
+    "utils/png_unittest.cpp",
+  ]
+  deps = [
+    ":image_diff",
+    ":pixel_diff_utils",
+  ]
   pdfium_root_dir = "../"
 }
 
@@ -220,12 +249,12 @@ source_set("embedder_test_support") {
     "utils/compare_coordinates.h",
   ]
   deps = [
+    ":image_diff",
     ":pixel_diff_utils",
     "../:pdfium_public_headers",
     "../core/fdrm",
     "../core/fxge",
     "../fpdfsdk",
-    "image_diff",
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/simdutf",
@@ -295,25 +324,25 @@ config("pdfium_test_config") {
 executable("pdfium_test") {
   testonly = true
   sources = [
-    "helpers/dump.cc",
-    "helpers/dump.h",
-    "helpers/event.cc",
-    "helpers/event.h",
-    "helpers/page_renderer.cc",
-    "helpers/page_renderer.h",
-    "helpers/write.cc",
-    "helpers/write.h",
-    "pdfium_test.cc",
+    "pdfium_test/dump.cc",
+    "pdfium_test/dump.h",
+    "pdfium_test/event.cc",
+    "pdfium_test/event.h",
+    "pdfium_test/page_renderer.cc",
+    "pdfium_test/page_renderer.h",
+    "pdfium_test/pdfium_test.cc",
+    "pdfium_test/write.cc",
+    "pdfium_test/write.h",
   ]
 
   # Note: One should write programs that depend on ../:pdfium. Whereas this
   # test program does not set a good example, and depends on PDFium internals,
   # as well as test support code, for convenience.
   deps = [
+    ":image_diff",
     ":test_support",
     "../:pdfium_public_headers",
     "../fpdfsdk",
-    "image_diff",
     "//build/win:default_exe_manifest",
   ]
   configs += [
@@ -324,8 +353,8 @@ executable("pdfium_test") {
 
   if (is_win) {
     sources += [
-      "helpers/win32/com_factory.cc",
-      "helpers/win32/com_factory.h",
+      "pdfium_test/win32/com_factory.cc",
+      "pdfium_test/win32/com_factory.h",
     ]
   }
 
