@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c61446_d8745bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-26T20:40:51Z",
+      "side": 1,
+      "message": "Alas, yesterday\u0027s chain of CLs derailed into a bunch of splinters, before trying again I wanted to get some clean-up so less stuff would move during the reviews.",
+      "revId": "6f6c9cd444730e5f3244e5b7343d85bed306fd18",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
