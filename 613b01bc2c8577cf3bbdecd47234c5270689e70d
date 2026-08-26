@@ -81,6 +81,24 @@
       "parentUuid": "75962489_15f970df",
       "revId": "613b01bc2c8577cf3bbdecd47234c5270689e70d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8b14f2_0f82d7e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-26T17:22:35Z",
+      "side": 1,
+      "message": "Adding a point to both CLs because I don\u0027t think I mentioned this earlier: the docs pretty much just contain the output (it also mentions the PDF structure, but the logs are the main aspect).\n\nthe TLDR of which is that there are test case PDFs (with logs in this doc) that fail on main but pass with these changes. (Although the sample for this cl is a bit too large to upstream).",
+      "parentUuid": "f5f70c97_fdf38079",
+      "revId": "613b01bc2c8577cf3bbdecd47234c5270689e70d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
