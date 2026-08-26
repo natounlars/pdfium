@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d341c482_ec8534bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-26T22:46:49Z",
+      "side": 1,
+      "message": "Assuming this rolls ... but double-check path.",
+      "revId": "fa865f092de3a7f01e525da1628d0288cb831dcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bf569fb_dd3fc371",
