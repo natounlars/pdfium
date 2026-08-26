@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9632d6f0_13cb1074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-26T22:39:54Z",
+      "side": 1,
+      "message": "LG w/comment",
+      "revId": "63dffc8362522d4e288a40349e351ee70e0acfc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f869dd_275f44fd",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-26T22:39:54Z",
+      "side": 1,
+      "message": "isn\u0027t this just row_size? since we made a subspan with count\u003drow_size?",
+      "range": {
+        "startLine": 348,
+        "startChar": 26,
+        "endLine": 348,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3448ccb_ef428580",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": "  dest_span \u003d dest_span.first(row_size);\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "    last_span \u003d last_span.first(row_size);\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "  const size_t lead \u003d std::min(bpp, row_size);\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "      if (bpp \u003d\u003d 3 \u0026\u0026 row_size \u003e\u003d 3) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 378,
+                "startChar": 0,
+                "endLine": 379,
+                "endChar": 0
+              },
+              "replacement": "        for (size_t i \u003d row_size - row_size % 3; i \u003c row_size; ++i) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 384,
+                "endChar": 0
+              },
+              "replacement": "      if (bpp \u003d\u003d 4 \u0026\u0026 row_size \u003e\u003d 4) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 395,
+                "startChar": 0,
+                "endLine": 396,
+                "endChar": 0
+              },
+              "replacement": "        for (size_t i \u003d row_size - row_size % 4; i \u003c row_size; ++i) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 400,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "      for (size_t i \u003d lead; i \u003c row_size; ++i) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 420,
+                "startChar": 0,
+                "endLine": 421,
+                "endChar": 0
+              },
+              "replacement": "        for (size_t i \u003d lead; i \u003c row_size; ++i) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "      for (size_t i \u003d lead; i \u003c row_size; ++i) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 441,
+                "endChar": 0
+              },
+              "replacement": "        for (size_t i \u003d lead; i \u003c row_size; ++i) {\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 449,
+                "startChar": 0,
+                "endLine": 450,
+                "endChar": 0
+              },
+              "replacement": "      for (size_t i \u003d lead; i \u003c row_size; ++i) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63dffc8362522d4e288a40349e351ee70e0acfc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
