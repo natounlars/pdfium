@@ -123,6 +123,24 @@
       "parentUuid": "91d5e759_617c06b7",
       "revId": "98f454243f8bd454613f373b4653b465017602f6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68ccf27_c6693276",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-26T23:25:22Z",
+      "side": 1,
+      "message": "To unleash Clippy upon your standalone builds (either in Chromium or standalone PDFium), you need only bestow the following GN \n  argument upon your args.gn file:\n  \n    enable_rust_clippy \u003d true",
+      "parentUuid": "ae690653_0ce0e2cf",
+      "revId": "98f454243f8bd454613f373b4653b465017602f6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
