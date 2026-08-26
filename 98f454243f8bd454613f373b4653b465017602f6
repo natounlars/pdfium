@@ -52,6 +52,24 @@
       "parentUuid": "bcdc4267_5d120224",
       "revId": "98f454243f8bd454613f373b4653b465017602f6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2898ff2_6045ad78",
+        "filename": "core/fxcodec/png/rust_png_context.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-26T22:17:01Z",
+      "side": 1,
+      "message": "Gemini says, In PDFium\u0027s root BUILD.gn:27-33, add target_gen_dir to include_dirs in pdfium_common_config:\n  \n    config(\"pdfium_common_config\") {\n      cflags \u003d []\n      cflags_cc \u003d []\n      ldflags \u003d []\n      include_dirs \u003d [\n        \".\",\n        target_gen_dir,\n      ]\n      defines \u003d []\n      ...\n  \n  #### Why This Works:\n  \n  • In standalone PDFium, target_gen_dir at root is $root_gen_dir (gen/).\n  • In Chromium, target_gen_dir at //third_party/pdfium/BUILD.gn evaluates to $root_gen_dir/third_party/pdfium\n  (gen/third_party/pdfium/).\n  • This allows all C++ files across PDFium to include generated CXX bridge headers (rust_png_ffi.rs.h, rust_jpeg_ffi.rs.h,      \n  rust_bmp_ffi.rs.h) consistently using \"core/fxcodec/...\".",
+      "parentUuid": "427fffeb_f60dac87",
+      "revId": "98f454243f8bd454613f373b4653b465017602f6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
