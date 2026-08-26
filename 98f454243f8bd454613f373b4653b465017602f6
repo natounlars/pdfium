@@ -16,6 +16,24 @@
       "message": "https://ci.chromium.org/ui/p/chromium/builders/try/linux-rel/2859001/overview complains about this.",
       "revId": "98f454243f8bd454613f373b4653b465017602f6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdc4267_5d120224",
+        "filename": "core/fxcodec/png/rust_png_context.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-26T21:57:47Z",
+      "side": 1,
+      "message": "core/fxcodec/png/rust_png_ffi.rs.h is a generated file, so I\u0027m guessing the dependencies are not set up correctly. Let me try to fix this and unblock the Chromium DEPS roll.",
+      "parentUuid": "bd40e6ac_85019d05",
+      "revId": "98f454243f8bd454613f373b4653b465017602f6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
