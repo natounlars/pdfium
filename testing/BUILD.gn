@@ -42,6 +42,7 @@ source_set("test_support") {
   data = [ "resources/" ]
   public_deps = [
     ":path_service",
+    "png_codec",
     "//third_party/test_fonts",
   ]
   deps = [
@@ -50,7 +51,6 @@ source_set("test_support") {
     "../core/fxcrt",
     "../core/fxge",
     "../fpdfsdk",
-    "image_diff",
   ]
   configs += [
     "../:pdfium_strict_config",
@@ -225,7 +225,7 @@ source_set("embedder_test_support") {
     "../core/fdrm",
     "../core/fxge",
     "../fpdfsdk",
-    "image_diff",
+    "png_codec",
     "//testing/gmock",
     "//testing/gtest",
     "//third_party/simdutf",
@@ -295,15 +295,15 @@ config("pdfium_test_config") {
 executable("pdfium_test") {
   testonly = true
   sources = [
-    "helpers/dump.cc",
-    "helpers/dump.h",
-    "helpers/event.cc",
-    "helpers/event.h",
-    "helpers/page_renderer.cc",
-    "helpers/page_renderer.h",
-    "helpers/write.cc",
-    "helpers/write.h",
-    "pdfium_test.cc",
+    "pdfium_test/dump.cc",
+    "pdfium_test/dump.h",
+    "pdfium_test/event.cc",
+    "pdfium_test/event.h",
+    "pdfium_test/page_renderer.cc",
+    "pdfium_test/page_renderer.h",
+    "pdfium_test/pdfium_test.cc",
+    "pdfium_test/write.cc",
+    "pdfium_test/write.h",
   ]
 
   # Note: One should write programs that depend on ../:pdfium. Whereas this
@@ -313,7 +313,7 @@ executable("pdfium_test") {
     ":test_support",
     "../:pdfium_public_headers",
     "../fpdfsdk",
-    "image_diff",
+    "png_codec",
     "//build/win:default_exe_manifest",
   ]
   configs += [
@@ -324,8 +324,8 @@ executable("pdfium_test") {
 
   if (is_win) {
     sources += [
-      "helpers/win32/com_factory.cc",
-      "helpers/win32/com_factory.h",
+      "pdfium_test/win32/com_factory.cc",
+      "pdfium_test/win32/com_factory.h",
     ]
   }
 
