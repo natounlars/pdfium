@@ -12,7 +12,7 @@
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/span.h"
 
-enum class PredictorType : uint8_t { kNone, kFlate, kPng };
+enum class PredictorType : uint8_t { kNone, kTiff, kPng };
 PredictorType GetPredictor(int predictor);
 
 class PngPredictor {
