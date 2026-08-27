@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0ab4e3_e24a1b0d",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-27T17:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "940c2cba_53b75a0f",
+      "revId": "eccd231d9d928eb42f2977491de8975caee0cc00",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8bc9cae_bddb270e",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-27T17:02:19Z",
       "side": 1,
       "message": "Can adding this test be its own CL?",
+      "revId": "eccd231d9d928eb42f2977491de8975caee0cc00",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7406140_bb6efeaf",
+        "filename": "core/fpdfapi/page/cpdf_dib_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-27T17:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8bc9cae_bddb270e",
       "revId": "eccd231d9d928eb42f2977491de8975caee0cc00",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
