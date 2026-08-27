@@ -9,12 +9,12 @@
 
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
-#include "testing/utils/png_encode.h"
+#include "testing/png_codec/png_codec.h"
 
 // static
 void BitmapSaver::WriteBitmapToPng(FPDF_BITMAP bitmap,
                                    const std::string& filename) {
-  std::vector<uint8_t> png = EncodePng(bitmap);
+  std::vector<uint8_t> png = png_codec::Encode(bitmap);
   DCHECK(!png.empty());
   DCHECK_LT(filename.size(), 256u);
 

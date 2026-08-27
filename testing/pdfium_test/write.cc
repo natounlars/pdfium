@@ -21,8 +21,8 @@
 #include "public/fpdf_edit.h"
 #include "public/fpdf_thumbnail.h"
 #include "testing/fx_string_testhelpers.h"
+#include "testing/png_codec/png_codec.h"
 #include "testing/utils/file_util.h"
-#include "testing/utils/png_encode.h"
 
 #ifdef PDF_ENABLE_SKIA
 #include "third_party/skia/include/core/SkData.h"         // nogncheck
@@ -256,9 +256,9 @@ std::string WritePng(const char* pdf_name,
   } else {
     format = FPDFBitmap_BGRx;
   }
-  std::vector<uint8_t> png_encoding =
-      EncodePng(input, bitmap_attributes.width, bitmap_attributes.height,
-                bitmap_attributes.stride, format);
+  std::vector<uint8_t> png_encoding = png_codec::Encode(
+      input, bitmap_attributes.width, bitmap_attributes.height,
+      bitmap_attributes.stride, format);
   if (png_encoding.empty()) {
     fprintf(stderr, "Failed to convert bitmap to PNG\n");
     return "";
@@ -732,7 +732,7 @@ std::vector<uint8_t> EncodeBitmapToPng(ScopedFPDFBitmap bitmap) {
       static_cast<const uint8_t*>(FPDFBitmap_GetBuffer(bitmap.get())),
       static_cast<size_t>(stride) * height));
 
-  png_encoding = EncodePng(input, width, height, stride, format);
+  png_encoding = png_codec::Encode(input, width, height, stride, format);
   return png_encoding;
 }
 

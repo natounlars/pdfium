@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "testing/utils/png_encode.h"
+#include "testing/png_codec/png_codec.h"
 
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
@@ -10,7 +10,6 @@
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/notreached.h"
 #include "public/fpdfview.h"
-#include "testing/png_codec/png_codec.h"
 
 #ifdef PDF_ENABLE_SKIA
 #include "third_party/skia/include/core/SkAlphaType.h"  // nogncheck
@@ -18,6 +17,8 @@
 #include "third_party/skia/include/core/SkImageInfo.h"  // nogncheck
 #include "third_party/skia/include/core/SkPixmap.h"     // nogncheck
 #endif
+
+namespace png_codec {
 
 namespace {
 
@@ -42,36 +43,35 @@ std::vector<uint8_t> ConvertToStraightAlpha(pdfium::span<const uint8_t> input,
 
 }  // namespace
 
-std::vector<uint8_t> EncodePng(pdfium::span<const uint8_t> input,
-                               int width,
-                               int height,
-                               int stride,
-                               int format) {
+std::vector<uint8_t> Encode(pdfium::span<const uint8_t> input,
+                            int width,
+                            int height,
+                            int stride,
+                            int format) {
   std::vector<uint8_t> png;
   switch (format) {
     case FPDFBitmap_Unknown:
       break;
     case FPDFBitmap_Gray:
-      png = image_diff_png::EncodeGrayPNG(input, width, height, stride);
+      png = EncodeGray(input, width, height, stride);
       break;
     case FPDFBitmap_BGR:
-      png = image_diff_png::EncodeBGRPNG(input, width, height, stride);
+      png = EncodeBGR(input, width, height, stride);
       break;
     case FPDFBitmap_BGRx:
-      png = image_diff_png::EncodeBGRAPNG(input, width, height, stride,
-                                          /*discard_transparency=*/true);
+      png = EncodeBGRA(input, width, height, stride,
+                       /*discard_transparency=*/true);
       break;
     case FPDFBitmap_BGRA:
-      png = image_diff_png::EncodeBGRAPNG(input, width, height, stride,
-                                          /*discard_transparency=*/false);
+      png = EncodeBGRA(input, width, height, stride,
+                       /*discard_transparency=*/false);
       break;
 #ifdef PDF_ENABLE_SKIA
     case FPDFBitmap_BGRA_Premul: {
       std::vector<uint8_t> input_with_straight_alpha =
           ConvertToStraightAlpha(input, width, height, stride);
-      png = image_diff_png::EncodeBGRAPNG(input_with_straight_alpha, width,
-                                          height, stride,
-                                          /*discard_transparency=*/false);
+      png = EncodeBGRA(input_with_straight_alpha, width, height, stride,
+                       /*discard_transparency=*/false);
       break;
     }
 #endif
@@ -81,18 +81,4 @@ std::vector<uint8_t> EncodePng(pdfium::span<const uint8_t> input,
   return png;
 }
 
-std::vector<uint8_t> EncodePng(FPDF_BITMAP bitmap) {
-  const int stride = FPDFBitmap_GetStride(bitmap);
-  const int width = FPDFBitmap_GetWidth(bitmap);
-  const int height = FPDFBitmap_GetHeight(bitmap);
-  CHECK_GE(stride, 0);
-  CHECK_GE(width, 0);
-  CHECK_GE(height, 0);
-  FX_SAFE_FILESIZE size = stride;
-  size *= height;
-  auto input = UNSAFE_TODO(
-      pdfium::span(static_cast<const uint8_t*>(FPDFBitmap_GetBuffer(bitmap)),
-                   pdfium::ValueOrDieForType<size_t>(size)));
-
-  return EncodePng(input, width, height, stride, FPDFBitmap_GetFormat(bitmap));
-}
+}  // namespace png_codec
