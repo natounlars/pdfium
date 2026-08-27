@@ -522,7 +522,7 @@ void FlatePredictorScanlineDecoder::GetNextLineWithPredictedPitch() {
       fxcrt::Copy(scanline_.first(predict_pitch_), last_line_.span());
       break;
     }
-    case PredictorType::kFlate: {
+    case PredictorType::kTiff: {
       FlateOutput(flate_.get(), scanline_);
       TiffPredictor::PredictLine(scanline_.first(predict_pitch_), bpc_, comps_,
                                  output_width_);
@@ -558,7 +558,7 @@ void FlatePredictorScanlineDecoder::GetNextLineWithoutPredictedPitch() {
       }
       break;
     }
-    case PredictorType::kFlate: {
+    case PredictorType::kTiff: {
       while (bytes_to_go) {
         FlateOutput(flate_.get(), predict_buffer_);
         TiffPredictor::PredictLine(predict_buffer_, bits_per_component_,
@@ -644,7 +644,7 @@ DataAndBytesConsumed FlateModule::FlateOrLZWDecode(
       }
       return {std::move(result.value()), bytes_consumed};
     }
-    case PredictorType::kFlate: {
+    case PredictorType::kTiff: {
       bool ret =
           TiffPredictor::Predict(Colors, BitsPerComponent, Columns, dest_buf);
       return {std::move(dest_buf), ret ? bytes_consumed : FX_INVALID_OFFSET};
