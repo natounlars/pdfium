@@ -30,6 +30,7 @@
 #include "core/fpdfapi/parser/fpdf_parser_decode.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fxcodec/basic/basicmodule.h"
+#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/icc/icc_transform.h"
 #include "core/fxcodec/jbig2/jbig2_decoder.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
@@ -1081,14 +1082,10 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
   const uint8_t* src_pos = src_scan.data();
   switch (bpc_) {
     case 8:
-      UNSAFE_TODO({
-        for (int column = 0; column < GetWidth(); column++) {
-          *dest_pos++ = src_pos[2];
-          *dest_pos++ = src_pos[1];
-          *dest_pos++ = *src_pos;
-          src_pos += 3;
-        }
-      });
+      // The whole translation is the per-pixel RGB-to-BGR byte swap;
+      // ReverseRGB() is that swap, in a form the compiler vectorizes
+      // (the destination scanline buffer never overlaps the source).
+      fxcodec::ReverseRGB(dest_scan, src_scan, GetWidth());
       break;
     case 16:
       UNSAFE_TODO({
