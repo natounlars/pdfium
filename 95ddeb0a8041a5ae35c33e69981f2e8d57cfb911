@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415a26fe_2deefb5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "Mention \"PNG\" suffix removal.",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f8de4f_026f5dc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "Didn\u0027t mention removing the format parameter and making the caller use ConvertToStraightAlpha().",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dad99ca_5d9185a2",
+        "filename": "testing/pdfium_test/write.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "Move 1 line down. Only used when Skia is available.",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0402462a_51bdf1a0",
+        "filename": "testing/png_codec/png_codec.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "BTW, no more size_t usage here after spanification.",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a36866_b4242f27",
+        "filename": "testing/utils/bitmap_saver.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "Add #endif here and separate the includes from the code below.",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926bf521_7b9e69f2",
+        "filename": "testing/utils/bitmap_saver.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "Then this can be in the same order as the header.",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c07c7f6_a554b957",
+        "filename": "testing/utils/bitmap_saver.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "Redundant with FX_SAFE_FILESIZE usage below? Just avoid dying instead?",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5744ceb6_fdb7d4d7",
+        "filename": "testing/utils/bitmap_saver.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:22:09Z",
+      "side": 1,
+      "message": "Keep the cases in testing/utils/png_encode.cpp - explicitly handle FPDFBitmap_Unknown and make the default case NOTREACHED().",
+      "revId": "95ddeb0a8041a5ae35c33e69981f2e8d57cfb911",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
