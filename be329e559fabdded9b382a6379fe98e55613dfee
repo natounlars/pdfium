@@ -16,6 +16,63 @@
       "message": "Have you tried this in a Chromium checkout to see if this generated header gets included correctly?",
       "revId": "be329e559fabdded9b382a6379fe98e55613dfee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6530b35_74d1a54a",
+        "filename": "testing/png_codec/png_codec_rust.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:36:22Z",
+      "side": 1,
+      "message": "1 param slice please, with extra pepperoni.",
+      "range": {
+        "startLine": 22,
+        "startChar": 39,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "be329e559fabdded9b382a6379fe98e55613dfee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad03516_947179dd",
+        "filename": "testing/png_codec/png_codec_rust_ffi.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:36:22Z",
+      "side": 1,
+      "message": "Is there a way to share code between this file and core/fxcodec/png/rust_png_ffi.rs?",
+      "revId": "be329e559fabdded9b382a6379fe98e55613dfee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a80783_5e256283",
+        "filename": "testing/png_codec/png_codec_rust_ffi.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T23:36:22Z",
+      "side": 1,
+      "message": "And similarly ensure Clippy does not get mad.",
+      "revId": "be329e559fabdded9b382a6379fe98e55613dfee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
