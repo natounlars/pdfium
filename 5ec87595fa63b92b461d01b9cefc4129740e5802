@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "793637dc_a4442950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-27T17:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce178939_a8918f89",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "5ec87595fa63b92b461d01b9cefc4129740e5802",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d291522c_1d2647f4",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-08-27T16:56:06Z",
       "side": 1,
       "message": "Google C++ style naming has ClassName and FunctionName, which are the same, so write FunctionName() to help distinguish them.",
+      "range": {
+        "startLine": 13,
+        "startChar": 44,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "5ec87595fa63b92b461d01b9cefc4129740e5802",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d5f3d1_e8dfda7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-27T17:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d291522c_1d2647f4",
       "range": {
         "startLine": 13,
         "startChar": 44,
