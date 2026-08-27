@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72450467_5b6c5526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T19:07:13Z",
+      "side": 1,
+      "message": "\"unit test\"\n\nFor example, CPDFPageImageCacheTest.RenderReducedDctThenFullSize will reach the code in question, but unit tests are of course helpful.",
+      "range": {
+        "startLine": 10,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "1e08287e1b523e14def9e5bc4f211229b8395fb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20a1be4_045f01ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T19:07:13Z",
+      "side": 1,
+      "message": "Funny counting.",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "1e08287e1b523e14def9e5bc4f211229b8395fb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8b9822_a1088f81",
+        "filename": "core/fpdfapi/page/cpdf_dib_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T19:07:13Z",
+      "side": 1,
+      "message": "No std::vector use here / should include \u003cutility\u003e for std::move().",
+      "revId": "1e08287e1b523e14def9e5bc4f211229b8395fb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1293b96c_006d68f4",
+        "filename": "core/fpdfapi/page/cpdf_dib_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T19:07:13Z",
+      "side": 1,
+      "message": "All the callers pass in 2, so just remove this parameter to now and hard code it like the height?",
+      "revId": "1e08287e1b523e14def9e5bc4f211229b8395fb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fc8982_32d7cf29",
+        "filename": "core/fpdfapi/page/cpdf_dib_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T19:07:13Z",
+      "side": 1,
+      "message": "Is the size deterministic? Just check for the exact size? If it\u0027s 6, maybe use `testing::ElementsAre()` or `testing::ElementsAreArray()` to check it in one call.",
+      "revId": "1e08287e1b523e14def9e5bc4f211229b8395fb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
