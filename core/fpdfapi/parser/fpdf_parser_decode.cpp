@@ -474,7 +474,7 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
         return result;
       }
       DataAndBytesConsumed decode_result =
-          BrotliDecoder::Decode(last_span, estimated_size);
+          BrotliDecoder::Decode(last_span, estimated_size, pParam);
       new_buf = std::move(decode_result.data);
       bytes_consumed = decode_result.bytes_consumed;
     }
