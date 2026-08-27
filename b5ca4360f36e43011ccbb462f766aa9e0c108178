@@ -16,6 +16,97 @@
       "message": "Thanks for the review, I think I fixed the feedback. Please take a look.",
       "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac14023a_6cedffbf",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5469,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T15:51:38Z",
+      "side": 1,
+      "message": "Please auto-format the code.",
+      "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80651394_6aac542f",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5486,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T15:51:38Z",
+      "side": 1,
+      "message": "Maybe insert it into the document?",
+      "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf9307a_b8f406ad",
+        "filename": "fpdfsdk/fpdf_editpage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T15:51:38Z",
+      "side": 1,
+      "message": "May be easier to pass pointers straight through since that\u0027s what the caller has and what the callees want.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 68
+      },
+      "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e534f7e2_78ad74b1",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T15:51:38Z",
+      "side": 1,
+      "message": "Move this after FPDFPageObj_SetDashArray(), since you mentioned you may want to add another render API. In which case, they will be related to each other, but the second API won\u0027t be related to the stroke APIs that surround this one.",
+      "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05200761_1bc56937",
+        "filename": "testing/resources/embedder_tests/pattern_stroke.png",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T15:51:38Z",
+      "side": 1,
+      "message": "Please run the PNG files through optipng.",
+      "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
