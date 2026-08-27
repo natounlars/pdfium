@@ -45,7 +45,7 @@ PredictorType GetPredictor(int predictor) {
     return PredictorType::kPng;
   }
   if (predictor == 2) {
-    return PredictorType::kFlate;
+    return PredictorType::kTiff;
   }
   return PredictorType::kNone;
 }
