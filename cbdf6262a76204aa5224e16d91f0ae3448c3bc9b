@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4020ed_2cbf5a9c",
+        "filename": "testing/resources/bookmarks_style.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-27T20:08:03Z",
+      "side": 1,
+      "message": "Should this be 5?\n\nObjects 9, 10, 12, 13, + child object 11.",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "cbdf6262a76204aa5224e16d91f0ae3448c3bc9b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b9fb08_6f8a0f4b",
+        "filename": "testing/resources/bookmarks_style.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-08-27T20:08:03Z",
+      "side": 1,
+      "message": "Aren\u0027t these siblings?",
+      "revId": "cbdf6262a76204aa5224e16d91f0ae3448c3bc9b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
