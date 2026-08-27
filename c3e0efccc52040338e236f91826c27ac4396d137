@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88189d5_36c36ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-27T17:56:40Z",
+      "side": 1,
+      "message": "This is really nice, thank you for the effort.",
+      "revId": "c3e0efccc52040338e236f91826c27ac4396d137",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c75b366_b3800fa4",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-27T17:56:40Z",
+      "side": 1,
+      "message": "nit: maybe same comment about generic lambda",
+      "range": {
+        "startLine": 624,
+        "startChar": 48,
+        "endLine": 624,
+        "endChar": 53
+      },
+      "revId": "c3e0efccc52040338e236f91826c27ac4396d137",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
