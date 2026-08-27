@@ -21,8 +21,8 @@
 #include "public/fpdf_edit.h"
 #include "public/fpdf_thumbnail.h"
 #include "testing/fx_string_testhelpers.h"
+#include "testing/png_codec/png_codec.h"
 #include "testing/utils/file_util.h"
-#include "testing/utils/png_encode.h"
 
 #ifdef PDF_ENABLE_SKIA
 #include "third_party/skia/include/core/SkData.h"         // nogncheck
@@ -249,16 +249,16 @@ std::string WritePng(const char* pdf_name,
       UNSAFE_TODO(pdfium::span(static_cast<uint8_t*>(buffer),
                                static_cast<size_t>(bitmap_attributes.stride) *
                                    bitmap_attributes.height));
-  int format;
+  png_codec::PngFormat format;
   if (bitmap_attributes.has_alpha) {
-    format = buffer_has_premultiplied_alpha ? FPDFBitmap_BGRA_Premul
-                                            : FPDFBitmap_BGRA;
+    format = buffer_has_premultiplied_alpha ? png_codec::PngFormat::kBgraPremul
+                                            : png_codec::PngFormat::kBgra;
   } else {
-    format = FPDFBitmap_BGRx;
+    format = png_codec::PngFormat::kBgrx;
   }
-  std::vector<uint8_t> png_encoding =
-      EncodePng(input, bitmap_attributes.width, bitmap_attributes.height,
-                bitmap_attributes.stride, format);
+  std::vector<uint8_t> png_encoding = png_codec::Encode(
+      input, bitmap_attributes.width, bitmap_attributes.height,
+      bitmap_attributes.stride, format);
   if (png_encoding.empty()) {
     fprintf(stderr, "Failed to convert bitmap to PNG\n");
     return "";
@@ -716,9 +716,27 @@ void WriteBufferToFile(const void* buf,
 
 std::vector<uint8_t> EncodeBitmapToPng(ScopedFPDFBitmap bitmap) {
   std::vector<uint8_t> png_encoding;
-  int format = FPDFBitmap_GetFormat(bitmap.get());
-  if (format == FPDFBitmap_Unknown) {
-    return png_encoding;
+  png_codec::PngFormat format;
+  switch (FPDFBitmap_GetFormat(bitmap.get())) {
+    case FPDFBitmap_Gray:
+      format = png_codec::PngFormat::kGray;
+      break;
+    case FPDFBitmap_BGR:
+      format = png_codec::PngFormat::kBgr;
+      break;
+    case FPDFBitmap_BGRx:
+      format = png_codec::PngFormat::kBgrx;
+      break;
+    case FPDFBitmap_BGRA:
+      format = png_codec::PngFormat::kBgra;
+      break;
+#ifdef PDF_ENABLE_SKIA
+    case FPDFBitmap_BGRA_Premul:
+      format = png_codec::PngFormat::kBgraPremul;
+      break;
+#endif
+    default:
+      return png_encoding;
   }
 
   int width = FPDFBitmap_GetWidth(bitmap.get());
@@ -732,7 +750,7 @@ std::vector<uint8_t> EncodeBitmapToPng(ScopedFPDFBitmap bitmap) {
       static_cast<const uint8_t*>(FPDFBitmap_GetBuffer(bitmap.get())),
       static_cast<size_t>(stride) * height));
 
-  png_encoding = EncodePng(input, width, height, stride, format);
+  png_encoding = png_codec::Encode(input, width, height, stride, format);
   return png_encoding;
 }
 
