@@ -50,11 +50,54 @@ PredictorType GetPredictor(int predictor) {
   return PredictorType::kNone;
 }
 
+<<<<<<< PATCH SET (b864e2610e3823c3aa7836087a97dd7c2280a477 Extract and validate decode parameters using a helper functi)
+std::optional<DecodeParams> GetAndCheckDecodeParams(
+    const CPDF_Dictionary* params) {
+  DecodeParams ret;
+  if (!params) {
+    return ret;
+  }
+  ret.predictor = params->GetIntegerFor("Predictor");
+  ret.early_change = !!params->GetIntegerFor("EarlyChange", 1);
+  ret.colors = params->GetIntegerFor("Colors", 1);
+  ret.bits_per_component = params->GetIntegerFor("BitsPerComponent", 8);
+  ret.columns = params->GetIntegerFor("Columns", 1);
+
+  if (ret.colors < 0 || ret.bits_per_component < 0 || ret.columns < 0) {
+    return std::nullopt;
+  }
+
+  FX_SAFE_INT32 check = ret.columns;
+  check *= ret.colors;
+  check *= ret.bits_per_component;
+  if (!check.IsValid()) {
+    return std::nullopt;
+  }
+
+  return check.ValueOrDie() <= INT_MAX - 7 ? std::optional<DecodeParams>(ret)
+                                           : std::nullopt;
+}
+
+// static
+void PngPredictor::PredictLine(pdfium::span<uint8_t> dest_span,
+                               pdfium::span<const uint8_t> src_span,
+                               pdfium::span<const uint8_t> last_span,
+                               size_t row_size,
+                               uint32_t bytes_per_pixel) {
+||||||| BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
+// static
+void PngPredictor::PredictLine(pdfium::span<uint8_t> dest_span,
+                               pdfium::span<const uint8_t> src_span,
+                               pdfium::span<const uint8_t> last_span,
+                               size_t row_size,
+                               uint32_t bytes_per_pixel) {
+=======
 void PngPredictLine(pdfium::span<uint8_t> dest_span,
                     pdfium::span<const uint8_t> src_span,
                     pdfium::span<const uint8_t> last_span,
                     size_t row_size,
                     uint32_t bytes_per_pixel) {
+>>>>>>> BASE      (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
   const uint8_t tag = src_span.front();
   pdfium::span<const uint8_t> remaining_src_span =
       src_span.subspan(1u, row_size);
@@ -132,8 +175,16 @@ std::optional<DataVector<uint8_t>> PngPredict(
   for (size_t row = 0; row < row_count; row++) {
     const size_t remaining_row_size =
         std::min<size_t>(row_size, remaining_src_span.size() - 1);
+<<<<<<< PATCH SET (b864e2610e3823c3aa7836087a97dd7c2280a477 Extract and validate decode parameters using a helper functi)
+    PredictLine(remaining_dest_span, remaining_src_span, prev_dest_span,
+                remaining_row_size, bytes_per_pixel);
+||||||| BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
+    PredictLine(remaining_dest_span, remaining_src_span, prev_dest_span,
+                    remaining_row_size, bytes_per_pixel);
+=======
     PngPredictLine(remaining_dest_span, remaining_src_span, prev_dest_span,
                    remaining_row_size, bytes_per_pixel);
+>>>>>>> BASE      (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
     remaining_src_span = remaining_src_span.subspan(remaining_row_size + 1);
     prev_dest_span = remaining_dest_span;
     remaining_dest_span = remaining_dest_span.subspan(remaining_row_size);
