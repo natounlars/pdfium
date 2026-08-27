@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4fea23_4e6bb226",
+        "filename": "third_party/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T22:38:40Z",
+      "side": 1,
+      "message": "Is this part needed? this would only happen if a checkout\u0027s gclient_args.gni is out of sync, right? In which case, that should be fixed separate with some gclient command and this assert() doesn\u0027t need to tolerate it.",
+      "range": {
+        "startLine": 444,
+        "startChar": 27,
+        "endLine": 444,
+        "endChar": 52
+      },
+      "revId": "0524b3449e29a986df89278ef849aa7ff5b4ee21",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
