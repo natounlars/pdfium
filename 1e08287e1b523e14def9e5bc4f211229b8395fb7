@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45d9c931_da510a52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T19:21:37Z",
+      "side": 1,
+      "message": "Yes, in that example. I didn\u0027t look too hard for more. What I\u0027m trying to say is this commit message should take back the claim that there is no test coverage. Backfilling unit tests is already a sufficiently good reason.",
+      "parentUuid": "b1a8872e_d4ed793e",
+      "range": {
+        "startLine": 10,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "1e08287e1b523e14def9e5bc4f211229b8395fb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b20a1be4_045f01ac",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
