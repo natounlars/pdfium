@@ -4,9 +4,9 @@
 
 #include "core/fxcodec/predictors/image_predictors.h"
 
-#include "core/fxge/calculate_pitch.h"
 #include "core/fxcrt/fx_2d_size.h"
 #include "core/fxcrt/stl_util.h"
+#include "core/fxge/calculate_pitch.h"
 
 namespace {
 uint8_t GetLeftValue(pdfium::span<const uint8_t> span,
@@ -48,6 +48,33 @@ PredictorType GetPredictor(int predictor) {
     return PredictorType::kTiff;
   }
   return PredictorType::kNone;
+}
+
+std::optional<DecodeParams> GetAndCheckDecodeParams(
+    const CPDF_Dictionary* params) {
+  DecodeParams ret;
+  if (!params) {
+    return ret;
+  }
+  ret.predictor = params->GetIntegerFor("Predictor");
+  ret.early_change = !!params->GetIntegerFor("EarlyChange", 1);
+  ret.colors = params->GetIntegerFor("Colors", 1);
+  ret.bits_per_component = params->GetIntegerFor("BitsPerComponent", 8);
+  ret.columns = params->GetIntegerFor("Columns", 1);
+
+  if (ret.colors < 0 || ret.bits_per_component < 0 || ret.columns < 0) {
+    return std::nullopt;
+  }
+
+  FX_SAFE_INT32 check = ret.columns;
+  check *= ret.colors;
+  check *= ret.bits_per_component;
+  if (!check.IsValid()) {
+    return std::nullopt;
+  }
+
+  return check.ValueOrDie() <= INT_MAX - 7 ? std::optional<DecodeParams>(ret)
+                                           : std::nullopt;
 }
 
 // static
@@ -135,7 +162,7 @@ std::optional<DataVector<uint8_t>> PngPredictor::Predict(
     const size_t remaining_row_size =
         std::min<size_t>(row_size, remaining_src_span.size() - 1);
     PredictLine(remaining_dest_span, remaining_src_span, prev_dest_span,
-                    remaining_row_size, bytes_per_pixel);
+                remaining_row_size, bytes_per_pixel);
     remaining_src_span = remaining_src_span.subspan(remaining_row_size + 1);
     prev_dest_span = remaining_dest_span;
     remaining_dest_span = remaining_dest_span.subspan(remaining_row_size);
