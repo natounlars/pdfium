@@ -9,12 +9,23 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fixed_size_data_vector.h"
 #include "core/fxcrt/span.h"
 
 enum class PredictorType : uint8_t { kNone, kTiff, kPng };
 PredictorType GetPredictor(int predictor);
+struct DecodeParams {
+  int predictor = 0;
+  int colors = 0;
+  int bits_per_component = 0;
+  int columns = 0;
+  bool early_change = true;
+};
+
+std::optional<DecodeParams> GetAndCheckDecodeParams(
+    const CPDF_Dictionary* params);
 
 class PngPredictor {
  public:
