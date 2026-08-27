@@ -7,7 +7,10 @@ import("../../testing/test.gni")
 
 source_set("png_codec") {
   testonly = true
-  sources = [ "png_codec.h" ]
+  sources = [
+    "png_codec.cpp",
+    "png_codec.h",
+  ]
   deps = []
 
   if (pdf_use_skia) {

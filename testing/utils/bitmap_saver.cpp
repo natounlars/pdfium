@@ -9,12 +9,54 @@
 
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
-#include "testing/utils/png_encode.h"
+#include "core/fxcrt/compiler_specific.h"
+#include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/notreached.h"
+#include "testing/png_codec/png_codec.h"
+
+// static
+std::vector<uint8_t> BitmapSaver::EncodeBitmapToPng(FPDF_BITMAP bitmap) {
+  const int stride = FPDFBitmap_GetStride(bitmap);
+  const int width = FPDFBitmap_GetWidth(bitmap);
+  const int height = FPDFBitmap_GetHeight(bitmap);
+  CHECK_GE(stride, 0);
+  CHECK_GE(width, 0);
+  CHECK_GE(height, 0);
+  FX_SAFE_FILESIZE size = stride;
+  size *= height;
+  auto input = UNSAFE_TODO(
+      pdfium::span(static_cast<const uint8_t*>(FPDFBitmap_GetBuffer(bitmap)),
+                   pdfium::ValueOrDieForType<size_t>(size)));
+
+  png_codec::PngFormat format;
+  switch (FPDFBitmap_GetFormat(bitmap)) {
+    case FPDFBitmap_Gray:
+      format = png_codec::PngFormat::kGray;
+      break;
+    case FPDFBitmap_BGR:
+      format = png_codec::PngFormat::kBgr;
+      break;
+    case FPDFBitmap_BGRx:
+      format = png_codec::PngFormat::kBgrx;
+      break;
+    case FPDFBitmap_BGRA:
+      format = png_codec::PngFormat::kBgra;
+      break;
+#ifdef PDF_ENABLE_SKIA
+    case FPDFBitmap_BGRA_Premul:
+      format = png_codec::PngFormat::kBgraPremul;
+      break;
+#endif
+    default:
+      NOTREACHED();
+  }
+  return png_codec::Encode(input, width, height, stride, format);
+}
 
 // static
 void BitmapSaver::WriteBitmapToPng(FPDF_BITMAP bitmap,
                                    const std::string& filename) {
-  std::vector<uint8_t> png = EncodePng(bitmap);
+  std::vector<uint8_t> png = EncodeBitmapToPng(bitmap);
   DCHECK(!png.empty());
   DCHECK_LT(filename.size(), 256u);
 
