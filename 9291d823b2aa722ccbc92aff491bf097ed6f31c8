@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20d6537_f8ee0bf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-27T17:25:35Z",
+      "side": 1,
+      "message": "Hey guys added a CL to conslidate the predictor methods. Historically seems like only flate/lzw used them and hence the code is sort of combined with flate, so this chain of CLs aims to seperate out this (partially) for now so that the same functions can be used by brotli.\n\nTried to not change much else in the CL as the diff was quite large already, but as a whole the CL\u0027s main goal is to primarily just move functions around. Thanks!",
+      "revId": "9291d823b2aa722ccbc92aff491bf097ed6f31c8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
