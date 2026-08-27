@@ -19,6 +19,13 @@
 #include "core/fxcodec/predictors/image_predictors.h"
 #include "core/fxcodec/scanlinedecoder.h"
 #include "core/fxcrt/check.h"
+<<<<<<< PATCH SET (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
+#include "core/fxcrt/fixed_size_data_vector.h"
+||||||| BASE      (e2fba6a9286aea6fdb1bb2bc70eed03870410968 Change CPDF_StreamParser::GetNextWord() to return a bool)
+#include "core/fxcrt/data_vector.h"
+#include "core/fxcrt/fixed_size_data_vector.h"
+=======
+>>>>>>> BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
 #include "core/fxcrt/fx_2d_size.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/fx_safe_types.h"
@@ -517,15 +524,31 @@ void FlatePredictorScanlineDecoder::GetNextLineWithPredictedPitch() {
           fxge::CalculatePitch8OrDie(bits_per_component_, colors_, columns_);
       const uint32_t bytes_per_pixel = (bits_per_component_ * colors_ + 7) / 8;
       FlateOutput(flate_.get(), predict_raw_);
+<<<<<<< PATCH SET (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
+      PngPredictLine(scanline_, predict_raw_, last_line_, row_size,
+                     bytes_per_pixel);
+||||||| BASE      (e2fba6a9286aea6fdb1bb2bc70eed03870410968 Change CPDF_StreamParser::GetNextWord() to return a bool)
+      PNG_PredictLine(scanline_, predict_raw_, last_line_, row_size,
+                      bytes_per_pixel);
+=======
       PngPredictor::PredictLine(scanline_, predict_raw_, last_line_, row_size,
                                 bytes_per_pixel);
+>>>>>>> BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
       fxcrt::Copy(scanline_.first(predict_pitch_), last_line_.span());
       break;
     }
     case PredictorType::kTiff: {
       FlateOutput(flate_.get(), scanline_);
+<<<<<<< PATCH SET (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
+      TiffPredictLine(scanline_.first(predict_pitch_), bpc_, comps_,
+                      output_width_);
+||||||| BASE      (e2fba6a9286aea6fdb1bb2bc70eed03870410968 Change CPDF_StreamParser::GetNextWord() to return a bool)
+      TIFF_PredictLine(scanline_.first(predict_pitch_), bpc_, comps_,
+                       output_width_);
+=======
       TiffPredictor::PredictLine(scanline_.first(predict_pitch_), bpc_, comps_,
                                  output_width_);
+>>>>>>> BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
       break;
     }
     case PredictorType::kNone: {
@@ -551,8 +574,16 @@ void FlatePredictorScanlineDecoder::GetNextLineWithoutPredictedPitch() {
     case PredictorType::kPng: {
       while (bytes_to_go) {
         FlateOutput(flate_.get(), predict_raw_);
+<<<<<<< PATCH SET (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
+        PngPredictLine(predict_buffer_, predict_raw_, last_line_, row_size,
+                       bytes_per_pixel);
+||||||| BASE      (e2fba6a9286aea6fdb1bb2bc70eed03870410968 Change CPDF_StreamParser::GetNextWord() to return a bool)
+        PNG_PredictLine(predict_buffer_, predict_raw_, last_line_, row_size,
+                        bytes_per_pixel);
+=======
         PngPredictor::PredictLine(predict_buffer_, predict_raw_, last_line_,
                                   row_size, bytes_per_pixel);
+>>>>>>> BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
         fxcrt::Copy(predict_buffer_.span(), last_line_.span());
         bytes_to_go = CopyAndAdvanceLine(bytes_to_go);
       }
@@ -561,8 +592,16 @@ void FlatePredictorScanlineDecoder::GetNextLineWithoutPredictedPitch() {
     case PredictorType::kTiff: {
       while (bytes_to_go) {
         FlateOutput(flate_.get(), predict_buffer_);
+<<<<<<< PATCH SET (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
+        TiffPredictLine(predict_buffer_, bits_per_component_, colors_,
+                        columns_);
+||||||| BASE      (e2fba6a9286aea6fdb1bb2bc70eed03870410968 Change CPDF_StreamParser::GetNextWord() to return a bool)
+        TIFF_PredictLine(predict_buffer_, bits_per_component_, colors_,
+                         columns_);
+=======
         TiffPredictor::PredictLine(predict_buffer_, bits_per_component_,
                                    colors_, columns_);
+>>>>>>> BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
         bytes_to_go = CopyAndAdvanceLine(bytes_to_go);
       }
       break;
@@ -638,15 +677,29 @@ DataAndBytesConsumed FlateModule::FlateOrLZWDecode(
     }
     case PredictorType::kPng: {
       std::optional<DataVector<uint8_t>> result =
+<<<<<<< PATCH SET (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
+          PngPredict(Colors, BitsPerComponent, Columns, dest_buf);
+||||||| BASE      (e2fba6a9286aea6fdb1bb2bc70eed03870410968 Change CPDF_StreamParser::GetNextWord() to return a bool)
+          PNG_Predictor(Colors, BitsPerComponent, Columns, dest_buf);
+=======
           PngPredictor::Predict(Colors, BitsPerComponent, Columns, dest_buf);
+>>>>>>> BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
       if (!result.has_value()) {
         return {std::move(dest_buf), FX_INVALID_OFFSET};
       }
       return {std::move(result.value()), bytes_consumed};
     }
+<<<<<<< PATCH SET (fb1c4a5edb2d108cf7774c8874910622c6321e4e Move Flate predictor functions to standalone files)
+    case PredictorType::kFlate: {
+      bool ret = TiffPredict(Colors, BitsPerComponent, Columns, dest_buf);
+||||||| BASE      (e2fba6a9286aea6fdb1bb2bc70eed03870410968 Change CPDF_StreamParser::GetNextWord() to return a bool)
+    case PredictorType::kFlate: {
+      bool ret = TIFF_Predictor(Colors, BitsPerComponent, Columns, dest_buf);
+=======
     case PredictorType::kTiff: {
       bool ret =
           TiffPredictor::Predict(Colors, BitsPerComponent, Columns, dest_buf);
+>>>>>>> BASE      (b04a025f7a5a9946cac226b205f0b12df439084c Use kTiff predictor enum value instead of kFlate)
       return {std::move(dest_buf), ret ? bytes_consumed : FX_INVALID_OFFSET};
     }
   }
