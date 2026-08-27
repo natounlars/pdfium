@@ -41,6 +41,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2351d19b_2eec56b8",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-08-27T12:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab64332f_3d8a4bb5",
+      "range": {
+        "startLine": 5459,
+        "startChar": 0,
+        "endLine": 5465,
+        "endChar": 40
+      },
+      "revId": "dd5d1875507314baa3b53c98630370a3071f34d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae6b7258_f253b5a9",
@@ -58,6 +82,41 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c0f149_0b6cbed0",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5493,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-08-27T12:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6b7258_f253b5a9",
+      "revId": "dd5d1875507314baa3b53c98630370a3071f34d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f212f1f_2284d9a7",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5505,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-08-27T12:09:46Z",
+      "side": 1,
+      "message": "Re-reading this I now see this was a duplicate of line 5503, so I removed it. (I copied the good parameter line and meant to nullptr out the first, second, both parameters.)",
+      "revId": "dd5d1875507314baa3b53c98630370a3071f34d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1594a78_42d3f52e",
@@ -71,6 +130,24 @@
       "writtenOn": "2026-08-27T01:30:23Z",
       "side": 1,
       "message": "nit: Put this with other FPDFPageObj_* APIs. Right now, it\u0027s surrounded by FPDFTextObj_* APIs.",
+      "revId": "dd5d1875507314baa3b53c98630370a3071f34d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6180071b_26c12652",
+        "filename": "public/fpdf_edit.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-08-27T12:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1594a78_42d3f52e",
       "revId": "dd5d1875507314baa3b53c98630370a3071f34d6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
