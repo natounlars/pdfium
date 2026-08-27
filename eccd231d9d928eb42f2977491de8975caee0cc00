@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940c2cba_53b75a0f",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T17:02:19Z",
+      "side": 1,
+      "message": "Please double check if this is here just for UNSAFE_TODO(). If so, remove as well.",
+      "revId": "eccd231d9d928eb42f2977491de8975caee0cc00",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bc9cae_bddb270e",
+        "filename": "core/fpdfapi/page/cpdf_dib_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-27T17:02:19Z",
+      "side": 1,
+      "message": "Can adding this test be its own CL?",
+      "revId": "eccd231d9d928eb42f2977491de8975caee0cc00",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
