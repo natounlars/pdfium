@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "824874e3_945a5ef2",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-27T07:12:35Z",
+      "side": 1,
+      "message": "I did not make this change and also added a comment why. In short, if we were to change this, the other change becomes invalid (as this could introduce row_size !\u003d src_span.size()). Maybe we would rather go for a CHECK here?",
+      "parentUuid": "1cfb27e6_4a6a4945",
+      "range": {
+        "startLine": 343,
+        "startChar": 34,
+        "endLine": 343,
+        "endChar": 42
+      },
+      "revId": "63dffc8362522d4e288a40349e351ee70e0acfc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11f869dd_275f44fd",
         "filename": "core/fxcodec/flate/flatemodule.cpp",
         "patchSetId": 11
@@ -206,6 +230,30 @@
           ]
         }
       ],
+      "revId": "63dffc8362522d4e288a40349e351ee70e0acfc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff557a0e_f1335634",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-27T07:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f869dd_275f44fd",
+      "range": {
+        "startLine": 348,
+        "startChar": 26,
+        "endLine": 348,
+        "endChar": 42
+      },
       "revId": "63dffc8362522d4e288a40349e351ee70e0acfc8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
