@@ -48,10 +48,10 @@ TEST(JpegModuleTest, LoadInfoValid) {
 }
 
 TEST(JpegModuleTest, CreateDecoderInvalid) {
-  EXPECT_FALSE(JpegModule::CreateDecoder({}, 120, 120, 3, true, 1));
+  EXPECT_FALSE(JpegModule::CreateDecoder({}, 120, 120, 3, true, 1, false));
 
   std::vector<uint8_t> invalid = {0x00, 0x01, 0x02, 0x03};
-  EXPECT_FALSE(JpegModule::CreateDecoder(invalid, 120, 120, 3, true, 1));
+  EXPECT_FALSE(JpegModule::CreateDecoder(invalid, 120, 120, 3, true, 1, false));
 }
 
 TEST(JpegModuleTest, CreateDecoderValid) {
@@ -59,7 +59,7 @@ TEST(JpegModuleTest, CreateDecoderValid) {
   ASSERT_FALSE(jpeg_data.empty());
 
   std::unique_ptr<ScanlineDecoder> decoder =
-      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 1);
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 1, false);
   ASSERT_TRUE(decoder);
   EXPECT_EQ(120, decoder->GetWidth());
   EXPECT_EQ(120, decoder->GetHeight());
@@ -87,7 +87,7 @@ TEST(JpegModuleTest, CreateDecoderDownscaled) {
 
   // 1/2 scale (scale_denom = 2).
   std::unique_ptr<ScanlineDecoder> decoder2 =
-      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 2);
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 2, false);
   ASSERT_TRUE(decoder2);
   EXPECT_EQ(60, decoder2->GetWidth());
   EXPECT_EQ(60, decoder2->GetHeight());
@@ -100,7 +100,7 @@ TEST(JpegModuleTest, CreateDecoderDownscaled) {
 
   // 1/4 scale (scale_denom = 4).
   std::unique_ptr<ScanlineDecoder> decoder4 =
-      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 4);
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 4, false);
   ASSERT_TRUE(decoder4);
   EXPECT_EQ(30, decoder4->GetWidth());
   EXPECT_EQ(30, decoder4->GetHeight());
@@ -113,7 +113,7 @@ TEST(JpegModuleTest, CreateDecoderDownscaled) {
 
   // 1/8 scale (scale_denom = 8).
   std::unique_ptr<ScanlineDecoder> decoder8 =
-      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 8);
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 8, false);
   ASSERT_TRUE(decoder8);
   EXPECT_EQ(15, decoder8->GetWidth());
   EXPECT_EQ(15, decoder8->GetHeight());
@@ -122,6 +122,40 @@ TEST(JpegModuleTest, CreateDecoderDownscaled) {
     pdfium::span<const uint8_t> scanline = decoder8->GetScanline(line);
     EXPECT_FALSE(scanline.empty()) << "line " << line;
     EXPECT_GE(scanline.size(), 45u) << "line " << line;
+  }
+}
+
+TEST(JpegModuleTest, CreateDecoderBgrOutput) {
+  std::vector<uint8_t> jpeg_data = LoadMonaLisa();
+  ASSERT_FALSE(jpeg_data.empty());
+
+  std::unique_ptr<ScanlineDecoder> rgb_decoder =
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 1, false);
+  ASSERT_TRUE(rgb_decoder);
+  EXPECT_FALSE(rgb_decoder->ScanlinesAreBgr());
+
+  std::unique_ptr<ScanlineDecoder> bgr_decoder =
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 1, true);
+  ASSERT_TRUE(bgr_decoder);
+
+  if (bgr_decoder->ScanlinesAreBgr()) {
+    // libjpeg honored the request (not the case for e.g. the Skia decoder):
+    // every scanline must hold exactly the RGB decode's samples with the
+    // red and blue positions exchanged.
+    EXPECT_EQ(3, bgr_decoder->CountComps());
+    EXPECT_EQ(8, bgr_decoder->GetBPC());
+    for (int line = 0; line < 120; ++line) {
+      pdfium::span<const uint8_t> rgb = rgb_decoder->GetScanline(line);
+      pdfium::span<const uint8_t> bgr = bgr_decoder->GetScanline(line);
+      ASSERT_GE(rgb.size(), 360u) << "line " << line;
+      ASSERT_GE(bgr.size(), 360u) << "line " << line;
+      for (size_t i = 0; i < 360; i += 3) {
+        ASSERT_EQ(rgb[i], bgr[i + 2]) << "line " << line << " pixel " << i / 3;
+        ASSERT_EQ(rgb[i + 1], bgr[i + 1])
+            << "line " << line << " pixel " << i / 3;
+        ASSERT_EQ(rgb[i + 2], bgr[i]) << "line " << line << " pixel " << i / 3;
+      }
+    }
   }
 }
 
