@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca180516_a394af97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T03:04:58Z",
+      "side": 1,
+      "message": "Moved the cleanup to the first CL; the CL ordering might be wonky for a while, though. Working on it.",
+      "revId": "dc4450ed6fb3dc0a622308b335ac94371b580993",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
