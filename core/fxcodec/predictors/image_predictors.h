@@ -13,6 +13,8 @@
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/span.h"
 
+class CPDF_Dictionary;
+
 enum class PredictorType : uint8_t { kNone, kTiff, kPng };
 // Values come from ISO 32000-1:20008, table 10.
 inline PredictorType GetPredictor(int predictor) {
@@ -24,6 +26,19 @@ inline PredictorType GetPredictor(int predictor) {
   }
   return PredictorType::kNone;
 }
+
+struct DecodeParams {
+  int predictor = 0;
+  int colors = 1;
+  int bits_per_component = 8;
+  int columns = 1;
+  bool early_change = true;
+};
+
+// May return a struct for the DecodeParams. Returns default values if params
+// is a nullptr and returns std::nullopt if the DecodeParams are invalid.
+std::optional<DecodeParams> GetAndCheckDecodeParams(
+    const CPDF_Dictionary* params);
 
 void PngPredictLine(pdfium::span<uint8_t> dest_span,
                     pdfium::span<const uint8_t> src_span,
