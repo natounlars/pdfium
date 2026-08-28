@@ -33,6 +33,64 @@
       "message": "can we do this as the first CL in the chain?",
       "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677a81b6_e08308f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T01:01:38Z",
+      "side": 1,
+      "message": "Do that first CL with all the cleanups. See other comments for additional improvements.",
+      "parentUuid": "440f1e6a_e3260de4",
+      "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96356b47_a6c2069b",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T01:01:38Z",
+      "side": 1,
+      "message": "It\u0027s actually PaethPredictor. Not a typo. Someone thought they fixed a typo in https://pdfium.googlesource.com/pdfium/+/b0fcfad141",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e45d35_db6605c7",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T01:01:38Z",
+      "side": 1,
+      "message": "Document the value comes from ISO 32000-1:2008 spec, table 10.",
+      "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
