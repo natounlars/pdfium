@@ -4,6 +4,7 @@
 
 #include "core/fxcodec/predictors/image_predictors.h"
 
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fxcrt/fx_2d_size.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxge/calculate_pitch.h"
@@ -49,6 +50,36 @@ PredictorType GetPredictor(int predictor) {
     return PredictorType::kTiff;
   }
   return PredictorType::kNone;
+}
+
+std::optional<DecodeParams> GetAndCheckDecodeParams(
+    const CPDF_Dictionary* params) {
+  DecodeParams ret;
+  if (!params) {
+    return ret;
+  }
+  ret.predictor = params->GetIntegerFor("Predictor");
+  ret.early_change = !!params->GetIntegerFor("EarlyChange", 1);
+  ret.colors = params->GetIntegerFor("Colors", 1);
+  ret.bits_per_component = params->GetIntegerFor("BitsPerComponent", 8);
+  ret.columns = params->GetIntegerFor("Columns", 1);
+
+  if (ret.colors < 0 || ret.bits_per_component < 0 || ret.columns < 0) {
+    return std::nullopt;
+  }
+
+  FX_SAFE_INT32 check = ret.columns;
+  check *= ret.colors;
+  check *= ret.bits_per_component;
+  if (!check.IsValid()) {
+    return std::nullopt;
+  }
+
+  if (check.ValueOrDie() > INT_MAX - 7) {
+    return std::nullopt;
+  }
+
+  return ret;
 }
 
 void PngPredictLine(pdfium::span<uint8_t> dest_span,

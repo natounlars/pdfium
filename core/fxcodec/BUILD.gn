@@ -118,6 +118,7 @@ source_set("fxcodec") {
     "../../third_party:lcms2",
     "../../third_party:libopenjpeg2",
     "../../third_party:zlib",
+    "../fpdfapi/parser",
     "../fxge",
   ]
   defines = []
