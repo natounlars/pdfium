@@ -151,6 +151,24 @@
       "parentUuid": "cad03516_947179dd",
       "revId": "be329e559fabdded9b382a6379fe98e55613dfee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829752a0_df96a067",
+        "filename": "testing/png_codec/png_codec_rust_ffi.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T00:12:52Z",
+      "side": 1,
+      "message": "OK, maybe later.",
+      "parentUuid": "f8fa2616_b4f283b4",
+      "revId": "be329e559fabdded9b382a6379fe98e55613dfee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
