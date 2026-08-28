@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b08e58c_613c2049",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T18:26:37Z",
+      "side": 1,
+      "message": "nit: Blank line after this and before the end of the anonymous namespace.",
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df92ab7_ada76531",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T18:26:37Z",
+      "side": 1,
+      "message": "Include \u003cstdlib.h\u003e.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a43d3b_f1ca4e06",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T18:26:37Z",
+      "side": 1,
+      "message": "Can this be in the header?",
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7569c5d6_84be64b0",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T18:26:37Z",
+      "side": 1,
+      "message": "Include \u003calgorithm\u003e for std::min.",
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
