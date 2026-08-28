@@ -16,6 +16,24 @@
       "message": "Gotta fix all the other Slices too.",
       "revId": "f9e9e82e95e4f4a0531bd32e012ab99afbdc41fe",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f222d359_9220fa7b",
+        "filename": "testing/png_codec/png_codec_rust.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-28T00:16:35Z",
+      "side": 1,
+      "message": "used to be two slices and a coke for $5. But long ago.",
+      "parentUuid": "e63d10b0_f9b54ec6",
+      "revId": "f9e9e82e95e4f4a0531bd32e012ab99afbdc41fe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
