@@ -70,5 +70,8 @@ int main(int argc, char** argv) {
   testing::InitGoogleTest(&argc, argv);
   testing::InitGoogleMock(&argc, argv);
 
+  // Anything remaining in argc/argv is a unit_tests flag.
+  PDFTestEnvironment::GetInstance()->AddFlags(argc, argv);
+
   return RUN_ALL_TESTS();
 }
