@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a170474_7366525a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-08-28T08:15:29Z",
+      "side": 1,
+      "message": "I had left it on unresolved but not sure if that triggers a re-review so put it on Resolved now.",
+      "revId": "7becfca1fc185eee52f0eb517b98dc6479beb977",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
