@@ -4,6 +4,7 @@
 
 #include "core/fxcodec/predictors/image_predictors.h"
 
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fxcrt/fx_2d_size.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxge/calculate_pitch.h"
@@ -51,6 +52,37 @@ PredictorType GetPredictor(int predictor) {
   return PredictorType::kNone;
 }
 
+<<<<<<< PATCH SET (ff374b2139baf9d5e49da354e6dcddb9bdf39b71 Extract and validate decode parameters using a helper functi)
+std::optional<DecodeParams> GetAndCheckDecodeParams(
+    const CPDF_Dictionary* params) {
+  DecodeParams ret;
+  if (!params) {
+    return ret;
+  }
+  ret.predictor = params->GetIntegerFor("Predictor");
+  ret.early_change = !!params->GetIntegerFor("EarlyChange", 1);
+  ret.colors = params->GetIntegerFor("Colors", 1);
+  ret.bits_per_component = params->GetIntegerFor("BitsPerComponent", 8);
+  ret.columns = params->GetIntegerFor("Columns", 1);
+
+  if (ret.colors < 0 || ret.bits_per_component < 0 || ret.columns < 0) {
+    return std::nullopt;
+  }
+
+  FX_SAFE_INT32 check = ret.columns;
+  check *= ret.colors;
+  check *= ret.bits_per_component;
+  if (!check.IsValid()) {
+    return std::nullopt;
+  }
+
+  return check.ValueOrDie() <= INT_MAX - 7 ? std::optional<DecodeParams>(ret)
+                                           : std::nullopt;
+}
+
+||||||| BASE      (d70a4fc6813738fd4830342d74f020625d2493d6 Move Flate predictor functions to standalone files)
+=======
+>>>>>>> BASE      (276f3798864d03bb347122a908352da18fcca270 Move Flate predictor functions to standalone files)
 void PngPredictLine(pdfium::span<uint8_t> dest_span,
                     pdfium::span<const uint8_t> src_span,
                     pdfium::span<const uint8_t> last_span,
