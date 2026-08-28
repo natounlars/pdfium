@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2428c343_e3be636c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-28T11:06:16Z",
+      "side": 1,
+      "message": "Done - applied your suggestion; the subject is now \"Add FPDFAttachment_GetAFRelationship() API\".",
+      "parentUuid": "c09cac93_ee6d24e1",
+      "revId": "9b9ee8e9c423a0c15a382e7bb0d0fc02f60ade2c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6653ccb2_69b56aa2",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-27T13:40:37Z",
       "side": 1,
       "message": "Please add () after API names",
+      "revId": "9b9ee8e9c423a0c15a382e7bb0d0fc02f60ade2c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9151fab2_e3084098",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-08-28T11:06:16Z",
+      "side": 1,
+      "message": "Done - added () after every API name in the body: GetDescription(), GetSubtype(), GetStringValue(), GetAFRelationship(), and the \"GetSubtype() and GetDescription() getters\" shorthand. Re-wrapped the modeled-on paragraph to keep lines within 72 columns.",
+      "parentUuid": "6653ccb2_69b56aa2",
       "revId": "9b9ee8e9c423a0c15a382e7bb0d0fc02f60ade2c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
