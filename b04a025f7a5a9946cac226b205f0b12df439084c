@@ -53,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "153e7318_a97ebc25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T03:29:32Z",
+      "side": 1,
+      "message": "Done - Sorry for the slightly messy commit history - this is now the migration CL with the parent being the cleanup instead.",
+      "parentUuid": "677a81b6_e08308f7",
+      "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96356b47_a6c2069b",
@@ -76,6 +94,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b001d6_d7be0301",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T03:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96356b47_a6c2069b",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e45d35_db6605c7",
@@ -89,6 +131,24 @@
       "writtenOn": "2026-08-28T01:01:38Z",
       "side": 1,
       "message": "Document the value comes from ISO 32000-1:2008 spec, table 10.",
+      "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cbfe759_ad4ddcc5",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T03:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93e45d35_db6605c7",
       "revId": "b04a025f7a5a9946cac226b205f0b12df439084c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
