@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a3437d_e715af08",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T17:35:49Z",
+      "side": 1,
+      "message": "Add comma after to avoid a run-on sentence.",
+      "range": {
+        "startLine": 522,
+        "startChar": 28,
+        "endLine": 522,
+        "endChar": 32
+      },
+      "revId": "5ab7f54fdce1f9b732fa6f20a241db22db5ef269",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
