@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3e4494_99ac75c5",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T19:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c110acf0_7ad02854",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3ccf9b5_43e5f4ee",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-08-28T15:28:33Z",
       "side": 1,
       "message": "One may expect this to return std::nullopt. Worth documenting.",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca84f6d0_6cbeaef8",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T19:00:47Z",
+      "side": 1,
+      "message": "Documented in header.",
+      "parentUuid": "c3ccf9b5_43e5f4ee",
       "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea61a72d_2e1b5b64",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T19:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f244b7_3fa5c1a1",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9ff2845_d5e23608",
@@ -69,6 +123,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aff12c4_e981222a",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T19:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ff2845_d5e23608",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27ec8618_b717c7fe",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-08-28T15:28:33Z",
       "side": 1,
       "message": "Add some documentation.",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0efcec_bdd060fe",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T19:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ec8618_b717c7fe",
       "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

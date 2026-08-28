@@ -34,6 +34,24 @@
       "parentUuid": "26b15b0b_dc54a3ba",
       "revId": "86fcc89a67664e1abda4da3c9dc7c0b53a5c6e28",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef4b034_7f319342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T19:00:47Z",
+      "side": 1,
+      "message": "Bots are still red at the moment because of the point I mentioned in the previous CL about cyclical imports, will fix when we decide where we plan to move the files.",
+      "parentUuid": "0b89ba63_1a164f9a",
+      "revId": "86fcc89a67664e1abda4da3c9dc7c0b53a5c6e28",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
