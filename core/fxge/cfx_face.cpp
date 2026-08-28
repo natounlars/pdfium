@@ -760,8 +760,17 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
     int dest_width,
     FontAntiAliasingMode anti_alias,
     const CFX_SubstFont* subst_font) {
-  // TODO(https://crbug.com/42271123): Implement glyph rendering in
-  // Skia/Fontations.
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
+      CFX_FontMgr::FontBackend::kFontations) {
+    if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+      if (glyph_index >=
+          static_cast<uint32_t>(skrifa_font_->font->num_glyphs())) {
+        return nullptr;
+      }
+    }
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   FT_Matrix ft_matrix;
   ft_matrix.xx = matrix.a / 64 * 65536;
   ft_matrix.xy = matrix.c / 64 * 65536;

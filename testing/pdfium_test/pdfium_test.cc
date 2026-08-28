@@ -585,6 +585,7 @@ bool ParseCommandLine(const std::vector<std::string>& args,
 #if defined(PDF_ENABLE_SKIA)
     } else if (cur_arg == "--render-premultiplied") {
       options->render_premultiplied_alpha = true;
+#endif  // defined(PDF_ENABLE_SKIA)
 #if defined(PDF_ENABLE_FONTATIONS)
     } else if (cur_arg == "--fontations") {
       options->use_fontations_backend = true;
