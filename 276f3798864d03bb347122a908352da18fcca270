@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8cba39_27e158d5",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b08e58c_613c2049",
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df92ab7_ada76531",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-08-28T18:26:37Z",
       "side": 1,
       "message": "Include \u003cstdlib.h\u003e.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388cbc94_b2cceaf2",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3df92ab7_ada76531",
       "range": {
         "startLine": 33,
         "startChar": 11,
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ad46e1_abfec41a",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a43d3b_f1ca4e06",
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7569c5d6_84be64b0",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-08-28T18:26:37Z",
       "side": 1,
       "message": "Include \u003calgorithm\u003e for std::min.",
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17661fdf_d01f205a",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T18:50:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7569c5d6_84be64b0",
       "revId": "276f3798864d03bb347122a908352da18fcca270",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -130,6 +208,30 @@
       "side": 1,
       "message": "Sure.",
       "parentUuid": "e3e7d721_05b01b35",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 36
+      },
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a63be3_3eda2f1d",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-28T18:50:24Z",
+      "side": 1,
+      "message": "This might need to go outside fxcodec, actually. If we are moving all of the predictors here, it would involve CPDF_Dictionary usage, which would require adding //core/fpdfapi/parser:parser here as a dep, but //core/fpdfapi/parser:parser itself relies on this, causing a cyclical import.\n\nEither that or do something where the checks for getting and checking are in fpdf_parser_decode.cpp but then pass the struct/its values to the individual decoders, leaving all cpdf_dictionary usage in there, but also leaving this more scattered among a couple files.",
+      "parentUuid": "c9d2d111_8877fac0",
       "range": {
         "startLine": 1,
         "startChar": 0,
