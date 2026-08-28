@@ -40,8 +40,11 @@ std::unique_ptr<ScanlineDecoder> JpegModule::CreateDecoder(
     uint32_t height,
     int nComps,
     bool ColorTransform,
-    uint32_t scale_denom) {
+    uint32_t scale_denom,
+    bool prefer_bgr_output) {
 #if defined(PDF_ENABLE_RUST_JPEG)
+  // The Skia decoder does not implement `prefer_bgr_output`; it simply never
+  // reports ScanlinesAreBgr(), so callers translate as usual.
   auto decoder = SkiaScanlineDecoder::Create(src_span, width, height, nComps,
                                              ColorTransform, scale_denom);
   if (decoder) {
@@ -49,7 +52,8 @@ std::unique_ptr<ScanlineDecoder> JpegModule::CreateDecoder(
   }
 #endif
   return LibjpegScanlineDecoder::Create(src_span, width, height, nComps,
-                                        ColorTransform, scale_denom);
+                                        ColorTransform, scale_denom,
+                                        prefer_bgr_output);
 }
 
 // static
