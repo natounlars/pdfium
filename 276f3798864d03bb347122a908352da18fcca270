@@ -240,6 +240,30 @@
       },
       "revId": "276f3798864d03bb347122a908352da18fcca270",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f274cc_225f1e36",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T19:06:07Z",
+      "side": 1,
+      "message": "It\u0027s possible for the files to live in core/fxcodec and also be in a different build target in core/fxcodec/BUILD.gn.",
+      "parentUuid": "24a63be3_3eda2f1d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 36
+      },
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
