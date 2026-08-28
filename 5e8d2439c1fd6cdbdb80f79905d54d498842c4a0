@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c110acf0_7ad02854",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:28:33Z",
+      "side": 1,
+      "message": "Use a const-ref to avoid copying.",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ccf9b5_43e5f4ee",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:28:33Z",
+      "side": 1,
+      "message": "One may expect this to return std::nullopt. Worth documenting.",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f244b7_3fa5c1a1",
+        "filename": "core/fxcodec/predictors/image_predictors.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:28:33Z",
+      "side": 1,
+      "message": "Just do a normal check instead of using a ternary.",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ff2845_d5e23608",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:28:33Z",
+      "side": 1,
+      "message": "Add a newline above to separate decode params from predictor.",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ec8618_b717c7fe",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:28:33Z",
+      "side": 1,
+      "message": "Add some documentation.",
+      "revId": "5e8d2439c1fd6cdbdb80f79905d54d498842c4a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
