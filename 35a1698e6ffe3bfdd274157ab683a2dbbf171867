@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e42f263_8711003b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:35:23Z",
+      "side": 1,
+      "message": "Sure, why not.",
+      "revId": "35a1698e6ffe3bfdd274157ab683a2dbbf171867",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbeadd3_2ae0b290",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:35:23Z",
+      "side": 1,
+      "message": "The bug report said your PDF test corpus only goes through the 1 case 0.1% of the time, so this doesn\u0027t sound quite right.",
+      "range": {
+        "startLine": 522,
+        "startChar": 13,
+        "endLine": 522,
+        "endChar": 43
+      },
+      "revId": "35a1698e6ffe3bfdd274157ab683a2dbbf171867",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
