@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7682b80_0a4fefef",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:23:31Z",
+      "side": 1,
+      "message": "Isn\u0027t the ScanlinesAreBgr() value the same value that CPDF_DIB::CreateDCTDecoder() passed in by calling ShouldDecodeJpegToBgr()? Should this just call ShouldDecodeJpegToBgr()?\n\nThat was my initial read, but I think the answer is no. It would be helpful if there was a comment to explain why.",
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821be319_dbad1e0d",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:23:31Z",
+      "side": 1,
+      "message": "Do this once above line 1289.",
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3f0ad4_71a6681e",
+        "filename": "core/fxcodec/jpeg/jpegmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:23:31Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this CL is going to become obsolete if the Rust-based JPEG decoder becomes the only JPEG decoder at some point.",
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdccddfa_f992059c",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:23:31Z",
+      "side": 1,
+      "message": "Why can\u0027t this be ASSERT_EQ()?",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1647d0_b36da289",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:23:31Z",
+      "side": 1,
+      "message": "Iterate over BGR/RGB structs instead of bytes?",
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1701be6d_26799fc4",
+        "filename": "core/fxcodec/scanlinedecoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:23:31Z",
+      "side": 1,
+      "message": "Maybe explicitly say only LibjpegScanlineDecoder supports this.",
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
