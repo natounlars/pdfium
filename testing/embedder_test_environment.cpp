@@ -94,19 +94,15 @@ void EmbedderTestEnvironment::AddFlag(const std::string& flag) {
     }
     return;
   }
+#endif  // defined(PDF_USE_SKIA)
   if (flag == "--fontations") {
     fontations_ = true;
     return;
   }
-#endif  // defined(PDF_USE_SKIA)
 
   std::cerr << "Unknown flag: " << flag << "\n";
 }
 
 bool EmbedderTestEnvironment::CheckFlags() {
-  if (fontations_ && renderer_type_ != FPDF_RENDERERTYPE_SKIA) {
-    std::cerr << "--fontations requires --use-renderer=skia as well.\n";
-    return false;
-  }
   return true;
 }

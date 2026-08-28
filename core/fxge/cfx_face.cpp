@@ -175,7 +175,8 @@ int Outline_CubicTo(const FT_Vector* control1,
 }
 
 #if defined(PDF_ENABLE_FONTATIONS)
-std::unique_ptr<CFX_Path> ConvertOutline(const skrifa::Outline& outline) {
+[[maybe_unused]] std::unique_ptr<CFX_Path> ConvertOutline(
+    const skrifa::Outline& outline) {
   auto skrifa_path = std::make_unique<CFX_Path>();
   auto point_idx = 0;
   CFX_PointF current_point(0, 0);
@@ -917,17 +918,6 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
     int dest_width,
     bool is_vertical,
     const CFX_SubstFont* subst_font) {
-#if defined(PDF_ENABLE_FONTATIONS)
-  if (CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
-      CFX_FontMgr::FontBackend::kFontations) {
-    if (skrifa_font_ && skrifa_font_->font->is_ok()) {
-      skrifa::Outline outline;
-      if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
-        return ConvertOutline(outline);
-      }
-    }
-  }
-#endif  // defined(PDF_ENABLE_FONTATIONS)
   FT_FaceRec* rec = GetRec();
   FT_Set_Pixel_Sizes(rec, 0, 64);
   FT_Matrix ft_matrix = {65536, 0, 0, 65536};
@@ -1076,19 +1066,6 @@ ByteString CFX_Face::GetGlyphName(uint32_t glyph_index) {
 }
 
 int CFX_Face::GetCharIndex(uint32_t code) {
-#if defined(PDF_ENABLE_FONTATIONS)
-  if (CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
-      CFX_FontMgr::FontBackend::kFontations) {
-    if (skrifa_font_ && skrifa_font_->font->is_ok()) {
-      if (skrifa_font_->font->font_type() == skrifa::FaceFormat::Type1) {
-        if (code <= 0xFF) {
-          return skrifa_font_->font->code_to_gid(static_cast<uint8_t>(code));
-        }
-      }
-      return skrifa_font_->font->unicode_to_gid(code);
-    }
-  }
-#endif  // defined(PDF_ENABLE_FONTATIONS)
   const int ft_result = FT_Get_Char_Index(GetRec(), code);
 #if defined(PDF_ENABLE_SKIA_TYPEFACE_CHECKS)
 #if defined(PDF_ENABLE_FONTATIONS)
