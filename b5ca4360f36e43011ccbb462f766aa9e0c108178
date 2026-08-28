@@ -70,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddc1032_cc8df897",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5469,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:53:26Z",
+      "side": 1,
+      "message": "Whoops. For some reason I thought this went over 80 columns.",
+      "parentUuid": "e0448149_31e4854e",
+      "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80651394_6aac542f",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Now I do FPDFPage_InsertObject(), I assume you meant that. I prefer to keep the .in file minimal \u0026 readable. But I can change if you insist. :-)",
       "parentUuid": "80651394_6aac542f",
+      "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f3fd40_5b95689b",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5486,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T15:53:26Z",
+      "side": 1,
+      "message": "Yes, I meant FPDFPage_InsertObject().",
+      "parentUuid": "141c0335_f3daefbe",
       "revId": "b5ca4360f36e43011ccbb462f766aa9e0c108178",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
