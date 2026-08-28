@@ -73,6 +73,47 @@
       "message": "Include \u003calgorithm\u003e for std::min.",
       "revId": "276f3798864d03bb347122a908352da18fcca270",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e7d721_05b01b35",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-28T18:29:23Z",
+      "side": 1,
+      "message": "I might just put this in the top-level fxcoded direcotry.  Directories with  one or two files kinda stray.  Lei?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bc31a49_770a5416",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/predictors/image_predictors.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2024 The PDFium Authors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
