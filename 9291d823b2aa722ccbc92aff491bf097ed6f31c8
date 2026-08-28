@@ -33,6 +33,40 @@
       "message": "1. Red bots.\n2. May want to coordinate with https://pdfium-review.googlesource.com/c/155510 to avoid conflict.",
       "revId": "9291d823b2aa722ccbc92aff491bf097ed6f31c8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e38fa16_3213f7d6",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T00:49:41Z",
+      "side": 1,
+      "message": "Separate C/C++ headers.",
+      "revId": "9291d823b2aa722ccbc92aff491bf097ed6f31c8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38cea4f_79dba81b",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-28T00:49:41Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Nonmember,_Static_Member,_and_Global_Functions\n\n\"Do not create classes only to group static members; this is no different than just giving the names a common prefix, and such grouping is usually unnecessary anyway.\"",
+      "revId": "9291d823b2aa722ccbc92aff491bf097ed6f31c8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
