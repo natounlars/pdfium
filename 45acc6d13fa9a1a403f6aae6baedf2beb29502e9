@@ -124,6 +124,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3d5f35_5d44a1f3",
+        "filename": "core/fxcodec/jpeg/jpegmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-08-28T18:27:43Z",
+      "side": 1,
+      "message": "Rust-jpeg decoder work is still in-flux, due to some issues in that decoder itself, so I wouldn\u0027t block this on its behalf.",
+      "parentUuid": "6e5891b7_8210d525",
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdccddfa_f992059c",
