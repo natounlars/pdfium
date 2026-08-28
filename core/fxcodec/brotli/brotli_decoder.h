@@ -7,13 +7,15 @@
 
 #include <stdint.h>
 
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fxcodec/data_and_bytes_consumed.h"
 #include "core/fxcrt/span.h"
 
 class BrotliDecoder {
  public:
   static DataAndBytesConsumed Decode(pdfium::span<const uint8_t> src_span,
-                                     uint32_t estimated_decode_size);
+                                     uint32_t estimated_decode_size,
+                                     const CPDF_Dictionary* params);
   static void SetBrotliEnabled(bool enabled);
   static bool GetBrotliEnabled();
 };
