@@ -288,6 +288,30 @@
       },
       "revId": "276f3798864d03bb347122a908352da18fcca270",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9004cc3_214225ef",
+        "filename": "core/fxcodec/predictors/image_predictors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-29T12:46:05Z",
+      "side": 1,
+      "message": "Update, tried fixing this by using a middle target but the parser would rely on this, and this would rely on the parser (for dictionary), at the end of the day still causing the issue:\n\nIn fact moving it anywhere else would cause a loop because:\nparser relies on the middle-layer\nmiddle-layer relies on cpdf_dictionaries from the parser.\n\nSo we might have to have the function to get decode parms continue to sit in the parser layer. However since we cant import it pass in the individual values into this;\n\nThat is what flate did before this refactor. While this is more confusing it should prevent lower-levels from importing higher-level code.\n\nWorking on it.",
+      "parentUuid": "848c6bbd_c5485157",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 36
+      },
+      "revId": "276f3798864d03bb347122a908352da18fcca270",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
