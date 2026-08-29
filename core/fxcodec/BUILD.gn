@@ -45,6 +45,17 @@ if (pdf_enable_rust_png) {
   }
 }
 
+source_set("predictors") {
+  sources = [
+    "image_predictors.cpp",
+    "image_predictors.h",
+  ]
+  deps = [
+    "//core/fxcrt",
+    "//core/fxge",
+  ]
+}
+
 source_set("fxcodec") {
   sources = [
     "basic/basicmodule.cpp",
@@ -117,6 +128,7 @@ source_set("fxcodec") {
     "../../third_party:libopenjpeg2",
     "../../third_party:zlib",
     "../fxge",
+    "//core/fxcodec:predictors",
   ]
   defines = []
   if (pdf_enable_brotli) {
