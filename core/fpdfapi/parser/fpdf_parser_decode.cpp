@@ -468,13 +468,8 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
     }
 #if defined(PDF_ENABLE_BROTLI)
     else if (decoder == "BrotliDecode" && BrotliDecoder::GetBrotliEnabled()) {
-      if (bImageAcc && i == nSize - 1) {
-        result.image_encoding = "BrotliDecode";
-        result.image_params = std::move(pParam);
-        return result;
-      }
       DataAndBytesConsumed decode_result =
-          BrotliDecoder::Decode(last_span, estimated_size);
+          BrotliDecoder::Decode(last_span, estimated_size, pParam);
       new_buf = std::move(decode_result.data);
       bytes_consumed = decode_result.bytes_consumed;
     }
