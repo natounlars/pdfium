@@ -5,8 +5,10 @@
 #include "core/fxcodec/brotli/brotli_decoder.h"
 
 #include <memory>
+#include <optional>
 #include <utility>
 
+#include "core/fxcodec/image_predictors.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
@@ -26,7 +28,8 @@ struct BrotliDecoderStateDeleter {
 }  // namespace
 
 DataAndBytesConsumed BrotliDecoder::Decode(pdfium::span<const uint8_t> src_span,
-                                           uint32_t estimated_decode_size) {
+                                           uint32_t estimated_decode_size,
+                                           const CPDF_Dictionary* params) {
   CHECK(g_brotli_enabled);
   if (src_span.empty()) {
     return {DataVector<uint8_t>(), 0u};
@@ -62,8 +65,39 @@ DataAndBytesConsumed BrotliDecoder::Decode(pdfium::span<const uint8_t> src_span,
     }
     if (result == BROTLI_DECODER_RESULT_SUCCESS) {
       decoded_buffer.resize(total_out);
-      return {std::move(decoded_buffer),
-              static_cast<uint32_t>(src_span.subspan(available_in).size())};
+      std::optional<DecodeParams> decode_params_var =
+          GetAndCheckDecodeParams(params);
+      if (!decode_params_var.has_value()) {
+        return {DataVector<uint8_t>(), 0u};
+      }
+      DecodeParams decode_params = decode_params_var.value();
+      PredictorType predictor = GetPredictor(decode_params.predictor);
+      switch (predictor) {
+        case PredictorType::kNone: {
+          return {std::move(decoded_buffer),
+                  static_cast<uint32_t>(src_span.subspan(available_in).size())};
+        }
+        case PredictorType::kPng: {
+          std::optional<DataVector<uint8_t>> data = PngPredictor(
+              decode_params.colors, decode_params.bits_per_component,
+              decode_params.columns, std::move(decoded_buffer));
+          if (data.has_value()) {
+            return {
+                std::move(data.value()),
+                static_cast<uint32_t>(src_span.subspan(available_in).size())};
+          }
+          return {DataVector<uint8_t>(), 0u};
+        }
+        case PredictorType::kTiff: {
+          bool success = TiffPredictor(
+              decode_params.colors, decode_params.bits_per_component,
+              decode_params.columns, pdfium::span(decoded_buffer));
+          return {std::move(decoded_buffer),
+                  (success ? static_cast<uint32_t>(
+                                 src_span.subspan(available_in).size())
+                           : 0)};
+        }
+      }
     }
     return {DataVector<uint8_t>(), 0u};
   }
