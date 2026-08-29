@@ -327,6 +327,8 @@ annotation_circle_hidden.pdf mac_x86 * * skia
 annotation_ellipse_hidden.pdf mac_x86 * * skia
 annotation_highlight.pdf mac_x86 * * skia
 annotation_highlight_empty_content.pdf mac_x86 * * skia
+# Skia
+
 annotation_highlight_hidden.pdf mac_x86 * * skia
 annotation_highlight_no_author_no_content.pdf mac_x86 * * skia
 annotation_highlight_no_content.pdf mac_x86 * * skia

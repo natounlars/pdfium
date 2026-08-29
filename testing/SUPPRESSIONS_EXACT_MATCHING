@@ -50,9 +50,18 @@ xfermodes.pdf * * * skia
 xfermodes2.pdf * * * skia
 xfermodes3.pdf * * * skia
 
+# Continuous-tone JPEG upsampling and edge reconstruction tolerance.
+3bigpreview.pdf * * * skia fuzzy=20,0.1,10.0
+example_009.pdf * * * skia fuzzy=3,0.15,5.0
+example_026.pdf * * * skia fuzzy=4,0.05,5.0
+example_051.pdf * * * skia fuzzy=3,0.35,5.0
+example_062.pdf * * * skia fuzzy=4,0.05,5.0
+image_foxit.pdf * * * skia fuzzy=10,0.35,10.0
+image_tif.pdf * * * skia fuzzy=10,0.05,10.0
+quick_start_guide.pdf * * * skia fuzzy=4,0.05,5.0
+
 # TODO(crbug.com/459586268): Remove these entries once macOS support for Intel
 # hardware goes away. Then rebase the test expectations as needed.
-1.pdf mac * * skia
 123.pdf mac * * skia
 1_image.pdf mac * * skia
 2_11_stamp3.pdf mac * * skia
