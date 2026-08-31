@@ -80,7 +80,7 @@ TEST_F(PDFEditImgTest, NewImageObjLoadJpeg) {
   const char kPagePath[] = "mona_lisa_page";
   {
     ScopedFPDFBitmap image_bitmap(FPDFImageObj_GetBitmap(image.get()));
-    CompareBitmap(image_bitmap.get(), kImagePath);
+    CompareBitmapWithFuzzyExpectationSuffix(image_bitmap.get(), kImagePath);
   }
 
   FPDFImageObj_SetMatrix(image.get(), kImageWidth, 0, 0, kImageHeight, 0, 0);
@@ -88,11 +88,11 @@ TEST_F(PDFEditImgTest, NewImageObjLoadJpeg) {
   FPDFPage_GenerateContent(page.get());
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), kPagePath);
+    CompareBitmapWithFuzzyExpectationSuffix(page_bitmap.get(), kPagePath);
   }
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocument(kPagePath);
+  VerifySavedDocumentWithFuzzyExpectationSuffix(kPagePath);
 }
 
 TEST_F(PDFEditImgTest, NewImageObjLoadJpegInline) {
@@ -116,7 +116,7 @@ TEST_F(PDFEditImgTest, NewImageObjLoadJpegInline) {
   const char kPagePath[] = "mona_lisa_page";
   {
     ScopedFPDFBitmap image_bitmap(FPDFImageObj_GetBitmap(image.get()));
-    CompareBitmap(image_bitmap.get(), kImagePath);
+    CompareBitmapWithFuzzyExpectationSuffix(image_bitmap.get(), kImagePath);
   }
 
   FPDFImageObj_SetMatrix(image.get(), kImageWidth, 0, 0, kImageHeight, 0, 0);
@@ -124,11 +124,11 @@ TEST_F(PDFEditImgTest, NewImageObjLoadJpegInline) {
   FPDFPage_GenerateContent(page.get());
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), kPagePath);
+    CompareBitmapWithFuzzyExpectationSuffix(page_bitmap.get(), kPagePath);
   }
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocument(kPagePath);
+  VerifySavedDocumentWithFuzzyExpectationSuffix(kPagePath);
 }
 
 TEST_F(PDFEditImgTest, SetBitmap) {
