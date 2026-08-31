@@ -60,6 +60,10 @@ fxcodec::DataAndBytesConsumed A85Decode(pdfium::span<const uint8_t> src_span);
 
 fxcodec::DataAndBytesConsumed HexDecode(pdfium::span<const uint8_t> src_span);
 
+fxcodec::DataAndBytesConsumed BrotliDecode(pdfium::span<const uint8_t> src_span,
+                                           uint32_t estimated_size,
+                                           const CPDF_Dictionary* params);
+
 fxcodec::DataAndBytesConsumed FlateOrLZWDecode(
     bool use_lzw,
     pdfium::span<const uint8_t> src_span,
