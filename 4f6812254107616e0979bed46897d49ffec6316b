@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb8c52e_d17f2ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-31T23:59:10Z",
+      "side": 1,
+      "message": "Red try bots: Please make sure local build also passes `gn check`.",
+      "revId": "4f6812254107616e0979bed46897d49ffec6316b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
