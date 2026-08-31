@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fab9416_a1e166cb",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-31T16:47:20Z",
+      "side": 1,
+      "message": "This might as well be in fxcodec then.",
+      "revId": "f9b087376f42d1c3f89ea6ac11caf3e6cac0ae68",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
