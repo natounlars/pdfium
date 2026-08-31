@@ -76,6 +76,20 @@ using DecoderArray =
 std::optional<DecoderArray> GetDecoderArray(
     RetainPtr<const CPDF_Dictionary> dict);
 
+// Parameters come from ISO 32000-1:2008, table 8.
+struct DecodeParams {
+  int predictor = 0;
+  int colors = 1;
+  int bits_per_component = 8;
+  int columns = 1;
+  bool early_change = true;
+};
+
+// May return a struct for the DecodeParams. Returns default values if params
+// is a nullptr and returns std::nullopt if the DecodeParams are invalid.
+std::optional<DecodeParams> GetAndCheckDecodeParams(
+    const CPDF_Dictionary* params);
+
 struct PDFDataDecodeResult {
   PDFDataDecodeResult();
   PDFDataDecodeResult(DataVector<uint8_t> data,
