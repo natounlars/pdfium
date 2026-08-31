@@ -16,6 +16,24 @@
       "message": "The Time Machine strikes back\n```suggestion\n// Values come from ISO 32000-1:2008, table 10.\n```",
       "revId": "c3472edfa8a88694f7afc46dce263c94da442268",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56faac9_fdc7612a",
+        "filename": "core/fxcodec/image_predictors.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-08-31T09:03:18Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7ac360f5_e7abdd11",
+      "revId": "c3472edfa8a88694f7afc46dce263c94da442268",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
