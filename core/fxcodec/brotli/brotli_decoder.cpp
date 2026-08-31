@@ -5,8 +5,10 @@
 #include "core/fxcodec/brotli/brotli_decoder.h"
 
 #include <memory>
+#include <optional>
 #include <utility>
 
+#include "core/fxcodec/image_predictors.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
@@ -26,6 +28,10 @@ struct BrotliDecoderStateDeleter {
 }  // namespace
 
 DataAndBytesConsumed BrotliDecoder::Decode(pdfium::span<const uint8_t> src_span,
+                                           int predictor_value,
+                                           int colors,
+                                           int bits_per_component,
+                                           int columns,
                                            uint32_t estimated_decode_size) {
   CHECK(g_brotli_enabled);
   if (src_span.empty()) {
@@ -62,8 +68,27 @@ DataAndBytesConsumed BrotliDecoder::Decode(pdfium::span<const uint8_t> src_span,
     }
     if (result == BROTLI_DECODER_RESULT_SUCCESS) {
       decoded_buffer.resize(total_out);
-      return {std::move(decoded_buffer),
-              static_cast<uint32_t>(src_span.subspan(available_in).size())};
+      PredictorType predictor = GetPredictor(predictor_value);
+      uint32_t bytes_consumed =
+          static_cast<uint32_t>(src_span.subspan(available_in).size());
+      switch (predictor) {
+        case PredictorType::kNone: {
+          return {std::move(decoded_buffer), bytes_consumed};
+        }
+        case PredictorType::kPng: {
+          std::optional<DataVector<uint8_t>> data =
+              PngPredictor(colors, bits_per_component, columns, decoded_buffer);
+          if (data.has_value()) {
+            return {std::move(data.value()), bytes_consumed};
+          }
+          return {DataVector<uint8_t>(), 0u};
+        }
+        case PredictorType::kTiff: {
+          bool success = TiffPredictor(colors, bits_per_component, columns,
+                                       decoded_buffer);
+          return {std::move(decoded_buffer), (success ? bytes_consumed : 0)};
+        }
+      }
     }
     return {DataVector<uint8_t>(), 0u};
   }
