@@ -13,7 +13,11 @@
 class BrotliDecoder {
  public:
   static DataAndBytesConsumed Decode(pdfium::span<const uint8_t> src_span,
-                                     uint32_t estimated_decode_size);
+                                     uint32_t estimated_decode_size,
+                                     int predictor_value,
+                                     int colors,
+                                     int bits_per_component,
+                                     int columns);
   static void SetBrotliEnabled(bool enabled);
   static bool GetBrotliEnabled();
 };
