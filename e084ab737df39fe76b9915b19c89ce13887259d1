@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5443a1_8a9e3235",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-31T21:27:43Z",
+      "side": 1,
+      "message": "For next time: Add `// TODO(crbug.com/554790604): ...` to it more obvious that this is wrong.",
+      "revId": "e084ab737df39fe76b9915b19c89ce13887259d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
