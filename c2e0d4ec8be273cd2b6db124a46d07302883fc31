@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba87547_e864cbb1",
+        "filename": "core/fxcodec/image_predictors.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-08-31T21:52:21Z",
+      "side": 1,
+      "message": "The impl can go in the .cpp file?",
+      "revId": "c2e0d4ec8be273cd2b6db124a46d07302883fc31",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
