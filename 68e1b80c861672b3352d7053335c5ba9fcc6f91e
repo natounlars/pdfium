@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb2244f_7cc30d74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T01:12:39Z",
+      "side": 1,
+      "message": "Bug?",
+      "revId": "68e1b80c861672b3352d7053335c5ba9fcc6f91e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cba65c_f5600ede",
+        "filename": "testing/embedder_test_environment.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T01:12:39Z",
+      "side": 1,
+      "message": "Not sure if we want to keep this or delete.",
+      "revId": "68e1b80c861672b3352d7053335c5ba9fcc6f91e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e433608d_814bb4fa",
+        "filename": "testing/pdf_test_environment.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T01:12:39Z",
+      "side": 1,
+      "message": "Upgrade this and line 27 to CHECK().",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "68e1b80c861672b3352d7053335c5ba9fcc6f91e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ba3232_056bd8ce",
+        "filename": "testing/pdf_test_environment.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T01:12:39Z",
+      "side": 1,
+      "message": "Is the recipe going to change to run pdfium_unittests twice with FT and Fontations? Up until now, fro AGG/Skia, pdfium_unittests just runs with the default.",
+      "revId": "68e1b80c861672b3352d7053335c5ba9fcc6f91e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ccd1bf3_b588de4e",
+        "filename": "testing/unit_test_main.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T01:12:39Z",
+      "side": 1,
+      "message": "Or take a pointer on line 59 before calling AddGlobalTestEnvironment(). Then no need for GetInstance().",
+      "revId": "68e1b80c861672b3352d7053335c5ba9fcc6f91e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
