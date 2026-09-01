@@ -33,6 +33,23 @@
       "message": "Same here.",
       "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a128152d_60765fab",
+        "filename": "testing/resources/embedder_tests/brotli_decode_parms_agg.png",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T21:33:51Z",
+      "side": 1,
+      "message": "An alternative is to check in the PNGs from https://pdfium-review.googlesource.com/c/155993 instead and add an entry in the SUPPRESSIONS file.",
+      "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
