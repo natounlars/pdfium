@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775178de_c706acca",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-01T20:04:02Z",
+      "side": 1,
+      "message": "follow-up: there\u0027s possibly an opportunity here for `src_span.take_first_elem()` convenience method.",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "cbf99dbf5eb03365488ad346232bcf8e0c1420da",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
