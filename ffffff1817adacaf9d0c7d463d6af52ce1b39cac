@@ -34,6 +34,24 @@
       "parentUuid": "170f1246_02a0b836",
       "revId": "ffffff1817adacaf9d0c7d463d6af52ce1b39cac",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d1999f_54a3f6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-01T01:51:29Z",
+      "side": 1,
+      "message": "*Edit there would be one conflict  here:\n\n```\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c ours\n            remaining_src_span[i] + PaethPredictor(left, up, upper_left);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n            src_span[i] +\n            PathPredictor(dest_span[i - bpp], last_span[i], last_span[i - bpp]);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e theirs\n```\n\nWhich should be resolvable by using the new code and just changing\n\nPathPredictor to PathePredictor. Will ask the CL owner for thoughts on this.",
+      "parentUuid": "aa705cf2_8373cb4a",
+      "revId": "ffffff1817adacaf9d0c7d463d6af52ce1b39cac",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
