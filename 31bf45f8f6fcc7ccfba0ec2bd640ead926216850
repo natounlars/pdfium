@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70da09e1_a8b5579f",
+        "filename": "testing/resources/brotli_decodeparms.in",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T19:48:29Z",
+      "side": 1,
+      "message": "No need for a newline here.",
+      "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e46b454_1e1e6e07",
+        "filename": "testing/resources/brotli_decodeparms.in",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T19:48:29Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
