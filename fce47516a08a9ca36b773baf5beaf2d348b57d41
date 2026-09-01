@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fb20a8_bbdcb37f",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T01:29:34Z",
+      "side": 1,
+      "message": "Same as line 384.",
+      "revId": "fce47516a08a9ca36b773baf5beaf2d348b57d41",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2426a06_cf8711fc",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T01:29:34Z",
+      "side": 1,
+      "message": "Reference table 8 in the spec.",
+      "revId": "fce47516a08a9ca36b773baf5beaf2d348b57d41",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
