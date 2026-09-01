@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3110167d_e525676c",
+        "filename": "testing/SUPPRESSIONS_EXACT_MATCHING",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T00:57:24Z",
+      "side": 1,
+      "message": "Also testing/SUPPRESSIONS and testing/SUPPRESSIONS_IMAGE_DIFF?",
+      "revId": "9b5742ea50286b1603cd28450a5e7c95e0c094e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be93a3d9_bfdbaed8",
+        "filename": "testing/SUPPRESSIONS_EXACT_MATCHING",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T00:57:24Z",
+      "side": 1,
+      "message": "Unclear if columns 5 should be `fuzzy\u003d...` or `--fuzzy\u003d...`.",
+      "range": {
+        "startLine": 15,
+        "startChar": 69,
+        "endLine": 15,
+        "endChar": 77
+      },
+      "revId": "9b5742ea50286b1603cd28450a5e7c95e0c094e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
