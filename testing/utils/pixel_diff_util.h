@@ -25,11 +25,36 @@ uint32_t PixelSquaredError(uint32_t baseline_pixel, uint32_t actual_pixel);
 
 // Computes the maximum local Mean Squared Error across all overlapping
 // (`window_size` x `window_size`) windows between two images of dimensions
-// (`w`, `h`). Pixels are in 32-bit ARGB or BGRA format.
+// (`w`, `h`) with respective row strides in pixels (`baseline_stride_pixels`,
+// `actual_stride_pixels`). Pixels are in 32-bit ARGB or BGRA format.
+double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
+                             size_t baseline_stride_pixels,
+                             pdfium::span<const uint32_t> actual,
+                             size_t actual_stride_pixels,
+                             int w,
+                             int h,
+                             int window_size);
+
+// Convenience overload for tightly packed images where stride == w.
 double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
                              pdfium::span<const uint32_t> actual,
                              int w,
                              int h,
                              int window_size);
+
+// Returns the number of differing pixels between `baseline` and `actual` within
+// the overlap region of dimensions (`w`, `h`), taking into account maximum
+// per-channel delta, global mean squared error, and optional windowed mean
+// squared error. Pixels are in 32-bit ARGB or BGRA format.
+int CalculatePixelsDifferent(pdfium::span<const uint32_t> baseline,
+                             size_t baseline_stride_pixels,
+                             pdfium::span<const uint32_t> actual,
+                             size_t actual_stride_pixels,
+                             int w,
+                             int h,
+                             uint8_t max_pixel_per_channel_delta,
+                             double max_mean_squared_error,
+                             int window_size = 0,
+                             double max_window_mean_squared_error = 0.0);
 
 #endif  // TESTING_UTILS_PIXEL_DIFF_UTIL_H_
