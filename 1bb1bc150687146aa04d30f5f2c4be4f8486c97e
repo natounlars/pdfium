@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf87cc3_fec77575",
+        "filename": "testing/tools/suppressor.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T20:02:32Z",
+      "side": 1,
+      "message": "This parsing looks very liberal in what it accepts. Should it be more strict? Or did I misunderstand?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "1bb1bc150687146aa04d30f5f2c4be4f8486c97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
