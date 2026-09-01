@@ -20,6 +20,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_io.h"
+#include "core/fxcrt/span_util.h"
 #include "testing/png_codec/png_codec.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
@@ -70,6 +71,10 @@ class Image {
       return 0;
     }
     return *reinterpret_cast<const uint32_t*>(&(data_[pixel_address(x, y)]));
+  }
+
+  pdfium::span<const uint32_t> pixel_span() const {
+    return fxcrt::reinterpret_span<const uint32_t>(pdfium::span(data_));
   }
 
   void set_pixel_at(int x, int y, uint32_t color) {
@@ -187,15 +192,8 @@ int PixelsDifferent(const Image& baseline,
 
   if (w > 0 && h > 0 && window_size > 0 &&
       max_window_mean_squared_error > 0.0) {
-    std::vector<uint32_t> baseline_overlap(w * h);
-    std::vector<uint32_t> actual_overlap(w * h);
-    for (int y = 0; y < h; ++y) {
-      for (int x = 0; x < w; ++x) {
-        baseline_overlap[y * w + x] = baseline.pixel_at(x, y);
-        actual_overlap[y * w + x] = actual.pixel_at(x, y);
-      }
-    }
-    double win_mse = CalculateMaxWindowMSE(baseline_overlap, actual_overlap, w,
+    double win_mse = CalculateMaxWindowMSE(baseline.pixel_span(), baseline.w(),
+                                           actual.pixel_span(), actual.w(), w,
                                            h, window_size);
     if (win_mse > max_window_mean_squared_error) {
       ++pixels_different;

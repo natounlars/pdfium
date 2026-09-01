@@ -96,6 +96,31 @@ TEST(PixelDiffUtilTest, CalculateMaxWindowMSEChromaEdge) {
   EXPECT_DOUBLE_EQ(12.5, CalculateMaxWindowMSE(baseline, actual, 8, 8, 8));
 }
 
+TEST(PixelDiffUtilTest, CalculateMaxWindowMSEWithStrides) {
+  // 8x8 image within a buffer with stride = 12.
+  constexpr int kWidth = 8;
+  constexpr int kHeight = 8;
+  constexpr size_t kStride = 12;
+  std::vector<uint32_t> baseline(kStride * kHeight, 0x00000000);
+  std::vector<uint32_t> actual = baseline;
+  // Uniform delta of 1 on red channel inside the 8x8 region.
+  for (int y = 0; y < kHeight; ++y) {
+    for (int x = 0; x < kWidth; ++x) {
+      actual[y * kStride + x] = 0x00000001;
+    }
+  }
+  // Padding pixels outside 8x8 should not affect calculation.
+  for (int y = 0; y < kHeight; ++y) {
+    for (size_t x = kWidth; x < kStride; ++x) {
+      actual[y * kStride + x] = 0x00ffffff;
+    }
+  }
+  EXPECT_NEAR(1.0 / 3.0,
+              CalculateMaxWindowMSE(baseline, kStride, actual, kStride, kWidth,
+                                    kHeight, 4),
+              1e-6);
+}
+
 TEST(PixelDiffUtilTest, CalculateMaxWindowMSEInvalidInputs) {
   std::vector<uint32_t> img(16, 0);
   EXPECT_DOUBLE_EQ(0.0, CalculateMaxWindowMSE(img, img, 0, 0, 8));

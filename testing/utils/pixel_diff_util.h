@@ -25,7 +25,17 @@ uint32_t PixelSquaredError(uint32_t baseline_pixel, uint32_t actual_pixel);
 
 // Computes the maximum local Mean Squared Error across all overlapping
 // (`window_size` x `window_size`) windows between two images of dimensions
-// (`w`, `h`). Pixels are in 32-bit ARGB or BGRA format.
+// (`w`, `h`) with respective row strides in pixels (`baseline_stride_pixels`,
+// `actual_stride_pixels`). Pixels are in 32-bit ARGB or BGRA format.
+double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
+                             size_t baseline_stride_pixels,
+                             pdfium::span<const uint32_t> actual,
+                             size_t actual_stride_pixels,
+                             int w,
+                             int h,
+                             int window_size);
+
+// Convenience overload for tightly packed images where stride == w.
 double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
                              pdfium::span<const uint32_t> actual,
                              int w,

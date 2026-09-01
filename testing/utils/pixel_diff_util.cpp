@@ -54,7 +54,9 @@ uint32_t PixelSquaredError(uint32_t baseline_pixel, uint32_t actual_pixel) {
 }
 
 double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
+                             size_t baseline_stride_pixels,
                              pdfium::span<const uint32_t> actual,
+                             size_t actual_stride_pixels,
                              int w,
                              int h,
                              int window_size) {
@@ -63,8 +65,15 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
   }
 
   constexpr double kChannelCount = 3.0;
-  const size_t total_pixels = static_cast<size_t>(w) * h;
-  if (baseline.size() < total_pixels || actual.size() < total_pixels) {
+  if (baseline_stride_pixels < static_cast<size_t>(w) ||
+      actual_stride_pixels < static_cast<size_t>(w)) {
+    return 0.0;
+  }
+  const size_t baseline_min_size =
+      (static_cast<size_t>(h) - 1) * baseline_stride_pixels + w;
+  const size_t actual_min_size =
+      (static_cast<size_t>(h) - 1) * actual_stride_pixels + w;
+  if (baseline.size() < baseline_min_size || actual.size() < actual_min_size) {
     return 0.0;
   }
 
@@ -72,10 +81,15 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
   // MSE.
   if (w < window_size || h < window_size) {
     uint64_t total_sq_err = 0;
-    for (size_t i = 0; i < total_pixels; ++i) {
-      total_sq_err += PixelSquaredError(baseline[i], actual[i]);
+    for (int y = 0; y < h; ++y) {
+      for (int x = 0; x < w; ++x) {
+        total_sq_err +=
+            PixelSquaredError(baseline[y * baseline_stride_pixels + x],
+                              actual[y * actual_stride_pixels + x]);
+      }
     }
-    return static_cast<double>(total_sq_err) / (kChannelCount * total_pixels);
+    return static_cast<double>(total_sq_err) /
+           (kChannelCount * static_cast<size_t>(w) * h);
   }
 
   // Compute 2D Summed-Area Table (Integral Image) of squared errors.
@@ -84,9 +98,9 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
 
   for (int y = 0; y < h; ++y) {
     for (int x = 0; x < w; ++x) {
-      const size_t pixel_idx = static_cast<size_t>(y) * w + x;
       const uint64_t sq =
-          PixelSquaredError(baseline[pixel_idx], actual[pixel_idx]);
+          PixelSquaredError(baseline[y * baseline_stride_pixels + x],
+                            actual[y * actual_stride_pixels + x]);
       sat[(y + 1) * sat_stride + (x + 1)] = sq + sat[y * sat_stride + (x + 1)] +
                                             sat[(y + 1) * sat_stride + x] -
                                             sat[y * sat_stride + x];
@@ -115,4 +129,13 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
   }
 
   return max_win_mse;
+}
+
+double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
+                             pdfium::span<const uint32_t> actual,
+                             int w,
+                             int h,
+                             int window_size) {
+  return CalculateMaxWindowMSE(baseline, static_cast<size_t>(w), actual,
+                               static_cast<size_t>(w), w, h, window_size);
 }
