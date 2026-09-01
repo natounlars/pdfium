@@ -160,6 +160,7 @@ example_031.pdf mac * * agg
 example_032.pdf mac * * agg
 example_033.pdf mac * * agg
 example_034.pdf mac * * agg
+example_034.pdf * * * skia
 example_035.pdf mac * * agg
 example_036.pdf mac * * agg
 example_037.pdf mac * * agg
@@ -784,6 +785,7 @@ dynamic_password_field_background_fill.pdf * * * gdi
 dynamic_table_color_and_width.pdf * * * gdi
 password.in * * * gdi
 resolve_nodes_0.pdf * * * gdi
+resolve_nodes_0.pdf mac * * skia
 scrollable_widgets1.in * * * gdi
 scrollable_widgets2.in * * * gdi
 static_list_box_caption.pdf * * * gdi
