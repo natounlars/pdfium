@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab322240_3789aa0a",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-01T01:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66fb20a8_bbdcb37f",
+      "revId": "fce47516a08a9ca36b773baf5beaf2d348b57d41",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2426a06_cf8711fc",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-01T01:29:34Z",
       "side": 1,
       "message": "Reference table 8 in the spec.",
+      "revId": "fce47516a08a9ca36b773baf5beaf2d348b57d41",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9fa8c2_be2f36fc",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-01T01:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2426a06_cf8711fc",
       "revId": "fce47516a08a9ca36b773baf5beaf2d348b57d41",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
