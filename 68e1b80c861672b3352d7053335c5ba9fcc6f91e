@@ -171,6 +171,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee768631_225c76c9",
+        "filename": "testing/pdf_test_environment.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-01T21:31:59Z",
+      "side": 1,
+      "message": "I think I misunderstood.  Corpus and pixel tests will get another pass for each rust-configured bot to run Corpus-test (fontations) like corpus-test (no javascript) currently.  Unit tests don\u0027t test very much of this IIRC.",
+      "parentUuid": "33f45b14_ceb50b54",
+      "revId": "68e1b80c861672b3352d7053335c5ba9fcc6f91e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ccd1bf3_b588de4e",
