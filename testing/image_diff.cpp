@@ -20,6 +20,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_io.h"
+#include "core/fxcrt/span_util.h"
 #include "testing/png_codec/png_codec.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
@@ -70,6 +71,10 @@ class Image {
       return 0;
     }
     return *reinterpret_cast<const uint32_t*>(&(data_[pixel_address(x, y)]));
+  }
+
+  pdfium::span<const uint32_t> pixel_span() const {
+    return fxcrt::reinterpret_span<const uint32_t>(pdfium::span(data_));
   }
 
   void set_pixel_at(int x, int y, uint32_t color) {
@@ -152,56 +157,12 @@ void CountImageSizeMismatchAsPixelDifference(const Image& baseline,
 
 int PixelsDifferent(const Image& baseline,
                     const Image& actual,
-                    uint8_t max_pixel_per_channel_delta,
-                    double max_mean_squared_error,
-                    int window_size,
-                    double max_window_mean_squared_error) {
+                    const DiffOptions& options) {
   int w = std::min(baseline.w(), actual.w());
   int h = std::min(baseline.h(), actual.h());
-
-  // Compute pixels different in the overlap.
-  int pixels_different = 0;
-  uint64_t total_squared_error = 0;
-  for (int y = 0; y < h; ++y) {
-    for (int x = 0; x < w; ++x) {
-      const uint32_t baseline_pixel = baseline.pixel_at(x, y);
-      const uint32_t actual_pixel = actual.pixel_at(x, y);
-      if (baseline_pixel == actual_pixel) {
-        continue;
-      }
-
-      if (MaxPixelPerChannelDelta(baseline_pixel, actual_pixel) >
-          max_pixel_per_channel_delta) {
-        ++pixels_different;
-      }
-      total_squared_error += PixelSquaredError(baseline_pixel, actual_pixel);
-    }
-  }
-
-  if (w > 0 && h > 0 && max_mean_squared_error > 0.0) {
-    double mse = static_cast<double>(total_squared_error) / (3.0 * w * h);
-    if (mse > max_mean_squared_error) {
-      ++pixels_different;
-    }
-  }
-
-  if (w > 0 && h > 0 && window_size > 0 &&
-      max_window_mean_squared_error > 0.0) {
-    std::vector<uint32_t> baseline_overlap(w * h);
-    std::vector<uint32_t> actual_overlap(w * h);
-    for (int y = 0; y < h; ++y) {
-      for (int x = 0; x < w; ++x) {
-        baseline_overlap[y * w + x] = baseline.pixel_at(x, y);
-        actual_overlap[y * w + x] = actual.pixel_at(x, y);
-      }
-    }
-    double win_mse = CalculateMaxWindowMSE(baseline_overlap, actual_overlap, w,
-                                           h, window_size);
-    if (win_mse > max_window_mean_squared_error) {
-      ++pixels_different;
-    }
-  }
-
+  int pixels_different =
+      CalculatePixelsDifferent(baseline.pixel_span(), baseline.w(),
+                               actual.pixel_span(), actual.w(), w, h, options);
   CountImageSizeMismatchAsPixelDifference(baseline, actual, &pixels_different);
   return pixels_different;
 }
@@ -269,10 +230,7 @@ int CompareImages(const std::string& binary_name,
                   const std::string& file2,
                   bool compare_histograms,
                   bool reverse_byte_order,
-                  uint8_t max_pixel_per_channel_delta,
-                  double max_mean_squared_error,
-                  int window_size,
-                  double max_window_mean_squared_error) {
+                  const DiffOptions& options) {
   Image actual_image;
   Image baseline_image;
 
@@ -302,9 +260,7 @@ int CompareImages(const std::string& binary_name,
   }
 
   const char* const diff_name = compare_histograms ? "exact diff" : "diff";
-  int pixels_different = PixelsDifferent(
-      actual_image, baseline_image, max_pixel_per_channel_delta,
-      max_mean_squared_error, window_size, max_window_mean_squared_error);
+  int pixels_different = PixelsDifferent(actual_image, baseline_image, options);
   float percent = CalculateDifferencePercentage(actual_image, pixels_different);
   const char* const passed = percent > 0.0 ? "failed" : "passed";
   UNSAFE_TODO(printf("%s: %01.2f%% %s (%d pixels differ)\n", diff_name, percent,
@@ -439,10 +395,7 @@ int main(int argc, const char* argv[]) {
   bool produce_diff_image = false;
   bool produce_image_subtraction = false;
   bool reverse_byte_order = false;
-  uint8_t max_pixel_per_channel_delta = 0;
-  double max_mean_squared_error = 0.0;
-  int window_size = 0;
-  double max_window_mean_squared_error = 0.0;
+  DiffOptions options = kExactDiffOptions;
   std::string filename1;
   std::string filename2;
   std::string diff_filename;
@@ -467,18 +420,13 @@ int main(int argc, const char* argv[]) {
     } else if (UNSAFE_TODO(strcmp(arg, "--reverse-byte-order")) == 0) {
       reverse_byte_order = true;
     } else if (UNSAFE_TODO(strcmp(arg, "--fuzzy")) == 0) {
-      max_pixel_per_channel_delta = kMaxFuzzyPixelDelta;
-      max_mean_squared_error = kMaxFuzzyMeanSquaredError;
-      window_size = kMaxFuzzyWindowSize;
-      max_window_mean_squared_error = kMaxFuzzyWindowMeanSquaredError;
+      options = kFuzzyDiffOptions;
     } else if (UNSAFE_TODO(strstr(arg, "--fuzzy=")) == arg) {
-      max_pixel_per_channel_delta = kMaxFuzzyPixelDelta;
-      max_mean_squared_error = kMaxFuzzyMeanSquaredError;
-      window_size = kMaxFuzzyWindowSize;
-      max_window_mean_squared_error = kMaxFuzzyWindowMeanSquaredError;
+      options = kFuzzyDiffOptions;
       UNSAFE_TODO(sscanf(arg, "--fuzzy=%hhu,%lf,%lf",
-                         &max_pixel_per_channel_delta, &max_mean_squared_error,
-                         &max_window_mean_squared_error));
+                         &options.max_pixel_per_channel_delta,
+                         &options.max_mean_squared_error,
+                         &options.max_window_mean_squared_error));
     }
   }
   if (i < argc) {
@@ -498,9 +446,7 @@ int main(int argc, const char* argv[]) {
     }
   } else if (!filename2.empty()) {
     return CompareImages(binary_name, filename1, filename2, histograms,
-                         reverse_byte_order, max_pixel_per_channel_delta,
-                         max_mean_squared_error, window_size,
-                         max_window_mean_squared_error);
+                         reverse_byte_order, options);
   }
 
   PrintHelp(binary_name);
