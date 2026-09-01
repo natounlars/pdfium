@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81190a4f_0d3a3e79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-01T17:47:39Z",
+      "side": 1,
+      "message": "For posterity https://github.com/adobe-type-tools/font-tech-notes/blob/main/pdfs/5014.CIDFont_Spec.pdf the quote is on page 52 near the end of section 5.2",
+      "range": {
+        "startLine": 21,
+        "startChar": 57,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "74d47ee7f62cf0306b047bc82a51cca897cbfa8b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
