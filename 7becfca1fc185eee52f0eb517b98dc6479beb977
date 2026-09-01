@@ -69,6 +69,24 @@
       "parentUuid": "f538d98b_0ad152e3",
       "revId": "7becfca1fc185eee52f0eb517b98dc6479beb977",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d777289_23f7ee89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-01T07:55:28Z",
+      "side": 1,
+      "message": "Thanks for the heads-up, really no problem, already fixed, it was only a minor conflict.",
+      "parentUuid": "07dab1d5_36c5c4ec",
+      "revId": "7becfca1fc185eee52f0eb517b98dc6479beb977",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
