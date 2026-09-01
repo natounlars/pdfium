@@ -16,6 +16,23 @@
       "message": "I had left it on unresolved but not sure if that triggers a re-review so put it on Resolved now.",
       "revId": "7becfca1fc185eee52f0eb517b98dc6479beb977",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90e7556_0e3acfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-01T02:03:18Z",
+      "side": 1,
+      "message": "Hi @jerbob92@gmail.com\n\nI am working on a few CLs to clean up and update this particular section of code\n\n(https://pdfium-review.googlesource.com/c/pdfium/+/155990/22 and chain)\n\nSome of these are ready to submit at the moment; however if I submit the patch from my end it would cause a conflict on your end which, from my testing should boil down to something like this:\n\n```\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c ours\n            remaining_src_span[i] + PaethPredictor(left, up, upper_left);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n            src_span[i] +\n            PathPredictor(dest_span[i - bpp], last_span[i], last_span[i - bpp]);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e theirs\n```\n\nLet me know if you are fine with me landing these first given the conflicts that might happen on your CL, or if you\u0027d prefer landing your changes first to avoid the conflict on your end.\n\nSorry for the inconvenience.\n\nThanks!",
+      "revId": "7becfca1fc185eee52f0eb517b98dc6479beb977",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
