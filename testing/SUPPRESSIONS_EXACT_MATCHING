@@ -56,6 +56,16 @@ xfermodes.pdf * * * skia
 xfermodes2.pdf * * * skia
 xfermodes3.pdf * * * skia
 
+# Continuous-tone JPEG upsampling and edge reconstruction tolerance.
+3bigpreview.pdf * * * skia fuzzy=20,0.1,10.0
+example_009.pdf * * * skia fuzzy=3,0.15,5.0
+example_026.pdf * * * skia fuzzy=4,0.05,5.0
+example_051.pdf * * * skia fuzzy=3,0.35,5.0
+example_062.pdf * * * skia fuzzy=4,0.05,5.0
+image_foxit.pdf * * * skia fuzzy=10,0.35,10.0
+image_tif.pdf * * * skia fuzzy=10,0.05,10.0
+quick_start_guide.pdf * * * skia fuzzy=4,0.05,5.0
+
 # TODO(crbug.com/459586268): Remove these entries once macOS support for Intel
 # hardware goes away. Then rebase the test expectations as needed.
 1.pdf mac * * skia
@@ -66,7 +76,6 @@ xfermodes3.pdf * * * skia
 2_halftone.pdf mac * * skia
 3_image_imagemask.pdf mac * * skia
 3_interpolate_image.pdf mac * * skia
-3bigpreview.pdf mac * * skia
 4_3.pdf mac * * skia
 4_36.pdf mac * * skia
 FRC_11_8.2.4_View_edit.pdf mac * * skia
@@ -138,19 +147,14 @@ en_uicase_.pdf mac * * skia
 en_uicase_2_.pdf mac * * skia
 example_001.pdf mac * * skia
 example_006.pdf mac * * skia
-example_009.pdf mac * * skia
 example_010.pdf mac * * skia
 example_018.pdf mac * * skia
 example_025.pdf mac * * skia
-example_026.pdf mac * * skia
-example_034.pdf mac * * skia
 example_039.pdf mac * * skia
 example_040.pdf mac * * skia
-example_051.pdf mac * * skia
 example_057.pdf mac * * skia
 example_058.pdf mac * * skia
 example_060.pdf mac * * skia
-example_062.pdf mac * * skia
 example_063.pdf mac * * skia
 example_064.pdf mac * * skia
 form_button0.pdf mac * * skia
@@ -165,17 +169,14 @@ form_button8.pdf mac * * skia
 form_button9.pdf mac * * skia
 image_8bit_devicergb_dctdecode.pdf mac * * skia
 image_bmp.pdf mac * * skia
-image_foxit.pdf mac * * skia
 image_gif.pdf mac * * skia
 image_jpg.pdf mac * * skia
 image_png.pdf mac * * skia
-image_tif.pdf mac * * skia
 new_stamp3.pdf mac * * skia
 new_textmarkup2.pdf mac * * skia
 new_textmarkup8.pdf mac * * skia
 path_5_pattern.pdf mac * * skia
 path_9.pdf mac_x86 * * skia
-quick_start_guide.pdf mac * * skia
 shading_2_15.pdf mac * * skia
 shading_2_17.pdf mac * * skia
 shading_2_4.pdf mac * * skia
