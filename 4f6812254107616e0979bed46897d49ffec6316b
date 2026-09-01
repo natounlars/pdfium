@@ -16,6 +16,24 @@
       "message": "Red try bots: Please make sure local build also passes `gn check`.",
       "revId": "4f6812254107616e0979bed46897d49ffec6316b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7b284d_6e6c7bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-01T07:44:00Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "bcb8c52e_d17f2ed0",
+      "revId": "4f6812254107616e0979bed46897d49ffec6316b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
