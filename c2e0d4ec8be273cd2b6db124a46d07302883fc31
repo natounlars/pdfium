@@ -16,6 +16,24 @@
       "message": "The impl can go in the .cpp file?",
       "revId": "c2e0d4ec8be273cd2b6db124a46d07302883fc31",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee75c1c_06af6c24",
+        "filename": "core/fxcodec/image_predictors.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-01T01:31:09Z",
+      "side": 1,
+      "message": "Done and also cut out the inlining there. Comment is in the cpp only, lmk if you want me to move this to both header and cpp.",
+      "parentUuid": "9ba87547_e864cbb1",
+      "revId": "c2e0d4ec8be273cd2b6db124a46d07302883fc31",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
