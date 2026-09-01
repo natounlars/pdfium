@@ -266,6 +266,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "365c5e23_4eb129f4",
+        "filename": "testing/utils/pixel_diff_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-01T16:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21675b43_bb2860da",
+      "range": {
+        "startLine": 77,
+        "startChar": 48,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "44c7b8f54afebf586b64178ab33827effc0e3137",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491b173a_0bb6bfd2",

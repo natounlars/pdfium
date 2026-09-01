@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aef761a_ff933d96",
+        "filename": "testing/SUPPRESSIONS_EXACT_MATCHING",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-01T16:47:08Z",
+      "side": 1,
+      "message": "Not needed, tests short-circuited by those files never reach the image comparison stage. Will enforce that those don\u0027t have stray col 5.",
+      "parentUuid": "3110167d_e525676c",
+      "revId": "9b5742ea50286b1603cd28450a5e7c95e0c094e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be93a3d9_bfdbaed8",
@@ -41,6 +59,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a3637a_1ffb1397",
+        "filename": "testing/SUPPRESSIONS_EXACT_MATCHING",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-01T16:47:08Z",
+      "side": 1,
+      "message": "Made syntax more consistent",
+      "parentUuid": "be93a3d9_bfdbaed8",
+      "range": {
+        "startLine": 15,
+        "startChar": 69,
+        "endLine": 15,
+        "endChar": 77
+      },
+      "revId": "9b5742ea50286b1603cd28450a5e7c95e0c094e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5719b80_254d9783",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-09-01T01:02:02Z",
       "side": 1,
       "message": "Maybe there should be a TODO to rebase all the expectations once the rust decoders are the default / the only decoders.",
+      "revId": "9b5742ea50286b1603cd28450a5e7c95e0c094e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a935b7e_51b32d9f",
+        "filename": "testing/tools/suppressor.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-01T16:47:08Z",
+      "side": 1,
+      "message": "Actually, I was going to regenerate using libpng built with the FLOAT transforms to get as close as possbile to a reference image, rather than different appoximaionts.",
+      "parentUuid": "e5719b80_254d9783",
       "revId": "9b5742ea50286b1603cd28450a5e7c95e0c094e2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
