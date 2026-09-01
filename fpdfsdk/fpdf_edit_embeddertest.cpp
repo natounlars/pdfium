@@ -4839,7 +4839,11 @@ TEST_F(FPDFEditEmbedderTest, GetBitmap) {
     ASSERT_EQ(FPDF_PAGEOBJ_IMAGE, FPDFPageObj_GetType(obj));
     ScopedFPDFBitmap bitmap(FPDFImageObj_GetBitmap(obj));
     EXPECT_EQ(FPDFBitmap_BGR, FPDFBitmap_GetFormat(bitmap.get()));
+#if defined(PDF_ENABLE_RUST_JPEG)
+    CompareBitmapWithFuzzyExpectationSuffix(bitmap.get(), "embedded_images_37");
+#else
     CompareBitmap(bitmap.get(), "embedded_images_37");
+#endif
   }
 
   {
@@ -4847,7 +4851,12 @@ TEST_F(FPDFEditEmbedderTest, GetBitmap) {
     ASSERT_EQ(FPDF_PAGEOBJ_IMAGE, FPDFPageObj_GetType(obj));
     ScopedFPDFBitmap bitmap(FPDFImageObj_GetBitmap(obj));
     EXPECT_EQ(FPDFBitmap_BGR, FPDFBitmap_GetFormat(bitmap.get()));
+#if defined(PDF_ENABLE_RUST_JPEG)
+    CompareBitmapWithExpectationSuffix(bitmap.get(), "embedded_images_38", 3,
+                                       0.3);
+#else
     CompareBitmap(bitmap.get(), "embedded_images_38");
+#endif
   }
 }
 
