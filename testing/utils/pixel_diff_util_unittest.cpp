@@ -101,3 +101,12 @@ TEST(PixelDiffUtilTest, CalculateMaxWindowMSEInvalidInputs) {
   EXPECT_DOUBLE_EQ(0.0, CalculateMaxWindowMSE(img, img, 0, 0, 8));
   EXPECT_DOUBLE_EQ(0.0, CalculateMaxWindowMSE(img, img, 4, 4, 0));
 }
+
+TEST(PixelDiffUtilTest, DiffOptionsAggregateAndDefaults) {
+  EXPECT_EQ(0, kExactDiffOptions.max_pixel_per_channel_delta);
+  EXPECT_DOUBLE_EQ(0.0, kExactDiffOptions.max_mean_squared_error);
+
+  EXPECT_EQ(kMaxFuzzyPixelDelta, kFuzzyDiffOptions.max_pixel_per_channel_delta);
+  EXPECT_DOUBLE_EQ(kMaxFuzzyMeanSquaredError,
+                   kFuzzyDiffOptions.max_mean_squared_error);
+}
