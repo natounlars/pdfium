@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25e0b44c_41495a4d",
+        "filename": "testing/tools/suppressor.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-01T00:43:49Z",
+      "side": 1,
+      "message": "The suppression files document the columns. They should be updated.",
+      "parentUuid": "5ce58cf8_4da41034",
+      "revId": "44c7b8f54afebf586b64178ab33827effc0e3137",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1f369e5_e2bce6cf",
         "filename": "testing/utils/pixel_diff_util.cpp",
         "patchSetId": 8
