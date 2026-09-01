@@ -54,7 +54,9 @@ uint32_t PixelSquaredError(uint32_t baseline_pixel, uint32_t actual_pixel) {
 }
 
 double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
+                             size_t baseline_stride_pixels,
                              pdfium::span<const uint32_t> actual,
+                             size_t actual_stride_pixels,
                              int w,
                              int h,
                              int window_size) {
@@ -63,20 +65,20 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
   }
 
   constexpr double kChannelCount = 3.0;
-  const size_t total_pixels = static_cast<size_t>(w) * h;
-  if (baseline.size() < total_pixels || actual.size() < total_pixels) {
+  if (baseline_stride_pixels < static_cast<size_t>(w) ||
+      actual_stride_pixels < static_cast<size_t>(w)) {
+    return 0.0;
+  }
+  const size_t baseline_min_size =
+      (static_cast<size_t>(h) - 1) * baseline_stride_pixels + w;
+  const size_t actual_min_size =
+      (static_cast<size_t>(h) - 1) * actual_stride_pixels + w;
+  if (baseline.size() < baseline_min_size || actual.size() < actual_min_size) {
     return 0.0;
   }
 
-  // If image is smaller than window_size in either dimension, evaluate global
-  // MSE.
-  if (w < window_size || h < window_size) {
-    uint64_t total_sq_err = 0;
-    for (size_t i = 0; i < total_pixels; ++i) {
-      total_sq_err += PixelSquaredError(baseline[i], actual[i]);
-    }
-    return static_cast<double>(total_sq_err) / (kChannelCount * total_pixels);
-  }
+  const int win_w = std::min(window_size, w);
+  const int win_h = std::min(window_size, h);
 
   // Compute 2D Summed-Area Table (Integral Image) of squared errors.
   const size_t sat_stride = static_cast<size_t>(w) + 1;
@@ -84,26 +86,25 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
 
   for (int y = 0; y < h; ++y) {
     for (int x = 0; x < w; ++x) {
-      const size_t pixel_idx = static_cast<size_t>(y) * w + x;
       const uint64_t sq =
-          PixelSquaredError(baseline[pixel_idx], actual[pixel_idx]);
+          PixelSquaredError(baseline[y * baseline_stride_pixels + x],
+                            actual[y * actual_stride_pixels + x]);
       sat[(y + 1) * sat_stride + (x + 1)] = sq + sat[y * sat_stride + (x + 1)] +
                                             sat[(y + 1) * sat_stride + x] -
                                             sat[y * sat_stride + x];
     }
   }
 
-  // Find maximum local MSE across all overlapping (window_size x window_size)
-  // windows.
+  // Find maximum local MSE across all overlapping windows.
   double max_win_mse = 0.0;
-  const double denom = kChannelCount * window_size * window_size;
+  const double denom = kChannelCount * win_w * win_h;
 
-  for (int y = 0; y + window_size <= h; ++y) {
-    for (int x = 0; x + window_size <= w; ++x) {
+  for (int y = 0; y + win_h <= h; ++y) {
+    for (int x = 0; x + win_w <= w; ++x) {
       const int x1 = x;
       const int y1 = y;
-      const int x2 = x + window_size;
-      const int y2 = y + window_size;
+      const int x2 = x + win_w;
+      const int y2 = y + win_h;
 
       const uint64_t win_sum =
           sat[y2 * sat_stride + x2] - sat[y1 * sat_stride + x2] -
@@ -115,4 +116,69 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
   }
 
   return max_win_mse;
+}
+
+double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
+                             pdfium::span<const uint32_t> actual,
+                             int w,
+                             int h,
+                             int window_size) {
+  return CalculateMaxWindowMSE(baseline, static_cast<size_t>(w), actual,
+                               static_cast<size_t>(w), w, h, window_size);
+}
+
+int CalculatePixelsDifferent(pdfium::span<const uint32_t> baseline,
+                             size_t baseline_stride_pixels,
+                             pdfium::span<const uint32_t> actual,
+                             size_t actual_stride_pixels,
+                             int w,
+                             int h,
+                             uint8_t max_pixel_per_channel_delta,
+                             double max_mean_squared_error,
+                             int window_size,
+                             double max_window_mean_squared_error) {
+  if (w <= 0 || h <= 0) {
+    return 0;
+  }
+
+  int pixels_different = 0;
+  uint64_t total_squared_error = 0;
+  for (int y = 0; y < h; ++y) {
+    const size_t baseline_row_offset = y * baseline_stride_pixels;
+    const size_t actual_row_offset = y * actual_stride_pixels;
+    for (int x = 0; x < w; ++x) {
+      const uint32_t baseline_pixel = baseline[baseline_row_offset + x];
+      const uint32_t actual_pixel = actual[actual_row_offset + x];
+      if (baseline_pixel == actual_pixel) {
+        continue;
+      }
+
+      if (max_pixel_per_channel_delta == 0 ||
+          MaxPixelPerChannelDelta(baseline_pixel, actual_pixel) >
+              max_pixel_per_channel_delta) {
+        ++pixels_different;
+      }
+      total_squared_error += PixelSquaredError(baseline_pixel, actual_pixel);
+    }
+  }
+
+  if (max_mean_squared_error > 0.0) {
+    constexpr double kChannelCount = 3.0;
+    const double mse = static_cast<double>(total_squared_error) /
+                       (kChannelCount * static_cast<size_t>(w) * h);
+    if (mse > max_mean_squared_error) {
+      ++pixels_different;
+    }
+  }
+
+  if (window_size > 0 && max_window_mean_squared_error > 0.0) {
+    const double win_mse =
+        CalculateMaxWindowMSE(baseline, baseline_stride_pixels, actual,
+                              actual_stride_pixels, w, h, window_size);
+    if (win_mse > max_window_mean_squared_error) {
+      ++pixels_different;
+    }
+  }
+
+  return pixels_different;
 }

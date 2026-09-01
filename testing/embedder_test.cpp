@@ -364,125 +364,6 @@ DecodedPng DecodePngData(pdfium::span<const uint8_t> png_data) {
   return results;
 }
 
-int CompareBGRxBitmapToPng(pdfium::span<const uint8_t> bitmap_span,
-                           size_t bitmap_stride,
-                           const DecodedPng& decoded_png,
-                           int max_pixel_per_channel_delta,
-                           double max_mean_squared_error) {
-  const size_t unsigned_width = static_cast<size_t>(decoded_png.width);
-  auto decoded_png_span32 = fxcrt::reinterpret_span<const uint32_t>(
-      pdfium::span(decoded_png.pixel_data));
-  int pixels_different = 0;
-  uint64_t total_squared_error = 0;
-  for (int h = 0; h < decoded_png.height; ++h) {
-    auto decoded_png_row = decoded_png_span32.first(unsigned_width);
-    decoded_png_span32 = decoded_png_span32.subspan(unsigned_width);
-    auto bitmap_row = fxcrt::reinterpret_span<const uint32_t>(
-        bitmap_span.first(bitmap_stride));
-    bitmap_span = bitmap_span.subspan(bitmap_stride);
-    for (int w = 0; w < decoded_png.width; ++w) {
-      uint32_t png_pixel = decoded_png_row[w];
-      uint32_t bitmap_pixel = bitmap_row[w];
-      if (png_pixel == bitmap_pixel) {
-        continue;
-      }
-
-      if (max_pixel_per_channel_delta == 0 ||
-          MaxPixelPerChannelDelta(png_pixel, bitmap_pixel) >
-              max_pixel_per_channel_delta) {
-        ++pixels_different;
-      }
-      total_squared_error += PixelSquaredError(png_pixel, bitmap_pixel);
-    }
-  }
-  if (max_mean_squared_error > 0.0) {
-    double mse = static_cast<double>(total_squared_error) /
-                 (3.0 * decoded_png.width * decoded_png.height);
-    if (mse > max_mean_squared_error) {
-      ++pixels_different;
-    }
-  }
-  return pixels_different;
-}
-
-int CompareGrayBitmapToPng(pdfium::span<const uint8_t> bitmap_span,
-                           size_t bitmap_stride,
-                           const DecodedPng& decoded_png,
-                           int max_pixel_per_channel_delta,
-                           double max_mean_squared_error) {
-  const int width = decoded_png.width;
-  const size_t dest_row_width = static_cast<size_t>(width);
-  const int height = decoded_png.height;
-  const size_t bgrx_stride = width * sizeof(FX_BGRA_STRUCT<uint8_t>);
-  std::vector<uint8_t> bgrx_buffer(bgrx_stride * height);
-  auto bgrx_span = fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
-      pdfium::span<uint8_t>(bgrx_buffer));
-  for (int h = 0; h < height; ++h) {
-    auto src_row = bitmap_span.subspan(h * bitmap_stride, bitmap_stride);
-    auto dest_row = bgrx_span.take_first(dest_row_width);
-    for (auto [src_pixel, dest_pixel] : fxcrt::Zip(src_row, dest_row)) {
-      dest_pixel.blue = src_pixel;
-      dest_pixel.green = src_pixel;
-      dest_pixel.red = src_pixel;
-      dest_pixel.alpha = 255;
-    }
-  }
-  return CompareBGRxBitmapToPng(bgrx_buffer, bgrx_stride, decoded_png,
-                                max_pixel_per_channel_delta,
-                                max_mean_squared_error);
-}
-
-#ifdef PDF_USE_SKIA
-int CompareBGRxPremultBitmapToPng(pdfium::span<const uint8_t> bitmap_span,
-                                  size_t bitmap_stride,
-                                  const DecodedPng& decoded_png,
-                                  int max_pixel_per_channel_delta,
-                                  double max_mean_squared_error) {
-  std::vector<uint8_t> bitmap_data(bitmap_span.begin(), bitmap_span.end());
-  pdfium::span<uint8_t> converted_bitmap_span{bitmap_data};
-
-  for (int h = 0; h < decoded_png.height; ++h) {
-    auto bitmap_row = fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
-        converted_bitmap_span.first(bitmap_stride));
-    converted_bitmap_span = converted_bitmap_span.subspan(bitmap_stride);
-    for (int w = 0; w < decoded_png.width; ++w) {
-      bitmap_row[w] = UnPreMultiplyColor(bitmap_row[w]);
-    }
-  }
-  return CompareBGRxBitmapToPng(bitmap_data, bitmap_stride, decoded_png,
-                                max_pixel_per_channel_delta,
-                                max_mean_squared_error);
-}
-#endif  // PDF_USE_SKIA
-
-int CompareBGRBitmapToPng(pdfium::span<const uint8_t> bitmap_span,
-                          size_t bitmap_stride,
-                          const DecodedPng& decoded_png,
-                          int max_pixel_per_channel_delta,
-                          double max_mean_squared_error) {
-  const int width = decoded_png.width;
-  const size_t dest_row_width = static_cast<size_t>(width);
-  const int height = decoded_png.height;
-  const size_t bgrx_stride = width * sizeof(FX_BGRA_STRUCT<uint8_t>);
-  std::vector<uint8_t> bgrx_buffer(bgrx_stride * height);
-  auto bgrx_span = fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
-      pdfium::span<uint8_t>(bgrx_buffer));
-  for (int h = 0; h < height; ++h) {
-    auto src_row = fxcrt::reinterpret_span<const FX_BGR_STRUCT<uint8_t>>(
-        bitmap_span.subspan(h * bitmap_stride, bitmap_stride));
-    auto dest_row = bgrx_span.take_first(dest_row_width);
-    for (int w = 0; w < width; ++w) {
-      dest_row[w].blue = src_row[w].blue;
-      dest_row[w].green = src_row[w].green;
-      dest_row[w].red = src_row[w].red;
-      dest_row[w].alpha = 255;
-    }
-  }
-  return CompareBGRxBitmapToPng(bgrx_buffer, bgrx_stride, decoded_png,
-                                max_pixel_per_channel_delta,
-                                max_mean_squared_error);
-}
-
 std::string EncodeBase64(pdfium::span<const uint8_t> png) {
   std::string base64_png(simdutf::base64_length_from_binary(png.size()), '\0');
   size_t base64_len = simdutf::binary_to_base64(png, base64_png);
@@ -503,7 +384,9 @@ void ReportMissingExpectation(FPDF_BITMAP bitmap) {
 void CompareBitmapToPngFile(FPDF_BITMAP bitmap,
                             const std::string& png_path,
                             int max_pixel_per_channel_delta,
-                            double max_mean_squared_error) {
+                            double max_mean_squared_error,
+                            int window_size,
+                            double max_window_mean_squared_error) {
   std::vector<uint8_t> png_data = GetFileContents(png_path.c_str());
   if (png_data.empty()) {
     ReportMissingExpectation(bitmap);
@@ -527,36 +410,82 @@ void CompareBitmapToPngFile(FPDF_BITMAP bitmap,
       pdfium::span(static_cast<const uint8_t*>(FPDFBitmap_GetBuffer(bitmap)),
                    size.ValueOrDie()));
 
-  int pixels_different;
+  std::vector<uint8_t> converted_buffer;
+  pdfium::span<const uint8_t> actual_data = bitmap_span;
+  const size_t unsigned_stride = static_cast<size_t>(stride);
+  size_t actual_stride = unsigned_stride;
+  const size_t dest_row_width = static_cast<size_t>(width);
+
   switch (FPDFBitmap_GetFormat(bitmap)) {
-    case FPDFBitmap_Gray:
-      pixels_different = CompareGrayBitmapToPng(
-          bitmap_span, stride, decoded_png, max_pixel_per_channel_delta,
-          max_mean_squared_error);
-      break;
-    case FPDFBitmap_BGR:
-      pixels_different = CompareBGRBitmapToPng(bitmap_span, stride, decoded_png,
-                                               max_pixel_per_channel_delta,
-                                               max_mean_squared_error);
-      break;
-    case FPDFBitmap_BGRx:
-    case FPDFBitmap_BGRA: {
-      pixels_different = CompareBGRxBitmapToPng(
-          bitmap_span, stride, decoded_png, max_pixel_per_channel_delta,
-          max_mean_squared_error);
+    case FPDFBitmap_Gray: {
+      actual_stride = width * sizeof(FX_BGRA_STRUCT<uint8_t>);
+      converted_buffer.resize(actual_stride * height);
+      auto bgrx_span = fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
+          pdfium::span(converted_buffer));
+      for (int h = 0; h < height; ++h) {
+        auto src_row =
+            bitmap_span.subspan(h * unsigned_stride, unsigned_stride);
+        auto dest_row = bgrx_span.take_first(dest_row_width);
+        for (auto [src_pixel, dest_pixel] : fxcrt::Zip(src_row, dest_row)) {
+          dest_pixel.blue = src_pixel;
+          dest_pixel.green = src_pixel;
+          dest_pixel.red = src_pixel;
+          dest_pixel.alpha = 255;
+        }
+      }
+      actual_data = converted_buffer;
       break;
     }
-#ifdef PDF_USE_SKIA
-    case FPDFBitmap_BGRA_Premul:
-      pixels_different = CompareBGRxPremultBitmapToPng(
-          bitmap_span, stride, decoded_png, max_pixel_per_channel_delta,
-          max_mean_squared_error);
+    case FPDFBitmap_BGR: {
+      actual_stride = width * sizeof(FX_BGRA_STRUCT<uint8_t>);
+      converted_buffer.resize(actual_stride * height);
+      auto bgrx_span = fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
+          pdfium::span(converted_buffer));
+      for (int h = 0; h < height; ++h) {
+        auto src_row = fxcrt::reinterpret_span<const FX_BGR_STRUCT<uint8_t>>(
+            bitmap_span.subspan(h * unsigned_stride, unsigned_stride));
+        auto dest_row = bgrx_span.take_first(dest_row_width);
+        for (int w = 0; w < width; ++w) {
+          dest_row[w].blue = src_row[w].blue;
+          dest_row[w].green = src_row[w].green;
+          dest_row[w].red = src_row[w].red;
+          dest_row[w].alpha = 255;
+        }
+      }
+      actual_data = converted_buffer;
       break;
+    }
+    case FPDFBitmap_BGRx:
+    case FPDFBitmap_BGRA:
+      break;
+#ifdef PDF_USE_SKIA
+    case FPDFBitmap_BGRA_Premul: {
+      converted_buffer.assign(bitmap_span.begin(), bitmap_span.end());
+      pdfium::span<uint8_t> converted_span{converted_buffer};
+      for (int h = 0; h < height; ++h) {
+        auto bitmap_row = fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
+            converted_span.first(unsigned_stride));
+        converted_span = converted_span.subspan(unsigned_stride);
+        for (int w = 0; w < width; ++w) {
+          bitmap_row[w] = UnPreMultiplyColor(bitmap_row[w]);
+        }
+      }
+      actual_data = converted_buffer;
+      break;
+    }
 #endif  // PDF_USE_SKIA
     default:
       // Support other formats as-needed.
       NOTREACHED();
   }
+
+  auto baseline_span = fxcrt::reinterpret_span<const uint32_t>(
+      pdfium::span(decoded_png.pixel_data));
+  auto actual_span = fxcrt::reinterpret_span<const uint32_t>(actual_data);
+  int pixels_different = CalculatePixelsDifferent(
+      baseline_span, width, actual_span, actual_stride / sizeof(uint32_t),
+      width, height, pdfium::checked_cast<uint8_t>(max_pixel_per_channel_delta),
+      max_mean_squared_error, window_size, max_window_mean_squared_error);
   EXPECT_EQ(pixels_different, 0) << "Pixels do not match!\n"
                                  << "Actual pixels (open in browser):\n"
                                  << EncodeBase64Png(bitmap) << "\n"
@@ -1181,7 +1110,8 @@ void EmbedderTest::CompareBitmap(FPDF_BITMAP bitmap,
   std::string png_path = GetEmbedderTestExpectationPath(expectation_png_name);
   SCOPED_TRACE(testing::Message() << "CompareBitmap() with " << png_path);
   CompareBitmapToPngFile(bitmap, png_path, /*max_pixel_per_channel_delta=*/0,
-                         /*max_mean_squared_error=*/0.0);
+                         /*max_mean_squared_error=*/0.0, /*window_size=*/0,
+                         /*max_window_mean_squared_error=*/0.0);
   if (EmbedderTestEnvironment::GetInstance()->write_pngs()) {
     WriteBitmapToPng(bitmap, png_path);
   }
@@ -1192,7 +1122,9 @@ void EmbedderTest::CompareBitmapWithExpectationSuffix(
     FPDF_BITMAP bitmap,
     std::string_view expectation_png_name,
     int max_pixel_per_channel_delta,
-    double max_mean_squared_error) {
+    double max_mean_squared_error,
+    int window_size,
+    double max_window_mean_squared_error) {
   std::vector<std::string> candidate_png_path =
       GetEmbedderTestExpectationsWithSuffixPath(expectation_png_name);
   for (const std::string& png_path : candidate_png_path) {
@@ -1203,7 +1135,8 @@ void EmbedderTest::CompareBitmapWithExpectationSuffix(
     SCOPED_TRACE(testing::Message()
                  << "CompareBitmapWithExpectationSuffix() with " << png_path);
     CompareBitmapToPngFile(bitmap, png_path, max_pixel_per_channel_delta,
-                           max_mean_squared_error);
+                           max_mean_squared_error, window_size,
+                           max_window_mean_squared_error);
     if (EmbedderTestEnvironment::GetInstance()->write_pngs()) {
       WriteBitmapToPng(bitmap, png_path);
     }
@@ -1217,9 +1150,10 @@ void EmbedderTest::CompareBitmapWithExpectationSuffix(
 void EmbedderTest::CompareBitmapWithFuzzyExpectationSuffix(
     FPDF_BITMAP bitmap,
     std::string_view expectation_png_name) {
-  CompareBitmapWithExpectationSuffix(bitmap, expectation_png_name,
-                                     kMaxFuzzyPixelDelta,
-                                     kMaxFuzzyMeanSquaredError);
+  CompareBitmapWithExpectationSuffix(
+      bitmap, expectation_png_name, kMaxFuzzyPixelDelta,
+      kMaxFuzzyMeanSquaredError, kMaxFuzzyWindowSize,
+      kMaxFuzzyWindowMeanSquaredError);
 }
 
 // static

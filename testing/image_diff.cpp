@@ -20,6 +20,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_io.h"
+#include "core/fxcrt/span_util.h"
 #include "testing/png_codec/png_codec.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
@@ -70,6 +71,10 @@ class Image {
       return 0;
     }
     return *reinterpret_cast<const uint32_t*>(&(data_[pixel_address(x, y)]));
+  }
+
+  pdfium::span<const uint32_t> pixel_span() const {
+    return fxcrt::reinterpret_span<const uint32_t>(pdfium::span(data_));
   }
 
   void set_pixel_at(int x, int y, uint32_t color) {
@@ -158,50 +163,10 @@ int PixelsDifferent(const Image& baseline,
                     double max_window_mean_squared_error) {
   int w = std::min(baseline.w(), actual.w());
   int h = std::min(baseline.h(), actual.h());
-
-  // Compute pixels different in the overlap.
-  int pixels_different = 0;
-  uint64_t total_squared_error = 0;
-  for (int y = 0; y < h; ++y) {
-    for (int x = 0; x < w; ++x) {
-      const uint32_t baseline_pixel = baseline.pixel_at(x, y);
-      const uint32_t actual_pixel = actual.pixel_at(x, y);
-      if (baseline_pixel == actual_pixel) {
-        continue;
-      }
-
-      if (MaxPixelPerChannelDelta(baseline_pixel, actual_pixel) >
-          max_pixel_per_channel_delta) {
-        ++pixels_different;
-      }
-      total_squared_error += PixelSquaredError(baseline_pixel, actual_pixel);
-    }
-  }
-
-  if (w > 0 && h > 0 && max_mean_squared_error > 0.0) {
-    double mse = static_cast<double>(total_squared_error) / (3.0 * w * h);
-    if (mse > max_mean_squared_error) {
-      ++pixels_different;
-    }
-  }
-
-  if (w > 0 && h > 0 && window_size > 0 &&
-      max_window_mean_squared_error > 0.0) {
-    std::vector<uint32_t> baseline_overlap(w * h);
-    std::vector<uint32_t> actual_overlap(w * h);
-    for (int y = 0; y < h; ++y) {
-      for (int x = 0; x < w; ++x) {
-        baseline_overlap[y * w + x] = baseline.pixel_at(x, y);
-        actual_overlap[y * w + x] = actual.pixel_at(x, y);
-      }
-    }
-    double win_mse = CalculateMaxWindowMSE(baseline_overlap, actual_overlap, w,
-                                           h, window_size);
-    if (win_mse > max_window_mean_squared_error) {
-      ++pixels_different;
-    }
-  }
-
+  int pixels_different = CalculatePixelsDifferent(
+      baseline.pixel_span(), baseline.w(), actual.pixel_span(), actual.w(), w,
+      h, max_pixel_per_channel_delta, max_mean_squared_error, window_size,
+      max_window_mean_squared_error);
   CountImageSizeMismatchAsPixelDifference(baseline, actual, &pixels_different);
   return pixels_different;
 }
