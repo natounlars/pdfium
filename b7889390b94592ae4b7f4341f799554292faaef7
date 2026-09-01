@@ -22,6 +22,30 @@
       },
       "revId": "b7889390b94592ae4b7f4341f799554292faaef7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e3c52d_cdf1807a",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-01T20:19:01Z",
+      "side": 1,
+      "message": "Yeah I think the two need to be kept in sync, I don\u0027t think its a separate question at all.\n\nLooking at the context CLs in the multimap system the min is what we got by taking the first matching key in the std::map (which is sorted). You correctly pointed out that this is not what the documentation says to do. The optimization CL made two maps just for performance. So the forward map and the reverse map need to be kept in sync for the internal PDFium code to work right.",
+      "parentUuid": "816ef04a_2cb7f30a",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 45
+      },
+      "revId": "b7889390b94592ae4b7f4341f799554292faaef7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
