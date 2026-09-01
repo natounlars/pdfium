@@ -53,8 +53,8 @@ class CPDF_ToUnicodeMap {
 
   // Key: charcode
   // Value: unicode
-  // If there are multiple entries with the same key, this stores the lowest
-  // value.
+  // If a charcode is mapped more than once, this stores the last mapping, as
+  // succeeding maps supersede preceding ones.
   std::map<uint32_t, uint32_t> map_;
   // Key: unicode
   // Value: charcode
