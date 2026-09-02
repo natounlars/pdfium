@@ -373,13 +373,11 @@ void CPDF_ToUnicodeMap::SetCode(uint32_t srccode, WideString destcode) {
 }
 
 void CPDF_ToUnicodeMap::InsertIntoMaps(uint32_t code, uint32_t destcode) {
-  auto [it, inserted] = map_.insert({code, destcode});
-  if (!inserted) {
-    it->second = std::min(it->second, destcode);
-  }
-
-  auto [reverse_it, reverse_inserted] = reverse_map_.insert({destcode, code});
-  if (!reverse_inserted) {
-    reverse_it->second = std::min(reverse_it->second, code);
-  }
+  // Adobe TN #5014, "Adobe CMap and CIDFont Files Specification": "Code
+  // mappings (unlike codespace ranges) may overlap, but succeeding maps
+  // superceded preceding maps." A later bfchar or bfrange entry therefore
+  // replaces an earlier mapping for the same code, which subset fonts rely on
+  // when a catch-all bfrange is followed by overrides for individual codes.
+  map_[code] = destcode;
+  reverse_map_[destcode] = code;
 }
