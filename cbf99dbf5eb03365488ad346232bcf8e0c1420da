@@ -22,6 +22,30 @@
       },
       "revId": "cbf99dbf5eb03365488ad346232bcf8e0c1420da",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f50f2cc_abc288b7",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-02T01:28:19Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! But lets leave it as a follow-up after this lands.",
+      "parentUuid": "775178de_c706acca",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "cbf99dbf5eb03365488ad346232bcf8e0c1420da",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
