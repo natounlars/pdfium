@@ -46,6 +46,30 @@
       },
       "revId": "b7889390b94592ae4b7f4341f799554292faaef7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7e8d81_786095b4",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-02T06:24:25Z",
+      "side": 1,
+      "message": "Done, I did not want to touch it initially because this is the reverse map, which is something Pdfium invented, the spec document doesn\u0027t talk about that. It only says what should happens when a charcode is mapped more than once. It doesn\u0027t say what should happen with a reverse lookup when a destination code is used by multiple charcodes. I agree that this is the better approach, but its a design decision.",
+      "parentUuid": "63e3c52d_cdf1807a",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 45
+      },
+      "revId": "b7889390b94592ae4b7f4341f799554292faaef7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
