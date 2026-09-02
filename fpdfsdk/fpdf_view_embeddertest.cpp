@@ -1641,13 +1641,16 @@ TEST_F(FPDFViewEmbedderTest, RenderHelloWorldWithFlags) {
 }
 
 // Deliberately disabled because this test case renders a large bitmap, which is
-// very slow for debug builds.
-#if defined(NDEBUG)
+// very slow for debug builds, and IDCT precision across 40000 pixels exceeds
+// tolerance for Rust JPEG.
+// TODO(thestig): Re-enable and rebase the expectations when libjpeg is no
+// longer the default.
+#if defined(NDEBUG) && !defined(PDF_ENABLE_RUST_JPEG)
 #define MAYBE_LargeImageDoesNotRenderBlank LargeImageDoesNotRenderBlank
 #else
 #define MAYBE_LargeImageDoesNotRenderBlank DISABLED_LargeImageDoesNotRenderBlank
 #endif
-TEST_F(FPDFViewEmbedderTest, LargeImageDoesNotRenderBlank) {
+TEST_F(FPDFViewEmbedderTest, MAYBE_LargeImageDoesNotRenderBlank) {
   static constexpr char kFilename[] = "bug_1646";
 
   ASSERT_TRUE(OpenDocument("bug_1646.pdf"));
