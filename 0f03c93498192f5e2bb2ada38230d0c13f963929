@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce98445c_7b2668de",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Yes, but unrelated.  Reverted as well as the corresponding logic changes.",
+      "parentUuid": "5e4253cf_95c85fab",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140aef75_db3d3092",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-02T22:21:30Z",
       "side": 1,
       "message": "Handle `State::kFinishedDecoding` first and return early?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cee6893_7b9b8a34",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "140aef75_db3d3092",
       "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecf7f08_0098a3cd",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d24c3561_45bfae19",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c6429cf_450a33d4",
@@ -69,6 +123,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be5cdd2_e0e02de6",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c6429cf_450a33d4",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f3ed894_fed80a05",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-09-02T22:21:30Z",
       "side": 1,
       "message": "This is copied over - but is it still needed when spans will bound check anyway?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aefcf2c_35658a1c",
+        "filename": "core/fxcodec/jpeg/rust_scanline_decoder.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Needed so we can fix up bad pdfs and render them properly,",
+      "parentUuid": "1f3ed894_fed80a05",
       "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -109,6 +199,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29e9d89_c82bd6d3",
+        "filename": "core/fxcodec/jpeg/rust_scanline_decoder.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1a4324_ff40ac1a",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31984757_6ae84556",
@@ -122,6 +236,24 @@
       "writtenOn": "2026-09-02T22:21:30Z",
       "side": 1,
       "message": "Looking at the impl, isn\u0027t this more of a Rgb \u003c-\u003e Bgr operation?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f6da75_56491f83",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "renamed.",
+      "parentUuid": "31984757_6ae84556",
       "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -149,6 +281,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d8e317_7af4bb23",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68eb4b1b_260e9749",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 45
+      },
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53516379_f2a560e4",
@@ -166,6 +322,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79d1cde_6b0eb9a3",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "53516379_f2a560e4",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c22a4bc_dffcd7ac",
@@ -179,6 +353,24 @@
       "writtenOn": "2026-09-02T22:21:30Z",
       "side": 1,
       "message": "Shouldn\u0027t be part of this CL?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a3385d_1aa3f6d9",
+        "filename": "pdfium.gni",
+        "patchSetId": 27
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T23:50:33Z",
+      "side": 1,
+      "message": "right, cross-polination. done.",
+      "parentUuid": "5c22a4bc_dffcd7ac",
       "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
