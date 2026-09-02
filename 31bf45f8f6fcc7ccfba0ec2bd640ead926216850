@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bbe597_1f10e9a2",
+        "filename": "testing/resources/brotli_decodeparms.in",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-02T01:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70da09e1_a8b5579f",
+      "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e46b454_1e1e6e07",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5bb824_4270ff96",
+        "filename": "testing/resources/brotli_decodeparms.in",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-02T01:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e46b454_1e1e6e07",
+      "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a128152d_60765fab",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-09-01T21:33:51Z",
       "side": 1,
       "message": "An alternative is to check in the PNGs from https://pdfium-review.googlesource.com/c/155993 instead and add an entry in the SUPPRESSIONS file.",
+      "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3338849c_d9a3ab31",
+        "filename": "testing/resources/embedder_tests/brotli_decode_parms_agg.png",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-02T01:32:19Z",
+      "side": 1,
+      "message": "Thanks for the suggestion (and the test can be maybe DISABLED_ as another way of doing this) but not sure what the advantages of this are.\n\n2 CLs that upload PNGs help more clearly show the before vs after imo. But LMK if there is something that I missed.",
+      "parentUuid": "a128152d_60765fab",
       "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
