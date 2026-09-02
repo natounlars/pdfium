@@ -19,14 +19,14 @@ class ProgressiveDecoderContextDelegate {
  public:
   // Do not use `FXDIB_Format` here since these decoders can return pixel
   // formats not supported by it.
-  enum class Format : uint16_t {
-    kInvalid = 0,
-    k8bppGray = 0x108,
-    k8bppRgb = 0x008,
-    kRgb = 0x018,
-    kRgb32 = 0x020,
-    kArgb = 0x220,
-    kCmyk = 0x120,
+  enum class Format : uint8_t {
+    kInvalid,
+    k8bppGray,
+    k8bppRgb,
+    kRgb,
+    kRgb32,
+    kArgb,
+    kCmyk,
   };
 
   virtual ~ProgressiveDecoderContextDelegate() = default;
