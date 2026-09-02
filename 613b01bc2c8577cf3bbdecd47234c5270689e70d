@@ -99,6 +99,24 @@
       "parentUuid": "f5f70c97_fdf38079",
       "revId": "613b01bc2c8577cf3bbdecd47234c5270689e70d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da21ffe7_1e3603c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T07:00:25Z",
+      "side": 1,
+      "message": "Maybe you can attach generator.py to the bug so others can create the PDF themselves and not have to deal with a large attachment.",
+      "parentUuid": "1f8b14f2_0f82d7e7",
+      "revId": "613b01bc2c8577cf3bbdecd47234c5270689e70d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
