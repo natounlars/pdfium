@@ -16,6 +16,24 @@
       "message": "Not sure this test is that helpful.",
       "revId": "d7ff3d53bb028415b6f5b8ace17c61300b877240",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20494e58_f097fff7",
+        "filename": "testing/utils/pixel_diff_util_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T16:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e197b36_35facde4",
+      "revId": "d7ff3d53bb028415b6f5b8ace17c61300b877240",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
