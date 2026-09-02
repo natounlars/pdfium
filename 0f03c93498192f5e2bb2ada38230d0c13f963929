@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4253cf_95c85fab",
+        "filename": "core/fxcodec/jpeg/libjpeg_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Intentional change?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140aef75_db3d3092",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Handle `State::kFinishedDecoding` first and return early?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d24c3561_45bfae19",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Should validating `num_components_` happen earlier in ReadHeader(), instead of in every ProcessData() call? Maybe store `src_format`?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6429cf_450a33d4",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "1 param slice",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3ed894_fed80a05",
+        "filename": "core/fxcodec/jpeg/rust_scanline_decoder.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "This is copied over - but is it still needed when spans will bound check anyway?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1a4324_ff40ac1a",
+        "filename": "core/fxcodec/jpeg/rust_scanline_decoder.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Can flip order.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31984757_6ae84556",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Looking at the impl, isn\u0027t this more of a Rgb \u003c-\u003e Bgr operation?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68eb4b1b_260e9749",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Being deleted in another CL chain?",
+      "range": {
+        "startLine": 173,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 45
+      },
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53516379_f2a560e4",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Add TODO to re-enable and rebase the expectations when libjpeg is no longer the default?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c22a4bc_dffcd7ac",
+        "filename": "pdfium.gni",
+        "patchSetId": 27
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T22:21:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be part of this CL?",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
