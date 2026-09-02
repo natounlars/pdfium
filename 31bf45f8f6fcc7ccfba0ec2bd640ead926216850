@@ -104,6 +104,24 @@
       "parentUuid": "a128152d_60765fab",
       "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a357850_45807b59",
+        "filename": "testing/resources/embedder_tests/brotli_decode_parms_agg.png",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-02T03:10:45Z",
+      "side": 1,
+      "message": "Oh, ignore the SUPPRESSIONS suggestion since this is not a pixel/corpus test. It\u0027s just less less churn, but this is fine too.",
+      "parentUuid": "3338849c_d9a3ab31",
+      "revId": "31bf45f8f6fcc7ccfba0ec2bd640ead926216850",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
