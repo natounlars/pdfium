@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78555b5a_4bfe9152",
+        "filename": "testing/utils/pixel_diff_util.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T16:27:04Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t understand what you are asking.",
+      "parentUuid": "a45ecbdb_18eb249f",
+      "revId": "1eb7615bdd2b89e8347752a243739d80ec3079ea",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22d8283d_0edf246b",
         "filename": "testing/utils/pixel_diff_util.h",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2026-09-02T03:53:24Z",
       "side": 1,
       "message": "Use `kExactDiffOptions`.",
+      "range": {
+        "startLine": 57,
+        "startChar": 58,
+        "endLine": 57,
+        "endChar": 60
+      },
+      "revId": "1eb7615bdd2b89e8347752a243739d80ec3079ea",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005a988f_54d1aeb1",
+        "filename": "testing/utils/pixel_diff_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-02T16:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22d8283d_0edf246b",
       "range": {
         "startLine": 57,
         "startChar": 58,
