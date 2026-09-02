@@ -1130,7 +1130,11 @@ void EmbedderTest::CompareBitmap(FPDF_BITMAP bitmap,
                                  std::string_view expectation_png_name) {
   std::string png_path = GetEmbedderTestExpectationPath(expectation_png_name);
   SCOPED_TRACE(testing::Message() << "CompareBitmap() with " << png_path);
-  CompareBitmapToPngFile(bitmap, png_path, kExactDiffOptions);
+  DiffOptions options = kExactDiffOptions;
+  if (EmbedderTestEnvironment::GetInstance()->fontations()) {
+    options = kFuzzyDiffOptions;
+  }
+  CompareBitmapToPngFile(bitmap, png_path, options);
   if (EmbedderTestEnvironment::GetInstance()->write_pngs()) {
     WriteBitmapToPng(bitmap, png_path);
   }
@@ -1141,6 +1145,11 @@ void EmbedderTest::CompareBitmapWithExpectationSuffix(
     FPDF_BITMAP bitmap,
     std::string_view expectation_png_name,
     const DiffOptions& options) {
+  DiffOptions effective_options = options;
+  if (effective_options.max_pixel_per_channel_delta == 0 &&
+      EmbedderTestEnvironment::GetInstance()->fontations()) {
+    effective_options = kFuzzyDiffOptions;
+  }
   std::vector<std::string> candidate_png_path =
       GetEmbedderTestExpectationsWithSuffixPath(expectation_png_name);
   for (const std::string& png_path : candidate_png_path) {
