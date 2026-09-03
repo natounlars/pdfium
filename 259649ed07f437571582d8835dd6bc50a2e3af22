@@ -22,6 +22,30 @@
       },
       "revId": "259649ed07f437571582d8835dd6bc50a2e3af22",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c10775_2ae1f41c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-03T22:05:42Z",
+      "side": 1,
+      "message": "The 4th is required but ignored, IIUC.\n\nFrom ISO 32000-1:2008:\n\n\u003e The current transfer function parameter... shall consist of either a single transfer function or an array of four separate transfer functions, one each for red, green, blue, and gray or their complements cyan, magenta, yellow, and black... If only a single function is specified, it shall apply to all components. An RGB device shall use the first three, a monochrome device shall use the gray transfer function only, and a CMYK device shall use all four.",
+      "parentUuid": "534c1010_dbff5c93",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "259649ed07f437571582d8835dd6bc50a2e3af22",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
