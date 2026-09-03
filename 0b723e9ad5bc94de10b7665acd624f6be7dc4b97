@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f8a793_28cd0dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-03T11:08:57Z",
+      "side": 1,
+      "message": "Votes got oudated due to a conflict",
+      "revId": "0b723e9ad5bc94de10b7665acd624f6be7dc4b97",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
