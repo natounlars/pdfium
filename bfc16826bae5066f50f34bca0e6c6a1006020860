@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf41e09_deda2365",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T06:09:48Z",
+      "side": 1,
+      "message": "Use the same parameter ordering as FlateOrLZWDecode(). If this ordering makes more sense, then first flip FlateOrLZWDecode() around. Same for BrotliDecoder::Decode() and FlateModule::FlateOrLZWDecode().",
+      "revId": "bfc16826bae5066f50f34bca0e6c6a1006020860",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439e0ba2_008ccc86",
+        "filename": "core/fxcodec/brotli/brotli_decoder.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T06:09:48Z",
+      "side": 1,
+      "message": "Would it make sense for FlateModule::FlateOrLZWDecode() and BrotliDecoder::Decode() to share the same predictor logic, including the switch statement below?",
+      "revId": "bfc16826bae5066f50f34bca0e6c6a1006020860",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed745a5d_b5756c81",
+        "filename": "core/fxcodec/brotli/brotli_decoder.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T06:09:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right since PngPredictor() takes a span.",
+      "range": {
+        "startLine": 79,
+        "startChar": 51,
+        "endLine": 79,
+        "endChar": 76
+      },
+      "revId": "bfc16826bae5066f50f34bca0e6c6a1006020860",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b5ea3c_102213af",
+        "filename": "core/fxcodec/brotli/brotli_decoder.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T06:09:48Z",
+      "side": 1,
+      "message": "No need to explicitly create a span?",
+      "range": {
+        "startLine": 89,
+        "startChar": 39,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "bfc16826bae5066f50f34bca0e6c6a1006020860",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
