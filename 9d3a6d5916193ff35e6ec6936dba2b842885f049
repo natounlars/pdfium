@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bd60b467_7be64e2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T21:53:45Z",
+      "side": 1,
+      "message": "This CL still doesn\u0027t fix that bug, but it does make text rendering look more like AGG text rendering in general.",
+      "parentUuid": "45c3cf74_f71226c6",
+      "revId": "9d3a6d5916193ff35e6ec6936dba2b842885f049",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e5f39113_dc562dab",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
