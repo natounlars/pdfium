@@ -87,6 +87,24 @@
       "parentUuid": "903379c5_8b2fe176",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ebf022_f2c2a9ea",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-03T20:14:33Z",
+      "side": 1,
+      "message": "Well no, before the code kept all of the entries and consistently took the min for both directions so the reverse map would always return the exact reverse of the forward map. Now it\u0027s possible for there to be orphan entries so the reverse map will have a different answer from the forward map.",
+      "parentUuid": "92013243_1d30da05",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
