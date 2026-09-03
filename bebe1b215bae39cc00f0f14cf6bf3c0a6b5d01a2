@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2086433d_cd72fc82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-03T18:33:24Z",
+      "side": 1,
+      "message": "I tried to get an LLM to write this for me, but it always ended up adding a ton of code, so in the end I wrote it myself. So look for human errors, I suppose :P",
+      "revId": "bebe1b215bae39cc00f0f14cf6bf3c0a6b5d01a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
