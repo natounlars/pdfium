@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ee745f_9fc9dcf5",
+        "filename": "core/fxcodec/progressive_decoder_context_delegate.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T17:54:43Z",
+      "side": 0,
+      "message": "Done. See Prequel CL.",
+      "parentUuid": "ce64ad4a_52638df8",
+      "revId": "5f5ad2c216fa965ea6083a9c4376606361384f46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee1e44a5_8216409b",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-03T01:05:15Z",
       "side": 0,
       "message": "Pre-existing: Probably need a CL like https://pdfium-review.googlesource.com/c/123476 to rename first. Then add `kRgb`.",
+      "revId": "5f5ad2c216fa965ea6083a9c4376606361384f46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52083967_801c1157",
+        "filename": "core/fxcodec/progressive_decoder_context_delegate.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T17:54:43Z",
+      "side": 0,
+      "message": "Done. See https://pdfium-review.googlesource.com/c/pdfium/+/156790",
+      "parentUuid": "ee1e44a5_8216409b",
       "revId": "5f5ad2c216fa965ea6083a9c4376606361384f46",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
