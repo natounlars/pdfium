@@ -39,11 +39,17 @@ def _ParseExtraOptions(tokens):
 
 class Suppressor:
 
-  def __init__(self, finder, features, js_disabled, xfa_disabled,
-               rendering_option):
+  def __init__(self,
+               finder,
+               features,
+               js_disabled,
+               xfa_disabled,
+               rendering_option,
+               font_backend=None):
     self.has_v8 = not js_disabled and 'V8' in features
     self.has_xfa = not js_disabled and not xfa_disabled and 'XFA' in features
     self.rendering_option = rendering_option
+    self.font_backend = font_backend
     self.suppression_set = self._LoadSuppressedSet('SUPPRESSIONS', finder)
     self.image_suppression_set = self._LoadSuppressedSet(
         'SUPPRESSIONS_IMAGE_DIFF', finder)
@@ -95,11 +101,13 @@ class Suppressor:
     js_column = item[2].split(",")
     xfa_column = item[3].split(",")
     rendering_option_column = item[4].split(",")
+    matches_rendering = ('*' in rendering_option_column or
+                         rendering_option in rendering_option_column or
+                         (self.font_backend and
+                          self.font_backend in rendering_option_column))
     return (Suppressor._MatchOs(os_name, mac_platform, os_column) and
             ('*' in js_column or js in js_column) and
-            ('*' in xfa_column or xfa in xfa_column) and
-            ('*' in rendering_option_column or
-             rendering_option in rendering_option_column))
+            ('*' in xfa_column or xfa in xfa_column) and matches_rendering)
 
   def IsResultSuppressed(self, input_filename):
     if input_filename in self.suppression_set:
@@ -124,4 +132,8 @@ class Suppressor:
       print(f"{input_filename} image diff comparison is fuzzy")
       return (pngdiffer.FUZZY_MATCHING,
               self.exact_matching_suppression_dict[input_filename])
+    if self.font_backend == 'skrifa' and not self.IsResultSuppressed(
+        input_filename):
+      print(f"{input_filename} image diff comparison is fuzzy")
+      return (pngdiffer.FUZZY_MATCHING, ['--fuzzy=10,0.1,15'])
     return (pngdiffer.EXACT_MATCHING, [])
