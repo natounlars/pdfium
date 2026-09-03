@@ -232,7 +232,7 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
       format = FXDIB_Format::k8bppRgb;
       break;
     case 3:
-      src_format_ = Format::kRgb;
+      src_format_ = Format::kBgr;
       format = FXDIB_Format::kBgr;
       break;
     case 4:
@@ -748,7 +748,7 @@ void ProgressiveDecoder::SetTransMethod() {
         case Format::k8bppRgb:
           trans_method_ = TransformMethod::k8BppRgbToRgbNoAlpha;
           break;
-        case Format::kRgb:
+        case Format::kBgr:
         case Format::kRgb32:
         case Format::kArgb:
           trans_method_ = TransformMethod::kRgbMaybeAlphaToRgbMaybeAlpha;
@@ -775,7 +775,7 @@ void ProgressiveDecoder::SetTransMethod() {
             trans_method_ = TransformMethod::k8BppRgbToRgbNoAlpha;
           }
           break;
-        case Format::kRgb:
+        case Format::kBgr:
         case Format::kRgb32:
           trans_method_ = TransformMethod::kRgbMaybeAlphaToRgbMaybeAlpha;
           break;
