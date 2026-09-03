@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c995a0_326c0bd0",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T19:00:51Z",
+      "side": 1,
+      "message": "Reminder: Do not submit until this has the real commit hash.",
+      "revId": "f5171e3b55158471dfa2f707f9735506c188c327",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

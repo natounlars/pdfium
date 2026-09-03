@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f39113_dc562dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T19:00:51Z",
+      "side": 1,
+      "message": "Corpus test update is https://pdfium-review.googlesource.com/c/pdfium_tests/+/156750",
+      "revId": "9d3a6d5916193ff35e6ec6936dba2b842885f049",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
