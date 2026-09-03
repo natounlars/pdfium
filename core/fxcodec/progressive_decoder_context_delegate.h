@@ -25,6 +25,7 @@ class ProgressiveDecoderContextDelegate {
     k8bppGray = 0x108,
     k8bppRgb = 0x008,
     kBgr = 0x018,
+    kRgb = 0x118,
     kRgb32 = 0x020,
     kArgb = 0x220,
     kCmyk = 0x120,
