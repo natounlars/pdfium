@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e743db2c_77e506d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T00:28:30Z",
+      "side": 1,
+      "message": "Turns out the change we thought was un-intentional needs to happen to be comaptible in the new world.  I think.",
+      "parentUuid": "b8da4a38_2680157b",
+      "revId": "2ae818f998c9d67897c760b926e404a87060ecd5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9880a9_1f536bd1",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e68695d_004431e4",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T00:28:30Z",
+      "side": 1,
+      "message": "No.  Doing so would break the case when the initial chunk doesn\u0027t contain the full header.",
+      "parentUuid": "ec9880a9_1f536bd1",
+      "revId": "2ae818f998c9d67897c760b926e404a87060ecd5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "869162dd_06fc525c",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-09-03T00:17:30Z",
       "side": 1,
       "message": "Can\u0027t happen. ReadHeader() only transitions to kGotHeader on success if it started in from kNoDecoder state.",
+      "revId": "2ae818f998c9d67897c760b926e404a87060ecd5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4613173_e5e0bbfc",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T00:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869162dd_06fc525c",
       "revId": "2ae818f998c9d67897c760b926e404a87060ecd5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
