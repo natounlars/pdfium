@@ -10,6 +10,7 @@
 
 #include <optional>
 
+#include "core/fxcodec/data_and_bytes_consumed.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/span.h"
 
@@ -17,6 +18,12 @@ enum class PredictorType : uint8_t { kNone, kTiff, kPng };
 
 // Values come from ISO 32000-1:2008, table 10.
 PredictorType GetPredictor(int predictor);
+
+DataAndBytesConsumed SwitchPredictor(DataVector<uint8_t> decoded_buf,
+                                     int predictor,
+                                     int colors,
+                                     int bits_per_component,
+                                     int columns);
 
 void PngPredictLine(pdfium::span<uint8_t> dest_span,
                     pdfium::span<const uint8_t> src_span,
