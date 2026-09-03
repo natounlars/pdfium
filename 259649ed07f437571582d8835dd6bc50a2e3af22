@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534c1010_dbff5c93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T21:49:14Z",
+      "side": 1,
+      "message": "To be clear, what happens with RGB colorspace? Is the expectation that there are only 3 functions? Is the 4th function ignored?",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "259649ed07f437571582d8835dd6bc50a2e3af22",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
