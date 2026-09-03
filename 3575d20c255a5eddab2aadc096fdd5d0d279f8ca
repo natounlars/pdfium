@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8cf73a_b3e00a68",
+        "filename": "fxjs/fx_date_helpers_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T19:53:46Z",
+      "side": 1,
+      "message": "Write this block of comments in the same way as the line 169 block? Maybe expand those to match these?",
+      "range": {
+        "startLine": 176,
+        "startChar": 38,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "3575d20c255a5eddab2aadc096fdd5d0d279f8ca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
