@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65206d00_2de4f5ce",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T18:22:36Z",
+      "side": 1,
+      "message": "Now that this switch statement is in its own function, add a NOTREACHED() at the end here.",
+      "revId": "a392952a228b1057cf9f33430a9286277527444d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cd31c6_b4cba26d",
+        "filename": "core/fxcodec/image_predictors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T18:22:36Z",
+      "side": 1,
+      "message": "Maybe ApplyPredictor() would be a better name.",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "a392952a228b1057cf9f33430a9286277527444d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb6ef09_ce526d8a",
+        "filename": "core/fxcodec/image_predictors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T18:22:36Z",
+      "side": 1,
+      "message": "Move this and TiffPredictor() inside image_predictors.cc now?",
+      "revId": "a392952a228b1057cf9f33430a9286277527444d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
