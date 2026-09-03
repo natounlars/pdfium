@@ -16,6 +16,24 @@
       "message": "Intentional deletion?",
       "revId": "58fc6a77f58935b35df49f8e8d6050f156d2c602",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e9a968_64cb2045",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-03T11:05:16Z",
+      "side": 0,
+      "message": "Yes, otherwise this would just return early.",
+      "parentUuid": "a1fb120e_9b1e605b",
+      "revId": "58fc6a77f58935b35df49f8e8d6050f156d2c602",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
