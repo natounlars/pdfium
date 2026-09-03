@@ -332,7 +332,8 @@ ConversionStatus FX_ParseDateUsingFormat(const WideString& value,
   int hour = FX_GetHourFromTime(dt);
   int minute = FX_GetMinFromTime(dt);
   int second = FX_GetSecFromTime(dt);
-  bool is_pm = false;
+  enum class AmPm { kNone, kAm, kPm };
+  AmPm am_pm = AmPm::kNone;
   bool exit_loop = false;
   bool bad_format = false;
   size_t format_idx = 0;
@@ -408,20 +409,36 @@ ConversionStatus FX_ParseDateUsingFormat(const WideString& value,
               format_idx += token_len;
               value_idx += skip;
               break;
-            case 't':
-              if (token_len == 1) {
-                is_pm =
-                    (value_idx < value.GetLength() && value[value_idx] == 'p');
-                ++format_idx;
-                ++value_idx;
-              } else {
-                is_pm =
-                    (value_idx + 1 < value.GetLength() &&
-                     value[value_idx] == 'p' && value[value_idx + 1] == 'm');
-                format_idx += 2;
-                value_idx += 2;
+            case 't': {
+              if (value_idx >= value.GetLength()) {
+                break;
               }
+              wchar_t first_char = FXSYS_towlower(value[value_idx]);
+              if (token_len == 1) {
+                if (first_char == 'p') {
+                  am_pm = AmPm::kPm;
+                  ++value_idx;
+                } else if (first_char == 'a') {
+                  am_pm = AmPm::kAm;
+                  ++value_idx;
+                }
+              } else if (token_len == 2 && value_idx + 1 < value.GetLength()) {
+                wchar_t second_char = FXSYS_towlower(value[value_idx + 1]);
+                if (second_char == 'm') {
+                  if (first_char == 'p') {
+                    am_pm = AmPm::kPm;
+                    value_idx += 2;
+                  } else if (first_char == 'a') {
+                    am_pm = AmPm::kAm;
+                    value_idx += 2;
+                  }
+                }
+              }
+              // If an invalid marker was encountered, value_idx was not
+              // advanced, which triggers the format error check below.
+              format_idx += token_len;
               break;
+            }
           }
         } else if (token_len == 3) {
           switch (format_char) {
@@ -528,8 +545,11 @@ ConversionStatus FX_ParseDateUsingFormat(const WideString& value,
     return ConversionStatus::kBadFormat;
   }
 
-  if (is_pm) {
-    hour += 12;
+  // Adjust 12-hour clock (1-12) to 24-hour clock (0-23).
+  // Evaluated after the format loop because 't' can precede 'h' in format
+  // strings. 12 AM -> 00, 1..11 AM -> 01..11, 12 PM -> 12, 1..11 PM -> 13..23.
+  if (am_pm != AmPm::kNone) {
+    hour = (hour % 12) + (am_pm == AmPm::kPm ? 12 : 0);
   }
 
   // Resolves two-digit year ambiguity using Acrobat's date horizon heuristic:
