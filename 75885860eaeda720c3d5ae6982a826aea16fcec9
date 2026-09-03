@@ -22,6 +22,30 @@
       },
       "revId": "75885860eaeda720c3d5ae6982a826aea16fcec9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bfec9e8_173bb808",
+        "filename": "core/fxcodec/jpeg/rust_scanline_decoder.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T23:31:11Z",
+      "side": 1,
+      "message": "Indeed it should. Done.",
+      "parentUuid": "518a7c00_5752c46d",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "75885860eaeda720c3d5ae6982a826aea16fcec9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
