@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2619d50d_0b05980f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T19:43:31Z",
+      "side": 1,
+      "message": "CL scope has expanded, so update CL description to match.",
+      "revId": "505b353db072d44d02e6b2aead646f9fe9ff102e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cd02d0_06ca5188",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T19:43:31Z",
+      "side": 1,
+      "message": "Yep. These look much better now.",
+      "revId": "505b353db072d44d02e6b2aead646f9fe9ff102e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
