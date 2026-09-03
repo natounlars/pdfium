@@ -9,6 +9,7 @@
 #include <algorithm>
 
 #include "core/fxcrt/fx_2d_size.h"
+#include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxge/calculate_pitch.h"
 
@@ -54,6 +55,33 @@ PredictorType GetPredictor(int predictor) {
     return PredictorType::kTiff;
   }
   return PredictorType::kNone;
+}
+
+DataAndBytesConsumed SwitchPredictor(DataVector<uint8_t> decoded_buf,
+                                     int predictor,
+                                     int colors,
+                                     int bits_per_component,
+                                     int columns,
+                                     uint32_t bytes_consumed) {
+  PredictorType predictor_type = GetPredictor(predictor);
+  switch (predictor_type) {
+    case PredictorType::kNone: {
+      return {std::move(decoded_buf), bytes_consumed};
+    }
+    case PredictorType::kPng: {
+      std::optional<DataVector<uint8_t>> result =
+          PngPredictor(colors, bits_per_component, columns, decoded_buf);
+      if (!result.has_value()) {
+        return {std::move(decoded_buf), FX_INVALID_OFFSET};
+      }
+      return {std::move(result.value()), bytes_consumed};
+    }
+    case PredictorType::kTiff: {
+      bool ret =
+          TiffPredictor(colors, bits_per_component, columns, decoded_buf);
+      return {std::move(decoded_buf), ret ? bytes_consumed : FX_INVALID_OFFSET};
+    }
+  }
 }
 
 void PngPredictLine(pdfium::span<uint8_t> dest_span,
