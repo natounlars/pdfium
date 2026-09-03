@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d6d935_df6f460f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T23:29:21Z",
+      "side": 1,
+      "message": "Newline above.",
+      "revId": "9a809016de62fb841fee39e0d60e64ee41c2782d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd336611_b1ecb814",
+        "filename": "fxjs/fx_date_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T23:29:21Z",
+      "side": 1,
+      "message": "Can this and line 381 combine into `format_idx +\u003d token_len;`? Also on line 415.",
+      "revId": "9a809016de62fb841fee39e0d60e64ee41c2782d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70530ef_33f3b03e",
+        "filename": "fxjs/fx_date_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T23:29:21Z",
+      "side": 1,
+      "message": "AI says: This case was not present in the original code for length-3 tokens. By adding it with an empty break, you\u0027ve prevented it from falling through to the \u0027default\u0027 case (which increments the indices). This will now trigger the \u0027old_value_idx \u003d\u003d value_idx\u0027 error check below, making \u0027yyy\u0027 a format error where previously it would skip 3 characters. If this is a pure refactor, you should remove these two lines.",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 0
+      },
+      "revId": "9a809016de62fb841fee39e0d60e64ee41c2782d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
