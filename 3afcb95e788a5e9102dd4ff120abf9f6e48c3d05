@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3d6d44_12f62b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-03T20:43:11Z",
+      "side": 1,
+      "message": "Link to the API spec in the bug.",
+      "revId": "3afcb95e788a5e9102dd4ff120abf9f6e48c3d05",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
