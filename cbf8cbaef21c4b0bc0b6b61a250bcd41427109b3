@@ -16,6 +16,24 @@
       "message": "Redundant with line 23.",
       "revId": "cbf8cbaef21c4b0bc0b6b61a250bcd41427109b3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775969c9_d51138b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-03T20:04:19Z",
+      "side": 1,
+      "message": "Must\u0027ve skipped the latest patchset, already done ;)",
+      "parentUuid": "daf77764_3f759369",
+      "revId": "cbf8cbaef21c4b0bc0b6b61a250bcd41427109b3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
