@@ -33,6 +33,24 @@
       "message": "I wonder if we should also remove old entries from the reverse map. Like if you do\n\nInsertIntoMaps(1, 2)\nInsertIntoMaps(1, 3)\n\nthen reverse_map_[2] \u003d\u003d 1 still when really 2 shouldn\u0027t be mapped to anything and nothing maps to 2 anymore in the forward map.\n\nMaybe that\u0027s something to think about and change later. I\u0027m not that worried that the results will be bad if we submit this as-is. It seems to me the effect of this is like FPDFText_SetText() might use a glyph from an earlier bfrange that should have been overridden but it will still be some kind of valid-ish mapping. It\u0027s not even clear to me what should happen if a unicode char is not in the CMap and someone tries to use FPDFText_SetText or get the glyph width of that character.\n\nThis CL definitely makes the behavior better than it was before, the min just isn\u0027t the right thing to do.\n\nI think for now it would be helpful to leave a comment about this. Possibly a TODO linking to the bug.",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8aa41d_15f6ac86",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-03T06:46:02Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that only happen if the destcode never receives a new mapping to a different charcode for that destcode? In which cases would that go wrong and actually be an issue?",
+      "parentUuid": "07863b1b_d36062fc",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
