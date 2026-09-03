@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b034af_ce0b9f93",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T19:55:12Z",
+      "side": 1,
+      "message": "Zune does not have a true scanline decoder, it is all or nothing full frame. Also, an in-place decode can\u0027t deal with differing strides.",
+      "parentUuid": "e3c743f8_d704fa9c",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "b7b8874ff54755b30b0a6e614f38f0710eb30393",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a859c18b_47417ac5",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-09-03T18:44:33Z",
       "side": 1,
       "message": "Using floating point for YCCK to CMYK conversion is accurate but might be slower than a fixed-point implementation. Given that JPEG decoding is performance-sensitive, consider a fixed-point version if this shows up in profiles. Also, ensure that `round()` behavior is consistent across platforms if deterministic output is required for tests.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "b7b8874ff54755b30b0a6e614f38f0710eb30393",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24e79db_706ee3c4",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_ffi.rs",
+        "patchSetId": 34
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T19:55:12Z",
+      "side": 1,
+      "message": "Re-written as integers.  Note that round() in rust is consistently and sanely specified.",
+      "parentUuid": "a859c18b_47417ac5",
       "range": {
         "startLine": 113,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef61cf5_25a1cec5",
+        "filename": "core/fxcodec/jpeg/rust_scanline_decoder.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T19:55:12Z",
+      "side": 1,
+      "message": "Do you mean, support this decoder in general? Current plan is build flags. I suspect we will not deploy this in chrome this until it becomes a better impl given the above. But I do want to be able to build an all-rust version without skia.",
+      "parentUuid": "922de9e4_91d79d63",
+      "revId": "b7b8874ff54755b30b0a6e614f38f0710eb30393",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f73556_ca5b7f89",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-09-03T18:44:33Z",
       "side": 1,
       "message": "Should add a helper since this code is copied over.",
+      "revId": "b7b8874ff54755b30b0a6e614f38f0710eb30393",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fcd18b_8d0b18f7",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T19:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f73556_ca5b7f89",
       "revId": "b7b8874ff54755b30b0a6e614f38f0710eb30393",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
