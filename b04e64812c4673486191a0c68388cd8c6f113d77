@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7758f4cc_13b6e55b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-03T21:08:30Z",
+      "side": 1,
+      "message": "Also in ISO 32000-1:2008, 7.10 Functions:\n\n```\nInput values passed to the function shall be clipped to the domain, and output values produced by the function shall be clipped to the range.\n```",
+      "revId": "b04e64812c4673486191a0c68388cd8c6f113d77",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
