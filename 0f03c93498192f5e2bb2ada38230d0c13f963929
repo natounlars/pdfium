@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "223b0083_8158a230",
+        "filename": "core/fxcodec/jpeg/rust_scanline_decoder.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T00:17:30Z",
+      "side": 1,
+      "message": "I meant just remove the DCHECK().",
+      "parentUuid": "5aefcf2c_35658a1c",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a1a4324_ff40ac1a",
         "filename": "core/fxcodec/jpeg/rust_scanline_decoder.cpp",
         "patchSetId": 27
@@ -336,6 +354,24 @@
       "side": 1,
       "message": "Marked as resolved.",
       "parentUuid": "53516379_f2a560e4",
+      "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319d4f5f_8d043ec8",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T00:17:30Z",
+      "side": 1,
+      "message": "The TODO should reference a bug.",
+      "parentUuid": "d79d1cde_6b0eb9a3",
       "revId": "0f03c93498192f5e2bb2ada38230d0c13f963929",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
