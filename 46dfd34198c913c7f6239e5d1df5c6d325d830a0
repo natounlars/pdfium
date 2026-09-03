@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c41134_a8683618",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T17:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c75f07_45910878",
+      "revId": "46dfd34198c913c7f6239e5d1df5c6d325d830a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c506dc_3e0c77ad",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-03T00:54:36Z",
       "side": 1,
       "message": "But doesn\u0027t this defeat the purpose of the comment above?",
+      "revId": "46dfd34198c913c7f6239e5d1df5c6d325d830a0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bf636c_1a0a8f7c",
+        "filename": "core/fxcodec/jpeg/rust_jpeg_context.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-03T17:10:27Z",
+      "side": 1,
+      "message": "good spotting.  Fixed.",
+      "parentUuid": "30c506dc_3e0c77ad",
       "revId": "46dfd34198c913c7f6239e5d1df5c6d325d830a0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
