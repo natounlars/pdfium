@@ -159,6 +159,33 @@ TEST(FXDateHelperTest, GetDayFromTime) {
   }
 }
 
+TEST(FXDateHelperTest, GetDayOfWeekFromTime) {
+  static constexpr struct {
+    double time_ms;
+    int expected_day_of_week;  // 0 = Sunday, 1 = Monday, ..., 6 = Saturday.
+  } kTests[] = {
+      // 1970-01-01 is Thursday.
+      {0, 4},
+      {1 * kMilliSecondsInADay, 5},  // Friday
+      {2 * kMilliSecondsInADay, 6},  // Saturday
+      {3 * kMilliSecondsInADay, 0},  // Sunday
+      {4 * kMilliSecondsInADay, 1},  // Monday
+      {5 * kMilliSecondsInADay, 2},  // Tuesday
+      {6 * kMilliSecondsInADay, 3},  // Wednesday
+      // Negative timestamps before 1970.
+      {-1 * kMilliSecondsInADay, 3},  // 1969-12-31 is Wednesday.
+      {-2 * kMilliSecondsInADay, 2},  // 1969-12-30 is Tuesday.
+      {-3 * kMilliSecondsInADay, 1},  // 1969-12-29 is Monday.
+      {-4 * kMilliSecondsInADay, 0},  // 1969-12-28 is Sunday.
+      {-5 * kMilliSecondsInADay, 6},  // 1969-12-27 is Saturday.
+  };
+
+  for (const auto& test : kTests) {
+    EXPECT_EQ(test.expected_day_of_week, FX_GetDayOfWeekFromTime(test.time_ms))
+        << test.time_ms;
+  }
+}
+
 using FXDateHelperFakeTimeTest = FakeTimeTest;
 
 TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatWithEmptyParams) {
