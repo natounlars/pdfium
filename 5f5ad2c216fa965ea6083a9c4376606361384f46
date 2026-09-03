@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce64ad4a_52638df8",
+        "filename": "core/fxcodec/progressive_decoder_context_delegate.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T01:05:15Z",
+      "side": 0,
+      "message": "Pre-exsting: Need to document the LSB is the bits-per-pixel, similar to FXDIB_Format\u0027s documentation in core/fxge/dib/fx_dib.h.\n\nThen mention the other bytes don\u0027t mean anything and just need to be unique. (Right?)",
+      "revId": "5f5ad2c216fa965ea6083a9c4376606361384f46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1e44a5_8216409b",
+        "filename": "core/fxcodec/progressive_decoder_context_delegate.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T01:05:15Z",
+      "side": 0,
+      "message": "Pre-existing: Probably need a CL like https://pdfium-review.googlesource.com/c/123476 to rename first. Then add `kRgb`.",
+      "revId": "5f5ad2c216fa965ea6083a9c4376606361384f46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
