@@ -105,6 +105,24 @@
       "parentUuid": "92013243_1d30da05",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c7adaf_6b1df2ac",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-03T21:24:17Z",
+      "side": 1,
+      "message": "@ask@chromium.org Am I misreading the code then? I think this would have happened before as well. The only thing the removed code did was making sure that if the code was already in the map, that it would pick the lowest of the two (existing or new). So in the previous situation it was also possible to have orphan entries.",
+      "parentUuid": "89ebf022_f2c2a9ea",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
