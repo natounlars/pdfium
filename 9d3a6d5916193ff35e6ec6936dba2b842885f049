@@ -103,6 +103,24 @@
       "parentUuid": "b59b1b2d_a48eda51",
       "revId": "9d3a6d5916193ff35e6ec6936dba2b842885f049",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7e5667_6d31a2e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-03T23:32:48Z",
+      "side": 1,
+      "message": "... better at higher DPI. At 72 DPI, AGG and Skia oftentimes round different.",
+      "parentUuid": "2b88b10c_70759741",
+      "revId": "9d3a6d5916193ff35e6ec6936dba2b842885f049",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
