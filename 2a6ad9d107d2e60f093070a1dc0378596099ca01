@@ -51,6 +51,24 @@
       "parentUuid": "07863b1b_d36062fc",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903379c5_8b2fe176",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-03T16:27:41Z",
+      "side": 1,
+      "message": "It\u0027s definitely an edge case, I think it\u0027s mostly fine that\u0027s why I said LGTM. It\u0027s just something that wasn\u0027t possible before and now it is possible.\n\nSo that\u0027s why I wanted a comment because it\u0027s subtle and might come up some time in 10 years.",
+      "parentUuid": "fe8aa41d_15f6ac86",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
