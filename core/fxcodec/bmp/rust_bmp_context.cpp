@@ -71,10 +71,6 @@ FXDIB_Format RustBmpContext::GetBitmapFormat(int bits_per_pixel) const {
   return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
 }
 
-ProgressiveDecoderContext::Status RustBmpContext::DecodeImage() {
-  return ContinueDecode();
-}
-
 ProgressiveDecoderContext::Status RustBmpContext::ReadHeader(
     int32_t* width,
     int32_t* height,
@@ -148,17 +144,6 @@ ProgressiveDecoderContext::Status RustBmpContext::ReadHeader(
   return ProgressiveDecoderContext::Status::kSuccess;
 }
 
-ProgressiveDecoderContext::Status RustBmpContext::StartDecode() {
-  ProgressiveDecoderContextDelegate::Format format =
-      (components_ == 4) ? ProgressiveDecoderContextDelegate::Format::kBgra
-                         : ProgressiveDecoderContextDelegate::Format::kBgr;
-  if (!delegate_->PrepareDirectOutput(width_, height_, format)) {
-    return ProgressiveDecoderContext::Status::kError;
-  }
-
-  return ContinueDecode();
-}
-
 FXCODEC_STATUS RustBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
   ProgressiveDecoderContextDelegate::Format format =
       ProgressiveDecoderContextDelegate::Format::kInvalid;
@@ -181,7 +166,7 @@ FXCODEC_STATUS RustBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
   return FXCODEC_STATUS::kDecodeToBeContinued;
 }
 
-ProgressiveDecoderContext::Status RustBmpContext::ContinueDecode() {
+FXCODEC_STATUS RustBmpContext::ContinueDecode() {
   pdfium::span<const uint8_t> src_span = codec_memory_->GetBufferSpan();
   rust::Slice<const uint8_t> src_slice(src_span);
 
@@ -191,25 +176,31 @@ ProgressiveDecoderContext::Status RustBmpContext::ContinueDecode() {
   safe_row_bytes /= 4;
   safe_row_bytes *= 4;
   if (!safe_row_bytes.IsValid()) {
-    return ProgressiveDecoderContext::Status::kError;
+    return FXCODEC_STATUS::kError;
   }
   size_t row_bytes = safe_row_bytes.ValueOrDie();
 
   FX_SAFE_SIZE_T buf_size = row_bytes;
   buf_size *= height_;
   if (!buf_size.IsValid()) {
-    return ProgressiveDecoderContext::Status::kError;
+    return FXCODEC_STATUS::kError;
   }
 
   std::vector<uint8_t> decoded_buf(buf_size.ValueOrDie());
   rust::Slice<uint8_t> out_slice(decoded_buf);
   rust_bmp::DecodeStatus status =
       rust_bmp::decode_bmp_to_buf(src_slice, out_slice, row_bytes);
-  if (status == rust_bmp::DecodeStatus::Continue) {
-    return ProgressiveDecoderContext::Status::kContinue;
+  while (status == rust_bmp::DecodeStatus::Continue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kDecodeFinished;
+    if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
+      return error_status;
+    }
+    src_span = codec_memory_->GetBufferSpan();
+    src_slice = rust::Slice<const uint8_t>(src_span);
+    status = rust_bmp::decode_bmp_to_buf(src_slice, out_slice, row_bytes);
   }
   if (status == rust_bmp::DecodeStatus::Error) {
-    return ProgressiveDecoderContext::Status::kError;
+    return FXCODEC_STATUS::kError;
   }
 
   pdfium::span<const uint8_t> buf_span(decoded_buf);
@@ -219,7 +210,7 @@ ProgressiveDecoderContext::Status RustBmpContext::ContinueDecode() {
     delegate_->ResampleScanline(static_cast<int>(y), row_span);
   }
 
-  return ProgressiveDecoderContext::Status::kSuccess;
+  return FXCODEC_STATUS::kDecodeFinished;
 }
 
 }  // namespace fxcodec

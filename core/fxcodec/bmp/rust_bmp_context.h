@@ -30,7 +30,8 @@ class RustBmpContext final : public ProgressiveDecoderContext {
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
   FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
-  ProgressiveDecoderContext::Status DecodeImage() override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
   ProgressiveDecoderContext::Status ReadHeader(
       int32_t* width,
@@ -38,10 +39,6 @@ class RustBmpContext final : public ProgressiveDecoderContext {
       int32_t* components,
       pdfium::span<const FX_ARGB>* palette,
       CFX_DIBAttribute* attribute);
-
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
-  ProgressiveDecoderContext::Status StartDecode();
-  ProgressiveDecoderContext::Status ContinueDecode();
 
  private:
   bool header_read_ = false;
