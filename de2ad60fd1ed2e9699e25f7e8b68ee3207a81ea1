@@ -70,6 +70,24 @@
       "parentUuid": "250ce970_bc57fd2b",
       "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034e91bc_919f742e",
+        "filename": "testing/resources/javascript/util_scand_expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T00:12:00Z",
+      "side": 1,
+      "message": "Be prepared to click though N alert dialogs...",
+      "parentUuid": "4cb3eb6d_a363e005",
+      "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
