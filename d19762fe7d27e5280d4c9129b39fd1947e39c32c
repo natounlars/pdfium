@@ -35,6 +35,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2518c859_7b4e17ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-04T02:13:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66133c53_bd9570bc",
@@ -81,6 +98,54 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d0b4d1_00de85ea",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-04T02:13:43Z",
+      "side": 1,
+      "message": "I needed to change this for an intermediate version of this. No longer needed, changed back, thanks.",
+      "parentUuid": "515dd47f_e69ec3a7",
+      "range": {
+        "startLine": 1216,
+        "startChar": 8,
+        "endLine": 1216,
+        "endChar": 11
+      },
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee787af_b8e49f94",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-04T02:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66133c53_bd9570bc",
+      "range": {
+        "startLine": 1216,
+        "startChar": 2,
+        "endLine": 1216,
+        "endChar": 7
+      },
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33e3b74_8342cdb5",
@@ -98,6 +163,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb89ad5_701f446c",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-04T02:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33e3b74_8342cdb5",
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c723d31_7011908f",
@@ -111,6 +194,30 @@
       "writtenOn": "2026-09-04T02:09:25Z",
       "side": 1,
       "message": "typo typo",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad96b82_fbdde22f",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-04T02:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c723d31_7011908f",
       "range": {
         "startLine": 29,
         "startChar": 36,
