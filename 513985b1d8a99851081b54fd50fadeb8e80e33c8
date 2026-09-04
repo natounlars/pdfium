@@ -16,6 +16,24 @@
       "message": "Btw @tsepez@chromium.org, this chain is waiting for CL [1] to land, and it seems like your vote may\u0027ve got outdated on that CL at some point.\n\nThe reason is that it would cause a case where there\u0027s a major conflict on that CL if this lands, but a much more minor one on this CL when that lands\n\n[1] - https://pdfium-review.googlesource.com/c/pdfium/+/155510",
       "revId": "513985b1d8a99851081b54fd50fadeb8e80e33c8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c387a7_4ea1a06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-04T17:08:00Z",
+      "side": 1,
+      "message": "Just FYI, take your time :)",
+      "parentUuid": "34759662_589dc7f8",
+      "revId": "513985b1d8a99851081b54fd50fadeb8e80e33c8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
