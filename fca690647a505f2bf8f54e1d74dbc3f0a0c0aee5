@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a544357_972093f5",
+        "filename": "fxjs/fx_date_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T00:54:49Z",
+      "side": 1,
+      "message": "Since the cases in the line 374 switch statement matches line 357-364 in the other statement, just do this once and remove the duplicated code.",
+      "revId": "fca690647a505f2bf8f54e1d74dbc3f0a0c0aee5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
