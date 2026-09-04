@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe0baee_15b696c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T02:09:25Z",
+      "side": 1,
+      "message": "It may be helpful to number lines 11-13 as 1. 2. 3.",
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472c1fc7_a3ce0e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T02:09:25Z",
+      "side": 1,
+      "message": "Will leave tsepez@ to review and approve.",
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66133c53_bd9570bc",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T02:09:25Z",
+      "side": 1,
+      "message": "Might as well go with constexpr.",
+      "range": {
+        "startLine": 1216,
+        "startChar": 2,
+        "endLine": 1216,
+        "endChar": 7
+      },
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515dd47f_e69ec3a7",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T02:09:25Z",
+      "side": 1,
+      "message": "Was fine before as size_t?",
+      "range": {
+        "startLine": 1216,
+        "startChar": 8,
+        "endLine": 1216,
+        "endChar": 11
+      },
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33e3b74_8342cdb5",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T02:09:25Z",
+      "side": 1,
+      "message": "Or just iterate over `runcode_lengths`?",
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c723d31_7011908f",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T02:09:25Z",
+      "side": 1,
+      "message": "typo typo",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "d19762fe7d27e5280d4c9129b39fd1947e39c32c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
