@@ -211,6 +211,24 @@
       "parentUuid": "63f4b598_00ad1101",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81483592_6fb43d68",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-04T21:31:50Z",
+      "side": 1,
+      "message": "I think the confusion is before it was refactored to be a forward map and a reverse map it was a multimap and I was thinking of that. In https://pdfium-review.git.corp.google.com/c/pdfium/+/139310 we missed this orphaned entries in the reverse map thing.\n\nI still think a warning comment would be helpful.",
+      "parentUuid": "0f1f44da_f7c5ff2f",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
