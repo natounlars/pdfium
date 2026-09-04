@@ -10,7 +10,7 @@
 # Column 1: platform: *, win, mac, mac_arm, mac_x86, linux
 # Column 2: v8 support: *, nov8, v8
 # Column 3: xfa support: *, noxfa, xfa
-# Column 4: rendering support: *, agg, gdi, skia
+# Column 4: rendering support: *, agg, gdi, skia, skrifa
 #
 # Column 5 is the optional value (diff parameters):
 # Column 5 (optional): *, or <delta>,<mse>,<win_mse>
@@ -33,6 +33,9 @@
 
 # Sensitive to transparency code changes.
 bug_1258968.in * * * skia
+
+# Skrifa TrueType hinting minor subpixel differences.
+bug_1021762.in * * * skrifa
 
 # Decoder and text subpixel differences.
 resolve_nodes_0.pdf * * * * fuzzy
