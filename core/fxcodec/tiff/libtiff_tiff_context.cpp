@@ -170,6 +170,10 @@ LibtiffTiffContext::LibtiffTiffContext() = default;
 
 LibtiffTiffContext::~LibtiffTiffContext() = default;
 
+FXCODEC_STATUS LibtiffTiffContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
 void TiffDeleter::operator()(TIFF* context) {
   TIFFClose(context);
 }

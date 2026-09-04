@@ -15,6 +15,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/fx_dib.h"
 
 namespace fxcodec {
@@ -156,6 +157,28 @@ ProgressiveDecoderContext::Status RustBmpContext::StartDecode() {
   }
 
   return ContinueDecode();
+}
+
+FXCODEC_STATUS RustBmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  ProgressiveDecoderContextDelegate::Format format =
+      ProgressiveDecoderContextDelegate::Format::kInvalid;
+  switch (components_) {
+    case 1:
+      format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
+      break;
+    case 3:
+      format = ProgressiveDecoderContextDelegate::Format::kBgr;
+      break;
+    case 4:
+      format = ProgressiveDecoderContextDelegate::Format::kBgrx;
+      break;
+    default:
+      return FXCODEC_STATUS::kError;
+  }
+  if (!delegate_->PrepareScanlineResampling(width_, height_, format)) {
+    return FXCODEC_STATUS::kError;
+  }
+  return FXCODEC_STATUS::kDecodeToBeContinued;
 }
 
 ProgressiveDecoderContext::Status RustBmpContext::ContinueDecode() {

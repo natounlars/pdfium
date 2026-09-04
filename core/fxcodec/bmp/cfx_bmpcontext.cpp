@@ -11,7 +11,9 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/fx_codec_def.h"
+#include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/check.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 
 namespace fxcodec {
 
@@ -30,6 +32,29 @@ void CFX_BmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
 
 FXDIB_Format CFX_BmpContext::GetBitmapFormat(int bits_per_pixel) const {
   return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
+FXCODEC_STATUS CFX_BmpContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  ProgressiveDecoderContextDelegate::Format format =
+      ProgressiveDecoderContextDelegate::Format::kInvalid;
+  switch (bmp_.components()) {
+    case 1:
+      format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
+      break;
+    case 3:
+      format = ProgressiveDecoderContextDelegate::Format::kBgr;
+      break;
+    case 4:
+      format = ProgressiveDecoderContextDelegate::Format::kBgrx;
+      break;
+    default:
+      return FXCODEC_STATUS::kError;
+  }
+  if (!delegate_->PrepareScanlineResampling(bmp_.width(), bmp_.height(), format,
+                                            bmp_.palette())) {
+    return FXCODEC_STATUS::kError;
+  }
+  return FXCODEC_STATUS::kDecodeToBeContinued;
 }
 
 ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage() {
