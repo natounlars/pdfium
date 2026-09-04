@@ -34,6 +34,24 @@
       "parentUuid": "16e32d0a_1392141a",
       "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250ce970_bc57fd2b",
+        "filename": "testing/resources/javascript/util_scand_expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T00:08:42Z",
+      "side": 1,
+      "message": "I think one just needs the desktop (Win/Mac) version of Acrobat Reader to load util_scand.pdf. Is running JS in PDF is gated a subscription, that is news to me.",
+      "parentUuid": "007da841_01db7ac6",
+      "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
