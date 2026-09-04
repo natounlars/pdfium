@@ -19,6 +19,11 @@ FX_FILESIZE ProgressiveDecoderContext::GetAvailInput() const {
 void ProgressiveDecoderContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
 }
 
+bool ProgressiveDecoderContext::DetectImageType(ImageInfo* info,
+                                                CFX_DIBAttribute* attribute) {
+  return false;
+}
+
 FXDIB_Format ProgressiveDecoderContext::GetBitmapFormat(
     int bits_per_pixel) const {
   return FXDIB_Format::kBgra;
@@ -35,10 +40,6 @@ FXCODEC_STATUS ProgressiveDecoderContext::StartDecode(
 
 FXCODEC_STATUS ProgressiveDecoderContext::ContinueDecode() {
   return FXCODEC_STATUS::kError;
-}
-
-ProgressiveDecoderContext::Status ProgressiveDecoderContext::DecodeImage() {
-  return Status::kError;
 }
 
 }  // namespace fxcodec

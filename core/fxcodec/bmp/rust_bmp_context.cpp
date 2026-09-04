@@ -4,6 +4,7 @@
 
 #include "core/fxcodec/bmp/rust_bmp_context.h"
 
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -14,6 +15,7 @@
 #include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/fx_dib.h"
@@ -65,6 +67,66 @@ FX_FILESIZE RustBmpContext::GetAvailInput() const {
 
 void RustBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   SetCodecMemory(std::move(codec_memory));
+}
+
+bool RustBmpContext::DetectImageType(ImageInfo* info,
+                                     CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  pdfium::span<const FX_ARGB> palette;
+  int width = 0;
+  int height = 0;
+  int components = 0;
+  ProgressiveDecoderContext::Status read_result =
+      ReadHeader(&width, &height, &components, &palette, attribute);
+  while (read_result == ProgressiveDecoderContext::Status::kContinue) {
+    FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+    if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
+      return false;
+    }
+    read_result = ReadHeader(&width, &height, &components, &palette, attribute);
+  }
+  if (read_result != ProgressiveDecoderContext::Status::kSuccess) {
+    return false;
+  }
+  FXDIB_Format format = FXDIB_Format::kInvalid;
+  ProgressiveDecoderContextDelegate::Format src_format =
+      ProgressiveDecoderContextDelegate::Format::kInvalid;
+  switch (components) {
+    case 1:
+      src_format = ProgressiveDecoderContextDelegate::Format::k8bppRgb;
+      format = FXDIB_Format::k8bppRgb;
+      break;
+    case 3:
+      src_format = ProgressiveDecoderContextDelegate::Format::kBgr;
+      format = FXDIB_Format::kBgr;
+      break;
+    case 4:
+      src_format = ProgressiveDecoderContextDelegate::Format::kBgrx;
+      format = FXDIB_Format::kBgrx;
+      break;
+    default:
+      return false;
+  }
+
+  static constexpr uint32_t kNoPitch = 0;
+  std::optional<CFX_DIBitmap::PitchAndSize> needed_data =
+      CFX_DIBitmap::CalculatePitchAndSize(width, height, format, kNoPitch);
+  if (!needed_data.has_value()) {
+    return false;
+  }
+  uint32_t available_data = pdfium::checked_cast<uint32_t>(
+      delegate_->GetTotalInputSize() - delegate_->GetCurrentInputPosition() +
+      GetAvailInput());
+  if (needed_data.value().size / components > available_data) {
+    return false;
+  }
+  info->width = width;
+  info->height = height;
+  info->components_count = components;
+  info->bits_per_component = 8;
+  info->format = src_format;
+  info->palette = palette;
+  return true;
 }
 
 FXDIB_Format RustBmpContext::GetBitmapFormat(int bits_per_pixel) const {
