@@ -175,6 +175,24 @@
       "parentUuid": "d5c7adaf_6b1df2ac",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f4b598_00ad1101",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-04T15:20:46Z",
+      "side": 1,
+      "message": "@aryankrishnan4b@gmail.com, yeah so there is no real difference, in both situations the reverse map contains \"{2:1, 3:1}\".",
+      "parentUuid": "d5559390_7053740a",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
