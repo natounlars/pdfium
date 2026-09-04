@@ -28,6 +28,10 @@ void CFX_BmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   bmp_.SetInputBuffer(std::move(codec_memory));
 }
 
+FXDIB_Format CFX_BmpContext::GetBitmapFormat(int bits_per_pixel) const {
+  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
 ProgressiveDecoderContext::Status CFX_BmpContext::DecodeImage() {
   return bmp_.DecodeImage();
 }

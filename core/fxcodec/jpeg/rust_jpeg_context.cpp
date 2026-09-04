@@ -131,6 +131,10 @@ void RustJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }
 
+FXDIB_Format RustJpegContext::GetBitmapFormat(int bits_per_pixel) const {
+  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
 FXCODEC_STATUS RustJpegContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
   bitmap_ = std::move(bitmap);
   FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;

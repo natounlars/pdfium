@@ -66,6 +66,10 @@ void RustBmpContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   SetCodecMemory(std::move(codec_memory));
 }
 
+FXDIB_Format RustBmpContext::GetBitmapFormat(int bits_per_pixel) const {
+  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
+}
+
 ProgressiveDecoderContext::Status RustBmpContext::DecodeImage() {
   return ContinueDecode();
 }
