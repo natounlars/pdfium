@@ -124,6 +124,24 @@
       "parentUuid": "6f84d7ad_69211265",
       "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1325ed_d7092bc3",
+        "filename": "testing/resources/javascript/util_scand_expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T18:07:23Z",
+      "side": 1,
+      "message": "1. https://pdfium-review.googlesource.com/44850?tab\u003dcomments is relevant. Date-only tests default to 00:00:00 local time (08:00:00 GMT for PST).  This also applies to the latter tests, but we can get better PDFium/Acrobat comparisons using getHours() or getDate(), at the cost of worse test coverage.\n2. To clarify, PDFium doesn\u0027t error. I added dates to the strings and still have some failures:\n\n```\nexpect(\"util.scand(\u0027yyyy/mm/dd s:MM:hh\u0027, \u00272014/05/09 3:22:11\u0027).getHours()\", 11);\nexpect(\"util.scand(\u0027yyyy/mm/dd hh:MM:ss tt\u0027, \u00272014/05/09 12:22:03 am\u0027).getHours()\", 0);\nexpect(\"util.scand(\u0027yyyy/mm/dd hh:MM:ss t\u0027, \u00272014/05/09 12:22:03 a\u0027).getHours()\", 0);\n```\n\nAcrobat got 3, 12, 12 respectively instead. Seems like Acrobat doesn\u0027t handle reverse order (s:MM:hh). 12am cases seems like an Acrobat bug.",
+      "parentUuid": "6a8a5330_26547de7",
+      "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
