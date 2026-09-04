@@ -313,7 +313,8 @@ source_set("fx_lcms2") {
   deps = [ "../core/fxcrt" ]
 }
 
-if (!build_with_chromium) {
+if (!build_with_chromium &&
+    (!pdf_enable_rust_jpeg || is_win || pdf_enable_xfa)) {
   declare_args() {
     # Uses system libjpeg. If true, overrides use_libjpeg_turbo.
     use_system_libjpeg = false
