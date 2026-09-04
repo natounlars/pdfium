@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd2e959_68e2349f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T00:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d6d935_df6f460f",
+      "revId": "9a809016de62fb841fee39e0d60e64ee41c2782d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd336611_b1ecb814",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b6c0b4_faa1daf6",
+        "filename": "fxjs/fx_date_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T00:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd336611_b1ecb814",
+      "revId": "9a809016de62fb841fee39e0d60e64ee41c2782d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f70530ef_33f3b03e",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-09-03T23:29:21Z",
       "side": 1,
       "message": "AI says: This case was not present in the original code for length-3 tokens. By adding it with an empty break, you\u0027ve prevented it from falling through to the \u0027default\u0027 case (which increments the indices). This will now trigger the \u0027old_value_idx \u003d\u003d value_idx\u0027 error check below, making \u0027yyy\u0027 a format error where previously it would skip 3 characters. If this is a pure refactor, you should remove these two lines.",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 0
+      },
+      "revId": "9a809016de62fb841fee39e0d60e64ee41c2782d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aecb4107_c5603a72",
+        "filename": "fxjs/fx_date_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T00:11:38Z",
+      "side": 1,
+      "message": "The AI might\u0027ve been reviewing the code blocks in isolation. This else if block is equivalent from before:\n\n```\n        } else if (remaining \u003d\u003d 2 || format[format_idx + 3] !\u003d format_char) {\n```\nand\n```\n        } else if (token_len \u003d\u003d 3) {\n```",
+      "parentUuid": "f70530ef_33f3b03e",
       "range": {
         "startLine": 452,
         "startChar": 0,
