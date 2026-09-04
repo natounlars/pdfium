@@ -193,6 +193,24 @@
       "parentUuid": "d5559390_7053740a",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1f44da_f7c5ff2f",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-04T17:07:46Z",
+      "side": 1,
+      "message": "Yes, it was true in the previous situation as well. The point i tried to highlight is the mechanism by which this extra entry is created differs in either case. Should have tried to be more clear about that in my comment :).\n\nAnyway, leaving this unresolved as a reminder to add that TODO (even if its a pre-existing issue it\u0027s good to keep track of these).",
+      "parentUuid": "63f4b598_00ad1101",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
