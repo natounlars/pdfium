@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f57d54_42b7491d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-04T14:58:09Z",
+      "side": 1,
+      "message": "Nit: Listing CLs directly in the middle may make this harder to read. Suggestion:\n\nWrite CL [1] here\n\nand then, before the bug and Change ID lines, add\n\n[1] - https://pdfium-review.googlesource.com/c/pdfium/+/95390",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5522d6e5_94dbd293",
@@ -14,6 +31,23 @@
       "writtenOn": "2026-09-02T21:03:46Z",
       "side": 1,
       "message": "LGTM but I don\u0027t have pdfium vote permissions so you\u0027ll have to wait for the others.",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a8ef1f_3992765b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-04T14:58:09Z",
+      "side": 1,
+      "message": "Running a linux bot shows that a few changes are needed in a few of the `FPDFSaveWithFontSubsetEmbedderTest`s",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -121,6 +155,24 @@
       "side": 1,
       "message": "@ask@chromium.org Am I misreading the code then? I think this would have happened before as well. The only thing the removed code did was making sure that if the code was already in the map, that it would pick the lowest of the two (existing or new). So in the previous situation it was also possible to have orphan entries.",
       "parentUuid": "89ebf022_f2c2a9ea",
+      "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5559390_7053740a",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-04T14:58:09Z",
+      "side": 1,
+      "message": "Hi, want to add to this conversation\n\nLet us look through the code path:\n\nOld:\n```\nCall 1:\nMap now becomes {1: 2}\nand it should insert succesfully.\n\nNow reverse map inserts {2 : 1}\nand it should, again insert succesfully.\n\nCall 2:\nMap insertion failed, inserted \u003d false\nit goes into the if statement and remains {1: 2}, because minimum of 2 and 3 is 2.\n\nAnd then when inserting to the reverse map {3: 1} is inserted (maing it {2:1, 3:1}), when it shouldn\u0027t be.\n\nIn this state, {3:1} is there but shouldn\u0027t be.\n```\n\nNew:\n```\nCall 1:\nMap becomes {1:2}\nReverse becomes {2:1}\n\nCall 2:\nMap becomes {1:3}\nReverse becomes {2:1, 3:1}\n\n{2:1} is there but shouldn\u0027t be.\n```\n\nSo there was an orphan-entry issue before, which is no longer there in the new code. Instead, there is a new issue that adds a different entry than the previous bug. As @ask@chromium.org mentioned, best to leave it as a TODO for now.",
+      "parentUuid": "d5c7adaf_6b1df2ac",
       "revId": "2a6ad9d107d2e60f093070a1dc0378596099ca01",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
