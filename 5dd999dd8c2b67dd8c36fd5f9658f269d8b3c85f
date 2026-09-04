@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c07fc6_cb35707d",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T19:04:41Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "5dd999dd8c2b67dd8c36fd5f9658f269d8b3c85f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd90ba22_4dd2e6b0",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T19:04:41Z",
+      "side": 1,
+      "message": "IWYU",
+      "range": {
+        "startLine": 239,
+        "startChar": 36,
+        "endLine": 239,
+        "endChar": 48
+      },
+      "revId": "5dd999dd8c2b67dd8c36fd5f9658f269d8b3c85f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c65e88a_b281f259",
+        "filename": "core/fxcodec/image_predictors.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T19:04:41Z",
+      "side": 1,
+      "message": "BTW, should these all be wrapped in a namespace like `fxcodec`?",
+      "revId": "5dd999dd8c2b67dd8c36fd5f9658f269d8b3c85f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
