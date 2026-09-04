@@ -249,6 +249,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5e1ec51_c955d180",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-04T07:05:22Z",
+      "side": 1,
+      "message": "Are you file sizes compressed or uncompressed?\n\nI tested by writing a test program that marked every text object in PDF32000_2008.pdf as dirty, and then resaving the PDF. If the output PDF is uncompressed, then this CL reduces the file size from 41649805 to 41535412 for a 0.27% reduction. However, when the output PDF is compressed, which is the more common way PDFs get generated, then this CL causes the file size to go up from 22416217 to 22454491. Comparing the compressed outputs, most (all?) data streams compressed better without this CL.",
+      "parentUuid": "f4a88247_0456ae10",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a74bbd08_c76b6e2e",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
