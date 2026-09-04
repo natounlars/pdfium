@@ -88,6 +88,24 @@
       "parentUuid": "4cb3eb6d_a363e005",
       "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f84d7ad_69211265",
+        "filename": "testing/resources/javascript/util_scand_expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-04T00:35:33Z",
+      "side": 1,
+      "message": "Seems to be some existing problems with this.\n\n1. For all the Tuesday tests, the hh:mm:ss time is always 08:00:00, so those tests fail.\n2. All the Friday tests have an error that the result is null, I think because of it not having the date (they all use some variant of hh:mm:ss and not dd:mm:yy).\n\nSo I\u0027m unable to check due to (2).",
+      "parentUuid": "034e91bc_919f742e",
+      "revId": "de2ad60fd1ed2e9699e25f7e8b68ee3207a81ea1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
