@@ -267,6 +267,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b29a0c1_b1b5d8c3",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5050298
+      },
+      "writtenOn": "2026-09-05T03:52:08Z",
+      "side": 1,
+      "message": "@thestig@chromium.org : measured on uncompressed streams only! Your results are very useful, especially the difference after compression. I think, Flate is finding uniform TJ only streams(repeated patterns) good for compression! Will take a closer look at the compressed output \u0026 investigate whether this change provides any practical benefit there.",
+      "parentUuid": "c5e1ec51_c955d180",
+      "revId": "e49d7ff375cb11f3b06aa1f7cdcaae977613f7d2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a74bbd08_c76b6e2e",
         "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
         "patchSetId": 1
