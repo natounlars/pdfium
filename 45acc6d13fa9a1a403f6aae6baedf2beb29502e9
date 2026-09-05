@@ -178,6 +178,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1223bb23_6206cc05",
+        "filename": "core/fxcodec/jpeg/jpegmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-05T11:19:41Z",
+      "side": 1,
+      "message": "Now that SkiaScanlineDecoder has been replaced with RustJpegScanlineDecoder, I don\u0027t see a way to implement this anymore (and it having any benefit). Only way would probably to upstream a change to zune-jpeg so that when you request BGR, it would be able to use AVX2 and NEON converters, which it won\u0027t be able to do now. So in short: implementing this in RustJpegScanlineDecoder right now would be a performance regression without upstream changes.",
+      "parentUuid": "de366930_6678a4b6",
+      "revId": "45acc6d13fa9a1a403f6aae6baedf2beb29502e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdccddfa_f992059c",
