@@ -21,8 +21,10 @@ RetainPtr<CPDF_Array> CreateWidthsArray(
     const std::map<uint32_t, uint32_t>& widths);
 
 // Loads the charcode to unicode mapping into a stream. It is the caller's
-// responsibility to add it to a `CPDF_Document` if necessary.
+// responsibility to add it to a `CPDF_Document` if necessary. A charcode maps
+// to exactly one unicode, so callers holding several candidates for a charcode
+// must choose between them first.
 RetainPtr<CPDF_Stream> LoadUnicode(
-    const std::multimap<uint32_t, uint32_t>& to_unicode);
+    const std::map<uint32_t, uint32_t>& to_unicode);
 
 #endif  // CORE_FPDFAPI_EDIT_CPDF_FONT_UTIL_H_
