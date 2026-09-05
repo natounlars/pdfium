@@ -90,6 +90,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16057d0_6b5b7098",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8751
+      },
+      "writtenOn": "2026-09-05T11:13:51Z",
+      "side": 1,
+      "message": "Thanks for this API addition. From my downstream perspective, passing through the flag value to the embedder, unchanged, is exactly what I would have hoped for.",
+      "parentUuid": "f74becf2_2c6ffe4c",
+      "revId": "2efa5a4c066cbca828ac02b401c9d16d5a1e090b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a02433e_62ed6488",
