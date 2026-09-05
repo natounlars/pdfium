@@ -16,6 +16,107 @@
       "message": "tsepez: ping :)",
       "revId": "0ecb1bdd4e154370a2257edfa4c44f5d9c2689f6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b525d6_548c8e58",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-05T15:08:46Z",
+      "side": 1,
+      "message": "nit: use google_style variable naming while at it.",
+      "range": {
+        "startLine": 1240,
+        "startChar": 13,
+        "endLine": 1240,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc63bc68_39642de0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/jbig2/jbig2_context.cpp",
+              "range": {
+                "startLine": 1240,
+                "startChar": 0,
+                "endLine": 1241,
+                "endChar": 0
+              },
+              "replacement": "    uint32_t temp;\n"
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_context.cpp",
+              "range": {
+                "startLine": 1245,
+                "startChar": 0,
+                "endLine": 1246,
+                "endChar": 0
+              },
+              "replacement": "      if (stream_-\u003ereadNBits(2, \u0026temp) !\u003d 0) {\n"
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_context.cpp",
+              "range": {
+                "startLine": 1248,
+                "startChar": 0,
+                "endLine": 1249,
+                "endChar": 0
+              },
+              "replacement": "      run \u003d temp + 3;\n"
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_context.cpp",
+              "range": {
+                "startLine": 1250,
+                "startChar": 0,
+                "endLine": 1251,
+                "endChar": 0
+              },
+              "replacement": "      if (stream_-\u003ereadNBits(3, \u0026temp) !\u003d 0) {\n"
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_context.cpp",
+              "range": {
+                "startLine": 1253,
+                "startChar": 0,
+                "endLine": 1254,
+                "endChar": 0
+              },
+              "replacement": "      run \u003d temp + 3;\n"
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_context.cpp",
+              "range": {
+                "startLine": 1255,
+                "startChar": 0,
+                "endLine": 1256,
+                "endChar": 0
+              },
+              "replacement": "      if (stream_-\u003ereadNBits(7, \u0026temp) !\u003d 0) {\n"
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_context.cpp",
+              "range": {
+                "startLine": 1258,
+                "startChar": 0,
+                "endLine": 1259,
+                "endChar": 0
+              },
+              "replacement": "      run \u003d temp + 11;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ecb1bdd4e154370a2257edfa4c44f5d9c2689f6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
