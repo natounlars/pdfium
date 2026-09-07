@@ -3,6 +3,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf238704_547887a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-07T16:50:27Z",
+      "side": 1,
+      "message": "Nit: again set this aside at the bottom rather than having the reader parse this link.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f297c3_edfc4644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-07T16:50:27Z",
+      "side": 1,
+      "message": "Code seems fine to me; can\u0027t LGTM, though.\n\nMaybe just some nits to tighten up the docs; otherwise, it looks good unless I\u0027m missing something obvious.\n\nSidenote: ran some checks on windows, Mac, linux as well as presubmit and those look good.",
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa693fb_73e39c8d",
+        "filename": "core/fpdfapi/edit/cpdf_font_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-07T16:50:27Z",
+      "side": 1,
+      "message": "Nit: omit this.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d14c92_bbfb5ab5",
+        "filename": "core/fxcrt/fx_extension.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-07T16:50:27Z",
+      "side": 1,
+      "message": "Nit: omit or comma after character becaues \"in its own right\" is a transitional phrase thats additional information.",
+      "range": {
+        "startLine": 74,
+        "startChar": 38,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d717835b_1a2d38ab",
         "filename": "fpdfsdk/fpdf_edittext.cpp",
         "patchSetId": 3
@@ -50,6 +136,23 @@
       "side": 1,
       "message": "It contains the new method FXSYS_IsUndecomposedCharacter, which has to be placed there because it is not allowed to import unicode directly.",
       "parentUuid": "d717835b_1a2d38ab",
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c946a6_713b0eeb",
+        "filename": "fpdfsdk/fpdf_edittext.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-07T16:50:27Z",
+      "side": 1,
+      "message": "replace \"so keep this deterministic.\" with \"so use the lower unicode.\" perhaps",
       "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
