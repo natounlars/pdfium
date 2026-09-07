@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d717835b_1a2d38ab",
+        "filename": "fpdfsdk/fpdf_edittext.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-07T06:39:21Z",
+      "side": 1,
+      "message": "Whys is this included exactly?",
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
