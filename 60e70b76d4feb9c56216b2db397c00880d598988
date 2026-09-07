@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "46aa5675_b1707adf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-07T18:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf238704_547887a0",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "81f297c3_edfc4644",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "179bb700_72d7df88",
+        "filename": "core/fpdfapi/edit/cpdf_font_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-07T18:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa693fb_73e39c8d",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9d14c92_bbfb5ab5",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-09-07T16:50:27Z",
       "side": 1,
       "message": "Nit: omit or comma after character becaues \"in its own right\" is a transitional phrase thats additional information.",
+      "range": {
+        "startLine": 74,
+        "startChar": 38,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3009e813_46dabee7",
+        "filename": "core/fxcrt/fx_extension.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-07T18:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d14c92_bbfb5ab5",
       "range": {
         "startLine": 74,
         "startChar": 38,
@@ -153,6 +225,24 @@
       "writtenOn": "2026-09-07T16:50:27Z",
       "side": 1,
       "message": "replace \"so keep this deterministic.\" with \"so use the lower unicode.\" perhaps",
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3feb3a_cf49dbca",
+        "filename": "fpdfsdk/fpdf_edittext.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-07T18:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c946a6_713b0eeb",
       "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
