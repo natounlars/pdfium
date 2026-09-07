@@ -71,6 +71,15 @@ inline bool FXSYS_iswspace(wchar_t c) {
   return u_isspace(c);
 }
 
+// Returns true if `c` is a character rather than a duplicate that Unicode
+// decomposes to another character. U+4E00 is one; U+2F00, the Kangxi radical
+// drawn the same way, is not, and neither is U+F906, a compatibility
+// ideograph, nor U+00A0, a no-break space.
+inline bool FXSYS_IsUndecomposedCharacter(char32_t c) {
+  return u_getIntPropertyValue(static_cast<UChar32>(c),
+                               UCHAR_DECOMPOSITION_TYPE) == U_DT_NONE;
+}
+
 inline constexpr bool FXSYS_IsOctalDigit(char c) {
   return c >= '0' && c <= '7';
 }
