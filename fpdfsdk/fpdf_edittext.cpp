@@ -33,6 +33,7 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/containers/contains.h"
+#include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
@@ -232,6 +233,17 @@ RetainPtr<CPDF_Font> LoadSimpleFont(CPDF_Document* doc,
   return CPDF_DocPageData::FromDocument(doc)->GetFont(std::move(font_dict));
 }
 
+// Returns true if `candidate` is the better unicode to record for a glyph that
+// `current` also reaches.
+bool PrefersUnicode(uint32_t candidate, uint32_t current) {
+  bool candidate_stands_alone = FXSYS_IsUndecomposedCharacter(candidate);
+  if (candidate_stands_alone != FXSYS_IsUndecomposedCharacter(current)) {
+    return candidate_stands_alone;
+  }
+  // Neither is preferable to the other, so use the lower unicode.
+  return candidate < current;
+}
+
 RetainPtr<CPDF_Font> LoadCompositeFont(CPDF_Document* doc,
                                        std::unique_ptr<CFX_Font> font,
                                        pdfium::span<const uint8_t> font_data,
@@ -259,13 +271,21 @@ RetainPtr<CPDF_Font> LoadCompositeFont(CPDF_Document* doc,
   cid_font_dict->SetNewFor<CPDF_Reference>("FontDescriptor", doc,
                                            font_descriptor_dict->GetObjNum());
 
-  std::multimap<uint32_t, uint32_t> to_unicode;
+  // A font's cmap routinely reaches one glyph from several unicodes, most
+  // often a CJK ideograph and its compatibility form. It records no preference
+  // between them, and a ToUnicode CMap maps each charcode to one unicode, so
+  // choose here rather than emitting every candidate and leaving a reader to
+  // resolve the overlap.
+  std::map<uint32_t, uint32_t> to_unicode;
   std::map<uint32_t, uint32_t> widths;
   for (const auto& item : char_codes_and_indices) {
     if (!pdfium::Contains(widths, item.glyph_index)) {
       widths[item.glyph_index] = font->GetGlyphWidth(item.glyph_index);
     }
-    to_unicode.emplace(item.glyph_index, item.char_code);
+    auto [it, inserted] = to_unicode.insert({item.glyph_index, item.char_code});
+    if (!inserted && PrefersUnicode(item.char_code, it->second)) {
+      it->second = item.char_code;
+    }
   }
   cid_font_dict->SetNewFor<CPDF_Reference>(
       "W", doc, doc->AddIndirectObject(CreateWidthsArray(widths)));
