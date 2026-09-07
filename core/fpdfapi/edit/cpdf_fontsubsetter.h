@@ -65,8 +65,8 @@ class CPDF_FontSubsetter {
     // Mapping of char codes to their widths.
     std::map<uint32_t, uint32_t> char_code_to_width;
 
-    // Mapping of char codes to unicode, allowing duplicate entries.
-    std::multimap<uint32_t, uint32_t> char_code_to_unicode;
+    // Mapping of char codes to unicode.
+    std::map<uint32_t, uint32_t> char_code_to_unicode;
   };
 
   // Gets the subset candidates from all pages. `new_obj_nums` must be sorted in

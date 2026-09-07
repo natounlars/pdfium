@@ -381,7 +381,7 @@ void CPDF_ToUnicodeMap::InsertIntoMaps(uint32_t code, uint32_t destcode) {
   map_[code] = destcode;
   reverse_map_[destcode] = code;
 
-  // TODO(crbug.com/554790604): Two rough edges remain here.
+  // TODO(crbug.com/554790604): One rough edge remains here.
   //
   // A superseded mapping leaves an orphaned entry behind in `reverse_map_`:
   // after InsertIntoMaps(1, 2) and then InsertIntoMaps(1, 3), `map_` holds
@@ -389,16 +389,4 @@ void CPDF_ToUnicodeMap::InsertIntoMaps(uint32_t code, uint32_t destcode) {
   // answers 1 for a mapping that no longer exists. Rebuilding `reverse_map_`
   // from the finished `map_` removes those, but it changes which charcode
   // font subsetting picks, so it needs its own change.
-  //
-  // Also, last-wins is only meaningful for a CMap that a producer authored.
-  // LoadCompositeFont() collects a font's cmap into a multimap keyed by glyph,
-  // so a glyph that several unicodes reach contributes several entries, and
-  // LoadUnicode() then emits overlapping bfranges for it. Which of those wins
-  // comes down to the order they were emitted in rather than to the font, and
-  // no ordering is right for all of them. Among the pairs
-  // FPDFSaveWithFontSubsetEmbedderTest covers, last-wins picks U+4E00 over
-  // U+2F00, which is the better answer, but also U+F906 over U+53E5 and
-  // U+00A0 over U+0020, which are worse; lowest-wins gets those same three
-  // the other way round. Making that CMap map each charcode once is the real
-  // fix.
 }

@@ -118,7 +118,7 @@ RetainPtr<CPDF_Array> CreateWidthsArray(
 }
 
 RetainPtr<CPDF_Stream> LoadUnicode(
-    const std::multimap<uint32_t, uint32_t>& to_unicode) {
+    const std::map<uint32_t, uint32_t>& to_unicode) {
   // A map charcode->unicode
   std::map<uint32_t, uint32_t> char_to_unicode_map;
   // A map <char_start, char_end> to vector v of unicode characters of size (end
