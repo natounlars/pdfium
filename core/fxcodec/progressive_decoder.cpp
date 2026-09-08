@@ -140,7 +140,8 @@ bool ProgressiveDecoder::PrepareScanlineResampling(
     Format src_format,
     pdfium::span<const FX_ARGB> palette,
     std::optional<FX_ARGB> fill_argb) {
-  if (!device_bitmap_) {
+  if (!device_bitmap_ || src_format == Format::kInvalid || src_width <= 0 ||
+      src_height <= 0) {
     return false;
   }
   src_width_ = src_width;
@@ -225,7 +226,8 @@ bool ProgressiveDecoder::DetectImageType(FXCODEC_IMAGE_TYPE imageType,
     context_->Input(codec_memory_);
   }
   ProgressiveDecoderContext::ImageInfo info;
-  if (!context_->DetectImageType(&info, pAttribute)) {
+  if (!context_->DetectImageType(&info, pAttribute) ||
+      info.format == Format::kInvalid) {
     context_.reset();
     status_ = FXCODEC_STATUS::kError;
     return false;
