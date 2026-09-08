@@ -33,6 +33,159 @@
       "message": "tsepez: ping 😊\n\n(Noticeably smaller than the previous one, and deletes a good bit more than it adds)",
       "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2b3864_aa0f2c08",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-08T22:59:55Z",
+      "side": 1,
+      "message": "nit: ditto, prefer these before dtor.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "103d2d2d_bd30d11f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "CJBig2_HuffmanTable::~CJBig2_HuffmanTable() \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec1ef78_71dd893b",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-08T22:59:55Z",
+      "side": 1,
+      "message": "nit: prefer these before destructor.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fdf8fe86_41bb7bf9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  CJBig2_HuffmanTable();\n"
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  ~CJBig2_HuffmanTable();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6156aa4_cbdcbe0e",
+        "filename": "core/fxcodec/jbig2/jbig2_sdd_proc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-08T22:59:55Z",
+      "side": 1,
+      "message": "nit: yeah, ok, but I think comment isn\u0027t really needed for well-known vector two-arg constructors.",
+      "range": {
+        "startLine": 314,
+        "startChar": 45,
+        "endLine": 314,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "06553aca_4b08f346",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/jbig2/jbig2_sdd_proc.cpp",
+              "range": {
+                "startLine": 313,
+                "startChar": 0,
+                "endLine": 315,
+                "endChar": 0
+              },
+              "replacement": "          std::vector\u003cuint8_t\u003e SBSYMCODES(pDecoder-\u003eSBNUMSYMS, SBSYMCODELEN);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
