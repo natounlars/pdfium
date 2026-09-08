@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a79d896_532914c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-08T23:35:16Z",
+      "side": 1,
+      "message": "crrev.com/c/8356634 is shorter",
+      "revId": "e1b6aa4d099a711a7ee31771a659e427db95c2fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1c0b19_9143281d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-08T23:35:16Z",
+      "side": 1,
+      "message": "Note that there\u0027s no CQ.",
+      "revId": "e1b6aa4d099a711a7ee31771a659e427db95c2fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
