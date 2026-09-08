@@ -33,6 +33,24 @@
       "message": "Is this intentional? I think the only callers that can reach here are tests. Seems weird for tests to always get an error status.",
       "revId": "7a3e524003ca110388b07eb3162aa0a47ce8feb8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548c0c19_7dd36cf6",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-08T23:16:15Z",
+      "side": 1,
+      "message": "Tests do not always get an error status. If the image data is valid, DetectImageType() on line 728 succeeds and returns FXCODEC_STATUS::kFrameReady on line 731. The change mirrors lines 749–751 at the end of the function.",
+      "parentUuid": "16a7f27c_e89c33db",
+      "revId": "7a3e524003ca110388b07eb3162aa0a47ce8feb8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
