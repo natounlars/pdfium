@@ -121,14 +121,20 @@ bool LibjpegJpegContext::DetectImageType(ImageInfo* info,
       case kFatal:
       case kError:
         return false;
-      case kOk:
+      case kOk: {
+        ProgressiveDecoderContextDelegate::Format format =
+            GetCodecFormat(components);
+        if (format == ProgressiveDecoderContextDelegate::Format::kInvalid) {
+          return false;
+        }
         info->width = width;
         info->height = height;
         info->components_count = components;
         info->bits_per_component = 8;
-        info->format = GetCodecFormat(components);
+        info->format = format;
         info->palette = {};
         return true;
+      }
       case kNeedsMoreInput: {
         FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
         SyncCodecMemory();
@@ -160,11 +166,14 @@ FXCODEC_STATUS LibjpegJpegContext::StartDecode() {
       return error_status;
     }
   }
+  ProgressiveDecoderContextDelegate::Format src_format =
+      GetCodecFormat(common_.cinfo.num_components);
+  if (src_format == ProgressiveDecoderContextDelegate::Format::kInvalid) {
+    return FXCODEC_STATUS::kError;
+  }
   FX_SAFE_SIZE_T line_size = common_.cinfo.image_width;
   line_size *= common_.cinfo.num_components;
   line_buf_.resize(FxAlignToBoundary<4>(line_size).ValueOrDie());
-  ProgressiveDecoderContextDelegate::Format src_format =
-      GetCodecFormat(common_.cinfo.num_components);
   if (!delegate_->PrepareScanlineResampling(
           common_.cinfo.image_width, common_.cinfo.image_height, src_format)) {
     return FXCODEC_STATUS::kError;
