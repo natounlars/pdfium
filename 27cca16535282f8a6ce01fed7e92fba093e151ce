@@ -35,6 +35,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5067f7d9_46fad648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-08T23:46:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a2b3864_aa0f2c08",
@@ -82,6 +99,30 @@
           ]
         }
       ],
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84477cd6_d89276d6",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-08T23:46:33Z",
+      "side": 1,
+      "message": "Possibly done too 😊",
+      "parentUuid": "7a2b3864_aa0f2c08",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 53
+      },
       "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -147,6 +188,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c79fd19_277f9713",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-08T23:46:33Z",
+      "side": 1,
+      "message": "Not 100% sure what the suggested edit is as it put these on lines 1/2, before the class decl. Took a guess; possibly done 😊",
+      "parentUuid": "0ec1ef78_71dd893b",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6156aa4_cbdcbe0e",
@@ -184,6 +249,30 @@
           ]
         }
       ],
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26875926_44b36d33",
+        "filename": "core/fxcodec/jbig2/jbig2_sdd_proc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-08T23:46:33Z",
+      "side": 1,
+      "message": "idk, I\u0027ve been using this language for a few short decades now, and I can never remember the order 😅",
+      "parentUuid": "e6156aa4_cbdcbe0e",
+      "range": {
+        "startLine": 314,
+        "startChar": 45,
+        "endLine": 314,
+        "endChar": 56
+      },
       "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
