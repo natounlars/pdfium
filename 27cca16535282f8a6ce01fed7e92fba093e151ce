@@ -275,6 +275,30 @@
       },
       "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f33ae68_f80bf936",
+        "filename": "core/fxcodec/jbig2/jbig2_sdd_proc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-08T23:54:08Z",
+      "side": 1,
+      "message": "Is 3 4\u0027s as good as 4 3\u0027s? I don\u0027t think so.",
+      "parentUuid": "26875926_44b36d33",
+      "range": {
+        "startLine": 314,
+        "startChar": 45,
+        "endLine": 314,
+        "endChar": 56
+      },
+      "revId": "27cca16535282f8a6ce01fed7e92fba093e151ce",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

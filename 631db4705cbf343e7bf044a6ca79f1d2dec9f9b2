@@ -16,6 +16,23 @@
       "message": "(i\u0027ll need a new +1 since my @chromium isn\u0027t committer on this server and all +1 expire after every change)",
       "revId": "631db4705cbf343e7bf044a6ca79f1d2dec9f9b2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc2543d_e54af385",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-08T23:54:08Z",
+      "side": 1,
+      "message": "Should these be `noexcept`?",
+      "revId": "631db4705cbf343e7bf044a6ca79f1d2dec9f9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
