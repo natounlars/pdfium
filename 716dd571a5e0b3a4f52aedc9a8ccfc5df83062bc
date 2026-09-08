@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ecb537a_448ef060",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-08T18:28:35Z",
+      "side": 1,
+      "message": "Extend this to include the anonymous namespace. Then the anonymous namespace can omit `fxcodec::` usage.",
+      "revId": "716dd571a5e0b3a4f52aedc9a8ccfc5df83062bc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
