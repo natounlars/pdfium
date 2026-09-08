@@ -136,6 +136,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "566086c3_9eae8807",
+        "filename": "core/fpdfapi/edit/cpdf_font_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-08T06:31:59Z",
+      "side": 1,
+      "message": "Yeah I thought it was unnecessary verbose like this, it being a map already implies this.",
+      "parentUuid": "05be7f00_777217bf",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9d14c92_bbfb5ab5",
