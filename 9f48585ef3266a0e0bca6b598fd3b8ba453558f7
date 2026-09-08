@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5b1351_1279cbd9",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-08T18:26:30Z",
+      "side": 1,
+      "message": "Start a new namespace. It\u0027s a bit weird to mix this with a forward declarations.",
+      "revId": "9f48585ef3266a0e0bca6b598fd3b8ba453558f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
