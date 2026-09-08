@@ -133,7 +133,8 @@ bool ProgressiveDecoder::PrepareScanlineResampling(
     Format src_format,
     pdfium::span<const FX_ARGB> palette,
     std::optional<FX_ARGB> fill_argb) {
-  if (!device_bitmap_) {
+  if (!device_bitmap_ || src_format == Format::kInvalid || src_width <= 0 ||
+      src_height <= 0) {
     return false;
   }
   src_width_ = src_width;
