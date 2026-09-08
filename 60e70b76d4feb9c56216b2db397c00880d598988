@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05be7f00_777217bf",
+        "filename": "core/fpdfapi/edit/cpdf_font_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-08T01:29:45Z",
+      "side": 1,
+      "message": "Looking at the diff, this seems like the whole thing was omitted, but my suggestion was to only omit the word \"exactly\" (as shown by the highlighted section in my comment).",
+      "parentUuid": "179bb700_72d7df88",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "60e70b76d4feb9c56216b2db397c00880d598988",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9d14c92_bbfb5ab5",
         "filename": "core/fxcrt/fx_extension.h",
         "patchSetId": 3
