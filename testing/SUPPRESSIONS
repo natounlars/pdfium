@@ -832,3 +832,8 @@ smask_blend.in * * * gdi
 # than normal pixel value difference.
 bug_1430333.in mac_x86 * * skia
 bug_1746.in mac_x86 * * skia
+
+# Skrifa TrueType hinting differences on unembedded substituted fonts.
+bug_601362.in * * * skrifa
+bug_736703.in * * * skrifa
+bug_846.in * * * skrifa
