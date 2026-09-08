@@ -166,6 +166,75 @@ int Outline_CubicTo(const FT_Vector* control1,
   return 0;
 }
 
+#if defined(PDF_ENABLE_FONTATIONS)
+std::unique_ptr<CFX_Path> ConvertOutline(const skrifa::Outline& outline) {
+  if (outline.verbs.empty() || outline.points.empty()) {
+    return nullptr;
+  }
+  auto skrifa_path = std::make_unique<CFX_Path>();
+  size_t point_idx = 0;
+  CFX_PointF current_point(0, 0);
+  for (auto verb : outline.verbs) {
+    switch (verb) {
+      case skrifa::PathVerb::MoveTo: {
+        if (point_idx >= outline.points.size()) {
+          return nullptr;
+        }
+        auto p = outline.points[point_idx++];
+        current_point = CFX_PointF(p.x, p.y);
+        skrifa_path->AppendPoint(current_point, CFX_Path::Point::Type::kMove);
+        break;
+      }
+      case skrifa::PathVerb::LineTo: {
+        if (point_idx >= outline.points.size()) {
+          return nullptr;
+        }
+        auto p = outline.points[point_idx++];
+        current_point = CFX_PointF(p.x, p.y);
+        skrifa_path->AppendPoint(current_point, CFX_Path::Point::Type::kLine);
+        break;
+      }
+      case skrifa::PathVerb::QuadTo: {
+        if (point_idx + 1 >= outline.points.size()) {
+          return nullptr;
+        }
+        auto c0 = outline.points[point_idx++];
+        auto p = outline.points[point_idx++];
+        skrifa_path->AppendPoint(
+            CFX_PointF(current_point.x + (c0.x - current_point.x) * 2 / 3,
+                       current_point.y + (c0.y - current_point.y) * 2 / 3),
+            CFX_Path::Point::Type::kBezier);
+        skrifa_path->AppendPoint(
+            CFX_PointF(c0.x + (p.x - c0.x) / 3, c0.y + (p.y - c0.y) / 3),
+            CFX_Path::Point::Type::kBezier);
+        current_point = CFX_PointF(p.x, p.y);
+        skrifa_path->AppendPoint(current_point, CFX_Path::Point::Type::kBezier);
+        break;
+      }
+      case skrifa::PathVerb::CurveTo: {
+        if (point_idx + 2 >= outline.points.size()) {
+          return nullptr;
+        }
+        auto c0 = outline.points[point_idx++];
+        auto c1 = outline.points[point_idx++];
+        auto p = outline.points[point_idx++];
+        skrifa_path->AppendPoint(CFX_PointF(c0.x, c0.y),
+                                 CFX_Path::Point::Type::kBezier);
+        skrifa_path->AppendPoint(CFX_PointF(c1.x, c1.y),
+                                 CFX_Path::Point::Type::kBezier);
+        current_point = CFX_PointF(p.x, p.y);
+        skrifa_path->AppendPoint(current_point, CFX_Path::Point::Type::kBezier);
+        break;
+      }
+      case skrifa::PathVerb::Close:
+        skrifa_path->ClosePath();
+        break;
+    }
+  }
+  return skrifa_path;
+}
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+
 FT_Encoding ToFTEncoding(fxge::FontEncoding encoding) {
   switch (encoding) {
     case fxge::FontEncoding::kAdobeCustom:
@@ -327,7 +396,20 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
                                          std::move(skrifa_font)));
 }
 
+#if defined(PDF_ENABLE_FONTATIONS)
+bool CFX_Face::IsFontations() const {
+  return skrifa_font_ && skrifa_font_->font->is_ok() &&
+         CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
+             CFX_FontMgr::FontBackend::kFontations;
+}
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+
 bool CFX_Face::HasGlyphNames() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return skrifa_font_->font->has_glyph_names();
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return !!(GetRec()->face_flags & FT_FACE_FLAG_GLYPH_NAMES);
 }
 
@@ -336,19 +418,48 @@ bool CFX_Face::IsTtOt() const {
 }
 
 ByteString CFX_Face::GetFontFormat() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    switch (skrifa_font_->font->font_type()) {
+      case skrifa::FaceFormat::TrueType:
+        return "TrueType";
+      case skrifa::FaceFormat::Type1:
+        return "Type 1";
+      case skrifa::FaceFormat::Cff:
+        return "CFF";
+      default:
+        return "";
+    }
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return ByteString(FT_Get_Font_Format(GetRec()));
 }
 
 bool CFX_Face::IsTricky() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return skrifa_font_->font->is_tricky();
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return !!(GetRec()->face_flags & FT_FACE_FLAG_TRICKY);
 }
 
 bool CFX_Face::IsFixedWidth() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return skrifa_font_->font->is_fixed_pitch();
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return !!(GetRec()->face_flags & FT_FACE_FLAG_FIXED_WIDTH);
 }
 
 #if defined(PDF_ENABLE_XFA)
 bool CFX_Face::IsScalable() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return skrifa_font_->font->is_scalable();
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return !!(GetRec()->face_flags & FT_FACE_FLAG_SCALABLE);
 }
 #endif  // defined(PDF_ENABLE_XFA)
@@ -362,10 +473,22 @@ bool CFX_Face::IsBold() const {
 }
 
 ByteString CFX_Face::GetFamilyName() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    rust::Str skrifa_result = skrifa_font_->font->family_name();
+    return ByteString(ByteStringView(skrifa_result));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return ByteString(GetRec()->family_name);
 }
 
 ByteString CFX_Face::GetStyleName() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    rust::String skrifa_result = skrifa_font_->font->style_name();
+    return ByteString(skrifa_result.c_str());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return ByteString(GetRec()->style_name);
 }
 
@@ -377,6 +500,11 @@ FX_RECT CFX_Face::GetBBox() const {
 }
 
 uint16_t CFX_Face::GetUnitsPerEm() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return pdfium::checked_cast<uint16_t>(skrifa_font_->font->units_per_em());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return pdfium::checked_cast<uint16_t>(GetRec()->units_per_EM);
 }
 
@@ -385,10 +513,20 @@ int CFX_Face::EmAdjust(int value) const {
 }
 
 int16_t CFX_Face::GetAscender() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return static_cast<int16_t>(std::round(skrifa_font_->font->ascent()));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return pdfium::checked_cast<int16_t>(GetRec()->ascender);
 }
 
 int16_t CFX_Face::GetDescender() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return static_cast<int16_t>(std::round(skrifa_font_->font->descent()));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return pdfium::checked_cast<int16_t>(GetRec()->descender);
 }
 
@@ -444,6 +582,16 @@ std::unique_ptr<CFX_CTTNameTable> CFX_Face::ParseNameTable() {
 }
 
 std::optional<std::array<uint32_t, 4>> CFX_Face::GetOs2UnicodeRange() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    skrifa::UnicodeRange range;
+    if (skrifa_font_->font->get_os2_unicode_range(range)) {
+      return std::array<uint32_t, 4>{range.range1, range.range2, range.range3,
+                                     range.range4};
+    }
+    return std::nullopt;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   auto* os2 = static_cast<TT_OS2*>(FT_Get_Sfnt_Table(GetRec(), FT_SFNT_OS2));
   if (!os2) {
     return std::nullopt;
@@ -457,6 +605,15 @@ std::optional<std::array<uint32_t, 4>> CFX_Face::GetOs2UnicodeRange() {
 
 #if defined(PDF_ENABLE_XFA) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_LINUX)
 std::optional<std::array<uint32_t, 2>> CFX_Face::GetOs2CodePageRange() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    skrifa::CodePageRange range;
+    if (skrifa_font_->font->get_os2_code_page_range(range)) {
+      return std::array<uint32_t, 2>{range.range1, range.range2};
+    }
+    return std::nullopt;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   auto* os2 = static_cast<TT_OS2*>(FT_Get_Sfnt_Table(GetRec(), FT_SFNT_OS2));
   if (!os2) {
     return std::nullopt;
@@ -466,6 +623,15 @@ std::optional<std::array<uint32_t, 2>> CFX_Face::GetOs2CodePageRange() {
 }
 
 std::optional<std::array<uint8_t, 2>> CFX_Face::GetOs2Panose() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    skrifa::Os2Panose panose;
+    if (skrifa_font_->font->get_os2_panose(panose)) {
+      return std::array<uint8_t, 2>{panose.b0, panose.b1};
+    }
+    return std::nullopt;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   auto* os2 = static_cast<TT_OS2*>(FT_Get_Sfnt_Table(GetRec(), FT_SFNT_OS2));
   if (!os2) {
     return std::nullopt;
@@ -476,6 +642,11 @@ std::optional<std::array<uint8_t, 2>> CFX_Face::GetOs2Panose() {
         // BUILDFLAG(IS_LINUX)
 
 int CFX_Face::GetGlyphCount() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return static_cast<int>(skrifa_font_->font->num_glyphs());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return pdfium::checked_cast<int>(GetRec()->num_glyphs);
 }
 
@@ -487,8 +658,6 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
     int dest_width,
     FontAntiAliasingMode anti_alias,
     const CFX_SubstFont* subst_font) {
-  // TODO(https://crbug.com/42271123): Implement glyph rendering in
-  // Skia/Fontations.
   FT_Matrix ft_matrix;
   ft_matrix.xx = matrix.a / 64 * 65536;
   ft_matrix.xy = matrix.c / 64 * 65536;
@@ -508,47 +677,188 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
     }
   }
 
-  ScopedFaceTransform scoped_transform(GetRec(), &ft_matrix);
-  int load_flags = FT_LOAD_NO_BITMAP | FT_LOAD_PEDANTIC;
-  if (!IsTtOt()) {
-    load_flags |= FT_LOAD_NO_HINTING;
-  }
-  FT_FaceRec* rec = GetRec();
-  int error = FT_Load_Glyph(rec, glyph_index, load_flags);
-  if (error) {
-    // if an error is returned, try to reload glyphs without hinting.
-    if (load_flags & FT_LOAD_NO_HINTING) {
-      return nullptr;
-    }
-
-    load_flags |= FT_LOAD_NO_HINTING;
-    load_flags &= ~FT_LOAD_PEDANTIC;
-    error = FT_Load_Glyph(rec, glyph_index, load_flags);
-    if (error) {
-      return nullptr;
-    }
-  }
-
-  auto* glyph = rec->glyph;
+  int embolden_level = 0;
   if (subst_font) {
-    int level = subst_font->GetEmboldenLevelForRender(
+    embolden_level = subst_font->GetEmboldenLevelForRender(
         is_cid_font, static_cast<int32_t>(ft_matrix.xx),
         static_cast<int32_t>(ft_matrix.xy));
-    if (level < 0) {
+    if (embolden_level < 0) {
       return nullptr;
     }
-    if (level > 0) {
-      FT_Outline_Embolden(&glyph->outline, level);
+  }
+
+  FT_FaceRec* rec = GetRec();
+  auto* glyph = rec->glyph;
+  glyph->format = FT_GLYPH_FORMAT_OUTLINE;
+
+  std::vector<FT_Vector> ft_points;
+  std::vector<unsigned char> ft_tags;
+  std::vector<unsigned short> ft_contours;
+  bool loaded_fontations_outline = false;
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
+      CFX_FontMgr::FontBackend::kFontations) {
+    if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+      skrifa::Outline outline;
+      bool has_outline = false;
+      static constexpr float kFixedPpem = 64.0f;
+      if (IsTtOt()) {
+        has_outline = skrifa_font_->font->hinted_outline(
+            glyph_index, kFixedPpem, /*is_pedantic=*/false, outline);
+      }
+      if (!has_outline) {
+        has_outline = skrifa_font_->font->scaled_outline(glyph_index,
+                                                         kFixedPpem, outline);
+      }
+      if (has_outline) {
+        size_t point_idx = 0;
+        for (auto verb : outline.verbs) {
+          switch (verb) {
+            case skrifa::PathVerb::MoveTo: {
+              if (point_idx >= outline.points.size()) {
+                break;
+              }
+              if (!ft_points.empty() &&
+                  (ft_contours.empty() ||
+                   ft_contours.back() !=
+                       static_cast<unsigned short>(ft_points.size() - 1))) {
+                ft_contours.push_back(
+                    static_cast<unsigned short>(ft_points.size() - 1));
+              }
+              auto p = outline.points[point_idx++];
+              ft_points.push_back(
+                  {static_cast<FT_Pos>(std::round(p.x * 64.0f)),
+                   static_cast<FT_Pos>(std::round(p.y * 64.0f))});
+              ft_tags.push_back(FT_CURVE_TAG_ON);
+              break;
+            }
+            case skrifa::PathVerb::LineTo: {
+              if (point_idx >= outline.points.size()) {
+                break;
+              }
+              auto p = outline.points[point_idx++];
+              ft_points.push_back(
+                  {static_cast<FT_Pos>(std::round(p.x * 64.0f)),
+                   static_cast<FT_Pos>(std::round(p.y * 64.0f))});
+              ft_tags.push_back(FT_CURVE_TAG_ON);
+              break;
+            }
+            case skrifa::PathVerb::QuadTo: {
+              if (point_idx + 1 >= outline.points.size()) {
+                break;
+              }
+              auto c0 = outline.points[point_idx++];
+              auto p = outline.points[point_idx++];
+              ft_points.push_back(
+                  {static_cast<FT_Pos>(std::round(c0.x * 64.0f)),
+                   static_cast<FT_Pos>(std::round(c0.y * 64.0f))});
+              ft_tags.push_back(FT_CURVE_TAG_CONIC);
+              ft_points.push_back(
+                  {static_cast<FT_Pos>(std::round(p.x * 64.0f)),
+                   static_cast<FT_Pos>(std::round(p.y * 64.0f))});
+              ft_tags.push_back(FT_CURVE_TAG_ON);
+              break;
+            }
+            case skrifa::PathVerb::CurveTo: {
+              if (point_idx + 2 >= outline.points.size()) {
+                break;
+              }
+              auto c0 = outline.points[point_idx++];
+              auto c1 = outline.points[point_idx++];
+              auto p = outline.points[point_idx++];
+              ft_points.push_back(
+                  {static_cast<FT_Pos>(std::round(c0.x * 64.0f)),
+                   static_cast<FT_Pos>(std::round(c0.y * 64.0f))});
+              ft_tags.push_back(FT_CURVE_TAG_CUBIC);
+              ft_points.push_back(
+                  {static_cast<FT_Pos>(std::round(c1.x * 64.0f)),
+                   static_cast<FT_Pos>(std::round(c1.y * 64.0f))});
+              ft_tags.push_back(FT_CURVE_TAG_CUBIC);
+              ft_points.push_back(
+                  {static_cast<FT_Pos>(std::round(p.x * 64.0f)),
+                   static_cast<FT_Pos>(std::round(p.y * 64.0f))});
+              ft_tags.push_back(FT_CURVE_TAG_ON);
+              break;
+            }
+            case skrifa::PathVerb::Close:
+              if (!ft_points.empty() &&
+                  (ft_contours.empty() ||
+                   ft_contours.back() !=
+                       static_cast<unsigned short>(ft_points.size() - 1))) {
+                ft_contours.push_back(
+                    static_cast<unsigned short>(ft_points.size() - 1));
+              }
+              break;
+          }
+        }
+        if (!ft_points.empty()) {
+          if (ft_contours.empty() ||
+              ft_contours.back() !=
+                  static_cast<unsigned short>(ft_points.size() - 1)) {
+            ft_contours.push_back(
+                static_cast<unsigned short>(ft_points.size() - 1));
+          }
+          glyph->outline.n_points = static_cast<short>(ft_points.size());
+          glyph->outline.n_contours = static_cast<short>(ft_contours.size());
+          glyph->outline.points = ft_points.data();
+          glyph->outline.tags = ft_tags.data();
+          glyph->outline.contours = ft_contours.data();
+          glyph->outline.flags = FT_OUTLINE_SMART_DROPOUTS;
+          FT_Outline_Transform(&glyph->outline, &ft_matrix);
+        } else {
+          glyph->outline = FT_Outline{};
+        }
+      } else {
+        glyph->outline = FT_Outline{};
+      }
+    } else {
+      glyph->outline = FT_Outline{};
     }
+    loaded_fontations_outline = true;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+
+  if (!loaded_fontations_outline) {
+    ScopedFaceTransform scoped_transform(GetRec(), &ft_matrix);
+    int load_flags = FT_LOAD_NO_BITMAP | FT_LOAD_PEDANTIC;
+    if (!IsTtOt()) {
+      load_flags |= FT_LOAD_NO_HINTING;
+    }
+    int error = FT_Load_Glyph(rec, glyph_index, load_flags);
+    if (error) {
+      if (load_flags & FT_LOAD_NO_HINTING) {
+        return nullptr;
+      }
+      load_flags |= FT_LOAD_NO_HINTING;
+      load_flags &= ~FT_LOAD_PEDANTIC;
+      error = FT_Load_Glyph(rec, glyph_index, load_flags);
+      if (error) {
+        return nullptr;
+      }
+    }
+  }
+
+#if defined(PDF_ENABLE_FONTATIONS)
+  struct OutlineRestorer {
+    FT_GlyphSlot slot;
+    ~OutlineRestorer() {
+      if (slot) {
+        slot->outline = FT_Outline{};
+      }
+    }
+  } restorer{glyph};
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+
+  if (embolden_level > 0) {
+    FT_Outline_Embolden(&glyph->outline, embolden_level);
   }
   CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
   FT_Library_SetLcdFilter(font_mgr->GetFTLibrary(), FT_LCD_FILTER_DEFAULT);
-  error =
+  int error =
       FT_Render_Glyph(glyph, FtRenderModeFromFontAntiAliasingMode(anti_alias));
   if (error) {
     return nullptr;
   }
-
   const FT_Bitmap& ft_bitmap = glyph->bitmap;
   if (ft_bitmap.width > kMaxGlyphDimension ||
       ft_bitmap.rows > kMaxGlyphDimension) {
@@ -562,13 +872,13 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
   if (!new_bitmap->Create(dib_width, ft_bitmap.rows, format)) {
     return nullptr;
   }
-  auto pGlyphBitmap = std::make_unique<CFX_GlyphBitmap>(
+  auto ft_result = std::make_unique<CFX_GlyphBitmap>(
       glyph->bitmap_left, glyph->bitmap_top, new_bitmap);
 
   const uint32_t src_pitch = abs(ft_bitmap.pitch);
   pdfium::span<const uint8_t> src_span =
-      UNSAFE_TODO(pdfium::span<const uint8_t>(ft_bitmap.buffer,
-                                              src_pitch * ft_bitmap.rows));
+      UNSAFE_BUFFERS(pdfium::span<const uint8_t>(ft_bitmap.buffer,
+                                                 src_pitch * ft_bitmap.rows));
 
   if (anti_alias != FontAntiAliasingMode::kMono &&
       ft_bitmap.pixel_mode == FT_PIXEL_MODE_MONO) {
@@ -576,7 +886,7 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
   } else {
     new_bitmap->PopulateFromSpan(src_span, src_pitch);
   }
-  return pGlyphBitmap;
+  return ft_result;
 }
 
 std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
@@ -584,6 +894,37 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
     int dest_width,
     bool is_vertical,
     const CFX_SubstFont* subst_font) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
+      CFX_FontMgr::FontBackend::kFontations) {
+    if (skrifa_font_ && skrifa_font_->font->is_ok()) {
+      skrifa::Outline outline;
+      if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+        int upem = skrifa_font_->font->units_per_em();
+        if (upem > 0) {
+          float scale = 1.0f / static_cast<float>(upem);
+          CFX_Matrix matrix(scale, 0, 0, scale, 0, 0);
+          if (subst_font) {
+            int skew = subst_font->GetSkew();
+            if (skew) {
+              if (is_vertical) {
+                matrix.c += matrix.d * skew / 100.0f;
+              } else {
+                matrix.b -= matrix.a * skew / 100.0f;
+              }
+            }
+          }
+          auto path = ConvertOutline(outline);
+          if (path) {
+            path->Transform(matrix);
+            return path;
+          }
+        }
+      }
+    }
+    return nullptr;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   FT_FaceRec* rec = GetRec();
   FT_Set_Pixel_Sizes(rec, 0, 64);
   FT_Matrix ft_matrix = {65536, 0, 0, 65536};
@@ -642,6 +983,16 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
 }
 
 int CFX_Face::GetGlyphTTWidth(uint32_t glyph_index) const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    skrifa::Outline outline;
+    if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+      return NormalizeFontMetric(
+          static_cast<int64_t>(outline.advance_width + 0.5), GetUnitsPerEm());
+    }
+    return 0;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   const auto* fontglyph = GetRec()->glyph;
   DCHECK_EQ(glyph_index, fontglyph->glyph_index);
   return NormalizeFontMetric(fontglyph->metrics.horiAdvance, GetUnitsPerEm());
@@ -672,6 +1023,12 @@ int CFX_Face::GetGlyphWidth(uint32_t glyph_index,
 }
 
 ByteString CFX_Face::GetGlyphName(uint32_t glyph_index) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    rust::String skrifa_result = skrifa_font_->font->glyph_name(glyph_index);
+    return ByteString(skrifa_result.c_str());
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   char name[256] = {};
   FT_Get_Glyph_Name(GetRec(), glyph_index, name, sizeof(name));
   name[255] = 0;
@@ -679,14 +1036,44 @@ ByteString CFX_Face::GetGlyphName(uint32_t glyph_index) {
 }
 
 int CFX_Face::GetCharIndex(uint32_t code) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    FT_CharMap charmap = GetRec()->charmap;
+    if (charmap) {
+      if (charmap->encoding == FT_ENCODING_UNICODE) {
+        return static_cast<int>(skrifa_font_->font->unicode_to_gid(code));
+      }
+      if (skrifa_font_->font->font_type() == skrifa::FaceFormat::Type1 &&
+          code <= 0xFF) {
+        if (charmap->encoding == FT_ENCODING_ADOBE_CUSTOM ||
+            charmap->encoding == FT_ENCODING_ADOBE_STANDARD ||
+            charmap->encoding == FT_ENCODING_ADOBE_EXPERT ||
+            charmap->encoding == FT_ENCODING_APPLE_ROMAN) {
+          return static_cast<int>(
+              skrifa_font_->font->code_to_gid(static_cast<uint8_t>(code)));
+        }
+      }
+    }
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return FT_Get_Char_Index(GetRec(), code);
 }
 
 int CFX_Face::GetNameIndex(const char* name) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return static_cast<int>(skrifa_font_->font->name_index(name));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return FT_Get_Name_Index(GetRec(), name);
 }
 
 int CFX_Face::LoadGlyph(uint32_t glyph_index, bool scale) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    return skrifa_font_->font->has_outline(glyph_index) ? 0 : -1;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   FT_Int32 args = FT_LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH;
   if (!scale) {
     args |= FT_LOAD_NO_SCALE;
@@ -695,6 +1082,12 @@ int CFX_Face::LoadGlyph(uint32_t glyph_index, bool scale) {
 }
 
 ByteString CFX_Face::GetPostscriptName() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    rust::Str skrifa_result = skrifa_font_->font->postscript_name();
+    return ByteString(ByteStringView(skrifa_result));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return ByteString(FT_Get_Postscript_Name(GetRec()));
 }
 
@@ -789,6 +1182,16 @@ FX_RECT CFX_Face::GetCharBBox(uint32_t code, int glyph_index) {
 }
 
 FX_RECT CFX_Face::GetGlyphBBox(uint32_t glyph_index) const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    skrifa::BoundingBox bbox = skrifa_font_->font->glyph_bounds(glyph_index);
+    const uint16_t upem = GetUnitsPerEm();
+    return FX_RECT(NormalizeFontMetric(bbox.x_min, upem),
+                   NormalizeFontMetric(bbox.y_max, upem),
+                   NormalizeFontMetric(bbox.x_max, upem),
+                   NormalizeFontMetric(bbox.y_min, upem));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   const auto* glyph = GetRec()->glyph;
   DCHECK_EQ(glyph_index, glyph->glyph_index);
 
@@ -803,6 +1206,18 @@ FX_RECT CFX_Face::GetGlyphBBox(uint32_t glyph_index) const {
 
 std::vector<CharCodeAndIndex> CFX_Face::GetCharCodesAndIndices(
     char32_t max_char) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    auto skrifa_result =
+        skrifa_font_->font->get_char_codes_and_indices(max_char);
+    std::vector<CharCodeAndIndex> results;
+    results.reserve(skrifa_result.size());
+    for (const auto& item : skrifa_result) {
+      results.push_back({item.char_code, item.glyph_index});
+    }
+    return results;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   CharCodeAndIndex char_code_and_index;
   char_code_and_index.char_code = static_cast<uint32_t>(
       FT_Get_First_Char(GetRec(), &char_code_and_index.glyph_index));
@@ -904,12 +1319,31 @@ bool CFX_Face::SelectCharMap(fxge::FontEncoding encoding) {
 
 #if defined(PDF_ENABLE_XFA)
 int CFX_Face::GetNumFaces() const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    pdfium::span<const uint8_t> data = GetData();
+    return static_cast<int>(
+        skrifa::get_num_faces(rust::Slice<const uint8_t>(data)));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return pdfium::checked_cast<int>(GetRec()->num_faces);
 }
 #endif  // defined(PDF_ENABLE_XFA)
 
 #if BUILDFLAG(IS_WIN)
 bool CFX_Face::CanEmbed() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    uint16_t fs_type = 0;
+    if (skrifa_font_->font->get_os2_fs_type(fs_type)) {
+      return (fs_type &
+              (fxcrt::to_underlying(
+                   skrifa::FsType::RestrictedLicenseEmbedding) |
+               fxcrt::to_underlying(skrifa::FsType::BitmapEmbeddingOnly))) == 0;
+    }
+    return false;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   FT_UShort fstype = FT_Get_FSType_Flags(GetRec());
   return (fstype & (FT_FSTYPE_RESTRICTED_LICENSE_EMBEDDING |
                     FT_FSTYPE_BITMAP_EMBEDDING_ONLY)) == 0;
