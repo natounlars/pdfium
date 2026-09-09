@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e403c94_6a728825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-09T17:02:13Z",
+      "side": 1,
+      "message": "gavinmak@: Do you have the ability to submit this CL? I don\u0027t.",
+      "revId": "283cde11ef7e7dba6752b71eac02345c9e55dbe3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
