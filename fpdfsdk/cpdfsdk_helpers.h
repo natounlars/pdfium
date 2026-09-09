@@ -350,4 +350,6 @@ void SetColorFromScheme(const FPDF_COLORSCHEME* pColorScheme,
 std::vector<uint32_t> ParsePageRangeString(const ByteString& bsPageRange,
                                            uint32_t nCount);
 
+bool IsIsolatePerDocument();
+
 #endif  // FPDFSDK_CPDFSDK_HELPERS_H_
