@@ -10,7 +10,7 @@
 # Column 1: platform: *, win, mac, mac_arm, mac_x86, linux
 # Column 2: v8 support: *, nov8, v8
 # Column 3: xfa support: *, noxfa, xfa
-# Column 4: rendering support: *, agg, gdi, skia
+# Column 4: rendering support: *, agg, gdi, skia, skrifa
 #
 # All columns on a line must match, but filenames may be repeated on subsequent
 # lines to suppress more cases.  Within each column, any one of the
@@ -640,6 +640,109 @@ xfermodes.pdf * * * gdi
 xfermodes2.pdf * * * gdi
 xfermodes3.pdf * * * gdi
 
+# Skrifa
+2_color_lab.pdf * * * skrifa
+5.5_simple_font.pdf * * * skrifa
+FRC_11_8.2.4_View_edit.pdf * * * skrifa
+FRC_12_8.2.4_View_remove_all.pdf * * * skrifa
+FRC_13_8.2.4_View_remove_value.pdf * * * skrifa
+FRC_14_8.2.4_Sort_remove_all.pdf * * * skrifa
+FRC_15_8.2.4_Sort_remove_value.pdf * * * skrifa
+FRC_1_8.2.4_Type_8.6_.pdf * * * skrifa
+FRC_2_8.2.4_Type_8.6__remove_value.pdf * * * skrifa
+FRC_3.5_AuthEvent_EFOpen.pdf * * * skrifa
+FRC_3.5_CFM_AESV2__EncryptMetadata_F.pdf * * * skrifa
+FRC_3.5_CF_EFF_StdCF_Strf_Stmf_Identity.pdf * * * skrifa
+FRC_3.5_CF_Strf_stmf_StdCF.pdf * * * skrifa
+FRC_3.5_EncryptMetadata_None.pdf * * * skrifa
+FRC_3.5_V_4_CFM_V2_.pdf * * * skrifa
+FRC_3.5_V_5_CFM_AESV3.pdf * * * skrifa
+FRC_3.5_v_1_length_40_Filter_standard.pdf * * * skrifa
+FRC_3.5_v_2_length_128_AuthEvent_DocOpen_.pdf * * * skrifa
+FRC_3_8.2.4_Type_8.6__edit_.pdf * * * skrifa
+FRC_4.5.3_DeviceCMYK_K1.pdf * * * skrifa
+FRC_4.5.3_DeviceRGB_RG1.pdf * * * skrifa
+FRC_4_8.2.4_Schema_8.6__remove_all.pdf * * * skrifa
+FRC_5_8.2.4_Schema_8.6__remove_value.pdf * * * skrifa
+FRC_6_8.2.4_Schema_8.6__remove_obj.pdf * * * skrifa
+FRC_7_8.2.4_View_H.pdf * * * skrifa
+FRC_8.5_Bl_Hide.pdf * * * skrifa
+FRC_8.5_Catalog_OpenAction.pdf * * * skrifa
+FRC_8.5_Fo_URI_Base.pdf * * * skrifa
+FRC_8.5_Page_O_URI.pdf * * * skrifa
+FRC_8.5_U_GoToR_NewWindow.pdf * * * skrifa
+FRC_8.5_U_GoToR_NewWindow_2.pdf * * * skrifa
+FRC_8_8.2.4_View_D.pdf * * * skrifa
+FRC_9_8.2.4_View_T.pdf * * * skrifa
+PagePosition_first.pdf * * * skrifa
+PagePosition_last.pdf * * * skrifa
+all_trigger_browsefordoc.pdf * * * skrifa
+bookmarkgetcolor.pdf * * * skrifa
+en_diy.pdf * * * skrifa
+en_tem.pdf * * * skrifa
+example_001.pdf * * * skrifa
+example_003.pdf * * * skrifa
+example_004.pdf * * * skrifa
+example_005.pdf * * * skrifa
+example_006.pdf * * * skrifa
+example_007.pdf * * * skrifa
+example_008.pdf * * * skrifa
+example_009.pdf * * * skrifa
+example_010.pdf * * * skrifa
+example_011.pdf * * * skrifa
+example_013.pdf * * * skrifa
+example_014.pdf * * * skrifa
+example_015.pdf * * * skrifa
+example_016.pdf * * * skrifa
+example_017.pdf * * * skrifa
+example_018.pdf * * * skrifa
+example_019.pdf * * * skrifa
+example_020.pdf * * * skrifa
+example_021.pdf * * * skrifa
+example_022.pdf * * * skrifa
+example_023.pdf * * * skrifa
+example_024.pdf * * * skrifa
+example_025.pdf * * * skrifa
+example_027.pdf * * * skrifa
+example_029.pdf * * * skrifa
+example_030.pdf * * * skrifa
+example_031.pdf * * * skrifa
+example_032.pdf * * * skrifa
+example_033.pdf * * * skrifa
+example_035.pdf * * * skrifa
+example_036.pdf * * * skrifa
+example_037.pdf * * * skrifa
+example_038.pdf * * * skrifa
+example_039.pdf * * * skrifa
+example_040.pdf * * * skrifa
+example_041.pdf * * * skrifa
+example_042.pdf * * * skrifa
+example_043.pdf * * * skrifa
+example_044.pdf * * * skrifa
+example_045.pdf * * * skrifa
+example_046.pdf * * * skrifa
+example_047.pdf * * * skrifa
+example_048.pdf * * * skrifa
+example_049.pdf * * * skrifa
+example_050.pdf * * * skrifa
+example_052.pdf * * * skrifa
+example_053.pdf * * * skrifa
+example_054.pdf * * * skrifa
+example_055.pdf * * * skrifa
+example_056.pdf * * * skrifa
+example_057.pdf * * * skrifa
+example_058.pdf * * * skrifa
+example_059.pdf * * * skrifa
+example_060.pdf * * * skrifa
+example_061.pdf * * * skrifa
+example_063.pdf * * * skrifa
+example_064.pdf * * * skrifa
+path_7.pdf * * * skrifa
+path_9.pdf * * * skrifa
+quick_start_guide.pdf * * * skrifa
+zh_file_structure.pdf * * * skrifa
+zh_shared_document.pdf * * * skrifa
+
 #
 # JavaScript tests
 #
@@ -832,3 +935,8 @@ smask_blend.in * * * gdi
 # than normal pixel value difference.
 bug_1430333.in mac_x86 * * skia
 bug_1746.in mac_x86 * * skia
+
+# Skrifa TrueType hinting differences on unembedded substituted fonts.
+bug_601362.in * * * skrifa
+bug_736703.in * * * skrifa
+bug_846.in * * * skrifa

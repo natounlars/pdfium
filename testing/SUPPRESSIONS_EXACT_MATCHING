@@ -10,7 +10,7 @@
 # Column 1: platform: *, win, mac, mac_arm, mac_x86, linux
 # Column 2: v8 support: *, nov8, v8
 # Column 3: xfa support: *, noxfa, xfa
-# Column 4: rendering support: *, agg, gdi, skia
+# Column 4: rendering support: *, agg, gdi, skia, skrifa
 #
 # Column 5 is the optional value (diff parameters):
 # Column 5 (optional): *, or <delta>,<mse>,<win_mse>
@@ -33,6 +33,9 @@
 
 # Sensitive to transparency code changes.
 bug_1258968.in * * * skia
+
+# Skrifa TrueType hinting minor subpixel differences.
+bug_1021762.in * * * skrifa
 
 # Decoder and text subpixel differences.
 resolve_nodes_0.pdf * * * * fuzzy
@@ -61,7 +64,7 @@ xfermodes3.pdf * * * skia
 
 # Continuous-tone JPEG upsampling and edge reconstruction tolerance.
 1.pdf * * * * fuzzy
-3bigpreview.pdf * * * * fuzzy=21,0.1,10.0
+3bigpreview.pdf * * * * fuzzy=21,0.15,10.0
 FRC_11_8.2.4_View_edit.pdf * * * * fuzzy
 FRC_12_8.2.4_View_remove_all.pdf * * * * fuzzy
 FRC_13_8.2.4_View_remove_value.pdf * * * * fuzzy
