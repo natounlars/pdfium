@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbd3b0f_5f2b31e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-09T22:34:12Z",
+      "side": 1,
+      "message": "Hm, will probably have to rebase this due to the max() change.",
+      "revId": "e0dd438d845785931e15a7ffba0715b7f821bb04",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40685ae8_4c4d2cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-09T22:34:12Z",
+      "side": 1,
+      "message": "Hm, will probably have to rebase this due to the max() change",
+      "revId": "e0dd438d845785931e15a7ffba0715b7f821bb04",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
