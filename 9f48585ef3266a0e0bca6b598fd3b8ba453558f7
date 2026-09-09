@@ -34,6 +34,24 @@
       "parentUuid": "8f5b1351_1279cbd9",
       "revId": "9f48585ef3266a0e0bca6b598fd3b8ba453558f7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ba8508_b09590aa",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-09T02:07:56Z",
+      "side": 1,
+      "message": "Whoops, on second look, I take back my original comment. Though the change on line 42-43 in the latest patchset is certainly helpful.",
+      "parentUuid": "3cfc07bf_62a9b25f",
+      "revId": "9f48585ef3266a0e0bca6b598fd3b8ba453558f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
