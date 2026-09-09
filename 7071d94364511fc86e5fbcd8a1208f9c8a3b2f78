@@ -18,6 +18,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "460083a7_22e393e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-09T17:45:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7071d94364511fc86e5fbcd8a1208f9c8a3b2f78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa0d06e6_e42dcc48",
@@ -41,6 +58,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab2875f_bde60a26",
+        "filename": "core/fxcodec/jbig2/jbig2_sdd_proc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-09T17:45:05Z",
+      "side": 1,
+      "message": "no, because `1u` is of type `unsigned` but CeilLog2 returns uint8_t.\n\nBut `std::max\u003cuint8_t\u003e(1, CeilLog2...)` works and is a bit nicer maybe. Switched to that.",
+      "parentUuid": "fa0d06e6_e42dcc48",
+      "range": {
+        "startLine": 306,
+        "startChar": 23,
+        "endLine": 306,
+        "endChar": 46
+      },
+      "revId": "7071d94364511fc86e5fbcd8a1208f9c8a3b2f78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b87178b_4b105a0a",
@@ -54,6 +95,30 @@
       "writtenOn": "2026-09-09T17:38:27Z",
       "side": 1,
       "message": "1. Consistently use C++ style cast in new code.\n2. Why cast to uint64_t when all the existing code cast to uint32_t?",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "7071d94364511fc86e5fbcd8a1208f9c8a3b2f78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8129c1e_439fa0ca",
+        "filename": "core/fxcrt/fx_ceil_log2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-09T17:45:05Z",
+      "side": 1,
+      "message": "1. done\n2. I figured it should work for all inputs if it\u0027s a standalone file. 0x80\u002700\u002700\u002701 as input would previously loop infinitely I think as `1u \u003c\u003c 32` is just 0 again, and `1u \u003c\u003c 31` is \u003c 0x80\u002700\u002700\u002701.",
+      "parentUuid": "1b87178b_4b105a0a",
       "range": {
         "startLine": 11,
         "startChar": 9,
