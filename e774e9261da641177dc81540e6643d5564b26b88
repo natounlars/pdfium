@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813f8112_d306e17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-09T22:50:18Z",
+      "side": 1,
+      "message": "General cleanup of the form global variables considered harmful before refactoring.",
+      "revId": "e774e9261da641177dc81540e6643d5564b26b88",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
