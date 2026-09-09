@@ -87,7 +87,7 @@ const char kXMLData[] =
     "</currencySymbols>"
     "</locale>";
 
-CXFA_XMLLocale* CreateLocaleHelper(cppgc::Heap* heap) {
+CXFA_XMLLocale* CreateLocaleHelper(FXGC_Heap* heap) {
   return CXFA_XMLLocale::Create(heap, ByteStringView(kXMLData).unsigned_span());
 }
 
@@ -96,24 +96,24 @@ CXFA_XMLLocale* CreateLocaleHelper(cppgc::Heap* heap) {
 class CXFAXMLLocaleTest : public FXGCUnitTest {};
 
 TEST_F(CXFAXMLLocaleTest, Create) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   EXPECT_TRUE(locale != nullptr);
 }
 
 TEST_F(CXFAXMLLocaleTest, CreateBadXML) {
-  auto* locale = CXFA_XMLLocale::Create(heap(), pdfium::span<uint8_t>());
+  auto* locale = CXFA_XMLLocale::Create(fxgc_heap(), pdfium::span<uint8_t>());
   EXPECT_TRUE(locale == nullptr);
 }
 
 TEST_F(CXFAXMLLocaleTest, GetName) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"en_US", locale->GetName());
 }
 
 TEST_F(CXFAXMLLocaleTest, GetNumericSymbols) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L".", locale->GetDecimalSymbol());
@@ -124,14 +124,14 @@ TEST_F(CXFAXMLLocaleTest, GetNumericSymbols) {
 }
 
 TEST_F(CXFAXMLLocaleTest, GetDateTimeSymbols) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"GyMdkHmsSEDFwWahKzZ", locale->GetDateTimeSymbols());
 }
 
 TEST_F(CXFAXMLLocaleTest, GetMonthName) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"", locale->GetMonthName(24, false));
@@ -141,7 +141,7 @@ TEST_F(CXFAXMLLocaleTest, GetMonthName) {
 }
 
 TEST_F(CXFAXMLLocaleTest, GetDayName) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"", locale->GetDayName(24, false));
@@ -151,7 +151,7 @@ TEST_F(CXFAXMLLocaleTest, GetDayName) {
 }
 
 TEST_F(CXFAXMLLocaleTest, GetMeridiemName) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"AM", locale->GetMeridiemName(true));
@@ -159,7 +159,7 @@ TEST_F(CXFAXMLLocaleTest, GetMeridiemName) {
 }
 
 TEST_F(CXFAXMLLocaleTest, GetEraName) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"AD", locale->GetEraName(true));
@@ -167,7 +167,7 @@ TEST_F(CXFAXMLLocaleTest, GetEraName) {
 }
 
 TEST_F(CXFAXMLLocaleTest, GetDatePattern) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"M/D/YY",
@@ -183,7 +183,7 @@ TEST_F(CXFAXMLLocaleTest, GetDatePattern) {
 }
 
 TEST_F(CXFAXMLLocaleTest, GetTimePattern) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"h:MM A",
@@ -199,7 +199,7 @@ TEST_F(CXFAXMLLocaleTest, GetTimePattern) {
 }
 
 TEST_F(CXFAXMLLocaleTest, GetNumPattern) {
-  auto* locale = CreateLocaleHelper(heap());
+  auto* locale = CreateLocaleHelper(fxgc_heap());
   ASSERT_TRUE(locale != nullptr);
 
   EXPECT_EQ(L"z,zzz,zzz,zzz,zzz,zzz%",

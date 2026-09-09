@@ -31,7 +31,7 @@ class CFGASStringFormatterTest : public FXGCUnitTest {
 
   CXFA_LocaleMgr* Mgr(const WideString& locale) {
     return cppgc::MakeGarbageCollected<CXFA_LocaleMgr>(
-        heap()->GetAllocationHandle(), heap(), nullptr, locale);
+        fxgc_heap()->GetAllocationHandle(), fxgc_heap(), nullptr, locale);
   }
 
  private:

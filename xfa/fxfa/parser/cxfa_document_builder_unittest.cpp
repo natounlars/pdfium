@@ -20,7 +20,7 @@ class CXFADocumentBuilderTest : public FXGCUnitTest {
   void SetUp() override {
     FXGCUnitTest::SetUp();
     doc_ = cppgc::MakeGarbageCollected<CXFA_Document>(
-        heap()->GetAllocationHandle(), nullptr, heap(), nullptr);
+        fxgc_heap()->GetAllocationHandle(), nullptr, fxgc_heap(), nullptr);
   }
 
   void TearDown() override {
