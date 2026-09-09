@@ -85,8 +85,8 @@ void FXGC_Release() {
 FXGC_Heap::FXGC_Heap(std::unique_ptr<cppgc::Heap, FXGCHeapDeleter> heap)
     : standalone_heap_(std::move(heap)) {}
 
-FXGC_Heap::FXGC_Heap(v8::CppHeap* attached_heap)
-    : attached_heap_(attached_heap) {}
+FXGC_Heap::FXGC_Heap(v8::CppHeap* attached_heap, v8::Isolate* isolate)
+    : attached_heap_(attached_heap), isolate_(isolate) {}
 
 FXGC_Heap::~FXGC_Heap() = default;
 
@@ -130,7 +130,7 @@ FXGCScopedHeap FXGC_CreateHeap(v8::Isolate* isolate) {
   if (isolate) {
     v8::CppHeap* cpp_heap = isolate->GetCppHeap();
     if (cpp_heap) {
-      return std::make_unique<FXGC_Heap>(cpp_heap);
+      return std::make_unique<FXGC_Heap>(cpp_heap, isolate);
     }
   }
 
@@ -152,7 +152,12 @@ void FXGC_ForceGarbageCollection(FXGC_Heap* heap) {
     return;
   }
   if (heap->GetAttachedHeap()) {
-    FXGC_ForceGarbageCollection(heap->GetAttachedHeap());
+    if (heap->GetIsolate()) {
+      v8::Isolate::Scope isolate_scope(heap->GetIsolate());
+      FXGC_ForceGarbageCollection(heap->GetAttachedHeap());
+    } else {
+      FXGC_ForceGarbageCollection(heap->GetAttachedHeap());
+    }
     return;
   }
   if (heap->GetStandaloneHeap()) {

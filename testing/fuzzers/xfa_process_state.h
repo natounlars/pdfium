@@ -22,6 +22,7 @@ class XFAProcessState {
   ~XFAProcessState();
 
   cppgc::Heap* GetHeap() const;
+  FXGC_Heap* GetGCHeap() const { return heap_.get(); }
   void ForceGCAndPump();
 
  private:

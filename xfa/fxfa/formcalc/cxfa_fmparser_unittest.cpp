@@ -13,7 +13,7 @@ class CXFAFMParserTest : public FXGCUnitTest {};
 
 TEST_F(CXFAFMParserTest, Empty) {
   CXFA_FMLexer lexer(L"");
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast);
   EXPECT_FALSE(parser.HasError());
@@ -27,7 +27,7 @@ TEST_F(CXFAFMParserTest, Empty) {
 
 TEST_F(CXFAFMParserTest, CommentOnlyIsError) {
   CXFA_FMLexer lexer(L"; Just comment");
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast);
   // TODO(dsinclair): This isn't allowed per the spec.
@@ -59,7 +59,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(L"; Just comment\n12");
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast);
   EXPECT_FALSE(parser.HasError());
@@ -129,7 +129,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast);
   EXPECT_FALSE(parser.HasError());
@@ -142,7 +142,7 @@ return pfm_rt.get_val(pfm_ret);
 
 TEST_F(CXFAFMParserTest, MaxParseDepth) {
   CXFA_FMLexer lexer(L"foo(bar[baz(fizz[0])])");
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   parser.SetMaxParseDepthForTest(5);
   EXPECT_FALSE(parser.Parse());
   EXPECT_TRUE(parser.HasError());
@@ -154,14 +154,14 @@ TEST_F(CXFAFMParserTest, chromium752201) {
 .#
 fo@ =[=l)***");
 
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   EXPECT_FALSE(parser.Parse());
   EXPECT_TRUE(parser.HasError());
 }
 
 TEST_F(CXFAFMParserTest, MultipleAssignmentIsNotAllowed) {
   CXFA_FMLexer lexer(L"(a=(b=t))=u");
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(!ast);
   EXPECT_TRUE(parser.HasError());
@@ -195,7 +195,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast);
   EXPECT_FALSE(parser.HasError());
@@ -234,7 +234,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast);
   EXPECT_FALSE(parser.HasError());
@@ -252,7 +252,7 @@ TEST_F(CXFAFMParserTest, ParseFuncWithBadParamsList) {
 endfunc)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast == nullptr);
   EXPECT_TRUE(parser.HasError());
@@ -261,7 +261,7 @@ endfunc)***";
 TEST_F(CXFAFMParserTest, ParseBadIfExpression) {
   const wchar_t input[] = L"if ( then";
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast == nullptr);
   EXPECT_TRUE(parser.HasError());
@@ -273,7 +273,7 @@ TEST_F(CXFAFMParserTest, ParseBadElseIfExpression) {
 elseif( then)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast == nullptr);
   EXPECT_TRUE(parser.HasError());
@@ -284,7 +284,7 @@ TEST_F(CXFAFMParserTest, ParseDepthWithWideTree) {
 
   {
     CXFA_FMLexer lexer(input);
-    CXFA_FMParser parser(heap(), &lexer);
+    CXFA_FMParser parser(fxgc_heap(), &lexer);
     CXFA_FMAST* ast = parser.Parse();
     ASSERT_TRUE(ast);
     EXPECT_TRUE(!parser.HasError());
@@ -292,7 +292,7 @@ TEST_F(CXFAFMParserTest, ParseDepthWithWideTree) {
 
   {
     CXFA_FMLexer lexer(input);
-    CXFA_FMParser parser(heap(), &lexer);
+    CXFA_FMParser parser(fxgc_heap(), &lexer);
     parser.SetMaxParseDepthForTest(5);
     CXFA_FMAST* ast = parser.Parse();
     ASSERT_TRUE(ast == nullptr);
@@ -324,7 +324,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   EXPECT_FALSE(parser.HasError());
 
@@ -366,7 +366,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   EXPECT_FALSE(parser.HasError());
 
@@ -398,7 +398,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   EXPECT_FALSE(parser.HasError());
 
@@ -432,7 +432,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   EXPECT_FALSE(parser.HasError());
 
@@ -466,7 +466,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   EXPECT_FALSE(parser.HasError());
 
@@ -500,7 +500,7 @@ return pfm_rt.get_val(pfm_ret);
 }).call(this);)***";
 
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   EXPECT_FALSE(parser.HasError());
 
@@ -513,7 +513,7 @@ return pfm_rt.get_val(pfm_ret);
 TEST_F(CXFAFMParserTest, ParseFunctionCallMissingCommas) {
   const wchar_t input[] = L"P.x(!foo!bar!baz)";
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast == nullptr);
   EXPECT_TRUE(parser.HasError());
@@ -522,7 +522,7 @@ TEST_F(CXFAFMParserTest, ParseFunctionCallMissingCommas) {
 TEST_F(CXFAFMParserTest, ParseFunctionCallTrailingComma) {
   const wchar_t input[] = L"P.x(foo,bar,baz,)";
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast == nullptr);
   EXPECT_TRUE(parser.HasError());
@@ -531,7 +531,7 @@ TEST_F(CXFAFMParserTest, ParseFunctionCallTrailingComma) {
 TEST_F(CXFAFMParserTest, ParseFunctionCallExtraComma) {
   const wchar_t input[] = L"P.x(foo,bar,,baz)";
   CXFA_FMLexer lexer(input);
-  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMParser parser(fxgc_heap(), &lexer);
   CXFA_FMAST* ast = parser.Parse();
   ASSERT_TRUE(ast == nullptr);
   EXPECT_TRUE(parser.HasError());
