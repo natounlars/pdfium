@@ -58,6 +58,8 @@ class CFXJS_PerIsolateData {
   void SetExtension(std::unique_ptr<ExtensionIface> extension) {
     extension_ = std::move(extension);
   }
+  v8::Local<v8::ObjectTemplate> GetOrCreateDefaultGlobalObjectTemplate(
+      v8::Isolate* pIsolate);
 
  private:
   explicit CFXJS_PerIsolateData(v8::Isolate* pIsolate);
@@ -66,6 +68,7 @@ class CFXJS_PerIsolateData {
   std::vector<std::unique_ptr<CFXJS_ObjDefinition>> object_defn_array_;
   std::unique_ptr<V8TemplateMap> dynamic_objs_map_;
   std::unique_ptr<ExtensionIface> extension_;
+  v8::Global<v8::ObjectTemplate> default_global_object_template_;
 };
 
 class CFXJS_PerObjectData {

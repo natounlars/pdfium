@@ -31,8 +31,6 @@ unsigned int g_embedderDataSlot = 1u;
 v8::Isolate* g_isolate = nullptr;
 size_t g_isolate_ref_count = 0;
 CFX_V8ArrayBufferAllocator* g_arrayBufferAllocator = nullptr;
-v8::Global<v8::ObjectTemplate>* g_DefaultGlobalObjectTemplate = nullptr;
-
 
 // Only the address matters, values are for humans debugging. ASLR should
 // ensure that these values are unlikely to arise otherwise. Keep these
@@ -278,15 +276,7 @@ static v8::Local<v8::ObjectTemplate> GetGlobalObjectTemplate(
       return pObjDef->GetInstanceTemplate();
     }
   }
-  if (!g_DefaultGlobalObjectTemplate) {
-    v8::Local<v8::ObjectTemplate> hGlobalTemplate =
-        v8::ObjectTemplate::New(pIsolate);
-    hGlobalTemplate->Set(v8::Symbol::GetToStringTag(pIsolate),
-                         fxv8::NewStringHelper(pIsolate, "global"));
-    g_DefaultGlobalObjectTemplate =
-        new v8::Global<v8::ObjectTemplate>(pIsolate, hGlobalTemplate);
-  }
-  return g_DefaultGlobalObjectTemplate->Get(pIsolate);
+  return pIsolateData->GetOrCreateDefaultGlobalObjectTemplate(pIsolate);
 }
 
 void V8TemplateMapTraits::Dispose(v8::Isolate* isolate,
@@ -333,8 +323,6 @@ void FXJS_Initialize(unsigned int embedderDataSlot, v8::Isolate* pIsolate) {
 
 void FXJS_Release() {
   DCHECK(!g_isolate || g_isolate_ref_count == 0);
-  delete g_DefaultGlobalObjectTemplate;
-  g_DefaultGlobalObjectTemplate = nullptr;
   g_isolate = nullptr;
 
   delete g_arrayBufferAllocator;
@@ -396,6 +384,19 @@ uint32_t CFXJS_PerIsolateData::AssignIDForObjDefinition(
     std::unique_ptr<CFXJS_ObjDefinition> pDefn) {
   object_defn_array_.push_back(std::move(pDefn));
   return CurrentMaxObjDefinitionID();
+}
+
+v8::Local<v8::ObjectTemplate>
+CFXJS_PerIsolateData::GetOrCreateDefaultGlobalObjectTemplate(
+    v8::Isolate* pIsolate) {
+  if (default_global_object_template_.IsEmpty()) {
+    v8::Local<v8::ObjectTemplate> hGlobalTemplate =
+        v8::ObjectTemplate::New(pIsolate);
+    hGlobalTemplate->Set(v8::Symbol::GetToStringTag(pIsolate),
+                         fxv8::NewStringHelper(pIsolate, "global"));
+    default_global_object_template_.Reset(pIsolate, hGlobalTemplate);
+  }
+  return default_global_object_template_.Get(pIsolate);
 }
 
 CFXJS_Engine::CFXJS_Engine() : CFX_IsolateWrapper(nullptr) {}
