@@ -33,6 +33,24 @@
       "message": "Should these be `noexcept`?",
       "revId": "631db4705cbf343e7bf044a6ca79f1d2dec9f9b2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467207ac_262aca12",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-09T01:33:55Z",
+      "side": 1,
+      "message": "It\u0027s better if they\u0027re in vectors, but these aren\u0027t, so it shouldn\u0027t matter in practice. (I\u0027d change it but I don\u0027t want to lose the +1 😅)",
+      "parentUuid": "9dc2543d_e54af385",
+      "revId": "631db4705cbf343e7bf044a6ca79f1d2dec9f9b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
