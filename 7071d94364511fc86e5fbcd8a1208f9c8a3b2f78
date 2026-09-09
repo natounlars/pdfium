@@ -127,6 +127,30 @@
       },
       "revId": "7071d94364511fc86e5fbcd8a1208f9c8a3b2f78",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397c6c41_576794ef",
+        "filename": "core/fxcrt/fx_ceil_log2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-09T18:54:06Z",
+      "side": 1,
+      "message": "Since CeilLog2() got extracted out, it should be easier to add unit tests and make sure it correctly avoided the infinite loop and other issues. WDYT about just keeping it as uint32_t for this CL since the CL description says \"No intended behavior change\".\n\nThen another CL can add tests and fix bugs. BTW, the AI also suggests this implementation:\n\n`return value \u003e 1 ? std::bit_width(value - 1) : 0;`",
+      "parentUuid": "a8129c1e_439fa0ca",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "7071d94364511fc86e5fbcd8a1208f9c8a3b2f78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
