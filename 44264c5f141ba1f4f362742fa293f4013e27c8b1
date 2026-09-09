@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8b2a01_645b577d",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-09T18:35:02Z",
+      "side": 1,
+      "message": "If `IsFontations()` is true but the encoding isn\u0027t handled by the branches above, this will fall through and use FreeType (`FT_Get_Char_Index`). \n\nShould this return 0 instead to strictly separate the backends when Fontations is active, or is the fallback to FreeType intentional for unsupported encodings?",
+      "range": {
+        "startLine": 818,
+        "startChar": 0,
+        "endLine": 818,
+        "endChar": 0
+      },
+      "revId": "44264c5f141ba1f4f362742fa293f4013e27c8b1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d995189_dadc00f4",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-09T18:35:02Z",
+      "side": 1,
+      "message": "By returning early here, `FT_Load_Glyph` is bypassed when `IsFontations()` is true. However, `CFX_Face::GetFontGlyphBBox()` (at line 890) still relies on `LoadGlyph` to populate `GetRec()-\u003eglyph`. \n\nBecause of this early return, `GetFontGlyphBBox()` will read uninitialized or stale metrics from `GetRec()-\u003eglyph`. You probably need to update `GetFontGlyphBBox()` to use Skrifa, or have this method still call `FT_Load_Glyph`.",
+      "range": {
+        "startLine": 835,
+        "startChar": 0,
+        "endLine": 835,
+        "endChar": 0
+      },
+      "revId": "44264c5f141ba1f4f362742fa293f4013e27c8b1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
