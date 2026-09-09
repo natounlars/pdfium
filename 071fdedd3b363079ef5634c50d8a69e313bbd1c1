@@ -34,6 +34,24 @@
       "parentUuid": "9b6084e7_47741b3d",
       "revId": "071fdedd3b363079ef5634c50d8a69e313bbd1c1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3d8d06_b1c3785e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-09T23:31:52Z",
+      "side": 1,
+      "message": "Will delegate this to the IJS_ module which acts as a v8/stubb switch and is always present.",
+      "parentUuid": "66cdc0a1_cd9fcb03",
+      "revId": "071fdedd3b363079ef5634c50d8a69e313bbd1c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
