@@ -34,6 +34,24 @@
       "parentUuid": "8ecb537a_448ef060",
       "revId": "716dd571a5e0b3a4f52aedc9a8ccfc5df83062bc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63ed3b6_159d152c",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-09T02:04:11Z",
+      "side": 1,
+      "message": "To be clear, the anonymous namespace can still exist.\n\n```\nnamespace foo {\nnamespace {\n// anonymous bits go here\n}  // namespace\n\n// non-anonymous bits go here\n}  // namespace foo\n```",
+      "parentUuid": "a826f447_4fc4f5e7",
+      "revId": "716dd571a5e0b3a4f52aedc9a8ccfc5df83062bc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
