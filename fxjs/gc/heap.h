@@ -28,7 +28,7 @@ struct FXGCHeapDeleter {
 class FXGC_Heap {
  public:
   explicit FXGC_Heap(std::unique_ptr<cppgc::Heap, FXGCHeapDeleter> heap);
-  explicit FXGC_Heap(v8::CppHeap* attached_heap);
+  FXGC_Heap(v8::CppHeap* attached_heap, v8::Isolate* isolate);
   FXGC_Heap(const FXGC_Heap&) = delete;
   FXGC_Heap& operator=(const FXGC_Heap&) = delete;
   ~FXGC_Heap();
@@ -38,10 +38,12 @@ class FXGC_Heap {
 
   cppgc::Heap* GetStandaloneHeap() const { return standalone_heap_.get(); }
   v8::CppHeap* GetAttachedHeap() const { return attached_heap_; }
+  v8::Isolate* GetIsolate() const { return isolate_; }
 
  private:
   std::unique_ptr<cppgc::Heap, FXGCHeapDeleter> const standalone_heap_;
   UnownedPtr<v8::CppHeap> const attached_heap_;
+  UnownedPtr<v8::Isolate> const isolate_;
 };
 
 using FXGCScopedHeap = std::unique_ptr<FXGC_Heap>;
