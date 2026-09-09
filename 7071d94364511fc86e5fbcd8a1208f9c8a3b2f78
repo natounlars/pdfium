@@ -175,6 +175,30 @@
       },
       "revId": "7071d94364511fc86e5fbcd8a1208f9c8a3b2f78",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f627c44e_9d20c18f",
+        "filename": "core/fxcrt/fx_ceil_log2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-09T22:14:07Z",
+      "side": 1,
+      "message": "The AI impl should be faster. The compile time cost is not that high since this header is only included thrice.",
+      "parentUuid": "5c8030e9_69f7a9b4",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "7071d94364511fc86e5fbcd8a1208f9c8a3b2f78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
