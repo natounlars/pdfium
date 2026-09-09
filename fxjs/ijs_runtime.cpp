@@ -23,8 +23,18 @@ IJS_Runtime::ScopedEventContext::~ScopedEventContext() {
   runtime_->ReleaseEventContext(context_.ExtractAsDangling());
 }
 
+namespace {
+
+bool g_isolate_per_document = false;
+
+}  // namespace
+
 // static
-void IJS_Runtime::Initialize(unsigned int slot, void* isolate, void* platform) {
+void IJS_Runtime::Initialize(unsigned int slot,
+                             void* isolate,
+                             void* platform,
+                             bool isolate_per_document) {
+  g_isolate_per_document = isolate_per_document;
 #ifdef PDF_ENABLE_V8
   GlobalTimer::InitializeGlobals();
   FXJS_Initialize(slot, static_cast<v8::Isolate*>(isolate));
@@ -44,6 +54,12 @@ void IJS_Runtime::Destroy() {
   FXJS_Release();
   GlobalTimer::DestroyGlobals();
 #endif  // PDF_ENABLE_V8
+  g_isolate_per_document = false;
+}
+
+// static
+bool IJS_Runtime::IsIsolatePerDocument() {
+  return g_isolate_per_document;
 }
 
 // static

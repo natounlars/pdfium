@@ -17,6 +17,7 @@
 #include "core/fxge/cfx_gemodule.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/fpdf_view_c_api_test.h"
+#include "fxjs/ijs_runtime.h"
 #include "public/cpp/fpdf_scopers.h"
 #include "public/fpdfview.h"
 #include "testing/embedder_test.h"
@@ -2042,6 +2043,73 @@ TEST_F(FPDFViewEmbedderTest, Bug2087) {
   EmbedderTestEnvironment::GetInstance()->SetUp();
 }
 #endif  // defined(PDF_USE_SKIA)
+
+TEST_F(FPDFViewEmbedderTest, IsolatePerDocumentConfig) {
+  FPDF_DestroyLibrary();
+
+  const FPDF_LIBRARY_CONFIG kConfig = {
+      .version = 7,
+      .m_pUserFontPaths = nullptr,
+      .m_pIsolate = nullptr,
+      .m_v8EmbedderSlot = 0,
+      .m_pPlatform = nullptr,
+      .m_RendererType = FPDF_RENDERERTYPE_AGG,
+      .m_FontLibraryType = FPDF_FONTBACKENDTYPE_FREETYPE,
+      .m_BrotliEnabled = false,
+      .m_IsolatePerDocument = true,
+  };
+  FPDF_InitLibraryWithConfig(&kConfig);
+  EXPECT_TRUE(IJS_Runtime::IsIsolatePerDocument());
+
+  FPDF_DestroyLibrary();
+  EXPECT_FALSE(IJS_Runtime::IsIsolatePerDocument());
+
+  EmbedderTestEnvironment::GetInstance()->TearDown();
+  EmbedderTestEnvironment::GetInstance()->SetUp();
+}
+
+TEST_F(FPDFViewEmbedderTest, BadIsolatePerDocumentConfig) {
+  FPDF_DestroyLibrary();
+
+  const FPDF_LIBRARY_CONFIG kBadConfig = {
+      .version = 7,
+      .m_pUserFontPaths = nullptr,
+      .m_pIsolate = reinterpret_cast<void*>(1),
+      .m_v8EmbedderSlot = 0,
+      .m_pPlatform = nullptr,
+      .m_RendererType = FPDF_RENDERERTYPE_AGG,
+      .m_FontLibraryType = FPDF_FONTBACKENDTYPE_FREETYPE,
+      .m_BrotliEnabled = false,
+      .m_IsolatePerDocument = true,
+  };
+  EXPECT_DEATH_IF_SUPPORTED(FPDF_InitLibraryWithConfig(&kBadConfig), "");
+
+  EmbedderTestEnvironment::GetInstance()->TearDown();
+  EmbedderTestEnvironment::GetInstance()->SetUp();
+}
+
+TEST_F(FPDFViewEmbedderTest, IsolatePerDocumentConfigVersionMismatch) {
+  FPDF_DestroyLibrary();
+
+  const FPDF_LIBRARY_CONFIG kConfig = {
+      .version = 6,
+      .m_pUserFontPaths = nullptr,
+      .m_pIsolate = nullptr,
+      .m_v8EmbedderSlot = 0,
+      .m_pPlatform = nullptr,
+      .m_RendererType = FPDF_RENDERERTYPE_AGG,
+      .m_FontLibraryType = FPDF_FONTBACKENDTYPE_FREETYPE,
+      .m_BrotliEnabled = false,
+      .m_IsolatePerDocument = true,
+  };
+  FPDF_InitLibraryWithConfig(&kConfig);
+  EXPECT_FALSE(IJS_Runtime::IsIsolatePerDocument());
+
+  FPDF_DestroyLibrary();
+
+  EmbedderTestEnvironment::GetInstance()->TearDown();
+  EmbedderTestEnvironment::GetInstance()->SetUp();
+}
 
 TEST_F(FPDFViewEmbedderTest, NoSmoothTextItalicOverlappingGlyphs) {
   ASSERT_TRUE(OpenDocument("bug_1919.pdf"));
