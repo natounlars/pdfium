@@ -41,6 +41,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0f1347_f1077db3",
+        "filename": "fxjs/cfxjs_engine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-09T23:14:40Z",
+      "side": 1,
+      "message": "Search and replaced throughout.",
+      "parentUuid": "2a38351a_41b145df",
+      "range": {
+        "startLine": 393,
+        "startChar": 34,
+        "endLine": 393,
+        "endChar": 49
+      },
+      "revId": "e774e9261da641177dc81540e6643d5564b26b88",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "768b737c_678d7350",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-09-09T23:10:14Z",
       "side": 1,
       "message": "Use Google C++ style.",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "e774e9261da641177dc81540e6643d5564b26b88",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64c0818_39f8fdd0",
+        "filename": "fxjs/cfxjs_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-09T23:14:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "768b737c_678d7350",
       "range": {
         "startLine": 62,
         "startChar": 19,
