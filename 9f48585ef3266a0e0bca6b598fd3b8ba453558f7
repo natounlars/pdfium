@@ -16,6 +16,24 @@
       "message": "Start a new namespace. It\u0027s a bit weird to mix this with a forward declarations.",
       "revId": "9f48585ef3266a0e0bca6b598fd3b8ba453558f7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfc07bf_62a9b25f",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-09T01:50:11Z",
+      "side": 1,
+      "message": "So a new anonymous namespace here breaks something, made a new fxcodec namespace but it loooks a bit off to have 2 fxcodec nammespaces right next to each other.",
+      "parentUuid": "8f5b1351_1279cbd9",
+      "revId": "9f48585ef3266a0e0bca6b598fd3b8ba453558f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
