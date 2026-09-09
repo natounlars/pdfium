@@ -113,6 +113,7 @@ static_assert(static_cast<int>(CFX_GEModule::RendererType::kSkia) ==
 namespace {
 
 bool g_bLibraryInitialized = false;
+bool g_isolate_per_document = false;
 
 RetainPtr<const CPDF_Object> GetXFAEntryFromDocument(const CPDF_Document* doc) {
   const CPDF_Dictionary* root = doc->GetRoot();
@@ -237,6 +238,12 @@ FPDF_InitLibraryWithConfig(const FPDF_LIBRARY_CONFIG* config) {
     BrotliDecoder::SetBrotliEnabled(config->m_BrotliEnabled);
   }
 #endif
+  if (config && config->version >= 7) {
+    if (config->m_IsolatePerDocument) {
+      CHECK(!config->m_pIsolate);
+      g_isolate_per_document = true;
+    }
+  }
 
   std::optional<pdfium::span<const char* const>> user_font_paths_opt;
   if (config && config->m_pUserFontPaths) {
@@ -283,7 +290,12 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
   CFX_GEModule::Destroy();
   CFX_Timer::DestroyGlobals();
 
+  g_isolate_per_document = false;
   g_bLibraryInitialized = false;
+}
+
+bool IsIsolatePerDocument() {
+  return g_isolate_per_document;
 }
 
 FPDF_EXPORT void FPDF_CALLCONV FPDF_SetSandBoxPolicy(FPDF_DWORD policy,
