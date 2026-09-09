@@ -16,6 +16,24 @@
       "message": "Missing header include guards.",
       "revId": "007cde7d9773371f67832881406e5b968759cc46",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b07114e_ddb1d8a9",
+        "filename": "core/fxcrt/fx_ceil_log2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-09T22:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a43d233_6451dcc9",
+      "revId": "007cde7d9773371f67832881406e5b968759cc46",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
