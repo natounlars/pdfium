@@ -15,7 +15,7 @@ XFAProcessState::~XFAProcessState() {
 }
 
 cppgc::Heap* XFAProcessState::GetHeap() const {
-  return heap_.get();
+  return heap_ ? heap_->GetStandaloneHeap() : nullptr;
 }
 
 void XFAProcessState::ForceGCAndPump() {
