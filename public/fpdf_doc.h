@@ -425,7 +425,10 @@ FPDF_GetFileIdentifier(FPDF_DOCUMENT document,
 //   buffer   - a buffer for the tag. May be NULL.
 //   buflen   - the length of the buffer, in bytes. May be 0.
 //
-// Returns the number of bytes in the tag, including trailing zeros.
+// Returns the number of bytes in the tag, including trailing zeros, on success.
+// If |document| or |tag| is null, then return 0. If |document| does not have an
+// /Info dictionary, then return 0. If |tag| is not in the /Info dictionary,
+// then return 2 for an empty string.
 //
 // The |buffer| is always encoded in UTF-16LE. The |buffer| is followed by two
 // bytes of zeros indicating the end of the string.  If |buflen| is less than
