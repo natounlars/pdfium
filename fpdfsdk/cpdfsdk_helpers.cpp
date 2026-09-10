@@ -30,6 +30,7 @@
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
+#include "fxjs/ijs_runtime.h"
 
 #if defined(PDF_USE_SKIA)
 #include "core/fxge/cfx_gemodule.h"
@@ -574,4 +575,8 @@ std::vector<uint32_t> ParsePageRangeString(const ByteString& bsPageRange,
     }
   }
   return results;
+}
+
+bool IsIsolatePerDocument() {
+  return IJS_Runtime::IsIsolatePerDocument();
 }
