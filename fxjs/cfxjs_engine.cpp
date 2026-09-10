@@ -29,7 +29,6 @@ namespace {
 
 unsigned int g_embedderDataSlot = 1u;
 v8::Isolate* g_isolate = nullptr;
-size_t g_isolate_ref_count = 0;
 CFX_V8ArrayBufferAllocator* g_arrayBufferAllocator = nullptr;
 
 // Only the address matters, values are for humans debugging. ASLR should
@@ -322,7 +321,8 @@ void FXJS_Initialize(unsigned int embedderDataSlot, v8::Isolate* isolate) {
 }
 
 void FXJS_Release() {
-  DCHECK(!g_isolate || g_isolate_ref_count == 0);
+  DCHECK(!g_isolate || !CFXJS_PerIsolateData::Get(g_isolate) ||
+         CFXJS_PerIsolateData::Get(g_isolate)->engine_ref_count() == 0);
   g_isolate = nullptr;
 
   delete g_arrayBufferAllocator;
@@ -345,7 +345,11 @@ bool FXJS_GetIsolate(v8::Isolate** pResultIsolate) {
 }
 
 size_t FXJS_GlobalIsolateRefCount() {
-  return g_isolate_ref_count;
+  if (!g_isolate) {
+    return 0;
+  }
+  auto* isolate_data = CFXJS_PerIsolateData::Get(g_isolate);
+  return isolate_data ? isolate_data->engine_ref_count() : 0;
 }
 
 // static
@@ -359,6 +363,9 @@ void CFXJS_PerIsolateData::SetUp(v8::Isolate* isolate) {
 CFXJS_PerIsolateData* CFXJS_PerIsolateData::Get(v8::Isolate* isolate) {
   auto* result =
       static_cast<CFXJS_PerIsolateData*>(isolate->GetData(g_embedderDataSlot));
+  if (!result) {
+    return nullptr;
+  }
   CHECK(result->tag_ == kPerIsolateDataTag);
   return result;
 }
@@ -514,16 +521,13 @@ void CFXJS_Engine::DefineGlobalConst(const wchar_t* sConstName,
 }
 
 void CFXJS_Engine::InitializeEngine() {
-  if (GetIsolate() == g_isolate) {
-    ++g_isolate_ref_count;
-  }
-
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
 
   // This has to happen before we call GetGlobalObjectTemplate because that
   // method gets the PerIsolateData from GetIsolate().
   CFXJS_PerIsolateData::SetUp(GetIsolate());
+  CFXJS_PerIsolateData::Get(GetIsolate())->IncrementEngineRefCount();
 
   v8::Local<v8::Context> v8Context = v8::Context::New(
       GetIsolate(), nullptr, GetGlobalObjectTemplate(GetIsolate()));
@@ -590,7 +594,7 @@ void CFXJS_Engine::ReleaseEngine() {
 
   v8_context_.Reset();
 
-  if (GetIsolate() == g_isolate && --g_isolate_ref_count > 0) {
+  if (pIsolateData->DecrementEngineRefCount() > 0) {
     return;
   }
 
