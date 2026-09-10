@@ -100,6 +100,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82243691_273fcf57",
+        "filename": "xfa/fwl/cfwl_edit.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 5022107
+      },
+      "writtenOn": "2026-09-10T09:32:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22240be8_1ec85648",
+      "range": {
+        "startLine": 1077,
+        "startChar": 18,
+        "endLine": 1077,
+        "endChar": 39
+      },
+      "revId": "a9741459d828764fa6d80fba7aa6e489df912edc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5474c7ff_3f389bf9",
@@ -137,6 +161,30 @@
           ]
         }
       ],
+      "revId": "a9741459d828764fa6d80fba7aa6e489df912edc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe60b36_3481fef8",
+        "filename": "xfa/fwl/cfwl_edit.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 5022107
+      },
+      "writtenOn": "2026-09-10T09:32:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5474c7ff_3f389bf9",
+      "range": {
+        "startLine": 1084,
+        "startChar": 14,
+        "endLine": 1084,
+        "endChar": 16
+      },
       "revId": "a9741459d828764fa6d80fba7aa6e489df912edc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
