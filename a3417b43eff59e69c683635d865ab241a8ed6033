@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d16c3a_26d11f62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-09-10T00:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30828a6e_003f28fd",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "a3417b43eff59e69c683635d865ab241a8ed6033",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fff7184e_697631b9",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-09-09T17:18:35Z",
       "side": 1,
       "message": "Did you mean to get rid of this visibility rule?",
+      "revId": "a3417b43eff59e69c683635d865ab241a8ed6033",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26dd550_e2652a62",
+        "filename": "third_party/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-09-10T00:15:15Z",
+      "side": 1,
+      "message": "This was intentional. It ensures that non-pdfium targets don\u0027t try to depend on this target and instead try to depend on the real target.",
+      "parentUuid": "fff7184e_697631b9",
       "revId": "a3417b43eff59e69c683635d865ab241a8ed6033",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
