@@ -16,6 +16,23 @@
       "message": "Split up test to avoid pulling in more fxjs to fpdfsdk.",
       "revId": "d512325a38e9202f8d10c845e4c01f34e9df8f06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5c0705_74ab2ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-10T17:21:31Z",
+      "side": 1,
+      "message": "PTAL, thanks.",
+      "revId": "d512325a38e9202f8d10c845e4c01f34e9df8f06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
