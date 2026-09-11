@@ -381,20 +381,25 @@ CFXJS_PerIsolateData::CFXJS_PerIsolateData(v8::Isolate* isolate)
 CFXJS_PerIsolateData::~CFXJS_PerIsolateData() = default;
 
 uint32_t CFXJS_PerIsolateData::CurrentMaxObjDefinitionID() const {
-  return fxcrt::CollectionSize<uint32_t>(object_defn_array_);
+  return current_max_obj_definition_id_;
 }
 
 CFXJS_ObjDefinition* CFXJS_PerIsolateData::ObjDefinitionForID(
     uint32_t id) const {
-  return id > 0 && id <= CurrentMaxObjDefinitionID()
+  return id > 0 && id <= current_max_obj_definition_id_
              ? object_defn_array_[id - 1].get()
              : nullptr;
 }
 
-uint32_t CFXJS_PerIsolateData::AssignIDForObjDefinition(
+void CFXJS_PerIsolateData::InstallObjDefinitionForID(
+    uint32_t id,
     std::unique_ptr<CFXJS_ObjDefinition> pDefn) {
-  object_defn_array_.push_back(std::move(pDefn));
-  return CurrentMaxObjDefinitionID();
+  DCHECK_GT(id, 0u);
+  DCHECK_LE(id, kMaxObjDefinitions);
+  DCHECK_EQ(id, current_max_obj_definition_id_ + 1);
+  DCHECK(!object_defn_array_[id - 1]);
+  object_defn_array_[id - 1] = std::move(pDefn);
+  current_max_obj_definition_id_ = id;
 }
 
 v8::Local<v8::ObjectTemplate>
@@ -442,15 +447,17 @@ void CFXJS_Engine::FreePerObjectData(v8::Local<v8::Object> pObj) {
   delete pData;
 }
 
-uint32_t CFXJS_Engine::DefineObj(const char* sObjName,
-                                 FXJSOBJTYPE eObjType,
-                                 CFXJS_Engine::Constructor pConstructor,
-                                 CFXJS_Engine::Destructor pDestructor) {
+void CFXJS_Engine::DefineObj(uint32_t nObjDefnID,
+                             const char* sObjName,
+                             FXJSOBJTYPE eObjType,
+                             CFXJS_Engine::Constructor pConstructor,
+                             CFXJS_Engine::Destructor pDestructor) {
   v8::Isolate::Scope isolate_scope(GetIsolate());
   v8::HandleScope handle_scope(GetIsolate());
   CFXJS_PerIsolateData* pIsolateData =
       CFXJS_PerIsolateData::GetOrCreate(GetIsolate());
-  return pIsolateData->AssignIDForObjDefinition(
+  pIsolateData->InstallObjDefinitionForID(
+      nObjDefnID,
       std::make_unique<CFXJS_ObjDefinition>(GetIsolate(), sObjName, eObjType,
                                             pConstructor, pDestructor));
 }
