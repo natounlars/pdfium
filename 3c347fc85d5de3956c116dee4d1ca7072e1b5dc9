@@ -16,6 +16,87 @@
       "message": "@tsepez@chromium.org your vote got outdated (conflict) - PTAL when you get the time :)",
       "revId": "3c347fc85d5de3956c116dee4d1ca7072e1b5dc9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668fc798_da76ff0d",
+        "filename": "core/fxcodec/flate/flatemodule.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-11T20:15:40Z",
+      "side": 1,
+      "message": "eager ambitious people might want to google_style these in a follow-up.",
+      "range": {
+        "startLine": 610,
+        "startChar": 2,
+        "endLine": 616,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "75fec5b1_9390524e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 610,
+                "startChar": 0,
+                "endLine": 611,
+                "endChar": 0
+              },
+              "replacement": "    bool is_lzw,\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 613,
+                "endChar": 0
+              },
+              "replacement": "    bool early_change,\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 617,
+                "endChar": 0
+              },
+              "replacement": "    int colors,\n    int bits_per_component,\n    int columns,\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 621,
+                "startChar": 0,
+                "endLine": 623,
+                "endChar": 0
+              },
+              "replacement": "  if (is_lzw) {\n    auto decoder \u003d std::make_unique\u003cCLZWDecoder\u003e(src_span, early_change);\n"
+            },
+            {
+              "path": "core/fxcodec/flate/flatemodule.cpp",
+              "range": {
+                "startLine": 635,
+                "startChar": 0,
+                "endLine": 637,
+                "endChar": 0
+              },
+              "replacement": "  return ApplyPredictor(std::move(dest_buf), predictor, colors,\n                        bits_per_component, columns, bytes_consumed);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c347fc85d5de3956c116dee4d1ca7072e1b5dc9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
