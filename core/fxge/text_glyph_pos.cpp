@@ -11,7 +11,14 @@
 
 TextGlyphPos::TextGlyphPos() = default;
 
+TextGlyphPos::TextGlyphPos(const CFX_GlyphBitmap* glyph,
+                           const CFX_Point& origin,
+                           const CFX_PointF& device_origin)
+    : glyph_(glyph), origin_(origin), device_origin_(device_origin) {}
+
 TextGlyphPos::TextGlyphPos(const TextGlyphPos&) = default;
+
+TextGlyphPos& TextGlyphPos::operator=(const TextGlyphPos&) = default;
 
 TextGlyphPos::~TextGlyphPos() = default;
 

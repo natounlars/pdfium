@@ -57,21 +57,21 @@ namespace {
 void AdjustGlyphSpace(std::vector<TextGlyphPos>* pGlyphAndPos) {
   DCHECK_GT(pGlyphAndPos->size(), 1u);
   std::vector<TextGlyphPos>& glyphs = *pGlyphAndPos;
-  bool bVertical = glyphs.back().origin_.x == glyphs.front().origin_.x;
-  if (!bVertical && (glyphs.back().origin_.y != glyphs.front().origin_.y)) {
+  bool bVertical = glyphs.back().origin().x == glyphs.front().origin().x;
+  if (!bVertical && (glyphs.back().origin().y != glyphs.front().origin().y)) {
     return;
   }
 
   for (size_t i = glyphs.size() - 1; i > 1; --i) {
     const TextGlyphPos& next = glyphs[i];
-    int next_origin = bVertical ? next.origin_.y : next.origin_.x;
+    int next_origin = bVertical ? next.origin().y : next.origin().x;
     float next_origin_f =
-        bVertical ? next.device_origin_.y : next.device_origin_.x;
+        bVertical ? next.device_origin().y : next.device_origin().x;
 
     TextGlyphPos& current = glyphs[i - 1];
-    int& current_origin = bVertical ? current.origin_.y : current.origin_.x;
+    int current_origin = bVertical ? current.origin().y : current.origin().x;
     float current_origin_f =
-        bVertical ? current.device_origin_.y : current.device_origin_.x;
+        bVertical ? current.device_origin().y : current.device_origin().x;
 
     FX_SAFE_INT32 safe_space = next_origin;
     safe_space -= current_origin;
@@ -92,7 +92,13 @@ void AdjustGlyphSpace(std::vector<TextGlyphPos>* pGlyphAndPos) {
       continue;
     }
 
-    current_origin = safe_origin.ValueOrDie();
+    CFX_Point origin = current.origin();
+    if (bVertical) {
+      origin.y = safe_origin.ValueOrDie();
+    } else {
+      origin.x = safe_origin.ValueOrDie();
+    }
+    current.set_origin(origin);
   }
 }
 
@@ -1251,16 +1257,17 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
   std::vector<TextGlyphPos> glyphs(pCharPos.size());
   const bool anti_alias_is_lcd = anti_alias == FontAntiAliasingMode::kLcd;
   for (auto [charpos, glyph] : fxcrt::Zip(pCharPos, pdfium::span(glyphs))) {
-    glyph.device_origin_ = text2Device.Transform(charpos.origin_);
-    glyph.origin_.x = anti_alias_is_lcd
-                          ? static_cast<int>(floor(glyph.device_origin_.x))
-                          : FXSYS_roundf(glyph.device_origin_.x);
-    glyph.origin_.y = FXSYS_roundf(glyph.device_origin_.y);
+    CFX_PointF device_origin = text2Device.Transform(charpos.origin_);
+    CFX_Point origin(anti_alias_is_lcd
+                         ? static_cast<int>(floor(device_origin.x))
+                         : FXSYS_roundf(device_origin.x),
+                     FXSYS_roundf(device_origin.y));
 
     CFX_Matrix matrix = charpos.GetEffectiveMatrix(char2device);
-    glyph.glyph_ = font->LoadGlyphBitmap(
+    const CFX_GlyphBitmap* glyph_bitmap = font->LoadGlyphBitmap(
         charpos.glyph_index_, charpos.is_cid_font_, matrix,
         charpos.font_char_width_, anti_alias, &text_options);
+    glyph = TextGlyphPos(glyph_bitmap, origin, device_origin);
   }
   if (!anti_alias_is_lcd && glyphs.size() > 1) {
     AdjustGlyphSpace(&glyphs);
@@ -1282,7 +1289,7 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
       return false;
     }
     for (const TextGlyphPos& glyph : glyphs) {
-      if (!glyph.glyph_) {
+      if (!glyph.glyph()) {
         continue;
       }
 
@@ -1291,7 +1298,7 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
         continue;
       }
 
-      RetainPtr<const CFX_DIBitmap> glyph_bitmap = glyph.glyph_->GetBitmap();
+      RetainPtr<const CFX_DIBitmap> glyph_bitmap = glyph.glyph()->GetBitmap();
       bitmap->CompositeOneBPPMask(point.value().x, point.value().y,
                                   glyph_bitmap->GetWidth(),
                                   glyph_bitmap->GetHeight(), glyph_bitmap,
@@ -1329,7 +1336,7 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
   }
 
   for (const TextGlyphPos& glyph : glyphs) {
-    if (!glyph.glyph_) {
+    if (!glyph.glyph()) {
       continue;
     }
 
@@ -1338,7 +1345,7 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
       continue;
     }
 
-    RetainPtr<const CFX_DIBitmap> glyph_bitmap = glyph.glyph_->GetBitmap();
+    RetainPtr<const CFX_DIBitmap> glyph_bitmap = glyph.glyph()->GetBitmap();
     int ncols = glyph_bitmap->GetWidth();
     int nrows = glyph_bitmap->GetHeight();
     if (anti_alias == FontAntiAliasingMode::kNormal) {
@@ -1350,7 +1357,7 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
       continue;
     }
     ncols /= 3;
-    int x_subpixel = static_cast<int>(glyph.device_origin_.x * 3) % 3;
+    int x_subpixel = static_cast<int>(glyph.device_origin().x * 3) % 3;
     int start_col = std::max(point->x, 0);
     FX_SAFE_INT32 end_col_safe = point->x;
     end_col_safe += ncols;

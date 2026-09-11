@@ -975,7 +975,7 @@ bool CPDF_RenderStatus::ProcessType3Text(CPDF_TextObject* textobj,
       if (!glyphs.empty()) {
         for (size_t i = 0; i < iChar; ++i) {
           const TextGlyphPos& glyph = glyphs[i];
-          if (!glyph.glyph_) {
+          if (!glyph.glyph()) {
             continue;
           }
 
@@ -984,7 +984,7 @@ bool CPDF_RenderStatus::ProcessType3Text(CPDF_TextObject* textobj,
             continue;
           }
 
-          device_->SetBitMask(glyph.glyph_->GetBitmap(), point->x, point->y,
+          device_->SetBitMask(glyph.glyph()->GetBitmap(), point->x, point->y,
                               fill_argb);
         }
         glyphs.clear();
@@ -1073,9 +1073,7 @@ bool CPDF_RenderStatus::ProcessType3Text(CPDF_TextObject* textobj,
 
       CFX_Point origin(FXSYS_roundf(matrix.e), FXSYS_roundf(matrix.f));
       if (glyphs.empty()) {
-        TextGlyphPos glyph;
-        glyph.glyph_ = pBitmap;
-        glyph.origin_ = origin;
+        TextGlyphPos glyph(pBitmap, origin, /*device_origin=*/CFX_PointF());
         std::optional<CFX_Point> glyph_origin = glyph.GetOrigin({0, 0});
         if (!glyph_origin.has_value()) {
           continue;
@@ -1084,8 +1082,8 @@ bool CPDF_RenderStatus::ProcessType3Text(CPDF_TextObject* textobj,
         device_->SetBitMask(pBitmap->GetBitmap(), glyph_origin->x,
                             glyph_origin->y, fill_argb);
       } else {
-        glyphs[iChar].glyph_ = pBitmap;
-        glyphs[iChar].origin_ = origin;
+        glyphs[iChar] =
+            TextGlyphPos(pBitmap, origin, /*device_origin=*/CFX_PointF());
       }
     }
   }
@@ -1101,11 +1099,11 @@ bool CPDF_RenderStatus::ProcessType3Text(CPDF_TextObject* textobj,
   }
 
   for (const TextGlyphPos& glyph : glyphs) {
-    if (!glyph.glyph_) {
+    if (!glyph.glyph()) {
       continue;
     }
 
-    RetainPtr<const CFX_DIBitmap> glyph_bitmap = glyph.glyph_->GetBitmap();
+    RetainPtr<const CFX_DIBitmap> glyph_bitmap = glyph.glyph()->GetBitmap();
     if (!glyph_bitmap->IsMaskFormat()) {
       continue;
     }
@@ -1116,8 +1114,8 @@ bool CPDF_RenderStatus::ProcessType3Text(CPDF_TextObject* textobj,
     }
 
     bitmap->CompositeMask(
-        point->x, point->y, glyph.glyph_->GetBitmap()->GetWidth(),
-        glyph.glyph_->GetBitmap()->GetHeight(), glyph.glyph_->GetBitmap(),
+        point->x, point->y, glyph.glyph()->GetBitmap()->GetWidth(),
+        glyph.glyph()->GetBitmap()->GetHeight(), glyph.glyph()->GetBitmap(),
         fill_argb, /*src_left=*/0, /*src_top=*/0, BlendMode::kNormal);
   }
   device_->SetBitMask(std::move(bitmap), rect.left, rect.top, fill_argb);

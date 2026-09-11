@@ -17,11 +17,21 @@ class CFX_GlyphBitmap;
 class TextGlyphPos {
  public:
   TextGlyphPos();
+  TextGlyphPos(const CFX_GlyphBitmap* glyph,
+               const CFX_Point& origin,
+               const CFX_PointF& device_origin);
   TextGlyphPos(const TextGlyphPos&);
+  TextGlyphPos& operator=(const TextGlyphPos&);
   ~TextGlyphPos();
 
   std::optional<CFX_Point> GetOrigin(const CFX_Point& offset) const;
 
+  const CFX_GlyphBitmap* glyph() const { return glyph_; }
+  const CFX_Point& origin() const { return origin_; }
+  void set_origin(const CFX_Point& origin) { origin_ = origin; }
+  const CFX_PointF& device_origin() const { return device_origin_; }
+
+ private:
   UnownedPtr<const CFX_GlyphBitmap> glyph_;
   CFX_Point origin_;
   CFX_PointF device_origin_;
