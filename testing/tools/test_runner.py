@@ -206,6 +206,11 @@ class TestRunner:
         help='Sets whether to render using Fontations library.')
 
     parser.add_argument(
+        '--skrifa',
+        action='store_true',
+        help='Sets whether to render using Skrifa/Fontations library.')
+
+    parser.add_argument(
         '--run-skia-gold',
         action='store_true',
         default=False,
@@ -506,9 +511,15 @@ class _PerProcessState:
     self.source_dir = finder.TestingDir()
     self.working_dir = finder.WorkingDir(os.path.join('testing', self.test_dir))
 
+    font_backend = ('skrifa' if getattr(self.options, 'fontations', False) or
+                    getattr(self.options, 'skrifa', False) else None)
     self.test_suppressor = suppressor.Suppressor(
-        finder, self.features, self.options.disable_javascript,
-        self.options.disable_xfa, config.rendering_option)
+        finder,
+        self.features,
+        self.options.disable_javascript,
+        self.options.disable_xfa,
+        config.rendering_option,
+        font_backend=font_backend)
     self.image_differ = pngdiffer.PNGDiffer(finder,
                                             self.options.reverse_byte_order,
                                             config.rendering_option,
@@ -756,7 +767,7 @@ class _TestCaseRunner:
     if self.options.render_premultiplied:
       cmd_to_run.append('--render-premultiplied')
 
-    if self.options.fontations:
+    if self.options.fontations or self.options.skrifa:
       cmd_to_run.append('--fontations')
 
     if self.options.reverse_byte_order:
