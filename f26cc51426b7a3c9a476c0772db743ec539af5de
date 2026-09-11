@@ -74,6 +74,30 @@
       },
       "revId": "f26cc51426b7a3c9a476c0772db743ec539af5de",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcca9b6c_1b719236",
+        "filename": "core/fpdfapi/render/cpdf_renderstatus.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-11T05:08:45Z",
+      "side": 1,
+      "message": "Not an aggregate type. Probably needs a better ctor in a follow-up.",
+      "parentUuid": "764b078d_ac835bc6",
+      "range": {
+        "startLine": 1064,
+        "startChar": 8,
+        "endLine": 1066,
+        "endChar": 31
+      },
+      "revId": "f26cc51426b7a3c9a476c0772db743ec539af5de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
