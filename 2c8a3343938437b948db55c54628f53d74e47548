@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348eaf10_3ee4bd0c",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-11T06:35:59Z",
+      "side": 1,
+      "message": "The API description says it would return 2 only \"If the attachment has no /AFRelationship entry.\" Here, it has one, so should this be catagorized as \"other errors\"?\n\nNote that FPDFAttachment_GetDescription() explicitly states \"is not a string then 2 is returned\".",
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22809bb0_ae37bd0b",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-11T06:35:59Z",
+      "side": 1,
+      "message": "Use constexpr here as well.",
+      "range": {
+        "startLine": 524,
+        "startChar": 2,
+        "endLine": 524,
+        "endChar": 7
+      },
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfdad7d_435de3a2",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-11T06:35:59Z",
+      "side": 1,
+      "message": "Use small_buf.size().",
+      "range": {
+        "startLine": 527,
+        "startChar": 54,
+        "endLine": 527,
+        "endChar": 64
+      },
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45d41ab_968cc8d1",
+        "filename": "public/fpdf_attachment.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-11T06:35:59Z",
+      "side": 1,
+      "message": "Reference: ISO 32000-2:2020 spec, table 43",
+      "range": {
+        "startLine": 225,
+        "startChar": 72,
+        "endLine": 226,
+        "endChar": 19
+      },
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
