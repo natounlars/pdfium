@@ -230,10 +230,13 @@ if (pdf_enable_v8) {
       ]
       configs += [ "../:pdfium_strict_config" ]
       deps = [
-        "../core/fxcrt",
+        "//v8",
         "//v8:v8_libplatform",
       ]
-      public_deps = [ "//v8:cppgc" ]
+      public_deps = [
+        "../core/fxcrt",
+        "//v8:cppgc",
+      ]
     }
   }
 }
