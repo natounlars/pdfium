@@ -16,7 +16,6 @@ class CJS_Zoomtype final : public CJS_Object {
   CJS_Zoomtype() = delete;
 
  private:
-  static uint32_t ObjDefnID;
   static const JSConstSpec ConstSpecs[];
 };
 

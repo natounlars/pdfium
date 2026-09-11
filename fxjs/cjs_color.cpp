@@ -34,20 +34,15 @@ const JSPropertySpec CJS_Color::PropertySpecs[] = {
 const JSMethodSpec CJS_Color::MethodSpecs[] = {{"convert", convert_static},
                                                {"equal", equal_static}};
 
-uint32_t CJS_Color::ObjDefnID = 0;
 const char CJS_Color::kName[] = "color";
 
 // static
-uint32_t CJS_Color::GetObjDefnID() {
-  return ObjDefnID;
-}
-
-// static
 void CJS_Color::DefineJSObjects(CFXJS_Engine* pEngine) {
-  ObjDefnID = pEngine->DefineObj(CJS_Color::kName, FXJSOBJTYPE_STATIC,
-                                 JSConstructor<CJS_Color>, JSDestructor);
-  DefineProps(pEngine, ObjDefnID, PropertySpecs);
-  DefineMethods(pEngine, ObjDefnID, MethodSpecs);
+  uint32_t id = pEngine->DefineObj(CJS_Color::kName, FXJSOBJTYPE_STATIC,
+                                   JSConstructor<CJS_Color>, JSDestructor);
+  DCHECK_EQ(id, ObjDefnID);
+  DefineProps(pEngine, id, PropertySpecs);
+  DefineMethods(pEngine, id, MethodSpecs);
 }
 
 // static

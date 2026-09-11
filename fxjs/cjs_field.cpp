@@ -636,20 +636,15 @@ const JSMethodSpec CJS_Field::MethodSpecs[] = {
     {"signatureSign", signatureSign_static},
     {"signatureValidate", signatureValidate_static}};
 
-uint32_t CJS_Field::ObjDefnID = 0;
 const char CJS_Field::kName[] = "Field";
 
 // static
-uint32_t CJS_Field::GetObjDefnID() {
-  return ObjDefnID;
-}
-
-// static
 void CJS_Field::DefineJSObjects(CFXJS_Engine* pEngine) {
-  ObjDefnID = pEngine->DefineObj(CJS_Field::kName, FXJSOBJTYPE_DYNAMIC,
-                                 JSConstructor<CJS_Field>, JSDestructor);
-  DefineProps(pEngine, ObjDefnID, PropertySpecs);
-  DefineMethods(pEngine, ObjDefnID, MethodSpecs);
+  uint32_t id = pEngine->DefineObj(CJS_Field::kName, FXJSOBJTYPE_DYNAMIC,
+                                   JSConstructor<CJS_Field>, JSDestructor);
+  DCHECK_EQ(id, ObjDefnID);
+  DefineProps(pEngine, id, PropertySpecs);
+  DefineMethods(pEngine, id, MethodSpecs);
 }
 
 CJS_Field::CJS_Field(v8::Local<v8::Object> pObject, CJS_Runtime* pRuntime)
@@ -2483,8 +2478,8 @@ CJS_Result CJS_Field::buttonGetIcon(CJS_Runtime* pRuntime,
     return CJS_Result::Failure(JSMessage::kBadObjectError);
   }
 
-  v8::Local<v8::Object> pObj = pRuntime->NewFXJSBoundObject(
-      CJS_Icon::GetObjDefnID(), FXJSOBJTYPE_DYNAMIC);
+  v8::Local<v8::Object> pObj =
+      pRuntime->NewFXJSBoundObject(CJS_Icon::ObjDefnID, FXJSOBJTYPE_DYNAMIC);
   if (pObj.IsEmpty()) {
     return CJS_Result::Failure(JSMessage::kBadObjectError);
   }
@@ -2608,8 +2603,8 @@ CJS_Result CJS_Field::getArray(CJS_Runtime* pRuntime,
   v8::Local<v8::Array> FormFieldArray = pRuntime->NewArray();
   int j = 0;
   for (const auto& pStr : swSort) {
-    v8::Local<v8::Object> pObj = pRuntime->NewFXJSBoundObject(
-        CJS_Field::GetObjDefnID(), FXJSOBJTYPE_DYNAMIC);
+    v8::Local<v8::Object> pObj =
+        pRuntime->NewFXJSBoundObject(CJS_Field::ObjDefnID, FXJSOBJTYPE_DYNAMIC);
     if (pObj.IsEmpty()) {
       return CJS_Result::Failure(JSMessage::kBadObjectError);
     }
