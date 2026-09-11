@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a17633_aa846847",
+        "filename": "fxjs/cjs_annot.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-11T19:45:29Z",
+      "side": 1,
+      "message": "change to kObjDefnID",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "217584f9_65272365",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "fxjs/cjs_annot.h",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "  static constexpr uint32_t kObjDefnId \u003d kJSAnnotObjDefnID;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "22a29730634602682e96962da64dacdb23344d07",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
