@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3947f648_42bcdda5",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-09-11T09:28:03Z",
+      "side": 1,
+      "message": "Good catch on the doc gap - the behavior is intentional and mirrors FPDFAttachment_GetDescription(): a present-but-non-name /AFRelationship is treated the same as an absent one (empty string, return 2), not an \"other error\". GetNameFor() returns an empty ByteString for a non-name value, so \"absent\" and \"not a name\" funnel to the identical empty result; 0 stays reserved for the genuine error paths (null handle, no file-spec dict). I\u0027ve updated the header doc to say this explicitly - \"If the /AFRelationship entry is absent or is not a name ... the return value is 2\" - matching GetDescription\u0027s \"doesn\u0027t exist, or is not a string then 2 is returned\" wording.",
+      "parentUuid": "348eaf10_3ee4bd0c",
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22809bb0_ae37bd0b",
@@ -37,6 +55,24 @@
         "endLine": 524,
         "endChar": 7
       },
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d25460_fcda7a3c",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-09-11T09:28:03Z",
+      "side": 1,
+      "message": "Done - constexpr.",
+      "parentUuid": "22809bb0_ae37bd0b",
       "revId": "2c8a3343938437b948db55c54628f53d74e47548",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -64,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45cb24e6_4c74a1ff",
+        "filename": "fpdfsdk/fpdf_attachment_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-09-11T09:28:03Z",
+      "side": 1,
+      "message": "Done - now passes small_buf.size() (\u003d\u003d length - 1), matching the GetDescription tests\u0027 idiom.",
+      "parentUuid": "dbfdad7d_435de3a2",
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e45d41ab_968cc8d1",
@@ -83,6 +137,24 @@
         "endLine": 226,
         "endChar": 19
       },
+      "revId": "2c8a3343938437b948db55c54628f53d74e47548",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d61e329_7c0b3a91",
+        "filename": "public/fpdf_attachment.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-09-11T09:28:03Z",
+      "side": 1,
+      "message": "Done - updated the reference to \"ISO 32000-2:2020, Table 43\". Thanks for the precise citation.",
+      "parentUuid": "e45d41ab_968cc8d1",
       "revId": "2c8a3343938437b948db55c54628f53d74e47548",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
