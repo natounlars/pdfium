@@ -40,6 +40,29 @@
       ],
       "revId": "5c9cd29f806b0e3f8734294ca73295cd197f177b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a05950d_8070d202",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-11T18:48:51Z",
+      "side": 1,
+      "message": "NULL for consistency.",
+      "range": {
+        "startLine": 429,
+        "startChar": 29,
+        "endLine": 429,
+        "endChar": 33
+      },
+      "revId": "5c9cd29f806b0e3f8734294ca73295cd197f177b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
