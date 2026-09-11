@@ -12,7 +12,8 @@
 
 class CJS_Event final : public CJS_Object {
  public:
-  static uint32_t GetObjDefnID();
+  static constexpr uint32_t ObjDefnID = kJSEventObjDefnID;
+  static constexpr uint32_t GetObjDefnID() { return ObjDefnID; }
   static void DefineJSObjects(CFXJS_Engine* pEngine);
 
   CJS_Event(v8::Local<v8::Object> pObject, CJS_Runtime* pRuntime);
@@ -40,7 +41,6 @@ class CJS_Event final : public CJS_Object {
   JS_STATIC_PROP(willCommit, will_commit, CJS_Event)
 
  private:
-  static uint32_t ObjDefnID;
   static const char kName[];
   static const JSPropertySpec PropertySpecs[];
 

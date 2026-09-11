@@ -40,8 +40,6 @@ CJS_Global::JSGlobalData::~JSGlobalData() = default;
 const JSMethodSpec CJS_Global::MethodSpecs[] = {
     {"setPersistent", setPersistent_static}};
 
-uint32_t CJS_Global::ObjDefnID = 0;
-
 // static
 void CJS_Global::setPersistent_static(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
@@ -163,15 +161,11 @@ void CJS_Global::DefineAllProperties(CFXJS_Engine* pEngine) {
 }
 
 // static
-uint32_t CJS_Global::GetObjDefnID() {
-  return ObjDefnID;
-}
-
-// static
 void CJS_Global::DefineJSObjects(CFXJS_Engine* pEngine) {
-  ObjDefnID = pEngine->DefineObj("global", FXJSOBJTYPE_STATIC,
-                                 JSConstructor<CJS_Global>, JSDestructor);
-  DefineMethods(pEngine, ObjDefnID, MethodSpecs);
+  uint32_t id = pEngine->DefineObj("global", FXJSOBJTYPE_STATIC,
+                                   JSConstructor<CJS_Global>, JSDestructor);
+  DCHECK_EQ(id, ObjDefnID);
+  DefineMethods(pEngine, id, MethodSpecs);
   DefineAllProperties(pEngine);
 }
 

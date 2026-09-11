@@ -116,20 +116,15 @@ const JSMethodSpec CJS_Document::MethodSpecs[] = {
     {"submitForm", submitForm_static},
     {"syncAnnotScan", syncAnnotScan_static}};
 
-uint32_t CJS_Document::ObjDefnID = 0;
 const char CJS_Document::kName[] = "Document";
 
 // static
-uint32_t CJS_Document::GetObjDefnID() {
-  return ObjDefnID;
-}
-
-// static
 void CJS_Document::DefineJSObjects(CFXJS_Engine* pEngine) {
-  ObjDefnID = pEngine->DefineObj(CJS_Document::kName, FXJSOBJTYPE_GLOBAL,
-                                 JSConstructor<CJS_Document>, JSDestructor);
-  DefineProps(pEngine, ObjDefnID, PropertySpecs);
-  DefineMethods(pEngine, ObjDefnID, MethodSpecs);
+  uint32_t id = pEngine->DefineObj(CJS_Document::kName, FXJSOBJTYPE_GLOBAL,
+                                   JSConstructor<CJS_Document>, JSDestructor);
+  DCHECK_EQ(id, ObjDefnID);
+  DefineProps(pEngine, id, PropertySpecs);
+  DefineMethods(pEngine, id, MethodSpecs);
 }
 
 CJS_Document::CJS_Document(v8::Local<v8::Object> pObject, CJS_Runtime* pRuntime)
