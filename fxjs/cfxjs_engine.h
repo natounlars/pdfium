@@ -53,7 +53,8 @@ class CFXJS_PerIsolateData {
 
   uint32_t CurrentMaxObjDefinitionID() const;
   CFXJS_ObjDefinition* ObjDefinitionForID(uint32_t id) const;
-  uint32_t AssignIDForObjDefinition(std::unique_ptr<CFXJS_ObjDefinition> pDefn);
+  void AssignIDForObjDefinition(uint32_t id,
+                                std::unique_ptr<CFXJS_ObjDefinition> pDefn);
   V8TemplateMap* GetDynamicObjsMap() { return dynamic_objs_map_.get(); }
   ExtensionIface* GetExtension() { return extension_.get(); }
   void SetExtension(std::unique_ptr<ExtensionIface> extension) {
@@ -138,11 +139,11 @@ class CFXJS_Engine : public CFX_IsolateWrapper {
                          std::unique_ptr<CFXJS_PerObjectData::Binding> p);
   static void FreePerObjectData(v8::Local<v8::Object> pObj);
 
-  // Always returns a valid (i.e. non-zero), newly-created objDefnID.
-  uint32_t DefineObj(const char* sObjName,
-                     FXJSOBJTYPE eObjType,
-                     Constructor pConstructor,
-                     Destructor pDestructor);
+  void DefineObj(uint32_t nObjDefnID,
+                 const char* sObjName,
+                 FXJSOBJTYPE eObjType,
+                 Constructor pConstructor,
+                 Destructor pDestructor);
 
   void DefineObjMethod(uint32_t nObjDefnID,
                        const char* sMethodName,
