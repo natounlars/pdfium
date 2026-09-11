@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8a3a9f_7d0e7ba9",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-11T18:48:18Z",
+      "side": 1,
+      "message": "Nit: should be plural `returns`",
+      "range": {
+        "startLine": 429,
+        "startChar": 40,
+        "endLine": 429,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6a6fccb_f9b30364",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "public/fpdf_doc.h",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "// If |document| or |tag| is null, then returns 0. If |document| does not have an\n// /Info dictionary, then returns 0. If |tag| is not in the /Info dictionary,\n// then returns 2 for an empty string.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c9cd29f806b0e3f8734294ca73295cd197f177b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
