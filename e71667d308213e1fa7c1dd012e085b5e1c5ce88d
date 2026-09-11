@@ -22,6 +22,30 @@
       },
       "revId": "e71667d308213e1fa7c1dd012e085b5e1c5ce88d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8ba9a1_5eff6fe8",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-11T06:45:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7072dfaa_b27d25a2",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "e71667d308213e1fa7c1dd012e085b5e1c5ce88d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
