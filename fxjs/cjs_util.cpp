@@ -81,18 +81,12 @@ const JSMethodSpec CJS_Util::MethodSpecs[] = {
     {"scand", scand_static},
     {"byteToChar", byteToChar_static}};
 
-uint32_t CJS_Util::ObjDefnID = 0;
 const char CJS_Util::kName[] = "util";
 
 // static
-uint32_t CJS_Util::GetObjDefnID() {
-  return ObjDefnID;
-}
-
-// static
 void CJS_Util::DefineJSObjects(CFXJS_Engine* pEngine) {
-  ObjDefnID = pEngine->DefineObj(CJS_Util::kName, FXJSOBJTYPE_STATIC,
-                                 JSConstructor<CJS_Util>, JSDestructor);
+  pEngine->DefineObj(ObjDefnID, CJS_Util::kName, FXJSOBJTYPE_STATIC,
+                     JSConstructor<CJS_Util>, JSDestructor);
   DefineMethods(pEngine, ObjDefnID, MethodSpecs);
 }
 
