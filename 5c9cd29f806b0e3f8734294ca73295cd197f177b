@@ -63,6 +63,54 @@
       },
       "revId": "5c9cd29f806b0e3f8734294ca73295cd197f177b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a491f9a8_415a1b44",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-11T19:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a05950d_8070d202",
+      "range": {
+        "startLine": 429,
+        "startChar": 29,
+        "endLine": 429,
+        "endChar": 33
+      },
+      "revId": "5c9cd29f806b0e3f8734294ca73295cd197f177b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec9b01f_2e60f29a",
+        "filename": "public/fpdf_doc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-11T19:21:23Z",
+      "side": 1,
+      "message": "Rephrased.",
+      "parentUuid": "fd8a3a9f_7d0e7ba9",
+      "range": {
+        "startLine": 429,
+        "startChar": 40,
+        "endLine": 429,
+        "endChar": 46
+      },
+      "revId": "5c9cd29f806b0e3f8734294ca73295cd197f177b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
