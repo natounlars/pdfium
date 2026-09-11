@@ -9,18 +9,12 @@
 const JSPropertySpec CJS_Icon::PropertySpecs[] = {
     {"name", get_name_static, set_name_static}};
 
-uint32_t CJS_Icon::ObjDefnID = 0;
 const char CJS_Icon::kName[] = "Icon";
 
 // static
-uint32_t CJS_Icon::GetObjDefnID() {
-  return ObjDefnID;
-}
-
-// static
 void CJS_Icon::DefineJSObjects(CFXJS_Engine* pEngine) {
-  ObjDefnID = pEngine->DefineObj(CJS_Icon::kName, FXJSOBJTYPE_DYNAMIC,
-                                 JSConstructor<CJS_Icon>, JSDestructor);
+  pEngine->DefineObj(ObjDefnID, CJS_Icon::kName, FXJSOBJTYPE_DYNAMIC,
+                     JSConstructor<CJS_Icon>, JSDestructor);
   DefineProps(pEngine, ObjDefnID, PropertySpecs);
 }
 

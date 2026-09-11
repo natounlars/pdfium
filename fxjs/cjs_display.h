@@ -16,7 +16,6 @@ class CJS_Display final : public CJS_Object {
   CJS_Display() = delete;
 
  private:
-  static uint32_t ObjDefnID;
   static const JSConstSpec ConstSpecs[];
 };
 
