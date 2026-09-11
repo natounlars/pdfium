@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d5da43_c1dc7a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-11T01:26:47Z",
+      "side": 1,
+      "message": "@tsepez@chromium.org your vote got outdated (conflict) - PTAL when you get the time :)",
+      "revId": "3c347fc85d5de3956c116dee4d1ca7072e1b5dc9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
