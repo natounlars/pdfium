@@ -16,7 +16,6 @@ class CJS_ScaleWhen final : public CJS_Object {
   CJS_ScaleWhen() = delete;
 
  private:
-  static uint32_t ObjDefnID;
   static const JSConstSpec ConstSpecs[];
 };
 
