@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "463b70c3_e4f3f86a",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-12T00:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9a2829_b1557b18",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 8
+      },
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0233f83_5a604a62",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-09-12T00:19:05Z",
       "side": 1,
       "message": "Is it possible to std::move() here?",
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b088f3ad_ae9c4de2",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-12T00:38:45Z",
+      "side": 1,
+      "message": "No, different type deleters. We are doing more cleanup than V8.  But since we now have a class, it can take over for this responsibility. Done.",
+      "parentUuid": "b0233f83_5a604a62",
       "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f2ef81_4db524bd",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-12T00:38:45Z",
+      "side": 1,
+      "message": "Not really.  But the villain here is V8, that has no alternative for embedders that need to gc only at safe points.",
+      "parentUuid": "8459b15d_51f70758",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 38
+      },
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "629b0343_56991be6",
@@ -77,6 +143,30 @@
       "writtenOn": "2026-09-12T00:19:05Z",
       "side": 1,
       "message": "I guess std::variant may be too much trouble. How about a comment to mention at most 1 is non-null?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7a6edf_d3c0ee63",
+        "filename": "fxjs/gc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-12T00:38:45Z",
+      "side": 1,
+      "message": "Variants rule.  Done.",
+      "parentUuid": "629b0343_56991be6",
       "range": {
         "startLine": 45,
         "startChar": 0,
