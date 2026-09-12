@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125f1ec4_9a518751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-12T02:08:25Z",
+      "side": 1,
+      "message": "Since 3 more bots got added recently, rerunning the dry.",
+      "revId": "1b9736807471a97a2bc369472a488ec0de78471a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
