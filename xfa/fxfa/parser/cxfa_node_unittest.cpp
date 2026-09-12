@@ -40,9 +40,9 @@ class CXFANodeTest : public FXGCUnitTest {
   void SetUp() override {
     FXGCUnitTest::SetUp();
     doc_ = cppgc::MakeGarbageCollected<CXFA_Document>(
-        heap()->GetAllocationHandle(), nullptr, heap(), nullptr);
-    node_ = cppgc::MakeGarbageCollected<TestNode>(heap()->GetAllocationHandle(),
-                                                  doc_);
+        fxgc_heap()->GetAllocationHandle(), nullptr, fxgc_heap(), nullptr);
+    node_ = cppgc::MakeGarbageCollected<TestNode>(
+        fxgc_heap()->GetAllocationHandle(), doc_);
   }
 
   void TearDown() override {
