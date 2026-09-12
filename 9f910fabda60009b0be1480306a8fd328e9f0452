@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9a2829_b1557b18",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-12T00:19:05Z",
+      "side": 1,
+      "message": "Free DCHECK() on the next line? Also line 105.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 8
+      },
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0233f83_5a604a62",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-12T00:19:05Z",
+      "side": 1,
+      "message": "Is it possible to std::move() here?",
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8459b15d_51f70758",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-12T00:19:05Z",
+      "side": 1,
+      "message": "Is it ok for a regular function to call a ForTesting() function?",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 38
+      },
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629b0343_56991be6",
+        "filename": "fxjs/gc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-12T00:19:05Z",
+      "side": 1,
+      "message": "I guess std::variant may be too much trouble. How about a comment to mention at most 1 is non-null?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "9f910fabda60009b0be1480306a8fd328e9f0452",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
