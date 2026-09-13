@@ -39,6 +39,30 @@
       },
       "revId": "f649d1cf4b0a2cb7abae6322fe68acb2ba41e6df",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f80caea_4074d8e3",
+        "filename": "xfa/fwl/cfwl_edit.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 5022107
+      },
+      "writtenOn": "2026-09-13T14:50:28Z",
+      "side": 1,
+      "message": "Good catch, thanks! Both are below 0x20, so they\u0027d hit the c \u003c 32 check in\nthe default case anyway.I removed those. Delete(127) isn\u0027t covered, so that\none stays.",
+      "parentUuid": "2b9de816_f25bfc6a",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1063,
+        "endChar": 21
+      },
+      "revId": "f649d1cf4b0a2cb7abae6322fe68acb2ba41e6df",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
