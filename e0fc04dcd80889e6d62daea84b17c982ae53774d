@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366d1ad0_21cfc121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T18:49:16Z",
+      "side": 1,
+      "message": "No need. The auto-roller will take care of it.",
+      "revId": "e0fc04dcd80889e6d62daea84b17c982ae53774d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
