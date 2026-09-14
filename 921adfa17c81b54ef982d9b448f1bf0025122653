@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d5623f_678d5c83",
+        "filename": "testing/tools/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-14T17:18:20Z",
+      "side": 1,
+      "message": "I think this might be the root cause of the recent tree closure. The missing : here causes pdfium_test to not be included in the try bots running of the corpus tests.\n\nThe failed build was https://ci.chromium.org/ui/p/pdfium/builders/ci/linux_msan/11179/overview for https://pdfium-review.googlesource.com/157430\n\nSeems like it\u0027s a swarming order thing and most of the time it works.",
+      "fixSuggestions": [
+        {
+          "fixId": "9ca906a4_02fa5aae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "testing/tools/BUILD.gn",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "      \"../:pdfium_test\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "921adfa17c81b54ef982d9b448f1bf0025122653",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
