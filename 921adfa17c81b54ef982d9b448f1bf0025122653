@@ -52,6 +52,24 @@
       "parentUuid": "a5d5623f_678d5c83",
       "revId": "921adfa17c81b54ef982d9b448f1bf0025122653",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3e2f3d_c3c0f19b",
+        "filename": "testing/tools/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-14T17:23:56Z",
+      "side": 1,
+      "message": "Ah, good spotting.",
+      "parentUuid": "a5d5623f_678d5c83",
+      "revId": "921adfa17c81b54ef982d9b448f1bf0025122653",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
