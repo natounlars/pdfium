@@ -19,6 +19,7 @@
 #include "core/fxcrt/unowned_ptr.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
 #include "fpdfsdk/fpdfxfa/cpdfxfa_page.h"
+#include "fxjs/cfx_isolate_wrapper.h"
 #include "fxjs/gc/heap.h"
 #include "v8/include/cppgc/persistent.h"
 #include "xfa/fxfa/cxfa_ffapp.h"
@@ -55,6 +56,7 @@ class CPDFXFA_Context final : public CPDF_Document::Extension,
   }
 
   CPDF_Document* GetPDFDoc() const { return pdfdoc_; }
+  v8::Isolate* GetIsolate() const { return isolate_.get(); }
   CFX_XMLDocument* GetXMLDoc() { return xml_.get(); }
   CXFA_FFDoc* GetXFADoc() { return xfadoc_; }
   CXFA_FFDocView* GetXFADocView() const { return xfadoc_view_.Get(); }
@@ -127,6 +129,11 @@ class CPDFXFA_Context final : public CPDF_Document::Extension,
   // Can't outlive |form_fill_env_|.
   std::unique_ptr<CPDFXFA_DocEnvironment> doc_env_;
 
+  // ~FXGC_Heap() collects the XFA object graph, running its finalizers: the
+  // roots below must be cleared before that happens, and the members above
+  // must still be alive for the finalizers to reach. The isolate owns the
+  // attached heap, and so must in turn outlive |gc_heap_|.
+  std::unique_ptr<v8::Isolate, CFX_V8IsolateDeleter> isolate_;
   FXGCScopedHeap gc_heap_;
   cppgc::Persistent<CXFA_FFApp> xfaapp_;           // can't outlive |gc_heap_|
   cppgc::Persistent<CXFA_FFDoc> xfadoc_;           // Can't outlive |gc_heap_|
