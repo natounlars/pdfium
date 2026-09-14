@@ -103,6 +103,24 @@
       "parentUuid": "71ea2fcc_b5196f87",
       "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49be35e3_213d3159",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T18:33:33Z",
+      "side": 1,
+      "message": "Yes, normally auto-rollers are constantly trying to roll DEPS entries forward. Except in this case, there\u0027s a ~3 week cooldown after each roll.",
+      "parentUuid": "532d6cd1_4cf9c678",
+      "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ],
   "submitRequirementResults": [
