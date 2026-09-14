@@ -16,6 +16,24 @@
       "message": "Found the culprit for the tree being red. Since it\u0027s a bit early in the day in your time zone writing a sort of postmortem for what happened.\n\nIssue: tree went red at about 9:56 PM on Sunday (Mountain View time) or 10:26 AM Monday for me, failed corpus tests on linux_msan.\n\n1. Latest main linux_msan (and probably other sanitizers) fail\n\nExample: https://ci.chromium.org/ui/p/pdfium/builders/try/linux_msan/25558/overview\n\n2. Culprit CL was found to be this\n\nhttps://pdfium-review.googlesource.com/c/pdfium/+/157430\n\n3. Reverting this CL makes that bot go green again\n\nhttps://pdfium-review.googlesource.com/c/pdfium/+/157570",
       "revId": "4614cfef8289dc91136934e344fd821fca8d256c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76110e74_6b49d975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-14T15:06:29Z",
+      "side": 1,
+      "message": "Edit: need someone to help land it. Thanks!",
+      "parentUuid": "324ab2a9_368fce69",
+      "revId": "4614cfef8289dc91136934e344fd821fca8d256c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
