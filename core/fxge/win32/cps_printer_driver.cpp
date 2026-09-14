@@ -8,6 +8,7 @@
 
 #include <stdint.h>
 
+#include <limits>
 #include <sstream>
 #include <utility>
 
@@ -65,8 +66,28 @@ CPSPrinterDriver::CPSPrinterDriver(HDC hDC,
   height_ = ::GetDeviceCaps(dc_handle_, VERTRES);
   bits_per_pixel_ = ::GetDeviceCaps(dc_handle_, BITSPIXEL);
 
+  int init_width;
+  int init_height;
+  if (::GetObjectType(dc_handle_) == OBJ_ENHMETADC) {
+    // For an enhanced metafile DC, `HORZRES` and `VERTRES` return the
+    // resolution of the reference device (typically the display monitor) rather
+    // than the canvas size, which has no fixed bounds. Furthermore, at driver
+    // construction time, `dc_handle_` may lack an explicit clip region
+    // (::GetClipRgn() returns 0), and the caller has not yet provided the page
+    // dimensions to `FPDF_RenderPage()`. Use the maximum dimensions as the
+    // initiial rectangle intersection to avoid prematurely clamping
+    // `psrenderer_`'s clip box to the monitor size. Subsequent calls to
+    // SetClip_PathFill() below and RenderPageImpl() elsewhere will then
+    // intersect `clip_box_` with the DC clip region (if any) and the page
+    // clipping rect.
+    init_width = std::numeric_limits<int>::max();
+    init_height = std::numeric_limits<int>::max();
+  } else {
+    init_width = width_;
+    init_height = height_;
+  }
   psrenderer_.Init(pdfium::MakeRetain<CPSOutput>(dc_handle_, output_mode),
-                   level, width_, height_);
+                   level, init_width, init_height);
   HRGN hRgn = ::CreateRectRgn(0, 0, 1, 1);
   if (::GetClipRgn(dc_handle_, hRgn) == 1) {
     DWORD dwCount = ::GetRegionData(hRgn, 0, nullptr);
