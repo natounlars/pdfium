@@ -34,6 +34,24 @@
       ],
       "revId": "921adfa17c81b54ef982d9b448f1bf0025122653",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdb990c_e00e5855",
+        "filename": "testing/tools/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-14T17:23:15Z",
+      "side": 1,
+      "message": "Fix https://pdfium-review.googlesource.com/157630",
+      "parentUuid": "a5d5623f_678d5c83",
+      "revId": "921adfa17c81b54ef982d9b448f1bf0025122653",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
