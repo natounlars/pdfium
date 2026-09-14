@@ -121,6 +121,24 @@
       "parentUuid": "532d6cd1_4cf9c678",
       "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87354b9a_6ede1b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T18:48:46Z",
+      "side": 1,
+      "message": "https://autoroll.skia.org/r/instrumented-libraries-pdfium has been scheduled to run again in ~6 days. It should roll 2 commits next time, where the second commit is the fix.",
+      "parentUuid": "49be35e3_213d3159",
+      "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ],
   "submitRequirementResults": [
