@@ -38,7 +38,7 @@ if (pdf_is_standalone) {
     # Built runtime dependencies.
     data_deps = [
       "../:pdfium_diff",
-      "../pdfium_test",
+      "../:pdfium_test",
     ]
 
     # Force `data_deps` to be built before this target, rather than in parallel.
