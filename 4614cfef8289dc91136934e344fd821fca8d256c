@@ -70,6 +70,24 @@
       "parentUuid": "f2a81817_0c990b63",
       "revId": "4614cfef8289dc91136934e344fd821fca8d256c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "964a0cf8_37111a5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T18:35:28Z",
+      "side": 1,
+      "message": "Resolving since those issues aren\u0027t related to this CL.",
+      "parentUuid": "096b0ee0_1186d68d",
+      "revId": "4614cfef8289dc91136934e344fd821fca8d256c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
