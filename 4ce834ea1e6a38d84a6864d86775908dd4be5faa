@@ -85,6 +85,24 @@
       "message": "The documentation on the CL that is being reverted says something different, though:\n\n```\nIf this roll has caused a breakage, revert this CL and set the roller\nto dry run mode using the controls here:\nhttps://autoroll.skia.org/r/instrumented-libraries-pdfium\nPlease CC akall@google.com,dhoss@chromium.org,thestig@chromium.org on the revert to ensure that a human\nis aware of the problem.\n```\n\nSo, I think this means I revert this, I checked and I am unable to change the mode on the auto roll. Sorry if this was the wrong decision, was quite unclear on what to do given the docs and the commit message said slightly different things.",
       "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532d6cd1_4cf9c678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-14T15:18:59Z",
+      "side": 1,
+      "message": "Once again sorry if this was not right wasn\u0027t very clear on the process for this.",
+      "parentUuid": "71ea2fcc_b5196f87",
+      "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ],
   "submitRequirementResults": [
