@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351bc5e2_ca6bebcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "Did you mean \"less efficient\" ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5f6955_c9639f5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "go/avoid-we",
+      "range": {
+        "startLine": 21,
+        "startChar": 52,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656351b7_afff7314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "Omit the path to the PDF.",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5ef9f9_336b8f89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "Omit here and below. The relative path to pdfium_test doesn\u0027t matter.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784acdd6_2e239ff7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "Nice.",
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4f0752_08970e54",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "Not needed? Just work with `CODES` directly?",
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4601f4ef_a103c92a",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "nit: Put non-trivial impls in the .cpp file.",
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64d72a8_fc2ebe47",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-14T20:47:30Z",
+      "side": 1,
+      "message": "Can the caller pass in a negative value here? Should `max_codelen_`, `nBits`, etc all be unsigned?",
+      "range": {
+        "startLine": 69,
+        "startChar": 41,
+        "endLine": 69,
+        "endChar": 62
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
