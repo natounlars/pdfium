@@ -46,6 +46,30 @@
       },
       "revId": "724a437e6fb2b656e9670b953cfd042771449321",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609b61b3_2ee97d33",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:09:47Z",
+      "side": 1,
+      "message": "(I suppose uint32_t is in a way fitting for a value that stores at most 32 :P)",
+      "parentUuid": "3dba94d6_7b9f9861",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "724a437e6fb2b656e9670b953cfd042771449321",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
