@@ -34,6 +34,23 @@
       "parentUuid": "27c9886f_67b601cc",
       "revId": "a4682e58b338f0cceb6fe6fbf83bf291e83f1eb3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302b052e_ec98014b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-14T17:28:21Z",
+      "side": 1,
+      "message": "Nope, ../pdfium_test is a directory now with its own BUILD.gn, and the :pdfium_test target is implied by the lack of a : in the entry (defaults to same name).",
+      "revId": "a4682e58b338f0cceb6fe6fbf83bf291e83f1eb3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
