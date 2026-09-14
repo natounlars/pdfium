@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd6a53d_4ad7a822",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:02:51Z",
+      "side": 1,
+      "message": "Yes. I had \"much less efficient\" at first, but then I figured it\u0027s less of a win that this CL and removed a word to make the CL description much.",
+      "parentUuid": "351bc5e2_ca6bebcb",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce5f6955_c9639f5c",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-09-14T20:47:30Z",
       "side": 1,
       "message": "go/avoid-we",
+      "range": {
+        "startLine": 21,
+        "startChar": 52,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c18578_465ea81a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:02:51Z",
+      "side": 1,
+      "message": "But he likes using we! (https://www.youtube.com/watch?v\u003dtPGc9lYFyZ0)\n\n(done)",
+      "parentUuid": "ce5f6955_c9639f5c",
       "range": {
         "startLine": 21,
         "startChar": 52,
@@ -95,6 +143,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0365d271_91cf9b6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:02:51Z",
+      "side": 1,
+      "message": "Whoops, sorry! I tried removing it, and I have memories of removing it somewhere, but apparently not in the place where it matters 😅",
+      "parentUuid": "dc5ef9f9_336b8f89",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744bc042_b7c13813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:02:51Z",
+      "side": 1,
+      "message": "Yep, see above 😊",
+      "parentUuid": "656351b7_afff7314",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "784acdd6_2e239ff7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -123,6 +219,24 @@
       "writtenOn": "2026-09-14T20:47:30Z",
       "side": 1,
       "message": "Not needed? Just work with `CODES` directly?",
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0cf693_f160ac97",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:02:51Z",
+      "side": 1,
+      "message": "Done. (This was an attempt to make it look more like on the LHS, but it\u0027s a bit silly in hindsight. Thanks for pointing it out!)",
+      "parentUuid": "2f4f0752_08970e54",
       "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -157,6 +271,48 @@
       "writtenOn": "2026-09-14T20:47:30Z",
       "side": 1,
       "message": "Can the caller pass in a negative value here? Should `max_codelen_`, `nBits`, etc all be unsigned?",
+      "range": {
+        "startLine": 69,
+        "startChar": 41,
+        "endLine": 69,
+        "endChar": 62
+      },
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9aaa447_c5fadbcf",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:02:51Z",
+      "side": 1,
+      "message": "Done. (I measured that it doesn\u0027t matter for perf; also for the changes below)",
+      "parentUuid": "4601f4ef_a103c92a",
+      "revId": "ceaadf1398a7f0374c2f8082d4ae8e0576cae7f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e72ab3_9221e430",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:02:51Z",
+      "side": 1,
+      "message": "Yes, I think that\u0027s because `nBits` was an int in the other file before this change. I changed it.",
+      "parentUuid": "a64d72a8_fc2ebe47",
       "range": {
         "startLine": 69,
         "startChar": 41,
