@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d73de0e_d82c4270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T16:05:10Z",
+      "side": 1,
+      "message": "This is LLM-assisted. I tweaked it a bit (diff from patch set 2 to 4) to remove duplication and make it a bit more like the code that it\u0027s replacing.",
+      "revId": "c9bfdb40793cdff6df2dbbafd9158eac69375fda",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
