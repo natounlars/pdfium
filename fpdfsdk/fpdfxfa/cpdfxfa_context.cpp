@@ -23,14 +23,19 @@
 #include "core/fxcrt/xml/cfx_xmldocument.h"
 #include "core/fxcrt/xml/cfx_xmlparser.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
+#include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/cpdfsdk_pageview.h"
 #include "fpdfsdk/fpdfxfa/cpdfxfa_docenvironment.h"
 #include "fpdfsdk/fpdfxfa/cpdfxfa_page.h"
 #include "fxbarcode/BC_Library.h"
+#include "fxjs/cfxjs_engine.h"
 #include "fxjs/cjs_runtime.h"
 #include "fxjs/ijs_runtime.h"
 #include "public/fpdf_formfill.h"
+#include "public/fpdfview.h"
 #include "v8/include/cppgc/allocation.h"
+#include "v8/include/v8-cppgc.h"
+#include "v8/include/v8-isolate.h"
 #include "xfa/fgas/font/cfgas_gemodule.h"
 #include "xfa/fxfa/cxfa_eventparam.h"
 #include "xfa/fxfa/cxfa_ffapp.h"
@@ -110,9 +115,20 @@ void CPDFXFA_ModuleDestroy() {
 
 CPDFXFA_Context::CPDFXFA_Context(CPDF_Document* pPDFDoc)
     : pdfdoc_(pPDFDoc),
-      doc_env_(std::make_unique<CPDFXFA_DocEnvironment>(this)),
-      gc_heap_(FXGC_CreateHeap(nullptr)) {
+      doc_env_(std::make_unique<CPDFXFA_DocEnvironment>(this)) {
   DCHECK(pdfdoc_);
+
+  if (IJS_Runtime::IsIsolatePerDocument()) {
+    v8::Isolate::CreateParams params;
+    params.array_buffer_allocator = static_cast<v8::ArrayBuffer::Allocator*>(
+        FPDF_GetArrayBufferAllocatorSharedInstance());
+    params.cpp_heap = FXGC_CreateCppHeap(nullptr).release();
+    isolate_.reset(v8::Isolate::New(params));
+    CFXJS_PerIsolateData::GetOrCreate(isolate_.get());
+    gc_heap_ = FXGC_CreateHeap(isolate_.get());
+  } else {
+    gc_heap_ = FXGC_CreateHeap(nullptr);
+  }
 
   // There might not be a heap when JS not initialized.
   if (gc_heap_) {
@@ -130,11 +146,14 @@ CPDFXFA_Context::~CPDFXFA_Context() {
 
 void CPDFXFA_Context::SetFormFillEnv(
     CPDFSDK_FormFillEnvironment* pFormFillEnv) {
-  // The layout data can have pointers back into the script context. That
-  // context will be different if the form fill environment closes, so, force
-  // the layout data to clear.
-  if (xfadoc_ && xfadoc_->GetXFADoc()) {
-    xfadoc_->GetXFADoc()->ClearLayoutData();
+  // The layout data can have pointers back into the script context, which
+  // will be different if the form fill environment closes, so the XFA object
+  // graph must go. Dropping the roots only makes it collectable: the
+  // collection runs the finalizers, and CXFA_FFDoc's clears the layout data.
+  // It must happen here, while the outgoing environment and its CJS_Runtime
+  // remain alive for those finalizers to reach through the script context;
+  // ~FXGC_Heap() would collect far too late.
+  if (xfadoc_) {
     xfadoc_view_.Clear();
     xfadoc_.Clear();
     xfaapp_.Clear();
@@ -192,7 +211,10 @@ bool CPDFXFA_Context::LoadXFADoc() {
   xfadoc_view_ = xfadoc_->CreateDocView();
 
   if (xfadoc_view_->StartLayout() < 0) {
-    xfadoc_->GetXFADoc()->ClearLayoutData();
+    // Drop the roots before collecting: the AutoNullers above do not fire
+    // until this function returns, leaving the collection nothing to do.
+    xfadoc_view_.Clear();
+    xfadoc_.Clear();
     FXGC_ForceGarbageCollection(gc_heap_.get());
     FXSYS_SetLastError(FPDF_ERR_XFALAYOUT);
     return false;

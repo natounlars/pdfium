@@ -27,7 +27,7 @@ class Platform;
 class FXGC_Heap {
  public:
   explicit FXGC_Heap(std::unique_ptr<cppgc::Heap> heap);
-  explicit FXGC_Heap(v8::CppHeap* attached_heap);
+  explicit FXGC_Heap(v8::Isolate* isolate);
   FXGC_Heap(const FXGC_Heap&) = delete;
   FXGC_Heap& operator=(const FXGC_Heap&) = delete;
   ~FXGC_Heap();
@@ -43,10 +43,13 @@ class FXGC_Heap {
     auto* attached = std::get_if<UnownedPtr<v8::CppHeap>>(&heap_);
     return attached ? attached->get() : nullptr;
   }
+  v8::Isolate* GetIsolate() const { return isolate_; }
 
  private:
+  // In the attached case, the isolate owns the heap and outlives this wrapper.
   std::variant<std::unique_ptr<cppgc::Heap>, UnownedPtr<v8::CppHeap>> const
       heap_;
+  UnownedPtr<v8::Isolate> const isolate_;
 };
 
 using FXGCScopedHeap = std::unique_ptr<FXGC_Heap>;

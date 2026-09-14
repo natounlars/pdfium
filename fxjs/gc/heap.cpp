@@ -86,14 +86,20 @@ void FXGC_Release() {
 FXGC_Heap::FXGC_Heap(std::unique_ptr<cppgc::Heap> heap)
     : heap_(std::move(heap)) {}
 
-FXGC_Heap::FXGC_Heap(v8::CppHeap* attached_heap) : heap_(attached_heap) {}
+FXGC_Heap::FXGC_Heap(v8::Isolate* isolate)
+    : heap_(isolate->GetCppHeap()), isolate_(isolate) {
+  DCHECK(GetAttachedHeap());
+}
 
 FXGC_Heap::~FXGC_Heap() {
-  if (cppgc::Heap* heap = GetStandaloneHeap()) {
+  if (GetStandaloneHeap()) {
     DCHECK_GT(g_platform_ref_count, 0u);
     --g_platform_ref_count;
-    FXGC_ForceGarbageCollection(heap);
   }
+  // Roots must already be gone by now. Collect here, while the isolate is
+  // still alive, rather than leaving an attached heap to finalize its objects
+  // from inside v8::Isolate::Dispose().
+  FXGC_ForceGarbageCollection(this);
 }
 
 cppgc::AllocationHandle& FXGC_Heap::GetAllocationHandle() {
@@ -133,11 +139,8 @@ FXGCScopedHeap FXGC_CreateHeap(v8::Isolate* isolate) {
     return nullptr;
   }
 
-  if (isolate) {
-    v8::CppHeap* cpp_heap = isolate->GetCppHeap();
-    if (cpp_heap) {
-      return std::make_unique<FXGC_Heap>(cpp_heap);
-    }
+  if (isolate && isolate->GetCppHeap()) {
+    return std::make_unique<FXGC_Heap>(isolate);
   }
 
   ++g_platform_ref_count;
@@ -156,13 +159,12 @@ void FXGC_ForceGarbageCollection(FXGC_Heap* heap) {
   if (!heap) {
     return;
   }
-  if (heap->GetAttachedHeap()) {
-    FXGC_ForceGarbageCollection(heap->GetAttachedHeap());
+  if (v8::CppHeap* attached_heap = heap->GetAttachedHeap()) {
+    v8::Isolate::Scope isolate_scope(heap->GetIsolate());
+    FXGC_ForceGarbageCollection(attached_heap);
     return;
   }
-  if (heap->GetStandaloneHeap()) {
-    FXGC_ForceGarbageCollection(heap->GetStandaloneHeap());
-  }
+  FXGC_ForceGarbageCollection(heap->GetStandaloneHeap());
 }
 
 void FXGC_ForceGarbageCollection(cppgc::Heap* heap) {
