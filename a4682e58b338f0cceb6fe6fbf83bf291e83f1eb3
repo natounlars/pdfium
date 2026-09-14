@@ -16,6 +16,24 @@
       "message": "@ask@chromium.org I actually reverted the culprit CL (the roll) a bit earlier. So the roll would have to be made again.",
       "revId": "a4682e58b338f0cceb6fe6fbf83bf291e83f1eb3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cde6c2_adb82245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-14T17:27:46Z",
+      "side": 1,
+      "message": "https://pdfium-review.googlesource.com/c/pdfium/+/157571",
+      "parentUuid": "27c9886f_67b601cc",
+      "revId": "a4682e58b338f0cceb6fe6fbf83bf291e83f1eb3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
