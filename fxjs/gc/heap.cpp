@@ -11,7 +11,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_system.h"
-#include "core/fxcrt/unowned_ptr.h"
+#include "core/fxcrt/unowned_ptr_exclusion.h"
 #include "v8/include/cppgc/heap.h"
 #include "v8/include/v8-cppgc.h"
 #include "v8/include/v8-isolate.h"
@@ -45,8 +45,7 @@ class CFXGC_Platform final : public cppgc::Platform {
     // V8's default platform creates a new task runner when passed the
     // v8::Isolate pointer the first time. For non-default platforms this will
     // require getting the appropriate task runner.
-    return g_platform->GetForegroundTaskRunner(isolate_ ? isolate_.get()
-                                                        : g_isolate);
+    return g_platform->GetForegroundTaskRunner(isolate_ ? isolate_ : g_isolate);
   }
 
   std::shared_ptr<cppgc::TaskRunner> GetForegroundTaskRunner(
@@ -54,8 +53,8 @@ class CFXGC_Platform final : public cppgc::Platform {
     // V8's default platform creates a new task runner when passed the
     // v8::Isolate pointer the first time. For non-default platforms this will
     // require getting the appropriate task runner.
-    return g_platform->GetForegroundTaskRunner(
-        isolate_ ? isolate_.get() : g_isolate, priority);
+    return g_platform->GetForegroundTaskRunner(isolate_ ? isolate_ : g_isolate,
+                                               priority);
   }
 
   std::unique_ptr<cppgc::JobHandle> PostJob(
@@ -65,7 +64,7 @@ class CFXGC_Platform final : public cppgc::Platform {
   }
 
  private:
-  UnownedPtr<v8::Isolate> const isolate_;
+  UNOWNED_PTR_EXCLUSION v8::Isolate* const isolate_;
 };
 
 void FXGC_Initialize(v8::Platform* platform, v8::Isolate* isolate) {
@@ -86,7 +85,8 @@ void FXGC_Release() {
 FXGC_Heap::FXGC_Heap(std::unique_ptr<cppgc::Heap> heap)
     : heap_(std::move(heap)) {}
 
-FXGC_Heap::FXGC_Heap(v8::CppHeap* attached_heap) : heap_(attached_heap) {}
+FXGC_Heap::FXGC_Heap(v8::CppHeap* attached_heap, v8::Isolate* isolate)
+    : heap_(attached_heap), isolate_(isolate) {}
 
 FXGC_Heap::~FXGC_Heap() {
   if (cppgc::Heap* heap = GetStandaloneHeap()) {
@@ -136,7 +136,7 @@ FXGCScopedHeap FXGC_CreateHeap(v8::Isolate* isolate) {
   if (isolate) {
     v8::CppHeap* cpp_heap = isolate->GetCppHeap();
     if (cpp_heap) {
-      return std::make_unique<FXGC_Heap>(cpp_heap);
+      return std::make_unique<FXGC_Heap>(cpp_heap, isolate);
     }
   }
 
@@ -157,7 +157,12 @@ void FXGC_ForceGarbageCollection(FXGC_Heap* heap) {
     return;
   }
   if (heap->GetAttachedHeap()) {
-    FXGC_ForceGarbageCollection(heap->GetAttachedHeap());
+    if (heap->GetIsolate()) {
+      v8::Isolate::Scope isolate_scope(heap->GetIsolate());
+      FXGC_ForceGarbageCollection(heap->GetAttachedHeap());
+    } else {
+      FXGC_ForceGarbageCollection(heap->GetAttachedHeap());
+    }
     return;
   }
   if (heap->GetStandaloneHeap()) {
