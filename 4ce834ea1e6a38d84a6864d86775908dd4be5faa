@@ -50,6 +50,24 @@
       "message": "Not a gardener so waiting for someone to add the rubber stamper (or LGTM normally) this CL.",
       "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1403da26_f6ee55ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-14T15:07:13Z",
+      "side": 1,
+      "message": "Seems like 2 comments got sent at once - figured it out.",
+      "parentUuid": "57ad9477_36411fe8",
+      "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
