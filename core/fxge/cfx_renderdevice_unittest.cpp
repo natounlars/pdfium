@@ -216,9 +216,7 @@ TEST(CFXRenderDeviceTest, WindowsEmfPostScriptClipBox) {
   ASSERT_TRUE(device);
   EXPECT_TRUE(device->SetClip_Rect(large_clip_rect));
 
-  // TODO(crbug.com/553140224): Clip box should be `large_clip_rect` instead of
-  // being clamped to `horz_res` and `vert_res`.
-  EXPECT_EQ(FX_RECT(0, 0, horz_res, vert_res), device->GetClipBox());
+  EXPECT_EQ(large_clip_rect, device->GetClipBox());
 }
 
 TEST(CFXRenderDeviceTest, WindowsEmfPostScriptClipRgn) {
@@ -242,8 +240,6 @@ TEST(CFXRenderDeviceTest, WindowsEmfPostScriptClipRgn) {
       CFX_RenderDevice::CreateForWindowsDC(dc_handle.get(), &font_tracker);
   ASSERT_TRUE(device);
 
-  // TODO(crbug.com/553140224): Clip box should be `large_clip_rect` instead of
-  // being clamped to `horz_res` and `vert_res`.
-  EXPECT_EQ(FX_RECT(0, 0, horz_res, vert_res), device->GetClipBox());
+  EXPECT_EQ(large_clip_rect, device->GetClipBox());
 }
 #endif  // BUILDFLAG(IS_WIN)
