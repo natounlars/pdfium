@@ -22,6 +22,30 @@
       },
       "revId": "724a437e6fb2b656e9670b953cfd042771449321",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dba94d6_7b9f9861",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-14T23:09:12Z",
+      "side": 1,
+      "message": "But for this one it doesn\u0027t matter (bit length is like 32 tops), and for the others it\u0027s 32-bit values. How about using uint32_t when it\u0027s 32-bit values and not when they aren\u0027t?",
+      "parentUuid": "efb989b8_8afbbf73",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "724a437e6fb2b656e9670b953cfd042771449321",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
