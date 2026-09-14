@@ -16,6 +16,24 @@
       "message": "Anti push comment",
       "revId": "459cd05f2da2a724918ba779c3815c04f414efde",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b3df01_8bf614c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-14T14:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5773a5b4_b4d9a5eb",
+      "revId": "459cd05f2da2a724918ba779c3815c04f414efde",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
