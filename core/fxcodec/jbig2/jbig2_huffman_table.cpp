@@ -194,7 +194,7 @@ bool CJBig2_HuffmanTable::ParseFromTable(const HuffmanTable& table) {
     RANGELOW[i] = line.RANGELOW;
     ++i;
   }
-  return HuffmanAssignCode(CODES);
+  return AssignCodesAndBuildIndex();
 }
 
 bool CJBig2_HuffmanTable::ParseFromCodedBuffer(CJBig2_BitStream* pStream) {
@@ -268,7 +268,52 @@ bool CJBig2_HuffmanTable::ParseFromCodedBuffer(CJBig2_BitStream* pStream) {
     ++NTEMP;
   }
 
-  return HuffmanAssignCode(pdfium::span(CODES).first(NTEMP));
+  return AssignCodesAndBuildIndex();
+}
+
+bool CJBig2_HuffmanTable::AssignCodesAndBuildIndex() {
+  pdfium::span<JBig2HuffmanCode> codes = pdfium::span(CODES).first(NTEMP);
+  if (!HuffmanAssignCode(codes)) {
+    return false;
+  }
+
+  max_codelen_ = 0;
+  for (const auto& code : codes) {
+    max_codelen_ = std::max(max_codelen_, code.codelen);
+  }
+  const size_t table_size = static_cast<size_t>(max_codelen_) + 1;
+  first_codes_.assign(table_size, 0);
+  code_counts_.assign(table_size, 0);
+  first_line_indices_.assign(table_size, 0);
+  for (const auto& code : codes) {
+    if (code.codelen > 0) {
+      ++code_counts_[code.codelen];
+    }
+  }
+  uint32_t next_index = 0;
+  for (int codelen = 1; codelen <= max_codelen_; ++codelen) {
+    first_line_indices_[codelen] = next_index;
+    next_index += code_counts_[codelen];
+  }
+
+  // HuffmanAssignCode() numbers the codes of each length consecutively in
+  // increasing line order, so the first line of each length seen here holds
+  // that length's first code.
+  lines_by_length_.resize(next_index);
+  std::vector<uint32_t> filled(table_size);
+  for (size_t i = 0; i < codes.size(); ++i) {
+    const int codelen = codes[i].codelen;
+    if (codelen <= 0) {
+      continue;
+    }
+    if (filled[codelen] == 0) {
+      first_codes_[codelen] = codes[i].code;
+    }
+    lines_by_length_[first_line_indices_[codelen] + filled[codelen]] =
+        static_cast<uint32_t>(i);
+    ++filled[codelen];
+  }
+  return true;
 }
 
 void CJBig2_HuffmanTable::ExtendBuffers(bool increment) {
