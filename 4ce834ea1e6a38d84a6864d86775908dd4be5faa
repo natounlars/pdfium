@@ -139,6 +139,24 @@
       "parentUuid": "49be35e3_213d3159",
       "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a866a2b_eb6c169a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-15T01:35:40Z",
+      "side": 1,
+      "message": "Thanks for the explainer. I thought the autoroller wouldn\u0027t have fixed itself as it pauses the roll until the tree goes green (hence needing this first):\n\nExample: https://pdfium-review.googlesource.com/c/pdfium/+/157410 (Notice the large gap between when the CQ starts and the merge exactly when the tree opens).",
+      "parentUuid": "87354b9a_6ede1b75",
+      "revId": "4ce834ea1e6a38d84a6864d86775908dd4be5faa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ],
   "submitRequirementResults": [
