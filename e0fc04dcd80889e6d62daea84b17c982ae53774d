@@ -16,6 +16,24 @@
       "message": "No need. The auto-roller will take care of it.",
       "revId": "e0fc04dcd80889e6d62daea84b17c982ae53774d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7d068c_e7ed97c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-15T01:36:23Z",
+      "side": 1,
+      "message": "Right, SG.",
+      "parentUuid": "366d1ad0_21cfc121",
+      "revId": "e0fc04dcd80889e6d62daea84b17c982ae53774d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
