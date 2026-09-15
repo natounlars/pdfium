@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b896dc3_85c88c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T18:17:47Z",
+      "side": 1,
+      "message": "This one\u0027s LLM-assisted.",
+      "revId": "04ef4e85f8e7ba3d1111b7876d98c2a16b26382a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
