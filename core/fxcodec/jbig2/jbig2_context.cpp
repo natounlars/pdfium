@@ -570,11 +570,18 @@ JBig2_Result CJBig2_Context::ParseSymbolDict(CJBig2_Segment* pSegment) {
   CJBig2_CompoundKey key(pSegment->key_, pSegment->data_offset_);
   bool cache_hit = false;
   pSegment->result_type_ = JBIG2_SYMBOL_DICT_POINTER;
+  // Dictionaries are not modified after decoding, so a segment can share the
+  // cached dictionary instead of copying it. The exception is a segment that
+  // retains its coding contexts (flag 0x0200): it stores them in its
+  // dictionary below, so it needs a copy of its own.
+  const bool needs_own_copy =
+      (wFlags & 0x0200) && (bUseGbContext || bUseGrContext);
   if (is_global_ && key.first != 0) {
     for (auto it = symbol_dict_cache_->begin(); it != symbol_dict_cache_->end();
          ++it) {
       if (it->first == key) {
-        pSegment->symbol_dict_ = it->second->DeepCopy();
+        pSegment->symbol_dict_ =
+            needs_own_copy ? it->second->DeepCopy() : it->second;
         symbol_dict_cache_->emplace_front(key, std::move(it->second));
         symbol_dict_cache_->erase(it);
         cache_hit = true;
@@ -602,8 +609,9 @@ JBig2_Result CJBig2_Context::ParseSymbolDict(CJBig2_Segment* pSegment) {
       stream_->alignByte();
     }
     if (is_global_) {
-      std::unique_ptr<CJBig2_SymbolDict> value =
-          pSegment->symbol_dict_->DeepCopy();
+      RetainPtr<CJBig2_SymbolDict> value =
+          needs_own_copy ? pSegment->symbol_dict_->DeepCopy()
+                         : pSegment->symbol_dict_;
       size_t size = symbol_dict_cache_->size();
       while (size >= kSymbolDictCacheMaxSize) {
         symbol_dict_cache_->pop_back();

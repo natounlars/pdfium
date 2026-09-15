@@ -14,6 +14,7 @@
 #include "core/fxcodec/jbig2/jbig2_huffman_table.h"
 #include "core/fxcodec/jbig2/jbig2_pattern_dict.h"
 #include "core/fxcodec/jbig2/jbig2_symbol_dict.h"
+#include "core/fxcrt/retain_ptr.h"
 
 enum JBig2_SegmentState {
   JBIG2_SEGMENT_HEADER_UNPARSED,
@@ -54,7 +55,7 @@ class CJBig2_Segment {
   uint64_t key_ = 0;
   JBig2_SegmentState state_ = JBIG2_SEGMENT_HEADER_UNPARSED;
   JBig2_ResultType result_type_ = JBIG2_VOID_POINTER;
-  std::unique_ptr<CJBig2_SymbolDict> symbol_dict_;
+  RetainPtr<CJBig2_SymbolDict> symbol_dict_;
   std::unique_ptr<CJBig2_PatternDict> pattern_dict_;
   std::unique_ptr<CJBig2_Image> image_;
   std::unique_ptr<CJBig2_HuffmanTable> huffman_table_;

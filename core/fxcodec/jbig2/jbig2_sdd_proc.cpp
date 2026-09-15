@@ -29,7 +29,7 @@ CJBig2_SDDProc::CJBig2_SDDProc() = default;
 
 CJBig2_SDDProc::~CJBig2_SDDProc() = default;
 
-std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeArith(
+RetainPtr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeArith(
     CJBig2_ArithDecoder* pArithDecoder,
     pdfium::span<JBig2ArithCtx> gbContexts,
     pdfium::span<JBig2ArithCtx> grContexts) {
@@ -210,8 +210,7 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeArith(
     return nullptr;
   }
 
-  std::unique_ptr<CJBig2_SymbolDict> dict =
-      std::make_unique<CJBig2_SymbolDict>();
+  auto dict = pdfium::MakeRetain<CJBig2_SymbolDict>();
   for (uint32_t i = 0, j = 0; i < SDNUMINSYMS + SDNUMNEWSYMS; ++i) {
     if (!EXFLAGS[i] || j >= SDNUMEXSYMS) {
       continue;
@@ -227,7 +226,7 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeArith(
   return dict;
 }
 
-std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeHuffman(
+RetainPtr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeHuffman(
     CJBig2_BitStream* pStream,
     pdfium::span<JBig2ArithCtx> gbContexts,
     pdfium::span<JBig2ArithCtx> grContexts) {
@@ -479,7 +478,7 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeHuffman(
     return nullptr;
   }
 
-  auto dict = std::make_unique<CJBig2_SymbolDict>();
+  auto dict = pdfium::MakeRetain<CJBig2_SymbolDict>();
   for (uint32_t i = 0, j = 0; i < SDNUMINSYMS + SDNUMNEWSYMS; ++i) {
     if (!EXFLAGS[i] || j >= SDNUMEXSYMS) {
       continue;
