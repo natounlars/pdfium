@@ -23,6 +23,9 @@ enum CFX_CSSVALUETYPE {
 };
 using CFX_CSSValueTypeMask = std::underlying_type<CFX_CSSVALUETYPE>::type;
 
+// ARGB color packed as 0xAARRGGBB.
+using CFX_CSSColor = uint32_t;
+
 #undef CSS_PROP____
 #define CSS_PROP____(a, b, c, d) a,
 enum class CFX_CSSProperty : uint8_t {

@@ -7,18 +7,19 @@
 #ifndef CORE_FXCRT_CSS_CFX_CSSCOLORVALUE_H_
 #define CORE_FXCRT_CSS_CFX_CSSCOLORVALUE_H_
 
+#include <stdint.h>
+
 #include "core/fxcrt/css/cfx_cssvalue.h"
-#include "core/fxge/dib/fx_dib.h"
 
 class CFX_CSSColorValue final : public CFX_CSSValue {
  public:
-  explicit CFX_CSSColorValue(FX_ARGB color);
+  explicit CFX_CSSColorValue(CFX_CSSColor color);
   ~CFX_CSSColorValue() override;
 
-  FX_ARGB Value() const { return value_; }
+  CFX_CSSColor Value() const { return value_; }
 
  private:
-  FX_ARGB value_;
+  CFX_CSSColor value_;
 };
 
 #endif  // CORE_FXCRT_CSS_CFX_CSSCOLORVALUE_H_
