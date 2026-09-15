@@ -1,5 +1,4 @@
 include_rules = [
-  '-core/fxge',
   '+partition_alloc',
   '+third_party/icu',
 ]
