@@ -126,6 +126,13 @@ CPDFXFA_Context::~CPDFXFA_Context() {
   if (form_fill_env_) {
     form_fill_env_->ClearAllFocusedAnnots();
   }
+  if (xfadoc_ && xfadoc_->GetXFADoc()) {
+    xfadoc_->GetXFADoc()->ClearLayoutData();
+  }
+  xfadoc_view_.Clear();
+  xfadoc_.Clear();
+  xfaapp_.Clear();
+  FXGC_ForceGarbageCollection(gc_heap_.get());
 }
 
 void CPDFXFA_Context::SetFormFillEnv(

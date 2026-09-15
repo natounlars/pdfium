@@ -173,3 +173,23 @@ TEST_F(HeapUnitTest, Bloat) {
     Pump();  // Do not force GC, must happen implicitly when space required.
   }
 }
+
+TEST_F(HeapUnitTest, AttachedHeapNoReferences) {
+  v8::Isolate* isolate = V8TestEnvironment::GetInstance()->isolate();
+  FXGCScopedHeap heap1 = FXGC_CreateHeap(isolate);
+  ASSERT_TRUE(heap1);
+  EXPECT_TRUE(heap1->GetAttachedHeap());
+  EXPECT_EQ(isolate, heap1->GetIsolate());
+  {
+    auto holder = std::make_unique<CollectibleHolder>(
+        cppgc::MakeGarbageCollected<PseudoCollectible>(
+            heap1->GetAllocationHandle()));
+
+    EXPECT_TRUE(holder->holdee()->IsLive());
+    EXPECT_EQ(1u, PseudoCollectible::LiveCount());
+    EXPECT_EQ(0u, PseudoCollectible::DeadCount());
+  }
+  FXGC_ForceGarbageCollection(heap1.get());
+  EXPECT_EQ(0u, PseudoCollectible::LiveCount());
+  EXPECT_EQ(1u, PseudoCollectible::DeadCount());
+}
