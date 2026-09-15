@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cd67ab_479abf3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T16:23:44Z",
+      "side": 1,
+      "message": "It\u0027s not xor though? (Done.)",
+      "parentUuid": "22aadbdf_2cdc69fe",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "4bdd9d1c03c9fecfb60e3051747fd09a5fcd1b72",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c14a8fdf_1a6f9bf0",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-09-15T16:18:35Z",
       "side": 1,
       "message": "we wee we wee we",
+      "range": {
+        "startLine": 16,
+        "startChar": 58,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "4bdd9d1c03c9fecfb60e3051747fd09a5fcd1b72",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39e2c60_72d89b70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T16:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c14a8fdf_1a6f9bf0",
       "range": {
         "startLine": 16,
         "startChar": 58,
@@ -87,6 +135,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be60bbe2_39ad91b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T16:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff222bc3_0e5991cb",
+      "revId": "4bdd9d1c03c9fecfb60e3051747fd09a5fcd1b72",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "046befb2_f5a4f0e3",
@@ -100,6 +166,24 @@
       "writtenOn": "2026-09-15T16:18:35Z",
       "side": 1,
       "message": "Here and on line 440, `a0` may change its value. Does that affect the FaxG4FindB1B2() output?",
+      "revId": "4bdd9d1c03c9fecfb60e3051747fd09a5fcd1b72",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9695b28_d3cc9003",
+        "filename": "core/fxcodec/fax/faxmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T16:23:44Z",
+      "side": 1,
+      "message": "Both before and after, FaxG4FindB1B2() is called after a0 changing and before its results are used. So I think lhs and rhs should have the same behavior.\n\n(Do we have a coverage report of pdfium\u0027s code when running its test somewhere, to see that all modes are covered? I did add coverage for at least some of the branches here in the jbig2 suite.)",
+      "parentUuid": "046befb2_f5a4f0e3",
       "revId": "4bdd9d1c03c9fecfb60e3051747fd09a5fcd1b72",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
