@@ -7,11 +7,12 @@
 #ifndef CORE_FXCRT_CSS_CFX_CSSDATA_H_
 #define CORE_FXCRT_CSS_CFX_CSSDATA_H_
 
+#include <stdint.h>
+
 #include "core/fxcrt/css/cfx_css.h"
 #include "core/fxcrt/css/cfx_cssnumbervalue.h"
 #include "core/fxcrt/css/cfx_cssvalue.h"
 #include "core/fxcrt/widestring.h"
-#include "core/fxge/dib/fx_dib.h"
 
 class CFX_CSSData {
  public:
@@ -33,7 +34,7 @@ class CFX_CSSData {
 
   struct Color {
     const char* name;  // Raw, POD struct.
-    FX_ARGB value;
+    uint32_t value;
   };
 
   static const Property* GetPropertyByName(WideStringView name);

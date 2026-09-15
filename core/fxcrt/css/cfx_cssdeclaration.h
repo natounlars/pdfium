@@ -7,6 +7,8 @@
 #ifndef CORE_FXCRT_CSS_CFX_CSSDECLARATION_H_
 #define CORE_FXCRT_CSS_CFX_CSSDECLARATION_H_
 
+#include <stdint.h>
+
 #include <memory>
 #include <optional>
 #include <vector>
@@ -26,7 +28,7 @@ class CFX_CSSDeclaration {
       std::vector<std::unique_ptr<CFX_CSSCustomProperty>>::const_iterator;
 
   static std::optional<WideStringView> ParseCSSString(WideStringView value);
-  static std::optional<FX_ARGB> ParseCSSColor(WideStringView value);
+  static std::optional<uint32_t> ParseCSSColor(WideStringView value);
 
   CFX_CSSDeclaration();
   ~CFX_CSSDeclaration();
@@ -47,7 +49,7 @@ class CFX_CSSDeclaration {
   void AddProperty(const WideString& prop, const WideString& value);
   size_t PropertyCountForTesting() const;
 
-  std::optional<FX_ARGB> ParseColorForTest(WideStringView value);
+  std::optional<uint32_t> ParseColorForTest(WideStringView value);
 
  private:
   void ParseFontProperty(WideStringView value, bool bImportant);
