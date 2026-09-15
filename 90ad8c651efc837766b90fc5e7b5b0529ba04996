@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7c0dcfd_8f06ee47",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:50:31Z",
+      "side": 1,
+      "message": "I mean:\n\n```\nif (src_width_ \u003e 0 \u0026\u0026 (trans_method_ \u003d\u003d ... || trans_method_ \u003d\u003d ...)) {\n  // Try to expand\n  if (expanded_row_.empty()) {\n    return false;\n  }\n}\n```",
+      "parentUuid": "31225936_0e80387e",
+      "range": {
+        "startLine": 331,
+        "startChar": 33,
+        "endLine": 331,
+        "endChar": 47
+      },
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7075e375_7608bfe6",
         "filename": "core/fxge/dib/cstretchengine.cpp",
         "patchSetId": 4
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Really, isn\u0027t it nicer if it\u0027s right above its only use? Done, but I liked it like it was.",
       "parentUuid": "7075e375_7608bfe6",
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73cec02_d7417fcc",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:50:31Z",
+      "side": 1,
+      "message": "Most Chromium (and PDFium) code has one big anoynmous namespace, so I\u0027m just pushing for consistency. I get the argument about putting the code closer to where it\u0027s used. The alternative is to put `kBitsToBytes` inside Expand1BppRow().",
+      "parentUuid": "c2ff054f_edf6d103",
       "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -130,6 +172,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa24e1d_9427fa1c",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:50:31Z",
+      "side": 1,
+      "message": "Thanks for trying.",
+      "parentUuid": "860e72c1_038657cd",
+      "range": {
+        "startLine": 568,
+        "startChar": 19,
+        "endLine": 568,
+        "endChar": 32
+      },
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe07364a_eadca460",
@@ -161,6 +227,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "fe07364a_eadca460",
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64970f0b_cc5383df",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:50:31Z",
+      "side": 1,
+      "message": "Should be after the enums.",
+      "parentUuid": "322fdc44_3c9dc62e",
       "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
