@@ -83,6 +83,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea391e6_519e5911",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:17:19Z",
+      "side": 1,
+      "message": "Nope, but too late.",
+      "parentUuid": "dfd5c969_ad74d743",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79be015_47514332",
@@ -165,6 +189,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdef84fc_283d0474",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:17:19Z",
+      "side": 1,
+      "message": "Oh, I thought this was also saying there were some typos that needed fixing. I guess I hallucinated that.",
+      "parentUuid": "ef6e977a_e4fd5cc2",
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9ede02_59ea4662",
@@ -196,6 +238,24 @@
       "side": 1,
       "message": "I think we have to assume that based on name of method.",
       "parentUuid": "ef9ede02_59ea4662",
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f6c5b9_0733a1e0",
+        "filename": "testing/tools/suppressor.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:17:19Z",
+      "side": 1,
+      "message": "Trying to make the function more defensive.",
+      "parentUuid": "17397dbf_bb67655e",
       "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
