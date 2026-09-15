@@ -228,6 +228,24 @@
       "parentUuid": "f9695b28_d3cc9003",
       "revId": "4bdd9d1c03c9fecfb60e3051747fd09a5fcd1b72",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97f387b_7298d49b",
+        "filename": "core/fxcodec/fax/faxmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T16:32:10Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t read this correctly the first time.\n\nNot related to this CL, but FaxGet1DLine() has no test coverage, FWIW.",
+      "parentUuid": "b589cb22_4898eabc",
+      "revId": "4bdd9d1c03c9fecfb60e3051747fd09a5fcd1b72",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
