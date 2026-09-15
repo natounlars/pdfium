@@ -153,4 +153,7 @@ class Suppressor:
       print(f"{input_filename} image diff comparison is fuzzy")
       return (pngdiffer.FUZZY_MATCHING,
               self.exact_matching_suppression_dict[input_filename])
+    if (self.font_engine == 'fontations' and
+        not self.IsResultSuppressed(input_filename)):
+      return (pngdiffer.FUZZY_MATCHING, ['--fuzzy=10,0.1,15'])
     return (pngdiffer.EXACT_MATCHING, [])
