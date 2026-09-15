@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31225936_0e80387e",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T21:39:40Z",
+      "side": 1,
+      "message": "Sorry, not sure I understand. 322 doesn\u0027t return false. This here tries to check if we got back an empty vector despite asking for something non-empty (for alloc failure or whatever).",
+      "parentUuid": "a8e9f777_3657f0c3",
+      "range": {
+        "startLine": 331,
+        "startChar": 33,
+        "endLine": 331,
+        "endChar": 47
+      },
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7075e375_7608bfe6",
         "filename": "core/fxge/dib/cstretchengine.cpp",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2026-09-15T20:39:54Z",
       "side": 1,
       "message": "Use the existing anonymous namespace.",
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ff054f_edf6d103",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T21:39:40Z",
+      "side": 1,
+      "message": "Really, isn\u0027t it nicer if it\u0027s right above its only use? Done, but I liked it like it was.",
+      "parentUuid": "7075e375_7608bfe6",
       "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "860e72c1_038657cd",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T21:39:40Z",
+      "side": 1,
+      "message": "You mean without the explicit ctor call, like so:\n\n```\n  for (size_t i \u003d 0; i \u003c src_bytes; ++i) {\n    fxcrt::spancpy(expanded.subspan(i * 8, 8u), kBitsToBytes[src_row[i]]);\n  }\n```\n\n? If so, no:\n\n```\n../../core/fxge/dib/cstretchengine.cpp:719:5: error: no matching function for call to \u0027spancpy\u0027\n  719 |     fxcrt::spancpy(expanded.subspan(i * 8, 8u), kBitsToBytes[src_row[i]]);\n      |     ^~~~~~~~~~~~~~\n../../core/fxcrt/span_util.h:29:25: note: candidate template ignored: could not match \u0027pdfium::span\u0027 against \u0027std::array\u0027\n   29 | inline pdfium::span\u003cT1\u003e spancpy(pdfium::span\u003cT1, N1, P1\u003e dst,\n      |                         ^\n```",
+      "parentUuid": "5369d7f7_92dbea60",
+      "range": {
+        "startLine": 568,
+        "startChar": 19,
+        "endLine": 568,
+        "endChar": 32
+      },
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe07364a_eadca460",
         "filename": "core/fxge/dib/cstretchengine.h",
         "patchSetId": 4
@@ -77,6 +143,24 @@
       "writtenOn": "2026-09-15T20:39:54Z",
       "side": 1,
       "message": "Make this private?",
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322fdc44_3c9dc62e",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T21:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe07364a_eadca460",
       "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
