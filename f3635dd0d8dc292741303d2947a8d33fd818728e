@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7277007d_41f7e124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T18:08:31Z",
+      "side": 1,
+      "message": "Pretty big win on this real-world file actually: `hyperfine \u0027pdfium_test --pages\u003d20-22 Mellor_ACTITC_11.pdf\u0027` goes from 865.9 ms ± 25.9 ms to 613.7 ms ± 4.4 ms, almost 30% faster!",
+      "revId": "f3635dd0d8dc292741303d2947a8d33fd818728e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
