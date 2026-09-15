@@ -1,0 +1,7 @@
+include_rules = [
+    # Disallow all siblings by default so each sub-layer must declare its dependencies.
+    "-core",
+
+    # fxcrt is the base layer and universally usable by other core modules.
+    "+core/fxcrt",
+]
