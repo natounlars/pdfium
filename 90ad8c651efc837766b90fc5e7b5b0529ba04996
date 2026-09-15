@@ -120,6 +120,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985f3932_8556e01e",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-15T23:05:51Z",
+      "side": 1,
+      "message": "TryUninit() checks for size \u003d\u003d 0 and returns a default-constructed object. The calculation is an add and two shifts, i.e. free. And in return, you have to think through what happens when this is called first with a non-0 size and then a 0 size. /shrug",
+      "parentUuid": "13f09859_172236c1",
+      "range": {
+        "startLine": 331,
+        "startChar": 33,
+        "endLine": 331,
+        "endChar": 47
+      },
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7075e375_7608bfe6",
