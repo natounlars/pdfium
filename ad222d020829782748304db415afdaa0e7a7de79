@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269046b3_0e9c71a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:08:37Z",
+      "side": 1,
+      "message": "I reverted https://pdfium-review.googlesource.com/c/157312, so now the bug no longer shows up. I\u0027ll try to massage this a bit more to make it work.",
+      "revId": "ad222d020829782748304db415afdaa0e7a7de79",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
