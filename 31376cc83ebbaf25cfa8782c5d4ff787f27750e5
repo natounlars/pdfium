@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "457e69fd_f9323eff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T17:54:09Z",
+      "side": 1,
+      "message": "How about just linking to pdfium-review.googlesource.com/c/154910 ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "31376cc83ebbaf25cfa8782c5d4ff787f27750e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5a682b7a_51bdba79",
@@ -14,6 +37,40 @@
       "writtenOn": "2026-09-14T11:44:30Z",
       "side": 1,
       "message": "Lei: could you please review this? Thanks.\n\nThis is the \"fill\" side of this fill/stroke pattern API idea.",
+      "revId": "31376cc83ebbaf25cfa8782c5d4ff787f27750e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cac139_aa15b710",
+        "filename": "testing/resources/pattern_fill.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T17:54:09Z",
+      "side": 1,
+      "message": "Just omit? Then regenerate PDF.",
+      "revId": "31376cc83ebbaf25cfa8782c5d4ff787f27750e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be021e53_debfc98b",
+        "filename": "testing/resources/pattern_fill_uncolored.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T17:54:09Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "31376cc83ebbaf25cfa8782c5d4ff787f27750e5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
