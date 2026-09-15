@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e9f777_3657f0c3",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T20:39:54Z",
+      "side": 1,
+      "message": "Should this check happen as part of line 322, to avoid all this work if `src_width_ \u003c\u003d 0`?",
+      "range": {
+        "startLine": 331,
+        "startChar": 33,
+        "endLine": 331,
+        "endChar": 47
+      },
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7075e375_7608bfe6",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T20:39:54Z",
+      "side": 1,
+      "message": "Use the existing anonymous namespace.",
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5369d7f7_92dbea60",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T20:39:54Z",
+      "side": 1,
+      "message": "Can spancpy() figure this out without the explicit instantiation?",
+      "range": {
+        "startLine": 568,
+        "startChar": 19,
+        "endLine": 568,
+        "endChar": 32
+      },
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe07364a_eadca460",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T20:39:54Z",
+      "side": 1,
+      "message": "Make this private?",
+      "revId": "90ad8c651efc837766b90fc5e7b5b0529ba04996",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
