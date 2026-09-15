@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261d087e_4b99f415",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:02:08Z",
+      "side": 1,
+      "message": "BTW, is Frankenfonts FT or Fontations?",
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6808b6e_4f8196a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:02:08Z",
+      "side": 1,
+      "message": "\"name of the suppression file\" - so readers don\u0027t confuse this with column 0, which is also a file name.",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79be015_47514332",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:02:08Z",
+      "side": 1,
+      "message": "Should \"blank\" just be named \"skip\"?",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd246939_c10adb5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:02:08Z",
+      "side": 1,
+      "message": "I didn\u0027t try too hard, but I glanced through and didn\u0027t find it.",
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9ede02_59ea4662",
+        "filename": "testing/tools/suppressor.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-15T21:02:08Z",
+      "side": 1,
+      "message": "Should the function first assert `token` starts with \"fuzzy\u003d\"?",
+      "revId": "14a1ee2fbebd51b73887ff1951b0f85bf5ccaa37",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
