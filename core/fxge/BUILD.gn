@@ -79,6 +79,8 @@ source_set("fxge") {
     "dib/cfx_scanlinecompositor.h",
     "dib/cstretchengine.cpp",
     "dib/cstretchengine.h",
+    "dib/cstretchengine_hwy.cc",
+    "dib/cstretchengine_hwy.h",
     "dib/fx_dib.cpp",
     "dib/fx_dib.h",
     "dib/scanlinecomposer_iface.h",
@@ -117,7 +119,10 @@ source_set("fxge") {
     "../../:pdfium_strict_config",
     "../../:pdfium_noshorten_config",
   ]
-  deps = [ "../fxcrt" ]
+  deps = [
+    "../fxcrt",
+    "//third_party/highway:libhwy",
+  ]
   public_deps = []
   defines = []
 

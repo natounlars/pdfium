@@ -9,10 +9,13 @@
 
 #include <stdint.h>
 
+#include <array>
+
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fixed_size_data_vector.h"
 #include "core/fxcrt/fx_coordinates.h"
+#include "core/fxcrt/fx_memory_wrappers.h"
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/raw_span.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -22,6 +25,31 @@
 class CFX_DIBBase;
 class PauseIndicatorIface;
 class ScanlineComposerIface;
+
+// The horizontal stretch pass's k8BppTo8Bpp and kManyBpptoManyBpp arms (the
+// former also serving 1bpp sources, whose rows are expanded to bytes) visit
+// every destination column once per source row, and the modal tap counts are
+// 1 (no scaling in this axis) and 2 (bilinear interpolation). Four columns
+// sharing a tap count, in a long enough run of them, can be resampled in one
+// pass with a vectorized gather-and-multiply-accumulate: see
+// StretchHorzRunSimd() in cstretchengine_hwy.cc, which handles a whole run of
+// consecutive groups per call. PlanHorzGroups() finds those runs and, for
+// each whole group of four within one whose combined source window fits the
+// gather (at most 32 bytes), precomputes the indices and weights the kernel
+// needs. Columns not covered by a group -- an odd tap count, a short run, or
+// a group whose window does not fit -- take the unchanged per-column path.
+struct StretchHorzGroup {
+  uint32_t dest_col;       // First of the 4 destination columns, relative to
+                           // dest_clip_.left.
+  uint32_t taps;           // 1 or 2.
+  uint32_t src_byte_base;  // Byte offset into the row's source span.
+  bool wide;               // The source window needs 32 bytes, not 16.
+  // Per-tap gather indices; see the kernel.
+  std::array<std::array<uint8_t, 16>, 2> idx;
+  // Per-tap, per-column weights.
+  std::array<std::array<uint32_t, 4>, 2> weights;
+};
+FX_DATA_PARTITION_EXCEPTION(StretchHorzGroup);
 
 class CStretchEngine {
  public:
@@ -159,6 +187,8 @@ class CStretchEngine {
   pdfium::span<const uint8_t> Expand1BppRow(
       pdfium::span<const uint8_t> src_row);
 
+  void PlanHorzGroups();
+
   const FXDIB_Format dest_format_;
   const int dest_bpp_;
   const int src_bpp_;
@@ -182,6 +212,7 @@ class CStretchEngine {
   State state_ = State::kInitial;
   int cur_row_ = 0;
   WeightTable weight_table_;
+  DataVector<StretchHorzGroup> horz_groups_;
 };
 
 #endif  // CORE_FXGE_DIB_CSTRETCHENGINE_H_
