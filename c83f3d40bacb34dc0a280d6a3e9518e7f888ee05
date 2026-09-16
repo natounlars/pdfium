@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657df132_9f8ae286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-16T01:10:10Z",
+      "side": 1,
+      "message": "I also tried processing 8 bytes, and 8 bytes and then 4.\n\nBoth 8 and 4:\n\nBenchmark 1: out/gn/pdfium_test --pages\u003d20-22 ~/src/serenity/pdf-stuff/Mellor_ACTITC_11.pdf\n  Time (mean ± σ):     559.1 ms ±   4.2 ms    [User: 498.5 ms, System: 53.4 ms]\n  Range (min … max):   553.9 ms … 566.9 ms    10 runs\n \nthakis@M4xBook-Pro pdfium % hyperfine \u0027out/gn/pdfium_test --pages\u003d1-30 ~/src/serenity/pdf-stuff/Mellor_ACTITC_01.pdf\u0027 \nBenchmark 1: out/gn/pdfium_test --pages\u003d1-30 ~/src/serenity/pdf-stuff/Mellor_ACTITC_01.pdf\n  Time (mean ± σ):     950.3 ms ±   4.4 ms    [User: 862.6 ms, System: 83.2 ms]\n  Range (min … max):   944.8 ms … 958.0 ms    10 runs\n  \n\nJust 8:\n\nBenchmark 1: out/gn/pdfium_test --pages\u003d1-30 ~/src/serenity/pdf-stuff/Mellor_ACTITC_01.pdf\n  Time (mean ± σ):     944.9 ms ±   5.1 ms    [User: 855.0 ms, System: 85.7 ms]\n  Range (min … max):   933.8 ms … 950.7 ms    10 runs\n \nthakis@M4xBook-Pro pdfium % hyperfine \u0027out/gn/pdfium_test --pages\u003d20-22 ~/src/serenity/pdf-stuff/Mellor_ACTITC_11.pdf\u0027\nBenchmark 1: out/gn/pdfium_test --pages\u003d20-22 ~/src/serenity/pdf-stuff/Mellor_ACTITC_11.pdf\n  Time (mean ± σ):     553.9 ms ±   4.9 ms    [User: 498.5 ms, System: 49.3 ms]\n  Range (min … max):   546.5 ms … 560.6 ms    10 runs\n  \n  \nSo both worse than doing just 4 bytes.\n\n\npatch (for just 8 bytes, also delete the 4 byte loop):\n\n```\n % git diff\ndiff --git a/core/fxcodec/fax/faxmodule.cpp b/core/fxcodec/fax/faxmodule.cpp\nindex 4c3a29491..b39376f79 100644\n--- a/core/fxcodec/fax/faxmodule.cpp\n+++ b/core/fxcodec/fax/faxmodule.cpp\n@@ -82,6 +82,18 @@ int FindBit(pdfium::span\u003cconst uint8_t\u003e data_buf,\n   const int max_byte \u003d (max_pos + 7) / 8;\n   int byte_pos \u003d start_pos / 8;\n \n+  const uint64_t word_xor8 \u003d bit ? 0x00000000\u002700000000 : 0xffffffff\u0027ffffffffull;\n+  while (byte_pos + 8 \u003c\u003d max_byte) {\n+    const uint64_t word \u003d\n+        fxcrt::GetUInt64MSBFirst(\n+            data_buf.subspan(static_cast\u003csize_t\u003e(byte_pos), 8u).first\u003c8u\u003e()) ^\n+        word_xor8;\n+    if (word) {\n+      return std::min(byte_pos * 8 + std::countl_zero(word), max_pos);\n+    }\n+    byte_pos +\u003d 8;\n+  }\n+\n   const uint32_t word_xor \u003d bit ? 0x00000000 : 0xffffffff;\n   while (byte_pos + 4 \u003c\u003d max_byte) {\n     const uint32_t word \u003d\ndiff --git a/core/fxcrt/byteorder.h b/core/fxcrt/byteorder.h\nindex af29b6c61..f4cbc1c42 100644\n--- a/core/fxcrt/byteorder.h\n+++ b/core/fxcrt/byteorder.h\n@@ -83,6 +83,16 @@ inline uint32_t GetUInt32MSBFirst(pdfium::span\u003cconst uint8_t, 4\u003e span) {\n          (static_cast\u003cuint32_t\u003e(span[2]) \u003c\u003c 8) | static_cast\u003cuint32_t\u003e(span[3]);\n }\n \n+inline uint64_t GetUInt64MSBFirst(pdfium::span\u003cconst uint8_t, 8\u003e span) {\n+  return (static_cast\u003cuint64_t\u003e(span[0]) \u003c\u003c 56) |\n+         (static_cast\u003cuint64_t\u003e(span[1]) \u003c\u003c 48) |\n+         (static_cast\u003cuint64_t\u003e(span[2]) \u003c\u003c 40) |\n+         (static_cast\u003cuint64_t\u003e(span[3]) \u003c\u003c 32) |\n+         (static_cast\u003cuint64_t\u003e(span[4]) \u003c\u003c 24) |\n+         (static_cast\u003cuint64_t\u003e(span[5]) \u003c\u003c 16) |\n+         (static_cast\u003cuint64_t\u003e(span[6]) \u003c\u003c 8) | static_cast\u003cuint64_t\u003e(span[7]);\n+}\n+\n inline uint16_t GetUInt16LSBFirst(pdfium::span\u003cconst uint8_t, 2\u003e span) {\n   return (static_cast\u003cuint32_t\u003e(span[1]) \u003c\u003c 8) | static_cast\u003cuint32_t\u003e(span[0]);\n }\n```",
+      "revId": "c83f3d40bacb34dc0a280d6a3e9518e7f888ee05",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
