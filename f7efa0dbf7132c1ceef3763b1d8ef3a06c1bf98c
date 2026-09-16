@@ -110,6 +110,30 @@
       ],
       "revId": "f7efa0dbf7132c1ceef3763b1d8ef3a06c1bf98c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd14de0_928d614e",
+        "filename": "fpdfsdk/fpdf_editpage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 6835
+      },
+      "writtenOn": "2026-09-16T17:37:08Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "086b63a5_7f6a06d2",
+      "range": {
+        "startLine": 203,
+        "startChar": 45,
+        "endLine": 203,
+        "endChar": 51
+      },
+      "revId": "f7efa0dbf7132c1ceef3763b1d8ef3a06c1bf98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
