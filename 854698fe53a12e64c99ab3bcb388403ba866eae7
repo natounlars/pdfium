@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b58c35ce_22da6d8d",
+        "filename": "core/fxcodec/brotli/brotli_embeddertest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-16T15:51:47Z",
+      "side": 1,
+      "message": "Before this CL, Brotli was disabled by default. When the version is under 6, the embedders are stuck with the \"default\" and can\u0027t override it. Only when the version \u003e\u003d 6 can an embedder control whether Brotli is enabled (or disabled).\n\nSo when the default changes BrotliV5EmbedderTest (which relies on the default) also changes.",
+      "parentUuid": "5faa5fb5_2bd2fd33",
+      "range": {
+        "startLine": 132,
+        "startChar": 59,
+        "endLine": 132,
+        "endChar": 73
+      },
+      "revId": "854698fe53a12e64c99ab3bcb388403ba866eae7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7f79a6ba_e188a10a",
         "filename": "testing/pdfium_test/pdfium_test.cc",
         "patchSetId": 11
@@ -61,6 +85,54 @@
           ]
         }
       ],
+      "revId": "854698fe53a12e64c99ab3bcb388403ba866eae7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5467543f_6f9567fe",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-16T15:51:47Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7f79a6ba_e188a10a",
+      "range": {
+        "startLine": 1935,
+        "startChar": 23,
+        "endLine": 1935,
+        "endChar": 26
+      },
+      "revId": "854698fe53a12e64c99ab3bcb388403ba866eae7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5223459_4d0339df",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-16T15:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f79a6ba_e188a10a",
+      "range": {
+        "startLine": 1935,
+        "startChar": 23,
+        "endLine": 1935,
+        "endChar": 26
+      },
       "revId": "854698fe53a12e64c99ab3bcb388403ba866eae7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
