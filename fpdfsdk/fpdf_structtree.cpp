@@ -98,6 +98,21 @@ FPDF_StructElement_GetAltText(FPDF_STRUCTELEMENT struct_element,
 }
 
 FPDF_EXPORT unsigned long FPDF_CALLCONV
+FPDF_StructElement_GetRawTypeValue(FPDF_STRUCTELEMENT struct_element,
+                                   void* buffer,
+                                   unsigned long buflen) {
+  CPDF_StructElement* elem =
+      CPDFStructElementFromFPDFStructElement(struct_element);
+  if (!elem) {
+    return 0;
+  }
+  // SAFETY: required from caller.
+  return UNSAFE_BUFFERS(WideStringToBuffer(
+      WideString::FromUTF8(elem->GetRawTypeValue().AsStringView()), buffer,
+      buflen));
+}
+
+FPDF_EXPORT unsigned long FPDF_CALLCONV
 FPDF_StructElement_GetActualText(FPDF_STRUCTELEMENT struct_element,
                                  void* buffer,
                                  unsigned long buflen) {
