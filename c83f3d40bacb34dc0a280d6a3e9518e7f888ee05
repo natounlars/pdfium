@@ -18,6 +18,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa89443c_c2c3636a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-16T12:36:40Z",
+      "side": 1,
+      "message": "Thanks! Please shout if I misunderstood the `Not needed` below.",
+      "revId": "c83f3d40bacb34dc0a280d6a3e9518e7f888ee05",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7bf96d7_18eacfe1",
@@ -31,6 +48,30 @@
       "writtenOn": "2026-09-16T05:05:45Z",
       "side": 1,
       "message": "Not needed? `first\u003c4u\u003e()` is sufficient.",
+      "range": {
+        "startLine": 89,
+        "startChar": 58,
+        "endLine": 89,
+        "endChar": 62
+      },
+      "revId": "c83f3d40bacb34dc0a280d6a3e9518e7f888ee05",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4904ff4a_3e1bde44",
+        "filename": "core/fxcodec/fax/faxmodule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-16T12:36:40Z",
+      "side": 1,
+      "message": "What\u0027s not needed, the subspan()? Then we\u0027d always read the first 4 bytes, not the current 4.",
+      "parentUuid": "a7bf96d7_18eacfe1",
       "range": {
         "startLine": 89,
         "startChar": 58,
@@ -66,6 +107,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52c0ec48_2247c2f5",
+        "filename": "core/fxcodec/fax/faxmodule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-16T12:36:40Z",
+      "side": 1,
+      "message": "I feel this entire loop is very 4-specific: It calls GetUInt32MSBFirst, the countl_zero call is only correct if `word` has type uint32_t. IMHO the two reasons for introducing named constants are 1) if changing just the constant produces a different valid program (cache size, unroll count, ...) 2) if the name adds useful documentation for a magically-looking number 3) for grepping where that number is used everywhere.\n\nIMHO, none of these really apply here",
+      "parentUuid": "28bcc4ec_9f51f6e8",
+      "range": {
+        "startLine": 94,
+        "startChar": 16,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "c83f3d40bacb34dc0a280d6a3e9518e7f888ee05",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "065aa8e9_eb77e055",
         "filename": "core/fxcodec/fax/faxmodule.cpp",
         "patchSetId": 2
@@ -77,6 +142,30 @@
       "writtenOn": "2026-09-16T05:05:45Z",
       "side": 1,
       "message": "BTW, AI says this array can be deleted in favor of std::countl_zero(word).",
+      "range": {
+        "startLine": 100,
+        "startChar": 37,
+        "endLine": 100,
+        "endChar": 48
+      },
+      "revId": "c83f3d40bacb34dc0a280d6a3e9518e7f888ee05",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1b2f9f_8a1e8d8d",
+        "filename": "core/fxcodec/fax/faxmodule.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-16T12:36:40Z",
+      "side": 1,
+      "message": "Sure, will make a follow-up for this, thanks.",
+      "parentUuid": "065aa8e9_eb77e055",
       "range": {
         "startLine": 100,
         "startChar": 37,
