@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b09129_0f745c53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-16T16:06:06Z",
+      "side": 1,
+      "message": "Hey guys, created a quick CL to get the raw /S value from a StructElement. The bug title seems to be about the RoleMap, but the discussion seems more like the reporter wants the raw value of the /S entry instead. Let me know if the thing that is being talked about is the RoleMap instead, though.\n\nUnfortunately, I wasn\u0027t able to access the PDF\u0027s associated with this bug so this is more of a guess of what I believe the reporter meant.\n\nThanks!",
+      "revId": "659dfafe390f8c2d9cba82e3655827e2b1443e2d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
