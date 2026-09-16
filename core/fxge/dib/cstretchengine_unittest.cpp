@@ -4,8 +4,11 @@
 
 #include "core/fxge/dib/cstretchengine.h"
 
+#include <string.h>
+
 #include <algorithm>
 #include <map>
+#include <random>
 #include <utility>
 #include <vector>
 
@@ -13,7 +16,9 @@
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_number.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
+#include "core/fxcrt/span.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
+#include "core/fxge/dib/cstretchengine_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "core/fxge/dib/scanlinecomposer_iface.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -275,4 +280,294 @@ TEST(CStretchEngine, TooManyWeights) {
   ASSERT_FALSE(table.CalculateWeights(kTooBigDestLen, 0, kTooBigDestLen,
                                       kTooBigSrcLen, 0, kTooBigSrcLen,
                                       options));
+}
+
+namespace {
+
+// What one group of StretchHorzRunSimd<kBpp>() is documented to compute (see
+// the comment above StretchHorzGroup), re-derived in plain scalar code rather
+// than copied from the kernel: per column and channel, gather each tap's byte
+// through the group's index plan (a 0xFF index reads as zero), multiply by
+// the tap's weight, accumulate in uint32 with wraparound, take bits 16..23.
+void ScalarGroupReference(int bpp,
+                          const StretchHorzGroup& group,
+                          pdfium::span<const uint8_t> window,
+                          uint8_t expected[4][3]) {
+  const int gathered = bpp == 1 ? 1 : 3;
+  for (int k = 0; k < 4; ++k) {
+    for (int c = 0; c < gathered; ++c) {
+      uint32_t acc = 0;
+      for (uint32_t t = 0; t < group.taps; ++t) {
+        const uint8_t idx = group.idx[t][k * 4 + c];
+        const uint8_t byte_val =
+            idx == 0xFF ? 0 : window[group.src_byte_base + idx];
+        acc += group.weights[t][k] * byte_val;
+      }
+      expected[k][c] = static_cast<uint8_t>(acc >> 16);
+    }
+  }
+}
+
+// Builds a random group of `taps` taps over a `wide` (32 byte) or narrow (16
+// byte) window: every column gathers `gathered` consecutive bytes from a
+// random in-window position, with a random weight in [0, 65536].
+StretchHorzGroup RandomGroup(std::mt19937& rng,
+                             int bpp,
+                             uint32_t taps,
+                             bool wide) {
+  const int gathered = bpp == 1 ? 1 : 3;
+  const int load_bytes = wide ? 32 : 16;
+  std::uniform_int_distribution<int> pos_dist(0, load_bytes - gathered);
+  std::uniform_int_distribution<uint32_t> weight_dist(0, 65536);
+  StretchHorzGroup group = {};
+  group.taps = taps;
+  group.wide = wide;
+  std::ranges::fill(group.idx[0], uint8_t{0xFF});
+  std::ranges::fill(group.idx[1], uint8_t{0xFF});
+  for (int k = 0; k < 4; ++k) {
+    for (uint32_t t = 0; t < taps; ++t) {
+      const int pos = pos_dist(rng);
+      for (int c = 0; c < gathered; ++c) {
+        group.idx[t][k * 4 + c] = static_cast<uint8_t>(pos + c);
+      }
+      group.weights[t][k] = weight_dist(rng);
+    }
+  }
+  return group;
+}
+
+template <int kBpp>
+void CheckRandomGroups(uint32_t taps, bool wide) {
+  std::mt19937 rng(12345 + kBpp * 10 + taps * 2 + (wide ? 1 : 0));
+  std::uniform_int_distribution<int> byte_dist(0, 255);
+  const int gathered = kBpp == 1 ? 1 : 3;
+  for (int iter = 0; iter < 2000; ++iter) {
+    uint8_t window[32];
+    for (uint8_t& b : window) {
+      b = static_cast<uint8_t>(byte_dist(rng));
+    }
+    const StretchHorzGroup group = RandomGroup(rng, kBpp, taps, wide);
+    uint8_t expected[4][3] = {};
+    ScalarGroupReference(kBpp, group, window, expected);
+
+    // 4 columns of kBpp bytes, plus padding that must stay untouched.
+    uint8_t dest[20];
+    std::ranges::fill(dest, uint8_t{0xAA});
+    ASSERT_EQ(1u, StretchHorzRunSimd<kBpp>(pdfium::span_from_ref(group), window,
+                                           dest));
+    for (int k = 0; k < 4; ++k) {
+      for (int c = 0; c < gathered; ++c) {
+        EXPECT_EQ(expected[k][c], dest[k * kBpp + c])
+            << "iter " << iter << " column " << k << " channel " << c;
+      }
+      if constexpr (kBpp == 4) {
+        EXPECT_EQ(0xAA, dest[k * 4 + 3]) << "iter " << iter << " column " << k;
+      }
+    }
+    for (int i = 4 * kBpp; i < 20; ++i) {
+      EXPECT_EQ(0xAA, dest[i]) << "iter " << iter << " byte " << i;
+    }
+  }
+}
+
+// The alpha arm's per-column arithmetic (kManyBpptoManyBppWithAlpha in
+// ContinueStretchHorz()), re-derived: each tap contributes weight *
+// src.alpha / 255 (truncating) times the channel, the alpha channel
+// accumulates that pixel weight itself, and the output alpha is bits 16..23
+// of 255 times the accumulated pixel weight.
+void ScalarAlphaReference(const StretchHorzGroup& group,
+                          pdfium::span<const uint8_t> window,
+                          uint8_t expected[4][4]) {
+  for (int k = 0; k < 4; ++k) {
+    uint32_t acc[4] = {};
+    for (uint32_t t = 0; t < group.taps; ++t) {
+      uint8_t px[4];
+      for (int c = 0; c < 4; ++c) {
+        const uint8_t idx = group.idx[t][k * 4 + c];
+        px[c] = idx == 0xFF ? 0 : window[group.src_byte_base + idx];
+      }
+      const uint32_t pixel_weight = group.weights[t][k] * px[3] / 255;
+      for (int c = 0; c < 3; ++c) {
+        acc[c] += pixel_weight * px[c];
+      }
+      acc[3] += pixel_weight;
+    }
+    for (int c = 0; c < 3; ++c) {
+      expected[k][c] = static_cast<uint8_t>(acc[c] >> 16);
+    }
+    expected[k][3] = static_cast<uint8_t>((255 * acc[3]) >> 16);
+  }
+}
+
+void CheckRandomAlphaGroups(uint32_t taps, bool wide) {
+  std::mt19937 rng(54321 + taps * 2 + (wide ? 1 : 0));
+  std::uniform_int_distribution<int> byte_dist(0, 255);
+  for (int iter = 0; iter < 2000; ++iter) {
+    uint8_t window[32];
+    for (uint8_t& b : window) {
+      b = static_cast<uint8_t>(byte_dist(rng));
+    }
+    // A 4-byte gather per column: the alpha arm reads all of B, G, R, A, so
+    // each column's position leaves room for 4 bytes inside the window.
+    const int load_bytes = wide ? 32 : 16;
+    std::uniform_int_distribution<int> pos_dist(0, load_bytes - 4);
+    std::uniform_int_distribution<uint32_t> weight_dist(0, 65536);
+    StretchHorzGroup alpha_group = {};
+    alpha_group.taps = taps;
+    alpha_group.wide = wide;
+    std::ranges::fill(alpha_group.idx[0], uint8_t{0xFF});
+    std::ranges::fill(alpha_group.idx[1], uint8_t{0xFF});
+    for (int k = 0; k < 4; ++k) {
+      for (uint32_t t = 0; t < taps; ++t) {
+        const int pos = pos_dist(rng);
+        for (int c = 0; c < 4; ++c) {
+          alpha_group.idx[t][k * 4 + c] = static_cast<uint8_t>(pos + c);
+        }
+        alpha_group.weights[t][k] = weight_dist(rng);
+      }
+    }
+    uint8_t expected[4][4] = {};
+    ScalarAlphaReference(alpha_group, window, expected);
+
+    uint8_t dest[20];
+    std::ranges::fill(dest, uint8_t{0xAA});
+    ASSERT_EQ(1u, StretchHorzRunAlphaSimd(pdfium::span_from_ref(alpha_group),
+                                          window, dest));
+    for (int k = 0; k < 4; ++k) {
+      for (int c = 0; c < 4; ++c) {
+        EXPECT_EQ(expected[k][c], dest[k * 4 + c])
+            << "iter " << iter << " column " << k << " channel " << c;
+      }
+    }
+    for (int i = 16; i < 20; ++i) {
+      EXPECT_EQ(0xAA, dest[i]) << "iter " << iter << " byte " << i;
+    }
+  }
+}
+
+// The 1bpp-source arm's per-column arithmetic (k1BppTo8Bpp/k1BppToManyBpp
+// in ContinueStretchHorz()), re-derived: a tap contributes its weight (which
+// PlanHorzGroups() stores premultiplied by 255) when the bit at
+// bit_shift[t][k] of the gathered byte is set, and nothing otherwise.
+void ScalarBitReference(const StretchHorzGroup& group,
+                        pdfium::span<const uint8_t> window,
+                        uint8_t expected[4]) {
+  for (int k = 0; k < 4; ++k) {
+    uint32_t acc = 0;
+    for (uint32_t t = 0; t < group.taps; ++t) {
+      const uint8_t idx = group.idx[t][k * 4];
+      const uint8_t byte_val =
+          idx == 0xFF ? 0 : window[group.src_byte_base + idx];
+      if ((byte_val >> group.bit_shift[t][k]) & 1u) {
+        acc += group.weights[t][k];
+      }
+    }
+    expected[k] = static_cast<uint8_t>(acc >> 16);
+  }
+}
+
+void CheckRandomBitGroups(uint32_t taps, bool wide) {
+  std::mt19937 rng(98765 + taps * 2 + (wide ? 1 : 0));
+  std::uniform_int_distribution<int> byte_dist(0, 255);
+  std::uniform_int_distribution<int> shift_dist(0, 7);
+  const int load_bytes = wide ? 32 : 16;
+  std::uniform_int_distribution<int> pos_dist(0, load_bytes - 1);
+  std::uniform_int_distribution<uint32_t> weight_dist(0, 65536);
+  for (int iter = 0; iter < 2000; ++iter) {
+    uint8_t window[32];
+    for (uint8_t& b : window) {
+      b = static_cast<uint8_t>(byte_dist(rng));
+    }
+    StretchHorzGroup group = {};
+    group.taps = taps;
+    group.wide = wide;
+    std::ranges::fill(group.idx[0], uint8_t{0xFF});
+    std::ranges::fill(group.idx[1], uint8_t{0xFF});
+    for (int k = 0; k < 4; ++k) {
+      for (uint32_t t = 0; t < taps; ++t) {
+        group.idx[t][k * 4] = static_cast<uint8_t>(pos_dist(rng));
+        group.bit_shift[t][k] = static_cast<uint32_t>(shift_dist(rng));
+        // Weights arrive premultiplied by 255, as PlanHorzGroups() stores
+        // them for this arm.
+        group.weights[t][k] = weight_dist(rng) * 255;
+      }
+    }
+    uint8_t expected[4] = {};
+    ScalarBitReference(group, window, expected);
+
+    uint8_t dest[8];
+    std::ranges::fill(dest, uint8_t{0xAA});
+    ASSERT_EQ(
+        1u, StretchHorzRunBitSimd(pdfium::span_from_ref(group), window, dest));
+    for (int k = 0; k < 4; ++k) {
+      EXPECT_EQ(expected[k], dest[k]) << "iter " << iter << " column " << k;
+    }
+    for (int i = 4; i < 8; ++i) {
+      EXPECT_EQ(0xAA, dest[i]) << "iter " << iter << " byte " << i;
+    }
+  }
+}
+
+}  // namespace
+
+TEST(CStretchEngine, HorzRunSimdMatchesScalarReference) {
+  for (uint32_t taps : {1u, 2u}) {
+    for (bool wide : {false, true}) {
+      CheckRandomGroups<1>(taps, wide);
+      CheckRandomGroups<3>(taps, wide);
+      CheckRandomGroups<4>(taps, wide);
+    }
+  }
+}
+
+TEST(CStretchEngine, HorzRunAlphaSimdMatchesScalarReference) {
+  for (uint32_t taps : {1u, 2u}) {
+    for (bool wide : {false, true}) {
+      CheckRandomAlphaGroups(taps, wide);
+    }
+  }
+}
+
+TEST(CStretchEngine, HorzRunBitSimdMatchesScalarReference) {
+  for (uint32_t taps : {1u, 2u}) {
+    for (bool wide : {false, true}) {
+      CheckRandomBitGroups(taps, wide);
+    }
+  }
+}
+
+// The run contract: consecutive groups (dest_col stepping by 4) are all
+// processed by one call, each writing 4 * kBpp bytes further along, and the
+// first gap ends the run. Every group here is one identity tap (weight
+// 65536) over bytes 0..11 of the window, so each processed group must equal
+// the window's first 12 bytes, and nothing after the gap may be written.
+TEST(CStretchEngine, HorzRunSimdStopsAtGap) {
+  uint8_t window[16];
+  for (int i = 0; i < 16; ++i) {
+    window[i] = static_cast<uint8_t>(0x10 + i);
+  }
+  for (uint32_t gap_at = 1; gap_at <= 3; ++gap_at) {
+    StretchHorzGroup run[4] = {};
+    for (uint32_t j = 0; j < 4; ++j) {
+      run[j].dest_col = 4 * j + (j >= gap_at ? 4 : 0);
+      run[j].taps = 1;
+      std::ranges::fill(run[j].idx[0], uint8_t{0xFF});
+      std::ranges::fill(run[j].idx[1], uint8_t{0xFF});
+      for (int k = 0; k < 4; ++k) {
+        for (int c = 0; c < 3; ++c) {
+          run[j].idx[0][k * 4 + c] = static_cast<uint8_t>(k * 3 + c);
+        }
+        run[j].weights[0][k] = CStretchEngine::kFixedPointOne;
+      }
+    }
+    uint8_t dest[48];
+    std::ranges::fill(dest, uint8_t{0xAA});
+    EXPECT_EQ(gap_at, StretchHorzRunSimd<3>(run, window, dest));
+    for (uint32_t j = 0; j < gap_at; ++j) {
+      EXPECT_EQ(0, memcmp(dest + 12 * j, window, 12)) << "group " << j;
+    }
+    for (size_t i = 12 * gap_at; i < sizeof(dest); ++i) {
+      EXPECT_EQ(0xAA, dest[i]) << "gap_at " << gap_at << " byte " << i;
+    }
+  }
 }
