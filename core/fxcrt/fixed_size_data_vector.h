@@ -23,8 +23,7 @@ namespace fxcrt {
 // It can either initialize its data with zeros, or leave its data
 // uninitialized.
 template <typename T>
-  requires(std::is_arithmetic<T>::value || std::is_enum<T>::value ||
-           IsFXDataPartitionException<T>::value)
+  requires(pdfium::internal::IsFXDataPartitionCompatible<T>)
 class FixedSizeDataVector {
  public:
   FixedSizeDataVector() = default;
