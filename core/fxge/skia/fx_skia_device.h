@@ -11,7 +11,6 @@
 
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/data_vector.h"
-#include "core/fxcrt/fx_memory_wrappers.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
@@ -31,11 +30,6 @@ class SkPath;
 class SkSurface;
 struct CFX_TextRenderOptions;
 struct TextCharPos;
-
-// Assumes Skia is not going to add non-data members to its fundamental types.
-FX_DATA_PARTITION_EXCEPTION(SkColor4f);
-FX_DATA_PARTITION_EXCEPTION(SkPoint);
-FX_DATA_PARTITION_EXCEPTION(SkRSXform);
 
 class CFX_SkiaDeviceDriver final : public RenderDeviceDriverIface {
  public:

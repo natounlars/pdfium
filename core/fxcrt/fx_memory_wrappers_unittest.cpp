@@ -19,9 +19,79 @@ struct OnlyNumbers {
   int y;
 };
 
+struct NestedDataStruct {
+  OnlyNumbers numbers;
+  float z;
+};
+
+struct ArrayDataStruct {
+  int values[4];
+  double d;
+};
+
+struct StructWithPointer {
+  int x;
+  int* ptr;
+};
+
+struct StructWithPointerFirst {
+  void* ptr;
+  int y;
+};
+
+struct StructWithNestedPointer {
+  StructWithPointer inner;
+  int z;
+};
+
+struct StructWithArrayOfPointers {
+  int* ptrs[2];
+};
+
+struct StructWithString {
+  int x;
+  std::string str;
+};
+
+class NonAggregateClassWithoutException {
+ public:
+  NonAggregateClassWithoutException() = default;
+  int x() const { return x_; }
+
+ private:
+  int x_ = 0;
+};
+
+class NonAggregateClassWithException {
+ public:
+  NonAggregateClassWithException(int x, int y) : x_(x), y_(y) {}
+  int x() const { return x_; }
+  int y() const { return y_; }
+
+ private:
+  int x_;
+  int y_;
+};
+
 }  // namespace
 
-FX_DATA_PARTITION_EXCEPTION(OnlyNumbers);
+FX_DATA_PARTITION_EXCEPTION(NonAggregateClassWithException);
+
+static_assert(IsFXDataPartitionCompatible<int>);
+static_assert(IsFXDataPartitionCompatible<float>);
+static_assert(IsFXDataPartitionCompatible<OnlyNumbers>);
+static_assert(IsFXDataPartitionCompatible<NestedDataStruct>);
+static_assert(IsFXDataPartitionCompatible<ArrayDataStruct>);
+static_assert(IsFXDataPartitionCompatible<NonAggregateClassWithException>);
+
+static_assert(!IsFXDataPartitionCompatible<int*>);
+static_assert(!IsFXDataPartitionCompatible<void*>);
+static_assert(!IsFXDataPartitionCompatible<StructWithPointer>);
+static_assert(!IsFXDataPartitionCompatible<StructWithPointerFirst>);
+static_assert(!IsFXDataPartitionCompatible<StructWithNestedPointer>);
+static_assert(!IsFXDataPartitionCompatible<StructWithArrayOfPointers>);
+static_assert(!IsFXDataPartitionCompatible<StructWithString>);
+static_assert(!IsFXDataPartitionCompatible<NonAggregateClassWithoutException>);
 
 TEST(fxcrt, FxFreeDeleter) {
   std::unique_ptr<int, FxFreeDeleter> empty(nullptr);
@@ -58,9 +128,18 @@ TEST(fxcrt, FxStringAllocator) {
   str << 42.0f;
 }
 
-TEST(fxcrt, FxAllocAllocatorStructException) {
+TEST(fxcrt, FxAllocAllocatorDataStruct) {
   std::vector<OnlyNumbers, FxAllocAllocator<OnlyNumbers>> vec;
   vec.push_back({42, 73});
   EXPECT_EQ(vec.back().x, 42);
   EXPECT_EQ(vec.back().y, 73);
+}
+
+TEST(fxcrt, FxAllocAllocatorStructException) {
+  std::vector<NonAggregateClassWithException,
+              FxAllocAllocator<NonAggregateClassWithException>>
+      vec;
+  vec.emplace_back(42, 73);
+  EXPECT_EQ(vec.back().x(), 42);
+  EXPECT_EQ(vec.back().y(), 73);
 }
