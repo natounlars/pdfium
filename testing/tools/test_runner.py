@@ -629,10 +629,12 @@ class _TestCaseRunner:
     if not test_result.IsPass():
       # On failure, report captured output to the test log.
       if stderr == subprocess.STDOUT:
-        test_result.log = run_result.stdout
+        log = run_result.stdout
       else:
-        test_result.log = run_result.stderr
-      test_result.log = test_result.log.decode(errors='backslashreplace')
+        log = run_result.stderr
+      # There is nothing captured on timeout, because `subprocess.run()` only
+      # kills and reaps the process before re-raising.
+      test_result.log = (log or b'').decode(errors='backslashreplace')
     return test_result
 
   def GenerateAndTest(self, test_function):
