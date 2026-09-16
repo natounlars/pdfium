@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf46676b_e97fbb98",
+        "filename": "core/fxcodec/fax/faxmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T19:58:53Z",
+      "side": 1,
+      "message": "Benchmarking shows this makes performance better! (With both wall time and with Linux perf.)\n\n`testing/tools/safetynet_measure.py --build-dir out/nov8 --profiler perfstat --pages 20-22 Mellor_ACTITC_11.pdf`\n\nbase: 10,222,722,677\nsubspan change: 10,147,547,506\nswitch to CHECK_GE(): 9,989,997,369\n\nAI looked at the generated assembly and says knowing `start_pos` is always unsigned lets LLVM generate fewer instructions. e.g. \"`start_pos % 8` drops from 7 instructions to 1 instruction.\"",
+      "parentUuid": "4cd46179_009b962f",
+      "revId": "ccf033e0edf123bcd4d5cb18092912c9fa55429d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f8008cf6_6effc878",
