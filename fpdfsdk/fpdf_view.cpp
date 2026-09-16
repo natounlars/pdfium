@@ -233,9 +233,8 @@ FPDF_InitLibraryWithConfig(const FPDF_LIBRARY_CONFIG* config) {
 #endif
   }
 #if defined(PDF_ENABLE_BROTLI)
-  if (config && config->version >= 6) {
-    BrotliDecoder::SetBrotliEnabled(config->m_BrotliEnabled);
-  }
+  BrotliDecoder::SetBrotliEnabled(config && config->version >= 6 &&
+                                  config->m_BrotliEnabled);
 #endif
 
   std::optional<pdfium::span<const char* const>> user_font_paths_opt;
@@ -288,11 +287,6 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
   CFX_GEModule::Destroy();
   CFX_Timer::DestroyGlobals();
 
-  // To prevent state from previous libraries from impacting future library
-  // initialization.
-#ifdef PDF_ENABLE_BROTLI
-  BrotliDecoder::SetBrotliEnabled(false);
-#endif
   g_bLibraryInitialized = false;
 }
 
