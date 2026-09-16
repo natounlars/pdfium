@@ -288,6 +288,11 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
   CFX_GEModule::Destroy();
   CFX_Timer::DestroyGlobals();
 
+  // To prevent state from previous libraries from impacting future library
+  // initialization.
+#ifdef PDF_ENABLE_BROTLI
+  BrotliDecoder::SetBrotliEnabled(false);
+#endif
   g_bLibraryInitialized = false;
 }
 
