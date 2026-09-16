@@ -34,6 +34,24 @@
       "parentUuid": "c493aad3_87d89c00",
       "revId": "12100893afedb98a4f54cdd88942091d4bf066ca",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b822faaf_dd025a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T05:05:45Z",
+      "side": 1,
+      "message": "Before this CL:\n\nAMD 3.636 / 1.124\nIntel 5.874 / 1.722\n\nAfter this CL:\n\nAMD 3.472 / 1.045\nIntel: 5.721 / 1.53\n\nI apparently did some benchmarking in my old CL, but failed to include any numbers.",
+      "parentUuid": "0e2dcadc_8b2c9f62",
+      "revId": "12100893afedb98a4f54cdd88942091d4bf066ca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
