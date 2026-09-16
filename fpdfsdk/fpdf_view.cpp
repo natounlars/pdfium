@@ -291,7 +291,7 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
   // To prevent state from previous libraries from impacting future library
   // initialization.
 #ifdef PDF_ENABLE_BROTLI
-  BrotliDecoder::SetBrotliEnabled(false);
+  BrotliDecoder::SetBrotliEnabled(true);
 #endif
   g_bLibraryInitialized = false;
 }
