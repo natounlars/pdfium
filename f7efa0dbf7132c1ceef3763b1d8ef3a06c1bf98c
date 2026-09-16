@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086b63a5_7f6a06d2",
+        "filename": "fpdfsdk/fpdf_editpage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-16T17:02:09Z",
+      "side": 1,
+      "message": "nit: use_stroke_color might be more expressive, my first thought at reading this meant \"apply strokes\"",
+      "range": {
+        "startLine": 203,
+        "startChar": 45,
+        "endLine": 203,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1034a46_200efc27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "                                        bool use_stroke_color) {\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "      use_stroke_color ? color_state.GetStrokeColorRef()\n                       : color_state.GetFillColorRef();\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "  const float float_alpha \u003d use_stroke_color\n                                ? general_state.GetStrokeAlpha()\n                                : general_state.GetFillAlpha();\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "                               bool use_stroke_color) {\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  const CPDF_Color* color \u003d use_stroke_color\n                                ? color_state.GetStrokeColor()\n                                : color_state.GetFillColor();\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "  return RenderTilingPatternToBitmap(pattern.Get(), doc, object,\n                                     use_stroke_color);\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 1297,
+                "startChar": 0,
+                "endLine": 1298,
+                "endChar": 0
+              },
+              "replacement": "  return GetRenderedPattern(document, page_object, /*use_stroke_color\u003d*/true);\n"
+            },
+            {
+              "path": "fpdfsdk/fpdf_editpage.cpp",
+              "range": {
+                "startLine": 1303,
+                "startChar": 0,
+                "endLine": 1304,
+                "endChar": 0
+              },
+              "replacement": "  return GetRenderedPattern(document, page_object, /*use_stroke_color\u003d*/false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f7efa0dbf7132c1ceef3763b1d8ef3a06c1bf98c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
