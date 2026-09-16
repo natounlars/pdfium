@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79472c4_f8cbc008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-16T15:23:17Z",
+      "side": 1,
+      "message": "Can this play nice with third_party/pdfium/core/fxcrt/stream_write_utils.h ?",
+      "revId": "4eae5b8778d2d2353ea576439e7cc5653caf4d42",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
