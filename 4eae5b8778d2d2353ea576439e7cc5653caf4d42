@@ -16,6 +16,24 @@
       "message": "Can this play nice with third_party/pdfium/core/fxcrt/stream_write_utils.h ?",
       "revId": "4eae5b8778d2d2353ea576439e7cc5653caf4d42",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e5d114_18747cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:50:59Z",
+      "side": 1,
+      "message": "stream_write_utils.h is focused on writing out floats without using scientific notation. e.g. For a rect, it would write out \".1 .2 .3 .4\". Whereas this code is test-only and focused on producing output that helps readers see why 2 integer rects are not the same.\n\nGiven their separate roles, don\u0027t I see when they get to play together.",
+      "parentUuid": "f79472c4_f8cbc008",
+      "revId": "4eae5b8778d2d2353ea576439e7cc5653caf4d42",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
