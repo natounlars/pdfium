@@ -16,6 +16,24 @@
       "message": "It\u0027s faster on my machine (apple silicon), but maybe it\u0027s slower on intel? The rhs patch is your https://pdfium-review.googlesource.com/c/pdfium/+/32513 , but it doesn\u0027t have any performance numbers.\n\nThe lhs could maybe optimize to 64-bit loads. But maybe most runs are short and the countl_zero() helps?",
       "revId": "12100893afedb98a4f54cdd88942091d4bf066ca",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2dcadc_8b2c9f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T02:53:48Z",
+      "side": 1,
+      "message": "Let me try on Intel and AMD. Will get back to you.",
+      "parentUuid": "c493aad3_87d89c00",
+      "revId": "12100893afedb98a4f54cdd88942091d4bf066ca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
