@@ -40,6 +40,10 @@ CPDF_StructElement::~CPDF_StructElement() {
   }
 }
 
+ByteString CPDF_StructElement::GetRawTypeValue() const {
+  return dict_->GetByteStringFor("S");
+}
+
 ByteString CPDF_StructElement::GetObjType() const {
   return dict_->GetByteStringFor("Type");
 }
