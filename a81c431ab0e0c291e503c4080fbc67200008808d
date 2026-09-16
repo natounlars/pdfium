@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2bd27b_10975e31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T23:08:31Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromium/src/+/e672259af4a479f14844fe64f773babd897d19a5%5E%21/#F67 to be specific.",
+      "revId": "a81c431ab0e0c291e503c4080fbc67200008808d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
