@@ -16,6 +16,24 @@
       "message": "Can you announce the intentions for this CL to the pdfium mailing list and wait, say, a couple of weeks? Let\u0027s see if the community has any concerns.",
       "revId": "27667453570e46216e47a6d86e8e007e603618f6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3527216f_ff95194f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-16T01:49:28Z",
+      "side": 1,
+      "message": "Sure, will do. Additionally, I will create a follow-up after this that also defaults the runtime toggle to true so that brotli is enabled by default out of the box, with embedders able to disable it by not compiling it in via the override or compile it in but not use it (yet) using the library initialisation parameters.",
+      "parentUuid": "0432f082_44e51626",
+      "revId": "27667453570e46216e47a6d86e8e007e603618f6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
