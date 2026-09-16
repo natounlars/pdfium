@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fafccaa_c122b5f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Yep, sorry about that, I test a lot with `pdfium-binaries` since it builds my WebAssembly builds. It disables a specific flag that caused the build errors. Will make sure to test the CLs against a standard upstream checkout as well in the future.",
+      "parentUuid": "ec5c02d3_10cf747a",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f16b306_3304e540",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-16T18:02:47Z",
       "side": 1,
       "message": "It\u0027s easier to just check for the 2 transfer methods that can be used instead of the 4 that cannot. After that, it will be easier for readers to see the transfer method can onl have 1 of 2 values in the rest of the function.",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375f0b02_26ea4289",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f16b306_3304e540",
       "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaa0ab7_e7909117",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f162f582_e1797507",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b819338_dc3a27ae",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-09-16T18:02:47Z",
       "side": 1,
       "message": "Put closer to where used.",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae608c2_7a0f243b",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b819338_dc3a27ae",
       "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -86,6 +158,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab807b05_fdd604ff",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c1d9bd_8c4a60bf",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce0f06c2_4825b768",
@@ -99,6 +189,30 @@
       "writtenOn": "2026-09-16T18:02:47Z",
       "side": 1,
       "message": "`0XFF` works fine?",
+      "range": {
+        "startLine": 420,
+        "startChar": 36,
+        "endLine": 420,
+        "endChar": 49
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97af6e85_566742ef",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0f06c2_4825b768",
       "range": {
         "startLine": 420,
         "startChar": 36,
@@ -132,6 +246,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d4ba7f_91a59dad",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e494bbd5_7f05bfee",
+      "range": {
+        "startLine": 474,
+        "startChar": 17,
+        "endLine": 474,
+        "endChar": 39
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2740d980_b42e1dd2",
@@ -155,6 +293,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5b7272_5204191a",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2740d980_b42e1dd2",
+      "range": {
+        "startLine": 534,
+        "startChar": 25,
+        "endLine": 534,
+        "endChar": 29
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e734b571_135c7c01",
@@ -168,6 +330,30 @@
       "writtenOn": "2026-09-16T18:02:47Z",
       "side": 1,
       "message": "\"If the ...\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9794c8_2d884125",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e734b571_135c7c01",
       "range": {
         "startLine": 44,
         "startChar": 30,
@@ -229,6 +415,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b6b5e73_c902607f",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6492bc82_99c29853",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f48675_223f0283",
@@ -242,6 +452,30 @@
       "writtenOn": "2026-09-16T18:02:47Z",
       "side": 1,
       "message": "\"group_count\" so readers don\u0027t mistaken this for a byte count.",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 248,
+        "endChar": 32
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d79289e_24e4edf7",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f48675_223f0283",
       "range": {
         "startLine": 248,
         "startChar": 27,
@@ -275,6 +509,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e695e7_a28c222e",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3247aa5d_b0d48588",
+      "range": {
+        "startLine": 259,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 49
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdff89a7_365022fd",
@@ -288,6 +546,24 @@
       "writtenOn": "2026-09-16T18:02:47Z",
       "side": 1,
       "message": "It would be nicer to use spans more and only switch to pointers where Highway requires it. Similarly, it would be nicer to retain the span type instead of treating everything as bytes and hoping it gets interpreted correctly.",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548a931b_0fad3a14",
+        "filename": "core/fxge/dib/cstretchengine_hwy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-09-16T19:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdff89a7_365022fd",
       "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
