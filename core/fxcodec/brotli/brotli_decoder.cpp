@@ -18,7 +18,7 @@
 namespace {
 
 constexpr size_t kMaxDecodeBytes = 1024 * 1024 * 1024;
-bool g_brotli_enabled = false;
+bool g_brotli_enabled = true;
 
 struct BrotliDecoderStateDeleter {
   void operator()(struct BrotliDecoderStateStruct* ptr) const {
