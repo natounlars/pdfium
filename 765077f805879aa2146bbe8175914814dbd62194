@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434c1661_f9eb6228",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-16T23:57:48Z",
+      "side": 1,
+      "message": "// An AnyType struct can implicitly convert to any leaf type T (including\n    // primitives, pointers, and non-aggregate classes), EXCEPT non-empty\n    // aggregates. Refusing to convert to non-empty aggregates forces C++\n    // aggregate initialization to use brace elision, recursively flattening\n    // nested structs into their individual leaf members.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3790d090_2fead3d9",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-16T23:57:48Z",
+      "side": 1,
+      "message": "// A DataOnlyType struct can implicitly convert ONLY to safe, partition-\n    // compatible leaf types (arithmetic types, enums, empty structs, or explicit\n    // exceptions). Like AnyType, it refuses to convert to non-empty aggregates\n    // so that nested structs are recursively flattened via brace elision.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b064eb_e5c8f5e1",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-16T23:57:48Z",
+      "side": 1,
+      "message": "This is a bit of a mind-bender.  Instead we can split this in two with a bit of repetition:\n```\n   // Tests whether T can be aggregate-initialized with sizeof...(Is) instances\n    // of AnyType. Because AnyType refuses conversion to non-empty aggregates,\n    // brace elision maps these arguments to T\u0027s flattened leaf members.\n    template \u003ctypename T, size_t... Is\u003e\n    constexpr bool CanAggregateInitWithNAny(std::index_sequence\u003cIs...\u003e) {\n      return requires { T{(static_cast\u003cvoid\u003e(Is), AnyType{})...}; };\n    }\n  \n    // Tests whether T can be aggregate-initialized with sizeof...(Is) instances\n    // of DataOnlyType.\n    template \u003ctypename T, size_t... Is\u003e\n    constexpr bool CanAggregateInitWithNData(std::index_sequence\u003cIs...\u003e) {\n      return requires { T{(static_cast\u003cvoid\u003e(Is), DataOnlyType{})...}; };\n    }\n```\nIt is longer but explictity mentioning the above types vs deducing what Arg might mean was baffling to me.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15a62240_ee1f4306",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "// Tests whether T can be aggregate-initialized with sizeof...(Is) instances\n// of AnyType. Because AnyType refuses conversion to non-empty aggregates,\n// brace elision maps these arguments to T\u0027s flattened leaf members.\ntemplate \u003ctypename T, size_t... Is\u003e\nconstexpr bool CanAggregateInitWithNAny(std::index_sequence\u003cIs...\u003e) {\n  return requires { T{(static_cast\u003cvoid\u003e(Is), AnyType{})...}; };\n}\n\n// Tests whether T can be aggregate-initialized with sizeof...(Is) instances\n// of DataOnlyType.\ntemplate \u003ctypename T, size_t... Is\u003e\nconstexpr bool CanAggregateInitWithNData(std::index_sequence\u003cIs...\u003e) {\n  return requires { T{(static_cast\u003cvoid\u003e(Is), DataOnlyType{})...}; };\n"
+            },
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  return !CanAggregateInitWithNAny\u003cT\u003e(Indices{}) ||\n         CanAggregateInitWithNData\u003cT\u003e(Indices{});\n"
+            },
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  return !CanAggregateInitWithNAny\u003cT\u003e(\n"
+            },
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "         (std::is_empty_v\u003cT\u003e || CanAggregateInitWithNData\u003cT\u003e(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee58a375_300c7965",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-16T23:57:48Z",
+      "side": 1,
+      "message": "Then this becomes explicit about the two above\n```\n   // If T can be aggregate-initialized with K flattened AnyType arguments, it\n    // must also be initializable with K flattened DataOnlyType arguments. If any\n    // leaf member (at any nesting depth) is a pointer or non-aggregate class,\n    // AnyType will succeed at K \u003d total_leaf_members while DataOnlyType fails.\n    template \u003ctypename T, size_t K\u003e\n    constexpr bool IsAggregateInitDataOnlyForCount() {\n      using Indices \u003d std::make_index_sequence\u003cK\u003e;\n      return !CanAggregateInitWithNAny\u003cT\u003e(Indices{}) ||\n             CanAggregateInitWithNData\u003cT\u003e(Indices{});\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af8261a6_6299668f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "template \u003ctypename T, size_t... Is\u003e\nconstexpr bool CanAggregateInitWithNAny(std::index_sequence\u003cIs...\u003e) {\n  return requires { T{(static_cast\u003cvoid\u003e(Is), AnyType{})...}; };\n}\n\ntemplate \u003ctypename T, size_t... Is\u003e\nconstexpr bool CanAggregateInitWithNData(std::index_sequence\u003cIs...\u003e) {\n  return requires { T{(static_cast\u003cvoid\u003e(Is), DataOnlyType{})...}; };\n"
+            },
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// If T can be aggregate-initialized with K flattened AnyType arguments, it\n// must also be initializable with K flattened DataOnlyType arguments. If any\n// leaf member (at any nesting depth) is a pointer or non-aggregate class,\n// AnyType will succeed at K \u003d total_leaf_members while DataOnlyType fails.\n"
+            },
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  return !CanAggregateInitWithNAny\u003cT\u003e(Indices{}) ||\n         CanAggregateInitWithNData\u003cT\u003e(Indices{});\n"
+            },
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  return !CanAggregateInitWithNAny\u003cT\u003e(\n"
+            },
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "         (std::is_empty_v\u003cT\u003e ||\n          CanAggregateInitWithNData\u003cT\u003e(std::make_index_sequence\u003c1\u003e{})) \u0026\u0026\n"
+            }
+          ]
+        }
+      ],
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d0ea69_4c9bbc3c",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-16T23:57:48Z",
+      "side": 1,
+      "message": "And this becomes\n```\n   // Verifies that T\u0027s flattened leaf members are all data-only. Since C++ lacks\n    // member introspection prior to C++26, we must test a fixed range of argument\n    // counts up to a chosen limit (sizeof...(Ks), e.g. 16):\n    // 1. T has at most sizeof...(Ks) flattened leaf members (initializing with\n    //    sizeof...(Ks) + 1 AnyType arguments must fail, safely rejecting structs\n    //    with \u003e16 leaf fields rather than leaving trailing fields unchecked).\n    // 2. If non-empty, T can be initialized with at least 1 DataOnlyType argument\n    //    (preventing vacuous truth if AnyType fails for all counts).\n    // 3. Every argument count from 1 to sizeof...(Ks) satisfies\n    //    IsAggregateInitDataOnlyForCount.\n    template \u003ctypename T, size_t... Ks\u003e\n    constexpr bool IsAggregateInitDataOnlyForAllCounts(\n        std::index_sequence\u003cKs...\u003e) {\n      return !CanAggregateInitWithNAny\u003cT\u003e(\n                 std::make_index_sequence\u003csizeof...(Ks) + 1\u003e{}) \u0026\u0026\n             (std::is_empty_v\u003cT\u003e ||\n              CanAggregateInitWithNData\u003cT\u003e(std::make_index_sequence\u003c1\u003e{})) \u0026\u0026\n             (... \u0026\u0026 IsAggregateInitDataOnlyForCount\u003cT, Ks + 1\u003e());\n    }\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
