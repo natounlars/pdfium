@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7524cbea_40c7bf32",
+        "filename": "core/fxcodec/fax/faxmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T20:23:07Z",
+      "side": 1,
+      "message": "Needs a G-stamp.",
+      "parentUuid": "3c473a3b_512a4845",
+      "revId": "ccf033e0edf123bcd4d5cb18092912c9fa55429d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8008cf6_6effc878",
         "filename": "core/fxcodec/fax/faxmodule.cpp",
         "patchSetId": 1
