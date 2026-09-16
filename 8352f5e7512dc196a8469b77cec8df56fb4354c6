@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9a3944_6a9e4af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-16T06:07:03Z",
+      "side": 1,
+      "message": "Hey guys, now removing the brotli specific builders after brotli is enabled by default. Thanks!",
+      "revId": "8352f5e7512dc196a8469b77cec8df56fb4354c6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
