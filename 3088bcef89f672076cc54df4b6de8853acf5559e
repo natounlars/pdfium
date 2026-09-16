@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa525df0_43eaabeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-16T02:11:49Z",
+      "side": 1,
+      "message": "Hey guys another CL in this chain to enable brotli by default. Plan is to land this in a few weeks after getting some embedder feedback first. Thanks!",
+      "revId": "3088bcef89f672076cc54df4b6de8853acf5559e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
