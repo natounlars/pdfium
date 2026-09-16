@@ -573,6 +573,75 @@ TEST_F(FPDFStructTreeEmbedderTest, GetParent) {
   }
 }
 
+TEST_F(FPDFStructTreeEmbedderTest, GetRawTypeValue) {
+  ASSERT_TRUE(OpenDocument("raw_type_text.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  {
+    ScopedFPDFStructTree struct_tree(FPDF_StructTree_GetForPage(page.get()));
+    ASSERT_TRUE(struct_tree);
+    ASSERT_EQ(4, FPDF_StructTree_CountChildren(struct_tree.get()));
+
+    unsigned short buffer[32] = {};
+    ASSERT_EQ(0U, FPDF_StructElement_GetRawTypeValue(nullptr, buffer,
+                                                     sizeof(buffer)));
+    ASSERT_EQ(0U, FPDF_StructElement_GetRawTypeValue(nullptr, nullptr, 0));
+
+    // The raw type (/S) value is valid.
+    FPDF_STRUCTELEMENT element1 =
+        FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 0);
+    ASSERT_TRUE(element1);
+
+    ASSERT_EQ(18U, FPDF_StructElement_GetRawTypeValue(element1, nullptr, 0));
+
+    // Deliberately pass in a buffer size too small to make sure |buffer|
+    // remains untouched.
+    std::ranges::fill(buffer, 0xabcdu);
+    ASSERT_EQ(18U, FPDF_StructElement_GetRawTypeValue(element1, buffer, 1));
+    for (const auto b : buffer) {
+      EXPECT_EQ(0xabcdu, b);
+    }
+
+    ASSERT_EQ(18U, FPDF_StructElement_GetRawTypeValue(element1, buffer,
+                                                      sizeof(buffer)));
+    EXPECT_EQ(L"Workbook", GetPlatformWString(buffer));
+
+    // The type value is a number.
+    FPDF_STRUCTELEMENT element2 =
+        FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 1);
+    ASSERT_TRUE(element2);
+
+    // For this 2 digit number, the number is converted into text and 3
+    // characters are returned.
+    ASSERT_EQ(6U, FPDF_StructElement_GetRawTypeValue(element2, buffer,
+                                                     sizeof(buffer)));
+
+    // There is no type value.
+    FPDF_STRUCTELEMENT element3 =
+        FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 2);
+    ASSERT_TRUE(element3);
+
+    std::ranges::fill(buffer, 0xbdfcu);
+    ASSERT_EQ(0U, FPDF_StructElement_GetRawTypeValue(element3, nullptr, 0));
+    ASSERT_EQ(0U, FPDF_StructElement_GetRawTypeValue(element3, buffer,
+                                                     sizeof(buffer)));
+    for (const auto b : buffer) {
+      EXPECT_EQ(0xbdfcu, b);
+    }
+
+    // The type value is the same as one of the types returned by GetType().
+    FPDF_STRUCTELEMENT element4 =
+        FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 3);
+    ASSERT_TRUE(element4);
+
+    ASSERT_EQ(10U, FPDF_StructElement_GetRawTypeValue(element4, nullptr, 0));
+    ASSERT_EQ(10U, FPDF_StructElement_GetRawTypeValue(element4, buffer,
+                                                      sizeof(buffer)));
+    EXPECT_EQ(L"Part", GetPlatformWString(buffer));
+  }
+}
+
 TEST_F(FPDFStructTreeEmbedderTest, GetTitle) {
   ASSERT_TRUE(OpenDocument("tagged_alt_text.pdf"));
   ScopedPage page = LoadScopedPage(0);
