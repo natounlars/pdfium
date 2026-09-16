@@ -117,7 +117,7 @@ TEST_F(BrotliDisabledEmbedderTest, BrotliDecodeDisabled) {
   ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
   ASSERT_TRUE(bitmap);
 
-  CompareBitmap(bitmap.get(), "blank_200x200");
+  CompareBitmap(bitmap.get(), pdfium::kHelloWorldPng);
 }
 
 TEST_F(BrotliV5EmbedderTest, WrongBrotliVersion) {
