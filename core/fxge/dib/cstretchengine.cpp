@@ -24,6 +24,7 @@
 #include "core/fxge/calculate_pitch.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
+#include "core/fxge/dib/cstretchengine_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "core/fxge/dib/scanlinecomposer_iface.h"
 
@@ -332,9 +333,161 @@ bool CStretchEngine::StartStretchHorz() {
       return false;
     }
   }
+  PlanHorzGroups();
   cur_row_ = src_clip_.top;
   state_ = State::kHorizontal;
   return true;
+}
+
+void CStretchEngine::PlanHorzGroups() {
+  horz_groups_.clear();
+  // Only these transform methods have a group kernel in
+  // ContinueStretchHorz(); the others keep their per-column loops and need
+  // no plan. k1BppTo8Bpp counts because ContinueStretchHorz() expands its
+  // rows to one byte per pixel and then runs the k8BppTo8Bpp arm on them.
+  const bool is_1bpp_to_8bpp = trans_method_ == TransformMethod::k1BppTo8Bpp;
+  if (!is_1bpp_to_8bpp && trans_method_ != TransformMethod::k8BppTo8Bpp &&
+      trans_method_ != TransformMethod::kManyBpptoManyBpp &&
+      trans_method_ != TransformMethod::kManyBpptoManyBppWithAlpha) {
+    return;
+  }
+
+  // `bpp` is the source pixel stride the gather reads: one byte for
+  // k8BppTo8Bpp and for the expanded 1bpp row, or the full pixel for
+  // kManyBpptoManyBpp / WithAlpha (3 or 4, per trans_method_'s own
+  // precondition on src_bpp_; WithAlpha is always 4). `gathered` is the
+  // number of leading bytes of each source pixel a group actually loads --
+  // fewer than `bpp` when the 4th byte of a 4-byte pixel is padding the
+  // kernel never reads, matching the per-column path. WithAlpha reads all 4
+  // bytes: its kernel needs the alpha byte the non-alpha kernel treats as
+  // padding.
+  const uint32_t bpp =
+      is_1bpp_to_8bpp || trans_method_ == TransformMethod::k8BppTo8Bpp
+          ? 1u
+          : static_cast<uint32_t>(src_bpp_ / 8);
+  const uint32_t gathered =
+      trans_method_ == TransformMethod::kManyBpptoManyBppWithAlpha ? bpp
+      : bpp == 1                                                   ? 1u
+                                                                   : 3u;
+  // The row the kernel will read: for a 1bpp source that is the expanded
+  // row, whole source bytes of 8 pixels each, so it may extend up to 7
+  // bytes past src_width_ (see Expand1BppRow()).
+  const size_t src_row_bytes =
+      is_1bpp_to_8bpp
+          ? (static_cast<size_t>(src_width_) + 7) / 8 * 8
+          : static_cast<size_t>(src_width_) * static_cast<size_t>(bpp);
+
+  // A span shorter than this stays on the per-column path entirely: even one
+  // group's setup -- four weight-table lookups plus the index/weight plan --
+  // costs more than the per-column dispatch it would replace.
+  static constexpr uint32_t kMinSpanLength = 4;
+
+  // Builds the group covering the 4 destination columns starting at `col`,
+  // all already known to share `taps`. Returns false (and leaves
+  // `horz_groups_` unchanged) if the four columns' combined source window
+  // does not fit a 16- or 32-byte gather. Byte-addressed source: `weight->
+  // GetSrcStart()` is a source pixel/byte position.
+  auto try_build_group = [&](int col, uint32_t taps) -> bool {
+    size_t min_start = weight_table_.GetPixelWeight(col)->GetSrcStart();
+    size_t max_start = min_start;
+    for (int i = 1; i < 4; ++i) {
+      const size_t start = weight_table_.GetPixelWeight(col + i)->GetSrcStart();
+      min_start = std::min(min_start, start);
+      max_start = std::max(max_start, start);
+    }
+    const size_t span_bytes = (max_start - min_start + taps) * bpp;
+    if (span_bytes > 32 || src_row_bytes < 16) {
+      return false;
+    }
+    const bool wide = span_bytes > 16;
+    const size_t load_bytes = wide ? 32 : 16;
+    if (load_bytes > src_row_bytes) {
+      return false;
+    }
+    // Keep the load inside the source row, sliding its base left if needed
+    // (mirrors the per-column path's own subspan, which is always in
+    // bounds).
+    size_t src_byte_base = min_start * bpp;
+    if (src_byte_base + load_bytes > src_row_bytes) {
+      src_byte_base = src_row_bytes - load_bytes;
+    }
+
+    StretchHorzGroup group{};
+    group.dest_col = static_cast<uint32_t>(col - dest_clip_.left);
+    group.taps = taps;
+    group.src_byte_base = static_cast<uint32_t>(src_byte_base);
+    group.wide = wide;
+    std::ranges::fill(group.idx[0], uint8_t{0xFF});
+    std::ranges::fill(group.idx[1], uint8_t{0xFF});
+    for (int k = 0; k < 4; ++k) {
+      const PixelWeight* weight = weight_table_.GetPixelWeight(col + k);
+      pdfium::span<const uint32_t> weights = weight->GetWeights();
+      group.weights[0][k] = weights[0];
+      group.weights[1][k] = taps == 2 ? weights[1] : 0u;
+      for (uint32_t t = 0; t < taps; ++t) {
+        const uint32_t src_byte = static_cast<uint32_t>(
+            (weight->GetSrcStart() + t) * bpp - src_byte_base);
+        for (uint32_t c = 0; c < gathered; ++c) {
+          group.idx[t][k * 4 + c] = static_cast<uint8_t>(src_byte + c);
+        }
+      }
+    }
+    horz_groups_.push_back(group);
+    return true;
+  };
+
+  // Flushes one maximal span of same-tap-count columns: chops it into
+  // groups of 4 and, if at least 3 in 4 of them would fit the gather, plans
+  // all of them (a fitting minority is all cost, since the span's leftover
+  // columns -- including every non-fitting group -- fall back to the
+  // per-column path regardless). Spans with taps 0 (neither 1 nor 2), and
+  // spans shorter than kMinSpanLength, are always left unplanned.
+  auto flush_span = [&](int start, int end, uint32_t taps) {
+    if (taps == 0) {
+      return;
+    }
+    const uint32_t length = static_cast<uint32_t>(end - start);
+    if (length < kMinSpanLength) {
+      return;
+    }
+    const uint32_t candidate_groups = length / 4;
+    uint32_t fitting = 0;
+    for (uint32_t g = 0; g < candidate_groups; ++g) {
+      const size_t before = horz_groups_.size();
+      if (try_build_group(start + static_cast<int>(g * 4), taps)) {
+        ++fitting;
+      }
+      horz_groups_.resize(before);
+    }
+    if (fitting * 4 < candidate_groups * 3) {
+      return;
+    }
+    for (uint32_t g = 0; g < candidate_groups; ++g) {
+      try_build_group(start + static_cast<int>(g * 4), taps);
+    }
+  };
+
+  auto tap_count_at = [&](int col) -> uint32_t {
+    const size_t weight_count =
+        weight_table_.GetPixelWeight(col)->GetWeights().size();
+    return weight_count == 1 || weight_count == 2
+               ? static_cast<uint32_t>(weight_count)
+               : 0u;
+  };
+
+  int span_start = dest_clip_.left;
+  if (span_start >= dest_clip_.right) {
+    return;
+  }
+  uint32_t span_taps = tap_count_at(span_start);
+  for (int col = span_start + 1; col <= dest_clip_.right; ++col) {
+    const uint32_t taps = col < dest_clip_.right ? tap_count_at(col) : 0u;
+    if (col == dest_clip_.right || taps != span_taps) {
+      flush_span(span_start, col, span_taps);
+      span_start = col;
+      span_taps = taps;
+    }
+  }
 }
 
 bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
@@ -367,7 +520,24 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
         src_row_span = Expand1BppRow(src_row_span);
         [[fallthrough]];
       case TransformMethod::k8BppTo8Bpp: {
-        for (int col = dest_clip_.left; col < dest_clip_.right; ++col) {
+        pdfium::span<const StretchHorzGroup> groups(horz_groups_);
+        for (int col = dest_clip_.left; col < dest_clip_.right;) {
+          if (!groups.empty() &&
+              groups.front().dest_col ==
+                  static_cast<uint32_t>(col - dest_clip_.left)) {
+            // The 4-column groups PlanHorzGroups() found, handled a whole
+            // run of consecutive groups per call: one gather, one
+            // multiply-accumulate per tap, covering 4 columns at once. The
+            // index plan and weights come from the weight table, copied
+            // verbatim, and the terms are summed in tap order, so the
+            // output matches the per-column path below bit for bit.
+            const size_t done = StretchHorzRunSimd<1>(
+                groups, src_row_span.data(), &dest_span[dest_span_index]);
+            groups = groups.subspan(done);
+            dest_span_index += 4 * done;
+            col += static_cast<int>(4 * done);
+            continue;
+          }
           const PixelWeight* pWeights = weight_table_.GetPixelWeight(col);
           pdfium::span<const uint32_t> weights = pWeights->GetWeights();
           // One validated view of exactly the source bytes this column taps.
@@ -392,6 +562,7 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
               break;
           }
           dest_span[dest_span_index++] = PixelFromFixed(dest_a);
+          ++col;
         }
         break;
       }
@@ -442,12 +613,28 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
         auto stretch_row_from = [this, &dest_span](auto src_pixels) {
           // The destination pixels have the same layout as the source
           // pixels: 3 bytes fully written, or 4 bytes of which the 4th is
-          // left untouched.
+          // left untouched (both here and on the generic path below).
           using DestPixel =
               std::remove_const_t<typename decltype(src_pixels)::element_type>;
           auto dest_pixels = fxcrt::reinterpret_span<DestPixel>(dest_span);
+          pdfium::span<const StretchHorzGroup> groups(horz_groups_);
           size_t dest_index = 0;
-          for (int col = dest_clip_.left; col < dest_clip_.right; ++col) {
+          for (int col = dest_clip_.left; col < dest_clip_.right;) {
+            if (!groups.empty() &&
+                groups.front().dest_col ==
+                    static_cast<uint32_t>(col - dest_clip_.left)) {
+              // See the matching kernel in the k8BppTo8Bpp case above: one
+              // gather and multiply-accumulate per tap for all 4 columns of
+              // each group in the run, reading the same weights and source
+              // pixels, in the same tap order, as the per-column path below.
+              const size_t done = StretchHorzRunSimd<sizeof(DestPixel)>(
+                  groups, reinterpret_cast<const uint8_t*>(src_pixels.data()),
+                  reinterpret_cast<uint8_t*>(&dest_pixels[dest_index]));
+              groups = groups.subspan(done);
+              dest_index += 4 * done;
+              col += static_cast<int>(4 * done);
+              continue;
+            }
             const PixelWeight* pWeights = weight_table_.GetPixelWeight(col);
             pdfium::span<const uint32_t> weights = pWeights->GetWeights();
             auto window =
@@ -484,6 +671,7 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
                 break;
             }
             DestPixel& dest = dest_pixels[dest_index++];
+            ++col;
             dest.blue = PixelFromFixed(dest_b);
             dest.green = PixelFromFixed(dest_g);
             dest.red = PixelFromFixed(dest_r);
@@ -512,8 +700,24 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
                 src_row_span);
         auto dest_pixels =
             fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(dest_span);
+        pdfium::span<const StretchHorzGroup> groups(horz_groups_);
         size_t dest_index = 0;
-        for (int col = dest_clip_.left; col < dest_clip_.right; ++col) {
+        for (int col = dest_clip_.left; col < dest_clip_.right;) {
+          if (!groups.empty() &&
+              groups.front().dest_col ==
+                  static_cast<uint32_t>(col - dest_clip_.left)) {
+            // See the matching kernels above: one gather and
+            // multiply-accumulate per tap for all 4 columns of each group in
+            // the run, including the per-lane weight*alpha/255 divide the
+            // per-column path below performs, in the same tap order.
+            const size_t done = StretchHorzRunAlphaSimd(
+                groups, reinterpret_cast<const uint8_t*>(src_pixels.data()),
+                reinterpret_cast<uint8_t*>(&dest_pixels[dest_index]));
+            groups = groups.subspan(done);
+            dest_index += 4 * done;
+            col += static_cast<int>(4 * done);
+            continue;
+          }
           const PixelWeight* pWeights = weight_table_.GetPixelWeight(col);
           pdfium::span<const uint32_t> weights = pWeights->GetWeights();
           auto window =
@@ -530,6 +734,7 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
             dest_a += pixel_weight;
           }
           FX_BGRA_STRUCT<uint8_t>& dest = dest_pixels[dest_index++];
+          ++col;
           dest.blue = PixelFromFixed(dest_b);
           dest.green = PixelFromFixed(dest_g);
           dest.red = PixelFromFixed(dest_r);
