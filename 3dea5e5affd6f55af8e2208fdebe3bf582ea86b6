@@ -3,6 +3,183 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec5c02d3_10cf747a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "I patched in this CL locally and it doesn\u0027t compile. Can you try developing PDFium in a similar environment as upstream, so you can catch these issues earlier?",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f16b306_3304e540",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "It\u0027s easier to just check for the 2 transfer methods that can be used instead of the 4 that cannot. After that, it will be easier for readers to see the transfer method can onl have 1 of 2 values in the rest of the function.",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f162f582_e1797507",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "At this point, using multiple ternaries together actually hurts readability.",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b819338_dc3a27ae",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "Put closer to where used.",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c1d9bd_8c4a60bf",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "This is big enough to be its own function. Why is this function so big? Oh, it\u0027s got multiple functions within.",
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0f06c2_4825b768",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "`0XFF` works fine?",
+      "range": {
+        "startLine": 420,
+        "startChar": 36,
+        "endLine": 420,
+        "endChar": 49
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e494bbd5_7f05bfee",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "Cast probably not needed. Overall, there\u0027s a lot of casting that may not be needed.",
+      "range": {
+        "startLine": 474,
+        "startChar": 17,
+        "endLine": 474,
+        "endChar": 39
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2740d980_b42e1dd2",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "`done` sounds like a yes/no return value.",
+      "range": {
+        "startLine": 534,
+        "startChar": 25,
+        "endLine": 534,
+        "endChar": 29
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e734b571_135c7c01",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "\"If the ...\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6492bc82_99c29853",
         "filename": "core/fxge/dib/cstretchengine.h",
         "patchSetId": 2
@@ -48,6 +225,69 @@
           ]
         }
       ],
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f48675_223f0283",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "\"group_count\" so readers don\u0027t mistaken this for a byte count.",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 248,
+        "endChar": 32
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3247aa5d_b0d48588",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "If there is already a planning phase, how hard is it for the planning code figure this out ahead of time? Then a run for N groups will naturally process all N groups and not some smaller number.",
+      "range": {
+        "startLine": 259,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 49
+      },
+      "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdff89a7_365022fd",
+        "filename": "core/fxge/dib/cstretchengine_hwy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-16T18:02:47Z",
+      "side": 1,
+      "message": "It would be nicer to use spans more and only switch to pointers where Highway requires it. Similarly, it would be nicer to retain the span type instead of treating everything as bytes and hoping it gets interpreted correctly.",
       "revId": "3dea5e5affd6f55af8e2208fdebe3bf582ea86b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
