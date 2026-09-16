@@ -16,7 +16,6 @@
 #include "core/fpdfapi/page/cpdf_pageobjectholder.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_coordinates.h"
-#include "core/fxcrt/fx_memory_wrappers.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxcrt/widestring.h"
 #include "core/fxcrt/widetext_buffer.h"
@@ -29,8 +28,6 @@ struct TextPageCharSegment {
   int index;
   int count;
 };
-
-FX_DATA_PARTITION_EXCEPTION(TextPageCharSegment);
 
 class CPDF_TextPage {
  public:

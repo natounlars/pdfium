@@ -180,3 +180,18 @@ TEST(FixedSizeDataVector, Last) {
   EXPECT_EQ(some[0], 0u);
   EXPECT_EQ(some[1], 1u);
 }
+
+TEST(FixedSizeDataVector, WorksWithDataStruct) {
+  struct FooBar {
+    int foo;
+    int bar;
+  };
+  auto vec = FixedSizeDataVector<FooBar>::Zeroed(2);
+  ASSERT_EQ(vec.size(), 2u);
+  vec.span()[0] = {10, 20};
+  vec.span()[1] = {30, 40};
+  EXPECT_EQ(vec.span()[0].foo, 10);
+  EXPECT_EQ(vec.span()[0].bar, 20);
+  EXPECT_EQ(vec.span()[1].foo, 30);
+  EXPECT_EQ(vec.span()[1].bar, 40);
+}

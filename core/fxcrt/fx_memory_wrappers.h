@@ -16,7 +16,7 @@ struct FxFreeDeleter {
   inline void operator()(void* ptr) const { FX_Free(ptr); }
 };
 
-// Escape hatch mechanism to allow non_arithmetic types into data partition.
+// Escape hatch mechanism to allow non-data types into data partition.
 template <typename T>
 struct IsFXDataPartitionException : std::false_type {};
 
@@ -27,15 +27,70 @@ struct IsFXDataPartitionException : std::false_type {};
   template <>                          \
   struct IsFXDataPartitionException<T> : std::true_type {}
 
+namespace pdfium::internal {
+
+struct AnyType {
+  template <typename T>
+    requires(!std::is_class_v<T>)
+  operator T() const noexcept;
+
+  template <typename T>
+    requires(std::is_class_v<T> &&
+             (!std::is_aggregate_v<T> || std::is_empty_v<T> ||
+              IsFXDataPartitionException<std::remove_cv_t<T>>::value))
+  operator T&() const noexcept;
+};
+
+struct DataOnlyType {
+  template <typename T>
+    requires(std::is_arithmetic_v<T> || std::is_enum_v<T> ||
+             (std::is_aggregate_v<T> && std::is_empty_v<T>) ||
+             IsFXDataPartitionException<std::remove_cv_t<T>>::value)
+  operator T() const noexcept;
+};
+
+template <typename T, typename Arg, size_t... Is>
+constexpr bool CanAggregateInitWithN(std::index_sequence<Is...>) {
+  return requires { T{(static_cast<void>(Is), Arg{})...}; };
+}
+
+template <typename T, size_t K>
+constexpr bool IsAggregateInitDataOnlyForCount() {
+  using Indices = std::make_index_sequence<K>;
+  return !CanAggregateInitWithN<T, AnyType>(Indices{}) ||
+         CanAggregateInitWithN<T, DataOnlyType>(Indices{});
+}
+
+template <typename T, size_t... Ks>
+constexpr bool IsAggregateInitDataOnlyForAllCounts(std::index_sequence<Ks...>) {
+  return !CanAggregateInitWithN<T, AnyType>(
+             std::make_index_sequence<sizeof...(Ks) + 1>{}) &&
+         (std::is_empty_v<T> || CanAggregateInitWithN<T, DataOnlyType>(
+                                    std::make_index_sequence<1>{})) &&
+         (... && IsAggregateInitDataOnlyForCount<T, Ks + 1>());
+}
+
+template <typename T>
+concept IsFXDataPartitionCompatible =
+    std::is_arithmetic_v<T> || std::is_enum_v<T> ||
+    IsFXDataPartitionException<std::remove_cv_t<T>>::value ||
+    (std::is_aggregate_v<std::remove_cv_t<T>> && !std::is_array_v<T> &&
+     std::is_trivially_copyable_v<T> && std::is_trivially_destructible_v<T> &&
+     IsAggregateInitDataOnlyForAllCounts<std::remove_cv_t<T>>(
+         std::make_index_sequence<16>{}));
+
+}  // namespace pdfium::internal
+
+using pdfium::internal::IsFXDataPartitionCompatible;
+
 // Allocators for mapping STL containers onto Partition Alloc.
 // Otherwise, replacing e.g. the FX_AllocUninit/FX_Free pairs with STL may
 // undo some of the nice segregation that we get from PartitionAlloc.
 template <class T, void* Alloc(size_t, size_t), void Free(void*)>
 struct FxPartitionAllocAllocator {
  public:
-  static_assert(std::is_arithmetic<T>::value || std::is_enum<T>::value ||
-                    IsFXDataPartitionException<T>::value,
-                "Only numeric types allowed in this partition");
+  static_assert(IsFXDataPartitionCompatible<T>,
+                "Only data types allowed in this partition");
 
   using value_type = T;
   using pointer = T*;
@@ -87,8 +142,7 @@ struct FxPartitionAllocAllocator {
 // Used to put backing store for std::vector<> and such into the
 // general partition, ensuring they contain data only.
 template <typename T>
-  requires(std::is_arithmetic<T>::value || std::is_enum<T>::value ||
-           IsFXDataPartitionException<T>::value)
+  requires(IsFXDataPartitionCompatible<T>)
 using FxAllocAllocator = FxPartitionAllocAllocator<T,
                                                    pdfium::internal::AllocOrDie,
                                                    pdfium::internal::Dealloc>;
