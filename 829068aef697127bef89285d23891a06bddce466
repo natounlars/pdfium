@@ -16,6 +16,24 @@
       "message": "The GDI files can\u0027t be deleted, so reducing the CL to just removing redundant embedder_tests PNGs.",
       "revId": "829068aef697127bef89285d23891a06bddce466",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfc806c_f4663342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-17T20:59:58Z",
+      "side": 1,
+      "message": "As such, needs another approval.",
+      "parentUuid": "4c6baf51_dbd93b7f",
+      "revId": "829068aef697127bef89285d23891a06bddce466",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
