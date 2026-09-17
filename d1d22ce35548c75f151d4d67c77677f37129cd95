@@ -16,6 +16,41 @@
       "message": "opinions on this? i always found the `(n + 7) / 8` a bit bothersome, but they are usually shorter than `fxcrt::CeilDiv(n, 8)` (and an include too), so not 100% sure how I feel about it.",
       "revId": "d1d22ce35548c75f151d4d67c77677f37129cd95",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a2d835_8ddb724a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-17T18:50:01Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve seen a lot of those lately. I\u0027m fine with this. Sometimes it ends up being shorter, like in core/fxge/win32/cfx_psrenderer.cpp.",
+      "parentUuid": "2fccf57c_420cc57f",
+      "revId": "d1d22ce35548c75f151d4d67c77677f37129cd95",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c317e9_95dbb476",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-17T18:50:01Z",
+      "side": 1,
+      "message": "Intentional change? CL description says \"No intended behavior change.\"",
+      "revId": "d1d22ce35548c75f151d4d67c77677f37129cd95",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
