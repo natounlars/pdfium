@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "938e5b12_ea8d65f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T22:41:46Z",
+      "side": 1,
+      "message": "Needs re-stamp due to changing caller to pass isolate",
+      "revId": "a6d2689d984efa72f204cfd3ec3b6b4d7bfadcfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
