@@ -51,6 +51,29 @@
       "message": "Intentional change? CL description says \"No intended behavior change.\"",
       "revId": "d1d22ce35548c75f151d4d67c77677f37129cd95",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87ae940_3d3b36fd",
+        "filename": "core/fxcrt/fx_ceil_div.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-17T19:02:09Z",
+      "side": 1,
+      "message": "Go with CHECK_GT()? Callers generally don\u0027t call this in a loop.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "d1d22ce35548c75f151d4d67c77677f37129cd95",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
