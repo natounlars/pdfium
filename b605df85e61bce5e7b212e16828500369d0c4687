@@ -77,6 +77,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5918aea4_26a25d5f",
+        "filename": "fpdfsdk/fpdfxfa/cpdfxfa_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T20:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b70e7a_579f2935",
+      "range": {
+        "startLine": 133,
+        "startChar": 54,
+        "endLine": 135,
+        "endChar": 58
+      },
+      "revId": "b605df85e61bce5e7b212e16828500369d0c4687",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab0ce75_bc41b673",
@@ -90,6 +114,30 @@
       "writtenOn": "2026-09-17T10:32:43Z",
       "side": 1,
       "message": "What would be the problem with that? Disposing of a non-empty isolate/heap should generally be fine.",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 39
+      },
+      "revId": "b605df85e61bce5e7b212e16828500369d0c4687",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc1555f_4fe1d2b5",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T20:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab0ce75_bc41b673",
       "range": {
         "startLine": 100,
         "startChar": 18,
@@ -123,6 +171,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "058dcb50_416a5a66",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T20:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd8df229_a4ece56d",
+      "range": {
+        "startLine": 142,
+        "startChar": 26,
+        "endLine": 142,
+        "endChar": 36
+      },
+      "revId": "b605df85e61bce5e7b212e16828500369d0c4687",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e502236_de132c1a",
@@ -136,6 +208,30 @@
       "writtenOn": "2026-09-17T10:32:43Z",
       "side": 1,
       "message": "Why do we need to GC on heap creation?\nIf we\u0027re attaching to a new isolate, this should be redundant.\nIf we\u0027re attaching to a pre-existing isolate, you were already GCing on heap destruction above.",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 31
+      },
+      "revId": "b605df85e61bce5e7b212e16828500369d0c4687",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2659b918_793dc893",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T20:24:30Z",
+      "side": 1,
+      "message": "No, this not inside creation, but function FXGC_ForceGarbageCollection(FXGC_Heap* heap).",
+      "parentUuid": "0e502236_de132c1a",
       "range": {
         "startLine": 164,
         "startChar": 4,
