@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646674bd_06017946",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-17T22:27:28Z",
+      "side": 1,
+      "message": "I assume \"This\" refers to \"Caching\"?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "a84e7501e09eaeb13c5d0eb910a732b776d9013c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2265262d_f1b624f0",
+        "filename": "fxjs/xfa/cfxjse_engine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-17T22:27:28Z",
+      "side": 1,
+      "message": "Since this pointer is no longer being stored, should the parameter change to the Isolate?",
+      "range": {
+        "startLine": 146,
+        "startChar": 54,
+        "endLine": 146,
+        "endChar": 79
+      },
+      "revId": "a84e7501e09eaeb13c5d0eb910a732b776d9013c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
