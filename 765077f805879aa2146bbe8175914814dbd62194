@@ -244,6 +244,47 @@
       },
       "revId": "765077f805879aa2146bbe8175914814dbd62194",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9539db_ccfec17e",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T00:11:02Z",
+      "side": 1,
+      "message": "scaling this constant will be difficult as I think the compiler will need to perform n^2 template expansions",
+      "range": {
+        "startLine": 79,
+        "startChar": 36,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "878137d5_f35318cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcrt/fx_memory_wrappers.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "     // Count up to 16 members. Note that scaling this constant will be\n     // difficult as I think the compiler will need to perform O(N^2) or\n     // O(N^3) work to resolve everything, where N is this constant.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
