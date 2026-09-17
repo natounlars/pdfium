@@ -16,6 +16,52 @@
       "message": "Fix for a fuzzer that failed.  See previous CL in chain.",
       "revId": "07713fc06814502b051705113bf7b6a2cc9b28a1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60984a5c_e0dd598b",
+        "filename": "fpdfsdk/fpdfxfa/cpdfxfa_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-09-17T20:29:07Z",
+      "side": 1,
+      "message": "Why do you need to GC on context destruction?",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "07713fc06814502b051705113bf7b6a2cc9b28a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b91774f_1db75dc6",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-09-17T20:29:07Z",
+      "side": 1,
+      "message": "Should this be a `if`? IIUC the code currently guarantees that an attached heap also as a non-null isolate.",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 6
+      },
+      "revId": "07713fc06814502b051705113bf7b6a2cc9b28a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
