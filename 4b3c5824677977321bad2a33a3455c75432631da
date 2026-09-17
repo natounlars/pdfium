@@ -18,6 +18,29 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "226b9187_d92ab7f4",
+        "filename": "testing/resources/arabic.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-17T17:37:58Z",
+      "side": 1,
+      "message": "`/LastChar` is 10, but `/Widths` only has 10 elements.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "4b3c5824677977321bad2a33a3455c75432631da",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8165e700_f7dff882",
