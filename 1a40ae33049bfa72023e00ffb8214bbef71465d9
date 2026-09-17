@@ -16,6 +16,23 @@
       "message": "Lei, needs re-stamp",
       "revId": "1a40ae33049bfa72023e00ffb8214bbef71465d9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c960c1_b0d4bd00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-17T00:08:01Z",
+      "side": 1,
+      "message": "I tried submitting this CL, but the build infrastructure is having a bad day. Please try submitting this CL again later.",
+      "revId": "1a40ae33049bfa72023e00ffb8214bbef71465d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
