@@ -285,6 +285,41 @@
       ],
       "revId": "765077f805879aa2146bbe8175914814dbd62194",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49d5bed_3aab2063",
+        "filename": "core/fxcrt/fx_memory_wrappers_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T00:12:35Z",
+      "side": 1,
+      "message": "also test \nclass TooBigToResolve {\nchar path_[256];\n};",
+      "fixSuggestions": [
+        {
+          "fixId": "02d5ba40_16bfdb3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcrt/fx_memory_wrappers_unittest.cpp",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "class TooBigToResolve {\n  char dummy[256];\n};\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
