@@ -39,6 +39,30 @@
       },
       "revId": "a6d2689d984efa72f204cfd3ec3b6b4d7bfadcfd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6697a29_efab9efd",
+        "filename": "xfa/fxfa/parser/cxfa_document.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T22:46:00Z",
+      "side": 1,
+      "message": "leaving for now.",
+      "parentUuid": "bd502cbf_8f8b21ab",
+      "range": {
+        "startLine": 1536,
+        "startChar": 48,
+        "endLine": 1536,
+        "endChar": 73
+      },
+      "revId": "a6d2689d984efa72f204cfd3ec3b6b4d7bfadcfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
