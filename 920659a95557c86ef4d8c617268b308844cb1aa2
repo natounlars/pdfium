@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6f9b9d_f8b6cfa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T23:48:45Z",
+      "side": 1,
+      "message": "Sending this chain despite not having the trybots catch up.",
+      "revId": "920659a95557c86ef4d8c617268b308844cb1aa2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
