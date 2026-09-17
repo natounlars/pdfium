@@ -220,6 +220,30 @@
       },
       "revId": "765077f805879aa2146bbe8175914814dbd62194",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab7e7eb_59505993",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-17T00:02:58Z",
+      "side": 1,
+      "message": "Also, I suspect this will reject array with more than [16] elements as they all got flattened out to 16 initialiers",
+      "parentUuid": "b5d0ea69_4c9bbc3c",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "765077f805879aa2146bbe8175914814dbd62194",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
