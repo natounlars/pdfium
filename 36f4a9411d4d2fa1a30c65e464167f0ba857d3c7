@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e27bc3bf_29fdb8bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-18T02:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fff4f96_b83db246",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1ad6b97f_792fd09c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2026-09-18T00:08:26Z",
       "side": 1,
       "message": "Avoid with std::string::rfind() ?",
+      "range": {
+        "startLine": 356,
+        "startChar": 8,
+        "endLine": 356,
+        "endChar": 19
+      },
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087fdc2c_1409445e",
+        "filename": "testing/image_diff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-18T02:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f918de4_a179c2bb",
       "range": {
         "startLine": 356,
         "startChar": 8,

@@ -16,6 +16,24 @@
       "message": "Preserve comments. (Also line 335)",
       "revId": "d1932eb16c61ef7122b02ee101a7dc5b8833bf2f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98261787_8b56f74f",
+        "filename": "testing/image_diff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-18T02:10:52Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d504af12_86f21e21",
+      "revId": "d1932eb16c61ef7122b02ee101a7dc5b8833bf2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
