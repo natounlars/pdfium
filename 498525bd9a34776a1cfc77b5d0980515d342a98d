@@ -16,6 +16,23 @@
       "message": "Andy, in Lei\u0027s absence",
       "revId": "498525bd9a34776a1cfc77b5d0980515d342a98d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4255056f_b61309a5",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-18T23:30:38Z",
+      "side": 1,
+      "message": "Comment is now stale.",
+      "revId": "498525bd9a34776a1cfc77b5d0980515d342a98d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
