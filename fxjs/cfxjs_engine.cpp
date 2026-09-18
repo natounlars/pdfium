@@ -397,6 +397,10 @@ CFXJS_ObjDefinition* CFXJS_PerIsolateData::ObjDefinitionForID(
                                         : nullptr;
 }
 
+bool CFXJS_PerIsolateData::HasObjectDefinitions() const {
+  return !!object_defn_array_[1];
+}
+
 void CFXJS_PerIsolateData::InstallObjDefinitionForID(
     uint32_t id,
     std::unique_ptr<CFXJS_ObjDefinition> defn) {

@@ -47,7 +47,6 @@
 CJS_Runtime::CJS_Runtime(CPDFSDK_FormFillEnvironment* pFormFillEnv)
     : form_fill_env_(pFormFillEnv) {
   v8::Isolate* pIsolate = form_fill_env_->GetIsolate();
-  const bool isolate_from_env = pIsolate != nullptr;
   if (!pIsolate) {
     IPDF_JSPLATFORM* pPlatform = form_fill_env_->GetJSPlatform();
     if (pPlatform->version <= 2) {
@@ -67,8 +66,9 @@ CJS_Runtime::CJS_Runtime(CPDFSDK_FormFillEnvironment* pFormFillEnv)
 
   v8::Isolate::Scope isolate_scope(pIsolate);
   v8::HandleScope handle_scope(pIsolate);
-  if (isolate_managed_ || isolate_from_env ||
-      FXJS_GlobalIsolateRefCount() == 0) {
+  CFXJS_PerIsolateData* isolate_data =
+      CFXJS_PerIsolateData::GetOrCreate(pIsolate);
+  if (!isolate_data->HasObjectDefinitions()) {
     DefineJSObjects();
   }
 
