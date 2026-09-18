@@ -126,6 +126,30 @@
       },
       "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c725c6fe_91d9012d",
+        "filename": "fxjs/gc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-18T14:33:10Z",
+      "side": 1,
+      "message": "I meant the `FXGC_Heap` ctor that takes a `cppgc::Heap`.",
+      "parentUuid": "e000b6af_b8bc0025",
+      "range": {
+        "startLine": 52,
+        "startChar": 51,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
