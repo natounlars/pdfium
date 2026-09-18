@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fff4f96_b83db246",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-18T00:08:26Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1ad6b97f_792fd09c",
@@ -14,6 +37,63 @@
       "writtenOn": "2026-09-17T23:49:07Z",
       "side": 1,
       "message": "Sending for preliminary review while the bots catch up.",
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f918de4_a179c2bb",
+        "filename": "testing/image_diff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-18T00:08:26Z",
+      "side": 1,
+      "message": "Avoid with std::string::rfind() ?",
+      "range": {
+        "startLine": 356,
+        "startChar": 8,
+        "endLine": 356,
+        "endChar": 19
+      },
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f95ed1_1d6f4291",
+        "filename": "testing/image_diff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-18T00:08:26Z",
+      "side": 1,
+      "message": "There\u0027s already `passed` above. If the reader isn\u0027t picky, then just remove that?",
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240f69e1_072142c0",
+        "filename": "testing/image_diff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-18T00:08:26Z",
+      "side": 1,
+      "message": "Return optional struct instead of via out-params?",
       "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
