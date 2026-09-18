@@ -55,3 +55,8 @@ if (use_system_xcode == "") {
     use_system_xcode = true
   }
 }
+
+vpython_spec_files = [
+  "//vpython.toml",
+  "//vpython.toml.uv.lock",
+]
