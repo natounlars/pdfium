@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104da186_5bae65ce",
+        "filename": "fpdfsdk/fpdfxfa/cpdfxfa_formfillenv_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-18T23:45:21Z",
+      "side": 1,
+      "message": "```\nScopedFPDFFormHandle form(FPDFDOC_InitFormFillEnvironment(doc.get(), this));\n```\n\nDoes this work instead?\n\nSince `EmbedderTest` implements:\n```\n                     public IPDF_JSPLATFORM,\n                     public FPDF_FORMFILLINFO,\n```\n\nSame below.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "a5b5f0e7d9e0ff2784a0076af4a8ab984e67a50a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
