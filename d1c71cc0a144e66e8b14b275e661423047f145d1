@@ -64,6 +64,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f687e592_10c454ce",
+        "filename": "fpdfsdk/fpdfxfa/cpdfxfa_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-18T15:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebcc5e2c_0941067b",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91405756_249842d4",
@@ -77,6 +101,24 @@
       "writtenOn": "2026-09-18T14:27:44Z",
       "side": 1,
       "message": "Is CHECK() too costly? Can PDFium afford to upgrade?",
+      "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de05a191_412f86fa",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-18T15:21:03Z",
+      "side": 1,
+      "message": "We can\u0027t afford not to. Done. Upgraded all to checks (the D in DCHECK stands for \"Dont\").",
+      "parentUuid": "91405756_249842d4",
       "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -142,6 +184,30 @@
       "side": 1,
       "message": "I meant the `FXGC_Heap` ctor that takes a `cppgc::Heap`.",
       "parentUuid": "e000b6af_b8bc0025",
+      "range": {
+        "startLine": 52,
+        "startChar": 51,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f285fc39_409f4199",
+        "filename": "fxjs/gc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-18T15:21:03Z",
+      "side": 1,
+      "message": "The old const member with default initializer trick.  I knew it. I knew it.\nLeaving as is since this is a common C idiom and it prevents any newly-added ctor from leaving this uninitialized.",
+      "parentUuid": "c725c6fe_91d9012d",
       "range": {
         "startLine": 52,
         "startChar": 51,
