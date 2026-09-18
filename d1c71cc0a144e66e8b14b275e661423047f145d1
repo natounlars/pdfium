@@ -102,6 +102,30 @@
       },
       "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e000b6af_b8bc0025",
+        "filename": "fxjs/gc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 8631
+      },
+      "writtenOn": "2026-09-18T14:29:35Z",
+      "side": 1,
+      "message": "`cppgc::Heap` doesn\u0027t know about this variable. Did you mean `FXGC_Heap`?",
+      "parentUuid": "819a2c01_f3565a4a",
+      "range": {
+        "startLine": 52,
+        "startChar": 51,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "d1c71cc0a144e66e8b14b275e661423047f145d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
