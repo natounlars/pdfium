@@ -12,8 +12,8 @@ CJBig2_SymbolDict::CJBig2_SymbolDict() = default;
 
 CJBig2_SymbolDict::~CJBig2_SymbolDict() = default;
 
-std::unique_ptr<CJBig2_SymbolDict> CJBig2_SymbolDict::DeepCopy() const {
-  auto dst = std::make_unique<CJBig2_SymbolDict>();
+RetainPtr<CJBig2_SymbolDict> CJBig2_SymbolDict::DeepCopy() const {
+  auto dst = pdfium::MakeRetain<CJBig2_SymbolDict>();
   for (const auto& image : sdexsyms_) {
     dst->sdexsyms_.push_back(image ? std::make_unique<CJBig2_Image>(*image)
                                    : nullptr);

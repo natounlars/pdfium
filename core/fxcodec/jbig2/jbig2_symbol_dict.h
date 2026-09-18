@@ -12,15 +12,18 @@
 #include <vector>
 
 #include "core/fxcodec/jbig2/jbig2_arith_decoder.h"
+#include "core/fxcrt/retain_ptr.h"
 
 class CJBig2_Image;
 
-class CJBig2_SymbolDict {
+// A decoded symbol dictionary. Dictionaries are shared between the per
+// document symbol dictionary cache and the segments that use them, so they are
+// not modified once decoded, except by a segment holding its own copy.
+class CJBig2_SymbolDict final : public Retainable {
  public:
-  CJBig2_SymbolDict();
-  ~CJBig2_SymbolDict();
+  CONSTRUCT_VIA_MAKE_RETAIN;
 
-  std::unique_ptr<CJBig2_SymbolDict> DeepCopy() const;
+  RetainPtr<CJBig2_SymbolDict> DeepCopy() const;
 
   void AddImage(std::unique_ptr<CJBig2_Image> image);
 
@@ -41,6 +44,9 @@ class CJBig2_SymbolDict {
   std::vector<JBig2ArithCtx> gb_contexts_;
   std::vector<JBig2ArithCtx> gr_contexts_;
   std::vector<std::unique_ptr<CJBig2_Image>> sdexsyms_;
+
+  CJBig2_SymbolDict();
+  ~CJBig2_SymbolDict() override;
 };
 
 #endif  // CORE_FXCODEC_JBIG2_JBIG2_SYMBOL_DICT_H_
