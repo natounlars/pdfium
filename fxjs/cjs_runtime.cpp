@@ -67,8 +67,11 @@ CJS_Runtime::CJS_Runtime(CPDFSDK_FormFillEnvironment* pFormFillEnv)
 
   v8::Isolate::Scope isolate_scope(pIsolate);
   v8::HandleScope handle_scope(pIsolate);
-  if (isolate_managed_ || isolate_from_env ||
-      FXJS_GlobalIsolateRefCount() == 0) {
+  CFXJS_PerIsolateData* isolate_data =
+      CFXJS_PerIsolateData::GetOrCreate(pIsolate);
+  if (isolate_from_env
+          ? !isolate_data->HasObjectDefinitions()
+          : (isolate_managed_ || FXJS_GlobalIsolateRefCount() == 0)) {
     DefineJSObjects();
   }
 
