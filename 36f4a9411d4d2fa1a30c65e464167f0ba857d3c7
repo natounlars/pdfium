@@ -81,6 +81,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "483b1ef1_57d82828",
+        "filename": "testing/image_diff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-18T00:13:01Z",
+      "side": 1,
+      "message": "But I guess it doesn\u0027t matter if this is going away soon.",
+      "parentUuid": "05f95ed1_1d6f4291",
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240f69e1_072142c0",
@@ -94,6 +112,24 @@
       "writtenOn": "2026-09-18T00:08:26Z",
       "side": 1,
       "message": "Return optional struct instead of via out-params?",
+      "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c743f7_1c4600c2",
+        "filename": "testing/image_diff.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-18T00:13:01Z",
+      "side": 1,
+      "message": "But I guess it doesn\u0027t matter if this is going away soon.",
+      "parentUuid": "240f69e1_072142c0",
       "revId": "36f4a9411d4d2fa1a30c65e464167f0ba857d3c7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
