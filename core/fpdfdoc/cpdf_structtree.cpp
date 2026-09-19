@@ -78,9 +78,17 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
   kids_.clear();
   kids_.resize(kids_count);
 
+  StructElementMap element_map;
   RetainPtr<const CPDF_Dictionary> pParentTree =
       tree_root_->GetDictFor("ParentTree");
   if (!pParentTree) {
+    if (pKids->IsDictionary()) {
+      AddPageNode(pKids->GetDict(), &element_map, 0);
+    } else if (const CPDF_Array* pArray = pKids->AsArray()) {
+      for (size_t i = 0; i < kids_count; ++i) {
+        AddPageNode(pArray->GetDictAt(i), &element_map, 0);
+      }
+    }
     return;
   }
 
@@ -96,7 +104,6 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
     return;
   }
 
-  StructElementMap element_map;
   for (size_t i = 0; i < pParentArray->size(); i++) {
     RetainPtr<const CPDF_Dictionary> pParent = pParentArray->GetDictAt(i);
     if (pParent) {
