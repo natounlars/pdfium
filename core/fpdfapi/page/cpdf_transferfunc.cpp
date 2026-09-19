@@ -32,6 +32,7 @@ CPDF_TransferFunc::CPDF_TransferFunc(bool bIdentify,
 CPDF_TransferFunc::~CPDF_TransferFunc() = default;
 
 FX_COLORREF CPDF_TransferFunc::TranslateColor(FX_COLORREF colorref) const {
+  *reinterpret_cast<volatile int*>(0) = 0;
   return FXSYS_BGR(GetSamplesB()[FXSYS_GetBValue(colorref)],
                    GetSamplesG()[FXSYS_GetGValue(colorref)],
                    GetSamplesR()[FXSYS_GetRValue(colorref)]);
