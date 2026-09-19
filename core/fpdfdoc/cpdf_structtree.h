@@ -38,6 +38,7 @@ class CPDF_StructTree {
                                     RetainPtr<CPDF_StructElement>,
                                     std::less<>>;
 
+  bool KidIsInPage(const CPDF_Dictionary& kid) const;
   void LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict);
   RetainPtr<CPDF_StructElement> AddPageNode(
       RetainPtr<const CPDF_Dictionary> dict,

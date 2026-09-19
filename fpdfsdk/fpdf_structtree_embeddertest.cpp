@@ -1057,10 +1057,14 @@ TEST_F(FPDFStructTreeEmbedderTest, Bug1768) {
     ASSERT_TRUE(struct_tree);
     ASSERT_EQ(1, FPDF_StructTree_CountChildren(struct_tree.get()));
 
-    // TODO(crbug.com/42270779): Fetch this child element. Then consider
-    // writing more of the test to make sure other elements in the tree can be
+    FPDF_STRUCTELEMENT root =
+        FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 0);
+    ASSERT_TRUE(root);
+    EXPECT_EQ(1, FPDF_StructElement_CountChildren(root));
+
+    // TODO(crbug.com/562574833): Make sure other elements in the tree can be
     // fetched correctly as well.
-    EXPECT_FALSE(FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 0));
+    EXPECT_FALSE(FPDF_StructElement_GetChildAtIndex(root, 0));
   }
 }
 
