@@ -51,7 +51,7 @@ uint32_t DoCompose(JBig2ComposeOp op, uint32_t val1, uint32_t val2) {
     case JBIG2_COMPOSE_XOR:
       return val1 ^ val2;
     case JBIG2_COMPOSE_XNOR:
-      return ~(val1 ^ val2);
+      return val1 ^ val2;
     case JBIG2_COMPOSE_REPLACE:
       return val1;
   }
