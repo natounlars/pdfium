@@ -1047,6 +1047,26 @@ TEST_F(FPDFStructTreeEmbedderTest, MarkedContentReferenceAndObjectReference) {
   }
 }
 
+TEST_F(FPDFStructTreeEmbedderTest, StructtreeKidFiltering) {
+  ASSERT_TRUE(OpenDocument("structtree_kid_filtering.pdf"));
+
+  // On page 0, Object 5 should be filtered in but Object 6 should be filtered out.
+  ScopedPage page0 = LoadScopedPage(0);
+  ASSERT_TRUE(page0);
+
+  ScopedFPDFStructTree struct_tree0(FPDF_StructTree_GetForPage(page0.get()));
+  ASSERT_TRUE(struct_tree0);
+  EXPECT_EQ(1, FPDF_StructTree_CountChildren(struct_tree0.get()));
+
+  // On page 1, Object 6 should be filtered in but Object 5 should be filtered out.
+  ScopedPage page1 = LoadScopedPage(1);
+  ASSERT_TRUE(page1);
+
+  ScopedFPDFStructTree struct_tree1(FPDF_StructTree_GetForPage(page1.get()));
+  ASSERT_TRUE(struct_tree1);
+  EXPECT_EQ(1, FPDF_StructTree_CountChildren(struct_tree1.get()));
+}
+
 TEST_F(FPDFStructTreeEmbedderTest, Bug1768) {
   ASSERT_TRUE(OpenDocument("bug_1768.pdf"));
   ScopedPage page = LoadScopedPage(0);
@@ -1057,10 +1077,14 @@ TEST_F(FPDFStructTreeEmbedderTest, Bug1768) {
     ASSERT_TRUE(struct_tree);
     ASSERT_EQ(1, FPDF_StructTree_CountChildren(struct_tree.get()));
 
-    // TODO(crbug.com/42270779): Fetch this child element. Then consider
-    // writing more of the test to make sure other elements in the tree can be
+    FPDF_STRUCTELEMENT root =
+        FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 0);
+    ASSERT_TRUE(root);
+    EXPECT_EQ(1, FPDF_StructElement_CountChildren(root));
+
+    // TODO(crbug.com/562574833): Make sure other elements in the tree can be
     // fetched correctly as well.
-    EXPECT_FALSE(FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 0));
+    EXPECT_FALSE(FPDF_StructElement_GetChildAtIndex(root, 0));
   }
 }
 
