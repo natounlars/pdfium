@@ -55,6 +55,15 @@ ByteString CPDF_StructTree::GetRoleMapNameFor(ByteStringView type) const {
   return ByteString(type);
 }
 
+bool CPDF_StructTree::KidIsInPage(const CPDF_Dictionary& kid) const {
+  const CPDF_Reference* ref = ToReference(kid.GetObjectFor("Pg").Get());
+  if (ref) {
+    return ref->GetRefObjNum() == GetPageObjNum();
+  }
+  // Pg is optional, assume it is in the page if /Pg is not present.
+  return true;
+}
+
 void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
   page_ = std::move(pPageDict);
   if (!tree_root_) {
@@ -76,13 +85,29 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
   }
 
   kids_.clear();
-  kids_.resize(kids_count);
 
   RetainPtr<const CPDF_Dictionary> pParentTree =
       tree_root_->GetDictFor("ParentTree");
   if (!pParentTree) {
+    if (pKids->IsDictionary()) {
+      if (KidIsInPage(*pKids->GetDict())) {
+        kids_.push_back(
+            pdfium::MakeRetain<CPDF_StructElement>(this, pKids->GetDict()));
+      }
+    } else {
+      const CPDF_Array* kids_array = pKids->AsArray();
+      for (size_t i = 0; i < kids_count; ++i) {
+        RetainPtr<const CPDF_Dictionary> kid = kids_array->GetDictAt(i);
+        if (kid && KidIsInPage(*kid)) {
+          kids_.push_back(
+              pdfium::MakeRetain<CPDF_StructElement>(this, std::move(kid)));
+        }
+      }
+    }
     return;
   }
+
+  kids_.resize(kids_count);
 
   CPDF_NumberTree parent_tree(std::move(pParentTree));
   int parents_id = page_->GetIntegerFor("StructParents", -1);
