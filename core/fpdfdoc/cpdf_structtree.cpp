@@ -81,6 +81,17 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
   RetainPtr<const CPDF_Dictionary> pParentTree =
       tree_root_->GetDictFor("ParentTree");
   if (!pParentTree) {
+    if (pKids->IsDictionary()) {
+      kids_[0] = pdfium::MakeRetain<CPDF_StructElement>(this, pKids->GetDict());
+    } else {
+      const CPDF_Array* kids_array = pKids->AsArray();
+      for (size_t i = 0; i < kids_count; ++i) {
+        RetainPtr<const CPDF_Dictionary> kid = kids_array->GetDictAt(i);
+        if (kid) {
+          kids_[i] = pdfium::MakeRetain<CPDF_StructElement>(this, std::move(kid));
+        }
+      }
+    }
     return;
   }
 
