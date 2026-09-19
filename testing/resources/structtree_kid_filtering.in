@@ -1,0 +1,55 @@
+{{header}}
+
+{{object 1 0}} <<
+  /Type /Catalog
+  /Pages 2 0 R
+  /StructTreeRoot 3 0 R
+  /MarkInfo <<
+    /Marked true
+  >>
+>>
+endobj
+
+{{object 2 0}} <<
+  /Type /Pages
+  /Kids [4 0 R 7 0 R]
+  /Count 2
+>>
+endobj
+
+{{object 3 0}} <<
+  /Type /StructTreeRoot
+  /K [5 0 R 6 0 R]
+>>
+endobj
+
+{{object 4 0}} <<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 100 100]
+>>
+endobj
+
+{{object 5 0}} <<
+  /S /P
+  /Pg 4 0 R
+>>
+endobj
+
+{{object 6 0}} <<
+  /S /P
+  /Pg 7 0 R
+>>
+endobj
+
+{{object 7 0}} <<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 100 100]
+>>
+endobj
+
+{{xref}}
+{{trailer}}
+{{startxref}}
+%%EOF
