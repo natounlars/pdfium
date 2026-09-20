@@ -34,7 +34,7 @@ class CPDF_StructElement final : public Retainable {
   RetainPtr<const CPDF_Object> GetK() const;
 
   size_t CountKids() const;
-  CPDF_StructElement* GetKidIfElement(size_t index) const;
+  CPDF_StructElement* GetKidIfElement(size_t index);
   int GetKidContentId(size_t index) const;
   bool UpdateKidIfElement(const CPDF_Dictionary* dict,
                           CPDF_StructElement* pElement);
