@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92db8661_c2793c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-20T05:47:27Z",
+      "side": 1,
+      "message": "Hey guys, this is the second part of the fix for Bug 1768, updating structure tree elements to have the element_ entry filled (which was not done so before without a ParentTree). This CL updates cpdf_structelement.cpp to fix that. Thanks!",
+      "revId": "e52399e499806b16e7bd622575385a7d45ad009d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
