@@ -88,9 +88,15 @@ size_t CPDF_StructElement::CountKids() const {
   return kids_.size();
 }
 
-CPDF_StructElement* CPDF_StructElement::GetKidIfElement(size_t index) const {
-  return kids_[index].type_ == Kid::kElement ? kids_[index].element_.Get()
-                                             : nullptr;
+CPDF_StructElement* CPDF_StructElement::GetKidIfElement(size_t index) {
+  if (kids_[index].type_ == Kid::kElement) {
+    if (!kids_[index].element_) {
+      kids_[index].element_ =
+          pdfium::MakeRetain<CPDF_StructElement>(tree_, kids_[index].dict_);
+    }
+    return kids_[index].element_.Get();
+  }
+  return nullptr;
 }
 
 int CPDF_StructElement::GetKidContentId(size_t index) const {
