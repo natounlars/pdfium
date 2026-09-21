@@ -37,7 +37,7 @@ class RustJpegContext final : public ProgressiveDecoderContext {
   FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
 
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS ContinueDecode() override;
 
  private:
   enum class State {

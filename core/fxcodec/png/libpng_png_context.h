@@ -32,8 +32,7 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
-
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS ContinueDecode() override;
 
   bool ReadHeader(RetainPtr<CFX_CodecMemory> codec_memory);
 

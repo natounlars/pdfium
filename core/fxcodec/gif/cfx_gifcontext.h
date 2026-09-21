@@ -53,7 +53,7 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   Status DecodeImage() override;
 
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
-  FXCODEC_STATUS ContinueDecode();
+  FXCODEC_STATUS ContinueDecode() override;
 
   void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
   size_t GetFrameNum() const { return images_.size(); }

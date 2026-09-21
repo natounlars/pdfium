@@ -42,6 +42,7 @@ class ProgressiveDecoderContext {
   virtual FXDIB_Format GetBitmapFormat(int bits_per_pixel) const;
   virtual std::pair<FXCODEC_STATUS, size_t> GetFrames();
   virtual FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
+  virtual FXCODEC_STATUS ContinueDecode();
   virtual Status DecodeImage();
 };
 
