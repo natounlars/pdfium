@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2cb5aa_91bfa106",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-21T23:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34f6664_cdc89c70",
+      "range": {
+        "startLine": 37,
+        "startChar": 52,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09efa447_39aa9138",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-09-21T23:20:46Z",
       "side": 1,
       "message": "Can\u0027t parse this part.",
+      "range": {
+        "startLine": 38,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da96b2e_b850dda3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-21T23:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09efa447_39aa9138",
       "range": {
         "startLine": 38,
         "startChar": 50,
@@ -64,6 +112,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9994cc30_cbff0296",
+        "filename": "testing/tools/find_surprise_passes.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-21T23:33:25Z",
+      "side": 1,
+      "message": "See CL description, this script restores the lost information for surprise passes that used to show up as \"failures\" (little red circle-foo) on the LUCI summary pages. This only exists in result db after this CL, and this script is the hook to get it should anyone care.",
+      "parentUuid": "a7de79f9_3596014f",
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a127a8fd_963f78fb",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-09-21T23:20:46Z",
       "side": 1,
       "message": "Import this separately according to the style guide?",
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ccd3fe_c1208e72",
+        "filename": "testing/tools/find_surprise_passes.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-21T23:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a127a8fd_963f78fb",
       "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
