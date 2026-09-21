@@ -41,17 +41,13 @@ class CFX_GifContext : public ProgressiveDecoderContext {
                          int32_t sub_width,
                          pdfium::span<CFX_GifPalette> pal,
                          int32_t trans_index);
-  ProgressiveDecoderContext::Status ReadHeader(int* width, int* height);
   ProgressiveDecoderContext::Status ReadHeader();
-  ProgressiveDecoderContext::Status GetFrame();
-  ProgressiveDecoderContext::Status LoadFrame(size_t frame_num);
 
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
   std::pair<FXCODEC_STATUS, size_t> GetFrames() override;
-  Status DecodeImage() override;
-
   FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode() override;
 
@@ -89,6 +85,10 @@ class CFX_GifContext : public ProgressiveDecoderContext {
 
  private:
   void SaveDecodingStatus(GifDecoderStatus status);
+  ProgressiveDecoderContext::Status ReadHeader(int* width, int* height);
+  ProgressiveDecoderContext::Status GetFrame();
+  ProgressiveDecoderContext::Status LoadFrame(size_t frame_num);
+  ProgressiveDecoderContext::Status DecodeImage();
   ProgressiveDecoderContext::Status DecodeExtension();
   ProgressiveDecoderContext::Status DecodeImageInfo();
   void DecodingFailureAtTailCleanup(CFX_GifImage* gif_image);

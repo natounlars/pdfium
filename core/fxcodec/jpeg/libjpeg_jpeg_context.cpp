@@ -14,6 +14,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_memory.h"
 #include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/notreached.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
@@ -103,13 +104,47 @@ void LibjpegJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   common_.source_mgr.bytes_in_buffer = src_buf.size();
 }
 
-FXDIB_Format LibjpegJpegContext::GetBitmapFormat(int bits_per_pixel) const {
-  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
-}
-
 void LibjpegJpegContext::SyncCodecMemory() {
   codec_memory_->Seek(codec_memory_->GetSize() -
                       common_.source_mgr.bytes_in_buffer);
+}
+
+bool LibjpegJpegContext::DetectImageType(ImageInfo* info,
+                                         CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  while (true) {
+    int width = 0;
+    int height = 0;
+    int components = 0;
+    int read_result = ReadHeader(&width, &height, &components, attribute);
+    switch (read_result) {
+      case kFatal:
+      case kError:
+        return false;
+      case kOk:
+        info->width = width;
+        info->height = height;
+        info->components_count = components;
+        info->bits_per_component = 8;
+        info->format = GetCodecFormat(components);
+        info->palette = {};
+        return true;
+      case kNeedsMoreInput: {
+        FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+        SyncCodecMemory();
+        if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
+          return false;
+        }
+        break;
+      }
+      default:
+        NOTREACHED();
+    }
+  }
+}
+
+FXDIB_Format LibjpegJpegContext::GetBitmapFormat(int bits_per_pixel) const {
+  return bits_per_pixel <= 24 ? FXDIB_Format::kBgr : FXDIB_Format::kBgrx;
 }
 
 FXCODEC_STATUS LibjpegJpegContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
