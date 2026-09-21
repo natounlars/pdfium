@@ -52,7 +52,7 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   std::pair<FXCODEC_STATUS, size_t> GetFrames() override;
   Status DecodeImage() override;
 
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   FXCODEC_STATUS ContinueDecode();
 
   void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);

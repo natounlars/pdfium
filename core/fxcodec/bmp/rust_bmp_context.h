@@ -39,6 +39,7 @@ class RustBmpContext final : public ProgressiveDecoderContext {
       pdfium::span<const FX_ARGB>* palette,
       CFX_DIBAttribute* attribute);
 
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
   ProgressiveDecoderContext::Status StartDecode();
   ProgressiveDecoderContext::Status ContinueDecode();
 
