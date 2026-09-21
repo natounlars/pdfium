@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34f6664_cdc89c70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-21T23:20:46Z",
+      "side": 1,
+      "message": "Use active voice.",
+      "range": {
+        "startLine": 37,
+        "startChar": 52,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09efa447_39aa9138",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-21T23:20:46Z",
+      "side": 1,
+      "message": "Can\u0027t parse this part.",
+      "range": {
+        "startLine": 38,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7de79f9_3596014f",
+        "filename": "testing/tools/find_surprise_passes.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-21T23:20:46Z",
+      "side": 1,
+      "message": "Script not used in this CL?",
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a127a8fd_963f78fb",
+        "filename": "testing/tools/find_surprise_passes.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-21T23:20:46Z",
+      "side": 1,
+      "message": "Import this separately according to the style guide?",
+      "revId": "18e13bde1c18ee2366c2e80886c2b5bff77cff8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
