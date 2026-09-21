@@ -12,6 +12,7 @@
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcrt/fx_types.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxge/dib/fx_dib.h"
 
 #ifndef PDF_ENABLE_XFA
 #error "XFA Only"
@@ -32,6 +33,7 @@ class ProgressiveDecoderContext {
   virtual FX_FILESIZE GetAvailInput() const;
   virtual void Input(RetainPtr<CFX_CodecMemory> codec_memory);
 
+  virtual FXDIB_Format GetBitmapFormat(int bits_per_pixel) const;
   virtual Status DecodeImage();
 };
 

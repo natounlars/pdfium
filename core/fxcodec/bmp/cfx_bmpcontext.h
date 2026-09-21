@@ -27,6 +27,7 @@ class CFX_BmpContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
   Status DecodeImage() override;
 
   Status ReadHeader(int32_t* width,
