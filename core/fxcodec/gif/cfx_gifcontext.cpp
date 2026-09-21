@@ -135,6 +135,30 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
   return delegate_->ReadMoreData(cur_pos, &dummy_status);
 }
 
+std::pair<FXCODEC_STATUS, size_t> CFX_GifContext::GetFrames() {
+  while (true) {
+    ProgressiveDecoderContext::Status read_result = GetFrame();
+    size_t frame_num =
+        read_result == ProgressiveDecoderContext::Status::kSuccess
+            ? GetFrameNum()
+            : 0;
+    while (read_result == ProgressiveDecoderContext::Status::kContinue) {
+      FXCODEC_STATUS error_status = FXCODEC_STATUS::kError;
+      if (!delegate_->ReadMoreData(std::nullopt, &error_status)) {
+        return {error_status, 0};
+      }
+      read_result = GetFrame();
+      frame_num = read_result == ProgressiveDecoderContext::Status::kSuccess
+                      ? GetFrameNum()
+                      : 0;
+    }
+    if (read_result == ProgressiveDecoderContext::Status::kSuccess) {
+      return {FXCODEC_STATUS::kDecodeReady, frame_num};
+    }
+    return {FXCODEC_STATUS::kError, 0};
+  }
+}
+
 FXCODEC_STATUS CFX_GifContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
   bitmap_ = std::move(bitmap);
   return FXCODEC_STATUS::kDecodeToBeContinued;

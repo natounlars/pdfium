@@ -7,9 +7,13 @@
 #ifndef CORE_FXCODEC_PROGRESSIVE_DECODER_CONTEXT_H_
 #define CORE_FXCODEC_PROGRESSIVE_DECODER_CONTEXT_H_
 
+#include <stddef.h>
 #include <stdint.h>
 
+#include <utility>
+
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/fx_types.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxge/dib/fx_dib.h"
@@ -34,6 +38,7 @@ class ProgressiveDecoderContext {
   virtual void Input(RetainPtr<CFX_CodecMemory> codec_memory);
 
   virtual FXDIB_Format GetBitmapFormat(int bits_per_pixel) const;
+  virtual std::pair<FXCODEC_STATUS, size_t> GetFrames();
   virtual Status DecodeImage();
 };
 
