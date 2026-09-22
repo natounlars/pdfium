@@ -50,6 +50,166 @@
       "message": "No rush on this one :)",
       "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9063b67b_0c290315",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "Should this be separate out into 2 functions, one for what `bb` returns and one for what\u0027s in the args?",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdd6a8c_713ec561",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "create_time",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae835b5_3e5221b5",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "Can this be `if until_dt \u003c ParseISO8601(create_time) \u003c since_dt:`?",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9769bc_e5933292",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "build_id, build_num",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e08117_722cacef",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "Do you care if this gets blown away every so often? e.g. If /tmp is a ramfs that does not persist on reboots?",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadb31e9_d4b71bb5",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "Got room to write out build_ids here? I don\u0027t need bids.",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12d13a1_5dd68876",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "Save `persistence_runs + 1` to a variable and use that everywhere?",
+      "range": {
+        "startLine": 267,
+        "startChar": 29,
+        "endLine": 267,
+        "endChar": 49
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a8fbc1_ce933d17",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:03:31Z",
+      "side": 1,
+      "message": "1. Put this after unittest.\n2. unittest and embeddertest? Or unit and embedder?",
+      "range": {
+        "startLine": 602,
+        "startChar": 45,
+        "endLine": 602,
+        "endChar": 53
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
