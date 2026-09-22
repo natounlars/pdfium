@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef6bca4_58b81dab",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-09-22T16:11:12Z",
+      "side": 1,
+      "message": "`context_.reset()` gets called in `JpegDetectImageTypeInBuffer()` and `PngDetectImageTypeInBuffer()`. Will this result in a change in behavior?",
+      "range": {
+        "startLine": 1006,
+        "startChar": 6,
+        "endLine": 1006,
+        "endChar": 14
+      },
+      "revId": "5f8acd3d55dcf78400a2d85fdb4d160bccdbbea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
