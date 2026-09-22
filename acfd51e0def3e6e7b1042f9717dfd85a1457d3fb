@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8036dfbc_0706519f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:11:45Z",
+      "side": 1,
+      "message": "FYI, I closed this bug in favor of 562574833.",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "acfd51e0def3e6e7b1042f9717dfd85a1457d3fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "34b5b2eb_59733724",
@@ -14,6 +37,29 @@
       "writtenOn": "2026-09-20T05:45:15Z",
       "side": 1,
       "message": "Hey guys, this is a CL to (partially) fix Bug1768, the direct children of the StructTreeRoot can now be accessed but not the children of any of those elements, due to another issue in cpdf_structelement.cpp. The latter is fixed in the follow up. Thanks!",
+      "revId": "acfd51e0def3e6e7b1042f9717dfd85a1457d3fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d0b940_b552ad12",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:11:45Z",
+      "side": 1,
+      "message": "Should the new code here always run, or only run when `pParentTree` is null?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
       "revId": "acfd51e0def3e6e7b1042f9717dfd85a1457d3fb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
