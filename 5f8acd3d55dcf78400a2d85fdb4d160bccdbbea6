@@ -22,6 +22,30 @@
       },
       "revId": "5f8acd3d55dcf78400a2d85fdb4d160bccdbbea6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a97ab3a_b8ad9e8c",
+        "filename": "core/fxcodec/progressive_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:40:44Z",
+      "side": 1,
+      "message": "Good catch. this is indeed called before the new context is established.",
+      "parentUuid": "2ef6bca4_58b81dab",
+      "range": {
+        "startLine": 1006,
+        "startChar": 6,
+        "endLine": 1006,
+        "endChar": 14
+      },
+      "revId": "5f8acd3d55dcf78400a2d85fdb4d160bccdbbea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
