@@ -69,6 +69,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9434f116_e1c13711",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "Probably not, but is_until is bad API. Will make callers themselves bump up the HMS to EOD if desired.",
+      "parentUuid": "9063b67b_0c290315",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cdd6a8c_713ec561",
@@ -82,6 +100,30 @@
       "writtenOn": "2026-09-22T00:03:31Z",
       "side": 1,
       "message": "create_time",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cf784d_f808abfa",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cdd6a8c_713ec561",
       "range": {
         "startLine": 76,
         "startChar": 8,
@@ -109,6 +151,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6796388f_61ff8ee5",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "almost.  it would need to be if not ... since \u003c xx \u003c is an and. And then we get a parens that is ugly to make the not apply to all ...",
+      "parentUuid": "aae835b5_3e5221b5",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d9769bc_e5933292",
@@ -122,6 +182,30 @@
       "writtenOn": "2026-09-22T00:03:31Z",
       "side": 1,
       "message": "build_id, build_num",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d9aade_20fe7660",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9769bc_e5933292",
       "range": {
         "startLine": 83,
         "startChar": 8,
@@ -149,6 +233,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4cf73cd_120eed16",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "A reload after reboot is probably better than existing forever (I thought /tmp was cleared on reboot regardless of underlying fs type).",
+      "parentUuid": "89e08117_722cacef",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cadb31e9_d4b71bb5",
@@ -162,6 +264,24 @@
       "writtenOn": "2026-09-22T00:03:31Z",
       "side": 1,
       "message": "Got room to write out build_ids here? I don\u0027t need bids.",
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f48e6ef_a75e46c9",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "its a no_bid contract. heh heh, Done.",
+      "parentUuid": "cadb31e9_d4b71bb5",
       "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -189,6 +309,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f6b440_736d6d76",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12d13a1_5dd68876",
+      "range": {
+        "startLine": 267,
+        "startChar": 29,
+        "endLine": 267,
+        "endChar": 49
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a8fbc1_ce933d17",
@@ -202,6 +346,30 @@
       "writtenOn": "2026-09-22T00:03:31Z",
       "side": 1,
       "message": "1. Put this after unittest.\n2. unittest and embeddertest? Or unit and embedder?",
+      "range": {
+        "startLine": 602,
+        "startChar": 45,
+        "endLine": 602,
+        "endChar": 53
+      },
+      "revId": "a6e4c2416f81e58004914ac15dafbf87800e299b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d2ddc4_6ecfff7d",
+        "filename": "testing/tools/find_performance_steps.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:05:36Z",
+      "side": 1,
+      "message": "Done. Then normalized test naming througouht.",
+      "parentUuid": "72a8fbc1_ce933d17",
       "range": {
         "startLine": 602,
         "startChar": 45,
