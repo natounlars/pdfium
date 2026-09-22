@@ -10,7 +10,9 @@
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxge/cfx_font.h"
+#include "core/fxge/cfx_glyphbitmap.h"
 #include "core/fxge/cfx_path.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/fontdata/chromefontdata/chromefontdata.h"
 #include "core/fxge/fx_font.h"
 #include "core/fxge/fx_fontencoding.h"
@@ -271,5 +273,32 @@ TEST(FxSkrifaTest, TestType1Face) {
         face->LoadGlyphPath(gid_x, 0, false, nullptr);
     ASSERT_TRUE(path);
     EXPECT_FALSE(path->GetPoints().empty());
+
+    auto glyph_bitmap = face->RenderGlyph(
+        gid_x, /*is_cid_font=*/false, /*is_vertical=*/false,
+        CFX_Matrix(12.0f, 0, 0, 12.0f, 0, 0), /*dest_width=*/0,
+        FontAntiAliasingMode::kNormal, /*subst_font=*/nullptr);
+    ASSERT_TRUE(glyph_bitmap);
+    EXPECT_TRUE(glyph_bitmap->GetBitmap());
+    EXPECT_GT(glyph_bitmap->GetBitmap()->GetWidth(), 0);
+    EXPECT_GT(glyph_bitmap->GetBitmap()->GetHeight(), 0);
+
+    auto glyph_lcd = face->RenderGlyph(
+        gid_x, /*is_cid_font=*/false, /*is_vertical=*/false,
+        CFX_Matrix(12.0f, 0, 0, 12.0f, 0, 0), /*dest_width=*/0,
+        FontAntiAliasingMode::kLcd, /*subst_font=*/nullptr);
+    ASSERT_TRUE(glyph_lcd);
+    EXPECT_TRUE(glyph_lcd->GetBitmap());
+    EXPECT_GT(glyph_lcd->GetBitmap()->GetWidth(), 0);
+    EXPECT_GT(glyph_lcd->GetBitmap()->GetHeight(), 0);
+
+    auto glyph_mono = face->RenderGlyph(
+        gid_x, /*is_cid_font=*/false, /*is_vertical=*/false,
+        CFX_Matrix(12.0f, 0, 0, 12.0f, 0, 0), /*dest_width=*/0,
+        FontAntiAliasingMode::kMono, /*subst_font=*/nullptr);
+    ASSERT_TRUE(glyph_mono);
+    EXPECT_TRUE(glyph_mono->GetBitmap());
+    EXPECT_GT(glyph_mono->GetBitmap()->GetWidth(), 0);
+    EXPECT_GT(glyph_mono->GetBitmap()->GetHeight(), 0);
   }
 }
