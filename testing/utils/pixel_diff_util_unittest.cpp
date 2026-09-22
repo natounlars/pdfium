@@ -48,7 +48,7 @@ TEST(PixelDiffUtilTest, PixelSquaredError) {
 TEST(PixelDiffUtilTest, FuzzyThresholds) {
   EXPECT_EQ(3, kMaxFuzzyPixelDelta);
   EXPECT_DOUBLE_EQ(0.05, kMaxFuzzyMeanSquaredError);
-  EXPECT_EQ(8, kMaxFuzzyWindowSize);
+  EXPECT_EQ(8, kSlidingWindowSize);
   EXPECT_DOUBLE_EQ(15.0, kMaxFuzzyWindowMeanSquaredError);
 }
 
@@ -197,7 +197,7 @@ TEST(PixelDiffUtilTest, DiffOptionsAggregateAndDefaults) {
   EXPECT_EQ(kMaxFuzzyPixelDelta, kFuzzyDiffOptions.max_pixel_per_channel_delta);
   EXPECT_DOUBLE_EQ(kMaxFuzzyMeanSquaredError,
                    kFuzzyDiffOptions.max_mean_squared_error);
-  EXPECT_EQ(kMaxFuzzyWindowSize, kFuzzyDiffOptions.window_size);
+  EXPECT_EQ(kSlidingWindowSize, kFuzzyDiffOptions.window_size);
   EXPECT_DOUBLE_EQ(kMaxFuzzyWindowMeanSquaredError,
                    kFuzzyDiffOptions.max_window_mean_squared_error);
 
