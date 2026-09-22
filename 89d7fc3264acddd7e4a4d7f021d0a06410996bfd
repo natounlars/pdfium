@@ -41,6 +41,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88960b8b_3b2acd4b",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Prefer keeping bounds test and indexing near each other in code.  Removed points for verb and inlined the arms of its switch into its sole caller.",
+      "parentUuid": "0f62495d_ca998e0e",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 9
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80581be_bc00c9c4",
@@ -58,6 +82,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbb1198_b0a06876",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80581be_bc00c9c4",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c11c8866_4e1ea9ea",
@@ -71,6 +113,30 @@
       "writtenOn": "2026-09-22T02:07:41Z",
       "side": 1,
       "message": "Is this the same constant as kFixedPpem?",
+      "range": {
+        "startLine": 265,
+        "startChar": 34,
+        "endLine": 265,
+        "endChar": 39
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2116f28_6ff3d3b9",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c11c8866_4e1ea9ea",
       "range": {
         "startLine": 265,
         "startChar": 34,
@@ -104,6 +170,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6ba808_0b9a9247",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76f8375_e1bcea72",
+      "range": {
+        "startLine": 282,
+        "startChar": 59,
+        "endLine": 282,
+        "endChar": 64
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3960ef8a_865a34af",
@@ -117,6 +207,30 @@
       "writtenOn": "2026-09-22T02:07:41Z",
       "side": 1,
       "message": "Is this safe?",
+      "range": {
+        "startLine": 289,
+        "startChar": 26,
+        "endLine": 289,
+        "endChar": 47
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb1e2f3_75cbc9af",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Cheked. Done.",
+      "parentUuid": "3960ef8a_865a34af",
       "range": {
         "startLine": 289,
         "startChar": 26,
@@ -144,6 +258,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689455ef_09db6dd6",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49c61961_9f802b26",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ac0bc4_d2205c55",
@@ -157,6 +289,24 @@
       "writtenOn": "2026-09-22T02:07:41Z",
       "side": 1,
       "message": "Use absl::Cleanup()?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69034440_246e7ecb",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ac0bc4_d2205c55",
       "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -178,6 +328,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3fc944_e9232bfc",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f283c36_45ae358e",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a2e380_f6f1feaf",
@@ -191,6 +359,24 @@
       "writtenOn": "2026-09-22T02:07:41Z",
       "side": 1,
       "message": "Dead code, since the C++ side gates its hinted_outline() call on IsTtOt()?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ed0992_59543a36",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "b1a2e380_f6f1feaf",
       "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -212,6 +398,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b23af1_14c6152c",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Someday. Trying to avoid new images until the code is stablized.",
+      "parentUuid": "c9509a4a_e5468a0a",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5392d56_289925fc",
@@ -225,6 +429,24 @@
       "writtenOn": "2026-09-22T02:07:41Z",
       "side": 1,
       "message": "What\u0027s the plan to deal with these in the long run where the action is \"diff\"?\n\nPDFium only tolerates the mac ones because they were from a time when it was difficult to get the bots and developer machines to render consistently. Whereas now they generally do, so if someone had the time, they could actually fix most of those.",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28944f70_46fcd9fb",
+        "filename": "testing/SUPPRESSIONS",
+        "patchSetId": 23
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "_fontations gold images someday replacing the other ones, ideally going futher and consolidating around a single rendering pipeline. Once we have stable fontations code, I can consider uploading 500 images.",
+      "parentUuid": "a5392d56_289925fc",
       "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -246,6 +468,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9330e8_0fa6ac8f",
+        "filename": "testing/SUPPRESSIONS",
+        "patchSetId": 23
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Toss up as to sort by test or by platforms. I went with tests.",
+      "parentUuid": "dbf3c471_c9682c36",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c67a4648_fbb5d615",
@@ -259,6 +499,24 @@
       "writtenOn": "2026-09-22T02:07:41Z",
       "side": 1,
       "message": "Can this be its own CL? Does it help remove any existing suppressions?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5393fc01_80a70f48",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Making into its on CL (but recall SUPPRESSIONS doesn\u0027t apply to embedder tests). Or did you mean disabled embedder tests? Either way, I don\u0027t think so. Prequel #1,",
+      "parentUuid": "c67a4648_fbb5d615",
       "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -280,6 +538,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c100ac8_f55afa0a",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Exactly. Mamek\u0027d as part of prequel branch.",
+      "parentUuid": "e752568f_a51d99f5",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bb2b794_ab593ce9",
@@ -293,6 +569,30 @@
       "writtenOn": "2026-09-22T02:07:41Z",
       "side": 1,
       "message": "Reuse kMaxFuzzyWindowSize, since they have the same value, like kMaxFontationsWindowMeanSquaredError below?",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59a2aed_fc296235",
+        "filename": "testing/utils/pixel_diff_util.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T20:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb2b794_ab593ce9",
       "range": {
         "startLine": 25,
         "startChar": 48,
