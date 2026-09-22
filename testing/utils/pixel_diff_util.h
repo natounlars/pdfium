@@ -9,13 +9,22 @@
 
 #include "core/fxcrt/span.h"
 
+inline constexpr int kSlidingWindowSize = 8;
+
 // Standard fuzzy matching limits, duplicated in testing/tools/pngdiffer.py.
 // Change one without the other and fuzzy tests silently judge by the wrong
 // limits.
 inline constexpr uint8_t kMaxFuzzyPixelDelta = 3;
 inline constexpr double kMaxFuzzyMeanSquaredError = 0.05;
-inline constexpr int kMaxFuzzyWindowSize = 8;
 inline constexpr double kMaxFuzzyWindowMeanSquaredError = 15.0;
+
+// Fontations fuzzy matching limits: allows a larger per-channel delta to
+// accommodate subpixel curve antialiasing variances while enforcing a tight
+// mean squared error bound.
+inline constexpr uint8_t kMaxFontationsPixelDelta = 10;
+inline constexpr double kMaxFontationsMeanSquaredError = 0.10;
+inline constexpr double kMaxFontationsWindowMeanSquaredError =
+    kMaxFuzzyWindowMeanSquaredError;
 
 // Options controlling pixel difference comparisons.
 struct DiffOptions {
@@ -29,8 +38,14 @@ inline constexpr DiffOptions kExactDiffOptions = {};
 inline constexpr DiffOptions kFuzzyDiffOptions = {
     .max_pixel_per_channel_delta = kMaxFuzzyPixelDelta,
     .max_mean_squared_error = kMaxFuzzyMeanSquaredError,
-    .window_size = kMaxFuzzyWindowSize,
+    .window_size = kSlidingWindowSize,
     .max_window_mean_squared_error = kMaxFuzzyWindowMeanSquaredError,
+};
+inline constexpr DiffOptions kFontationsDiffOptions = {
+    .max_pixel_per_channel_delta = kMaxFontationsPixelDelta,
+    .max_mean_squared_error = kMaxFontationsMeanSquaredError,
+    .window_size = kSlidingWindowSize,
+    .max_window_mean_squared_error = kMaxFontationsWindowMeanSquaredError,
 };
 
 // Returns the largest difference in pixel channels between `baseline_pixel` and

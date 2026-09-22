@@ -203,7 +203,7 @@ int PixelsDifferent(const Image& baseline,
       }
       out_metrics->win_mse = CalculateMaxWindowMSE(
           baseline_overlap, static_cast<size_t>(w), actual_overlap,
-          static_cast<size_t>(w), w, h, kMaxFuzzyWindowSize);
+          static_cast<size_t>(w), w, h, kSlidingWindowSize);
     }
   }
 
