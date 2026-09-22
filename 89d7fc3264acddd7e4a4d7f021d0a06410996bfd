@@ -436,6 +436,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93c9d0cf_fb4e9a78",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T21:35:12Z",
+      "side": 1,
+      "message": "In the meanwhile, add a TODO comment as a reminder to work on this later?",
+      "parentUuid": "99b23af1_14c6152c",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5392d56_289925fc",
         "filename": "testing/SUPPRESSIONS",
         "patchSetId": 23
@@ -539,6 +557,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69117e0_69b3022c",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T21:35:12Z",
+      "side": 1,
+      "message": "Oh right, forgot this is embedder_test.cpp.",
+      "parentUuid": "5393fc01_80a70f48",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e752568f_a51d99f5",
@@ -611,6 +647,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4bb2b794_ab593ce9",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1d6319_0af512b7",
+        "filename": "testing/utils/pixel_diff_util.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T21:35:12Z",
+      "side": 1,
+      "message": "I was hoping kMaxFuzzyWindowSize and kMaxFuzzyWindowMeanSquaredError can be reused in the same way.",
+      "parentUuid": "e59a2aed_fc296235",
       "range": {
         "startLine": 25,
         "startChar": 48,

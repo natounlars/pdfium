@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb45e03d_444bb19a",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T21:35:12Z",
+      "side": 1,
+      "message": "const-ref?",
+      "range": {
+        "startLine": 174,
+        "startChar": 23,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "42d6059dd5dbd54cc4cfce750c50698adaa240c0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
