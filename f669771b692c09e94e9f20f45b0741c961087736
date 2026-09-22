@@ -41,6 +41,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729b0ac2_94c52fdf",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-22T02:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf2d3ac7_b83f1870",
+      "range": {
+        "startLine": 28,
+        "startChar": 62,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "f669771b692c09e94e9f20f45b0741c961087736",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50e88d0a_fb5f8f92",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-09-22T00:30:27Z",
       "side": 1,
       "message": "Run through optipng.",
+      "revId": "f669771b692c09e94e9f20f45b0741c961087736",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0451e06e_95bff616",
+        "filename": "testing/resources/embedder_tests/bug_555784.png",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-09-22T02:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e88d0a_fb5f8f92",
       "revId": "f669771b692c09e94e9f20f45b0741c961087736",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
