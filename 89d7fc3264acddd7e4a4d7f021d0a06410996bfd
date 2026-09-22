@@ -16,6 +16,291 @@
       "message": "It\u0027s back.",
       "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f62495d_ca998e0e",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "If PointsForVerb() already exists blow, can that be used to combine all these checks?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 9
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80581be_bc00c9c4",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Add a skrifa::Point to CFX_PointF converter, so this line and the next can be combined. The QuadTo/CurveTo cases below can also work only with CFX_PointF.",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11c8866_4e1ea9ea",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Is this the same constant as kFixedPpem?",
+      "range": {
+        "startLine": 265,
+        "startChar": 34,
+        "endLine": 265,
+        "endChar": 39
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76f8375_e1bcea72",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Use int16_t?",
+      "range": {
+        "startLine": 282,
+        "startChar": 59,
+        "endLine": 282,
+        "endChar": 64
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3960ef8a_865a34af",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Is this safe?",
+      "range": {
+        "startLine": 289,
+        "startChar": 26,
+        "endLine": 289,
+        "endChar": 47
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c61961_9f802b26",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Should this be used to reset `outline` around like 817, so this block don\u0027t need these 2 else blocks?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ac0bc4_d2205c55",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Use absl::Cleanup()?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f283c36_45ae358e",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "AI says on failure, this will repeatedly fail for the same size.",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a2e380_f6f1feaf",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Dead code, since the C++ side gates its hinted_outline() call on IsTtOt()?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9509a4a_e5468a0a",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Should this just test against bug_1919_fontations.png instead?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5392d56_289925fc",
+        "filename": "testing/SUPPRESSIONS",
+        "patchSetId": 23
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "What\u0027s the plan to deal with these in the long run where the action is \"diff\"?\n\nPDFium only tolerates the mac ones because they were from a time when it was difficult to get the bots and developer machines to render consistently. Whereas now they generally do, so if someone had the time, they could actually fix most of those.",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf3c471_c9682c36",
+        "filename": "testing/SUPPRESSIONS",
+        "patchSetId": 23
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "This mixes new entries with the Intel Mac entries that we would like to delete eventually.",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67a4648_fbb5d615",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Can this be its own CL? Does it help remove any existing suppressions?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e752568f_a51d99f5",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Mamek PreMultiplyColor() generally available and reuse?",
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb2b794_ab593ce9",
+        "filename": "testing/utils/pixel_diff_util.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T02:07:41Z",
+      "side": 1,
+      "message": "Reuse kMaxFuzzyWindowSize, since they have the same value, like kMaxFontationsWindowMeanSquaredError below?",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "89d7fc3264acddd7e4a4d7f021d0a06410996bfd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
