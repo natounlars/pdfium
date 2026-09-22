@@ -33,6 +33,24 @@
       "message": "Does this really need a review?",
       "revId": "13fdff204c9b661cf297c5046545d4a0f74aa398",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e087a5b_35a145f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T03:20:15Z",
+      "side": 1,
+      "message": "Nope, just that you concur that the CQ still catches real issues.",
+      "parentUuid": "aa41263a_eb8845f8",
+      "revId": "13fdff204c9b661cf297c5046545d4a0f74aa398",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
