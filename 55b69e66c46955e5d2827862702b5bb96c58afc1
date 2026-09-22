@@ -33,6 +33,57 @@
       "message": "Add to testing/tools/githelper.py?",
       "revId": "55b69e66c46955e5d2827862702b5bb96c58afc1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62054b99_8ed8f690",
+        "filename": "testing/tools/find_surprise_passes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:17:25Z",
+      "side": 1,
+      "message": "How does --patchset work without --issue? In my mind, one would first look up an issue, and then a specific patchset in that issue.",
+      "revId": "55b69e66c46955e5d2827862702b5bb96c58afc1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfad48a_6727440e",
+        "filename": "testing/tools/find_surprise_passes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:17:25Z",
+      "side": 1,
+      "message": "There\u0027s some guessing here. Would the script be simpler if it just made the caller figure this out?",
+      "revId": "55b69e66c46955e5d2827862702b5bb96c58afc1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8de90a0_20710618",
+        "filename": "testing/tools/find_surprise_passes.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-22T00:17:25Z",
+      "side": 1,
+      "message": "Flip conditional.",
+      "revId": "55b69e66c46955e5d2827862702b5bb96c58afc1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
