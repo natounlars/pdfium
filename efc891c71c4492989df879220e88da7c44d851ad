@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebae214_39895a98",
+        "filename": "fpdfsdk/cpdfsdk_formfillenvironment.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:25:14Z",
+      "side": 1,
+      "message": "Indeed, but then the name becomes misleading, so renamed methods as well. Done.",
+      "parentUuid": "c7b57452_eda005ab",
+      "revId": "efc891c71c4492989df879220e88da7c44d851ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c8ad6d2_02c560dd",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-22T00:39:51Z",
       "side": 1,
       "message": "Should this get called, which can potentially create, if `isolate_from_env` is false and `isolate_data` isn\u0027t used?",
+      "revId": "efc891c71c4492989df879220e88da7c44d851ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c181964e_b8a5a3d4",
+        "filename": "fxjs/cjs_runtime.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-22T16:25:14Z",
+      "side": 1,
+      "message": "Nope. Done.",
+      "parentUuid": "1c8ad6d2_02c560dd",
       "revId": "efc891c71c4492989df879220e88da7c44d851ad",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
