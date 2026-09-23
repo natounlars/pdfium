@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310f688b_57bc306d",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T20:59:40Z",
+      "side": 1,
+      "message": "This looks like line 268? Add a helper?",
+      "revId": "ccd351eb12165e916628da3f888dd471eb0236a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5544c9_e0d880cd",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T20:59:40Z",
+      "side": 1,
+      "message": "This duplicates line ~1010. How much of the new code here can reuse (refactoed) existing code?",
+      "revId": "ccd351eb12165e916628da3f888dd471eb0236a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
