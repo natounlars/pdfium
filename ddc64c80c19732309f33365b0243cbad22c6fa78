@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9d0464_f74a200c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T01:18:03Z",
+      "side": 1,
+      "message": "The original bug reporter, who is also a software developer, suggested doing a full top-down traversal of the accessibility tree to populate it. Please considering trying that, instead of this fix which likely is incomplete.",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a4c731_a3f97116",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T01:18:03Z",
+      "side": 1,
+      "message": "Can malformed PDFs take advantage of this and create an infinite loop? More generally, will doing this bypass the checks in AddPageNode()?",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb58810_9526a14f",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T01:18:03Z",
+      "side": 1,
+      "message": "In general, should also call:\n- FPDF_StructElement_GetParent() to make sure the tree is linked correctly in the other direction.\n- FPDF_StructElement_GetMarkedContentID() on leaf elements to make sure they are populated correctly.",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
