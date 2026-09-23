@@ -41,6 +41,48 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de1c0dd_2ae33076",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-23T20:51:03Z",
+      "side": 1,
+      "message": "helper added for FT_Vector creation.",
+      "parentUuid": "22d506cb_4309b7f2",
+      "revId": "e10598eb7012e8e5a642c7b7569bc6894c4035c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be27b817_425adbf2",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-23T20:51:03Z",
+      "side": 1,
+      "message": "Done througout",
+      "parentUuid": "7b451acb_8344a6ae",
+      "range": {
+        "startLine": 266,
+        "startChar": 62,
+        "endLine": 266,
+        "endChar": 67
+      },
+      "revId": "e10598eb7012e8e5a642c7b7569bc6894c4035c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5bfc40c_d2a119d9",
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c45958_14afc858",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-23T20:51:03Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f5bfc40c_d2a119d9",
+      "range": {
+        "startLine": 267,
+        "startChar": 52,
+        "endLine": 267,
+        "endChar": 67
+      },
+      "revId": "e10598eb7012e8e5a642c7b7569bc6894c4035c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1aa84c6_cb5e154a",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-09-23T19:54:45Z",
       "side": 1,
       "message": "How did the pre-existing code get by without this check?",
+      "revId": "e10598eb7012e8e5a642c7b7569bc6894c4035c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e9c803_c64575b0",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-23T20:51:03Z",
+      "side": 1,
+      "message": "Today CFX_Face::New() always populates rec_ because CFX_Face is not yet pure Fontations. The goal is to stop allocating an  FT_FaceRec when Fontations is enabled, so this check defensively guards the remaining FreeType path for when rec_ becomes nullptr.",
+      "parentUuid": "e1aa84c6_cb5e154a",
       "revId": "e10598eb7012e8e5a642c7b7569bc6894c4035c3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
