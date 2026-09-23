@@ -51,6 +51,10 @@ const char* GlyphNameRemap(const char* pStrAdobe) {
 #endif  // BUILDFLAG(IS_APPLE)
 
 bool UseType1Charmap(const RetainPtr<CFX_Face>& face) {
+  if (face->IsFontations()) {
+    return face->SelectCharMap(fxge::FontEncoding::kAdobeCustom);
+  }
+
   size_t num_charmaps = face->GetCharMapCount();
   if (num_charmaps == 0) {
     return false;
