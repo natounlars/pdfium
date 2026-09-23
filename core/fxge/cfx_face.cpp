@@ -570,31 +570,41 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
                                   uint32_t face_index) {
   CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
   pdfium::span<const uint8_t> data = font_stream->span();
-  FT_FaceRec* face_rec = nullptr;
-  if (FT_New_Memory_Face(font_mgr->GetFTLibrary(), data.data(),
-                         pdfium::checked_cast<FT_Long>(data.size()),
-                         pdfium::checked_cast<FT_Long>(face_index),
-                         &face_rec) != 0) {
-    return nullptr;
-  }
-  if (FT_Set_Pixel_Sizes(face_rec, 64, 64) != 0) {
-    return nullptr;
-  }
-
   std::unique_ptr<SkrifaFontHolder> skrifa_font;
 #if defined(PDF_ENABLE_FONTATIONS)
-  auto raw_font = skrifa::new_font(rust::Slice(data), face_index);
+  const bool is_fontations =
+      font_mgr->GetFontBackend() == CFX_FontMgr::FontBackend::kFontations;
+  auto raw_font =
+      skrifa::new_font(rust::Slice<const uint8_t>(data), face_index);
   if (raw_font->is_ok()) {
     skrifa_font = std::make_unique<SkrifaFontHolder>(std::move(raw_font));
-  } else if (font_mgr->GetFontBackend() ==
-             CFX_FontMgr::FontBackend::kFontations) {
+  } else if (is_fontations) {
     // Everything guarded by IsFontations() dereferences `skrifa_font_`, and
     // this backend does not fall back to FreeType, so a font that Fontations
     // cannot parse is of no use. Reject it rather than keeping a face that
     // only FreeType can read.
     return nullptr;
   }
+  const bool skip_freetype =
+      is_fontations && skrifa_font &&
+      skrifa_font->font->font_type() == skrifa::FaceFormat::Type1;
+#else
+  const bool skip_freetype = false;
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+
+  FT_FaceRec* face_rec = nullptr;
+
+  if (!skip_freetype) {
+    if (FT_New_Memory_Face(font_mgr->GetFTLibrary(), data.data(),
+                           pdfium::checked_cast<FT_Long>(data.size()),
+                           pdfium::checked_cast<FT_Long>(face_index),
+                           &face_rec) != 0) {
+      return nullptr;
+    }
+    if (FT_Set_Pixel_Sizes(face_rec, 64, 64) != 0) {
+      return nullptr;
+    }
+  }
 
   // Private ctor.
   return pdfium::WrapRetain(new CFX_Face(std::move(cache_entry),
@@ -602,14 +612,16 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
                                          std::move(skrifa_font)));
 }
 
-#if defined(PDF_ENABLE_FONTATIONS)
 bool CFX_Face::IsFontations() const {
+#if defined(PDF_ENABLE_FONTATIONS)
   // New() guarantees a non-null `skrifa_font_` whenever this is true, and the
   // backend is fixed for the lifetime of the process.
   return CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
          CFX_FontMgr::FontBackend::kFontations;
+#else
+  return false;
+#endif
 }
-#endif  // defined(PDF_ENABLE_FONTATIONS)
 
 bool CFX_Face::HasGlyphNames() const {
 #if defined(PDF_ENABLE_FONTATIONS)
@@ -621,7 +633,7 @@ bool CFX_Face::HasGlyphNames() const {
 }
 
 bool CFX_Face::IsTtOt() const {
-  return !!(GetRec()->face_flags & FT_FACE_FLAG_SFNT);
+  return GetRec() ? !!(GetRec()->face_flags & FT_FACE_FLAG_SFNT) : false;
 }
 
 ByteString CFX_Face::GetFontFormat() {
@@ -672,11 +684,11 @@ bool CFX_Face::IsScalable() const {
 #endif  // defined(PDF_ENABLE_XFA)
 
 bool CFX_Face::IsItalic() const {
-  return !!(GetRec()->style_flags & FT_STYLE_FLAG_ITALIC);
+  return GetRec() ? !!(GetRec()->style_flags & FT_STYLE_FLAG_ITALIC) : false;
 }
 
 bool CFX_Face::IsBold() const {
-  return !!(GetRec()->style_flags & FT_STYLE_FLAG_BOLD);
+  return GetRec() ? !!(GetRec()->style_flags & FT_STYLE_FLAG_BOLD) : false;
 }
 
 ByteString CFX_Face::GetFamilyName() const {
@@ -700,6 +712,9 @@ ByteString CFX_Face::GetStyleName() const {
 }
 
 FX_RECT CFX_Face::GetBBox() const {
+  if (!GetRec()) {
+    return FX_RECT(-1000, -1000, 1000, 1000);
+  }
   return FX_RECT(pdfium::checked_cast<int32_t>(GetRec()->bbox.xMin),
                  pdfium::checked_cast<int32_t>(GetRec()->bbox.yMin),
                  pdfium::checked_cast<int32_t>(GetRec()->bbox.xMax),
@@ -742,6 +757,9 @@ pdfium::span<const uint8_t> CFX_Face::GetData() const {
 }
 
 size_t CFX_Face::GetSfntTable(uint32_t table, pdfium::span<uint8_t> buffer) {
+  if (!GetRec()) {
+    return 0;
+  }
   unsigned long length = pdfium::checked_cast<unsigned long>(buffer.size());
   if (length) {
     int error = FT_Load_Sfnt_Table(GetRec(), table, 0, buffer.data(), &length);
@@ -799,6 +817,9 @@ std::optional<std::array<uint32_t, 4>> CFX_Face::GetOs2UnicodeRange() {
     return std::nullopt;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return std::nullopt;
+  }
   auto* os2 = static_cast<TT_OS2*>(FT_Get_Sfnt_Table(GetRec(), FT_SFNT_OS2));
   if (!os2) {
     return std::nullopt;
@@ -821,6 +842,9 @@ std::optional<std::array<uint32_t, 2>> CFX_Face::GetOs2CodePageRange() {
     return std::nullopt;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return std::nullopt;
+  }
   auto* os2 = static_cast<TT_OS2*>(FT_Get_Sfnt_Table(GetRec(), FT_SFNT_OS2));
   if (!os2) {
     return std::nullopt;
@@ -839,6 +863,9 @@ std::optional<std::array<uint8_t, 2>> CFX_Face::GetOs2Panose() {
     return std::nullopt;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return std::nullopt;
+  }
   auto* os2 = static_cast<TT_OS2*>(FT_Get_Sfnt_Table(GetRec(), FT_SFNT_OS2));
   if (!os2) {
     return std::nullopt;
@@ -1140,36 +1167,36 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
     bool is_vertical,
     const CFX_SubstFont* subst_font) {
 #if defined(PDF_ENABLE_FONTATIONS)
-  if (CFX_GEModule::Get()->GetFontMgr()->GetFontBackend() ==
-      CFX_FontMgr::FontBackend::kFontations) {
-    if (skrifa_font_ && skrifa_font_->font->is_ok()) {
-      skrifa::Outline outline;
-      if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
-        int upem = skrifa_font_->font->units_per_em();
-        if (upem > 0) {
-          float scale = 1.0f / static_cast<float>(upem);
-          CFX_Matrix matrix(scale, 0, 0, scale, 0, 0);
-          if (subst_font) {
-            int skew = subst_font->GetSkew();
-            if (skew) {
-              if (is_vertical) {
-                matrix.b += matrix.d * skew / 100.0f;
-              } else {
-                matrix.c -= matrix.a * skew / 100.0f;
-              }
+  if (IsFontations()) {
+    skrifa::Outline outline;
+    if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+      int upem = skrifa_font_->font->units_per_em();
+      if (upem > 0) {
+        float scale = 1.0f / static_cast<float>(upem);
+        CFX_Matrix matrix(scale, 0, 0, scale, 0, 0);
+        if (subst_font) {
+          int skew = subst_font->GetSkew();
+          if (skew) {
+            if (is_vertical) {
+              matrix.b += matrix.d * skew / 100.0f;
+            } else {
+              matrix.c -= matrix.a * skew / 100.0f;
             }
           }
-          auto path = ConvertOutline(outline);
-          if (path) {
-            path->Transform(matrix);
-            return path;
-          }
+        }
+        auto path = ConvertOutline(outline);
+        if (path) {
+          path->Transform(matrix);
+          return path;
         }
       }
     }
     return nullptr;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return nullptr;
+  }
   FT_FaceRec* rec = GetRec();
   FT_Set_Pixel_Sizes(rec, 0, 64);
   FT_Matrix ft_matrix = {65536, 0, 0, 65536};
@@ -1247,11 +1274,23 @@ int CFX_Face::GetGlyphWidth(uint32_t glyph_index,
                             int dest_width,
                             int weight,
                             const CFX_SubstFont* subst_font) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations()) {
+    skrifa::Outline outline;
+    if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+      return EmAdjust(static_cast<int>(outline.advance_width));
+    }
+    return 0;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   if (subst_font && subst_font->IsBuiltInGenericFont()) {
     AdjustVariationParams(glyph_index, dest_width, weight);
   }
 
   FT_FaceRec* rec = GetRec();
+  if (!rec) {
+    return 0;
+  }
   int err = FT_Load_Glyph(
       rec, glyph_index, FT_LOAD_NO_SCALE | FT_LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH);
   if (err) {
@@ -1274,6 +1313,9 @@ ByteString CFX_Face::GetGlyphName(uint32_t glyph_index) {
     return ByteString(skrifa_result.c_str());
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return ByteString();
+  }
   char name[256] = {};
   FT_Get_Glyph_Name(GetRec(), glyph_index, name, sizeof(name));
   name[255] = 0;
@@ -1283,24 +1325,27 @@ ByteString CFX_Face::GetGlyphName(uint32_t glyph_index) {
 int CFX_Face::GetCharIndex(uint32_t code) {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (IsFontations()) {
-    FT_CharMap charmap = GetRec()->charmap;
-    if (charmap) {
-      if (charmap->encoding == FT_ENCODING_UNICODE) {
+    if (!GetRec()) {
+      if (selected_encoding_ == fxge::FontEncoding::kUnicode ||
+          selected_encoding_ == fxge::FontEncoding::kNone) {
         return static_cast<int>(skrifa_font_->font->unicode_to_gid(code));
       }
       if (skrifa_font_->font->font_type() == skrifa::FaceFormat::Type1 &&
           code <= 0xFF) {
-        if (charmap->encoding == FT_ENCODING_ADOBE_CUSTOM ||
-            charmap->encoding == FT_ENCODING_ADOBE_STANDARD ||
-            charmap->encoding == FT_ENCODING_ADOBE_EXPERT ||
-            charmap->encoding == FT_ENCODING_APPLE_ROMAN) {
-          return static_cast<int>(
-              skrifa_font_->font->code_to_gid(static_cast<uint8_t>(code)));
-        }
+        return static_cast<int>(
+            skrifa_font_->font->code_to_gid(static_cast<uint8_t>(code)));
       }
+      return 0;
+    }
+    FT_CharMap charmap = GetRec()->charmap;
+    if (charmap && charmap->encoding == FT_ENCODING_UNICODE) {
+      return static_cast<int>(skrifa_font_->font->unicode_to_gid(code));
     }
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return 0;
+  }
   return FT_Get_Char_Index(GetRec(), code);
 }
 
@@ -1310,6 +1355,9 @@ int CFX_Face::GetNameIndex(const char* name) {
     return static_cast<int>(skrifa_font_->font->name_index(name));
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return 0;
+  }
   return FT_Get_Name_Index(GetRec(), name);
 }
 
@@ -1319,6 +1367,9 @@ int CFX_Face::LoadGlyph(uint32_t glyph_index, bool scale) {
     return skrifa_font_->font->has_outline(glyph_index) ? 0 : -1;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return -1;
+  }
   FT_Int32 args = FT_LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH;
   if (!scale) {
     args |= FT_LOAD_NO_SCALE;
@@ -1333,10 +1384,16 @@ ByteString CFX_Face::GetPostscriptName() {
     return ByteString(ByteStringView(skrifa_result));
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return ByteString();
+  }
   return ByteString(FT_Get_Postscript_Name(GetRec()));
 }
 
 CFX_Size CFX_Face::GetPixelSize() const {
+  if (!GetRec()) {
+    return {64, 64};
+  }
   int pixel_size_x = GetRec()->size->metrics.x_ppem;
   int pixel_size_y = GetRec()->size->metrics.y_ppem;
   return {pixel_size_x, pixel_size_y};
@@ -1397,6 +1454,9 @@ std::optional<FX_RECT> CFX_Face::GetFontGlyphBBox(uint32_t glyph_index) {
 
 FX_RECT CFX_Face::GetCharBBox(uint32_t code, int glyph_index) {
   FX_RECT rect;
+  if (!GetRec() && !IsFontations()) {
+    return rect;
+  }
   FT_FaceRec* rec = GetRec();
   if (IsTricky()) {
     int err =
@@ -1496,56 +1556,74 @@ std::vector<CharCodeAndIndex> CFX_Face::GetCharCodesAndIndices(
 }
 
 CFX_Face::CharMap CFX_Face::GetCurrentCharMap() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  return GetRec()->charmap;
+  return GetRec() ? GetRec()->charmap : nullptr;
 }
 
 std::optional<fxge::FontEncoding> CFX_Face::GetCurrentCharMapEncoding() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  if (!GetRec()->charmap) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations() && !GetRec()) {
+    if (selected_encoding_ != fxge::FontEncoding::kNone) {
+      return selected_encoding_;
+    }
+    return fxge::FontEncoding::kUnicode;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec() || !GetRec()->charmap) {
     return std::nullopt;
   }
   return ToFontEncoding(GetRec()->charmap->encoding);
 }
 
 CFX_Face::CharMapId CFX_Face::GetCharMapIdByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
   return {.platform_id = GetCharMapPlatformIdByIndex(index),
           .encoding_id = GetCharMapEncodingIdByIndex(index)};
 }
 
 int CFX_Face::GetCharMapPlatformIdByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
+  if (!GetRec()) {
+    return 0;
+  }
   return GetCharMaps()[index]->platform_id;
 }
 
 int CFX_Face::GetCharMapEncodingIdByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
+  if (!GetRec()) {
+    return 0;
+  }
   return GetCharMaps()[index]->encoding_id;
 }
 
 fxge::FontEncoding CFX_Face::GetCharMapEncodingByIndex(size_t index) const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations() && !GetRec()) {
+    if (index == 0) {
+      return fxge::FontEncoding::kUnicode;
+    }
+    return fxge::FontEncoding::kAdobeCustom;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   return ToFontEncoding(GetCharMaps()[index]->encoding);
 }
 
 size_t CFX_Face::GetCharMapCount() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  return GetRec()->charmaps
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations() && !GetRec()) {
+    if (skrifa_font_->font->font_type() == skrifa::FaceFormat::Type1) {
+      return skrifa_font_->font->encoding() != skrifa::PsEncodingKind::None ? 2
+                                                                            : 1;
+    }
+    return 1;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+  return GetRec() && GetRec()->charmaps
              ? pdfium::checked_cast<size_t>(GetRec()->num_charmaps)
              : 0;
 }
 
 pdfium::span<const FT_CharMap> CFX_Face::GetCharMaps() const {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
+  if (!GetRec()) {
+    return {};
+  }
   size_t count = GetCharMapCount();
   if (count == 0) {
     return {};
@@ -1555,24 +1633,47 @@ pdfium::span<const FT_CharMap> CFX_Face::GetCharMaps() const {
 }
 
 void CFX_Face::SetCharMap(CharMap map) {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
-  FT_Set_Charmap(GetRec(), static_cast<FT_CharMap>(map));
+  if (GetRec()) {
+    FT_Set_Charmap(GetRec(), static_cast<FT_CharMap>(map));
+  }
 }
 
 void CFX_Face::SetCharMapByIndex(size_t index) {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations() && !GetRec()) {
+    SelectCharMap(GetCharMapEncodingByIndex(index));
+    return;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   CHECK_LT(index, GetCharMapCount());
   // SAFETY: required from library as enforced by check above.
   SetCharMap(UNSAFE_BUFFERS(GetRec()->charmaps[index]));
 }
 
 bool CFX_Face::SelectCharMap(fxge::FontEncoding encoding) {
-  // TODO(https://crbug.com/42271123): Implement charmap management in
-  // Skia/Fontations.
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (IsFontations() && !GetRec()) {
+    if (encoding == fxge::FontEncoding::kUnicode) {
+      selected_encoding_ = encoding;
+      return true;
+    }
+    if (skrifa_font_->font->font_type() == skrifa::FaceFormat::Type1 &&
+        skrifa_font_->font->encoding() != skrifa::PsEncodingKind::None) {
+      selected_encoding_ = encoding;
+      return true;
+    }
+    return false;
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return false;
+  }
   FT_Error error = FT_Select_Charmap(GetRec(), ToFTEncoding(encoding));
-  return !error;
+  if (!error) {
+    selected_encoding_ = encoding;
+    return true;
+  }
+  return false;
 }
 
 #if defined(PDF_ENABLE_XFA)
@@ -1584,7 +1685,7 @@ int CFX_Face::GetNumFaces() const {
         skrifa::get_num_faces(rust::Slice<const uint8_t>(data)));
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
-  return pdfium::checked_cast<int>(GetRec()->num_faces);
+  return GetRec() ? pdfium::checked_cast<int>(GetRec()->num_faces) : 1;
 }
 #endif  // defined(PDF_ENABLE_XFA)
 
@@ -1599,9 +1700,12 @@ bool CFX_Face::CanEmbed() {
                    skrifa::FsType::RestrictedLicenseEmbedding) |
                fxcrt::to_underlying(skrifa::FsType::BitmapEmbeddingOnly))) == 0;
     }
-    return false;
+    return true;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
+  if (!GetRec()) {
+    return true;
+  }
   FT_UShort fstype = FT_Get_FSType_Flags(GetRec());
   return (fstype & (FT_FSTYPE_RESTRICTED_LICENSE_EMBEDDING |
                     FT_FSTYPE_BITMAP_EMBEDDING_ONLY)) == 0;
@@ -1621,7 +1725,11 @@ CFX_Face::CFX_Face(
       skrifa_font_(std::move(skrifa_font))
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 {
+#if defined(PDF_ENABLE_FONTATIONS)
+  DCHECK(rec_ || skrifa_font_);
+#else
   DCHECK(rec_);
+#endif
 }
 
 #if defined(PDF_USE_SKIA)
@@ -1644,6 +1752,9 @@ void CFX_Face::AdjustVariationParams(int glyph_index,
   DCHECK_GE(dest_width, 0);
 
   FT_FaceRec* rec = GetRec();
+  if (!rec) {
+    return;
+  }
   ScopedFXFTMMVar variation_desc(rec);
   if (!variation_desc) {
     return;
