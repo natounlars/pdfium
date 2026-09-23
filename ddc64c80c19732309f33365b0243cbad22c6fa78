@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66d0799_787cb7ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-23T03:14:55Z",
+      "side": 1,
+      "message": "Right, I was planning that for a follow-up after this to refactor the parsing of the struct tree. Although if we are doing it in this CL, marking it as WIP in the mean time.",
+      "parentUuid": "3a9d0464_f74a200c",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a4c731_a3f97116",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-23T01:18:03Z",
       "side": 1,
       "message": "Can malformed PDFs take advantage of this and create an infinite loop? More generally, will doing this bypass the checks in AddPageNode()?",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46be8f3d_4da82358",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-23T03:14:55Z",
+      "side": 1,
+      "message": "Yeah taking another look it could loop here if a PDF is malformed. As I mentioned in the other CL though this CL would likely have to change significantly. Marking it as WIP in the interrim.",
+      "parentUuid": "c1a4c731_a3f97116",
       "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
