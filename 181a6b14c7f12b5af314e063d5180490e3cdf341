@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c602c54_23fc0f47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-23T19:30:36Z",
+      "side": 1,
+      "message": "Just \"fallback\"",
+      "parentUuid": "6eceda0d_3879a771",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "181a6b14c7f12b5af314e063d5180490e3cdf341",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98d859a_30cd1af7",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "855dad5b_5fa268cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-23T19:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98d859a_30cd1af7",
+      "revId": "181a6b14c7f12b5af314e063d5180490e3cdf341",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e075ee55_a7dbacdd",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-09-23T18:01:38Z",
       "side": 1,
       "message": "Never returns false? I guess?",
+      "revId": "181a6b14c7f12b5af314e063d5180490e3cdf341",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8fb881_cf0b0f91",
+        "filename": "core/fxge/skia/fx_skia_device.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-23T19:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e075ee55_a7dbacdd",
       "revId": "181a6b14c7f12b5af314e063d5180490e3cdf341",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
