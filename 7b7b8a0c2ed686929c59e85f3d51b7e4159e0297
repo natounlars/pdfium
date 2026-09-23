@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f742601_ae834c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T01:52:40Z",
+      "side": 1,
+      "message": "Please see comments on the next CL in the chain. Depending how how that CL progresses, this CL may change too.",
+      "revId": "7b7b8a0c2ed686929c59e85f3d51b7e4159e0297",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07611244_3b8be908",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T01:52:40Z",
+      "side": 1,
+      "message": "Get the array pointer once outside of the for-loop, like in earlier patchsets.",
+      "range": {
+        "startLine": 89,
+        "startChar": 47,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "7b7b8a0c2ed686929c59e85f3d51b7e4159e0297",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
