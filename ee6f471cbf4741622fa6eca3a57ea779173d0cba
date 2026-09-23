@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41634f11_fd2b15d6",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T01:07:19Z",
+      "side": 1,
+      "message": "Since line 75 already filtered out all the other object types, this line should always evaluate to true.",
+      "revId": "ee6f471cbf4741622fa6eca3a57ea779173d0cba",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77766b18_c01b591f",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-23T01:07:19Z",
+      "side": 1,
+      "message": "On line 85-86, where line 85 checked if the object is a dictionary, line 86 will never passes a  nullptr to AddPageNode(). This line can potentially pass in nullptr and cause a crash.",
+      "range": {
+        "startLine": 89,
+        "startChar": 20,
+        "endLine": 89,
+        "endChar": 40
+      },
+      "revId": "ee6f471cbf4741622fa6eca3a57ea779173d0cba",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
