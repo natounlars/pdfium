@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e4c908_f30b6784",
+        "filename": "core/fpdfapi/font/cpdf_type1font.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-24T18:30:39Z",
+      "side": 1,
+      "message": "It\u0027ll be helpful to have a comment here to explain why this works for Fontations.",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5564383c_c6a9ffe4",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-24T18:30:39Z",
+      "side": 1,
+      "message": "Define once near line 573 and initialize to false. Then only set it to true in the line 580 block.",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923a4bff_b28ed7e1",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-24T18:30:39Z",
+      "side": 1,
+      "message": "Move to top to cover all code paths.",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9407eaf_aaf19e22",
+        "filename": "core/fxge/fx_font.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-24T18:30:39Z",
+      "side": 1,
+      "message": "Is it easy for agl_unicode_to_name() return a slice/span instead of a bool, so line 219 can use that instead of searching for the NUL terminator?",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25580fde_1d07ac71",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-24T18:30:39Z",
+      "side": 1,
+      "message": "Maybe instead skip the test case if this is false?",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef38f45_080e02af",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-24T18:30:39Z",
+      "side": 1,
+      "message": "Are the outputs in these EXPECT_GT() calls deterministic? Use EXPECT_EQ()?",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 262,
+        "endChar": 13
+      },
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa53c69b_72cce541",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-24T18:30:39Z",
+      "side": 1,
+      "message": "Is the path count deterministic?",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
