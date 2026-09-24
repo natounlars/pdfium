@@ -35,9 +35,9 @@ WindowsPrintMode CFX_GEModule::GetPrintMode() {
 void CFX_GEModule::Create(
     std::optional<pdfium::span<const char* const>> user_font_paths,
     RendererType renderer_type,
-    CFX_FontMgr::FontBackend backend) {
+    CFX_FontMgr::FontBackend font_backend) {
   DCHECK(!g_GEModule);
-  g_GEModule = new CFX_GEModule(user_font_paths, renderer_type, backend);
+  g_GEModule = new CFX_GEModule(user_font_paths, renderer_type, font_backend);
   g_GEModule->platform_->Init();
   g_GEModule->font_mgr_->GetBuiltinMapper()->SetSystemFontInfo(
       g_GEModule->platform_->CreateDefaultSystemFontInfo());
@@ -57,13 +57,30 @@ CFX_GEModule* CFX_GEModule::Get() {
   return g_GEModule;
 }
 
+// static
+bool CFX_GEModule::IsFontations() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  return Get()->font_backend_ == CFX_FontMgr::FontBackend::kFontations;
+#else
+  return false;
+#endif
+}
+
+#if defined(PDF_USE_SKIA)
+// static
+bool CFX_GEModule::IsSkiaRenderer() {
+  return Get()->renderer_type_ == RendererType::kSkia;
+}
+#endif
+
 CFX_GEModule::CFX_GEModule(
     std::optional<pdfium::span<const char* const>> user_font_paths,
     RendererType renderer_type,
-    CFX_FontMgr::FontBackend backend)
+    CFX_FontMgr::FontBackend font_backend)
     : renderer_type_(renderer_type),
+      font_backend_(font_backend),
       platform_(PlatformIface::Create()),
-      font_mgr_(std::make_unique<CFX_FontMgr>(backend)),
+      font_mgr_(std::make_unique<CFX_FontMgr>(font_backend_)),
       user_font_paths_(user_font_paths) {}
 
 CFX_GEModule::~CFX_GEModule() = default;
