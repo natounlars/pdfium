@@ -85,6 +85,7 @@ class CFX_GEModule {
 
   static void Destroy();
   static CFX_GEModule* Get();
+  static bool IsFontations();
 
   CFX_FontMgr* GetFontMgr() const { return font_mgr_.get(); }
   PlatformIface* GetPlatform() const { return platform_.get(); }

@@ -57,6 +57,16 @@ CFX_GEModule* CFX_GEModule::Get() {
   return g_GEModule;
 }
 
+// static
+bool CFX_GEModule::IsFontations() {
+#if defined(PDF_ENABLE_FONTATIONS)
+  return Get()->GetFontMgr()->GetFontBackend() ==
+         CFX_FontMgr::FontBackend::kFontations;
+#else
+  return false;
+#endif
+}
+
 CFX_GEModule::CFX_GEModule(
     std::optional<pdfium::span<const char* const>> user_font_paths,
     RendererType renderer_type,
