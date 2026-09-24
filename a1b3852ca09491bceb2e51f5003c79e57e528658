@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6541b5_a2b78d47",
+        "filename": "core/fpdfapi/font/cpdf_type1font.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-24T19:24:02Z",
+      "side": 1,
+      "message": "Done, todo actually.",
+      "parentUuid": "d4e4c908_f30b6784",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5564383c_c6a9ffe4",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-24T18:30:39Z",
       "side": 1,
       "message": "Define once near line 573 and initialize to false. Then only set it to true in the line 580 block.",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c974bdc_0b932986",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-24T19:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5564383c_c6a9ffe4",
       "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d188ff_d6408343",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-24T19:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "923a4bff_b28ed7e1",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9407eaf_aaf19e22",
@@ -69,6 +123,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af52511_fd8bf7df",
+        "filename": "core/fxge/fx_font.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-24T19:24:02Z",
+      "side": 1,
+      "message": "Should be. Done.",
+      "parentUuid": "e9407eaf_aaf19e22",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25580fde_1d07ac71",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-09-24T18:30:39Z",
       "side": 1,
       "message": "Maybe instead skip the test case if this is false?",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec8f23f_e1c0780e",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-24T19:24:02Z",
+      "side": 1,
+      "message": "early return.",
+      "parentUuid": "25580fde_1d07ac71",
       "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -109,6 +199,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cfe1b82_1c74d0d5",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-24T19:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef38f45_080e02af",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 262,
+        "endChar": 13
+      },
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa53c69b_72cce541",
@@ -122,6 +236,24 @@
       "writtenOn": "2026-09-24T18:30:39Z",
       "side": 1,
       "message": "Is the path count deterministic?",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e5f39c_123ce481",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-24T19:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa53c69b_72cce541",
       "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
