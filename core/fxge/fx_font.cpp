@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include <algorithm>
+#include <array>
 
 #include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/bytestring.h"
@@ -19,6 +20,11 @@
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/freetype/fx_freetype.h"
 #include "core/fxge/text_glyph_pos.h"
+
+#if defined(PDF_ENABLE_FONTATIONS)
+#include "core/fxge/skrifa/src/main.rs.h"
+#include "third_party/rust/cxx/v1/cxx.h"
+#endif
 
 namespace {
 
@@ -196,10 +202,23 @@ uint16_t GetGlyphCountFromMaxp(pdfium::span<const uint8_t> maxp_table) {
 }
 
 wchar_t UnicodeFromAdobeName(const char* name) {
-  return (wchar_t)(FXFT_unicode_from_adobe_name(name) & 0x7FFFFFFF);
+#if defined(PDF_ENABLE_FONTATIONS)
+  uint32_t unicode = 0;
+  if (skrifa::agl_name_to_unicode(name, unicode)) {
+    return static_cast<wchar_t>(unicode);
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
+  return static_cast<wchar_t>(FXFT_unicode_from_adobe_name(name) & 0x7FFFFFFF);
 }
 
 ByteString AdobeNameFromUnicode(wchar_t unicode) {
+#if defined(PDF_ENABLE_FONTATIONS)
+  std::array<uint8_t, 64> skrifa_glyph_name = {};
+  if (skrifa::agl_unicode_to_name(static_cast<uint32_t>(unicode),
+                                  rust::Slice<uint8_t>(skrifa_glyph_name))) {
+    return ByteString(reinterpret_cast<const char*>(skrifa_glyph_name.data()));
+  }
+#endif  // defined(PDF_ENABLE_FONTATIONS)
   char glyph_name[64];
   FXFT_adobe_name_from_unicode(glyph_name, unicode);
   return ByteString(glyph_name);
