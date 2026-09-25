@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02524357_0f99e546",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3941b47_a726f99e",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e958d5b3_7011805f",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-09-25T00:45:32Z",
       "side": 1,
       "message": "Use backticks.",
+      "range": {
+        "startLine": 598,
+        "startChar": 65,
+        "endLine": 598,
+        "endChar": 66
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc8998f_1dede708",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e958d5b3_7011805f",
       "range": {
         "startLine": 598,
         "startChar": 65,
@@ -70,6 +118,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9121929b_9b19d9bf",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f72f3431_02fd8cfe",
+      "range": {
+        "startLine": 600,
+        "startChar": 36,
+        "endLine": 600,
+        "endChar": 37
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3072dba9_26f25bdd",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-09-25T00:45:32Z",
       "side": 1,
       "message": "Why FPDF_StructElement_GetRawTypeValue() and not FPDF_StructElement_GetRawType()?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253b49a7_30693f80",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3072dba9_26f25bdd",
       "range": {
         "startLine": 223,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65007f4_2c49d158",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "Perhaps FPDF_WCHAR?",
+      "parentUuid": "d60875aa_3dc2df5f",
+      "range": {
+        "startLine": 224,
+        "startChar": 35,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062ba3c1_f51d997f",
@@ -129,6 +249,30 @@
       "writtenOn": "2026-09-25T00:45:32Z",
       "side": 1,
       "message": "Simiarly use size_t instead of unsigned long?",
+      "range": {
+        "startLine": 225,
+        "startChar": 35,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ad4a8e_3fb8416b",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "062ba3c1_f51d997f",
       "range": {
         "startLine": 225,
         "startChar": 35,
@@ -156,6 +300,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7b4b2c_63a5513e",
+        "filename": "testing/resources/raw_type_text.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "If you were refering to object 5, I copied most of this PDF over from `tagged_actual_text.in` and this (alongside many other PDFs) have this. Removed nonetheless.",
+      "parentUuid": "4885d41f_0696cd5a",
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f34c35a2_da85313f",
@@ -169,6 +331,24 @@
       "writtenOn": "2026-09-25T00:45:32Z",
       "side": 1,
       "message": "Does the transparency matter?",
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127a625f_6cc6d1f3",
+        "filename": "testing/resources/raw_type_text.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:36:11Z",
+      "side": 1,
+      "message": "Nope but I copied it over from another PDF for which I believe this didn\u0027t matter either, may be worth editing that in a follow up. Removed.",
+      "parentUuid": "f34c35a2_da85313f",
       "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
