@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f00602_4f496afb",
+        "filename": "core/fpdftext/cpdf_linkextract.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:38:26Z",
+      "side": 1,
+      "message": "Passing `WideString` by value here instead of by reference will cause unnecessary allocations and copies on every call, defeating the performance benefits of this CL. This should be changed to take `WideStringView str`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "090c5ec0e7960a92728ba2397496d5b4c8a32134",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6255b652_af06dcdf",
+        "filename": "core/fpdftext/cpdf_linkextract.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:38:26Z",
+      "side": 1,
+      "message": "The `(wchar_t)` cast is unnecessary here. Since `str` is a `WideStringView`, its elements natively return a character type that can be compared directly with `charToFind`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "090c5ec0e7960a92728ba2397496d5b4c8a32134",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae86c41_cc8f340f",
+        "filename": "fxbarcode/oned/BC_OnedEAN13Writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:38:26Z",
+      "side": 1,
+      "message": "The explicit `(char)` cast is redundant since indexing a `ByteStringView` will natively yield a character type.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "090c5ec0e7960a92728ba2397496d5b4c8a32134",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4fbf2e_1a9bbae5",
+        "filename": "fxbarcode/oned/BC_OnedEAN8Writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:38:26Z",
+      "side": 1,
+      "message": "The explicit `(char)` cast is redundant since indexing a `ByteStringView` will natively yield a character type.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "090c5ec0e7960a92728ba2397496d5b4c8a32134",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211b070f_6b7b6e8e",
+        "filename": "fxbarcode/pdf417/BC_PDF417HighLevelEncoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:38:26Z",
+      "side": 1,
+      "message": "Since `msg` is a `WideStringView`, `msg.First(6)` returns a view. If `kMacro05Header` is compatible, `left` can be declared as a `WideStringView` to avoid allocating a completely new `WideString` object.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "090c5ec0e7960a92728ba2397496d5b4c8a32134",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada63e6b_71c3b7c0",
+        "filename": "fxjs/cjs_publicmethods.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:38:26Z",
+      "side": 1,
+      "message": "The explicit `(wchar_t)` cast is unnecessary here. Indexing a `WideStringView` natively returns a character type that is perfectly comparable with `c`.",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 0
+      },
+      "revId": "090c5ec0e7960a92728ba2397496d5b4c8a32134",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
