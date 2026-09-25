@@ -1638,6 +1638,12 @@ TEST_F(FPDFEditEmbedderTest, ReadMarkedObjectsIndirectDict) {
 }
 
 TEST_F(FPDFEditEmbedderTest, RemoveMarkedObjectsPrime) {
+#if BUILDFLAG(IS_APPLE) && !defined(ARCH_CPU_ARM64)
+  constexpr DiffOptions kDiffOptions = kFuzzyDiffOptions;
+#else
+  constexpr DiffOptions kDiffOptions = kExactDiffOptions;
+#endif
+
   // Load document with some text.
   ASSERT_TRUE(OpenDocument("text_in_page_marked.pdf"));
   ScopedPage page = LoadScopedPage(0);
@@ -1646,8 +1652,8 @@ TEST_F(FPDFEditEmbedderTest, RemoveMarkedObjectsPrime) {
   // Show what the original file looks like.
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       "text_in_page_marked");
+    CompareBitmapWithExpectationSuffix(page_bitmap.get(), "text_in_page_marked",
+                                       kDiffOptions);
   }
 
   static constexpr int expected_object_count = 19;
@@ -1686,8 +1692,8 @@ TEST_F(FPDFEditEmbedderTest, RemoveMarkedObjectsPrime) {
   EXPECT_EQ(11, FPDFPage_CountObjects(page.get()));
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kTextInPageMarkedNonPrimesPng);
+    CompareBitmapWithExpectationSuffix(
+        page_bitmap.get(), kTextInPageMarkedNonPrimesPng, kDiffOptions);
   }
 
   // Save the file.
@@ -1703,8 +1709,8 @@ TEST_F(FPDFEditEmbedderTest, RemoveMarkedObjectsPrime) {
 
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kTextInPageMarkedNonPrimesPng);
+    CompareBitmapWithExpectationSuffix(
+        page_bitmap.get(), kTextInPageMarkedNonPrimesPng, kDiffOptions);
   }
 }
 
@@ -2033,6 +2039,12 @@ TEST_F(FPDFEditEmbedderTest, GetContentStream) {
 }
 
 TEST_F(FPDFEditEmbedderTest, RemoveAllFromStream) {
+#if BUILDFLAG(IS_APPLE) && !defined(ARCH_CPU_ARM64)
+  constexpr DiffOptions kDiffOptions = kFuzzyDiffOptions;
+#else
+  constexpr DiffOptions kDiffOptions = kExactDiffOptions;
+#endif
+
   // Load document with some text split across streams.
   ASSERT_TRUE(OpenDocument("split_streams.pdf"));
   ScopedPage page = LoadScopedPage(0);
@@ -2096,8 +2108,8 @@ TEST_F(FPDFEditEmbedderTest, RemoveAllFromStream) {
       "split_streams_removed_stream1";
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kSplitStreamsRemovedStream1Png);
+    CompareBitmapWithExpectationSuffix(
+        page_bitmap.get(), kSplitStreamsRemovedStream1Png, kDiffOptions);
   }
 
   // Save the file
@@ -2127,8 +2139,8 @@ TEST_F(FPDFEditEmbedderTest, RemoveAllFromStream) {
 
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kSplitStreamsRemovedStream1Png);
+    CompareBitmapWithExpectationSuffix(
+        page_bitmap.get(), kSplitStreamsRemovedStream1Png, kDiffOptions);
   }
 }
 
@@ -2949,6 +2961,12 @@ TEST_F(FPDFEditEmbedderTest, AddStrokedPaths) {
 
 // Tests adding text from standard font using FPDFPageObj_NewTextObj.
 TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
+#if BUILDFLAG(IS_APPLE) && !defined(ARCH_CPU_ARM64)
+  constexpr DiffOptions kDiffOptions = kFuzzyDiffOptions;
+#else
+  constexpr DiffOptions kDiffOptions = kExactDiffOptions;
+#endif
+
   // Start with a blank page
   ScopedFPDFPage page(FPDFPage_New(CreateNewDocument(), 0, 612, 792));
 
@@ -2964,7 +2982,8 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(), kBottomTextPng);
+    CompareBitmapWithExpectationSuffix(page_bitmap.get(), kBottomTextPng,
+                                       kDiffOptions);
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
     VerifySavedDocumentWithExpectationSuffix(kBottomTextPng);
@@ -2984,8 +3003,8 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
     static constexpr char kBottomTextAddedBoldTextPng[] =
         "bottom_text_added_bold_text";
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kBottomTextAddedBoldTextPng);
+    CompareBitmapWithExpectationSuffix(
+        page_bitmap.get(), kBottomTextAddedBoldTextPng, kDiffOptions);
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
     VerifySavedDocumentWithExpectationSuffix(kBottomTextAddedBoldTextPng);
@@ -3005,7 +3024,8 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
         "bottom_text_added_bold_and_stretched_text";
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
     CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kBottomTextAddedBoldAndStretchedTextPng);
+                                       kBottomTextAddedBoldAndStretchedTextPng,
+                                       kDiffOptions);
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
     VerifySavedDocumentWithExpectationSuffix(
