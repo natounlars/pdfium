@@ -46,6 +46,30 @@
       },
       "revId": "304b34eee1617629db038bc0fc7ac0b5d8abdf2e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37115cf8_534e0da3",
+        "filename": "testing/resources/raw_type_text.in",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T17:08:09Z",
+      "side": 1,
+      "message": "Reminder to regenerate the PDF.",
+      "parentUuid": "c910f280_433dc33c",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "304b34eee1617629db038bc0fc7ac0b5d8abdf2e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
