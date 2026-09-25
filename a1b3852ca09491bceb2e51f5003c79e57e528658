@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fabec11_3d61f0f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T17:11:31Z",
+      "side": 1,
+      "message": "Still doing this, just in a different file now, so mention it?",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4e4c908_f30b6784",
         "filename": "core/fpdfapi/font/cpdf_type1font.cpp",
         "patchSetId": 9
@@ -213,6 +230,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "2ef38f45_080e02af",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 262,
+        "endChar": 13
+      },
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db02d82_b9aea8df",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T17:11:31Z",
+      "side": 1,
+      "message": "Got more with the bitmap dimensions.",
+      "parentUuid": "9cfe1b82_1c74d0d5",
       "range": {
         "startLine": 262,
         "startChar": 4,
