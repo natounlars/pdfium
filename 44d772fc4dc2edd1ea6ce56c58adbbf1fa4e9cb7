@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "193909ff_bef7d17c",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d19af9_370a510c",
+      "revId": "44d772fc4dc2edd1ea6ce56c58adbbf1fa4e9cb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55137c02_0cb2f68d",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-09-25T06:38:54Z",
       "side": 1,
       "message": "Drop.\n\n\n```suggestion\n//          buflen         -   The length of the buffer. May be 0.\n```",
+      "range": {
+        "startLine": 212,
+        "startChar": 55,
+        "endLine": 212,
+        "endChar": 66
+      },
+      "revId": "44d772fc4dc2edd1ea6ce56c58adbbf1fa4e9cb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2370196_721cb03e",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T06:49:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "55137c02_0cb2f68d",
       "range": {
         "startLine": 212,
         "startChar": 55,
