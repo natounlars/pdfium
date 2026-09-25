@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cdcd63_b1783dc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T18:45:06Z",
+      "side": 1,
+      "message": "Based on the subject line, how about only changing pdfium_test in this CL?",
+      "revId": "cbe83dbd5f7aa19db7977ecd354ac919d3a0aa1d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b12de53c_9ba2bb86",
