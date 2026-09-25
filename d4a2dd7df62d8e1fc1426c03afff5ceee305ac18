@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3fa828_5f607021",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T18:32:45Z",
+      "side": 1,
+      "message": "wrap",
+      "revId": "d4a2dd7df62d8e1fc1426c03afff5ceee305ac18",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "de89c122_172bb029",
@@ -14,6 +31,46 @@
       "writtenOn": "2026-09-25T18:12:24Z",
       "side": 1,
       "message": "Last one in this chain.",
+      "revId": "d4a2dd7df62d8e1fc1426c03afff5ceee305ac18",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23920274_d3f663a1",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T18:32:45Z",
+      "side": 1,
+      "message": "Use kLcdFilterWeights\u0027s size?",
+      "range": {
+        "startLine": 1053,
+        "startChar": 30,
+        "endLine": 1053,
+        "endChar": 31
+      },
+      "revId": "d4a2dd7df62d8e1fc1426c03afff5ceee305ac18",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b2a909_9fd534b1",
+        "filename": "testing/SUPPRESSIONS",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T18:32:45Z",
+      "side": 1,
+      "message": "Don\u0027t swap places with line 417?",
       "revId": "d4a2dd7df62d8e1fc1426c03afff5ceee305ac18",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
