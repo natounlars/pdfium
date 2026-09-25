@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0329056_2ac9ff9c",
+        "filename": "core/fxge/cfx_fontmapper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:33:48Z",
+      "side": 1,
+      "message": "`CFX_ReadOnlySpanStream` is used here, so `core/fxcrt/cfx_read_only_span_stream.h` should be included.",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 0
+      },
+      "revId": "246cc41685fd9359d9ad53746d208add53f5a0f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
