@@ -17,28 +17,24 @@ class CFX_DIBitmap;
 
 namespace fxcodec {
 
+class CFX_DIBAttribute;
+
 class RustJpegContext final : public ProgressiveDecoderContext {
  public:
   explicit RustJpegContext(ProgressiveDecoderContextDelegate* delegate);
   ~RustJpegContext() override;
 
+  // ProgressiveDecoderContext:
+  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
+
+ private:
   bool ReadHeader();
   bool ProcessData();
 
-  uint32_t width() const { return width_; }
-  uint32_t height() const { return height_; }
-  int num_components() const { return num_components_; }
-  uint16_t x_density() const { return x_density_; }
-  uint16_t y_density() const { return y_density_; }
-  uint8_t density_unit() const { return density_unit_; }
-
-  // ProgressiveDecoderContext:
-  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
-
- private:
   enum class State {
     kNoDecoder,
     kGotHeader,
