@@ -175,16 +175,6 @@ CFX_PointF ToCFXPointF(const skrifa::Point& pt) {
   return CFX_PointF(pt.x, pt.y);
 }
 
-void CloseContours(pdfium::span<FT_Vector> points,
-                   std::vector<uint16_t>& contours) {
-  if (!points.empty()) {
-    uint16_t last = static_cast<uint16_t>(points.size() - 1);
-    if (contours.empty() || contours.back() != last) {
-      contours.push_back(last);
-    }
-  }
-}
-
 std::unique_ptr<CFX_Path> ConvertOutline(const skrifa::Outline& outline) {
   if (outline.verbs.empty() || outline.points.empty()) {
     return nullptr;
@@ -245,88 +235,6 @@ std::unique_ptr<CFX_Path> ConvertOutline(const skrifa::Outline& outline) {
     }
   }
   return skrifa_path;
-}
-
-struct ConvertedFTOutline {
-  std::vector<FT_Vector> points;
-  std::vector<unsigned char> tags;
-  std::vector<unsigned short> contours;
-};
-
-FT_Vector ToFTVector(const skrifa::Point& p, const CFX_Matrix& scaled_matrix) {
-  CFX_PointF pt = scaled_matrix.Transform(ToCFXPointF(p));
-  return {static_cast<FT_Pos>(std::round(pt.x)),
-          static_cast<FT_Pos>(std::round(pt.y))};
-}
-
-ConvertedFTOutline ConvertToFTOutline(const skrifa::Outline& outline,
-                                      const CFX_Matrix& matrix,
-                                      int upem,
-                                      float x_scale) {
-  const float scale = kFixedPpem / upem;
-  const CFX_Matrix scaled_matrix(matrix.a * scale * x_scale, matrix.b * scale,
-                                 matrix.c * scale * x_scale, matrix.d * scale,
-                                 0, 0);
-  ConvertedFTOutline result;
-  size_t point_idx = 0;
-  for (auto verb : outline.verbs) {
-    switch (verb) {
-      case skrifa::PathVerb::MoveTo: {
-        if (point_idx >= outline.points.size()) {
-          break;
-        }
-        CloseContours(result.points, result.contours);
-        result.points.push_back(
-            ToFTVector(outline.points[point_idx++], scaled_matrix));
-        result.tags.push_back(FT_CURVE_TAG_ON);
-        break;
-      }
-      case skrifa::PathVerb::LineTo: {
-        if (point_idx >= outline.points.size()) {
-          break;
-        }
-        result.points.push_back(
-            ToFTVector(outline.points[point_idx++], scaled_matrix));
-        result.tags.push_back(FT_CURVE_TAG_ON);
-        break;
-      }
-      case skrifa::PathVerb::QuadTo: {
-        if (point_idx + 1 >= outline.points.size()) {
-          break;
-        }
-        result.points.push_back(
-            ToFTVector(outline.points[point_idx++], scaled_matrix));
-        result.tags.push_back(FT_CURVE_TAG_CONIC);
-
-        result.points.push_back(
-            ToFTVector(outline.points[point_idx++], scaled_matrix));
-        result.tags.push_back(FT_CURVE_TAG_ON);
-        break;
-      }
-      case skrifa::PathVerb::CurveTo: {
-        if (point_idx + 2 >= outline.points.size()) {
-          break;
-        }
-        result.points.push_back(
-            ToFTVector(outline.points[point_idx++], scaled_matrix));
-        result.tags.push_back(FT_CURVE_TAG_CUBIC);
-
-        result.points.push_back(
-            ToFTVector(outline.points[point_idx++], scaled_matrix));
-        result.tags.push_back(FT_CURVE_TAG_CUBIC);
-
-        result.points.push_back(
-            ToFTVector(outline.points[point_idx++], scaled_matrix));
-        result.tags.push_back(FT_CURVE_TAG_ON);
-        break;
-      }
-      case skrifa::PathVerb::Close:
-        CloseContours(result.points, result.contours);
-        break;
-    }
-  }
-  CloseContours(result.points, result.contours);
-  return result;
 }
 
 // Backing store for an FT_Outline built from a skrifa outline. FreeType does
@@ -912,58 +820,59 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations() && !GetRec()) {
     skrifa::Outline outline;
-    if (!skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+    bool has_outline = false;
+    if (IsTtOt()) {
+      has_outline = skrifa_font_->font->hinted_outline(
+          glyph_index, kFixedPpem, /*is_pedantic=*/false, outline);
+    }
+    if (!has_outline) {
+      has_outline =
+          skrifa_font_->font->scaled_outline(glyph_index, kFixedPpem, outline);
+    }
+    if (!has_outline) {
       return nullptr;
     }
-    const int upem = GetUnitsPerEm();
-    if (upem <= 0) {
+    std::optional<FtOutlineData> converted = BuildFtOutline(outline);
+    if (!converted.has_value()) {
       return nullptr;
     }
 
-    CFX_Matrix effective_matrix = matrix;
+    FT_Matrix ft_matrix;
+    ft_matrix.xx = matrix.a / 64 * 65536;
+    ft_matrix.xy = matrix.c / 64 * 65536;
+    ft_matrix.yx = matrix.b / 64 * 65536;
+    ft_matrix.yy = matrix.d / 64 * 65536;
     if (subst_font) {
       int skew = subst_font->GetEffectiveSkew(is_cid_font);
       if (skew) {
         if (is_vertical) {
-          effective_matrix.b += effective_matrix.d * skew / 100.0f;
+          ft_matrix.yx += ft_matrix.yy * skew / 100;
         } else {
-          effective_matrix.c -= effective_matrix.a * skew / 100.0f;
+          ft_matrix.xy -= ft_matrix.xx * skew / 100;
         }
       }
     }
 
     const bool is_lcd = (anti_alias == FontAntiAliasingMode::kLcd);
-    const float x_scale = is_lcd ? 3.0f : 1.0f;
-
-    ConvertedFTOutline converted =
-        ConvertToFTOutline(outline, effective_matrix, upem, x_scale);
-    if (converted.points.empty() || converted.contours.empty()) {
-      return nullptr;
-    }
 
     FT_Outline ft_outline;
-    ft_outline.n_points = static_cast<short>(converted.points.size());
-    ft_outline.n_contours = static_cast<short>(converted.contours.size());
-    ft_outline.points = converted.points.data();
-    ft_outline.tags = converted.tags.data();
-    ft_outline.contours = converted.contours.data();
-    ft_outline.flags = FT_OUTLINE_NONE;
+    ft_outline.n_points = static_cast<short>(converted->points.size());
+    ft_outline.n_contours = static_cast<short>(converted->contours.size());
+    ft_outline.points = converted->points.data();
+    ft_outline.tags = converted->tags.data();
+    ft_outline.contours = converted->contours.data();
+    ft_outline.flags = FT_OUTLINE_SMART_DROPOUTS;
+    FT_Outline_Transform(&ft_outline, &ft_matrix);
 
     if (subst_font) {
-      int32_t ft_matrix_xx = static_cast<int32_t>(matrix.a * 1024.0f);
-      int32_t ft_matrix_xy = static_cast<int32_t>(matrix.c * 1024.0f);
-      int skew = subst_font->GetEffectiveSkew(is_cid_font);
-      if (skew && !is_vertical) {
-        ft_matrix_xy -= ft_matrix_xx * skew / 100;
-      }
       int level = subst_font->GetEmboldenLevelForRender(
-          is_cid_font, ft_matrix_xx, ft_matrix_xy);
+          is_cid_font, static_cast<int32_t>(ft_matrix.xx),
+          static_cast<int32_t>(ft_matrix.xy));
       if (level < 0) {
         return nullptr;
       }
       if (level > 0) {
-        int x_strength = is_lcd ? level * 3 : level;
-        FT_Outline_EmboldenXY(&ft_outline, x_strength, level);
+        FT_Outline_Embolden(&ft_outline, level);
       }
     }
 
@@ -983,17 +892,21 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
     int bitmap_left;
     int bitmap_top = y_top;
     if (is_lcd) {
-      int normal_left =
-          static_cast<int>(std::floor(static_cast<float>(x_left) / 3.0f));
-      int normal_right =
-          static_cast<int>(std::ceil(static_cast<float>(x_right) / 3.0f));
+      // Pad by 2/3 of a pixel (43 in 26.6 fixed-point) on each side to
+      // accommodate the 5-tap LCD filter, matching FreeType's ft_lcd_padding()
+      // and ft_glyphslot_preset_bitmap().
+      int normal_left = static_cast<int>((cbox.xMin - 43) >> 6);
+      int normal_right = static_cast<int>((cbox.xMax + 43 + 63) >> 6);
       int normal_width = normal_right - normal_left;
       if (normal_width <= 0) {
         return nullptr;
       }
       dib_width = normal_width * 3;
       bitmap_left = normal_left;
-      FT_Outline_Translate(&ft_outline, -normal_left * 3 * 64, -y_bottom * 64);
+      FT_Outline_Translate(&ft_outline, -normal_left * 64, -y_bottom * 64);
+      for (auto& pt : converted->points) {
+        pt.x *= 3;
+      }
     } else {
       dib_width = width;
       bitmap_left = x_left;
@@ -1028,6 +941,35 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
                                       &ft_bitmap);
     if (error) {
       return nullptr;
+    }
+
+    if (is_lcd) {
+      // Apply FreeType's FT_LCD_FILTER_DEFAULT 5-tap filter across each
+      // scanline, matching ft_smooth_lcd_spans().
+      static constexpr std::array<uint8_t, 5> kLcdFilterWeights = {
+          0x08, 0x4d, 0x56, 0x4d, 0x08};
+      std::vector<uint8_t> raw_row(dib_width);
+      for (int row = 0; row < height; ++row) {
+        pdfium::span<uint8_t> scanline =
+            new_bitmap->GetWritableScanline(row).first(
+                static_cast<size_t>(dib_width));
+        std::ranges::copy(scanline, raw_row.begin());
+        std::ranges::fill(scanline, 0);
+        for (int x = 0; x < dib_width; ++x) {
+          uint8_t coverage = raw_row[x];
+          if (coverage == 0) {
+            continue;
+          }
+          for (int i = 0; i < 5; ++i) {
+            int dst_x = x + i - 2;
+            if (dst_x >= 0 && dst_x < dib_width) {
+              scanline[dst_x] = pdfium::saturated_cast<uint8_t>(
+                  scanline[dst_x] +
+                  ((coverage * kLcdFilterWeights[i] + 85) >> 8));
+            }
+          }
+        }
+      }
     }
 
     return std::make_unique<CFX_GlyphBitmap>(CFX_Point(bitmap_left, bitmap_top),
