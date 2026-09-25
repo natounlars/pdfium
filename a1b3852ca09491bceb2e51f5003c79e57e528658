@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "841eae8a_e3e0a7ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fabec11_3d61f0f5",
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4e4c908_f30b6784",
@@ -254,6 +272,30 @@
       "side": 1,
       "message": "Got more with the bitmap dimensions.",
       "parentUuid": "9cfe1b82_1c74d0d5",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 262,
+        "endChar": 13
+      },
+      "revId": "a1b3852ca09491bceb2e51f5003c79e57e528658",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417f0bbc_23a43521",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7db02d82_b9aea8df",
       "range": {
         "startLine": 262,
         "startChar": 4,
