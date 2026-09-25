@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3941b47_a726f99e",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "Should use GetNameFor(), like line 31. Then line 31 can call this too. Line 48 should also use GetNameFor(), but that can be its own CL.",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e958d5b3_7011805f",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "Use backticks.",
+      "range": {
+        "startLine": 598,
+        "startChar": 65,
+        "endLine": 598,
+        "endChar": 66
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72f3431_02fd8cfe",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "\u0027u\u0027 not needed?",
+      "range": {
+        "startLine": 600,
+        "startChar": 36,
+        "endLine": 600,
+        "endChar": 37
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3072dba9_26f25bdd",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "Why FPDF_StructElement_GetRawTypeValue() and not FPDF_StructElement_GetRawType()?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 34
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60875aa_3dc2df5f",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "Can this use a better type than void?",
+      "range": {
+        "startLine": 224,
+        "startChar": 35,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062ba3c1_f51d997f",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "Simiarly use size_t instead of unsigned long?",
+      "range": {
+        "startLine": 225,
+        "startChar": 35,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4885d41f_0696cd5a",
+        "filename": "testing/resources/raw_type_text.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "Empty object?",
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34c35a2_da85313f",
+        "filename": "testing/resources/raw_type_text.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T00:45:32Z",
+      "side": 1,
+      "message": "Does the transparency matter?",
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
