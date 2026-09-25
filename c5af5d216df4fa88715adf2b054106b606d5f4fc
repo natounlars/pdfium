@@ -236,6 +236,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e82784a_af7f0491",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T16:08:38Z",
+      "side": 1,
+      "message": "Given that everything else uses UTF-16LE, using a byte type (unsigned short, char, etc.) would cause inconsistencies with existing APIs that return a buffer in UTF-16LE",
+      "parentUuid": "f65007f4_2c49d158",
+      "range": {
+        "startLine": 224,
+        "startChar": 35,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062ba3c1_f51d997f",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "062ba3c1_f51d997f",
+      "range": {
+        "startLine": 225,
+        "startChar": 35,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "c5af5d216df4fa88715adf2b054106b606d5f4fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5f52ab_5c396597",
+        "filename": "public/fpdf_structtree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T16:08:38Z",
+      "side": 1,
+      "message": "Update: Would prefer keeping this ul unless I am missing something, size_t requires an extra cast later on due to -Wshadow.",
+      "parentUuid": "d4ad4a8e_3fb8416b",
       "range": {
         "startLine": 225,
         "startChar": 35,

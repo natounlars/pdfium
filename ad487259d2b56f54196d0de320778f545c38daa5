@@ -16,6 +16,24 @@
       "message": "It\u0027s giving... race condition... will work on it.",
       "revId": "ad487259d2b56f54196d0de320778f545c38daa5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019744f3_a26495cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-25T16:08:38Z",
+      "side": 1,
+      "message": "Wait a minute, these are mostly windows build failures, and x86 isn\u0027t crashing it just is returning 4 pixels different everywhere...\n\nPerhaps https://pdfium-review.googlesource.com/c/pdfium/+/158750 CL caused some differences which a following CL may have fixed, but I haven\u0027t rebased on it yet.\n\nWell no race condition then mb - just a combination of -Wshorten and test expectations.",
+      "parentUuid": "955febb1_f9bf4548",
+      "revId": "ad487259d2b56f54196d0de320778f545c38daa5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
