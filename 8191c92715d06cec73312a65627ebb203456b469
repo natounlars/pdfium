@@ -1,5 +1,46 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4652bff7_4025cc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:36:52Z",
+      "side": 1,
+      "message": "Clearing draft comments on dead cl",
+      "revId": "8191c92715d06cec73312a65627ebb203456b469",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515f2d19_a1d22b71",
+        "filename": "core/fxge/cfx_folderfontinfo.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-25T17:36:52Z",
+      "side": 1,
+      "message": "You are completely right. The current code (and the original code before this CL) returns `0` for `kTableNone` when loading a TTC font. \n\n`CFX_FontMapper::UseExternalSubst` uses the size returned by `kTableNone` to reconstruct the font face offset by computing `ttc_size - font_size`. If this returns `0`, the computed offset is exactly the file size (i.e. `ttc_size - 0 \u003d ttc_size`), which causes `GetTTCIndex` to look for the face index out-of-bounds, breaking `.ttc` handling.\n\nYour proposed fix handles this correctly by allowing `CFX_FontMapper` to recover the offset via `ttc_size - (ttc_size - font_offset) \u003d font_offset`.\n\nHere is how you can integrate your fix into the new span-based logic:\n```cpp\n    // For TTC, return the size of the file from the face offset to the end.\n    // This allows CFX_FontMapper to correctly reconstruct the face index.\n    size_to_read \u003d font-\u003efont_offset_ ? font-\u003efile_size_ - font-\u003efont_offset_\n                                      : font-\u003efile_size_;\n```",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 0
+      },
+      "revId": "8191c92715d06cec73312a65627ebb203456b469",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
