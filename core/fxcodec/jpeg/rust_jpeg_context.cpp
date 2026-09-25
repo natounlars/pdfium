@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "core/fxcodec/cfx_codec_memory.h"
+#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/jpeg/rust_jpeg_ffi.rs.h"
 #include "core/fxcodec/progressive_decoder_context_delegate.h"
 #include "core/fxcrt/check.h"
@@ -129,6 +130,38 @@ bool RustJpegContext::ProcessData() {
 
 void RustJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
+}
+
+bool RustJpegContext::DetectImageType(ImageInfo* info,
+                                      CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  while (!ReadHeader()) {
+    if (state_ == State::kError) {
+      return false;
+    }
+    FXCODEC_STATUS status = FXCODEC_STATUS::kError;
+    if (!delegate_->ReadMoreData(std::nullopt, &status)) {
+      return false;
+    }
+  }
+  if (width_ == 0 || height_ == 0) {
+    return false;
+  }
+  info->width = width_;
+  info->height = height_;
+  info->components_count = num_components_;
+  info->bits_per_component = 8;
+  info->format = src_format_;
+  info->palette = {};
+#if defined(PDF_ENABLE_XFA)
+  if (attribute) {
+    attribute->x_dpi_ = x_density_;
+    attribute->y_dpi_ = y_density_;
+    attribute->dpi_unit_ =
+        static_cast<CFX_DIBAttribute::ResUnit>(density_unit_);
+  }
+#endif
+  return true;
 }
 
 FXCODEC_STATUS RustJpegContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
