@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c1d86b_e6d3f2a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T01:42:41Z",
+      "side": 1,
+      "message": "Red bots. Also mac_xfa_skia_rust_x86 is red because I just upgraded to macOS 15. Working on that...",
+      "revId": "dba478118f527f95c0a4ee903af8f83ddbd0d6c0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
