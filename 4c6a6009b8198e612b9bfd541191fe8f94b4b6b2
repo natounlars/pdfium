@@ -39,6 +39,24 @@
       "message": "Could chain with the EXPECT_CALL at line 215. Then, I think InSequence won\u0027t be needed?",
       "revId": "4c6a6009b8198e612b9bfd541191fe8f94b4b6b2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bfad0ed_caf7ba97",
+        "filename": "core/fxge/cfx_fontmapper_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-25T21:21:31Z",
+      "side": 1,
+      "message": "Next CL in the chain is going to reduce the loop to a single EXPECT_CALL() anyway.",
+      "parentUuid": "5376440b_1b4809fd",
+      "revId": "4c6a6009b8198e612b9bfd541191fe8f94b4b6b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
