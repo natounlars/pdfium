@@ -40,6 +40,24 @@ CPDF_StructElement::~CPDF_StructElement() {
   }
 }
 
+void CPDF_StructElement::BuildElementTree(size_t depth) {
+  constexpr size_t kMaxDepth = 32;
+  if (depth > kMaxDepth) {
+    return;
+  }
+
+  // Only element_ needs to be filled in as all others are already filled by
+  // LoadKids() in the class CTOR.
+  for (size_t i = 0; i < kids_.size(); ++i) {
+    if (!kids_[i].dict_) {
+      continue;
+    }
+    kids_[i].element_ =
+        pdfium::MakeRetain<CPDF_StructElement>(tree_, kids_[i].dict_);
+    kids_[i].element_->BuildElementTree(depth + 1);
+  }
+}
+
 ByteString CPDF_StructElement::GetObjType() const {
   return dict_->GetByteStringFor("Type");
 }

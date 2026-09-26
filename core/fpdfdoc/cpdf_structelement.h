@@ -22,6 +22,7 @@ class CPDF_StructElement final : public Retainable {
  public:
   CONSTRUCT_VIA_MAKE_RETAIN;
 
+  void BuildElementTree(size_t depth);
   ByteString GetType() const { return type_; }
   ByteString GetObjType() const;
   WideString GetAltText() const;
