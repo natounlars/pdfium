@@ -41,8 +41,35 @@ CPDF_StructElement::~CPDF_StructElement() {
   }
 }
 
+<<<<<<< PATCH SET (a2e71f07c4dc169b628d514797f93506a646c3b0 Recursively build structure element tree when ParentTree is )
+void CPDF_StructElement::BuildElementTree(
+    size_t depth,
+    std::set<const CPDF_Dictionary*>& visited) {
+  constexpr size_t kMaxDepth = 32;
+  if (depth > kMaxDepth) {
+    return;
+  }
+
+  if (!visited.insert(dict_.Get()).second) {
+    return;
+  }
+
+  // Only element_ needs to be filled in as all others are already filled by
+  // LoadKids() in the class CTOR.
+  for (size_t i = 0; i < kids_.size(); ++i) {
+    if (!kids_[i].dict_) {
+      continue;
+    }
+    kids_[i].element_ =
+        pdfium::MakeRetain<CPDF_StructElement>(tree_, kids_[i].dict_);
+    kids_[i].element_->SetParent(this);
+    kids_[i].element_->BuildElementTree(depth + 1, visited);
+  }
+||||||| BASE      (3ffa4d772962116d616f4d5d28d4136c8b5b6c05 Populate kids array even if ParentTree isn't present)
+=======
 ByteString CPDF_StructElement::GetRawType() const {
   return dict_->GetNameFor("S");
+>>>>>>> BASE      (ca4458d2da22cf12c0e717c4d95efe9d57f2135c Populate kids array even if ParentTree isn't present)
 }
 
 ByteString CPDF_StructElement::GetObjType() const {
