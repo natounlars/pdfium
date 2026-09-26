@@ -168,7 +168,45 @@ namespace fxcodec {
 
 LibtiffTiffContext::LibtiffTiffContext() = default;
 
+LibtiffTiffContext::LibtiffTiffContext(
+    const RetainPtr<IFX_SeekableReadStream>& file_ptr) {
+  InitDecoder(file_ptr);
+}
+
 LibtiffTiffContext::~LibtiffTiffContext() = default;
+
+bool LibtiffTiffContext::DetectImageType(ImageInfo* info,
+                                         CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  if (!tif_ctx_) {
+    return false;
+  }
+  int32_t width = 0;
+  int32_t height = 0;
+  int32_t comps = 0;
+  int32_t bpc = 0;
+  if (!LoadFrameInfo(0, &width, &height, &comps, &bpc, attribute)) {
+    return false;
+  }
+  info->width = width;
+  info->height = height;
+  info->components_count = 4;
+  info->bits_per_component = bpc;
+  info->format = ProgressiveDecoderContextDelegate::Format::kInvalid;
+  info->palette = {};
+  return true;
+}
+
+FXCODEC_STATUS LibtiffTiffContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  bitmap_ = std::move(bitmap);
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS LibtiffTiffContext::ContinueDecode() {
+  CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  return Decode(std::move(bitmap_)) ? FXCODEC_STATUS::kDecodeFinished
+                                    : FXCODEC_STATUS::kError;
+}
 
 void TiffDeleter::operator()(TIFF* context) {
   TIFFClose(context);
