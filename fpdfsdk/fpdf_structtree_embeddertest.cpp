@@ -1056,14 +1056,113 @@ TEST_F(FPDFStructTreeEmbedderTest, Bug1768) {
     ScopedFPDFStructTree struct_tree(FPDF_StructTree_GetForPage(page.get()));
     ASSERT_TRUE(struct_tree);
     ASSERT_EQ(1, FPDF_StructTree_CountChildren(struct_tree.get()));
+    std::vector<FPDF_STRUCTELEMENT> elements;
+    std::vector<int> expected_parents;
 
-    FPDF_STRUCTELEMENT root =
-        FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 0);
-    EXPECT_TRUE(root);
+    // Object 7
+    elements.push_back(FPDF_StructTree_GetChildAtIndex(struct_tree.get(), 0));
+    expected_parents.push_back(-1);
+    // Object 8
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[0], 0));
+    expected_parents.push_back(0);
+    // Objects 9 and 10 - both children of object 8.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[1], 0));
+    expected_parents.push_back(1);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[1], 1));
+    expected_parents.push_back(1);
+    // Objects 11-14 - a chain of children of object 9.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[2], 0));
+    expected_parents.push_back(2);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[4], 0));
+    expected_parents.push_back(4);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[5], 0));
+    expected_parents.push_back(5);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[6], 0));
+    expected_parents.push_back(6);
+    // Objects 15 and 16 - both children of object 14.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[7], 0));
+    expected_parents.push_back(7);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[7], 1));
+    expected_parents.push_back(7);
+    // Objects 17 and 18 - a chain of children of object 15.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[8], 0));
+    expected_parents.push_back(8);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[10], 0));
+    expected_parents.push_back(10);
+    // Objects 19 and 20 - a chain of children of object 16.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[9], 0));
+    expected_parents.push_back(9);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[12], 0));
+    expected_parents.push_back(12);
+    // Objects 21 and 22 - both children of object 10.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[3], 0));
+    expected_parents.push_back(3);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[3], 1));
+    expected_parents.push_back(3);
+    // Objects 23 to 25 - all children of object 21.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[14], 0));
+    expected_parents.push_back(14);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[14], 1));
+    expected_parents.push_back(14);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[14], 2));
+    expected_parents.push_back(14);
+    // Objects 26 and 27 - a chain of children of object 23.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[16], 0));
+    expected_parents.push_back(16);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[19], 0));
+    expected_parents.push_back(19);
+    // Objects 28 and 29 - a chain of children of object 24.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[17], 0));
+    expected_parents.push_back(17);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[21], 0));
+    expected_parents.push_back(21);
+    // Objects 30 and 31 - a chain of children of object 25.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[18], 0));
+    expected_parents.push_back(18);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[23], 0));
+    expected_parents.push_back(23);
+    // Objects 32 to 34 - all children of object 22.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[15], 0));
+    expected_parents.push_back(15);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[15], 1));
+    expected_parents.push_back(15);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[15], 2));
+    expected_parents.push_back(15);
+    // Objects 35 and 36 - a chain of children of object 32.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[25], 0));
+    expected_parents.push_back(25);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[28], 0));
+    expected_parents.push_back(28);
+    // Objects 37 and 38 - a chain of children of object 33.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[26], 0));
+    expected_parents.push_back(26);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[30], 0));
+    expected_parents.push_back(30);
+    // Objects 39 and 40 - a chain of children of object 34.
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[27], 0));
+    expected_parents.push_back(27);
+    elements.push_back(FPDF_StructElement_GetChildAtIndex(elements[32], 0));
+    expected_parents.push_back(32);
 
-    // TODO(crbug.com/42270779): Make sure other elements in the tree can be
-    // fetched correctly as well.
-    EXPECT_FALSE(FPDF_StructElement_GetChildAtIndex(root, 0));
+    for (size_t i = 0; i < elements.size(); ++i) {
+      ASSERT_TRUE(elements[i])
+          << "Invalid element " << i + 1 << " (Object " << (i + 7) << ").";
+
+      if (expected_parents[i] != -1) {
+        FPDF_STRUCTELEMENT parent = FPDF_StructElement_GetParent(elements[i]);
+        EXPECT_EQ(elements[expected_parents[i]], parent)
+            << "Parent mismatch for element " << i + 1 << " (Object " << (i + 7)
+            << ").";
+      }
+    }
+
+    for (size_t i = 0; i < elements.size(); ++i) {
+      if (FPDF_StructElement_CountChildren(elements[i]) == 0) {
+        int mcid = FPDF_StructElement_GetMarkedContentID(elements[i]);
+        EXPECT_GE(mcid, 0) << "Leaf element " << i + 1 << " (Object " << (i + 7)
+                           << ") should have a valid MCID.";
+      }
+    }
   }
 }
 

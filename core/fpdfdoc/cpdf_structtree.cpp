@@ -93,6 +93,10 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
         }
       }
     }
+    for (const auto& kid : kids_) {
+      std::set<const CPDF_Dictionary*> visited = {};
+      kid->BuildElementTree(1, visited);
+    }
     return;
   }
 
