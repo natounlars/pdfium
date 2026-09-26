@@ -5,6 +5,7 @@
 #ifndef CORE_FXCODEC_JPEG_LIBJPEG_JPEG_CONTEXT_H_
 #define CORE_FXCODEC_JPEG_LIBJPEG_JPEG_CONTEXT_H_
 
+#include <memory>
 #include <vector>
 
 #include "core/fxcodec/fx_codec_def.h"
@@ -20,6 +21,20 @@ class ProgressiveDecoderContextDelegate;
 
 class LibjpegJpegContext final : public ProgressiveDecoderContext {
  public:
+  static std::unique_ptr<LibjpegJpegContext> Create(
+      ProgressiveDecoderContextDelegate* delegate);
+  ~LibjpegJpegContext() override;
+
+  // ProgressiveDecoderContext:
+  FX_FILESIZE GetAvailInput() const override;
+  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
+
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
+
+ private:
   // Result codes for ReadHeader()/ReadScanline():
   static constexpr int kFatal = -1;
   static constexpr int kOk = 0;
@@ -27,32 +42,22 @@ class LibjpegJpegContext final : public ProgressiveDecoderContext {
   static constexpr int kNeedsMoreInput = 2;
 
   explicit LibjpegJpegContext(ProgressiveDecoderContextDelegate* delegate);
-  ~LibjpegJpegContext() override;
-
-  // ProgressiveDecoderContext:
-  FX_FILESIZE GetAvailInput() const override;
-  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
 
   FXCODEC_STATUS StartDecode();
-  FXCODEC_STATUS ContinueDecode();
-
   int ReadHeader(int* width,
                  int* height,
                  int* nComps,
                  CFX_DIBAttribute* attribute);
   bool StartScanline();
   int ReadScanline(uint8_t* dest_buf);
-
-  JpegCommon common_ = {};
-  bool create_ok_ = false;
-
- private:
   void SyncCodecMemory();
 
+  JpegCommon common_ = {};
   UnownedPtr<ProgressiveDecoderContextDelegate> const delegate_;
   RetainPtr<CFX_CodecMemory> codec_memory_;
   std::vector<uint8_t> line_buf_;
   int decode_row_ = 0;
+  bool create_ok_ = false;
 };
 
 }  // namespace fxcodec
