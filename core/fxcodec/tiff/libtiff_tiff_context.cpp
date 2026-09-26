@@ -76,99 +76,132 @@ int _TIFFmemcmp(const void* ptr1, const void* ptr2, tmsize_t size) {
   return UNSAFE_TODO(memcmp(ptr1, ptr2, static_cast<size_t>(size)));
 }
 
-namespace {
+namespace fxcodec {
 
-tsize_t tiff_read(thandle_t context, tdata_t buf, tsize_t length) {
-  fxcodec::LibtiffTiffContext* pTiffContext =
-      reinterpret_cast<fxcodec::LibtiffTiffContext*>(context);
-  FX_SAFE_UINT32 increment = pTiffContext->offset();
-  increment += length;
-  if (!increment.IsValid()) {
-    return 0;
-  }
-
-  FX_FILESIZE offset = pTiffContext->offset();
-  // SAFETY: required from caller.
-  if (!pTiffContext->io_in()->ReadBlockAtOffset(
-          UNSAFE_BUFFERS(pdfium::span(static_cast<uint8_t*>(buf),
-                                      static_cast<size_t>(length))),
-          offset)) {
-    return 0;
-  }
-  pTiffContext->set_offset(increment.ValueOrDie());
-  if (offset + length > pTiffContext->io_in()->GetSize()) {
-    return pdfium::checked_cast<tsize_t>(pTiffContext->io_in()->GetSize() -
-                                         offset);
-  }
-  return length;
-}
-
-tsize_t tiff_write(thandle_t context, tdata_t buf, tsize_t length) {
-  NOTREACHED();
-}
-
-toff_t tiff_seek(thandle_t context, toff_t offset, int whence) {
-  fxcodec::LibtiffTiffContext* pTiffContext =
-      reinterpret_cast<fxcodec::LibtiffTiffContext*>(context);
-  FX_SAFE_FILESIZE safe_offset = offset;
-  if (!safe_offset.IsValid()) {
-    return static_cast<toff_t>(-1);
-  }
-  FX_FILESIZE file_offset = safe_offset.ValueOrDie();
-
-  switch (whence) {
-    case 0: {
-      if (file_offset > pTiffContext->io_in()->GetSize()) {
-        return static_cast<toff_t>(-1);
-      }
-      pTiffContext->set_offset(pdfium::checked_cast<uint32_t>(file_offset));
-      return pTiffContext->offset();
+struct LibtiffTiffContext::TiffCallbacks {
+  static tsize_t Read(thandle_t context, tdata_t buf, tsize_t length) {
+    auto* pTiffContext = reinterpret_cast<LibtiffTiffContext*>(context);
+    FX_SAFE_UINT32 increment = pTiffContext->offset();
+    increment += length;
+    if (!increment.IsValid()) {
+      return 0;
     }
-    case 1: {
-      FX_SAFE_UINT32 new_increment = pTiffContext->offset();
-      new_increment += file_offset;
-      if (!new_increment.IsValid()) {
-        return static_cast<toff_t>(-1);
-      }
-      pTiffContext->set_offset(new_increment.ValueOrDie());
-      return pTiffContext->offset();
+
+    FX_FILESIZE offset = pTiffContext->offset();
+    // SAFETY: required from caller.
+    if (!pTiffContext->io_in()->ReadBlockAtOffset(
+            UNSAFE_BUFFERS(pdfium::span(static_cast<uint8_t*>(buf),
+                                        static_cast<size_t>(length))),
+            offset)) {
+      return 0;
     }
-    case 2: {
-      if (pTiffContext->io_in()->GetSize() < file_offset) {
-        return static_cast<toff_t>(-1);
-      }
-      pTiffContext->set_offset(pdfium::checked_cast<uint32_t>(
-          pTiffContext->io_in()->GetSize() - file_offset));
-      return pTiffContext->offset();
+    pTiffContext->set_offset(increment.ValueOrDie());
+    if (offset + length > pTiffContext->io_in()->GetSize()) {
+      return pdfium::checked_cast<tsize_t>(pTiffContext->io_in()->GetSize() -
+                                           offset);
     }
-    default:
+    return length;
+  }
+
+  static tsize_t Write(thandle_t context, tdata_t buf, tsize_t length) {
+    NOTREACHED();
+  }
+
+  static toff_t Seek(thandle_t context, toff_t offset, int whence) {
+    auto* pTiffContext = reinterpret_cast<LibtiffTiffContext*>(context);
+    FX_SAFE_FILESIZE safe_offset = offset;
+    if (!safe_offset.IsValid()) {
       return static_cast<toff_t>(-1);
+    }
+    FX_FILESIZE file_offset = safe_offset.ValueOrDie();
+
+    switch (whence) {
+      case 0: {
+        if (file_offset > pTiffContext->io_in()->GetSize()) {
+          return static_cast<toff_t>(-1);
+        }
+        pTiffContext->set_offset(pdfium::checked_cast<uint32_t>(file_offset));
+        return pTiffContext->offset();
+      }
+      case 1: {
+        FX_SAFE_UINT32 new_increment = pTiffContext->offset();
+        new_increment += file_offset;
+        if (!new_increment.IsValid()) {
+          return static_cast<toff_t>(-1);
+        }
+        pTiffContext->set_offset(new_increment.ValueOrDie());
+        return pTiffContext->offset();
+      }
+      case 2: {
+        if (pTiffContext->io_in()->GetSize() < file_offset) {
+          return static_cast<toff_t>(-1);
+        }
+        pTiffContext->set_offset(pdfium::checked_cast<uint32_t>(
+            pTiffContext->io_in()->GetSize() - file_offset));
+        return pTiffContext->offset();
+      }
+      default:
+        return static_cast<toff_t>(-1);
+    }
   }
-}
 
-int tiff_close(thandle_t context) {
-  return 0;
-}
+  static int Close(thandle_t context) { return 0; }
 
-toff_t tiff_get_size(thandle_t context) {
-  fxcodec::LibtiffTiffContext* pTiffContext =
-      reinterpret_cast<fxcodec::LibtiffTiffContext*>(context);
-  return static_cast<toff_t>(pTiffContext->io_in()->GetSize());
-}
+  static toff_t GetSize(thandle_t context) {
+    auto* pTiffContext = reinterpret_cast<LibtiffTiffContext*>(context);
+    return static_cast<toff_t>(pTiffContext->io_in()->GetSize());
+  }
 
-int tiff_map(thandle_t context, tdata_t*, toff_t*) {
-  return 0;
-}
+  static int Map(thandle_t context, tdata_t*, toff_t*) { return 0; }
 
-void tiff_unmap(thandle_t context, tdata_t, toff_t) {}
+  static void Unmap(thandle_t context, tdata_t, toff_t) {}
+};
 
-}  // namespace
+}  // namespace fxcodec
 
 namespace fxcodec {
 
 LibtiffTiffContext::LibtiffTiffContext() = default;
 
+LibtiffTiffContext::LibtiffTiffContext(
+    const RetainPtr<IFX_SeekableReadStream>& file_ptr) {
+  InitDecoder(file_ptr);
+}
+
 LibtiffTiffContext::~LibtiffTiffContext() = default;
+
+bool LibtiffTiffContext::DetectImageType(ImageInfo* info,
+                                         CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  if (!tif_ctx_) {
+    return false;
+  }
+  int32_t width = 0;
+  int32_t height = 0;
+  int32_t comps = 0;
+  int32_t bpc = 0;
+  if (!LoadFrameInfo(0, &width, &height, &comps, &bpc, attribute)) {
+    return false;
+  }
+  info->width = width;
+  info->height = height;
+  info->components_count = 4;
+  info->bits_per_component = bpc;
+  info->format = ProgressiveDecoderContextDelegate::Format::kInvalid;
+  info->palette = {};
+  return true;
+}
+
+FXCODEC_STATUS LibtiffTiffContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  bitmap_ = std::move(bitmap);
+  return FXCODEC_STATUS::kDecodeToBeContinued;
+}
+
+FXCODEC_STATUS LibtiffTiffContext::ContinueDecode() {
+  CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
+  return Decode(std::move(bitmap_)) ? FXCODEC_STATUS::kDecodeFinished
+                                    : FXCODEC_STATUS::kError;
+}
 
 void TiffDeleter::operator()(TIFF* context) {
   TIFFClose(context);
@@ -186,9 +219,10 @@ bool LibtiffTiffContext::InitDecoder(
 
   io_in_ = file_ptr;
   tif_ctx_.reset(TIFFClientOpenExt(
-      /*name=*/"Tiff Image", /*mode=*/"r", /*clientdata=*/this, tiff_read,
-      tiff_write, tiff_seek, tiff_close, tiff_get_size, tiff_map, tiff_unmap,
-      options.get()));
+      /*name=*/"Tiff Image", /*mode=*/"r", /*clientdata=*/this,
+      TiffCallbacks::Read, TiffCallbacks::Write, TiffCallbacks::Seek,
+      TiffCallbacks::Close, TiffCallbacks::GetSize, TiffCallbacks::Map,
+      TiffCallbacks::Unmap, options.get()));
   return !!tif_ctx_;
 }
 

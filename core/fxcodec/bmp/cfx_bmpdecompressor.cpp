@@ -12,7 +12,6 @@
 #include <limits>
 #include <utility>
 
-#include "core/fxcodec/bmp/cfx_bmpcontext.h"
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcodec/progressive_decoder_context_delegate.h"
@@ -57,20 +56,21 @@ uint8_t HalfRoundUp(uint8_t value) {
 
 }  // namespace
 
-CFX_BmpDecompressor::CFX_BmpDecompressor(const CFX_BmpContext* context)
-    : context_(context) {}
+CFX_BmpDecompressor::CFX_BmpDecompressor(
+    ProgressiveDecoderContextDelegate* delegate)
+    : delegate_(delegate) {}
 
 CFX_BmpDecompressor::~CFX_BmpDecompressor() = default;
 
 void CFX_BmpDecompressor::ReadNextScanline() {
   uint32_t row = img_tb_flag_ ? row_num_ : (height_ - 1 - row_num_);
-  context_->delegate_->ResampleScanline(row, out_row_buffer_);
+  delegate_->ResampleScanline(row, out_row_buffer_);
   ++row_num_;
 }
 
 bool CFX_BmpDecompressor::GetDataPosition(uint32_t rcd_pos) {
   FXCODEC_STATUS dummy_status = FXCODEC_STATUS::kError;
-  return context_->delegate_->ReadMoreData(rcd_pos, &dummy_status);
+  return delegate_->ReadMoreData(rcd_pos, &dummy_status);
 }
 
 ProgressiveDecoderContext::Status CFX_BmpDecompressor::ReadHeader() {

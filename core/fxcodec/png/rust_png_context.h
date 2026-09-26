@@ -23,14 +23,11 @@ class RustPngContext final : public ProgressiveDecoderContext {
   explicit RustPngContext(ProgressiveDecoderContextDelegate* delegate);
   ~RustPngContext() override;
 
-  bool ReadHeader();
-  bool has_error() const { return state_ == State::kError; }
-
   // ProgressiveDecoderContext:
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
  private:
   enum class State {
@@ -40,6 +37,7 @@ class RustPngContext final : public ProgressiveDecoderContext {
     kError,
   };
 
+  bool ReadHeader();
   bool ProcessData();
 
   State state_ = State::kNoDecoder;
