@@ -16,21 +16,41 @@
 
 namespace fxcodec {
 
-class CFX_GifContextForTest final : public CFX_GifContext {
+class CFX_GifContextForTest final {
  public:
-  CFX_GifContextForTest() : CFX_GifContext(nullptr) {}
-  ~CFX_GifContextForTest() override = default;
+  CFX_GifContextForTest() : context_(nullptr) {}
+  ~CFX_GifContextForTest() = default;
 
-  using CFX_GifContext::ReadAllOrNone;
-  using CFX_GifContext::ReadGifSignature;
-  using CFX_GifContext::ReadLogicalScreenDescriptor;
+  bool ReadAllOrNone(pdfium::span<uint8_t> dest) {
+    return context_.ReadAllOrNone(dest);
+  }
+  ProgressiveDecoderContext::Status ReadGifSignature() {
+    return context_.ReadGifSignature();
+  }
+  ProgressiveDecoderContext::Status ReadLogicalScreenDescriptor() {
+    return context_.ReadLogicalScreenDescriptor();
+  }
+  ProgressiveDecoderContext::Status ReadHeader() {
+    return context_.ReadHeader();
+  }
 
-  CFX_CodecMemory* InputBuffer() const { return input_buffer_.Get(); }
+  CFX_CodecMemory* InputBuffer() const { return context_.input_buffer_.Get(); }
   void SetTestInputBuffer(pdfium::span<const uint8_t> input) {
     auto pMemory = pdfium::MakeRetain<CFX_CodecMemory>(input.size());
     fxcrt::Copy(input, pMemory->GetBufferSpan());
-    SetInputBuffer(std::move(pMemory));
+    context_.SetInputBuffer(std::move(pMemory));
   }
+
+  const int& width_ = context_.width_;
+  const int& height_ = context_.height_;
+  const uint8_t& bc_index_ = context_.bc_index_;
+  const uint8_t& global_palette_exp_ = context_.global_palette_exp_;
+  const uint8_t& global_sort_flag_ = context_.global_sort_flag_;
+  const uint8_t& global_color_resolution_ = context_.global_color_resolution_;
+  const std::vector<CFX_GifPalette>& global_palette_ = context_.global_palette_;
+
+ private:
+  CFX_GifContext context_;
 };
 
 TEST(CFXGifContextTest, SetInputBuffer) {

@@ -8,6 +8,7 @@
 #define CORE_FXCODEC_GIF_CFX_GIFCONTEXT_H_
 
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include "core/fxcodec/fx_codec_def.h"
@@ -28,11 +29,24 @@ namespace fxcodec {
 
 class ProgressiveDecoderContextDelegate;
 
-class CFX_GifContext : public ProgressiveDecoderContext {
+class CFX_GifContext final : public ProgressiveDecoderContext {
  public:
   explicit CFX_GifContext(ProgressiveDecoderContextDelegate* delegate);
   ~CFX_GifContext() override;
 
+  // ProgressiveDecoderContext:
+  FX_FILESIZE GetAvailInput() const override;
+  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  std::pair<FXCODEC_STATUS, size_t> GetFrames() override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
+
+ private:
+  friend class CFX_GifContextForTest;
+
+  void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
+  size_t GetFrameNum() const { return images_.size(); }
   void ReadScanline(int32_t row_num, pdfium::span<uint8_t> row_buf);
   bool GetRecordPosition(uint32_t cur_pos,
                          int32_t sub_left,
@@ -40,24 +54,24 @@ class CFX_GifContext : public ProgressiveDecoderContext {
                          int32_t sub_width,
                          pdfium::span<CFX_GifPalette> pal,
                          int32_t trans_index);
-  ProgressiveDecoderContext::Status ReadHeader(int* width, int* height);
   ProgressiveDecoderContext::Status ReadHeader();
+  ProgressiveDecoderContext::Status ReadHeader(int* width, int* height);
+  bool ReadAllOrNone(pdfium::span<uint8_t> dest);
+  ProgressiveDecoderContext::Status ReadGifSignature();
+  ProgressiveDecoderContext::Status ReadLogicalScreenDescriptor();
+  void SaveDecodingStatus(GifDecoderStatus status);
   ProgressiveDecoderContext::Status GetFrame();
   ProgressiveDecoderContext::Status LoadFrame(size_t frame_num);
-
-  // ProgressiveDecoderContext:
-  FX_FILESIZE GetAvailInput() const override;
-  void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  Status DecodeImage() override;
-
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
-
-  void SetInputBuffer(RetainPtr<CFX_CodecMemory> codec_memory);
-  size_t GetFrameNum() const { return images_.size(); }
+  ProgressiveDecoderContext::Status DecodeImage();
+  ProgressiveDecoderContext::Status DecodeExtension();
+  ProgressiveDecoderContext::Status DecodeImageInfo();
+  void DecodingFailureAtTailCleanup(CFX_GifImage* gif_image);
+  bool ScanForTerminalMarker();
+  uint8_t GetPaletteExp(CFX_GifImage* gif_image) const;
 
   UnownedPtr<ProgressiveDecoderContextDelegate> const delegate_;
   RetainPtr<CFX_DIBitmap> bitmap_;
+  RetainPtr<CFX_CodecMemory> input_buffer_;
   std::vector<CFX_GifPalette> global_palette_;
   uint8_t global_palette_exp_ = 0;
   uint32_t img_row_offset_ = 0;
@@ -77,21 +91,6 @@ class CFX_GifContext : public ProgressiveDecoderContext {
   uint8_t global_sort_flag_ = 0;
   uint8_t global_color_resolution_ = 0;
   uint8_t img_pass_num_ = 0;
-
- protected:
-  bool ReadAllOrNone(pdfium::span<uint8_t> dest);
-  ProgressiveDecoderContext::Status ReadGifSignature();
-  ProgressiveDecoderContext::Status ReadLogicalScreenDescriptor();
-
-  RetainPtr<CFX_CodecMemory> input_buffer_;
-
- private:
-  void SaveDecodingStatus(GifDecoderStatus status);
-  ProgressiveDecoderContext::Status DecodeExtension();
-  ProgressiveDecoderContext::Status DecodeImageInfo();
-  void DecodingFailureAtTailCleanup(CFX_GifImage* gif_image);
-  bool ScanForTerminalMarker();
-  uint8_t GetPaletteExp(CFX_GifImage* gif_image) const;
 };
 
 }  // namespace fxcodec
