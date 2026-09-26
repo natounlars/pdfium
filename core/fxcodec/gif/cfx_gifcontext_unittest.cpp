@@ -16,21 +16,39 @@
 
 namespace fxcodec {
 
-class CFX_GifContextForTest final : public CFX_GifContext {
+class CFX_GifContextForTest final {
  public:
-  CFX_GifContextForTest() : CFX_GifContext(nullptr) {}
-  ~CFX_GifContextForTest() override = default;
+  using Status = CFX_GifContext::Status;
 
-  using CFX_GifContext::ReadAllOrNone;
-  using CFX_GifContext::ReadGifSignature;
-  using CFX_GifContext::ReadLogicalScreenDescriptor;
+  CFX_GifContextForTest() : context_(nullptr) {}
+  ~CFX_GifContextForTest() = default;
 
-  CFX_CodecMemory* InputBuffer() const { return input_buffer_.Get(); }
+  bool ReadAllOrNone(pdfium::span<uint8_t> dest) {
+    return context_.ReadAllOrNone(dest);
+  }
+  Status ReadGifSignature() { return context_.ReadGifSignature(); }
+  Status ReadLogicalScreenDescriptor() {
+    return context_.ReadLogicalScreenDescriptor();
+  }
+  Status ReadHeader() { return context_.ReadHeader(); }
+
+  CFX_CodecMemory* InputBuffer() const { return context_.input_buffer_.Get(); }
   void SetTestInputBuffer(pdfium::span<const uint8_t> input) {
     auto pMemory = pdfium::MakeRetain<CFX_CodecMemory>(input.size());
     fxcrt::Copy(input, pMemory->GetBufferSpan());
-    SetInputBuffer(std::move(pMemory));
+    context_.SetInputBuffer(std::move(pMemory));
   }
+
+  const int& width_ = context_.width_;
+  const int& height_ = context_.height_;
+  const uint8_t& bc_index_ = context_.bc_index_;
+  const uint8_t& global_palette_exp_ = context_.global_palette_exp_;
+  const uint8_t& global_sort_flag_ = context_.global_sort_flag_;
+  const uint8_t& global_color_resolution_ = context_.global_color_resolution_;
+  const std::vector<CFX_GifPalette>& global_palette_ = context_.global_palette_;
+
+ private:
+  CFX_GifContext context_;
 };
 
 TEST(CFXGifContextTest, SetInputBuffer) {
@@ -84,7 +102,7 @@ TEST(CFXGifContextTest, ReadGifSignature) {
   {
     uint8_t data[1];
     context.SetTestInputBuffer(pdfium::span(data).first(0u));
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kContinue,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kContinue,
               context.ReadGifSignature());
     EXPECT_EQ(0u, context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
@@ -93,7 +111,7 @@ TEST(CFXGifContextTest, ReadGifSignature) {
   {
     uint8_t data[] = {'G', 'I', 'F'};
     context.SetTestInputBuffer(data);
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kContinue,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kContinue,
               context.ReadGifSignature());
     EXPECT_EQ(0u, context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
@@ -101,7 +119,7 @@ TEST(CFXGifContextTest, ReadGifSignature) {
   {
     uint8_t data[] = {'N', 'O', 'T', 'G', 'I', 'F'};
     context.SetTestInputBuffer(data);
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kError,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kError,
               context.ReadGifSignature());
     EXPECT_EQ(6u, context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
@@ -110,7 +128,7 @@ TEST(CFXGifContextTest, ReadGifSignature) {
   {
     uint8_t data[] = {'G', 'I', 'F', '8', '0', 'a'};
     context.SetTestInputBuffer(data);
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kError,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kError,
               context.ReadGifSignature());
     EXPECT_EQ(6u, context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
@@ -119,7 +137,7 @@ TEST(CFXGifContextTest, ReadGifSignature) {
   {
     uint8_t data[] = {'G', 'I', 'F', '9', '2', 'a'};
     context.SetTestInputBuffer(data);
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kError,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kError,
               context.ReadGifSignature());
     EXPECT_EQ(6u, context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
@@ -128,7 +146,7 @@ TEST(CFXGifContextTest, ReadGifSignature) {
   {
     uint8_t data[] = {'G', 'I', 'F', '8', '7', 'a'};
     context.SetTestInputBuffer(data);
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kSuccess,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kSuccess,
               context.ReadGifSignature());
     EXPECT_EQ(6u, context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
@@ -137,7 +155,7 @@ TEST(CFXGifContextTest, ReadGifSignature) {
   {
     uint8_t data[] = {'G', 'I', 'F', '8', '9', 'a'};
     context.SetTestInputBuffer(data);
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kSuccess,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kSuccess,
               context.ReadGifSignature());
     EXPECT_EQ(6u, context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
@@ -149,7 +167,7 @@ TEST(CFXGifContextTest, ReadLocalScreenDescriptor) {
   {
     uint8_t data[1];
     context.SetTestInputBuffer(pdfium::span(data).first(0u));
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kContinue,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kContinue,
               context.ReadLogicalScreenDescriptor());
     context.SetTestInputBuffer({});
   }
@@ -158,7 +176,7 @@ TEST(CFXGifContextTest, ReadLocalScreenDescriptor) {
     uint8_t lsd[sizeof(CFX_GifLocalScreenDescriptor)] = {};
     context.SetTestInputBuffer(lsd);
 
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kSuccess,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kSuccess,
               context.ReadLogicalScreenDescriptor());
 
     EXPECT_EQ(sizeof(CFX_GifLocalScreenDescriptor),
@@ -174,7 +192,7 @@ TEST(CFXGifContextTest, ReadLocalScreenDescriptor) {
                                                          0x00, 0x01, 0x02};
     context.SetTestInputBuffer(lsd);
 
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kSuccess,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kSuccess,
               context.ReadLogicalScreenDescriptor());
 
     EXPECT_EQ(sizeof(CFX_GifLocalScreenDescriptor),
@@ -190,7 +208,7 @@ TEST(CFXGifContextTest, ReadLocalScreenDescriptor) {
                                                          0x80, 0x01, 0x02};
     context.SetTestInputBuffer(lsd);
 
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kContinue,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kContinue,
               context.ReadLogicalScreenDescriptor());
 
     EXPECT_EQ(0u, context.InputBuffer()->GetPosition());
@@ -204,7 +222,7 @@ TEST(CFXGifContextTest, ReadLocalScreenDescriptor) {
     } data = {{0x0A, 0x00, 0x00, 0x0F, 0xA9, 0x01, 0x02},
               {0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1}};
     context.SetTestInputBuffer(pdfium::as_bytes(pdfium::span_from_ref(data)));
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kSuccess,
+    EXPECT_EQ(CFX_GifContextForTest::Status::kSuccess,
               context.ReadLogicalScreenDescriptor());
 
     EXPECT_EQ(sizeof(data), context.InputBuffer()->GetPosition());
@@ -231,7 +249,7 @@ TEST(CFXGifContextTest, ReadHeader) {
     } data = {{'N', 'O', 'T', 'G', 'I', 'F'},
               {0x0A, 0x00, 0x00, 0x0F, 0x00, 0x01, 0x02}};
     context.SetTestInputBuffer(pdfium::as_bytes(pdfium::span_from_ref(data)));
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kError, context.ReadHeader());
+    EXPECT_EQ(CFX_GifContextForTest::Status::kError, context.ReadHeader());
     EXPECT_EQ(sizeof(data.signature), context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
   }
@@ -239,8 +257,7 @@ TEST(CFXGifContextTest, ReadHeader) {
   {
     uint8_t signature[] = {'G', 'I', 'F', '8', '7', 'a'};
     context.SetTestInputBuffer(signature);
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kContinue,
-              context.ReadHeader());
+    EXPECT_EQ(CFX_GifContextForTest::Status::kContinue, context.ReadHeader());
     EXPECT_EQ(sizeof(signature), context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
   }
@@ -252,8 +269,7 @@ TEST(CFXGifContextTest, ReadHeader) {
     } data = {{'G', 'I', 'F', '8', '7', 'a'},
               {0x0A, 0x00, 0x00, 0x0F, 0x00, 0x01, 0x02}};
     context.SetTestInputBuffer(pdfium::as_bytes(pdfium::span_from_ref(data)));
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kSuccess,
-              context.ReadHeader());
+    EXPECT_EQ(CFX_GifContextForTest::Status::kSuccess, context.ReadHeader());
     EXPECT_EQ(sizeof(data), context.InputBuffer()->GetPosition());
     EXPECT_EQ(0x000A, context.width_);
     EXPECT_EQ(0x0F00, context.height_);
@@ -268,8 +284,7 @@ TEST(CFXGifContextTest, ReadHeader) {
     } data = {{'G', 'I', 'F', '8', '7', 'a'},
               {0x0A, 0x00, 0x00, 0x0F, 0x80, 0x01, 0x02}};
     context.SetTestInputBuffer(pdfium::as_bytes(pdfium::span_from_ref(data)));
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kContinue,
-              context.ReadHeader());
+    EXPECT_EQ(CFX_GifContextForTest::Status::kContinue, context.ReadHeader());
     EXPECT_EQ(sizeof(data.signature), context.InputBuffer()->GetPosition());
     context.SetTestInputBuffer({});
   }
@@ -283,8 +298,7 @@ TEST(CFXGifContextTest, ReadHeader) {
               {0x0A, 0x00, 0x00, 0x0F, 0xA9, 0x01, 0x02},
               {0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1}};
     context.SetTestInputBuffer(pdfium::as_bytes(pdfium::span_from_ref(data)));
-    EXPECT_EQ(ProgressiveDecoderContext::Status::kSuccess,
-              context.ReadHeader());
+    EXPECT_EQ(CFX_GifContextForTest::Status::kSuccess, context.ReadHeader());
     EXPECT_EQ(sizeof(data), context.InputBuffer()->GetPosition());
     EXPECT_EQ(0x000A, context.width_);
     EXPECT_EQ(0x0F00, context.height_);

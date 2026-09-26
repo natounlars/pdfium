@@ -9,6 +9,12 @@
 
 #include <stdint.h>
 
+enum class BmpStatus : uint8_t {
+  kError,
+  kSuccess,
+  kContinue,
+};
+
 #pragma pack(1)
 struct BmpFileHeader {
   uint16_t bfType;

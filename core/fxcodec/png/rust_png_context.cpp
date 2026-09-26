@@ -76,7 +76,32 @@ void RustPngContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {
   codec_memory_ = std::move(codec_memory);
 }
 
+bool RustPngContext::DetectImageType(ImageInfo* info,
+                                     CFX_DIBAttribute* attribute) {
+  DCHECK(info);
+  while (!ReadHeader()) {
+    if (state_ == State::kError) {
+      return false;
+    }
+    FXCODEC_STATUS status = FXCODEC_STATUS::kError;
+    if (!delegate_->ReadMoreData(std::nullopt, &status)) {
+      return false;
+    }
+  }
+  if (width_ == 0 || height_ == 0) {
+    return false;
+  }
+  info->width = width_;
+  info->height = height_;
+  info->components_count = 4;
+  info->bits_per_component = 8;
+  info->format = ProgressiveDecoderContextDelegate::Format::kBgra;
+  info->palette = {};
+  return true;
+}
+
 FXCODEC_STATUS RustPngContext::StartDecode(RetainPtr<CFX_DIBitmap> bitmap) {
+  state_ = State::kNoDecoder;
   bitmap_ = std::move(bitmap);
   CHECK_EQ(bitmap_->GetFormat(), FXDIB_Format::kBgra);
   FXCODEC_STATUS status = FXCODEC_STATUS::kDecodeToBeContinued;

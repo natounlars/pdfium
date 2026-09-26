@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include "core/fxcodec/bmp/fx_bmp.h"
 #include "core/fxcodec/progressive_decoder_context.h"
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -29,19 +30,19 @@ class RustBmpContext final : public ProgressiveDecoderContext {
   // ProgressiveDecoderContext:
   FX_FILESIZE GetAvailInput() const override;
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
-  ProgressiveDecoderContext::Status DecodeImage() override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  FXDIB_Format GetBitmapFormat(int bits_per_pixel) const override;
 
-  ProgressiveDecoderContext::Status ReadHeader(
-      int32_t* width,
-      int32_t* height,
-      int32_t* components,
-      pdfium::span<const FX_ARGB>* palette,
-      CFX_DIBAttribute* attribute);
-
-  ProgressiveDecoderContext::Status StartDecode();
-  ProgressiveDecoderContext::Status ContinueDecode();
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
  private:
+  BmpStatus ReadHeader(int32_t* width,
+                       int32_t* height,
+                       int32_t* components,
+                       pdfium::span<const FX_ARGB>* palette,
+                       CFX_DIBAttribute* attribute);
+
   bool header_read_ = false;
   uint32_t width_ = 0;
   uint32_t height_ = 0;

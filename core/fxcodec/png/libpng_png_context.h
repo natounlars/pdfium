@@ -7,6 +7,8 @@
 
 #include <stdint.h>
 
+#include <memory>
+
 #include "core/fxcodec/cfx_codec_memory.h"
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcodec/progressive_decoder_context.h"
@@ -26,16 +28,23 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
  public:
   static constexpr size_t kPngErrorSize = 256;
 
-  explicit LibpngPngContext(ProgressiveDecoderContextDelegate* delegate);
+  static std::unique_ptr<LibpngPngContext> Create(
+      ProgressiveDecoderContextDelegate* delegate);
   ~LibpngPngContext() override;
 
   // ProgressiveDecoderContext:
   void Input(RetainPtr<CFX_CodecMemory> codec_memory) override;
+  bool DetectImageType(ImageInfo* info, CFX_DIBAttribute* attribute) override;
+  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap) override;
+  FXCODEC_STATUS ContinueDecode() override;
 
-  FXCODEC_STATUS StartDecode(RetainPtr<CFX_DIBitmap> bitmap);
-  FXCODEC_STATUS ContinueDecode();
+ private:
+  struct PngCallbacks;
+  friend struct PngCallbacks;
 
-  bool ReadHeader(RetainPtr<CFX_CodecMemory> codec_memory);
+  explicit LibpngPngContext(ProgressiveDecoderContextDelegate* delegate);
+
+  bool ProcessData(RetainPtr<CFX_CodecMemory> codec_memory);
 
   UNOWNED_PTR_EXCLUSION png_struct_def* png_ = nullptr;
   UNOWNED_PTR_EXCLUSION png_info_def* info_ = nullptr;
@@ -43,12 +52,10 @@ class LibpngPngContext final : public ProgressiveDecoderContext {
   RetainPtr<CFX_DIBitmap> bitmap_;
   RetainPtr<CFX_CodecMemory> codec_memory_;
   char last_error_[kPngErrorSize] = {};
+  uint32_t width_ = 0;
   uint32_t height_ = 0;
   int number_of_passes_ = 0;
   bool finished_ = false;
-
- private:
-  bool ProcessData(RetainPtr<CFX_CodecMemory> codec_memory);
 };
 
 }  // namespace fxcodec
