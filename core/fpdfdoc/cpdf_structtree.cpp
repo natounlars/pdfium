@@ -93,6 +93,9 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
         }
       }
     }
+    for (const auto& kid : kids_) {
+      kid->BuildElementTree(1);
+    }
     return;
   }
 
