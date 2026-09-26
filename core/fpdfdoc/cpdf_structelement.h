@@ -8,6 +8,7 @@
 #define CORE_FPDFDOC_CPDF_STRUCTELEMENT_H_
 
 #include <optional>
+#include <set>
 #include <vector>
 
 #include "core/fxcrt/fx_string.h"
@@ -22,6 +23,8 @@ class CPDF_StructElement final : public Retainable {
  public:
   CONSTRUCT_VIA_MAKE_RETAIN;
 
+  void BuildElementTree(size_t depth,
+                        std::set<const CPDF_Dictionary*>& visited);
   ByteString GetType() const { return type_; }
   ByteString GetObjType() const;
   WideString GetAltText() const;
