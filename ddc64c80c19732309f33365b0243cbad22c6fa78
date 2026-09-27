@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b184f8_fb7e1498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-27T04:41:54Z",
+      "side": 1,
+      "message": "Sorry for the delay, I had a couple of exams over the last few days. The CL should parse the tree now.",
+      "parentUuid": "b66d0799_787cb7ae",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a4c731_a3f97116",
@@ -71,6 +89,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a06b39_65a4bb97",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-27T04:41:54Z",
+      "side": 1,
+      "message": "Done, added the same maximum recursion limit as AddPageNode.",
+      "parentUuid": "46be8f3d_4da82358",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eb58810_9526a14f",
@@ -84,6 +120,24 @@
       "writtenOn": "2026-09-23T01:18:03Z",
       "side": 1,
       "message": "In general, should also call:\n- FPDF_StructElement_GetParent() to make sure the tree is linked correctly in the other direction.\n- FPDF_StructElement_GetMarkedContentID() on leaf elements to make sure they are populated correctly.",
+      "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129c28a0_817c77a4",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-27T04:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb58810_9526a14f",
       "revId": "ddc64c80c19732309f33365b0243cbad22c6fa78",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
