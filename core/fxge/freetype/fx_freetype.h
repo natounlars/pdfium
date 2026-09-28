@@ -7,6 +7,8 @@
 #ifndef CORE_FXGE_FREETYPE_FX_FREETYPE_H_
 #define CORE_FXGE_FREETYPE_FX_FREETYPE_H_
 
+#if defined(PDF_ENABLE_FREETYPE)
+
 #include <ft2build.h>
 
 #include <memory>
@@ -62,5 +64,7 @@ bool FreeTypeVersionSupportsHinting(FXFT_LibraryRec* ft_library);
 
 int FXFT_unicode_from_adobe_name(const char* glyph_name);
 void FXFT_adobe_name_from_unicode(pdfium::span<char> name_buf, wchar_t unicode);
+
+#endif  // defined(PDF_ENABLE_FREETYPE)
 
 #endif  // CORE_FXGE_FREETYPE_FX_FREETYPE_H_

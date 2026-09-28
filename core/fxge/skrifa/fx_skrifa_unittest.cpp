@@ -107,6 +107,7 @@ TEST(FxSkrifaTest, TestHasOutline) {
   EXPECT_TRUE(font->has_outline(0));
 }
 
+#if defined(PDF_ENABLE_FREETYPE)
 TEST(FxSkrifaTest, TestRobotoGlyph167Bounds) {
   std::string font_path = PathService::GetTestFilePath(
       "../../third_party/harfbuzz/src/perf/fonts/Roboto-Regular.ttf");
@@ -243,6 +244,7 @@ TEST(FxSkrifaTest, TestRobotoGlyph2344Bounds) {
   EXPECT_EQ(ft_x_max, skrifa_bbox.x_max);
   EXPECT_EQ(ft_y_max, skrifa_bbox.y_max);
 }
+#endif  // defined(PDF_ENABLE_FREETYPE)
 
 TEST(FxSkrifaTest, TestType1Face) {
   EXPECT_EQ(UnicodeFromAdobeName("period"), L'.');
@@ -259,7 +261,9 @@ TEST(FxSkrifaTest, TestType1Face) {
   auto face = CFX_Face::New(nullptr, stream, 0);
   ASSERT_TRUE(face);
 
+#if defined(PDF_ENABLE_FREETYPE)
   EXPECT_EQ(face->GetFTFaceForTesting(), nullptr);
+#endif
   EXPECT_EQ(face->GetFontFormat(), "Type 1");
   EXPECT_EQ(face->GetFamilyName(), "Chrome Sans MM");
   EXPECT_EQ(face->GetPostscriptName(), "ChromeSansMM");

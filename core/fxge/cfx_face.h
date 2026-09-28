@@ -19,7 +19,9 @@
 #include "core/fxcrt/observed_ptr.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
+#if defined(PDF_ENABLE_FREETYPE)
 #include "core/fxge/freetype/fx_freetype.h"
+#endif
 #include "core/fxge/fx_font.h"
 #include "core/fxge/fx_fontencoding.h"
 
@@ -126,7 +128,9 @@ class CFX_Face final : public Retainable, public Observable {
   FX_RECT GetCharBBox(uint32_t code, int glyph_index);
 
   std::vector<CharCodeAndIndex> GetCharCodesAndIndices(char32_t max_char);
+#if defined(PDF_ENABLE_FREETYPE)
   FT_Face GetFTFaceForTesting() { return GetRec(); }
+#endif
 
   CharMap GetCurrentCharMap() const;
   std::optional<fxge::FontEncoding> GetCurrentCharMapEncoding() const;
@@ -165,21 +169,26 @@ class CFX_Face final : public Retainable, public Observable {
  private:
   CFX_Face(RetainPtr<Retainable> cache_entry,
            RetainPtr<CFX_ReadOnlySpanStream> font_stream,
+#if defined(PDF_ENABLE_FREETYPE)
            FT_FaceRec* rec,
+#endif
            std::unique_ptr<SkrifaFontHolder> skrifa_font);
 
   ~CFX_Face() override;
 
+#if defined(PDF_ENABLE_FREETYPE)
   FT_FaceRec* GetRec() { return rec_.get(); }
   const FT_FaceRec* GetRec() const { return rec_.get(); }
+#endif
 
   int GetCharMapEncodingIdByIndex(size_t index) const;
   CFX_Size GetPixelSize() const;
 
   bool IsTricky() const;
+#if defined(PDF_ENABLE_FREETYPE)
   void AdjustVariationParams(int glyph_index, int dest_width, int weight);
-
   pdfium::span<const FT_CharMap> GetCharMaps() const;
+#endif
 
   // Returns the size of the data, or 0 on failure. Only write into `buffer` if
   // it is large enough to hold the data.
@@ -200,7 +209,9 @@ class CFX_Face final : public Retainable, public Observable {
   // this member while the `rec_` and `skia_typeface_` is still using it.
   RetainPtr<CFX_ReadOnlySpanStream> font_stream_;
 
+#if defined(PDF_ENABLE_FREETYPE)
   ScopedFXFTFaceRec const rec_;
+#endif
 #if defined(PDF_USE_SKIA)
   sk_sp<SkTypeface> skia_typeface_;
 #endif  // defined(PDF_USE_SKIA)

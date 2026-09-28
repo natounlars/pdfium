@@ -6,6 +6,8 @@
 
 #include "core/fxge/freetype/fx_freetype.h"
 
+#if defined(PDF_ENABLE_FREETYPE)
+
 #include <stdint.h>
 
 #include "core/fxcrt/compiler_specific.h"
@@ -251,3 +253,5 @@ void FXFT_adobe_name_from_unicode(pdfium::span<char> name_buf,
   // failed, clear the buffer
   name_buf[0] = 0;
 }
+
+#endif  // defined(PDF_ENABLE_FREETYPE)
