@@ -16,6 +16,24 @@
       "message": "FYI, adding the comment here; this seems to have caused the closure, and I have pushed the revert.",
       "revId": "db1b7847e959ca1a11521590b2125bebe2d53992",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e44ddbd_0564a7e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-09-28T17:19:09Z",
+      "side": 1,
+      "message": "Not true, it was an infra failure.",
+      "parentUuid": "048cc4d1_d8db1efb",
+      "revId": "db1b7847e959ca1a11521590b2125bebe2d53992",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
