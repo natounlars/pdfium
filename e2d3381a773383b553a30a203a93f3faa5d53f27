@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b570cd98_839cf8b5",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-28T23:42:53Z",
+      "side": 1,
+      "message": "Yes, this is kind of silly, but see the next CL in chain.",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 2
+      },
+      "revId": "e2d3381a773383b553a30a203a93f3faa5d53f27",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
