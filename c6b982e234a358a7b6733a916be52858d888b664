@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00813beb_1cfe3cf5",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-28T23:22:05Z",
+      "side": 1,
+      "message": "If Fontations fails, should it even try again with FT?",
+      "revId": "c6b982e234a358a7b6733a916be52858d888b664",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
