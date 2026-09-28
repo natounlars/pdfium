@@ -144,6 +144,12 @@ TEST(FxSkrifaTest, TestRobotoGlyph167Bounds) {
                         NormalizeFontMetric(skrifa_bbox.x_max, upem),
                         NormalizeFontMetric(skrifa_bbox.y_max, upem));
   EXPECT_TRUE(font_glyph_bbox->Near(expected_rect, 1));
+  EXPECT_TRUE(face->IsTtOt());
+  EXPECT_FALSE(face->IsItalic());
+  EXPECT_FALSE(face->IsBold());
+  const FT_FaceRec* rec = face->GetFTFaceForTesting();
+  EXPECT_EQ(face->GetBBox(), FX_RECT(rec->bbox.xMin, rec->bbox.yMin,
+                                     rec->bbox.xMax, rec->bbox.yMax));
 }
 
 TEST(FxSkrifaTest, TestMinionCff) {
@@ -212,6 +218,12 @@ TEST(FxSkrifaTest, TestTimesBoldGlyph104Bounds) {
   EXPECT_EQ(ft_y_min, skrifa_bbox.y_min);
   EXPECT_EQ(ft_x_max, skrifa_bbox.x_max);
   EXPECT_EQ(ft_y_max, skrifa_bbox.y_max);
+
+  EXPECT_TRUE(face->IsTtOt());
+  EXPECT_FALSE(face->IsItalic());
+  EXPECT_TRUE(face->IsBold());
+  EXPECT_EQ(face->GetBBox(), FX_RECT(ft_face->bbox.xMin, ft_face->bbox.yMin,
+                                     ft_face->bbox.xMax, ft_face->bbox.yMax));
 }
 
 TEST(FxSkrifaTest, TestRobotoGlyph2344Bounds) {
@@ -265,6 +277,10 @@ TEST(FxSkrifaTest, TestType1Face) {
   EXPECT_EQ(face->GetPostscriptName(), "ChromeSansMM");
   EXPECT_EQ(face->GetGlyphCount(), 230);
   EXPECT_EQ(face->GetUnitsPerEm(), 1000);
+  EXPECT_FALSE(face->IsTtOt());
+  EXPECT_FALSE(face->IsItalic());
+  EXPECT_FALSE(face->IsBold());
+  EXPECT_NE(face->GetBBox(), FX_RECT(-1000, -1000, 1000, 1000));
 
   EXPECT_TRUE(face->SelectCharMap(fxge::FontEncoding::kAdobeCustom));
   int gid_x = face->GetCharIndex(120);
@@ -293,7 +309,7 @@ TEST(FxSkrifaTest, TestType1Face) {
                         FontAntiAliasingMode::kLcd, /*subst_font=*/nullptr);
   ASSERT_TRUE(glyph_lcd);
   EXPECT_TRUE(glyph_lcd->GetBitmap());
-  EXPECT_EQ(glyph_lcd->GetBitmap()->GetWidth(), 18);
+  EXPECT_EQ(glyph_lcd->GetBitmap()->GetWidth(), 24);
   EXPECT_EQ(glyph_lcd->GetBitmap()->GetHeight(), 7);
 
   auto glyph_mono =
