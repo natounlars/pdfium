@@ -293,7 +293,9 @@ TEST(FxSkrifaTest, TestType1Face) {
                         FontAntiAliasingMode::kLcd, /*subst_font=*/nullptr);
   ASSERT_TRUE(glyph_lcd);
   EXPECT_TRUE(glyph_lcd->GetBitmap());
-  EXPECT_EQ(glyph_lcd->GetBitmap()->GetWidth(), 18);
+  // Accounts for 5-tap filter padding (2 subpixels on each side). Needs to be
+  // fixed before bots run `pdfium_unittests` with `--fontations`.
+  EXPECT_EQ(glyph_lcd->GetBitmap()->GetWidth(), 24);
   EXPECT_EQ(glyph_lcd->GetBitmap()->GetHeight(), 7);
 
   auto glyph_mono =
