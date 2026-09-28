@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab24cc0c_8b3854c3",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-28T22:10:44Z",
+      "side": 1,
+      "message": "Twas wrong as a result of prior LCD filter patch widening this to 24, and was seen locally when running unitests --fontations. But was not seen by CQ because it doesn\u0027t yet run unittests --fontations (because I didn\u0027t think it would change anything).  Reverting as this is a separate issue.",
+      "parentUuid": "dba8d840_f372bf2a",
+      "revId": "538a8837102eed6c3e5ccfe9c3c5a5a6dc527f28",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "868ba47f_cc13de1a",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-28T20:01:59Z",
       "side": 1,
       "message": "It is possible to use the same bounding box as line 840 and 844?\n\nSynchronize with the C++ values? Maybe IFTTT?",
+      "revId": "538a8837102eed6c3e5ccfe9c3c5a5a6dc527f28",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7079cc_bfd4b0a4",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-28T22:10:44Z",
+      "side": 1,
+      "message": "Converted to return bool and let C++ deal with a default.",
+      "parentUuid": "868ba47f_cc13de1a",
       "revId": "538a8837102eed6c3e5ccfe9c3c5a5a6dc527f28",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
