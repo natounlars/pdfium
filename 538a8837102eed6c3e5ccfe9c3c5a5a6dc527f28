@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba8d840_f372bf2a",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-28T20:01:59Z",
+      "side": 1,
+      "message": "What\u0027s causing this change? How does it compare to FreeType-only?",
+      "revId": "538a8837102eed6c3e5ccfe9c3c5a5a6dc527f28",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868ba47f_cc13de1a",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-28T20:01:59Z",
+      "side": 1,
+      "message": "It is possible to use the same bounding box as line 840 and 844?\n\nSynchronize with the C++ values? Maybe IFTTT?",
+      "revId": "538a8837102eed6c3e5ccfe9c3c5a5a6dc527f28",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
