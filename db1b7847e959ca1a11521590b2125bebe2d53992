@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048cc4d1_d8db1efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-28T16:28:49Z",
+      "side": 1,
+      "message": "FYI, adding the comment here; this seems to have caused the closure, and I have pushed the revert.",
+      "revId": "db1b7847e959ca1a11521590b2125bebe2d53992",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
