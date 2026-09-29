@@ -6,6 +6,10 @@
 
 #include "core/fxge/freetype/fx_freetype.h"
 
+#if !defined(PDF_ENABLE_FREETYPE)
+#error "PDF_ENABLE_FREETYPE must be defined."
+#endif  // defined(PDF_ENABLE_FREETYPE)
+
 #include <stdint.h>
 
 #include "core/fxcrt/compiler_specific.h"
