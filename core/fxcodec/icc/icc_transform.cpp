@@ -119,7 +119,7 @@ std::unique_ptr<IccTransform> IccTransform::CreateTransformSRGB(
 void IccTransform::Translate(pdfium::span<const float> src_values,
                              pdfium::span<float, 3> dest_values) {
   uint8_t output[4];
-  // TODO(npm): Currently the CmsDoTransform method is part of LCMS and it will
+  // TODO: Currently the CmsDoTransform method is part of LCMS and it will
   // apply some member of transform_ to the input. We need to go over all the
   // places which set transform to verify that only `src_values.size()`
   // components are used.

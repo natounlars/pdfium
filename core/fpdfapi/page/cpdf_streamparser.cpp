@@ -432,7 +432,7 @@ RetainPtr<CPDF_Object> CPDF_StreamParser::ReadLeafObject() {
   return nullptr;
 }
 
-// TODO(npm): the following methods are almost identical in cpdf_syntaxparser
+// TODO: the following methods are almost identical in cpdf_syntaxparser
 bool CPDF_StreamParser::GetNextWord() {
   word_size_ = 0;
   if (!PositionIsInBounds()) {
