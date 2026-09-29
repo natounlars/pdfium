@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0a7072_2902edbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-29T20:57:12Z",
+      "side": 1,
+      "message": "Note that doing this would allow us to remove the three _brotli bots from the CQ. So long as chrome hasn\u0027t updated its .gni override, it should not be noticeable.",
+      "revId": "f2d41a01b044be3056c944cf3abf8a7133297d04",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
