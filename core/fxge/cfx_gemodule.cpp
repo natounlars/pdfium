@@ -61,8 +61,11 @@ CFX_GEModule::CFX_GEModule(
     std::optional<pdfium::span<const char* const>> user_font_paths,
     RendererType renderer_type,
     CFX_FontMgr::FontBackend font_backend)
-    : renderer_type_(renderer_type),
-#if defined(PDF_ENABLE_FONTATIONS)
+    :
+#if defined(PDF_USE_AGG) && defined(PDF_USE_SKIA)
+      renderer_type_(renderer_type),
+#endif
+#if defined(PDF_ENABLE_FONTATIONS) && defined(PDF_ENABLE_FREETYPE)
       font_backend_(font_backend),
 #endif
       platform_(PlatformIface::Create()),

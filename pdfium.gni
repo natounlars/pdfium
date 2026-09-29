@@ -16,6 +16,9 @@ declare_args() {
   #    //build/config/freetype.
   pdf_bundle_freetype = pdf_bundle_freetype_override
 
+  # Build PDFium with FreeType support.
+  pdf_enable_freetype = pdf_enable_freetype_override
+
   # Build PDFium with experimental Brotli compression support.
   pdf_enable_brotli = pdf_enable_brotli_override
 
@@ -100,6 +103,11 @@ assert(!pdf_is_complete_lib || !is_component_build,
 
 assert(pdf_use_agg || pdf_use_skia,
        "At least one of pdf_use_agg or pdf_use_skia must be true")
+
+assert(pdf_enable_freetype, "pdf_enable_freetype=true is required")
+
+assert(!pdf_bundle_freetype || pdf_enable_freetype,
+       "pdf_bundle_freetype=true requires pdf_enable_freetype=true")
 
 assert(
     !pdf_enable_fontations || (enable_rust && enable_rust_cxx),
