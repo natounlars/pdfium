@@ -91,6 +91,30 @@
       },
       "revId": "84e17d7f0a71bcf53e411cda89a0febc9d7b36a5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce4d747_c1a070e8",
+        "filename": "vpython.toml.uv.lock",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-09-29T00:51:11Z",
+      "side": 1,
+      "message": "This has to do with dockerbuild uploading universal packages as if they are platform specific, so this will stay this way unless I do a deep rework how we package our dependencies which will is not planned for now.",
+      "parentUuid": "51a48a32_02337284",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 84
+      },
+      "revId": "84e17d7f0a71bcf53e411cda89a0febc9d7b36a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
