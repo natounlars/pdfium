@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b159654c_0705c3ce",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-29T21:45:48Z",
+      "side": 1,
+      "message": "Gah.  Added to .md file for bots.",
+      "parentUuid": "4968b246_b5718184",
+      "revId": "af313e61c692fe3e7831e3a3f0ca5128b95a1ec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf480ac_7b7293dd",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a3cbcb_1130f68e",
+        "filename": "core/fxge/cfx_font_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-29T21:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf480ac_7b7293dd",
+      "revId": "af313e61c692fe3e7831e3a3f0ca5128b95a1ec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b72f1a2_4caa8dd2",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-09-29T21:19:11Z",
       "side": 1,
       "message": "Can this get away without the explicit Slice construction?",
+      "range": {
+        "startLine": 271,
+        "startChar": 31,
+        "endLine": 271,
+        "endChar": 64
+      },
+      "revId": "af313e61c692fe3e7831e3a3f0ca5128b95a1ec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e18add_5715ea36",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-29T21:45:48Z",
+      "side": 1,
+      "message": "Slice is annoying in that they insist on explicit constructors even though they handle anything with data and size.",
+      "parentUuid": "0b72f1a2_4caa8dd2",
       "range": {
         "startLine": 271,
         "startChar": 31,
@@ -81,6 +141,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "795d06f1_37c89dfa",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-29T21:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d89a00_b1194a98",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 11
+      },
+      "revId": "af313e61c692fe3e7831e3a3f0ca5128b95a1ec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff37c71_665af9da",
@@ -104,6 +188,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffe7ad1_bd9fb272",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-29T21:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff37c71_665af9da",
+      "range": {
+        "startLine": 281,
+        "startChar": 37,
+        "endLine": 281,
+        "endChar": 71
+      },
+      "revId": "af313e61c692fe3e7831e3a3f0ca5128b95a1ec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "690a42a5_62abbb94",
@@ -117,6 +225,24 @@
       "writtenOn": "2026-09-29T21:19:11Z",
       "side": 1,
       "message": "Do the sizes need to match, or just be big enough for the buffer to contain the data?",
+      "revId": "af313e61c692fe3e7831e3a3f0ca5128b95a1ec0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd779e2_c361f1b3",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-09-29T21:45:48Z",
+      "side": 1,
+      "message": "Rust is very picky; these must match else panic.",
+      "parentUuid": "690a42a5_62abbb94",
       "revId": "af313e61c692fe3e7831e3a3f0ca5128b95a1ec0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
