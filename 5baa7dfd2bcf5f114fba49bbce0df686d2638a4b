@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f3b5ab_3a163b88",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-29T05:12:27Z",
+      "side": 1,
+      "message": "Besides limiting depth, does this method need to prevent loops in the tree?",
+      "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1504a72_cf5ee4c7",
+        "filename": "core/fpdfdoc/cpdf_structelement.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-29T05:12:27Z",
+      "side": 1,
+      "message": "Does this need to be public, and called by this class\u0027s creator, or can it be private and called in the ctor?",
+      "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
