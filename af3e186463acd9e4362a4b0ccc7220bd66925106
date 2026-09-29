@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b777e67_4af72f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5085789
+      },
+      "writtenOn": "2026-09-29T00:15:51Z",
+      "side": 1,
+      "message": "I have deleted legacy file as now the precondition for that is resolved. Please reapprove",
+      "revId": "af3e186463acd9e4362a4b0ccc7220bd66925106",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
