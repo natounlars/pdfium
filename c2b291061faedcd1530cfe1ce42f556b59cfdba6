@@ -16,6 +16,24 @@
       "message": "Not meaningful here.",
       "revId": "c2b291061faedcd1530cfe1ce42f556b59cfdba6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b90604_96ce6c7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5199219
+      },
+      "writtenOn": "2026-09-30T20:05:35Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "0028f218_92b0dd61",
+      "revId": "c2b291061faedcd1530cfe1ce42f556b59cfdba6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
