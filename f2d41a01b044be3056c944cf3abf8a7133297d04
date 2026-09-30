@@ -16,6 +16,24 @@
       "message": "Note that doing this would allow us to remove the three _brotli bots from the CQ. So long as chrome hasn\u0027t updated its .gni override, it should not be noticeable.",
       "revId": "f2d41a01b044be3056c944cf3abf8a7133297d04",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8aa69b0_3d2a0577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-30T02:13:50Z",
+      "side": 1,
+      "message": "Yep - have already added CL [1] for that.\n\nFYI - Chrome did update its override (to true) quite some time ago [2].\n\nNote [1] replaces _brotli with _no_brotli in case any embedder still plans to build without it. Would want to make sure that disabling brotli at compile time won\u0027t break anything as we make further changes.\n\n[1] - https://pdfium-review.googlesource.com/c/pdfium/+/158050\n[2] - https://chromium-review.googlesource.com/c/chromium/src/+/8055324/16/build_overrides/pdfium.gni",
+      "parentUuid": "4d0a7072_2902edbe",
+      "revId": "f2d41a01b044be3056c944cf3abf8a7133297d04",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
