@@ -1359,7 +1359,7 @@ CXFA_Node* CXFA_Node::GetBindData() {
 }
 
 std::vector<CXFA_Node*> CXFA_Node::GetBindItemsCopy() const {
-  return std::vector<CXFA_Node*>(binding_nodes_.begin(), binding_nodes_.end());
+  return ToVector<CXFA_Node*>(binding_nodes_);
 }
 
 void CXFA_Node::AddBindItem(CXFA_Node* pFormNode) {

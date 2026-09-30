@@ -21,6 +21,7 @@
 #include "core/fxcrt/numerics/checked_math.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_util.h"
+#include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/dib/fx_dib.h"
@@ -410,7 +411,7 @@ int CompareBGRxPremultBitmapToPng(pdfium::span<const uint8_t> bitmap_span,
                                   size_t bitmap_stride,
                                   const DecodedPng& decoded_png,
                                   const DiffOptions& options) {
-  std::vector<uint8_t> bitmap_data(bitmap_span.begin(), bitmap_span.end());
+  std::vector<uint8_t> bitmap_data = ToVector(bitmap_span);
   pdfium::span<uint8_t> converted_bitmap_span{bitmap_data};
 
   for (int h = 0; h < decoded_png.height; ++h) {

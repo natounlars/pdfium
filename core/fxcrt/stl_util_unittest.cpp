@@ -94,3 +94,39 @@ TEST(fxcrt, CopySpan) {
     EXPECT_EQ(b, 123.0f);
   }
 }
+
+TEST(fxcrt, ToVectorFromSpan) {
+  static constexpr uint8_t kData[] = {1, 2, 3, 4};
+  pdfium::span<const uint8_t> span(kData);
+  std::vector<uint8_t> vec = ToVector(span);
+  ASSERT_EQ(4u, vec.size());
+  EXPECT_EQ(1, vec[0]);
+  EXPECT_EQ(2, vec[1]);
+  EXPECT_EQ(3, vec[2]);
+  EXPECT_EQ(4, vec[3]);
+}
+
+TEST(fxcrt, ToVectorFromEmptySpan) {
+  pdfium::span<const int> span;
+  std::vector<int> vec = ToVector(span);
+  EXPECT_TRUE(vec.empty());
+}
+
+TEST(fxcrt, ToVectorFromArray) {
+  std::array<int, 3> arr = {10, 20, 30};
+  std::vector<int> vec = ToVector(arr);
+  ASSERT_EQ(3u, vec.size());
+  EXPECT_EQ(10, vec[0]);
+  EXPECT_EQ(20, vec[1]);
+  EXPECT_EQ(30, vec[2]);
+}
+
+TEST(fxcrt, ToVectorWithExplicitType) {
+  static constexpr uint16_t kData[] = {10, 20, 30};
+  pdfium::span<const uint16_t> span(kData);
+  std::vector<uint32_t> vec = ToVector<uint32_t>(span);
+  ASSERT_EQ(3u, vec.size());
+  EXPECT_EQ(10u, vec[0]);
+  EXPECT_EQ(20u, vec[1]);
+  EXPECT_EQ(30u, vec[2]);
+}

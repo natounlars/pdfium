@@ -7,6 +7,9 @@
 
 #include <algorithm>
 #include <iterator>
+#include <ranges>
+#include <type_traits>
+#include <vector>
 
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -38,6 +41,17 @@ void Copy(const T& source_container, U&& dest_container) {
             std::begin(dest_container));
 }
 
+template <typename T = void, typename Range>
+auto ToVector(Range&& range) {
+  using ValueType =
+      std::conditional_t<std::is_void_v<T>,
+                         std::decay_t<std::ranges::range_value_t<Range>>, T>;
+  return std::vector<ValueType>(std::ranges::begin(range),
+                                std::ranges::end(range));
+}
+
 }  // namespace fxcrt
+
+using fxcrt::ToVector;
 
 #endif  // CORE_FXCRT_STL_UTIL_H_
