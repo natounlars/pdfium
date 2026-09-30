@@ -207,6 +207,7 @@ class CFX_Face final : public Retainable, public Observable {
   std::unique_ptr<SkrifaFontHolder> const skrifa_font_;
 #endif  // defined(PDF_ENABLE_FONTATIONS)
   fxge::FontEncoding selected_encoding_ = fxge::FontEncoding::kNone;
+  std::optional<size_t> selected_charmap_index_;
 };
 
 #endif  // CORE_FXGE_CFX_FACE_H_

@@ -104,6 +104,12 @@ mod skrifa_ffi {
         pub glyph_index: u32,
     }
 
+    #[derive(Copy, Clone, PartialEq, Eq, Debug)]
+    pub struct CharMapInfo {
+        pub platform_id: u16,
+        pub encoding_id: u16,
+    }
+
     #[derive(Clone, Debug)]
     pub struct Outline {
         pub verbs: Vec<PathVerb>,
@@ -156,6 +162,9 @@ mod skrifa_ffi {
         fn glyph_bounds(&self, glyph_index: u32) -> BoundingBox;
         fn get_font_bbox(&self, bbox: &mut BoundingBox) -> bool;
         fn get_sfnt_table(&self, table: u32, buffer: &mut [u8]) -> usize;
+        fn get_charmap_count(&self) -> usize;
+        fn get_charmap_info(&self, index: usize, info: &mut CharMapInfo) -> bool;
+        fn cmap_char_to_gid(&self, subtable_index: usize, code: u32) -> u32;
 
         fn agl_name_to_unicode(name: &str, unicode: &mut u32) -> bool;
         fn agl_unicode_to_name(unicode: u32, name: &mut [u8]) -> &[u8];
@@ -170,8 +179,8 @@ mod skrifa_ffi {
 }
 
 use skrifa_ffi::{
-    BoundingBox, CharCodeAndIndex, CodePageRange, FaceFormat, Os2Panose, Outline, PathVerb, Point,
-    PsEncodingKind, UnicodeRange,
+    BoundingBox, CharCodeAndIndex, CharMapInfo, CodePageRange, FaceFormat, Os2Panose, Outline,
+    PathVerb, Point, PsEncodingKind, UnicodeRange,
 };
 
 #[allow(clippy::large_enum_variant)]
@@ -863,6 +872,48 @@ impl SkrifaFont<'_> {
         }
         buffer.copy_from_slice(data.as_bytes());
         buffer.len()
+    }
+
+    fn get_charmap_count(&self) -> usize {
+        match self {
+            Self::Sfnt(sfnt) => sfnt.font.cmap().map(|c| c.encoding_records().len()).unwrap_or(0),
+            _ => 0,
+        }
+    }
+
+    fn get_charmap_info(&self, index: usize, info: &mut CharMapInfo) -> bool {
+        match self {
+            Self::Sfnt(sfnt) => {
+                let Ok(cmap) = sfnt.font.cmap() else {
+                    return false;
+                };
+                let Some(record) = cmap.encoding_records().get(index) else {
+                    return false;
+                };
+                info.platform_id = record.platform_id() as u16;
+                info.encoding_id = record.encoding_id();
+                true
+            }
+            _ => false,
+        }
+    }
+
+    fn cmap_char_to_gid(&self, subtable_index: usize, code: u32) -> u32 {
+        match self {
+            Self::Sfnt(sfnt) => {
+                let Ok(cmap) = sfnt.font.cmap() else {
+                    return 0;
+                };
+                let Some(record) = cmap.encoding_records().get(subtable_index) else {
+                    return 0;
+                };
+                let Ok(subtable) = record.subtable(cmap.offset_data()) else {
+                    return 0;
+                };
+                subtable.map_codepoint(code).map(|g| g.to_u32()).unwrap_or(0)
+            }
+            _ => 0,
+        }
     }
 
     fn is_fixed_pitch(&self) -> bool {
