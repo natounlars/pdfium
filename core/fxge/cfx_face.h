@@ -204,9 +204,12 @@ class CFX_Face final : public Retainable, public Observable {
   sk_sp<SkTypeface> skia_typeface_;
 #endif  // defined(PDF_USE_SKIA)
 #if defined(PDF_ENABLE_FONTATIONS)
+  bool IsPostScriptFont() const;
+
   std::unique_ptr<SkrifaFontHolder> const skrifa_font_;
 #endif  // defined(PDF_ENABLE_FONTATIONS)
   fxge::FontEncoding selected_encoding_ = fxge::FontEncoding::kNone;
+  std::optional<size_t> selected_charmap_index_;
 };
 
 #endif  // CORE_FXGE_CFX_FACE_H_
