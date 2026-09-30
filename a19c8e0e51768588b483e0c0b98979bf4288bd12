@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30aaf6be_620089fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-09-30T13:24:54Z",
+      "side": 1,
+      "message": "Hi Lei, could you review this fix for memory growth when repeatedly rendering pages with popup annotations? This is my first contribution to PDFium, so please let me know if I have missed any steps. Thank you.",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
