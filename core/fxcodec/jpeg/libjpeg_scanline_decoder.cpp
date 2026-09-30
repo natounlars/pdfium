@@ -333,15 +333,21 @@ void LibjpegScanlineDecoder::PatchUpKnownBadHeaderWithInvalidHeight(
 }
 
 void LibjpegScanlineDecoder::PatchUpTrailer() {
+  if (src_span_.size() < 2 || (src_span_[src_span_.size() - 2] == 0xff &&
+                               src_span_[src_span_.size() - 1] == 0xd9)) {
+    return;
+  }
   auto pData = GetWritableSrcData();
   pData[src_span_.size() - 2] = 0xff;
   pData[src_span_.size() - 1] = 0xd9;
 }
 
 pdfium::span<uint8_t> LibjpegScanlineDecoder::GetWritableSrcData() {
-  // SAFETY: const_cast<> doesn't change size.
-  return UNSAFE_BUFFERS(
-      pdfium::span(const_cast<uint8_t*>(src_span_.data()), src_span_.size()));
+  if (corrected_src_data_.empty()) {
+    corrected_src_data_.assign(src_span_.begin(), src_span_.end());
+    src_span_ = corrected_src_data_;
+  }
+  return corrected_src_data_;
 }
 
 // static
