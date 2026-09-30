@@ -69,6 +69,24 @@
       "parentUuid": "d1504a72_cf5ee4c7",
       "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c941e63b_140062f7",
+        "filename": "core/fpdfdoc/cpdf_structelement.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-09-30T17:19:02Z",
+      "side": 1,
+      "message": "Another option is maybe using a friend class, which then allows us to make this private. This could be another option since only CPDF_StructTree utilizes this method.",
+      "parentUuid": "37aad718_19e6cf90",
+      "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
