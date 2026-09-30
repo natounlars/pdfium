@@ -651,6 +651,8 @@ SkFont SkFontFromCFXFont(const CFX_Font* cfx_font,
   font.setEmbolden(cfx_font->IsSubstFontBold());
   font.setHinting(cfx_font->IsTTFont() ? SkFontHinting::kNormal
                                        : SkFontHinting::kNone);
+  font.setForceAutoHinting(cfx_font->HasFace() &&
+                           cfx_font->GetFace()->GetFontFormat() == "CFF");
   font.setSkewX(tanf(cfx_font->GetSubstFontItalicAngle() * FXSYS_PI / 180.0));
   font.setSize(SkTAbs(font_size));
   font.setSubpixel(true);
