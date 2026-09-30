@@ -16,6 +16,23 @@
       "message": "Last one in chain.",
       "revId": "099fc796c6f6719a121f9e115e535950a9179559",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19b61da_44dbbb16",
+        "filename": "core/fxcrt/stl_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-09-30T21:39:20Z",
+      "side": 1,
+      "message": "Should this go in containers/to_vector.h to better match Chromium?",
+      "revId": "099fc796c6f6719a121f9e115e535950a9179559",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
