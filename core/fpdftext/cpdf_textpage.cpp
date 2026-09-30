@@ -117,7 +117,7 @@ DataVector<wchar_t> GetUnicodeNormalization(wchar_t wch) {
     maps = maps.subspan<1u>();
   }
   const auto range = maps.first(static_cast<size_t>(wFind));
-  return DataVector<wchar_t>(range.begin(), range.end());
+  return fxcrt::ToDataVector<wchar_t>(range);
 }
 
 float MaskPercentFilled(const std::vector<bool>& mask,

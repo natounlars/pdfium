@@ -99,7 +99,7 @@ DataVector<uint8_t> CPDF_StreamAcc::DetachData() {
   }
 
   auto span = std::get<pdfium::raw_span<const uint8_t>>(data_);
-  return DataVector<uint8_t>(span.begin(), span.end());
+  return fxcrt::ToDataVector(span);
 }
 
 void CPDF_StreamAcc::ProcessRawData() {
