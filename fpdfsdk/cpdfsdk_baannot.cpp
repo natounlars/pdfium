@@ -21,6 +21,7 @@
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/parser/fpdf_parser_decode.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
+#include "core/fpdfdoc/cpdf_annot_utils.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxge/cfx_drawutils.h"
@@ -119,20 +120,20 @@ ByteString CPDFSDK_BAAnnot::GetAppState() const {
 
 void CPDFSDK_BAAnnot::SetBorderWidth(int nWidth) {
   RetainPtr<CPDF_Dictionary> pAnnotDict = GetMutableAnnotDict();
-  RetainPtr<CPDF_Array> pBorder =
+  RetainPtr<CPDF_Array> border =
       pAnnotDict->GetMutableArrayFor(pdfium::annotation::kBorder);
-  if (pBorder) {
-    pBorder->SetNewAt<CPDF_Number>(2, nWidth);
+  if (fpdfdoc::IsValidBorderArray(border.Get())) {
+    border->SetNewAt<CPDF_Number>(2, nWidth);
     return;
   }
   pAnnotDict->GetOrCreateDictFor("BS")->SetNewFor<CPDF_Number>("W", nWidth);
 }
 
 int CPDFSDK_BAAnnot::GetBorderWidth() const {
-  RetainPtr<const CPDF_Array> pBorder =
+  RetainPtr<const CPDF_Array> border =
       GetAnnotDict()->GetArrayFor(pdfium::annotation::kBorder);
-  if (pBorder) {
-    return pBorder->GetIntegerAt(2);
+  if (fpdfdoc::IsValidBorderArray(border.Get())) {
+    return border->GetIntegerAt(2);
   }
 
   RetainPtr<const CPDF_Dictionary> pBSDict = GetAnnotDict()->GetDictFor("BS");
@@ -188,14 +189,12 @@ BorderStyle CPDFSDK_BAAnnot::GetBorderStyle() const {
     }
   }
 
-  RetainPtr<const CPDF_Array> pBorder =
+  RetainPtr<const CPDF_Array> border =
       GetAnnotDict()->GetArrayFor(pdfium::annotation::kBorder);
-  if (pBorder) {
-    if (pBorder->size() >= 4) {
-      RetainPtr<const CPDF_Array> pDP = pBorder->GetArrayAt(3);
-      if (pDP && !pDP->IsEmpty()) {
-        return BorderStyle::kDash;
-      }
+  if (fpdfdoc::IsValidBorderArray(border.Get()) && border->size() >= 4) {
+    RetainPtr<const CPDF_Array> dashes = border->GetArrayAt(3);
+    if (!dashes->IsEmpty()) {
+      return BorderStyle::kDash;
     }
   }
 

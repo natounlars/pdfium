@@ -30,6 +30,7 @@
 #include "core/fpdfapi/parser/fpdf_parser_decode.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fpdfdoc/cpdf_annot.h"
+#include "core/fpdfdoc/cpdf_annot_utils.h"
 #include "core/fpdfdoc/cpdf_color_utils.h"
 #include "core/fpdfdoc/cpdf_defaultappearance.h"
 #include "core/fpdfdoc/cpdf_formfield.h"
@@ -556,7 +557,7 @@ float GetBorderWidth(const CPDF_Dictionary* dict) {
   }
 
   auto border_array = dict->GetArrayFor(pdfium::annotation::kBorder);
-  if (border_array && border_array->size() > 2) {
+  if (fpdfdoc::IsValidBorderArray(border_array.Get())) {
     return border_array->GetFloatAt(2);
   }
 
@@ -571,7 +572,7 @@ RetainPtr<const CPDF_Array> GetDashArray(const CPDF_Dictionary* dict) {
 
   RetainPtr<const CPDF_Array> border_array =
       dict->GetArrayFor(pdfium::annotation::kBorder);
-  if (border_array && border_array->size() == 4) {
+  if (fpdfdoc::IsValidBorderArray(border_array.Get())) {
     return border_array->GetArrayAt(3);
   }
 

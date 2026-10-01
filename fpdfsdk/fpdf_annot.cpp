@@ -28,6 +28,7 @@
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fpdfdoc/cpdf_annot.h"
+#include "core/fpdfdoc/cpdf_annot_utils.h"
 #include "core/fpdfdoc/cpdf_color_utils.h"
 #include "core/fpdfdoc/cpdf_formfield.h"
 #include "core/fpdfdoc/cpdf_generateap.h"
@@ -1071,7 +1072,7 @@ FPDFAnnot_GetBorder(FPDF_ANNOTATION annot,
 
   RetainPtr<const CPDF_Array> border =
       annot_dict->GetArrayFor(pdfium::annotation::kBorder);
-  if (!border || border->size() < 3) {
+  if (!fpdfdoc::IsValidBorderArray(border.Get())) {
     return false;
   }
 
