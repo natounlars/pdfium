@@ -12,6 +12,7 @@
 #include "core/fpdfapi/page/cpdf_page.h"
 #include "core/fxcrt/cfx_bidi_resolver.h"
 #include "core/fxcrt/check.h"
+#include "core/fxcrt/observed_ptr.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "fpdfsdk/cpdfsdk_pageview.h"
 #include "fpdfsdk/cpdfsdk_widget.h"
@@ -287,9 +288,13 @@ bool CFFL_FormField::Redo() {
 
 void CFFL_FormField::SetFocusForAnnot(CPDFSDK_Widget* pWidget,
                                       Mask<FWL_EVENTFLAG> nFlag) {
+  ObservedPtr<CFFL_FormField> observed_this(this);
   CPDFSDK_PageView* pPageView =
       form_filler_->GetOrCreatePageView(pWidget->GetPage());
   CPWL_Wnd* pWnd = CreateOrUpdatePWLWindow(pPageView);
+  if (!observed_this) {
+    return;
+  }
   if (pWnd) {
     pWnd->SetFocus();
   }
@@ -303,8 +308,12 @@ void CFFL_FormField::KillFocusForAnnot(Mask<FWL_EVENTFLAG> nFlag) {
     return;
   }
 
+  ObservedPtr<CFFL_FormField> observed_this(this);
   CPDFSDK_PageView* pPageView = form_filler_->GetPageView(widget_->GetPage());
   if (!pPageView || !CommitData(pPageView, nFlag)) {
+    return;
+  }
+  if (!observed_this) {
     return;
   }
   if (CPWL_Wnd* pWnd = GetPWLWindow(pPageView)) {
@@ -510,41 +519,42 @@ bool CFFL_FormField::CommitData(const CPDFSDK_PageView* pPageView,
     return true;
   }
 
+  ObservedPtr<CFFL_FormField> observed_this(this);
   ObservedPtr<CPDFSDK_Widget> pObserved(widget_);
   if (!form_filler_->OnKeyStrokeCommit(pObserved, pPageView, nFlag)) {
-    if (!pObserved) {
+    if (!pObserved || !observed_this) {
       return false;
     }
     ResetPWLWindow(pPageView);
-    return true;
+    return observed_this.HasObservable();
   }
-  if (!pObserved) {
+  if (!pObserved || !observed_this) {
     return false;
   }
 
   if (!form_filler_->OnValidate(pObserved, pPageView, nFlag)) {
-    if (!pObserved) {
+    if (!pObserved || !observed_this) {
       return false;
     }
     ResetPWLWindow(pPageView);
-    return true;
+    return observed_this.HasObservable();
   }
-  if (!pObserved) {
+  if (!pObserved || !observed_this) {
     return false;
   }
 
-  SaveData(pPageView);  // may invoking JS to delete this widget.
-  if (!pObserved) {
+  SaveData(pPageView);  // May invoke JS to delete this widget.
+  if (!pObserved || !observed_this) {
     return false;
   }
 
   form_filler_->OnCalculate(pObserved);
-  if (!pObserved) {
+  if (!pObserved || !observed_this) {
     return false;
   }
 
   form_filler_->OnFormat(pObserved);
-  if (!pObserved) {
+  if (!pObserved || !observed_this) {
     return false;
   }
 
