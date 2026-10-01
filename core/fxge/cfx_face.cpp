@@ -512,7 +512,7 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
     }
     skrifa_font = std::make_unique<SkrifaFontHolder>(std::move(raw_font));
 #if defined(PDF_ENABLE_FREETYPE)
-    skip_freetype = skrifa_font->font->font_type() == skrifa::FaceFormat::Type1;
+    skip_freetype = !skrifa_font->font->is_sfnt();
 #endif
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
