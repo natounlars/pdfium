@@ -87,6 +87,24 @@
       "parentUuid": "37aad718_19e6cf90",
       "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a84591_bd945462",
+        "filename": "core/fpdfdoc/cpdf_structelement.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-01T01:24:15Z",
+      "side": 1,
+      "message": "Maybe another option is to create another CTOR that passes in depth and calls the function with a depth - the reason I\u0027m not editing the existing CTOR is that all other places where this is CTORed would then have to be edited. Let me know your thoughts on this - it would let us keep it private but it adds an extra way to CTOR the class.",
+      "parentUuid": "c941e63b_140062f7",
+      "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
