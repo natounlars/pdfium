@@ -219,10 +219,10 @@ FontEncoding CPDF_TrueTypeFont::DetermineEncoding() const {
   bool support_mac = false;
   for (size_t i = 0; i < num_charmaps; i++) {
     int platform_id = face->GetCharMapPlatformIdByIndex(i);
-    if (platform_id == kNamePlatformAppleUnicode ||
-        platform_id == kNamePlatformWindows) {
+    if (platform_id == kPlatformAppleUnicode ||
+        platform_id == kPlatformWindows) {
       support_win = true;
-    } else if (platform_id == kNamePlatformMac) {
+    } else if (platform_id == kPlatformMac) {
       support_mac = true;
     }
     if (support_win && support_mac) {
