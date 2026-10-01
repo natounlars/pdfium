@@ -974,6 +974,15 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
 
     CFX_Matrix effective_matrix = matrix;
     if (subst_font) {
+      if (subst_font->IsBuiltInGenericFont() && dest_width > 0 &&
+          outline.advance_width > 0) {
+        int glyph_width = EmAdjust(static_cast<int>(outline.advance_width));
+        if (glyph_width > 0) {
+          float scale_x = static_cast<float>(dest_width) / glyph_width;
+          effective_matrix.a *= scale_x;
+          effective_matrix.b *= scale_x;
+        }
+      }
       int skew = subst_font->GetEffectiveSkew(is_cid_font);
       if (skew) {
         if (is_vertical) {
@@ -1276,6 +1285,16 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
           float scale = 1.0f / static_cast<float>(upem);
           CFX_Matrix matrix(scale, 0, 0, scale, 0, 0);
           if (subst_font) {
+            if (subst_font->IsBuiltInGenericFont() && dest_width > 0 &&
+                outline.advance_width > 0) {
+              int glyph_width =
+                  EmAdjust(static_cast<int>(outline.advance_width));
+              if (glyph_width > 0) {
+                float scale_x = static_cast<float>(dest_width) / glyph_width;
+                matrix.a *= scale_x;
+                matrix.b *= scale_x;
+              }
+            }
             int skew = subst_font->GetSkew();
             if (skew) {
               if (is_vertical) {
@@ -1378,6 +1397,9 @@ int CFX_Face::GetGlyphWidth(uint32_t glyph_index,
                             const CFX_SubstFont* subst_font) {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
+    if (subst_font && subst_font->IsBuiltInGenericFont() && dest_width > 0) {
+      return dest_width;
+    }
     skrifa::Outline outline;
     if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
       return EmAdjust(static_cast<int>(outline.advance_width));
