@@ -16,6 +16,24 @@
       "message": "No equivalent to this in the new code?",
       "revId": "3c9748bd64022a43c6abb6df84ff8ccdd6344aab",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4183829c_dff52bf6",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T19:15:18Z",
+      "side": 0,
+      "message": "See freetype.h:\n/*   FT_ENCODING_OLD_LATIN_2 ::                                          */\n/*     This value is deprecated and was neither used nor reported by     */\n/*     FreeType.  Don\u0027t use or test for it.                              */\n\nAdded note to CL description.",
+      "parentUuid": "b5d89e56_53663106",
+      "revId": "3c9748bd64022a43c6abb6df84ff8ccdd6344aab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

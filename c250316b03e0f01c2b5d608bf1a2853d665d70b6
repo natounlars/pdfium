@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b836b8af_bf2a0cc1",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T19:15:18Z",
+      "side": 1,
+      "message": "Nah, is two uint16_t get passsed as a single register, avoids an indirection.",
+      "parentUuid": "ca8e90cd_4fb289a8",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b08ef7_8b5b2fe7",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ea9c56_0e85cb38",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T19:15:18Z",
+      "side": 1,
+      "message": "Nah, see above.",
+      "parentUuid": "43b08ef7_8b5b2fe7",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79a1b3c2_7a606bc8",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-10-01T18:45:36Z",
       "side": 1,
       "message": "Does this ever evaluate to true?",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ed8c0d_88df2c25",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T19:15:18Z",
+      "side": 1,
+      "message": "Nope. Done.",
+      "parentUuid": "79a1b3c2_7a606bc8",
       "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -86,6 +140,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd260291_bab8705c",
+        "filename": "core/fxge/fx_font.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T19:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec13255a_7981c25d",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c9194e5_783f992b",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-10-01T18:36:16Z",
       "side": 1,
       "message": "Might as well just switch the only reference to use the new name. Same goes for the ones below.",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7fdf65_6b9268dc",
+        "filename": "core/fxge/fx_font.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T19:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9194e5_783f992b",
       "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
