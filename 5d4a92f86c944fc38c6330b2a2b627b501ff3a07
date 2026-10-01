@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32fe2ce_4941cf53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T17:37:15Z",
+      "side": 1,
+      "message": "Future test affected, but added test here for completeness.",
+      "parentUuid": "b58527dc_5d44e89f",
+      "revId": "5d4a92f86c944fc38c6330b2a2b627b501ff3a07",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b6236a_abb805b6",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-09-30T23:09:24Z",
       "side": 1,
       "message": "This block looks nearly identical to the line 961 block. Merge into helper?",
+      "revId": "5d4a92f86c944fc38c6330b2a2b627b501ff3a07",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0091fca0_fc817336",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-01T17:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b6236a_abb805b6",
       "revId": "5d4a92f86c944fc38c6330b2a2b627b501ff3a07",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
