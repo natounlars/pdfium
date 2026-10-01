@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af735153_14090edf",
+        "filename": "core/fxge/fx_font.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-01T18:36:16Z",
+      "side": 1,
+      "message": "At first I thought these were used in many places, so this CL didn\u0027t want to touch them, but...",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec13255a_7981c25d",
+        "filename": "core/fxge/fx_font.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-01T18:36:16Z",
+      "side": 1,
+      "message": "No longer used.",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9194e5_783f992b",
+        "filename": "core/fxge/fx_font.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-01T18:36:16Z",
+      "side": 1,
+      "message": "Might as well just switch the only reference to use the new name. Same goes for the ones below.",
+      "revId": "c250316b03e0f01c2b5d608bf1a2853d665d70b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
