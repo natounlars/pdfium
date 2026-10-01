@@ -534,24 +534,43 @@ void SetupStrokePaint(SkPaint* stroke_paint,
                                         device_units[1].length()));
   const std::vector<float>& dash_array = stroke_options->dash_array();
   if (!dash_array.empty()) {
-    // `SkDashPathEffect` only takes even-sized interval arrays. Support
-    // odd-sized arrays by just doubling the size of `dash_array` and repeating
-    // its contents, e.g. [2, 1, 3] becomes [2, 1, 3, 2, 1, 3].
-    size_t count = dash_array.size();
-    bool is_even_sized = count % 2 == 0;
-    DataVector<float> intervals;
-    intervals.reserve(is_even_sized ? count : count * 2);
-    for (float dash_len : dash_array) {
-      if (dash_len <= 0.000001f) {
-        dash_len = 0.1f;
+    float dash_cycle_len = 0.0f;
+    bool should_apply_dash_pattern = true;
+    for (float val : dash_array) {
+      if (!std::isfinite(val)) {
+        should_apply_dash_pattern = false;
+        break;
       }
-      intervals.push_back(dash_len);
+      dash_cycle_len += std::max(0.0f, val);
     }
-    if (!is_even_sized) {
-      intervals.insert(intervals.end(), intervals.begin(), intervals.end());
+    std::array<SkVector, 2> unit_vectors = {SkVector{1.0f, 0.0f},
+                                            SkVector{0.0f, 1.0f}};
+    transform_matrix.mapVectors(unit_vectors);
+    float scale = (unit_vectors[0].length() + unit_vectors[1].length()) / 2.0f;
+    constexpr float kMinDashCycleThreshold = 0.1f;
+    if (dash_cycle_len * scale < kMinDashCycleThreshold) {
+      should_apply_dash_pattern = false;
     }
-    stroke_paint->setPathEffect(
-        SkDashPathEffect::Make(intervals, stroke_options->dash_phase()));
+    if (should_apply_dash_pattern) {
+      // `SkDashPathEffect` only takes even-sized interval arrays. Support
+      // odd-sized arrays by just doubling the size of `dash_array` and
+      // repeating its contents, e.g. [2, 1, 3] becomes [2, 1, 3, 2, 1, 3].
+      size_t count = dash_array.size();
+      bool is_even_sized = count % 2 == 0;
+      DataVector<float> intervals;
+      intervals.reserve(is_even_sized ? count : count * 2);
+      for (float dash_len : dash_array) {
+        if (dash_len <= 0.000001f) {
+          dash_len = 0.1f;
+        }
+        intervals.push_back(dash_len);
+      }
+      if (!is_even_sized) {
+        intervals.insert(intervals.end(), intervals.begin(), intervals.end());
+      }
+      stroke_paint->setPathEffect(
+          SkDashPathEffect::Make(intervals, stroke_options->dash_phase()));
+    }
   }
   stroke_paint->setStyle(SkPaint::kStroke_Style);
   stroke_paint->setAntiAlias(!fill_options.aliased_path);
@@ -1220,13 +1239,12 @@ bool CFX_SkiaDeviceDriver::DrawPath(const CFX_Path& cfx_path,
   if (stroke_alpha) {
     stroke_paint.setStyle(SkPaint::kStroke_Style);
     stroke_paint.setColor(stroke_color);
-    if (!path.isLastContourClosed() && is_point_path) {
-      CHECK_GE(path.countPoints(), 1);
-      canvas_->drawPoint(path.getPoint(0), stroke_paint);
-    } else if (is_point_path &&
-               stroke_paint.getStrokeCap() != SkPaint::kRound_Cap) {
-      // Do nothing. A closed 0-length closed path can be rendered only if
-      // its line cap type is round.
+    if (is_point_path) {
+      if ((path.isLastContourClosed() || path.countPoints() > 1) &&
+          stroke_paint.getStrokeCap() == SkPaint::kRound_Cap) {
+        CHECK_GE(path.countPoints(), 1);
+        canvas_->drawPoint(path.getPoint(0), stroke_paint);
+      }
     } else {
       DrawPathImpl(path, stroke_paint);
     }
