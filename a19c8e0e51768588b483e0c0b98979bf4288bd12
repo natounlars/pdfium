@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "642b36cd_7e1c2f23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T00:04:33Z",
+      "side": 1,
+      "message": "It sounds like this CL is trying to fix crbug.com/pdfium/1206, AKA crbug.com/42270200. As such, please add `Bug: 42270200` above line 31.",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "30aaf6be_620089fe",
@@ -14,6 +31,40 @@
       "writtenOn": "2026-09-30T13:24:54Z",
       "side": 1,
       "message": "Hi Lei, could you review this fix for memory growth when repeatedly rendering pages with popup annotations? This is my first contribution to PDFium, so please let me know if I have missed any steps. Thank you.",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99f80b6_1502bbc6",
+        "filename": "core/fpdfdoc/cpdf_annotlist_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T00:04:33Z",
+      "side": 1,
+      "message": "Thanks for adding more tests. Would it be possible to split this into 2 CLs?\n\n- CL 1: Add the test and demonstrate the incorrect behavior, with TODO comments to explain which test results are incorrect. Deliberately allow the tests to pass with those incorrect results.\n- CL 2: Make the fix and adjust the test expectations.",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdeabc23_94517a12",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T00:04:33Z",
+      "side": 1,
+      "message": "Can `kExpectedMinimumOriginalSize` remain to provide a lower bound on the size of the file? As an example, if `original_size` is 2, that would satisfy this check, but it is clearly incorrect.",
       "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
