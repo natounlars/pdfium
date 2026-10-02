@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c580d85_f4d8a1ae",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T21:38:14Z",
+      "side": 1,
+      "message": "More value() here and line 1457.",
+      "range": {
+        "startLine": 1444,
+        "startChar": 47,
+        "endLine": 1444,
+        "endChar": 48
+      },
+      "revId": "e5ee09e6641fc698b458f49c7c9e3d9bed9db749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
