@@ -16,6 +16,24 @@
       "message": "@thestig@chromium.org @tsepez@chromium.org",
       "revId": "de6d709865bbc92731b5665978b028df7d1cef9e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42a5c49_64e2bc9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T17:49:19Z",
+      "side": 1,
+      "message": "I already approved. BTW, https://pdfium-review.googlesource.com/c/159571 will conflict with CL, but it should be easily to resolve.",
+      "parentUuid": "863c0a0e_f09f7696",
+      "revId": "de6d709865bbc92731b5665978b028df7d1cef9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
