@@ -143,6 +143,9 @@ source_set("fxcodec") {
     ]
     deps += [ "//third_party/brotli:dec" ]
   }
+  if (pdf_use_libyuv) {
+    deps += [ "//third_party/libyuv" ]
+  }
   if (pdf_enable_xfa) {
     sources += [
       "cfx_codec_memory.cpp",
