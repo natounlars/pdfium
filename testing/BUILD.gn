@@ -21,6 +21,8 @@ source_set("test_support") {
     "pseudo_retainable.h",
     "scoped_set_tz.cpp",
     "scoped_set_tz.h",
+    "string_device_driver.cpp",
+    "string_device_driver.h",
     "string_write_stream.cpp",
     "string_write_stream.h",
     "test_fonts.cpp",

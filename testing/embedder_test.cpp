@@ -11,6 +11,10 @@
 #include <vector>
 
 #include "core/fdrm/fx_crypt.h"
+#include "core/fpdfapi/page/cpdf_page.h"
+#include "core/fpdfapi/parser/cpdf_document.h"
+#include "core/fpdfapi/render/cpdf_pagerendercontext.h"
+#include "core/fpdfapi/render/cpdf_renderoptions.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -24,8 +28,12 @@
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/cfx_gemodule.h"
+#include "core/fxge/cfx_renderdevice.h"
 #include "core/fxge/dib/fx_dib.h"
+#include "fpdfsdk/cpdfsdk_formfillenvironment.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
+#include "fpdfsdk/cpdfsdk_pageview.h"
+#include "fpdfsdk/cpdfsdk_renderpage.h"
 #include "public/cpp/fpdf_scopers.h"
 #include "public/fpdf_dataavail.h"
 #include "public/fpdf_edit.h"
@@ -34,6 +42,7 @@
 #include "testing/embedder_test_environment.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/png_codec/png_codec.h"
+#include "testing/string_device_driver.h"
 #include "testing/test_loader.h"
 #include "testing/utils/bitmap_saver.h"
 #include "testing/utils/file_util.h"
@@ -933,6 +942,88 @@ ScopedFPDFBitmap EmbedderTest::RenderPageWithFlags(FPDF_PAGE page,
 // static
 ScopedFPDFBitmap EmbedderTest::RenderPage(FPDF_PAGE page) {
   return RenderPageWithFlags(page, nullptr, 0);
+}
+
+std::string EmbedderTest::RenderLoadedPageToDisplayList(FPDF_PAGE page) {
+  return RenderLoadedPageWithFlagsToDisplayList(page, 0);
+}
+
+std::string EmbedderTest::RenderLoadedPageWithFlagsToDisplayList(FPDF_PAGE page,
+                                                                 int flags) {
+  int page_index = GetPageNumberForLoadedPage(page);
+  CHECK_GE(page_index, 0);
+  return RenderPageWithFlagsToDisplayList(page, form_handle(), flags);
+}
+
+std::string EmbedderTest::RenderSavedPageToDisplayList(FPDF_PAGE page) {
+  return RenderSavedPageWithFlagsToDisplayList(page, 0);
+}
+
+std::string EmbedderTest::RenderSavedPageWithFlagsToDisplayList(FPDF_PAGE page,
+                                                                int flags) {
+  int page_index = GetPageNumberForSavedPage(page);
+  CHECK_GE(page_index, 0);
+  return RenderPageWithFlagsToDisplayList(page, saved_form_handle(), flags);
+}
+
+// static
+std::string EmbedderTest::RenderPageWithFlagsToDisplayList(
+    FPDF_PAGE page,
+    FPDF_FORMHANDLE handle,
+    int flags) {
+  CPDF_Page* cpdf_page = CPDFPageFromFPDFPage(page);
+  if (!cpdf_page) {
+    return std::string();
+  }
+
+  int width = static_cast<int>(FPDF_GetPageWidthF(page));
+  int height = static_cast<int>(FPDF_GetPageHeightF(page));
+
+  auto driver = std::make_unique<StringDeviceDriver>(width, height);
+  StringDeviceDriver* driver_ptr = driver.get();
+
+  auto device = CFX_RenderDevice::CreateWithDriver(std::move(driver));
+  if (!device) {
+    return std::string();
+  }
+
+  auto owned_context = std::make_unique<CPDF_PageRenderContext>();
+  owned_context->device_ = std::move(device);
+
+  CPDFSDK_RenderPageWithContext(owned_context.get(), cpdf_page, 0, 0, width,
+                                height, 0, flags, nullptr,
+                                /*need_to_restore=*/true, nullptr);
+
+  if (handle) {
+    CPDFSDK_FormFillEnvironment* form_fill_env =
+        CPDFSDKFormFillEnvironmentFromFPDFFormHandle(handle);
+    IPDF_Page* ipdf_page = IPDFPageFromFPDFPage(page);
+    if (form_fill_env && ipdf_page) {
+      CPDFSDK_PageView* page_view =
+          form_fill_env->GetOrCreatePageView(ipdf_page);
+      if (page_view) {
+        const FX_RECT rect(0, 0, width, height);
+        CFX_Matrix matrix = cpdf_page->GetDisplayMatrixForRect(rect, 0);
+        CPDF_RenderOptions options;
+        options.GetOptions().bClearType = !!(flags & FPDF_LCD_TEXT);
+        if (flags & FPDF_GRAYSCALE) {
+          options.SetColorMode(CPDF_RenderOptions::kGray);
+        }
+        options.SetDrawAnnots(flags & FPDF_ANNOT);
+        options.SetOCContext(pdfium::MakeRetain<CPDF_OCContext>(
+            cpdf_page->GetDocument(), CPDF_OCContext::kView));
+        page_view->PageView_OnDraw(owned_context->device_.get(), matrix,
+                                   &options, rect);
+      }
+    }
+  }
+
+  return std::string(driver_ptr->string().c_str());
+}
+
+// static
+std::string EmbedderTest::RenderPageToDisplayList(FPDF_PAGE page) {
+  return RenderPageWithFlagsToDisplayList(page, nullptr, 0);
 }
 
 #if BUILDFLAG(IS_WIN)

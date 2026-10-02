@@ -84,6 +84,9 @@ class CFX_RenderDevice final {
       SkCanvas& canvas);
 #endif
 
+  static std::unique_ptr<CFX_RenderDevice> CreateWithDriver(
+      std::unique_ptr<RenderDeviceDriverIface> driver);
+
   static CFX_Matrix GetFlipMatrix(float width,
                                   float height,
                                   float left,
@@ -113,6 +116,9 @@ class CFX_RenderDevice final {
 #endif
   RetainPtr<CFX_DIBitmap> GetBitmap();
   RetainPtr<const CFX_DIBitmap> GetBitmap() const;
+  RenderDeviceDriverIface* GetDeviceDriver() const {
+    return device_driver_.get();
+  }
   [[nodiscard]] bool CreateCompatibleBitmap(const RetainPtr<CFX_DIBitmap>& pDIB,
                                             int width,
                                             int height) const;
@@ -279,9 +285,6 @@ class CFX_RenderDevice final {
   void SetBitmap(RetainPtr<CFX_DIBitmap> bitmap);
 
   void SetDeviceDriver(std::unique_ptr<RenderDeviceDriverIface> pDriver);
-  RenderDeviceDriverIface* GetDeviceDriver() const {
-    return device_driver_.get();
-  }
 
   void InitDeviceInfo();
   void UpdateClipBox();

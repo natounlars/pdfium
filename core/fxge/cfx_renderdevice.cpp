@@ -1783,3 +1783,12 @@ std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateForSkiaCanvas(
   return device;
 }
 #endif
+
+// static
+std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateWithDriver(
+    std::unique_ptr<RenderDeviceDriverIface> driver) {
+  // Private ctor.
+  auto device = pdfium::WrapUnique(new CFX_RenderDevice());
+  device->SetDeviceDriver(std::move(driver));
+  return device;
+}
