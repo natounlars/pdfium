@@ -118,27 +118,27 @@ ByteString CPDFSDK_BAAnnot::GetAppState() const {
   return GetAnnotDict()->GetByteStringFor(pdfium::annotation::kAS);
 }
 
-void CPDFSDK_BAAnnot::SetBorderWidth(int nWidth) {
+void CPDFSDK_BAAnnot::SetBorderWidth(float width) {
   RetainPtr<CPDF_Dictionary> pAnnotDict = GetMutableAnnotDict();
   RetainPtr<CPDF_Array> border =
       pAnnotDict->GetMutableArrayFor(pdfium::annotation::kBorder);
   if (fpdfdoc::IsValidBorderArray(border.Get())) {
-    border->SetNewAt<CPDF_Number>(2, nWidth);
+    border->SetNewAt<CPDF_Number>(2, width);
     return;
   }
-  pAnnotDict->GetOrCreateDictFor("BS")->SetNewFor<CPDF_Number>("W", nWidth);
+  pAnnotDict->GetOrCreateDictFor("BS")->SetNewFor<CPDF_Number>("W", width);
 }
 
-int CPDFSDK_BAAnnot::GetBorderWidth() const {
+float CPDFSDK_BAAnnot::GetBorderWidth() const {
   RetainPtr<const CPDF_Array> border =
       GetAnnotDict()->GetArrayFor(pdfium::annotation::kBorder);
   if (fpdfdoc::IsValidBorderArray(border.Get())) {
-    return border->GetIntegerAt(2);
+    return border->GetFloatAt(2);
   }
 
   RetainPtr<const CPDF_Dictionary> pBSDict = GetAnnotDict()->GetDictFor("BS");
-  if (pBSDict) {
-    return pBSDict->GetIntegerFor("W", 1);
+  if (pBSDict && pBSDict->KeyExist("W")) {
+    return pBSDict->GetFloatFor("W");
   }
 
   return 1;

@@ -352,6 +352,7 @@ class CJS_Field final : public CJS_Object {
 
   void SetDelay(bool bDelay);
   void AddDelay_Int(FIELD_PROP prop, int32_t n);
+  void AddDelay_Float(FIELD_PROP prop, float value);
   void AddDelay_Bool(FIELD_PROP prop, bool b);
   void AddDelay_String(FIELD_PROP prop, const ByteString& str);
   void AddDelay_Rect(FIELD_PROP prop, const CFX_FloatRect& rect);

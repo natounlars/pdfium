@@ -360,7 +360,7 @@ CPWL_Wnd::CreateParams CFFL_FormField::GetCreateParam() {
   }
 
   cp.fFontSize = widget_->GetFontSize();
-  cp.dwBorderWidth = widget_->GetBorderWidth();
+  cp.dwBorderWidth = static_cast<int32_t>(widget_->GetBorderWidth());
 
   cp.nBorderStyle = widget_->GetBorderStyle();
   switch (cp.nBorderStyle) {

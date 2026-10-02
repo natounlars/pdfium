@@ -21,6 +21,7 @@ struct CJS_DelayData {
   FIELD_PROP eProp;
   int nControlIndex;
   int32_t num = 0;
+  float float_num = 0.0f;
   bool b = false;
   WideString sFieldName;
   ByteString bytestring;

@@ -1179,7 +1179,7 @@ void CPDFSDK_AppStream::SetAsPushButton() {
   CFX_Color crBackground = pControl->GetOriginalBackgroundColor();
   CFX_Color crBorder = pControl->GetOriginalBorderColor();
 
-  float fBorderWidth = static_cast<float>(widget_->GetBorderWidth());
+  float fBorderWidth = widget_->GetBorderWidth();
   CPWL_Dash dsBorder{3, 0, 0};
   CFX_Color crLeftTop;
   CFX_Color crRightBottom;
@@ -1336,7 +1336,7 @@ void CPDFSDK_AppStream::SetAsCheckBox() {
   CPDF_FormControl* pControl = widget_->GetFormControl();
   CFX_Color crBackground = pControl->GetOriginalBackgroundColor();
   CFX_Color crBorder = pControl->GetOriginalBorderColor();
-  float fBorderWidth = static_cast<float>(widget_->GetBorderWidth());
+  float fBorderWidth = widget_->GetBorderWidth();
   CPWL_Dash dsBorder{3, 0, 0};
   CFX_Color crLeftTop;
   CFX_Color crRightBottom;
@@ -1416,7 +1416,7 @@ void CPDFSDK_AppStream::SetAsRadioButton() {
   CPDF_FormControl* pControl = widget_->GetFormControl();
   CFX_Color crBackground = pControl->GetOriginalBackgroundColor();
   CFX_Color crBorder = pControl->GetOriginalBorderColor();
-  float fBorderWidth = static_cast<float>(widget_->GetBorderWidth());
+  float fBorderWidth = widget_->GetBorderWidth();
   CPWL_Dash dsBorder{3, 0, 0};
   CFX_Color crLeftTop;
   CFX_Color crRightBottom;
@@ -1910,7 +1910,7 @@ ByteString CPDFSDK_AppStream::GetBorderAppStream() const {
   CFX_Color crLeftTop;
   CFX_Color crRightBottom;
 
-  float fBorderWidth = static_cast<float>(widget_->GetBorderWidth());
+  float fBorderWidth = widget_->GetBorderWidth();
   CPWL_Dash dsBorder{3, 0, 0};
 
   BorderStyle nBorderStyle = widget_->GetBorderStyle();

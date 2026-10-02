@@ -65,8 +65,8 @@ class CPDFSDK_BAAnnot : public CPDFSDK_Annot,
   void SetAppStateOff();
   ByteString GetAppState() const;
 
-  void SetBorderWidth(int nWidth);
-  int GetBorderWidth() const;
+  void SetBorderWidth(float width);
+  float GetBorderWidth() const;
 
   void SetBorderStyle(BorderStyle nStyle);
   BorderStyle GetBorderStyle() const;

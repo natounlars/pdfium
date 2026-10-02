@@ -373,7 +373,7 @@ void SetHidden(CPDFSDK_FormFillEnvironment* pFormFillEnv,
 void SetLineWidth(CPDFSDK_FormFillEnvironment* pFormFillEnv,
                   const WideString& swFieldName,
                   int nControlIndex,
-                  int number) {
+                  float number) {
   CPDFSDK_InteractiveForm* pForm = pFormFillEnv->GetInteractiveForm();
   std::vector<CPDF_FormField*> FieldArray =
       GetFormFieldsForName(pFormFillEnv, swFieldName);
@@ -1553,7 +1553,7 @@ CJS_Result CJS_Field::set_line_width(CJS_Runtime* pRuntime,
   if (!can_set_) {
     return CJS_Result::Failure(JSMessage::kReadOnlyError);
   }
-  const int value = pRuntime->ToInt32Reentrant(vp);
+  const float value = static_cast<float>(pRuntime->ToDoubleReentrant(vp));
 
   // Check if still exists following JS re-entrancy.
   if (!form_fill_env_) {
@@ -1561,7 +1561,7 @@ CJS_Result CJS_Field::set_line_width(CJS_Runtime* pRuntime,
   }
 
   if (delay_) {
-    AddDelay_Int(FP_LINEWIDTH, value);
+    AddDelay_Float(FP_LINEWIDTH, value);
   } else {
     SetLineWidth(form_fill_env_.Get(), field_name_, form_control_index_, value);
   }
@@ -2818,6 +2818,13 @@ void CJS_Field::AddDelay_Int(FIELD_PROP prop, int32_t n) {
   js_doc_->AddDelayData(std::move(pNewData));
 }
 
+void CJS_Field::AddDelay_Float(FIELD_PROP prop, float value) {
+  auto new_data =
+      std::make_unique<CJS_DelayData>(prop, form_control_index_, field_name_);
+  new_data->float_num = value;
+  js_doc_->AddDelayData(std::move(new_data));
+}
+
 void CJS_Field::AddDelay_Bool(FIELD_PROP prop, bool b) {
   auto pNewData =
       std::make_unique<CJS_DelayData>(prop, form_control_index_, field_name_);
@@ -2877,7 +2884,7 @@ void CJS_Field::DoDelay(CPDFSDK_FormFillEnvironment* pFormFillEnv,
       break;
     case FP_LINEWIDTH:
       SetLineWidth(pFormFillEnv, pData->sFieldName, pData->nControlIndex,
-                   pData->num);
+                   pData->float_num);
       break;
     case FP_RECT:
       SetRect(pFormFillEnv, pData->sFieldName, pData->nControlIndex,
