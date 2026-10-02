@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9f2470_d5c35f27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-02T19:00:37Z",
+      "side": 1,
+      "message": "Yes, hardening in variant ensures we don\u0027t misread one data type as another, which was the motivation for the non-union impl in the first place.",
+      "revId": "aa42e38bdbb815d0b25f431d97b5df28c884224b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
