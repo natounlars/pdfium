@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1482bb5b_0542ab18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-02T23:17:21Z",
+      "side": 1,
+      "message": "Also added `\u0027condition\u0027: \u0027checkout_v8\u0027`.",
+      "revId": "d117096a7d0279a756c1d86b311f0e6810e25a3f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
