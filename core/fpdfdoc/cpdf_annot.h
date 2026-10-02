@@ -22,7 +22,6 @@
 #include "core/fxcrt/unowned_ptr.h"
 
 class CFX_RenderDevice;
-class CPDF_Array;
 class CPDF_Dictionary;
 class CPDF_Document;
 class CPDF_Form;
@@ -63,16 +62,6 @@ class CPDF_Annot {
     XFAWIDGET,
     REDACT
   };
-
-  static Subtype StringToAnnotSubtype(const ByteString& sSubtype);
-  static ByteString AnnotSubtypeToString(Subtype nSubtype);
-  static CFX_FloatRect RectFromQuadPointsArray(const CPDF_Array* pArray,
-                                               size_t nIndex);
-  static CFX_FloatRect BoundingRectFromQuadPoints(
-      const CPDF_Dictionary* pAnnotDict);
-  static CFX_FloatRect RectFromQuadPoints(const CPDF_Dictionary* pAnnotDict,
-                                          size_t nIndex);
-  static size_t QuadPointCount(const CPDF_Array* pArray);
 
   CPDF_Annot(RetainPtr<CPDF_Dictionary> dict, CPDF_Document* document);
   ~CPDF_Annot();
