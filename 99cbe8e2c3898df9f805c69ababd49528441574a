@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852adf9f_23890896",
+        "filename": "core/fpdfdoc/cpdf_annot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-02T22:27:18Z",
+      "side": 0,
+      "message": "These seem like they might be non-static methods of CPDF_Array and CPDF_Dictionary?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 57
+      },
+      "revId": "99cbe8e2c3898df9f805c69ababd49528441574a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
