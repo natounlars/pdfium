@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2eaceb2_662cb547",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-02T01:13:29Z",
+      "side": 1,
+      "message": "Added Bug: 42270200 above Change-Id in both CLs.",
+      "parentUuid": "290f25d8_1592b973",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30aaf6be_620089fe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -88,6 +106,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca9fc41_b2068e50",
+        "filename": "core/fpdfdoc/cpdf_annotlist_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-02T01:13:29Z",
+      "side": 1,
+      "message": "Split the proposed tests into https://pdfium-review.googlesource.com/c/pdfium/+/159670 to record the existing behavior with TODOs. This CL now depends on that change and contains only the fix and updated expectations.",
+      "parentUuid": "dfd02498_22c387d3",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdeabc23_94517a12",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "下限検査を残し、kExpectedMinimumOriginalSize を 1000 に更新しました。不要な外観データを生成しなくなると初回保存サイズは 1623 から 1022 バイトになるため、従来と同じ 22 バイトの余裕を保っています。",
       "parentUuid": "bdeabc23_94517a12",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253f30f1_c46789c8",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-02T01:13:29Z",
+      "side": 1,
+      "message": "Retained the EXPECT_LE check and reduced the bound to 1000. Without eagerly generating closed popup appearances, the initial saved PDF size decreases from 1623 to 1022 bytes, making the lower bound adjustment necessary.",
+      "parentUuid": "8c896965_8d1205aa",
       "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
