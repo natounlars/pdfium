@@ -31,6 +31,7 @@
 #include "core/fxcrt/fx_string.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_util.h"
+#include "core/fxcrt/strcmp.h"
 #include "core/fxcrt/widetext_buffer.h"
 #include "fxjs/fxv8.h"
 #include "fxjs/xfa/cfxjse_class.h"
@@ -554,8 +555,7 @@ void GetLocalTimeZone(int32_t* pHour, int32_t* pMin, int32_t* pSec) {
 
 bool HTMLSTR2Code(const WideString& pData, uint32_t* iCode) {
   auto cmpFunc = [](const XFA_FMHtmlReserveCode& iter, ByteStringView val) {
-    return UNSAFE_TODO(strcmp(val.unterminated_c_str(), iter.html_reserve_)) >
-           0;
+    return fxcrt::fx_strcmp(val.unterminated_c_str(), iter.html_reserve_) > 0;
   };
   if (!pData.IsASCII()) {
     return false;
@@ -565,7 +565,7 @@ bool HTMLSTR2Code(const WideString& pData, uint32_t* iCode) {
       std::begin(kReservesForDecode), std::end(kReservesForDecode),
       temp.AsStringView(), cmpFunc);
   if (result != std::end(kReservesForDecode) &&
-      !UNSAFE_TODO(strcmp(temp.c_str(), result->html_reserve_))) {
+      !fxcrt::fx_strcmp(temp.c_str(), result->html_reserve_)) {
     *iCode = result->code_;
     return true;
   }
