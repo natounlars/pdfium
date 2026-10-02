@@ -24,6 +24,7 @@
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fpdfapi/render/cpdf_rendercontext.h"
 #include "core/fpdfapi/render/cpdf_renderoptions.h"
+#include "core/fpdfdoc/cpdf_annot_utils.h"
 #include "core/fpdfdoc/cpdf_generateap.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
@@ -129,7 +130,7 @@ RetainPtr<CPDF_Stream> GetAnnotAPInternal(CPDF_Dictionary* pAnnotDict,
 CPDF_Annot::CPDF_Annot(RetainPtr<CPDF_Dictionary> dict, CPDF_Document* document)
     : annot_dict_(std::move(dict)),
       document_(document),
-      subtype_(StringToAnnotSubtype(
+      subtype_(fpdfdoc::StringToAnnotSubtype(
           annot_dict_->GetByteStringFor(pdfium::annotation::kSubtype))),
       is_text_markup_annotation_(IsTextMarkupAnnotation(subtype_)),
       has_generated_ap_(
@@ -185,7 +186,7 @@ CFX_FloatRect CPDF_Annot::RectForDrawing() const {
   bool bShouldUseQuadPointsCoords =
       is_text_markup_annotation_ && has_generated_ap_;
   if (bShouldUseQuadPointsCoords) {
-    return BoundingRectFromQuadPoints(annot_dict_.Get());
+    return fpdfdoc::BoundingRectFromQuadPoints(annot_dict_.Get());
   }
   return annot_dict_->GetRectFor(pdfium::annotation::kRect);
 }
@@ -247,217 +248,6 @@ std::optional<CFX_FloatRect> CPDF_Annot::GetPopupAnnotRect() const {
     return std::nullopt;
   }
   return popup_annot_->GetRect();
-}
-
-// static
-CFX_FloatRect CPDF_Annot::RectFromQuadPointsArray(const CPDF_Array* pArray,
-                                                  size_t nIndex) {
-  DCHECK(pArray);
-  DCHECK_LT(nIndex, pArray->size() / 8);
-
-  // QuadPoints are defined with 4 pairs of numbers
-  // ([ pair0, pair1, pair2, pair3 ]), where
-  // pair0 = top_left
-  // pair1 = top_right
-  // pair2 = bottom_left
-  // pair3 = bottom_right
-  //
-  // On the other hand, /Rect is defined as 2 pairs [pair0, pair1] where:
-  // pair0 = bottom_left
-  // pair1 = top_right.
-
-  return CFX_FloatRect(
-      pArray->GetFloatAt(4 + nIndex * 8), pArray->GetFloatAt(5 + nIndex * 8),
-      pArray->GetFloatAt(2 + nIndex * 8), pArray->GetFloatAt(3 + nIndex * 8));
-}
-
-// static
-CFX_FloatRect CPDF_Annot::BoundingRectFromQuadPoints(
-    const CPDF_Dictionary* pAnnotDict) {
-  CFX_FloatRect ret;
-  RetainPtr<const CPDF_Array> pArray = pAnnotDict->GetArrayFor("QuadPoints");
-  size_t nQuadPointCount = pArray ? QuadPointCount(pArray.Get()) : 0;
-  if (nQuadPointCount == 0) {
-    return ret;
-  }
-
-  ret = RectFromQuadPointsArray(pArray.Get(), 0);
-  for (size_t i = 1; i < nQuadPointCount; ++i) {
-    CFX_FloatRect rect = RectFromQuadPointsArray(pArray.Get(), i);
-    ret.Union(rect);
-  }
-  return ret;
-}
-
-// static
-CFX_FloatRect CPDF_Annot::RectFromQuadPoints(const CPDF_Dictionary* pAnnotDict,
-                                             size_t nIndex) {
-  RetainPtr<const CPDF_Array> pArray = pAnnotDict->GetArrayFor("QuadPoints");
-  size_t nQuadPointCount = pArray ? QuadPointCount(pArray.Get()) : 0;
-  if (nIndex >= nQuadPointCount) {
-    return CFX_FloatRect();
-  }
-  return RectFromQuadPointsArray(pArray.Get(), nIndex);
-}
-
-// static
-CPDF_Annot::Subtype CPDF_Annot::StringToAnnotSubtype(
-    const ByteString& sSubtype) {
-  if (sSubtype == "Text") {
-    return CPDF_Annot::Subtype::TEXT;
-  }
-  if (sSubtype == "Link") {
-    return CPDF_Annot::Subtype::LINK;
-  }
-  if (sSubtype == "FreeText") {
-    return CPDF_Annot::Subtype::FREETEXT;
-  }
-  if (sSubtype == "Line") {
-    return CPDF_Annot::Subtype::LINE;
-  }
-  if (sSubtype == "Square") {
-    return CPDF_Annot::Subtype::SQUARE;
-  }
-  if (sSubtype == "Circle") {
-    return CPDF_Annot::Subtype::CIRCLE;
-  }
-  if (sSubtype == "Polygon") {
-    return CPDF_Annot::Subtype::POLYGON;
-  }
-  if (sSubtype == "PolyLine") {
-    return CPDF_Annot::Subtype::POLYLINE;
-  }
-  if (sSubtype == "Highlight") {
-    return CPDF_Annot::Subtype::HIGHLIGHT;
-  }
-  if (sSubtype == "Underline") {
-    return CPDF_Annot::Subtype::UNDERLINE;
-  }
-  if (sSubtype == "Squiggly") {
-    return CPDF_Annot::Subtype::SQUIGGLY;
-  }
-  if (sSubtype == "StrikeOut") {
-    return CPDF_Annot::Subtype::STRIKEOUT;
-  }
-  if (sSubtype == "Stamp") {
-    return CPDF_Annot::Subtype::STAMP;
-  }
-  if (sSubtype == "Caret") {
-    return CPDF_Annot::Subtype::CARET;
-  }
-  if (sSubtype == "Ink") {
-    return CPDF_Annot::Subtype::INK;
-  }
-  if (sSubtype == "Popup") {
-    return CPDF_Annot::Subtype::POPUP;
-  }
-  if (sSubtype == "FileAttachment") {
-    return CPDF_Annot::Subtype::FILEATTACHMENT;
-  }
-  if (sSubtype == "Sound") {
-    return CPDF_Annot::Subtype::SOUND;
-  }
-  if (sSubtype == "Movie") {
-    return CPDF_Annot::Subtype::MOVIE;
-  }
-  if (sSubtype == "Widget") {
-    return CPDF_Annot::Subtype::WIDGET;
-  }
-  if (sSubtype == "Screen") {
-    return CPDF_Annot::Subtype::SCREEN;
-  }
-  if (sSubtype == "PrinterMark") {
-    return CPDF_Annot::Subtype::PRINTERMARK;
-  }
-  if (sSubtype == "TrapNet") {
-    return CPDF_Annot::Subtype::TRAPNET;
-  }
-  if (sSubtype == "Watermark") {
-    return CPDF_Annot::Subtype::WATERMARK;
-  }
-  if (sSubtype == "3D") {
-    return CPDF_Annot::Subtype::THREED;
-  }
-  if (sSubtype == "RichMedia") {
-    return CPDF_Annot::Subtype::RICHMEDIA;
-  }
-  if (sSubtype == "XFAWidget") {
-    return CPDF_Annot::Subtype::XFAWIDGET;
-  }
-  if (sSubtype == "Redact") {
-    return CPDF_Annot::Subtype::REDACT;
-  }
-  return CPDF_Annot::Subtype::UNKNOWN;
-}
-
-// static
-ByteString CPDF_Annot::AnnotSubtypeToString(CPDF_Annot::Subtype nSubtype) {
-  switch (nSubtype) {
-    case CPDF_Annot::Subtype::UNKNOWN:
-      break;
-    case CPDF_Annot::Subtype::TEXT:
-      return "Text";
-    case CPDF_Annot::Subtype::LINK:
-      return "Link";
-    case CPDF_Annot::Subtype::FREETEXT:
-      return "FreeText";
-    case CPDF_Annot::Subtype::LINE:
-      return "Line";
-    case CPDF_Annot::Subtype::SQUARE:
-      return "Square";
-    case CPDF_Annot::Subtype::CIRCLE:
-      return "Circle";
-    case CPDF_Annot::Subtype::POLYGON:
-      return "Polygon";
-    case CPDF_Annot::Subtype::POLYLINE:
-      return "PolyLine";
-    case CPDF_Annot::Subtype::HIGHLIGHT:
-      return "Highlight";
-    case CPDF_Annot::Subtype::UNDERLINE:
-      return "Underline";
-    case CPDF_Annot::Subtype::SQUIGGLY:
-      return "Squiggly";
-    case CPDF_Annot::Subtype::STRIKEOUT:
-      return "StrikeOut";
-    case CPDF_Annot::Subtype::STAMP:
-      return "Stamp";
-    case CPDF_Annot::Subtype::CARET:
-      return "Caret";
-    case CPDF_Annot::Subtype::INK:
-      return "Ink";
-    case CPDF_Annot::Subtype::POPUP:
-      return "Popup";
-    case CPDF_Annot::Subtype::FILEATTACHMENT:
-      return "FileAttachment";
-    case CPDF_Annot::Subtype::SOUND:
-      return "Sound";
-    case CPDF_Annot::Subtype::MOVIE:
-      return "Movie";
-    case CPDF_Annot::Subtype::WIDGET:
-      return "Widget";
-    case CPDF_Annot::Subtype::SCREEN:
-      return "Screen";
-    case CPDF_Annot::Subtype::PRINTERMARK:
-      return "PrinterMark";
-    case CPDF_Annot::Subtype::TRAPNET:
-      return "TrapNet";
-    case CPDF_Annot::Subtype::WATERMARK:
-      return "Watermark";
-    case CPDF_Annot::Subtype::THREED:
-      return "3D";
-    case CPDF_Annot::Subtype::RICHMEDIA:
-      return "RichMedia";
-    case CPDF_Annot::Subtype::XFAWIDGET:
-      return "XFAWidget";
-    case CPDF_Annot::Subtype::REDACT:
-      return "Redact";
-  }
-  return ByteString();
-}
-
-// static
-size_t CPDF_Annot::QuadPointCount(const CPDF_Array* pArray) {
-  return pArray->size() / 8;
 }
 
 bool CPDF_Annot::DrawAppearance(CPDF_Page* pPage,

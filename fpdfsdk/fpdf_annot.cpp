@@ -28,6 +28,7 @@
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fpdfdoc/cpdf_annot.h"
+#include "core/fpdfdoc/cpdf_annot_utils.h"
 #include "core/fpdfdoc/cpdf_color_utils.h"
 #include "core/fpdfdoc/cpdf_formfield.h"
 #include "core/fpdfdoc/cpdf_generateap.h"
@@ -237,7 +238,7 @@ void UpdateBBox(CPDF_Dictionary* annot_dict) {
       GetAnnotAP(annot_dict, CPDF_Annot::AppearanceMode::kNormal);
   if (pStream) {
     CFX_FloatRect boundingRect =
-        CPDF_Annot::BoundingRectFromQuadPoints(annot_dict);
+        fpdfdoc::BoundingRectFromQuadPoints(annot_dict);
     if (boundingRect.Contains(pStream->GetDict()->GetRectFor("BBox"))) {
       pStream->GetMutableDict()->SetRectFor("BBox", boundingRect);
     }
@@ -411,9 +412,9 @@ FPDFPage_CreateAnnot(FPDF_PAGE page, FPDF_ANNOTATION_SUBTYPE subtype) {
 
   auto dict = pPage->GetDocument()->New<CPDF_Dictionary>();
   dict->SetNewFor<CPDF_Name>(pdfium::annotation::kType, "Annot");
-  dict->SetNewFor<CPDF_Name>(pdfium::annotation::kSubtype,
-                             CPDF_Annot::AnnotSubtypeToString(
-                                 static_cast<CPDF_Annot::Subtype>(subtype)));
+  dict->SetNewFor<CPDF_Name>(
+      pdfium::annotation::kSubtype,
+      fpdfdoc::AnnotSubtypeToString(static_cast<CPDF_Annot::Subtype>(subtype)));
   auto pNewAnnot =
       std::make_unique<CPDF_AnnotContext>(dict, IPDFPageFromFPDFPage(page));
 
@@ -516,7 +517,7 @@ FPDFAnnot_GetSubtype(FPDF_ANNOTATION annot) {
     return FPDF_ANNOT_UNKNOWN;
   }
 
-  return static_cast<FPDF_ANNOTATION_SUBTYPE>(CPDF_Annot::StringToAnnotSubtype(
+  return static_cast<FPDF_ANNOTATION_SUBTYPE>(fpdfdoc::StringToAnnotSubtype(
       pAnnotDict->GetNameFor(pdfium::annotation::kSubtype)));
 }
 
@@ -1500,7 +1501,7 @@ FPDFAnnot_SetFontColor(FPDF_FORMHANDLE handle,
     return false;
   }
 
-  const CPDF_Annot::Subtype subtype = CPDF_Annot::StringToAnnotSubtype(
+  const CPDF_Annot::Subtype subtype = fpdfdoc::StringToAnnotSubtype(
       annot_dict->GetNameFor(pdfium::annotation::kSubtype));
   if (subtype != CPDF_Annot::Subtype::FREETEXT) {
     // TODO(thestig): Consider adding widget support to mirror
