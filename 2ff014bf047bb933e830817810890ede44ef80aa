@@ -110,6 +110,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a881aabb_2057cd37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-02T17:35:33Z",
+      "side": 1,
+      "message": "Accidental attention set change, reverted.",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74423670_6cce4717",
