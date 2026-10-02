@@ -411,3 +411,23 @@ TEST(fxcrt, FXSYSatoui) {
   EXPECT_EQ(4294967295, FXSYS_atoui("4294967296"));
   EXPECT_EQ(4294967295, FXSYS_atoui("-4294967345"));
 }
+
+TEST(fxcrt, Basic) {
+  EXPECT_EQ(FXSYS_strcmp("hello", "hello"), 0);
+  EXPECT_LT(FXSYS_strcmp("hello", "world"), 0);
+  EXPECT_GT(FXSYS_strcmp("world", "hello"), 0);
+  EXPECT_LT(FXSYS_strcmp("hello", "helloworld"), 0);
+}
+
+TEST(fxcrt, NullPointers) {
+  EXPECT_EQ(FXSYS_strcmp(nullptr, nullptr), 0);
+  EXPECT_LT(FXSYS_strcmp(nullptr, "hello"), 0);
+  EXPECT_GT(FXSYS_strcmp("hello", nullptr), 0);
+}
+
+TEST(fxcrt, EmptyStrings) {
+  EXPECT_GT(FXSYS_strcmp("hello", ""), 0);
+  EXPECT_LT(FXSYS_strcmp("", "hello"), 0);
+  EXPECT_EQ(FXSYS_strcmp("", ""), 0);
+  EXPECT_GT(FXSYS_strcmp("", nullptr), 0);
+}

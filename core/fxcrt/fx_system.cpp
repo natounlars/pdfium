@@ -9,6 +9,7 @@
 #include <math.h>
 
 #include <limits>
+#include <string_view>
 
 #include "build/build_config.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -169,6 +170,20 @@ int FXSYS_wcsicmp(const wchar_t* str1, const wchar_t* str2) {
 }
 
 #else   // BUILDFLAG(IS_WIN)
+
+int FXSYS_strcmp(const char* str1, const char* str2) {
+  if (!str1 && !str2) {
+    return 0;
+  }
+  if (str1 && !str2) {
+    return 1;
+  }
+  if (!str1 && str2) {
+    return -1;
+  }
+
+  return std::string_view(str1).compare(std::string_view(str2));
+}
 
 char* FXSYS_strlwr(char* str) {
   if (!str) {
