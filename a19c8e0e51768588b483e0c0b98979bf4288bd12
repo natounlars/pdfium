@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "290f25d8_1592b973",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-02T01:07:05Z",
+      "side": 1,
+      "message": "コミット本文に Bug: 42270200 を追加しました。両方の CL に反映しています。",
+      "parentUuid": "642b36cd_7e1c2f23",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30aaf6be_620089fe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -52,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd02498_22c387d3",
+        "filename": "core/fpdfdoc/cpdf_annotlist_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-02T01:07:05Z",
+      "side": 1,
+      "message": "先行 CL https://pdfium-review.googlesource.com/c/pdfium/+/159670 へ、現在の挙動を記録する TODO 付きテストを分けました。本 CL は本体の修正と期待値の更新に絞りました。",
+      "parentUuid": "d99f80b6_1502bbc6",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdeabc23_94517a12",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-10-02T00:04:33Z",
       "side": 1,
       "message": "Can `kExpectedMinimumOriginalSize` remain to provide a lower bound on the size of the file? As an example, if `original_size` is 2, that would satisfy this check, but it is clearly incorrect.",
+      "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c896965_8d1205aa",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-02T01:07:05Z",
+      "side": 1,
+      "message": "下限検査を残し、kExpectedMinimumOriginalSize を 1000 に更新しました。不要な外観データを生成しなくなると初回保存サイズは 1623 から 1022 バイトになるため、従来と同じ 22 バイトの余裕を保っています。",
+      "parentUuid": "bdeabc23_94517a12",
       "revId": "a19c8e0e51768588b483e0c0b98979bf4288bd12",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
