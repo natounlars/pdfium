@@ -1116,10 +1116,11 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
 
   uint8_t* dest_pos = dest_scan.data();
   const uint8_t* src_pos = src_scan.data();
+  const int width = GetWidth();
   switch (bpc_) {
     case 8:
       UNSAFE_TODO({
-        for (int column = 0; column < GetWidth(); column++) {
+        for (int column = 0; column < width; column++) {
           *dest_pos++ = src_pos[2];
           *dest_pos++ = src_pos[1];
           *dest_pos++ = *src_pos;
@@ -1129,7 +1130,7 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
       break;
     case 16:
       UNSAFE_TODO({
-        for (int col = 0; col < GetWidth(); col++) {
+        for (int col = 0; col < width; col++) {
           *dest_pos++ = src_pos[4];
           *dest_pos++ = src_pos[2];
           *dest_pos++ = *src_pos;
@@ -1141,7 +1142,7 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
       const unsigned int max_data = (1 << bpc_) - 1;
       uint64_t src_bit_pos = 0;
       size_t dest_byte_pos = 0;
-      for (int column = 0; column < GetWidth(); column++) {
+      for (int column = 0; column < width; column++) {
         unsigned int R = GetBits8(src_scan, src_bit_pos, bpc_);
         src_bit_pos += bpc_;
         unsigned int G = GetBits8(src_scan, src_bit_pos, bpc_);
