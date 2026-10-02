@@ -7,6 +7,7 @@
 #include "fxjs/cjs_annot.h"
 
 #include "constants/annotation_flags.h"
+#include "core/fpdfdoc/cpdf_annot_utils.h"
 #include "fxjs/cjs_event_context.h"
 #include "fxjs/cjs_object.h"
 #include "fxjs/js_define.h"
@@ -100,7 +101,7 @@ CJS_Result CJS_Annot::get_type(CJS_Runtime* pRuntime) {
   }
 
   return CJS_Result::Success(pRuntime->NewString(
-      CPDF_Annot::AnnotSubtypeToString(pBAAnnot->GetAnnotSubtype())
+      fpdfdoc::AnnotSubtypeToString(pBAAnnot->GetAnnotSubtype())
           .AsStringView()));
 }
 
