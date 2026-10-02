@@ -347,6 +347,9 @@ if (!build_with_chromium) {
       public_deps = [ "//third_party/libjpeg" ]
     }
   }
+
+  group("jpeg_includes") {
+  }
 }
 
 config("system_zlib_config") {
