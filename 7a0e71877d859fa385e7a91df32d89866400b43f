@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2d2d5f_d31a30b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T17:35:47Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "7a0e71877d859fa385e7a91df32d89866400b43f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f2a25c_9bec23dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T17:35:47Z",
+      "side": 1,
+      "message": "NICE!",
+      "revId": "7a0e71877d859fa385e7a91df32d89866400b43f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe244cd_9c333bcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T17:35:47Z",
+      "side": 1,
+      "message": "Not sure this metadata is useful. Remove?",
+      "revId": "7a0e71877d859fa385e7a91df32d89866400b43f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
