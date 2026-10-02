@@ -16,6 +16,23 @@
       "message": "Defense in depth.",
       "revId": "c1fd2581493cbdd60fe170b35c67dae8c77d0091",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e324c8a2_800aac86",
+        "filename": "core/fpdfdoc/cpdf_annot_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-02T18:35:44Z",
+      "side": 1,
+      "message": "If we want to be completely robust, in ISO 32000:2008 Section 8.4.3.6 (Dash pattern):\n```\nThe dash array’s elements ... shall be nonnegative and not all zero.\n```",
+      "revId": "c1fd2581493cbdd60fe170b35c67dae8c77d0091",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
