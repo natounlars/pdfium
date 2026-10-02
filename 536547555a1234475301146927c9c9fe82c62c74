@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a230c2e_8e5ae830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-02T19:51:21Z",
+      "side": 1,
+      "message": "Hey guys, quick CL to add an fxcrt version of strcmp which adds extra null checks and uses string view\u0027s .compare() instead (because strcmp triggers the unsafe warning). Thanks!",
+      "revId": "536547555a1234475301146927c9c9fe82c62c74",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
