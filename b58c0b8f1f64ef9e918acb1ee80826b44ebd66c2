@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b635291_25b4b187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-02T22:56:37Z",
+      "side": 1,
+      "message": "Agree they shouldn\u0027t be static methods. Thoughts about making them functions but still defined in cpdf_annot.h ?  Are there places where we include ..annot_util.h but not ..annot.h",
+      "revId": "b58c0b8f1f64ef9e918acb1ee80826b44ebd66c2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
