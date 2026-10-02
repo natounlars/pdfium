@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89990d53_12c325d7",
+        "filename": "core/fpdfdoc/cpdf_annot_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T21:25:30Z",
+      "side": 1,
+      "message": "Slight rephrase.",
+      "range": {
+        "startLine": 171,
+        "startChar": 16,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "1eb337214c408e76be8d1fb75338017a39dca58b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
