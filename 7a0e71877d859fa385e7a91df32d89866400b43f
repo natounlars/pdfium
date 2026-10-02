@@ -50,6 +50,23 @@
       "message": "Not sure this metadata is useful. Remove?",
       "revId": "7a0e71877d859fa385e7a91df32d89866400b43f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a38c377_c4be0cae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-02T17:48:21Z",
+      "side": 1,
+      "message": "FYI, https://pdfium-review.googlesource.com/c/155971 may be a more complete fix as that also get rid of the UNSAFE_TODOs. Though this CL looks like a quicker win.",
+      "revId": "7a0e71877d859fa385e7a91df32d89866400b43f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
