@@ -74,6 +74,7 @@ uint32_t FXSYS_GetLastError();
 #define FXSYS_wcsftime wcsftime
 #endif  // BUILDFLAG(IS_WIN)
 
+int FXSYS_strcmp(const char* str1, const char* str2);
 const char* FXSYS_i64toa(int64_t value, char* str, int radix);
 int FXSYS_roundf(float f);
 int FXSYS_round(double d);
