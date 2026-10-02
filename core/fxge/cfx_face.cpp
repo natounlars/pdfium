@@ -468,38 +468,54 @@ FT_Encoding ToFTEncoding(fxge::FontEncoding encoding) {
   }
 }
 
-fxge::FontEncoding ToFontEncoding(uint32_t ft_encoding) {
-  switch (ft_encoding) {
-    case FT_ENCODING_ADOBE_CUSTOM:
-      return fxge::FontEncoding::kAdobeCustom;
-    case FT_ENCODING_ADOBE_EXPERT:
-      return fxge::FontEncoding::kAdobeExpert;
-    case FT_ENCODING_ADOBE_STANDARD:
-      return fxge::FontEncoding::kAdobeStandard;
-    case FT_ENCODING_APPLE_ROMAN:
-      return fxge::FontEncoding::kAppleRoman;
-    case FT_ENCODING_BIG5:
-      return fxge::FontEncoding::kBig5;
-    case FT_ENCODING_PRC:
-      return fxge::FontEncoding::kGB2312;
-    case FT_ENCODING_JOHAB:
-      return fxge::FontEncoding::kJohab;
-    case FT_ENCODING_ADOBE_LATIN_1:
-      return fxge::FontEncoding::kLatin1;
-    case FT_ENCODING_NONE:
-      return fxge::FontEncoding::kNone;
-    case FT_ENCODING_OLD_LATIN_2:
-      return fxge::FontEncoding::kOldLatin2;
-    case FT_ENCODING_SJIS:
-      return fxge::FontEncoding::kSjis;
-    case FT_ENCODING_MS_SYMBOL:
-      return fxge::FontEncoding::kSymbol;
-    case FT_ENCODING_UNICODE:
-      return fxge::FontEncoding::kUnicode;
-    case FT_ENCODING_WANSUNG:
-      return fxge::FontEncoding::kWansung;
+fxge::FontEncoding CharMapIdPairToFontEncoding(
+    CFX_Face::CharMapIdPair charmap_id_pair) {
+  const auto [platform_id, encoding_id] = charmap_id_pair;
+  if (platform_id == kPlatformAppleUnicode) {
+    return fxge::FontEncoding::kUnicode;
   }
-  NOTREACHED();
+  if (platform_id == kPlatformMac) {
+    if (encoding_id == kMacEncodingRoman) {
+      return fxge::FontEncoding::kAppleRoman;
+    }
+    return fxge::FontEncoding::kNone;
+  }
+  if (platform_id == kPlatformIso) {
+    // FreeType treats all encodings under TT_PLATFORM_ISO as Unicode.
+    return fxge::FontEncoding::kUnicode;
+  }
+  if (platform_id == kPlatformWindows) {
+    switch (encoding_id) {
+      case kWindowsEncodingSymbol:
+        return fxge::FontEncoding::kSymbol;
+      case kWindowsEncodingUnicode:
+      case kWindowsEncodingUcs4:
+        return fxge::FontEncoding::kUnicode;
+      case kWindowsEncodingSjis:
+        return fxge::FontEncoding::kSjis;
+      case kWindowsEncodingGb2312:
+        return fxge::FontEncoding::kGB2312;
+      case kWindowsEncodingBig5:
+        return fxge::FontEncoding::kBig5;
+      case kWindowsEncodingWansung:
+        return fxge::FontEncoding::kWansung;
+      case kWindowsEncodingJohab:
+        return fxge::FontEncoding::kJohab;
+    }
+  }
+  if (platform_id == kPlatformAdobe) {
+    switch (encoding_id) {
+      case kAdobeEncodingStandard:
+        return fxge::FontEncoding::kAdobeStandard;
+      case kAdobeEncodingExpert:
+        return fxge::FontEncoding::kAdobeExpert;
+      case kAdobeEncodingCustom:
+        return fxge::FontEncoding::kAdobeCustom;
+      case kAdobeEncodingLatin1:
+        return fxge::FontEncoding::kLatin1;
+    }
+  }
+  return fxge::FontEncoding::kNone;
 }
 
 FX_RECT FXRectFromFTPos(FT_Pos left, FT_Pos top, FT_Pos right, FT_Pos bottom) {
@@ -957,16 +973,8 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
     }
 
     CFX_Matrix effective_matrix = matrix;
-    if (subst_font) {
-      int skew = subst_font->GetEffectiveSkew(is_cid_font);
-      if (skew) {
-        if (is_vertical) {
-          effective_matrix.b += effective_matrix.d * skew / 100.0f;
-        } else {
-          effective_matrix.c -= effective_matrix.a * skew / 100.0f;
-        }
-      }
-    }
+    AdjustSubstFontTransform(subst_font, dest_width, outline.advance_width,
+                             is_cid_font, is_vertical, &effective_matrix);
 
     const bool is_lcd = (anti_alias == FontAntiAliasingMode::kLcd);
     const float x_scale = is_lcd ? 3.0f : 1.0f;
@@ -1259,16 +1267,9 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
         if (upem > 0) {
           float scale = 1.0f / static_cast<float>(upem);
           CFX_Matrix matrix(scale, 0, 0, scale, 0, 0);
-          if (subst_font) {
-            int skew = subst_font->GetSkew();
-            if (skew) {
-              if (is_vertical) {
-                matrix.b += matrix.d * skew / 100.0f;
-              } else {
-                matrix.c -= matrix.a * skew / 100.0f;
-              }
-            }
-          }
+          AdjustSubstFontTransform(subst_font, dest_width,
+                                   outline.advance_width, /*is_cid_font=*/false,
+                                   is_vertical, &matrix);
           auto path = ConvertOutline(outline);
           if (path) {
             path->Transform(matrix);
@@ -1362,6 +1363,9 @@ int CFX_Face::GetGlyphWidth(uint32_t glyph_index,
                             const CFX_SubstFont* subst_font) {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
+    if (subst_font && subst_font->IsBuiltInGenericFont() && dest_width > 0) {
+      return dest_width;
+    }
     skrifa::Outline outline;
     if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
       return EmAdjust(static_cast<int>(outline.advance_width));
@@ -1676,22 +1680,24 @@ std::optional<fxge::FontEncoding> CFX_Face::GetCurrentCharMapEncoding() const {
   if (!GetRec() || !GetRec()->charmap) {
     return std::nullopt;
   }
-  return ToFontEncoding(GetRec()->charmap->encoding);
+  return CharMapIdPairToFontEncoding(
+      {.platform_id = GetRec()->charmap->platform_id,
+       .encoding_id = GetRec()->charmap->encoding_id});
 }
 
-CFX_Face::CharMapId CFX_Face::GetCharMapIdByIndex(size_t index) const {
+CFX_Face::CharMapIdPair CFX_Face::GetCharMapIdPairByIndex(size_t index) const {
   return {.platform_id = GetCharMapPlatformIdByIndex(index),
           .encoding_id = GetCharMapEncodingIdByIndex(index)};
 }
 
-int CFX_Face::GetCharMapPlatformIdByIndex(size_t index) const {
+uint16_t CFX_Face::GetCharMapPlatformIdByIndex(size_t index) const {
   if (!GetRec()) {
     return 0;
   }
   return GetCharMaps()[index]->platform_id;
 }
 
-int CFX_Face::GetCharMapEncodingIdByIndex(size_t index) const {
+uint16_t CFX_Face::GetCharMapEncodingIdByIndex(size_t index) const {
   if (!GetRec()) {
     return 0;
   }
@@ -1707,7 +1713,7 @@ fxge::FontEncoding CFX_Face::GetCharMapEncodingByIndex(size_t index) const {
     return fxge::FontEncoding::kAdobeCustom;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
-  return ToFontEncoding(GetCharMaps()[index]->encoding);
+  return CharMapIdPairToFontEncoding(GetCharMapIdPairByIndex(index));
 }
 
 size_t CFX_Face::GetCharMapCount() const {
@@ -1899,6 +1905,36 @@ void CFX_Face::AdjustVariationParams(int glyph_index,
   }
   FT_Set_MM_Design_Coordinates(rec, 2, coords);
 }
+
+#if defined(PDF_ENABLE_FONTATIONS)
+void CFX_Face::AdjustSubstFontTransform(const CFX_SubstFont* subst_font,
+                                        int dest_width,
+                                        float advance_width,
+                                        bool is_cid_font,
+                                        bool is_vertical,
+                                        CFX_Matrix* matrix) const {
+  if (!subst_font) {
+    return;
+  }
+  if (subst_font->IsBuiltInGenericFont() && dest_width > 0 &&
+      advance_width > 0) {
+    int glyph_width = EmAdjust(static_cast<int>(advance_width));
+    if (glyph_width > 0) {
+      float scale_x = static_cast<float>(dest_width) / glyph_width;
+      matrix->a *= scale_x;
+      matrix->b *= scale_x;
+    }
+  }
+  int skew = subst_font->GetEffectiveSkew(is_cid_font);
+  if (skew) {
+    if (is_vertical) {
+      matrix->b += matrix->d * skew / 100.0f;
+    } else {
+      matrix->c -= matrix->a * skew / 100.0f;
+    }
+  }
+}
+#endif  // defined(PDF_ENABLE_FONTATIONS)
 
 #if defined(PDF_ENABLE_XFA) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_LINUX)
 uint32_t CFX_Face::GetFontStyle() {
