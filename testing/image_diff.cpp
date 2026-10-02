@@ -20,6 +20,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_io.h"
+#include "core/fxcrt/strcmp.h"
 #include "testing/png_codec/png_codec.h"
 #include "testing/utils/path_service.h"
 #include "testing/utils/pixel_diff_util.h"
@@ -498,15 +499,15 @@ int main(int argc, const char* argv[]) {
     if (UNSAFE_TODO(strstr(arg, "--")) != arg) {
       break;
     }
-    if (UNSAFE_TODO(strcmp(arg, "--histogram")) == 0) {
+    if (fxcrt::fx_strcmp(arg, "--histogram") == 0) {
       histograms = true;
-    } else if (UNSAFE_TODO(strcmp(arg, "--diff")) == 0) {
+    } else if (fxcrt::fx_strcmp(arg, "--diff") == 0) {
       produce_diff_image = true;
-    } else if (UNSAFE_TODO(strcmp(arg, "--subtract")) == 0) {
+    } else if (fxcrt::fx_strcmp(arg, "--subtract") == 0) {
       produce_image_subtraction = true;
-    } else if (UNSAFE_TODO(strcmp(arg, "--reverse-byte-order")) == 0) {
+    } else if (fxcrt::fx_strcmp(arg, "--reverse-byte-order") == 0) {
       reverse_byte_order = true;
-    } else if (UNSAFE_TODO(strcmp(arg, "--metrics")) == 0) {
+    } else if (fxcrt::fx_strcmp(arg, "--metrics") == 0) {
       report_metrics = true;
     }
   }

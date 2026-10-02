@@ -11,6 +11,7 @@
 #include <utility>
 
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
+#include "core/fxcrt/strcmp.h"
 #include "core/fxge/fx_font.h"
 
 namespace {
@@ -94,7 +95,7 @@ void CPDF_TrueTypeFont::LoadGlyphMap() {
           !name) {
         continue;
       }
-      if (UNSAFE_TODO(strcmp(name, kNotDef)) == 0) {
+      if (fxcrt::fx_strcmp(name, kNotDef) == 0) {
         glyph_index_[charcode] = face->GetCharIndex(32);
         continue;
       }
