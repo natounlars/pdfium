@@ -769,7 +769,7 @@ void GenerateAndSetAPDict(CPDF_Document* doc,
   stream_dict->SetMatrixFor("Matrix", CFX_Matrix());
 
   CFX_FloatRect rect = is_text_markup_annotation
-                           ? CPDF_Annot::BoundingRectFromQuadPoints(annot_dict)
+                           ? fpdfdoc::BoundingRectFromQuadPoints(annot_dict)
                            : annot_dict->GetRectFor(pdfium::annotation::kRect);
   stream_dict->SetRectFor("BBox", rect);
   stream_dict->SetFor("Resources", std::move(resource_dict));
@@ -1161,9 +1161,9 @@ bool GenerateHighlightAP(CPDF_Document* doc, CPDF_Dictionary* annot_dict) {
       annot_dict->GetArrayFor("QuadPoints");
   if (quad_points_array) {
     const size_t quad_point_count =
-        CPDF_Annot::QuadPointCount(quad_points_array.Get());
+        fpdfdoc::QuadPointCount(quad_points_array.Get());
     for (size_t i = 0; i < quad_point_count; ++i) {
-      CFX_FloatRect rect = CPDF_Annot::RectFromQuadPoints(annot_dict, i);
+      CFX_FloatRect rect = fpdfdoc::RectFromQuadPoints(annot_dict, i);
       rect.Normalize();
 
       app_stream << rect.left << " " << rect.top << " m " << rect.right << " "
@@ -1264,9 +1264,9 @@ bool GenerateUnderlineAP(CPDF_Document* doc, CPDF_Dictionary* annot_dict) {
     static constexpr int kLineWidth = 1;
     app_stream << kLineWidth << " w ";
     const size_t quad_point_count =
-        CPDF_Annot::QuadPointCount(quad_points_array.Get());
+        fpdfdoc::QuadPointCount(quad_points_array.Get());
     for (size_t i = 0; i < quad_point_count; ++i) {
-      CFX_FloatRect rect = CPDF_Annot::RectFromQuadPoints(annot_dict, i);
+      CFX_FloatRect rect = fpdfdoc::RectFromQuadPoints(annot_dict, i);
       rect.Normalize();
       app_stream << rect.left << " " << rect.bottom + kLineWidth << " m "
                  << rect.right << " " << rect.bottom + kLineWidth << " l S\n";
@@ -1378,9 +1378,9 @@ bool GenerateSquigglyAP(CPDF_Document* doc, CPDF_Dictionary* annot_dict) {
     static constexpr int kDelta = 2;
     app_stream << kLineWidth << " w ";
     const size_t quad_point_count =
-        CPDF_Annot::QuadPointCount(quad_points_array.Get());
+        fpdfdoc::QuadPointCount(quad_points_array.Get());
     for (size_t i = 0; i < quad_point_count; ++i) {
-      CFX_FloatRect rect = CPDF_Annot::RectFromQuadPoints(annot_dict, i);
+      CFX_FloatRect rect = fpdfdoc::RectFromQuadPoints(annot_dict, i);
       rect.Normalize();
 
       const float top = rect.bottom + kDelta;
@@ -1425,9 +1425,9 @@ bool GenerateStrikeOutAP(CPDF_Document* doc, CPDF_Dictionary* annot_dict) {
       annot_dict->GetArrayFor("QuadPoints");
   if (quad_points_array) {
     const size_t quad_point_count =
-        CPDF_Annot::QuadPointCount(quad_points_array.Get());
+        fpdfdoc::QuadPointCount(quad_points_array.Get());
     for (size_t i = 0; i < quad_point_count; ++i) {
-      CFX_FloatRect rect = CPDF_Annot::RectFromQuadPoints(annot_dict, i);
+      CFX_FloatRect rect = fpdfdoc::RectFromQuadPoints(annot_dict, i);
       rect.Normalize();
 
       float y = (rect.top + rect.bottom) / 2;

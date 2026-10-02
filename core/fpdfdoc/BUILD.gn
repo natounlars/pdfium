@@ -99,7 +99,6 @@ source_set("fpdfdoc") {
 pdfium_unittest_source_set("unittests") {
   sources = [
     "cpdf_action_unittest.cpp",
-    "cpdf_annot_unittest.cpp",
     "cpdf_annot_utils_unittest.cpp",
     "cpdf_annotlist_unittest.cpp",
     "cpdf_bafontmap_unittest.cpp",
