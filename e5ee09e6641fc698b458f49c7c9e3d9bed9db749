@@ -22,6 +22,30 @@
       },
       "revId": "e5ee09e6641fc698b458f49c7c9e3d9bed9db749",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bb3cf3_0b2ee8ff",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-02T22:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c580d85_f4d8a1ae",
+      "range": {
+        "startLine": 1444,
+        "startChar": 47,
+        "endLine": 1444,
+        "endChar": 48
+      },
+      "revId": "e5ee09e6641fc698b458f49c7c9e3d9bed9db749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
