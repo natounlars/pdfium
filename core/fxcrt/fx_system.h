@@ -65,6 +65,7 @@ UNSAFE_BUFFER_USAGE size_t FXSYS_wcsftime(wchar_t* strDest,
                                           const struct tm* timeptr);
 #else  // BUILDFLAG(IS_WIN)
 char* FXSYS_itoa(int value, char* str, int radix);
+int FXSYS_strcmp(const char* str1, const char* str2);
 char* FXSYS_strlwr(char* str);
 char* FXSYS_strupr(char* str);
 wchar_t* FXSYS_wcslwr(wchar_t* str);

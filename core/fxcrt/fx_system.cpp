@@ -9,6 +9,7 @@
 #include <math.h>
 
 #include <limits>
+#include <string_view>
 
 #include "build/build_config.h"
 #include "core/fxcrt/compiler_specific.h"
@@ -138,6 +139,20 @@ int64_t FXSYS_atoi64(const char* str) {
 }
 const char* FXSYS_i64toa(int64_t value, char* str, int radix) {
   return FXSYS_IntToStr<int64_t, uint64_t, char*>(value, str, radix);
+}
+
+int FXSYS_strcmp(const char* str1, const char* str2) {
+  if (!str1 && !str2) {
+    return 0;
+  }
+  if (str1 && !str2) {
+    return 1;
+  }
+  if (!str1 && str2) {
+    return -1;
+  }
+
+  return std::string_view(str1).compare(std::string_view(str2));
 }
 
 #if BUILDFLAG(IS_WIN)
