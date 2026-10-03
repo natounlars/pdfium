@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1355ca7b_e9fabd49",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-03T18:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41abcb32_427b8f90",
+      "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d578bda1_e9ac60ad",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-10-03T01:34:22Z",
       "side": 1,
       "message": "Just init directly to `IsTtOt() \u0026\u0026 hinted_outline()`?",
+      "range": {
+        "startLine": 877,
+        "startChar": 21,
+        "endLine": 877,
+        "endChar": 26
+      },
+      "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "959e7d25_88986c9a",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-03T18:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d578bda1_e9ac60ad",
       "range": {
         "startLine": 877,
         "startChar": 21,
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb2a522_50d529d8",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-03T18:05:33Z",
+      "side": 1,
+      "message": "Hahaha. below is_scaled -\u003e 1.0f but here the arms of this are reversed with respect to always dividing by that constant.",
+      "parentUuid": "4f631a57_0b138b5f",
+      "range": {
+        "startLine": 892,
+        "startChar": 41,
+        "endLine": 892,
+        "endChar": 61
+      },
+      "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e1dad00_1b0be656",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-10-03T01:34:22Z",
       "side": 1,
       "message": "Should this have a comment to explain why it does this?",
+      "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63214d5d_48985ce2",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-03T18:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e1dad00_1b0be656",
       "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -98,6 +182,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a908bb29_4c6c2996",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-03T18:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e41361d_e07f003b",
+      "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d671e7f8_1332f77e",
@@ -115,6 +217,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a7d7de_25036d31",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-03T18:05:33Z",
+      "side": 1,
+      "message": "Just a rounding difference.",
+      "parentUuid": "d671e7f8_1332f77e",
+      "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25f56bcc_80201087",
@@ -128,6 +248,24 @@
       "writtenOn": "2026-10-03T01:34:22Z",
       "side": 1,
       "message": "Does more suppressions mean this is making rendering worse in some way? Is this the cost of moving further away from FT?",
+      "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a60e7b_b6841e83",
+        "filename": "testing/SUPPRESSIONS",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-03T18:05:33Z",
+      "side": 1,
+      "message": "Not necessarily worse, just different. Skia\u0027s bezier computations don\u0027t match freetype\u0027s subpixel for subpixel, and these sometimes spill over into adjacent physical pixels.",
+      "parentUuid": "25f56bcc_80201087",
       "revId": "ce2d755efe3541a303137f9d7fffc471b0e7b97e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
