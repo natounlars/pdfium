@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b95c80_acd7babf",
+        "filename": "core/fpdfdoc/cpdf_annotlist_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-03T00:39:17Z",
+      "side": 1,
+      "message": "Thank you. Replaced the lambdas with GetCenterPixel() and DrawPopup(), keeping the test behavior unchanged.",
+      "parentUuid": "eabe7d94_e346163c",
+      "revId": "0991d0d494ae893609b2a781cb0e3666dd574507",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff70d1e_f9404518",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-02T18:09:08Z",
       "side": 1,
       "message": "In CPDFPopupRenderTest, the class fixture, add a wrapper method that calls GetParam() with a human readable name, so readers understand what this parameter is.",
+      "revId": "0991d0d494ae893609b2a781cb0e3666dd574507",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9f2528_f4221705",
+        "filename": "core/fpdfdoc/cpdf_annotlist_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-03T00:39:17Z",
+      "side": 1,
+      "message": "Added UseRenderContext() to the fixture to make the parameter meaning explicit.",
+      "parentUuid": "9ff70d1e_f9404518",
       "revId": "0991d0d494ae893609b2a781cb0e3666dd574507",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
