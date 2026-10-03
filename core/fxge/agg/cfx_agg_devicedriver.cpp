@@ -933,8 +933,10 @@ class RendererScanLineAaOffset {
   unsigned top_;
 };
 
-agg::path_storage BuildAggPath(const CFX_Path& path,
-                               const CFX_Matrix* pObject2Device) {
+agg::path_storage BuildAggPath(
+    const CFX_Path& path,
+    const CFX_Matrix* pObject2Device,
+    std::optional<CFX_GraphStateData::LineCap> line_cap = std::nullopt) {
   agg::path_storage agg_path;
   pdfium::span<const CFX_Path::Point> points = path.GetPoints();
   for (size_t i = 0; i < points.size(); ++i) {
@@ -948,7 +950,9 @@ agg::path_storage BuildAggPath(const CFX_Path& path,
     if (point_type == CFX_Path::Point::Type::kMove) {
       agg_path.move_to(pos.x, pos.y);
     } else if (point_type == CFX_Path::Point::Type::kLine) {
-      if (i > 0 && points[i - 1].IsTypeAndOpen(CFX_Path::Point::Type::kMove) &&
+      if ((!line_cap.has_value() ||
+           *line_cap != CFX_GraphStateData::LineCap::kButt) &&
+          i > 0 && points[i - 1].IsTypeAndOpen(CFX_Path::Point::Type::kMove) &&
           (i + 1 == points.size() ||
            points[i + 1].IsTypeAndOpen(CFX_Path::Point::Type::kMove)) &&
           points[i].point_ == points[i - 1].point_) {
@@ -1147,7 +1151,9 @@ bool CFX_AggDeviceDriver::SetClip_PathStroke(
     clip_rgn_ =
         std::make_unique<CFX_AggClipRgn>(GetPixelWidth(), GetPixelHeight());
   }
-  agg::path_storage path_data = BuildAggPath(path, nullptr);
+  agg::path_storage path_data = BuildAggPath(
+      path, nullptr,
+      pGraphState ? std::make_optional(pGraphState->line_cap()) : std::nullopt);
   agg::rasterizer_scanline_aa rasterizer;
   rasterizer.clip_box(0.0f, 0.0f, static_cast<float>(GetPixelWidth()),
                       static_cast<float>(GetPixelHeight()));
@@ -1216,7 +1222,8 @@ bool CFX_AggDeviceDriver::DrawPath(const CFX_Path& path,
   }
 
   if (fill_options.zero_area) {
-    agg::path_storage path_data = BuildAggPath(path, pObject2Device);
+    agg::path_storage path_data =
+        BuildAggPath(path, pObject2Device, pGraphState->line_cap());
     agg::rasterizer_scanline_aa rasterizer;
     rasterizer.clip_box(0.0f, 0.0f, static_cast<float>(GetPixelWidth()),
                         static_cast<float>(GetPixelHeight()));
@@ -1238,7 +1245,8 @@ bool CFX_AggDeviceDriver::DrawPath(const CFX_Path& path,
     matrix1 = *pObject2Device * matrix2.GetInverse();
   }
 
-  agg::path_storage path_data = BuildAggPath(path, &matrix1);
+  agg::path_storage path_data =
+      BuildAggPath(path, &matrix1, pGraphState->line_cap());
   agg::rasterizer_scanline_aa rasterizer;
   rasterizer.clip_box(0.0f, 0.0f, static_cast<float>(GetPixelWidth()),
                       static_cast<float>(GetPixelHeight()));

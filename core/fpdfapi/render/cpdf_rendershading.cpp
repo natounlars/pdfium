@@ -253,9 +253,9 @@ void DrawRadialShading(const RetainPtr<CFX_DIBitmap>& pBitmap,
         } else {
           s = (s2 <= 1.0f || bEndExtend) ? s2 : s1;
         }
-        if (start_r + s * dr < 0) {
-          continue;
-        }
+      }
+      if (start_r + s * dr < 0) {
+        continue;
       }
       int index = static_cast<int32_t>(s * (kShadingSteps - 1));
       if (index < 0) {
