@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91864923_742b7070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-03T01:25:11Z",
+      "side": 1,
+      "message": "Let\u0027s see what try bots says.",
+      "revId": "52ae0c7356a0d386f3dc41d5ca90470c391a218c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a67e3f5_47dfeb5c",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-03T01:25:11Z",
+      "side": 1,
+      "message": "Move down to help keep the conditionals in a more sorted order.",
+      "revId": "52ae0c7356a0d386f3dc41d5ca90470c391a218c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6325aae_e82e9d8e",
+        "filename": "pdfium.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-03T01:25:11Z",
+      "side": 1,
+      "message": "Do you see this as a permanent build option, or just to have it for now so it is easier to turn it off just in case?",
+      "revId": "52ae0c7356a0d386f3dc41d5ca90470c391a218c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce67fbc_d45b4820",
+        "filename": "third_party/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-03T01:25:11Z",
+      "side": 1,
+      "message": "Add a brief comment to explain why there\u0027s an empty group here.",
+      "revId": "52ae0c7356a0d386f3dc41d5ca90470c391a218c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
