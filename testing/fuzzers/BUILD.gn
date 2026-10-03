@@ -267,13 +267,15 @@ if (pdf_enable_v8) {
     pdfium_fuzzer("pdf_bidi_fuzzer") {
       sources = [ "pdf_bidi_fuzzer.cc" ]
       deps = [
-        "../../:freetype_common",
         "../../core/fxcrt",
         "../../core/fxge",
         "../../xfa/fgas/font",
         "../../xfa/fgas/layout",
         "//third_party/icu:icuuc",
       ]
+      if (pdf_enable_freetype) {
+        deps += [ "../../:freetype_common" ]
+      }
     }
 
     pdfium_fuzzer("pdf_cfgas_stringformatter_fuzzer") {
@@ -481,11 +483,13 @@ if (is_clang) {
 pdfium_fuzzer("pdf_cmap_fuzzer") {
   sources = [ "pdf_cmap_fuzzer.cc" ]
   deps = [
-    "../../:freetype_common",
     "../../core/fpdfapi/font",
     "../../core/fxcrt",
     "../../core/fxge",
   ]
+  if (pdf_enable_freetype) {
+    deps += [ "../../:freetype_common" ]
+  }
 }
 
 pdfium_fuzzer("pdf_codec_a85_fuzzer") {
