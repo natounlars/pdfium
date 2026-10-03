@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341fcce6_4aa40cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-03T01:20:25Z",
+      "side": 1,
+      "message": "One last nitpick.",
+      "revId": "98e338c8725e0183f5a0b504f2a92a76b3c94beb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb1e896_01ec6acb",
+        "filename": "core/fpdfdoc/cpdf_annotlist_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-03T01:20:25Z",
+      "side": 1,
+      "message": "The bitmap stays the same, right? Maybe GetCenterPixel() should just take a bitmap pointer, and the caller can get that bitmap just once.",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "98e338c8725e0183f5a0b504f2a92a76b3c94beb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
