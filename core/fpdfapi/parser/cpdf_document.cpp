@@ -309,6 +309,17 @@ RetainPtr<CPDF_Dictionary> CPDF_Document::TraversePDFPages(int iPage,
     } else {
       // If the vector has size level+1, the child is not in yet
       if (tree_traversal_.size() == level + 1) {
+        // Skip complete, unvisited branches before the requested page without
+        // reading their page dictionaries from a potentially remote stream.
+        auto count_object = ToNumber(pKid->GetDirectObjectFor("Count"));
+        if (count_object && count_object->IsInteger()) {
+          const int count = count_object->GetInteger();
+          if (count > 0 && count < *nPagesToGo) {
+            *nPagesToGo -= count;
+            tree_traversal_[level].child_index++;
+            continue;
+          }
+        }
         tree_traversal_.emplace_back(std::move(pKid));
       }
       // Now tree_traversal_[level+1] should exist and be equal to pKid.
@@ -383,7 +394,9 @@ RetainPtr<const CPDF_Dictionary> CPDF_Document::GetPageDictionary(int iPage) {
     return nullptr;
   }
 
-  if (tree_traversal_.empty()) {
+  // Earlier pages may have been skipped rather than cached, so an uncached
+  // backward lookup cannot resume the current traversal.
+  if (tree_traversal_.empty() || iPage < next_page_to_traverse_) {
     ResetTraversal();
     tree_traversal_.emplace_back(std::move(pPages));
   }

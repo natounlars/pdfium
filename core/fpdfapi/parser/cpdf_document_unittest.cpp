@@ -184,6 +184,67 @@ TEST_F(DocumentTest, GetPageWithoutObjNumTwice) {
   EXPECT_EQ(page, second_call_page);
 }
 
+TEST_F(DocumentTest, SkipUnvisitedPageBranches) {
+  auto document = std::make_unique<CPDF_TestDocumentForPages>();
+  auto page = document->GetPageDictionary(6);
+  ASSERT_TRUE(page);
+  EXPECT_EQ(6, page->GetIntegerFor("PageNumbering"));
+  for (int i = 0; i < 6; ++i) {
+    EXPECT_FALSE(document->IsPageLoaded(i));
+  }
+
+  // Skipped pages are not cached. Exercise both restarting and resuming the
+  // traversal, including an uncached earlier page after a cached lookup.
+  for (int i : {4, 6, 1, 5, 0, 3, 2, 6}) {
+    page = document->GetPageDictionary(i);
+    ASSERT_TRUE(page);
+    EXPECT_EQ(i, page->GetIntegerFor("PageNumbering"));
+  }
+}
+
+TEST_F(DocumentTest, GetPagesAtBranchBoundaries) {
+  for (int i = 0; i < kNumTestPages; ++i) {
+    auto document = std::make_unique<CPDF_TestDocumentForPages>();
+    auto page = document->GetPageDictionary(i);
+    ASSERT_TRUE(page);
+    EXPECT_EQ(i, page->GetIntegerFor("PageNumbering"));
+  }
+}
+
+TEST_F(DocumentTest, ResumePartiallyTraversedBranch) {
+  auto document = std::make_unique<CPDF_TestDocumentForPages>();
+  for (int i : {4, 6, 1, 3, 5, 2}) {
+    auto page = document->GetPageDictionary(i);
+    ASSERT_TRUE(page);
+    EXPECT_EQ(i, page->GetIntegerFor("PageNumbering"));
+  }
+}
+
+TEST_F(DocumentTest, TraverseBranchesWithoutUsableCounts) {
+  const RetainPtr<CPDF_Object> counts[] = {
+      nullptr, pdfium::MakeRetain<CPDF_Number>(0),
+      pdfium::MakeRetain<CPDF_Number>(-1),
+      pdfium::MakeRetain<CPDF_Number>(1.5f),
+      pdfium::MakeRetain<CPDF_Number>(CPDF_Document::kPageMaxNum)};
+  for (const auto& count : counts) {
+    auto document = std::make_unique<CPDF_TestDocumentForPages>();
+    auto kids = document->GetMutableRoot()
+                    ->GetMutableDictFor(pdfium::catalog::kPages)
+                    ->GetMutableArrayFor("Kids");
+    auto branch = kids->GetMutableDictAt(0);
+    if (count) {
+      branch->SetFor("Count", count->Clone());
+    } else {
+      branch->RemoveFor("Count");
+    }
+
+    auto page = document->GetPageDictionary(6);
+    ASSERT_TRUE(page);
+    EXPECT_EQ(6, page->GetIntegerFor("PageNumbering"));
+    EXPECT_TRUE(document->IsPageLoaded(3));
+  }
+}
+
 TEST_F(DocumentTest, GetPagesReverseOrder) {
   std::unique_ptr<CPDF_TestDocumentForPages> document =
       std::make_unique<CPDF_TestDocumentForPages>();
