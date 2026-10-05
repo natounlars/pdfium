@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <array>
+#include <memory>
 #include <vector>
 
 #include "core/fxcrt/check.h"
@@ -26,6 +27,10 @@
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
+#include "core/fxge/win32/cgdi_display_driver.h"
+#include "core/fxge/win32/cgdi_printer_driver.h"
+#include "core/fxge/win32/cps_printer_driver.h"
+#include "core/fxge/win32/ctext_only_printer_driver.h"
 #include "core/fxge/win32/cwin32_platform.h"
 
 #if defined(PDF_USE_AGG)
@@ -353,6 +358,34 @@ unsigned LineClip(float w,
 }
 
 }  // namespace
+
+// static
+std::unique_ptr<RenderDeviceDriverIface> CGdiDeviceDriver::CreateDriver(
+    HDC hdc,
+    CFX_PSFontTracker* ps_font_tracker) {
+  int device_type = ::GetDeviceCaps(hdc, TECHNOLOGY);
+  int obj_type = ::GetObjectType(hdc);
+  const bool use_printer =
+      device_type == DT_RASPRINTER || device_type == DT_PLOTTER ||
+      device_type == DT_CHARSTREAM || obj_type == OBJ_ENHMETADC;
+
+  if (!use_printer) {
+    return std::make_unique<CGdiDisplayDriver>(hdc);
+  }
+
+  WindowsPrintMode print_mode = CFX_GEModule::Get()->GetPrintMode();
+  if (print_mode == WindowsPrintMode::kEmf ||
+      print_mode == WindowsPrintMode::kEmfImageMasks) {
+    return std::make_unique<CGdiPrinterDriver>(hdc);
+  }
+
+  if (print_mode == WindowsPrintMode::kTextOnly) {
+    return std::make_unique<CTextOnlyPrinterDriver>(hdc);
+  }
+
+  return std::make_unique<CPSPrinterDriver>(
+      hdc, print_mode, ps_font_tracker, CFX_GEModule::Get()->GetEncoderIface());
+}
 
 CGdiDeviceDriver::CGdiDeviceDriver(HDC hDC, DeviceType device_type)
     : dc_handle_(hDC), device_type_(device_type) {

@@ -179,10 +179,10 @@ TEST_P(CPDFPopupRenderTest, PopupRendering) {
   ASSERT_EQ(CPDF_Annot::Subtype::POPUP, popup->GetSubtype());
   // TODO(crbug.com/42270200): Generate the appearance only when opened.
   EXPECT_TRUE(popup->GetAnnotDict()->KeyExist("AP"));
-  auto device =
-      CFX_RenderDevice::CreateForNewBitmap(256, 256, FXDIB_Format::kBgra);
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(256, 256, FXDIB_Format::kBgra));
+  auto device = CFX_RenderDevice::CreateForBitmap(bitmap);
   ASSERT_TRUE(device);
-  RetainPtr<CFX_DIBitmap> bitmap = device->GetBitmap();
   EXPECT_FALSE(DrawPopup(popup, device.get()));
   EXPECT_EQ(0xffffffffu, GetCenterPixel(bitmap.Get()));
   popup->SetOpenState(true);
