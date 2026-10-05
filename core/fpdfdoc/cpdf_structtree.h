@@ -40,12 +40,6 @@ class CPDF_StructTree {
 
   bool KidIsInPage(RetainPtr<const CPDF_Dictionary> kid) const;
   void LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict);
-  RetainPtr<CPDF_StructElement> AddPageNode(
-      RetainPtr<const CPDF_Dictionary> dict,
-      StructElementMap* map,
-      int nLevel);
-  bool AddTopLevelNode(const CPDF_Dictionary* dict,
-                       const RetainPtr<CPDF_StructElement>& pElement);
 
   RetainPtr<const CPDF_Dictionary> const tree_root_;
   RetainPtr<const CPDF_Dictionary> const role_map_;
