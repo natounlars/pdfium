@@ -1708,15 +1708,6 @@ bool CFX_RenderDevice::AttachSkiaImpl(RetainPtr<CFX_DIBitmap> pBitmap,
   return true;
 }
 
-bool CFX_RenderDevice::AttachCanvas(SkCanvas& canvas) {
-  auto driver = CFX_SkiaDeviceDriver::Create(canvas);
-  if (!driver) {
-    return false;
-  }
-  SetDeviceDriver(std::move(driver));
-  return true;
-}
-
 bool CFX_RenderDevice::CreateSkia(int width,
                                   int height,
                                   FXDIB_Format format,

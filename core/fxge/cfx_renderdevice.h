@@ -84,6 +84,9 @@ class CFX_RenderDevice final {
       SkCanvas& canvas);
 #endif
 
+  static std::unique_ptr<CFX_RenderDevice> CreateWithDriver(
+      std::unique_ptr<RenderDeviceDriverIface> driver);
+
   static CFX_Matrix GetFlipMatrix(float width,
                                   float height,
                                   float left,
@@ -113,6 +116,9 @@ class CFX_RenderDevice final {
 #endif
   RetainPtr<CFX_DIBitmap> GetBitmap();
   RetainPtr<const CFX_DIBitmap> GetBitmap() const;
+  RenderDeviceDriverIface* GetDeviceDriver() const {
+    return device_driver_.get();
+  }
   [[nodiscard]] bool CreateCompatibleBitmap(const RetainPtr<CFX_DIBitmap>& pDIB,
                                             int width,
                                             int height) const;
@@ -255,9 +261,6 @@ class CFX_RenderDevice final {
 
  private:
   CFX_RenderDevice();
-#if BUILDFLAG(IS_WIN)
-  CFX_RenderDevice(HDC hdc, CFX_PSFontTracker* ps_font_tracker);
-#endif
 
   [[nodiscard]] bool Attach(RetainPtr<CFX_DIBitmap> pBitmap);
   [[nodiscard]] bool AttachWithRgbByteOrder(RetainPtr<CFX_DIBitmap> pBitmap,
@@ -266,9 +269,6 @@ class CFX_RenderDevice final {
       RetainPtr<CFX_DIBitmap> pBitmap,
       RetainPtr<CFX_DIBitmap> pBackdropBitmap,
       bool bGroupKnockout);
-#if defined(PDF_USE_SKIA)
-  [[nodiscard]] bool AttachCanvas(SkCanvas& canvas);
-#endif
 
   [[nodiscard]] bool Create(int width, int height, FXDIB_Format format);
   [[nodiscard]] bool CreateWithBackdrop(int width,
@@ -279,9 +279,6 @@ class CFX_RenderDevice final {
   void SetBitmap(RetainPtr<CFX_DIBitmap> bitmap);
 
   void SetDeviceDriver(std::unique_ptr<RenderDeviceDriverIface> pDriver);
-  RenderDeviceDriverIface* GetDeviceDriver() const {
-    return device_driver_.get();
-  }
 
   void InitDeviceInfo();
   void UpdateClipBox();
