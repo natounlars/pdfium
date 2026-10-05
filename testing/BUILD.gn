@@ -12,6 +12,8 @@ source_set("test_support") {
   sources = [
     "command_line_helpers.cpp",
     "command_line_helpers.h",
+    "display_list_device_driver.cpp",
+    "display_list_device_driver.h",
     "font_renamer.cpp",
     "font_renamer.h",
     "fx_string_testhelpers.cpp",

@@ -278,6 +278,7 @@ pdfium_unittest_source_set("unittests") {
   ]
   deps = [
     ":fxge",
+    "../../testing:test_support",
     "../fpdfapi/page",
     "../fpdfapi/parser",
     "../fxcrt:test_support",
