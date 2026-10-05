@@ -75,6 +75,7 @@
 
 #if BUILDFLAG(IS_WIN)
 #include "core/fpdfapi/render/cpdf_progressiverenderer.h"
+#include "core/fxge/win32/cgdi_device_driver.h"
 #include "public/fpdf_edit.h"
 
 #if defined(PDF_USE_SKIA)
@@ -652,8 +653,8 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDF_RenderPage(HDC dc,
   const bool bHasMask = pPage->HasImageMask() && !bNewBitmap;
   auto* render_data = CPDF_DocRenderData::FromDocument(pPage->GetDocument());
   if (!bNewBitmap && !bHasMask) {
-    context->device_ = CFX_RenderDevice::CreateForWindowsDC(
-        dc, render_data->GetPSFontTracker());
+    context->device_ = CFX_RenderDevice::CreateWithDriver(
+        CGdiDeviceDriver::CreateDriver(dc, render_data->GetPSFontTracker()));
     if (!context->device_) {
       return false;
     }
@@ -691,8 +692,8 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDF_RenderPage(HDC dc,
 
   if (!bHasMask) {
     std::unique_ptr<CFX_RenderDevice> win_dc =
-        CFX_RenderDevice::CreateForWindowsDC(dc,
-                                             render_data->GetPSFontTracker());
+        CFX_RenderDevice::CreateWithDriver(CGdiDeviceDriver::CreateDriver(
+            dc, render_data->GetPSFontTracker()));
     if (!win_dc) {
       return false;
     }
@@ -732,8 +733,8 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDF_RenderPage(HDC dc,
   owned_context = std::make_unique<CPDF_PageRenderContext>();
   context = owned_context.get();
   pPage->SetRenderContext(std::move(owned_context));
-  context->device_ =
-      CFX_RenderDevice::CreateForWindowsDC(dc, render_data->GetPSFontTracker());
+  context->device_ = CFX_RenderDevice::CreateWithDriver(
+      CGdiDeviceDriver::CreateDriver(dc, render_data->GetPSFontTracker()));
   if (!context->device_) {
     return false;
   }
