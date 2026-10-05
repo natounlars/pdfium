@@ -22,6 +22,30 @@
       },
       "revId": "910dfe37bc4632ba75bb00e3ee1c1ffa3dcc5b4a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375f26f2_d06aea2a",
+        "filename": "core/fpdfapi/font/cpdf_truetypefont.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-05T13:16:02Z",
+      "side": 0,
+      "message": "Reading off an unterminated string is a problem, but fixing that would require refactoring a few methods to instead return a string view, for example (since we don\u0027t have the length of some of the strings). In the meantime, this fixes the SEGV from nullptr entries (as those are sometimes returned by GetAdobeCharName() [1]), while a follow-up CL can go on to handle some of the refactors to use a string view, for example.\n\n[1] - https://source.chromium.org/chromium/chromium/src/+/main:third_party/pdfium/core/fpdfapi/font/cpdf_fontencoding.cpp;drc\u003dcb486573ff04f82d92f62d2d1009eaffe69ed6e4;bpv\u003d1;bpt\u003d1;l\u003d254 - This table at line 360, and many of the subsequent tables, and the method itself often return nullptr.",
+      "parentUuid": "cc577ed0_9a2c45c9",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 52
+      },
+      "revId": "910dfe37bc4632ba75bb00e3ee1c1ffa3dcc5b4a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
