@@ -45,13 +45,6 @@
 #include "third_party/skia/include/core/SkTypes.h"  // nogncheck
 #endif
 
-#if BUILDFLAG(IS_WIN)
-#include "core/fxge/win32/cgdi_display_driver.h"
-#include "core/fxge/win32/cgdi_printer_driver.h"
-#include "core/fxge/win32/cps_printer_driver.h"
-#include "core/fxge/win32/ctext_only_printer_driver.h"
-#endif
-
 namespace {
 
 void AdjustGlyphSpace(std::vector<TextGlyphPos>* pGlyphAndPos) {
@@ -515,36 +508,6 @@ FXDIB_Format GetCreateCompatibleBitmapFormat(bool bytemask_output,
   }
   return CFX_DIBBase::kPlatformRGBFormat;
 }
-
-#if BUILDFLAG(IS_WIN)
-std::unique_ptr<RenderDeviceDriverIface> CreateDriver(
-    HDC hdc,
-    CFX_PSFontTracker* ps_font_tracker,
-    const EncoderIface* encoder_iface) {
-  int device_type = ::GetDeviceCaps(hdc, TECHNOLOGY);
-  int obj_type = ::GetObjectType(hdc);
-  const bool use_printer =
-      device_type == DT_RASPRINTER || device_type == DT_PLOTTER ||
-      device_type == DT_CHARSTREAM || obj_type == OBJ_ENHMETADC;
-
-  if (!use_printer) {
-    return std::make_unique<CGdiDisplayDriver>(hdc);
-  }
-
-  WindowsPrintMode print_mode = CFX_GEModule::Get()->GetPrintMode();
-  if (print_mode == WindowsPrintMode::kEmf ||
-      print_mode == WindowsPrintMode::kEmfImageMasks) {
-    return std::make_unique<CGdiPrinterDriver>(hdc);
-  }
-
-  if (print_mode == WindowsPrintMode::kTextOnly) {
-    return std::make_unique<CTextOnlyPrinterDriver>(hdc);
-  }
-
-  return std::make_unique<CPSPrinterDriver>(hdc, print_mode, ps_font_tracker,
-                                            encoder_iface);
-}
-#endif  // BUILDFLAG(IS_WIN)
 
 }  // namespace
 
@@ -1676,45 +1639,9 @@ bool CFX_RenderDevice::AttachImpl(RetainPtr<CFX_DIBitmap> pBitmap,
 #endif
 }
 
-bool CFX_RenderDevice::Create(int width, int height, FXDIB_Format format) {
-  return CreateWithBackdrop(width, height, format, nullptr);
-}
-
-bool CFX_RenderDevice::CreateWithBackdrop(int width,
-                                          int height,
-                                          FXDIB_Format format,
-                                          RetainPtr<CFX_DIBitmap> backdrop) {
-#if defined(PDF_USE_SKIA)
-  if (CFX_GEModule::IsSkiaRenderer()) {
-    return CreateSkia(width, height, format, backdrop);
-  }
-#endif
-#if defined(PDF_USE_AGG)
-  return CreateAgg(width, height, format, backdrop);
-#else
-  return false;
-#endif
-}
-
 void CFX_RenderDevice::Clear(uint32_t color) {
   GetDeviceDriver()->Clear(color);
 }
-
-#if BUILDFLAG(IS_WIN)
-CFX_RenderDevice::CFX_RenderDevice(HDC hdc,
-                                   CFX_PSFontTracker* ps_font_tracker) {
-  const EncoderIface* encoder_iface = CFX_GEModule::Get()->GetEncoderIface();
-  SetDeviceDriver(CreateDriver(hdc, ps_font_tracker, encoder_iface));
-}
-
-// static
-std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateForWindowsDC(
-    HDC hdc,
-    CFX_PSFontTracker* ps_font_tracker) {
-  // Private ctor.
-  return pdfium::WrapUnique(new CFX_RenderDevice(hdc, ps_font_tracker));
-}
-#endif
 
 // static
 std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateForBitmap(
@@ -1743,43 +1670,22 @@ CFX_RenderDevice::CreateForBitmapWithBackdropAndGroupKnockout(
   return device;
 }
 
-// static
-std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateForNewBitmap(
-    int width,
-    int height,
-    FXDIB_Format format) {
-  // Private ctor.
-  auto device = pdfium::WrapUnique(new CFX_RenderDevice());
-  if (!device->Create(width, height, format)) {
-    return nullptr;
-  }
-  return device;
-}
-
-// static
-std::unique_ptr<CFX_RenderDevice>
-CFX_RenderDevice::CreateForNewBitmapWithBackdrop(
-    int width,
-    int height,
-    FXDIB_Format format,
-    RetainPtr<CFX_DIBitmap> backdrop) {
-  // Private ctor.
-  auto device = pdfium::WrapUnique(new CFX_RenderDevice());
-  if (!device->CreateWithBackdrop(width, height, format, std::move(backdrop))) {
-    return nullptr;
-  }
-  return device;
-}
-
 #if defined(PDF_USE_SKIA)
 // static
 std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateForSkiaCanvas(
     SkCanvas& canvas) {
-  // Private ctor.
-  auto device = pdfium::WrapUnique(new CFX_RenderDevice());
-  if (!device->AttachCanvas(canvas)) {
-    return nullptr;
-  }
-  return device;
+  return CreateWithDriver(CFX_SkiaDeviceDriver::Create(canvas));
 }
 #endif
+
+// static
+std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateWithDriver(
+    std::unique_ptr<RenderDeviceDriverIface> driver) {
+  if (!driver) {
+    return nullptr;
+  }
+  // Private ctor.
+  auto device = pdfium::WrapUnique(new CFX_RenderDevice());
+  device->SetDeviceDriver(std::move(driver));
+  return device;
+}

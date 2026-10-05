@@ -336,9 +336,12 @@ bool CPDF_ImageRenderer::DrawPatternImage() {
   }
 
   CFX_Matrix new_matrix = GetDrawMatrix(rect);
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  if (!bitmap->Create(rect.Width(), rect.Height(), FXDIB_Format::kBgra)) {
+    return true;
+  }
   std::unique_ptr<CFX_RenderDevice> bitmap_device =
-      CFX_RenderDevice::CreateForNewBitmap(rect.Width(), rect.Height(),
-                                           FXDIB_Format::kBgra);
+      CFX_RenderDevice::CreateForBitmap(bitmap);
   if (!bitmap_device) {
     return true;
   }
@@ -387,9 +390,12 @@ bool CPDF_ImageRenderer::DrawMaskedImage() {
   }
 
   CFX_Matrix new_matrix = GetDrawMatrix(rect);
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  if (!bitmap->Create(rect.Width(), rect.Height(), FXDIB_Format::kBgrx)) {
+    return true;
+  }
   std::unique_ptr<CFX_RenderDevice> bitmap_device =
-      CFX_RenderDevice::CreateForNewBitmap(rect.Width(), rect.Height(),
-                                           FXDIB_Format::kBgrx);
+      CFX_RenderDevice::CreateForBitmap(bitmap);
   if (!bitmap_device) {
     return true;
   }
