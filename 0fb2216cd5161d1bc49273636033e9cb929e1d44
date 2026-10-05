@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6adb4c04_c55b54c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5193500
+      },
+      "writtenOn": "2026-10-05T23:40:31Z",
+      "side": 1,
+      "message": "I\u0027ve rebased the change. Could you please take another look? Thank you.",
+      "revId": "0fb2216cd5161d1bc49273636033e9cb929e1d44",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
