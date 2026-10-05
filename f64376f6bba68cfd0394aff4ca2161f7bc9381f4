@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cc6967_00afd77d",
+        "filename": "core/fxcrt/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "053379e6_95e6b1b5",
+      "revId": "f64376f6bba68cfd0394aff4ca2161f7bc9381f4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61b649b6_19ec06df",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-05T21:17:54Z",
       "side": 0,
       "message": "Can\u0027t use std::make_unique() anymore?",
+      "revId": "f64376f6bba68cfd0394aff4ca2161f7bc9381f4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab225ec_be72377d",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 0,
+      "message": "I want to allow the CFX_Face constructor to take an incomplete type for SkrifaFontHolder when not fontations to avoid ifdefs in ctor calls. Passing nullptr as a unique_ptr type requires the type to be complete, though. So we pass a c-style pointer even though owned.  Ctor in the private section so less worfied.  So this was the compromise to just say struct .. in the header.",
+      "parentUuid": "61b649b6_19ec06df",
       "revId": "f64376f6bba68cfd0394aff4ca2161f7bc9381f4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },

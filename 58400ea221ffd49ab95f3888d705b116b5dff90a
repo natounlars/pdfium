@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b39f0350_1367659f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 1,
+      "message": "Fallback to FT in this one case. updated.",
+      "parentUuid": "14aeaced_f0747043",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "da837c17_272ec017",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -52,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0697f04_7014e0d2",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 1,
+      "message": "Sure.  I imagine there could be a text-rendering free version that could only draw shapes, at which point you might get unused variable, but seems unlikely. \"where it was\" is now in conditional block, so left here.",
+      "parentUuid": "b17448f2_ab5052c4",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4182e260_177db785",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-10-05T21:17:54Z",
       "side": 1,
       "message": "Are these actually reachable?",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67baa151_2cdbeae1",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 1,
+      "message": "When built with fontations only, the compiler wants to see a return values in all cases.",
+      "parentUuid": "4182e260_177db785",
       "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -86,6 +140,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d063b73_719706f4",
+        "filename": "core/fxge/freetype/fx_freetype.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "e7e7f715_717001ee",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bb03981_4922be5e",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-10-05T20:53:12Z",
       "side": 1,
       "message": "Just use a single static_assert().",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9538241c_1098c7f2",
+        "filename": "core/fxge/freetype/fx_freetype.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 1,
+      "message": "Not a buildflag, alas, so only meaningful in preprocessor, right?",
+      "parentUuid": "6bb03981_4922be5e",
       "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -120,6 +210,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7230c4b8_d4533c82",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 1,
+      "message": "combine with 401, actually.",
+      "parentUuid": "701a2e73_068420ff",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98635528_c0fbc229",
@@ -133,6 +241,24 @@
       "writtenOn": "2026-10-05T20:53:12Z",
       "side": 1,
       "message": "Move below line 442.",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2721228b_86fb30b3",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:58:29Z",
+      "side": 1,
+      "message": "combined a few sections actually.",
+      "parentUuid": "98635528_c0fbc229",
       "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
