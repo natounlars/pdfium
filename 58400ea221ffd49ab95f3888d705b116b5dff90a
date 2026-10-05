@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da837c17_272ec017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T20:53:12Z",
+      "side": 1,
+      "message": "Haven\u0027t look at the entire CL yet.",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e7f715_717001ee",
+        "filename": "core/fxge/freetype/fx_freetype.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T20:53:12Z",
+      "side": 1,
+      "message": "Either static_assert() or just do nothing since fx_freetype.h has this covered.",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb03981_4922be5e",
+        "filename": "core/fxge/freetype/fx_freetype.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T20:53:12Z",
+      "side": 1,
+      "message": "Just use a single static_assert().",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701a2e73_068420ff",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T20:53:12Z",
+      "side": 1,
+      "message": "Combine with previous line.",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98635528_c0fbc229",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T20:53:12Z",
+      "side": 1,
+      "message": "Move below line 442.",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

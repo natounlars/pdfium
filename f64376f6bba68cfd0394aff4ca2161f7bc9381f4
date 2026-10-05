@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053379e6_95e6b1b5",
+        "filename": "core/fxcrt/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T20:53:12Z",
+      "side": 0,
+      "message": "Pre-existing: This should be deleted. Then core/fxge/BUILD.gn should conditionally depend on FT in this CL.",
+      "revId": "f64376f6bba68cfd0394aff4ca2161f7bc9381f4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
