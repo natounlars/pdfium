@@ -16,6 +16,23 @@
       "message": "Pre-existing: This should be deleted. Then core/fxge/BUILD.gn should conditionally depend on FT in this CL.",
       "revId": "f64376f6bba68cfd0394aff4ca2161f7bc9381f4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b649b6_19ec06df",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T21:17:54Z",
+      "side": 0,
+      "message": "Can\u0027t use std::make_unique() anymore?",
+      "revId": "f64376f6bba68cfd0394aff4ca2161f7bc9381f4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

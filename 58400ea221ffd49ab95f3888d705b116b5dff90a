@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "14aeaced_f0747043",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T21:17:54Z",
+      "side": 1,
+      "message": "But why was this not needed before?",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "da837c17_272ec017",
@@ -14,6 +31,40 @@
       "writtenOn": "2026-10-05T20:53:12Z",
       "side": 1,
       "message": "Haven\u0027t look at the entire CL yet.",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17448f2_ab5052c4",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T21:17:54Z",
+      "side": 1,
+      "message": "Just make this unconditional and leave it where it was?",
+      "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4182e260_177db785",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-05T21:17:54Z",
+      "side": 1,
+      "message": "Are these actually reachable?",
       "revId": "58400ea221ffd49ab95f3888d705b116b5dff90a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
