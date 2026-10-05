@@ -105,6 +105,24 @@
       "parentUuid": "c941e63b_140062f7",
       "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277fb58a_5b088b2e",
+        "filename": "core/fpdfdoc/cpdf_structelement.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-05T16:52:24Z",
+      "side": 1,
+      "message": "Probably going to try the second CTOR approach or do it in a way where the same first CTOR is edited in a way where depth remains a default argument that is 0, perhaps.",
+      "parentUuid": "17a84591_bd945462",
+      "revId": "5baa7dfd2bcf5f114fba49bbce0df686d2638a4b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
