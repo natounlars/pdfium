@@ -8,6 +8,7 @@
 #define CORE_FPDFDOC_CPDF_STRUCTELEMENT_H_
 
 #include <optional>
+#include <set>
 #include <vector>
 
 #include "core/fxcrt/fx_string.h"
@@ -62,9 +63,13 @@ class CPDF_StructElement final : public Retainable {
   };
 
   CPDF_StructElement(const CPDF_StructTree* pTree,
-                     RetainPtr<const CPDF_Dictionary> dict);
+                     RetainPtr<const CPDF_Dictionary> dict,
+                     size_t depth = 0,
+                     std::set<const CPDF_Dictionary*>* visited = nullptr);
   ~CPDF_StructElement() override;
 
+  void BuildElementTree(size_t depth,
+                        std::set<const CPDF_Dictionary*>* visited);
   void LoadKids();
   void LoadKid(uint32_t page_obj_num,
                RetainPtr<const CPDF_Object> pKidObj,
