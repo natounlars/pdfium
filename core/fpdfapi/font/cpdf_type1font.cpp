@@ -197,8 +197,7 @@ void CPDF_Type1Font::LoadGlyphMap() {
 #if BUILDFLAG(IS_APPLE)
       CalcExtGID(charcode);
 #endif
-      if (glyph_index_[charcode] == 0 &&
-          UNSAFE_TODO(strcmp(name, kNotDef)) == 0) {
+      if (glyph_index_[charcode] == 0 && FXSYS_strcmp(name, kNotDef) == 0) {
         encoding_.SetUnicode(charcode, 0x20);
         glyph_index_[charcode] = face->GetCharIndex(0x20);
 #if BUILDFLAG(IS_APPLE)
@@ -257,8 +256,7 @@ void CPDF_Type1Font::LoadGlyphMap() {
         continue;
       }
 
-      if (UNSAFE_TODO(strcmp(name, kNotDef)) != 0 &&
-          UNSAFE_TODO(strcmp(name, kSpace)) != 0) {
+      if (FXSYS_strcmp(name, kNotDef) != 0 && FXSYS_strcmp(name, kSpace) != 0) {
         glyph_index_[charcode] = face->GetCharIndex(
             bUnicode ? encoding_.UnicodeFromCharCode(charcode) : charcode);
         CalcExtGID(charcode);
@@ -312,8 +310,7 @@ void CPDF_Type1Font::LoadGlyphMap() {
       continue;
     }
 
-    if (UNSAFE_TODO(strcmp(name, kNotDef)) != 0 &&
-        UNSAFE_TODO(strcmp(name, kSpace)) != 0) {
+    if (FXSYS_strcmp(name, kNotDef) != 0 && FXSYS_strcmp(name, kSpace) != 0) {
       glyph_index_[charcode] =
           face->GetCharIndex(bUnicode ? encoding_.UnicodeFromCharCode(charcode)
                                       : static_cast<uint32_t>(charcode));
