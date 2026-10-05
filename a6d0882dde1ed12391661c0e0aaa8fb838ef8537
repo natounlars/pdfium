@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26edf9c2_abb2454c",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2753e580_86ddee53",
+      "range": {
+        "startLine": 515,
+        "startChar": 66,
+        "endLine": 515,
+        "endChar": 73
+      },
+      "revId": "a6d0882dde1ed12391661c0e0aaa8fb838ef8537",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d73f519_6c24de08",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-10-05T21:22:39Z",
       "side": 1,
       "message": "GTEST_SKIP()",
+      "revId": "a6d0882dde1ed12391661c0e0aaa8fb838ef8537",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe6a398_cee99048",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d73f519_6c24de08",
       "revId": "a6d0882dde1ed12391661c0e0aaa8fb838ef8537",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9775c308_c0cc22c8",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3be517f_6a1abd34",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 11
+      },
+      "revId": "a6d0882dde1ed12391661c0e0aaa8fb838ef8537",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8004fdb_6f194c5a",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-10-05T21:22:39Z",
       "side": 1,
       "message": "Check the point count? Probably no need to check all the exact points.",
+      "revId": "a6d0882dde1ed12391661c0e0aaa8fb838ef8537",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a16805_69449d01",
+        "filename": "core/fxge/skrifa/fx_skrifa_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-05T21:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8004fdb_6f194c5a",
       "revId": "a6d0882dde1ed12391661c0e0aaa8fb838ef8537",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
