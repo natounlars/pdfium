@@ -480,10 +480,8 @@ struct SkrifaFontHolder {
 RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
                                   RetainPtr<CFX_ReadOnlySpanStream> font_stream,
                                   uint32_t face_index) {
-  CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
   pdfium::span<const uint8_t> data = font_stream->span();
   std::unique_ptr<SkrifaFontHolder> skrifa_font;
-  bool skip_freetype = false;
 
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
@@ -497,12 +495,12 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
       return nullptr;
     }
     skrifa_font = std::make_unique<SkrifaFontHolder>(std::move(raw_font));
-    skip_freetype = skrifa_font->font->font_type() == skrifa::FaceFormat::Type1;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 
   FT_FaceRec* face_rec = nullptr;
-  if (!skip_freetype) {
+  if (CFX_GEModule::IsFreetype()) {
+    CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
     if (FT_New_Memory_Face(font_mgr->GetFTLibrary(), data.data(),
                            pdfium::checked_cast<FT_Long>(data.size()),
                            pdfium::checked_cast<FT_Long>(face_index),
