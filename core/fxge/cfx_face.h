@@ -27,10 +27,6 @@
 #include "third_party/skia/include/core/SkRefCnt.h"  // nogncheck
 #endif
 
-#if defined(PDF_ENABLE_FONTATIONS)
-#include "third_party/rust/cxx/v1/cxx.h"
-#endif  // defined(PDF_ENABLE_FONTATIONS)
-
 class CFX_CTTGSUBTable;
 class CFX_GlyphBitmap;
 class CFX_Path;
