@@ -426,6 +426,23 @@ bool CFX_Path::IsRect() const {
   return IsRectImpl(points_);
 }
 
+std::optional<CFX_PointF> CFX_Path::GetRectOppositeCorner() const {
+  if (!PathPointsNeedNormalization(points_)) {
+    if (!IsRectImpl(points_)) {
+      return std::nullopt;
+    }
+    return points_[2].point_;
+  }
+
+  // GetNormalizedPoints() keeps the first point, so the opposite corner of
+  // the normalized points is also the opposite corner of `points_[0]`.
+  std::vector<Point> normalized = GetNormalizedPoints(points_);
+  if (!IsRectImpl(normalized)) {
+    return std::nullopt;
+  }
+  return normalized[2].point_;
+}
+
 std::optional<CFX_FloatRect> CFX_Path::GetRect(const CFX_Matrix* matrix) const {
   bool do_normalize = PathPointsNeedNormalization(points_);
   std::vector<Point> normalized;
