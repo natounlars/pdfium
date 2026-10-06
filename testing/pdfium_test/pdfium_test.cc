@@ -23,10 +23,20 @@
 #define PDF_USE_SKIA
 #endif
 
+#include "core/fpdfapi/page/cpdf_occontext.h"
+#include "core/fpdfapi/page/cpdf_page.h"
+#include "core/fpdfapi/parser/cpdf_document.h"
+#include "core/fpdfapi/render/cpdf_pagerendercontext.h"
+#include "core/fpdfapi/render/cpdf_renderoptions.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/cfx_renderdevice.h"
+#include "fpdfsdk/cpdfsdk_formfillenvironment.h"
+#include "fpdfsdk/cpdfsdk_helpers.h"
+#include "fpdfsdk/cpdfsdk_pageview.h"
+#include "fpdfsdk/cpdfsdk_renderpage.h"
 #include "public/cpp/fpdf_scopers.h"
 #include "public/fpdf_annot.h"
 #include "public/fpdf_attachment.h"
@@ -39,6 +49,7 @@
 #include "public/fpdf_text.h"
 #include "public/fpdfview.h"
 #include "testing/command_line_helpers.h"
+#include "testing/display_list_device_driver.h"
 #include "testing/font_renamer.h"
 #include "testing/fx_string_testhelpers.h"
 #include "testing/pdfium_test/dump.h"
@@ -103,11 +114,6 @@
 #include "v8/include/v8-snapshot.h"
 #endif  // PDF_ENABLE_V8
 
-#ifdef PDF_ENABLE_XFA
-#include "fpdfsdk/cpdfsdk_formfillenvironment.h"
-#include "fpdfsdk/cpdfsdk_helpers.h"
-#endif  // PDF_ENABLE_XFA
-
 #ifdef _WIN32
 #define access _access
 #define snprintf _snprintf
@@ -145,6 +151,7 @@ enum class OutputFormat {
   kPpm,
   kPng,
   kAnnot,
+  kDisplayList,
 #ifdef _WIN32
   kBmp,
   kEmf,
@@ -647,6 +654,12 @@ bool ParseCommandLine(const std::vector<std::string>& args,
         return false;
       }
       options->output_format = OutputFormat::kAnnot;
+    } else if (cur_arg == "--dump") {
+      if (options->output_format != OutputFormat::kNone) {
+        fprintf(stderr, "Duplicate or conflicting --dump argument\n");
+        return false;
+      }
+      options->output_format = OutputFormat::kDisplayList;
 #ifdef PDF_ENABLE_SKIA
     } else if (cur_arg == "--skp") {
       if (options->output_format != OutputFormat::kNone) {
@@ -1472,6 +1485,80 @@ class SkDocumentPageRenderer final : public SkCanvasPageRenderer {
 };
 #endif  // PDF_ENABLE_SKIA
 
+class DisplayListPageRenderer final : public PageRenderer {
+ public:
+  DisplayListPageRenderer(FPDF_PAGE page, int width, int height, int flags)
+      : PageRenderer(page, width, height, flags),
+        driver_(std::make_unique<DisplayListDeviceDriver>(width, height)),
+        driver_ptr_(driver_.get()),
+        device_(CFX_RenderDevice::CreateWithDriver(std::move(driver_))) {}
+
+  bool HasOutput() const override { return has_output_; }
+
+  bool Start() override {
+    if (!device_) {
+      return false;
+    }
+    CPDF_Page* cpdf_page = CPDFPageFromFPDFPage(page());
+    if (!cpdf_page) {
+      return false;
+    }
+    context_ = std::make_unique<CPDF_PageRenderContext>();
+    context_->device_ = std::move(device_);
+    CPDFSDK_RenderPageWithContext(context_.get(), cpdf_page, /*start_x=*/0,
+                                  /*start_y=*/0, /*size_x=*/width(),
+                                  /*size_y=*/height(), /*rotate=*/0,
+                                  /*flags=*/flags(), nullptr,
+                                  /*need_to_restore=*/true, nullptr);
+    return true;
+  }
+
+  void Finish(FPDF_FORMHANDLE form) override {
+    if (form && context_ && context_->device_) {
+      CPDFSDK_FormFillEnvironment* form_fill_env =
+          CPDFSDKFormFillEnvironmentFromFPDFFormHandle(form);
+      IPDF_Page* ipdf_page = IPDFPageFromFPDFPage(page());
+      if (form_fill_env && ipdf_page) {
+        CPDFSDK_PageView* page_view =
+            form_fill_env->GetOrCreatePageView(ipdf_page);
+        if (page_view) {
+          CPDF_Page* cpdf_page = CPDFPageFromFPDFPage(page());
+          const FX_RECT rect(0, 0, width(), height());
+          CFX_Matrix matrix = cpdf_page->GetDisplayMatrixForRect(rect, 0);
+          CPDF_RenderOptions options;
+          options.GetOptions().bClearType = !!(flags() & FPDF_LCD_TEXT);
+          if (flags() & FPDF_GRAYSCALE) {
+            options.SetColorMode(CPDF_RenderOptions::kGray);
+          }
+          options.SetDrawAnnots(flags() & FPDF_ANNOT);
+          options.SetOCContext(pdfium::MakeRetain<CPDF_OCContext>(
+              cpdf_page->GetDocument(), CPDF_OCContext::kView));
+          page_view->PageView_OnDraw(context_->device_.get(), matrix, &options,
+                                     rect);
+        }
+      }
+    }
+    has_output_ = true;
+  }
+
+  bool Write(const std::string& name, int page_index, bool /*md5*/) override {
+    if (!has_output_) {
+      return false;
+    }
+    std::string filename =
+        WriteDisplayList(name.c_str(), page_index,
+                         std::string(driver_ptr_->display_list().c_str()));
+    return !filename.empty();
+  }
+
+ private:
+  std::unique_ptr<DisplayListDeviceDriver> driver_;
+  DisplayListDeviceDriver* const driver_ptr_;
+  std::unique_ptr<CFX_RenderDevice> device_;
+  std::unique_ptr<CPDF_PageRenderContext> context_;
+  bool has_output_ = false;
+};
+
 bool PdfProcessor::ProcessPage(const int page_index) {
   FPDF_PAGE page = GetPage(page_index);
   if (!page) {
@@ -1598,6 +1685,11 @@ bool PdfProcessor::ProcessPage(const int page_index) {
     }
 #endif  // _WIN32
 #endif  // PDF_ENABLE_SKIA
+
+    case OutputFormat::kDisplayList:
+      renderer = std::make_unique<DisplayListPageRenderer>(
+          page, /*width=*/width, /*height=*/height, /*flags=*/flags);
+      break;
 
     default:
       // Other formats won't write the output to a file, but still rasterize.
@@ -1968,6 +2060,8 @@ constexpr char kUsageString[] =
     "  --png   - write page images <pdf-name>.<page-number>.png\n"
     "  --ppm   - write page images <pdf-name>.<page-number>.ppm\n"
     "  --annot - write annotation info <pdf-name>.<page-number>.annot.txt\n"
+    "  --dump  - write page drawing commands "
+    "<pdf-name>.<page-number>.dump.txt\n"
 #ifdef PDF_ENABLE_SKIA
     "  --skp   - write page images <pdf-name>.<page-number>.skp\n"
 #ifdef _WIN32
