@@ -49,7 +49,6 @@ class CFX_FontMgr {
 
 #if defined(PDF_ENABLE_FREETYPE)
   FXFT_LibraryRec* GetFTLibrary() const { return ft_library_.get(); }
-
   bool FTLibrarySupportsHinting() const { return ft_library_supports_hinting_; }
 #endif
 
@@ -61,6 +60,7 @@ class CFX_FontMgr {
 #if defined(PDF_ENABLE_FREETYPE)
   // Must come before `builtin_mapper_`.
   ScopedFXFTLibraryRec const ft_library_;
+  const bool ft_library_supports_hinting_;
 #endif
 #if defined(PDF_USE_SKIA)
   const FontBackend font_backend_;
@@ -69,9 +69,6 @@ class CFX_FontMgr {
 #endif
   std::unique_ptr<CFX_FontMapper> builtin_mapper_;
   std::map<CFX_Face*, ObservedPtr<CFX_GlyphCache>> glyph_cache_map_;
-#if defined(PDF_ENABLE_FREETYPE)
-  const bool ft_library_supports_hinting_;
-#endif
 };
 
 #if defined(PDF_USE_SKIA) && defined(PDF_USE_SKIA_CUSTOM_FONT_MANAGER)

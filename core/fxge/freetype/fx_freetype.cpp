@@ -6,11 +6,21 @@
 
 #include "core/fxge/freetype/fx_freetype.h"
 
+#include <ft2build.h>
+
 #include <stdint.h>
 
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxge/cfx_fontmgr.h"
 #include "core/fxge/cfx_gemodule.h"
+
+#include FT_FONT_FORMATS_H
+#include FT_FREETYPE_H
+#include FT_GLYPH_H
+#include FT_LCD_FILTER_H
+#include FT_MULTIPLE_MASTERS_H
+#include FT_OUTLINE_H
+#include FT_TRUETYPE_TABLES_H
 
 #define DEFINE_PS_TABLES
 #include "third_party/freetype/include/pstables.h"
@@ -81,6 +91,14 @@ pdfium::span<const FT_Var_Axis> GetVariationAxis(
 }
 
 }  // namespace
+
+void FXFTFaceRecDeleter::operator()(FT_FaceRec* pRec) {
+  FT_Done_Face(pRec);
+}
+
+void FXFTLibraryRecDeleter::operator()(FXFT_LibraryRec* pRec) {
+  FT_Done_FreeType(pRec);
+}
 
 void FXFTMMVarDeleter::operator()(FT_MM_Var* variation_desc) {
   FT_Done_MM_Var(CFX_GEModule::Get()->GetFontMgr()->GetFTLibrary(),
