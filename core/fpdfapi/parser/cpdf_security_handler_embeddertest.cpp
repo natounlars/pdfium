@@ -17,6 +17,7 @@
 #include "public/fpdfview.h"
 #include "testing/embedder_test.h"
 #include "testing/embedder_test_constants.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {
@@ -90,17 +91,25 @@ class CPDFSecurityHandlerEmbedderTest : public EmbedderTest {
   void VerifyHelloWorldPage(FPDF_PAGE page) {
     ASSERT_TRUE(page);
 
-    ScopedFPDFBitmap page_bitmap = RenderPage(page);
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       pdfium::kHelloWorldPng);
+    std::string display_list = RenderPageToDisplayList(page);
+    EXPECT_THAT(
+        display_list,
+        testing::HasSubstr("DrawDeviceText font=\"Tinos\" size=12.0000"));
+    EXPECT_THAT(
+        display_list,
+        testing::HasSubstr("DrawDeviceText font=\"Arimo\" size=16.0000"));
   }
 
   void VerifyModifiedHelloWorldPage(FPDF_PAGE page) {
     ASSERT_TRUE(page);
 
-    ScopedFPDFBitmap page_bitmap = RenderPage(page);
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       pdfium::kHelloWorldRemovedPng);
+    std::string display_list = RenderPageToDisplayList(page);
+    EXPECT_THAT(
+        display_list,
+        testing::HasSubstr("DrawDeviceText font=\"Tinos\" size=12.0000"));
+    EXPECT_THAT(
+        display_list,
+        testing::Not(testing::HasSubstr("DrawDeviceText font=\"Arimo\"")));
   }
 };
 
@@ -139,7 +148,6 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, OwnerPassword) {
 }
 
 TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
-  constexpr char kBasename[] = "encrypted";
   {
     ASSERT_TRUE(OpenDocumentWithOptions("encrypted.pdf", "5678",
                                         LinearizeOption::kMustLinearize,
@@ -151,8 +159,11 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
     EXPECT_TRUE(FPDFPageObj_SetFillColor(red_rect, 255, 0, 0, 255));
     EXPECT_TRUE(FPDFPath_SetDrawMode(red_rect, FPDF_FILLMODE_ALTERNATE, 0));
     FPDFPage_InsertObject(page.get(), red_rect);
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kBasename);
+    std::string display_list = RenderLoadedPageToDisplayList(page.get());
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "DrawDeviceText font=\"Tinos\" size=1.0000"));
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "FillRect [10,762,30,782] color=0xffff0000"));
     EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
     SetWholeFileAvailable();
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
@@ -175,7 +186,11 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
     ASSERT_TRUE(doc);
     ScopedSavedPage page = LoadScopedSavedPage(0);
     ASSERT_TRUE(page);
-    VerifySavedRenderingWithExpectationSuffix(page.get(), kBasename);
+    std::string display_list = RenderSavedPageToDisplayList(page.get());
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "DrawDeviceText font=\"Tinos\" size=1.0000"));
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "FillRect [10,762,30,782] color=0xffff0000"));
     EXPECT_EQ(test.permissions, FPDF_GetDocPermissions(saved_document()));
   }
 }
