@@ -986,11 +986,9 @@ agg::path_storage BuildAggPath(const CFX_Path& path,
 CFX_AggDeviceDriver::CFX_AggDeviceDriver(
     RetainPtr<CFX_DIBitmap> pBitmap,
     bool bRgbByteOrder,
-    RetainPtr<CFX_DIBitmap> pBackdropBitmap,
-    bool bGroupKnockout)
+    RetainPtr<CFX_DIBitmap> pBackdropBitmap)
     : bitmap_(std::move(pBitmap)),
       rgb_byte_order_(bRgbByteOrder),
-      group_knockout_(bGroupKnockout),
       backdrop_bitmap_(std::move(pBackdropBitmap)) {
   CHECK(bitmap_);
   CHECK_NE(bitmap_->GetFormat(), FXDIB_Format::k1bppMask);
@@ -1411,32 +1409,19 @@ bool CFX_AggDeviceDriver::ContinueDIBits(
   return bitmap_->GetBuffer().empty() || pHandle->Continue(pPause);
 }
 
+void CFX_AggDeviceDriver::SetGroupKnockout(bool group_knockout) {
+  group_knockout_ = group_knockout;
+}
+
 }  // namespace pdfium
 
 bool CFX_RenderDevice::AttachAggImpl(RetainPtr<CFX_DIBitmap> pBitmap,
                                      bool bRgbByteOrder,
-                                     RetainPtr<CFX_DIBitmap> pBackdropBitmap,
-                                     bool bGroupKnockout) {
+                                     RetainPtr<CFX_DIBitmap> pBackdropBitmap) {
   // Unlike the Skia version, all callers pass in a non-null `pBitmap`.
   CHECK(pBitmap);
   SetBitmap(pBitmap);
   SetDeviceDriver(std::make_unique<pdfium::CFX_AggDeviceDriver>(
-      std::move(pBitmap), bRgbByteOrder, std::move(pBackdropBitmap),
-      bGroupKnockout));
-  return true;
-}
-
-bool CFX_RenderDevice::CreateAgg(int width,
-                                 int height,
-                                 FXDIB_Format format,
-                                 RetainPtr<CFX_DIBitmap> pBackdropBitmap) {
-  auto pBitmap = pdfium::MakeRetain<CFX_DIBitmap>();
-  if (!pBitmap->Create(width, height, format)) {
-    return false;
-  }
-
-  SetBitmap(pBitmap);
-  SetDeviceDriver(std::make_unique<pdfium::CFX_AggDeviceDriver>(
-      std::move(pBitmap), false, std::move(pBackdropBitmap), false));
+      std::move(pBitmap), bRgbByteOrder, std::move(pBackdropBitmap)));
   return true;
 }
