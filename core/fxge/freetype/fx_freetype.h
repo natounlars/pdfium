@@ -11,28 +11,24 @@
 #error "PDF_ENABLE_FREETYPE must be defined."
 #endif  // defined(PDF_ENABLE_FREETYPE)
 
-#include <ft2build.h>
-
 #include <memory>
 
 #include "core/fxcrt/span.h"
 
-#include FT_FONT_FORMATS_H
-#include FT_FREETYPE_H
-#include FT_GLYPH_H
-#include FT_LCD_FILTER_H
-#include FT_MULTIPLE_MASTERS_H
-#include FT_OUTLINE_H
-#include FT_TRUETYPE_TABLES_H
-
+using FT_Long = signed long;
+using FT_Pos = signed long;
+using FT_FaceRec = struct FT_FaceRec_;
 using FXFT_LibraryRec = struct FT_LibraryRec_;
+using FT_MM_Var = struct FT_MM_Var_;
+using FT_Var_Axis = struct FT_Var_Axis_;
+using FT_CharMap = struct FT_CharMapRec_*;
 
 struct FXFTFaceRecDeleter {
-  inline void operator()(FT_FaceRec* pRec) { FT_Done_Face(pRec); }
+  void operator()(FT_FaceRec* pRec);
 };
 
 struct FXFTLibraryRecDeleter {
-  inline void operator()(FXFT_LibraryRec* pRec) { FT_Done_FreeType(pRec); }
+  void operator()(FXFT_LibraryRec* pRec);
 };
 
 struct FXFTMMVarDeleter {

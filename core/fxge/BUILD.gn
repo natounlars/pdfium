@@ -124,7 +124,7 @@ source_set("fxge") {
       "freetype/fx_freetype.cpp",
       "freetype/fx_freetype.h",
     ]
-    public_deps += [ "../../:freetype_common" ]
+    deps += [ "../../:freetype_common" ]
   }
 
   if (pdf_enable_freetype && (is_component_build || use_system_freetype)) {
