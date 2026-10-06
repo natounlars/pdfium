@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a7c08b_d00dd8ac",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T06:27:47Z",
+      "side": 1,
+      "message": "Reminder to update",
+      "revId": "fea3d5da739b5094ada7322b9b93dc4235bc8bdf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
