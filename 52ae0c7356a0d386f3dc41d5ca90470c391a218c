@@ -88,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c730157a_69b16b2b",
+        "filename": "pdfium.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T04:55:28Z",
+      "side": 1,
+      "message": "We can keep this for now and let it bake for a while. Remove it later if libyuv doesn\u0027t cause any issues.",
+      "parentUuid": "a5a9e8aa_98c599ea",
+      "revId": "52ae0c7356a0d386f3dc41d5ca90470c391a218c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cce67fbc_d45b4820",
