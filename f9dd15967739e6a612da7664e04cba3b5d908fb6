@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dae5881_081c2cb2",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T22:28:27Z",
+      "side": 1,
+      "message": "Just regular `deps`.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 15
+      },
+      "revId": "f9dd15967739e6a612da7664e04cba3b5d908fb6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c5518a_48c41f32",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T22:28:27Z",
+      "side": 1,
+      "message": "Just to double check, is FontConfig still needed with Fontations?",
+      "revId": "f9dd15967739e6a612da7664e04cba3b5d908fb6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
