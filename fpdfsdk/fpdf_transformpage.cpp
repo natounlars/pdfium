@@ -75,7 +75,10 @@ void OutputPath(fxcrt::ostringstream& buf, CPDF_Path path) {
   }
 
   pdfium::span<const CFX_Path::Point> points = pPath->GetPoints();
-  if (path.IsRect()) {
+  // IsRect() may drop points that do not change the shape, after which
+  // `points[2]` is not the opposite corner. Only write "re" for paths
+  // without such points.
+  if (points.size() <= 5 && path.IsRect()) {
     CFX_PointF diff = points[2].point_ - points[0].point_;
     buf << points[0].point_.x << " " << points[0].point_.y << " " << diff.x
         << " " << diff.y << " re\n";
