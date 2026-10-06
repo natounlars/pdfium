@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "57657aa20c71ab023f3f34f4124652d5519b0709",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882a6967_96547f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-06T16:16:05Z",
+      "side": 1,
+      "message": "Deferring to Omer.",
+      "revId": "57657aa20c71ab023f3f34f4124652d5519b0709",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
