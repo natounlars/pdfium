@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f08396e_ad91e82b",
+        "filename": "core/fxge/freetype/fx_freetype.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-06T23:36:44Z",
+      "side": 1,
+      "message": "Risks severe breakage if not consistent across platforms or release to release of FT.  WDYT?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "25e7dd4a_ace19d3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/freetype/fx_freetype.h",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "using FT_Long \u003d long;\nusing FT_Pos \u003d long;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9015862d76e03bc67950543e23f641081a798975",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
