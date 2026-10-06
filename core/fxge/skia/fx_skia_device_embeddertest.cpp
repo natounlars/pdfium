@@ -162,7 +162,7 @@ void Harness(void (*Test)(CFX_SkiaDeviceDriver*, const State&),
   ASSERT_TRUE(
       FPDFBitmap_FillRect(bitmap.get(), 0, 0, kWidth, kHeight, 0x00000000));
   RetainPtr<CFX_DIBitmap> pBitmap(CFXDIBitmapFromFPDFBitmap(bitmap.get()));
-  auto driver = CFX_SkiaDeviceDriver::Create(pBitmap, false, nullptr, false);
+  auto driver = CFX_SkiaDeviceDriver::Create(pBitmap, false, nullptr);
   ASSERT_TRUE(driver);
   (*Test)(driver.get(), state);
   uint32_t pixel = pBitmap->GetPixelForTesting(0, 0);
