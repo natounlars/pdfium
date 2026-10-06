@@ -51,6 +51,24 @@
       "parentUuid": "9069cc71_8416f9cf",
       "revId": "ca4458d2da22cf12c0e717c4d95efe9d57f2135c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e35a124_03e2c1a1",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-06T10:44:41Z",
+      "side": 1,
+      "message": "*Comparison with self",
+      "parentUuid": "378d36e5_b276ffd3",
+      "revId": "ca4458d2da22cf12c0e717c4d95efe9d57f2135c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
