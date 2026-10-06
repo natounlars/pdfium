@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af57e6db_52f7f599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T19:22:01Z",
+      "side": 1,
+      "message": "Thanks for filing the bug and uploading a fix.",
+      "revId": "a2cac5bee5245447ea010a75be8da0cdfa482c4a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ee20ae_50e2ff33",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T19:22:01Z",
+      "side": 1,
+      "message": "Since lines 431-434 and lines 440-443 are basically the same, how about merging them by using the same code pattern as lines 447-452?",
+      "revId": "a2cac5bee5245447ea010a75be8da0cdfa482c4a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
