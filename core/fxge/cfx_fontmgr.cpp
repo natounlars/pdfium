@@ -75,19 +75,15 @@ CFX_FontMgr::CFX_FontMgr([[maybe_unused]] FontBackend backend)
     :
 #if defined(PDF_ENABLE_FREETYPE)
       ft_library_(InitializeFreeType()),
+      ft_library_supports_hinting_(
+          FreeTypeSetLcdFilterMode(ft_library_.get()) ||
+          FreeTypeVersionSupportsHinting(ft_library_.get())),
 #endif
 #if defined(PDF_USE_SKIA)
       font_backend_(backend),
       skia_fontmgr_(CreateSkiaFontManager(font_backend_)),
 #endif
-      builtin_mapper_(std::make_unique<CFX_FontMapper>())
-#if defined(PDF_ENABLE_FREETYPE)
-      ,
-      ft_library_supports_hinting_(
-          FreeTypeSetLcdFilterMode(ft_library_.get()) ||
-          FreeTypeVersionSupportsHinting(ft_library_.get()))
-#endif
-{
+      builtin_mapper_(std::make_unique<CFX_FontMapper>()) {
 }
 
 CFX_FontMgr::~CFX_FontMgr() = default;

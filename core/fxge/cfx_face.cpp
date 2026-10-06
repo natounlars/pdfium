@@ -45,6 +45,17 @@
 #include "third_party/skia/include/core/SkTypeface.h"  // nogncheck
 #endif
 
+#if defined(PDF_ENABLE_FREETYPE)
+#include <ft2build.h>
+#include FT_FONT_FORMATS_H
+#include FT_FREETYPE_H
+#include FT_GLYPH_H
+#include FT_LCD_FILTER_H
+#include FT_MULTIPLE_MASTERS_H
+#include FT_OUTLINE_H
+#include FT_TRUETYPE_TABLES_H
+#endif  // defined(PDF_ENABLE_FREETYPE)
+
 #if defined(PDF_ENABLE_FONTATIONS)
 #include "core/fxge/skrifa/src/main.rs.h"
 #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
