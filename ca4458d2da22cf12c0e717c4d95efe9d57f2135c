@@ -16,6 +16,23 @@
       "message": "PTAL When free, Thanks!",
       "revId": "ca4458d2da22cf12c0e717c4d95efe9d57f2135c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9069cc71_8416f9cf",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T07:52:06Z",
+      "side": 1,
+      "message": "Trying to use AddPageNode(), which scans upwards, at the top of the tree is a bit weird. For instance, in the array case, this code is iterating over `pKids`, which is really `tree_root_-\u003eGetDirectObjectFor(\"K\")`, and calling AddPageNode() may end up calling AddTopLevelNode(). AddTopLevelNode() then compares the elements here against themselves, since it also looks at `tree_root_-\u003eGetDirectObjectFor(\"K\")`.",
+      "revId": "ca4458d2da22cf12c0e717c4d95efe9d57f2135c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
