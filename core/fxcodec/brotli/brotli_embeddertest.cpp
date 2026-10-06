@@ -2,11 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <string>
+
 #include "public/fpdfview.h"
 #include "testing/embedder_test.h"
-#include "testing/embedder_test_constants.h"
 #include "testing/embedder_test_environment.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+
+using ::testing::HasSubstr;
+using ::testing::Not;
 
 class BrotliEnabledEmbedderTest : public EmbedderTest {
  public:
@@ -50,38 +55,33 @@ class BrotliV5EmbedderTest : public BrotliEnabledEmbedderTest {
 
 TEST_F(BrotliEnabledEmbedderTest, ManyRectanglesBrotli) {
   ASSERT_TRUE(OpenDocument("many_rectangles_brotli.pdf"));
-
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  ASSERT_TRUE(bitmap);
-
-  CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kManyRectanglesPng);
+  std::string dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+  EXPECT_THAT(dl, HasSubstr("DrawPath"));
 }
 
 TEST_F(BrotliEnabledEmbedderTest, SimpleBrotliWithText) {
   ASSERT_TRUE(OpenDocument("hello_world_brotli.pdf"));
-
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  ASSERT_TRUE(bitmap);
-
-  CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kHelloWorldPng);
+  std::string dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(dl, HasSubstr("DrawDeviceText"));
+  EXPECT_THAT(dl, HasSubstr("u=U+0048"));
+  EXPECT_THAT(dl, HasSubstr("u=U+0021"));
 }
 
 TEST_F(BrotliEnabledEmbedderTest, BrotliRectangles) {
   ASSERT_TRUE(OpenDocument("rectangles_brotli.pdf"));
-
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  ASSERT_TRUE(bitmap);
-
-  CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+  std::string dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+  EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
 }
 
 TEST_F(BrotliEnabledEmbedderTest, BrotliDecodeParms) {
@@ -98,36 +98,31 @@ TEST_F(BrotliEnabledEmbedderTest, BrotliDecodeParms) {
 
 TEST_F(BrotliEnabledEmbedderTest, BrotliWithLength1Argument) {
   ASSERT_TRUE(OpenDocument("hello_world_brotli_with_length1.pdf"));
-
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  ASSERT_TRUE(bitmap);
-
-  CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kHelloWorldPng);
+  std::string dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(dl, HasSubstr("DrawDeviceText"));
+  EXPECT_THAT(dl, HasSubstr("u=U+0048"));
+  EXPECT_THAT(dl, HasSubstr("u=U+0021"));
 }
 
 TEST_F(BrotliDisabledEmbedderTest, BrotliDecodeDisabled) {
   ASSERT_TRUE(OpenDocument("hello_world_brotli.pdf"));
-
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  ASSERT_TRUE(bitmap);
-
-  CompareBitmap(bitmap.get(), "blank_200x200");
+  std::string dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,200]"));
+  EXPECT_THAT(dl, Not(HasSubstr("Draw")));
 }
 
 TEST_F(BrotliV5EmbedderTest, WrongBrotliVersion) {
   ASSERT_TRUE(OpenDocument("hello_world_brotli.pdf"));
-
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  ASSERT_TRUE(bitmap);
-
-  CompareBitmap(bitmap.get(), "blank_200x200");
+  std::string dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,200]"));
+  EXPECT_THAT(dl, Not(HasSubstr("Draw")));
 }
