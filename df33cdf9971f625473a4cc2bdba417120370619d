@@ -22,6 +22,30 @@
       },
       "revId": "df33cdf9971f625473a4cc2bdba417120370619d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa997d3a_60160b55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-06T17:41:35Z",
+      "side": 1,
+      "message": "Yes, the tree does get walked through twice which is why the old version (PS 18) had it run in cpdf_structtree.cpp only when ParentTree didn\u0027t exist:\n\n```\n    for (const auto\u0026 kid : kids_) {\n      std::set\u003cconst CPDF_Dictionary*\u003e visited \u003d {};\n      kid-\u003eBuildElementTree(1, visited);\n    }\n```\n\nBut when it was made private, it meant that it could only be used within CPDF_StructElement. /ParentTree is an element of the Structure Tree Root, hence ParentTree was not checked in CPDF_StructElement.\n\nTo address this, one possible solution is to have the tree walked in just CPDF_StructElement regardless of whether /ParentTree exists or not (I have implimented this in PS 26).\n\nTo me the name \"structtree\" and \"structelement\"  suggests that the former deals with the element root and maybe its direct children so that its kids can be set and the latter deals with all elements aside from the root and how they connect (correct me if I\u0027m wrong here).\n\nGiven that logic, I feel it makes more sense to get the direct descendants in structtree and build the rest of it out in structelement.\n\nConsequently this allowed a lot of code in cpdf_structtree.cpp that effectively does the same thing as BuildElementTree() to be removed.\n\nLet me know if you would have suggestions for something different though.",
+      "parentUuid": "7ae682db_07674c5a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "df33cdf9971f625473a4cc2bdba417120370619d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
