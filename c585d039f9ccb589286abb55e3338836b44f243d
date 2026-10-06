@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9caa05fd_f6bbed72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-06T22:00:52Z",
+      "side": 1,
+      "message": "Performance (2048x200 BGR24 to BGRA, Coral RVV 2048px):\nCPU                              Before     libyuv    Speedup\nAMD Zen 5 (AVX-512)             206.3us     25.4us      8.12x\nAMD Zen 4 (AVX-512)             273.9us     33.3us      8.22x\nAMD Zen 3 (AVX2)                315.3us     35.0us      9.01x\nAMD Zen 2 (AVX2)                538.9us     42.4us     12.72x\nIntel Granite Rapids (AVX-512)  238.0us     85.0us      2.80x\nIntel Emerald Rapids (AVX-512)  260.3us     78.4us      3.32x\nIntel Sapphire Rapids (AVX-512) 270.9us     88.5us      3.06x\nIntel Ice Lake (AVX-512)        293.5us    100.7us      2.91x\nIntel Skylake-X (AVX-512)       571.4us    111.5us      5.12x\nIntel Haswell (AVX2)            560.7us    125.4us      4.47x\nARM Neoverse-V2 (SVE2)           72.7us     42.3us      1.72x\nARM Cortex-A53 (NEON)          4147.8us   1004.9us      4.13x\nGoogle Coral NPU (RVV)        47.1k cyc   1.7k cyc     27.35x\nWasm C (d8, Zen 5)              206.5us    155.9us      1.32x\nWasm SIMD128 (d8, Zen 5)        206.5us     47.3us      4.37x\nWasm Relaxed SIMD (d8, Zen 5)   206.5us     32.9us      6.29x\nWasm SIMD128 (d8, Zen 2)        539.4us     91.5us      5.89x\nWasm Relaxed SIMD (d8, Zen 2)   539.4us     68.4us      7.88x\nWasm SIMD128 (d8, Granite Rpds) 239.4us     92.2us      2.60x\nWasm Relaxed SIMD (d8, GNR)     239.4us     91.1us      2.63x\nWasm SIMD128 (d8, Skylake-X)    576.4us    125.3us      4.60x\nWasm SIMD128 (d8, Neoverse-V2)  324.4us     51.8us      6.26x\nWasm SIMD128 (d8, Cortex-A53)  4957.4us   3285.9us      1.51x\nWasm Relaxed (d8, Cortex-A53)  4957.4us   2684.3us      1.85x",
+      "revId": "c585d039f9ccb589286abb55e3338836b44f243d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
