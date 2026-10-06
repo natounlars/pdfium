@@ -7,6 +7,48 @@ import("//build_overrides/build.gni")
 import("../pdfium.gni")
 import("test.gni")
 
+source_set("display_list_driver") {
+  testonly = true
+  sources = [
+    "display_list_device_driver.cpp",
+    "display_list_device_driver.h",
+  ]
+  configs += [
+    "../:pdfium_strict_config",
+    "../:pdfium_noshorten_config",
+    ":pdfium_test_config",
+  ]
+  deps = [
+    "../core/fxcrt",
+    "../core/fxge",
+  ]
+  visibility = [ "../*" ]
+}
+
+source_set("display_list_renderer") {
+  testonly = true
+  sources = [
+    "display_list_renderer.cpp",
+    "display_list_renderer.h",
+  ]
+  configs += [
+    "../:pdfium_strict_config",
+    "../:pdfium_noshorten_config",
+    ":pdfium_test_config",
+  ]
+  deps = [
+    ":display_list_driver",
+    "../:pdfium_public_headers",
+    "../core/fpdfapi/page",
+    "../core/fpdfapi/parser",
+    "../core/fpdfapi/render",
+    "../core/fxcrt",
+    "../core/fxge",
+    "../fpdfsdk",
+  ]
+  visibility = [ "../*" ]
+}
+
 source_set("test_support") {
   testonly = true
   sources = [
@@ -39,6 +81,7 @@ source_set("test_support") {
   ]
   data = [ "resources/" ]
   public_deps = [
+    ":display_list_driver",
     ":path_service",
     "//third_party/test_fonts",
   ]
@@ -219,6 +262,7 @@ source_set("embedder_test_support") {
     "utils/compare_coordinates.h",
   ]
   deps = [
+    ":display_list_renderer",
     ":pixel_diff_utils",
     "../:pdfium_public_headers",
     "../core/fdrm",

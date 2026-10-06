@@ -23,6 +23,7 @@ executable("pdfium_test") {
   # test program does not set a good example, and depends on PDFium internals,
   # as well as test support code, for convenience.
   deps = [
+    "../:display_list_renderer",
     "../:test_support",
     "../../:pdfium_public_headers",
     "../../fpdfsdk",
