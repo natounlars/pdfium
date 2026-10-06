@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5a9e8aa_98c599ea",
+        "filename": "pdfium.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-06T04:27:48Z",
+      "side": 1,
+      "message": "permanent, but with fallback just incase theres an issue and to understand what the C version is.  The fallback can be removed if you prefer",
+      "parentUuid": "a6325aae_e82e9d8e",
+      "revId": "52ae0c7356a0d386f3dc41d5ca90470c391a218c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cce67fbc_d45b4820",
         "filename": "third_party/BUILD.gn",
         "patchSetId": 2
