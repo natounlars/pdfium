@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae682db_07674c5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-06T07:52:16Z",
+      "side": 1,
+      "message": "The CL description discusses the case without /ParentTree, but the code doesn\u0027t check for it at all. Does that mean when there is a /ParentTree, the tree gets walked top-down here, and also bottom up in AddPageNode()?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "df33cdf9971f625473a4cc2bdba417120370619d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
