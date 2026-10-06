@@ -26,6 +26,7 @@ executable("pdfium_test") {
     "../:test_support",
     "../../:pdfium_public_headers",
     "../../fpdfsdk",
+    "../../fpdfsdk:test_support",
     "../png_codec",
     "//build/win:default_exe_manifest",
   ]

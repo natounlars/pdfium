@@ -224,6 +224,7 @@ source_set("embedder_test_support") {
     "../core/fdrm",
     "../core/fxge",
     "../fpdfsdk",
+    "../fpdfsdk:test_support",
     "png_codec",
     "//testing/gmock",
     "//testing/gtest",
