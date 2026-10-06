@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045dba0e_3f11c3a6",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-06T03:00:36Z",
+      "side": 1,
+      "message": "Lifetime-wise, this should last as long as the BuildElementTree call for the tree needs it.",
+      "revId": "03a8196fa710e92d2650a3b6a3ae13caf190e938",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64be85b7_baf70776",
+        "filename": "core/fpdfdoc/cpdf_structelement.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-06T03:00:36Z",
+      "side": 1,
+      "message": "Decided to pass a ptr instead of a ref here for a default \"null\" value.",
+      "revId": "03a8196fa710e92d2650a3b6a3ae13caf190e938",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
