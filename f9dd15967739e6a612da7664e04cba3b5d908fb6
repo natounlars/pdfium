@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e874a4d9_4adae1a1",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-06T22:57:47Z",
+      "side": 1,
+      "message": "build step: cxx \"./obj/core/fpdfapi/page/page/cpdf_tilingpattern.o\"\ncore/fxge/freetype/fx_freetype.h:14:10: fatal error: \u0027ft2build.h\u0027 file not found\n   14 | #include \u003cft2build.h\u003e\n\nSo still needs to be public deps.",
+      "parentUuid": "0dae5881_081c2cb2",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 15
+      },
+      "revId": "f9dd15967739e6a612da7664e04cba3b5d908fb6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8c5518a_48c41f32",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-10-06T22:28:27Z",
       "side": 1,
       "message": "Just to double check, is FontConfig still needed with Fontations?",
+      "revId": "f9dd15967739e6a612da7664e04cba3b5d908fb6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a72f1a_7d339309",
+        "filename": "skia/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-06T22:57:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be required.",
+      "parentUuid": "a8c5518a_48c41f32",
       "revId": "f9dd15967739e6a612da7664e04cba3b5d908fb6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
