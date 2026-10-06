@@ -18,6 +18,64 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c840bb8f_6b49441b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-06T19:31:41Z",
+      "side": 1,
+      "message": "Looks good otherwise, just our weird style.",
+      "revId": "a2cac5bee5245447ea010a75be8da0cdfa482c4a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c707a2a4_7788ac04",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-06T19:31:41Z",
+      "side": 1,
+      "message": "nit: this is fine, but PDFium traditionally has avoided assignment in if-statements for reasons lost to the history of time, but it also allows for an explicit call to corner.has_value() ...",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1809415e_44e3249b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+              "range": {
+                "startLine": 744,
+                "startChar": 0,
+                "endLine": 745,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cCFX_PointF\u003e corner \u003d pPath-\u003eGetRectOppositeCorner();\n  if (corner.has_value()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a2cac5bee5245447ea010a75be8da0cdfa482c4a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44ee20ae_50e2ff33",
