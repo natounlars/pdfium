@@ -16,6 +16,24 @@
       "message": "Reminder to update",
       "revId": "fea3d5da739b5094ada7322b9b93dc4235bc8bdf",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c83b410_c6ab062e",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-07T16:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a7c08b_d00dd8ac",
+      "revId": "fea3d5da739b5094ada7322b9b93dc4235bc8bdf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
