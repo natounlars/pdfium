@@ -277,9 +277,6 @@ config("pdfium_in_chromium_config") {
 config("pdfium_test_config") {
   defines = []
   include_dirs = [ ".." ]
-  if (pdf_use_skia) {
-    defines += [ "PDF_ENABLE_SKIA" ]
-  }
   if (is_asan) {
     defines += [ "PDF_ENABLE_ASAN" ]
   }
