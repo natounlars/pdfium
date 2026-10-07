@@ -112,15 +112,16 @@ source_set("fwl") {
     "../../:pdfium_noshorten_config",
     "../:xfa_warnings",
   ]
-  deps = [
-    "../../core/fxcrt",
-    "../../core/fxge",
-    "../../fxbarcode",
-    "../../fxjs:gc",
-    "../fde",
-    "../fgas/font",
-    "../fgas/graphics",
+  public_deps = [
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
+    "//third_party/pdfium/fxbarcode",
+    "//third_party/pdfium/fxjs:gc",
+    "//third_party/pdfium/xfa/fde",
+    "//third_party/pdfium/xfa/fgas/graphics",
+    "//v8:cppgc_headers",
   ]
+  deps = [ "../fgas/font" ]
   visibility = [ "../../*" ]
 }
 

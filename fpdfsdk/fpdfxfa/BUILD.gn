@@ -22,22 +22,27 @@ source_set("fpdfxfa") {
     "../../:pdfium_strict_config",
     "../../:pdfium_noshorten_config",
   ]
+  public_deps = [
+    "//third_party/pdfium:pdfium_public_headers_impl",
+    "//third_party/pdfium/core/fpdfapi/page",
+    "//third_party/pdfium/core/fpdfapi/parser",
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/fxjs",
+    "//third_party/pdfium/fxjs:gc",
+    "//third_party/pdfium/xfa/fxfa",
+    "//v8:cppgc_headers",
+  ]
   deps = [
     "../../:pdfium_public_headers",
     "../../constants",
-    "../../core/fpdfapi/page",
-    "../../core/fpdfapi/parser",
     "../../core/fpdfapi/render",
     "../../core/fxcodec",
-    "../../core/fxcrt",
     "../../fxbarcode",
-    "../../fxjs",
-    "../../fxjs:gc",
     "../../xfa/fgas/font",
     "../../xfa/fgas/graphics",
     "../../xfa/fwl",
-    "../../xfa/fxfa",
     "../../xfa/fxfa/parser",
+    "//v8:v8_headers",
   ]
   visibility = [ "../../*" ]
 }
@@ -53,6 +58,8 @@ pdfium_embeddertest_source_set("embeddertests") {
     ":fpdfxfa",
     "../:fpdfsdk",
     "../../fxjs",
+    "//third_party/pdfium/testing:path_service",
+    "//third_party/pdfium/testing:test_environments",
   ]
   pdfium_root_dir = "../../"
 }

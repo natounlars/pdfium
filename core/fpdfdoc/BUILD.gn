@@ -82,14 +82,17 @@ source_set("fpdfdoc") {
     "../../:pdfium_strict_config",
     "../../:pdfium_noshorten_config",
   ]
+  public_deps = [
+    "//third_party/pdfium/constants",
+    "//third_party/pdfium/core/fpdfapi/parser",
+    "//third_party/pdfium/core/fpdfapi/render",
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
+  ]
   deps = [
-    "../../constants",
     "../fpdfapi/font",
     "../fpdfapi/page",
-    "../fpdfapi/parser",
-    "../fpdfapi/render",
-    "../fxcrt",
-    "../fxge",
+    "//third_party/abseil-cpp:absl",
   ]
   visibility = [ "../../*" ]
 }
@@ -114,7 +117,6 @@ pdfium_unittest_source_set("unittests") {
     "cpvt_variabletext_unittest.cpp",
   ]
   deps = [
-    ":fpdfdoc",
     "../../constants",
     "../fpdfapi/font",
     "../fpdfapi/page",
@@ -122,7 +124,9 @@ pdfium_unittest_source_set("unittests") {
     "../fpdfapi/parser",
     "../fpdfapi/parser:unit_test_support",
     "../fpdfapi/render",
+    "//third_party/pdfium/testing:test_support",
   ]
+  public_deps = [ ":fpdfdoc" ]
   pdfium_root_dir = "../../"
 
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

@@ -42,13 +42,13 @@ source_set("font") {
     "../../../:pdfium_strict_config",
     "../../../:pdfium_noshorten_config",
   ]
-  deps = [
-    "../../../constants",
-    "../../fxcrt",
-    "../../fxge",
-    "../cmaps",
-    "../parser",
+  public_deps = [
+    "//third_party/pdfium/core/fpdfapi/cmaps",
+    "//third_party/pdfium/core/fpdfapi/parser",
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
   ]
+  deps = [ "../../../constants" ]
   visibility = [ "../../../*" ]
   if (is_mac) {
     frameworks = [ "CoreFoundation.framework" ]

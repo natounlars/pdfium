@@ -128,7 +128,10 @@ source_set("fxcodec") {
     "../../:pdfium_strict_config",
     "../../:pdfium_noshorten_config",
   ]
-  public_deps = [ "../fxcrt" ]
+  public_deps = [
+    "../fxcrt",
+    "//third_party/pdfium/third_party:fx_lcms2",
+  ]
   deps = [
     "../../third_party:lcms2",
     "../../third_party:libopenjpeg2",
@@ -141,7 +144,10 @@ source_set("fxcodec") {
       "brotli/brotli_decoder.cpp",
       "brotli/brotli_decoder.h",
     ]
-    deps += [ "//third_party/brotli:dec" ]
+    deps += [
+      "//third_party/brotli:dec",
+      "//third_party/brotli:headers",
+    ]
   }
   if (pdf_enable_xfa) {
     sources += [
@@ -162,6 +168,7 @@ source_set("fxcodec") {
       "tiff/libtiff_tiff_context.h",
     ]
     deps += [ "../../third_party:tiff" ]
+    public_deps += [ "../fxge" ]
     if (pdf_enable_rust_bmp) {
       sources += [
         "bmp/rust_bmp_context.cpp",
@@ -217,6 +224,7 @@ source_set("fxcodec") {
         "codec_memory_sk_stream.cpp",
         "codec_memory_sk_stream.h",
       ]
+      public_deps += [ "//skia:skia_core_public_headers" ]
     }
   }
 
@@ -244,6 +252,7 @@ source_set("fxcodec") {
       "jpeg/jpeg_common.h",
     ]
     deps += [ "//third_party:jpeg" ]
+    public_deps += [ "//third_party/libjpeg_turbo:libjpeg_headers" ]
   }
   visibility = [ "../../*" ]
 }
@@ -263,6 +272,8 @@ pdfium_unittest_source_set("unittests") {
     "../../third_party:libopenjpeg2",
     "../fpdfapi/parser",
     "../fxge",
+    "//third_party/pdfium/testing:path_service",
+    "//third_party/pdfium/testing:test_support",
   ]
   pdfium_root_dir = "../../"
 

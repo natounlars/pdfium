@@ -29,12 +29,13 @@ source_set("layout") {
     "../../../:pdfium_noshorten_config",
     "../../:xfa_warnings",
   ]
-  deps = [
-    "../../../core/fxcrt",
-    "../../../fxjs",
-    "../../../fxjs:gc",
-    "../parser",
+  public_deps = [
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/fxjs:gc",
+    "//third_party/pdfium/xfa/fxfa/parser",
+    "//v8:cppgc_headers",
   ]
+  deps = [ "../../../fxjs" ]
   visibility = [ "../../../*" ]
 }
 

@@ -77,12 +77,12 @@ source_set("parser") {
     "object_tree_traversal_util.h",
   ]
   configs += [ "../../../:pdfium_strict_config" ]
-  deps = [
-    "../../../constants",
-    "../../fdrm",
-    "../../fxcodec",
+  deps = [ "../../../constants" ]
+  public_deps = [
+    "../../fxcrt",
+    "//third_party/pdfium/core/fdrm",
+    "//third_party/pdfium/core/fxcodec",
   ]
-  public_deps = [ "../../fxcrt" ]
   allow_circular_includes_from = []
   visibility = [ "../../../*" ]
 
@@ -105,8 +105,11 @@ source_set("unit_test_support") {
     "cpdf_test_document.h",
   ]
   configs += [ "../../../:pdfium_strict_config" ]
-  deps = [
+  public_deps = [
     ":parser",
+    "//third_party/pdfium/core/fxcrt",
+  ]
+  deps = [
     "../page",
     "../render",
   ]
@@ -142,6 +145,8 @@ pdfium_unittest_source_set("unittests") {
     "../page",
     "../page:unit_test_support",
     "../render",
+    "//third_party/pdfium/testing:path_service",
+    "//third_party/pdfium/testing:test_support",
   ]
   pdfium_root_dir = "../../../"
 
@@ -160,6 +165,7 @@ pdfium_embeddertest_source_set("embeddertests") {
   deps = [
     ":parser",
     "../../fxge",
+    "//third_party/pdfium/testing:test_support",
   ]
   pdfium_root_dir = "../../../"
 }

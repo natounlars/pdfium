@@ -38,14 +38,16 @@ source_set("render") {
     "../../../:pdfium_strict_config",
     "../../../:pdfium_noshorten_config",
   ]
+  public_deps = [
+    "//third_party/pdfium/core/fpdfapi/page",
+    "//third_party/pdfium/core/fpdfapi/parser",
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
+  ]
   deps = [
     "../../../constants",
     "../../fxcodec",
-    "../../fxcrt",
-    "../../fxge",
     "../font",
-    "../page",
-    "../parser",
   ]
   visibility = [ "../../../*" ]
   if (is_win) {

@@ -682,16 +682,19 @@ source_set("parser") {
     "../../../:pdfium_noshorten_config",
     "../../:xfa_warnings",
   ]
+  public_deps = [
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
+    "//third_party/pdfium/fxjs",
+    "//third_party/pdfium/fxjs:gc",
+    "//third_party/pdfium/xfa/fgas/crt",
+    "//third_party/pdfium/xfa/fgas/graphics",
+    "//v8:cppgc_headers",
+  ]
   deps = [
     "../../../core/fxcodec",
-    "../../../core/fxcrt",
-    "../../../core/fxge",
-    "../../../fxjs",
-    "../../../fxjs:gc",
     "../../fde",
-    "../../fgas/crt",
     "../../fgas/font",
-    "../../fgas/graphics",
   ]
   visibility = [ "../../../*" ]
 }
@@ -713,6 +716,8 @@ pdfium_unittest_source_set("unittests") {
     ":parser",
     "../../../fxjs",
     "../../../fxjs:gc",
+    "//third_party/pdfium/testing:test_support",
+    "//v8:cppgc_headers",
   ]
   pdfium_root_dir = "../../../"
 }

@@ -22,12 +22,12 @@ source_set("fde") {
     "../../:pdfium_noshorten_config",
     "../:xfa_warnings",
   ]
-  deps = [
-    "../../core/fxcrt",
-    "../../core/fxge",
-    "../fgas/font",
-    "../fgas/layout",
+  public_deps = [
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
+    "//third_party/pdfium/xfa/fgas/layout",
   ]
+  deps = [ "../fgas/font" ]
   visibility = [ "../../*" ]
 }
 
@@ -41,6 +41,8 @@ pdfium_unittest_source_set("unittests") {
     "../../core/fdrm",
     "../../core/fxge",
     "../fgas/font",
+    "//third_party/pdfium/testing:test_environments",
+    "//third_party/pdfium/testing:test_support",
   ]
   pdfium_root_dir = "../../"
 }

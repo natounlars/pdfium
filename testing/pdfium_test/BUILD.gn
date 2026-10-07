@@ -18,6 +18,7 @@ executable("pdfium_test") {
     "write.cc",
     "write.h",
   ]
+  public_deps = [ "//third_party/pdfium:pdfium_public_headers_impl" ]
 
   # Note: One should write programs that depend on ../../:pdfium. Whereas this
   # test program does not set a good example, and depends on PDFium internals,
@@ -28,6 +29,10 @@ executable("pdfium_test") {
     "../../fpdfsdk",
     "../png_codec",
     "//build/win:default_exe_manifest",
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/testing:path_service",
+    "//v8:v8_config_headers",
+    "//v8:v8_libplatform_headers",
   ]
   configs += [
     "../:pdfium_in_chromium_config",

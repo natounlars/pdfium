@@ -113,13 +113,12 @@ source_set("page") {
   public_deps = [
     "../../fxge",
     "../parser",
+    "//third_party/pdfium/constants",
+    "//third_party/pdfium/core/fpdfapi/font",
+    "//third_party/pdfium/core/fxcodec",
+    "//third_party/pdfium/core/fxcrt",
   ]
-  deps = [
-    "../../../constants",
-    "../../fxcodec",
-    "../../fxcrt",
-    "../font",
-  ]
+  deps = [ "//third_party/abseil-cpp:absl" ]
   allow_circular_includes_from = []
   if (pdf_use_skia) {
     allow_circular_includes_from += [ "../../fxge" ]
@@ -134,10 +133,8 @@ source_set("unit_test_support") {
     "test_with_page_module.h",
   ]
   configs += [ "../../../:pdfium_strict_config" ]
-  deps = [
-    "../page",
-    "//testing/gtest",
-  ]
+  public_deps = [ "//testing/gtest" ]
+  deps = [ "../page" ]
 }
 
 pdfium_unittest_source_set("unittests") {
@@ -160,6 +157,7 @@ pdfium_unittest_source_set("unittests") {
     "../parser",
     "../parser:unit_test_support",
     "../render",
+    "//third_party/pdfium/testing:path_service",
   ]
   pdfium_root_dir = "../../../"
 }

@@ -21,10 +21,8 @@ source_set("crt") {
     "../../../:pdfium_noshorten_config",
     "../../:xfa_warnings",
   ]
-  deps = [
-    "../../../core/fpdfapi/page",
-    "../../../core/fxcrt",
-  ]
+  public_deps = [ "//third_party/pdfium/core/fxcrt" ]
+  deps = [ "../../../core/fpdfapi/page" ]
   visibility = [ "../../../*" ]
 }
 
@@ -38,6 +36,8 @@ pdfium_unittest_source_set("unittests") {
     "../../../core/fpdfapi/page",
     "../../../fxjs:gc",
     "../../fxfa/parser",
+    "//third_party/pdfium/testing:test_support",
+    "//v8:cppgc_headers",
   ]
   pdfium_root_dir = "../../../"
 }
