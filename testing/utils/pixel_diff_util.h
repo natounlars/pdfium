@@ -68,6 +68,22 @@ double CalculateMaxWindowMSE(pdfium::span<const uint32_t> baseline,
                              int h,
                              int window_size);
 
+struct SSIMMetrics {
+  double mean_ssim;
+  double min_window_ssim;
+};
+
+// Computes the Structural Similarity (SSIM) index across the RGB channels.
+// Uses an 8x8 sliding window with a step size of 4 pixels. Returns both the
+// global mean SSIM, and the minimum local window SSIM (worst-case match).
+// Values are between 0.0 and 1.0, where 1.0 indicates perfect similarity.
+SSIMMetrics CalculateSSIM(pdfium::span<const uint32_t> baseline,
+                          size_t baseline_stride_pixels,
+                          pdfium::span<const uint32_t> actual,
+                          size_t actual_stride_pixels,
+                          int w,
+                          int h);
+
 // Returns the number of differing pixels between `baseline` and `actual` within
 // the overlap region of dimensions (`w`, `h`), taking into account maximum
 // per-channel delta, global mean squared error, and optional windowed mean
