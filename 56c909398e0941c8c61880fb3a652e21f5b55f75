@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94456456_bcb933be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T15:25:39Z",
+      "side": 1,
+      "message": "Just a quick question before I approve ...",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceadd5d1_6b7b1590",
+        "filename": "core/fdrm/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T15:25:39Z",
+      "side": 1,
+      "message": "so I thought public_deps were undesirable, has that changed? I\u0027m guessing this is required because one of the headers in sources\u003d[...] above includes a header from fxcrt ... and if so, is this the way going forward?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11aaa4dd_58b6a190",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fdrm/BUILD.gn",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "  deps \u003d [ \"../fxcrt\" ]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
