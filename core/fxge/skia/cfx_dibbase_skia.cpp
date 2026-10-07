@@ -31,6 +31,10 @@
 #include "third_party/skia/include/core/SkPixmap.h"
 #include "third_party/skia/include/core/SkRefCnt.h"
 
+#if defined(PDF_USE_LIBYUV)
+#include "third_party/libyuv/include/libyuv/convert_argb.h"
+#endif
+
 namespace {
 
 // Releases `CFX_DIBitmap` "leaked" by `CreateSkiaImageFromDib()`.
@@ -143,7 +147,7 @@ sk_sp<SkImage> CreateSkiaImageFromTransformedDib(
     const CFX_DIBBase& source,
     SkColorType color_type,
     SkAlphaType alpha_type,
-    PixelTransform&& pixel_transform) {
+    [[maybe_unused]] PixelTransform&& pixel_transform) {
   using Traits = PixelTransformTraits<source_bits_per_pixel, PixelTransform>;
   using Result = typename Traits::Result;
 
@@ -171,6 +175,15 @@ sk_sp<SkImage> CreateSkiaImageFromTransformedDib(
     pdfium::span<const uint8_t> scanline = source.GetScanline(line++);
     ValidateScanlineSize(scanline, min_row_bytes);
 
+#if defined(PDF_USE_LIBYUV)
+    if constexpr (source_bits_per_pixel == 24) {
+      libyuv::RGB24ToARGB(scanline.data(), 0,
+                          reinterpret_cast<uint8_t*>(output_cursor), 0, width,
+                          1);
+      UNSAFE_TODO(output_cursor += width);
+      continue;
+    }
+#endif
     for (int column = 0; column < width; ++column) {
       UNSAFE_TODO(*output_cursor++) = Traits::Invoke(
           std::forward<PixelTransform>(pixel_transform), scanline, column);
