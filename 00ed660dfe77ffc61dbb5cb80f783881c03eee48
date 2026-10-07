@@ -16,6 +16,23 @@
       "message": "Wrap at 72 columns when possible.",
       "revId": "00ed660dfe77ffc61dbb5cb80f783881c03eee48",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d07f6b6_a93d27bd",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:51:38Z",
+      "side": 1,
+      "message": "Oh, this target doesn\u0027t exist in standalone PDFium. In a Chromium checkout, you can see those files as //third_party/pdfium/skia/*. It\u0027s probably best to somehow align Chromium\u0027s //skia/BUILD.gn with standalone PDFium\u0027s //skia/BUILD.gn.",
+      "revId": "00ed660dfe77ffc61dbb5cb80f783881c03eee48",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
