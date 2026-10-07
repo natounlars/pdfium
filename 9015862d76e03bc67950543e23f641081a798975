@@ -57,6 +57,30 @@
       ],
       "revId": "9015862d76e03bc67950543e23f641081a798975",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173b96c5_d3b4494c",
+        "filename": "core/fxge/freetype/fx_freetype.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T03:01:54Z",
+      "side": 1,
+      "message": "Let\u0027s just leave the FT headers alone here. Thanks for trying.",
+      "parentUuid": "8f08396e_ad91e82b",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "9015862d76e03bc67950543e23f641081a798975",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
