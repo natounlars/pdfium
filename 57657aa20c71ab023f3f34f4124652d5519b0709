@@ -33,6 +33,23 @@
       "message": "Deferring to Omer.",
       "revId": "57657aa20c71ab023f3f34f4124652d5519b0709",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaeb5e23_ab078ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8631
+      },
+      "writtenOn": "2026-10-07T07:34:15Z",
+      "side": 1,
+      "message": "lgtm (but I can\u0027t +1 in this repo)",
+      "revId": "57657aa20c71ab023f3f34f4124652d5519b0709",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
