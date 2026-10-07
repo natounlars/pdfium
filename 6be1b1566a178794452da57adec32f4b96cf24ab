@@ -51,6 +51,24 @@
       "message": "My hunch is you want \\\\.",
       "revId": "6be1b1566a178794452da57adec32f4b96cf24ab",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a095b2_bfb19f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T23:28:12Z",
+      "side": 1,
+      "message": "yeah, but foo.cc will match fooxcc",
+      "parentUuid": "7a7ca789_68ad2560",
+      "revId": "6be1b1566a178794452da57adec32f4b96cf24ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
