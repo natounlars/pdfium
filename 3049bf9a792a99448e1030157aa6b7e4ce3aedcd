@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ebd538_c8c3bb19",
+        "filename": "core/fxge/DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "Just allow the entire directory?",
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bd0a31_9d13dd7b",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "nit: Newline above to separate the whole-buffer processing from row-by-row. More below.",
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709b14bf_698579a1",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "Just declare separate `dest_span` and `src_span` for use with libyuv? Skip the reinterpret_span() and switch to GetScanline(), respectively. Then no need for another reinterpret_cast() here.",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fcfcf6_0b561bc5",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "Avoid UNSAFE_TODO() in new code? Can line 1182 be a GetScanline() call?",
+      "range": {
+        "startLine": 1181,
+        "startChar": 10,
+        "endLine": 1181,
+        "endChar": 21
+      },
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ae21e8_5e1d8e89",
+        "filename": "core/fxge/dib/cfx_dibbase_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "The code below is self-documenting.",
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ce3f88_347016e3",
+        "filename": "core/fxge/dib/cfx_dibbase_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "ASSERT_EQ() for the dimensions and avoid potential OOB access on failures.",
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf1045c_bbcf4326",
+        "filename": "core/fxge/dib/cfx_dibbase_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "Consistently check the dimensions.",
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8dd78bc_c1e555f7",
+        "filename": "core/fxge/skia/cfx_dibbase_skia.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T05:19:38Z",
+      "side": 1,
+      "message": "This only works because it\u0027s assuming `pixel_transform` is a hard-coded transform, right?",
+      "revId": "3049bf9a792a99448e1030157aa6b7e4ce3aedcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
