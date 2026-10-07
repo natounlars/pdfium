@@ -16,6 +16,24 @@
       "message": "Yeah, were these regexps and should have been \\\\. though?",
       "revId": "6be1b1566a178794452da57adec32f4b96cf24ab",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7ca789_68ad2560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:22:39Z",
+      "side": 1,
+      "message": "Looks like either way works:\n\n\"foo.cc\"\n\nor\n\nr\"foo\\.cc\"\n\nSo I\u0027ve elected to go with a regular string when there\u0027s no regex.",
+      "parentUuid": "92195521_b8f92148",
+      "revId": "6be1b1566a178794452da57adec32f4b96cf24ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
