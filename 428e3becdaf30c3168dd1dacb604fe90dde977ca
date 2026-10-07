@@ -16,6 +16,24 @@
       "message": "These default to 0/null?",
       "revId": "428e3becdaf30c3168dd1dacb604fe90dde977ca",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad987fac_6871a202",
+        "filename": "testing/embedder_test_environment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T22:26:34Z",
+      "side": 0,
+      "message": "Yes, we used to have a problem when this was just a comma-separated list of values to keep positional init, but now it follows aggregate init rules. We could have tidied this some time ago when we went to designated initializers.",
+      "parentUuid": "ba015e79_7d75ffa8",
+      "revId": "428e3becdaf30c3168dd1dacb604fe90dde977ca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

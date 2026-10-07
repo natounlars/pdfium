@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a37124_6a57dff4",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T22:26:34Z",
+      "side": 1,
+      "message": "Nah, should be OK. PDF_USE_SKIA is true, so we assign a non-default value for \"skia\" at line 594.  Then we come down here, and we see that it was changed from default, so we must have hit a valid option above and skip this block.",
+      "parentUuid": "c8b34309_43dde087",
+      "revId": "1b49b8b5646f68af537994b0034490630a7d4d45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abc151eb_4a9beeae",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-07T22:18:46Z",
       "side": 1,
       "message": "Also worried this is overly restrictive.",
+      "revId": "1b49b8b5646f68af537994b0034490630a7d4d45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3112ef_24c2aec3",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T22:26:34Z",
+      "side": 1,
+      "message": "these use_font_library_type values start out at kDefault regardless of the build flags.  So you get to say --freetype once even if a free type renderer by default (processed later on).",
+      "parentUuid": "abc151eb_4a9beeae",
       "revId": "1b49b8b5646f68af537994b0034490630a7d4d45",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
