@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc0a94a_2694d1ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-07T18:16:13Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "420c88e62636538fbd180fe70803ba7131c14c84",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ff604e_57380b63",
+        "filename": "testing/resources/brotli_decodeparms.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-07T18:16:13Z",
+      "side": 1,
+      "message": "Nit: Before this (and in all of the PDFs with DecodeParms I saw), the Object with just the stream comes before the object with the Xobject+Encoded Stream. Maybe wecould make object 4 object 5 and object 5 object 4?",
+      "revId": "420c88e62636538fbd180fe70803ba7131c14c84",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572c0a26_76ce2ab4",
+        "filename": "testing/resources/embedder_tests/brotli_decode_parms.png",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-07T18:16:13Z",
+      "side": 1,
+      "message": "Running Optipng on this gets it down to ~239B",
+      "revId": "420c88e62636538fbd180fe70803ba7131c14c84",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
