@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "65449074_ec76c20d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "Maybe just say this is a LSC here, and those interested can see the doc in the bug report.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350521b3_06877f03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "BTW, this bug isn\u0027t public for some reason, even though the doc is.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "94456456_bcb933be",
@@ -55,6 +89,149 @@
           ]
         }
       ],
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72f73ba_f1f9e89a",
+        "filename": "core/fdrm/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "I think this is the reality of the situation. The fx_crypt*.h files include fxcrt headers, thus it should be public_deps.",
+      "parentUuid": "ceadd5d1_6b7b1590",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f365d4c4_81233cd6",
+        "filename": "core/fpdfapi/parser/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "Consistently put public_deps above deps.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c5fdf5_108f6cb7",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "ordering",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e248e17_a1eea1bc",
+        "filename": "fpdfsdk/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "Should this just be pdfium_public_headers? More instances below.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9a1243_ec954c94",
+        "filename": "testing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right. How does this work in a standalone PDFium checkout?",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6bf1c7_890134b5",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "Make this conditional on `pdf_enable_v8`.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf88519c_e9f75740",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "Not needed? Or add the \"Explicitly specifying public disables implictly public headers in sources.\" comment if that is the intention.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00f6510_0806526b",
+        "filename": "testing/pdfium_test/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:23:40Z",
+      "side": 1,
+      "message": "Make these conditional on `pdf_enable_v8`?",
       "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
