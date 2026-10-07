@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f9a2d5_84b5cb3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T03:21:57Z",
+      "side": 1,
+      "message": "Wrap at 72 columns, not 74.",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8c9fb18f_ac554bf6",
@@ -14,6 +31,80 @@
       "writtenOn": "2026-10-06T23:27:03Z",
       "side": 1,
       "message": "Messy AI code and a small win - up to 3x.  Up to you if you want it or suggest an alternative.  But its lossless at least.\n\nThere are bigger wins to be had for conversion and scaling but they use fixed point (lossy)",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcb7313_f4d65274",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T03:21:57Z",
+      "side": 1,
+      "message": "It\u0027s not obvious why lines 34-35 is better than the pre-existing lines 32-35. A comment here may help future readers, so they don\u0027t accidentally undo subtle optimizations.",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9caeef8_54ceccfc",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T03:21:57Z",
+      "side": 1,
+      "message": "Leftover comment now?",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a78167_f0add6be",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T03:21:57Z",
+      "side": 1,
+      "message": "I wonder if this case is even reachable. More below.",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e62f38_a42ff83e",
+        "filename": "core/fxcodec/image_predictors_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T03:21:57Z",
+      "side": 1,
+      "message": "Just use 1u and such?",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 23
+      },
       "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
