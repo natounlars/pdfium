@@ -129,6 +129,18 @@ TEST(PixelDiffUtilTest, CalculateMaxWindowMSEInvalidInputs) {
   EXPECT_DOUBLE_EQ(0.0, CalculateMaxWindowMSE(img, 4, img, 4, 4, 4, 0));
 }
 
+TEST(PixelDiffUtilTest, CalculateSSIMExactMatch) {
+  std::vector<uint32_t> img(64, 0xffffffff);
+  EXPECT_DOUBLE_EQ(1.0, CalculateSSIM(img, 8, img, 8, 8, 8).mean_ssim);
+  EXPECT_DOUBLE_EQ(1.0, CalculateSSIM(img, 8, img, 8, 8, 8).min_window_ssim);
+}
+
+TEST(PixelDiffUtilTest, CalculateSSIMInvalidInputs) {
+  std::vector<uint32_t> img(16, 0);
+  EXPECT_DOUBLE_EQ(0.0, CalculateSSIM(img, 0, img, 0, 0, 0).mean_ssim);
+  EXPECT_DOUBLE_EQ(0.0, CalculateSSIM(img, 0, img, 0, 0, 0).min_window_ssim);
+}
+
 TEST(PixelDiffUtilTest, CalculatePixelsDifferentExactMatch) {
   std::vector<uint32_t> img(64, 0xffffffff);
   EXPECT_EQ(0,
