@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6d7953_a6b42328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:46:18Z",
+      "side": 1,
+      "message": "Wrap at 72 columns when possible.",
+      "revId": "00ed660dfe77ffc61dbb5cb80f783881c03eee48",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
