@@ -20,6 +20,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f9b6ab0d_a2493682",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65449074_ec76c20d",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19871a79_30fd444a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep the link to the doc here, I think it provides useful details",
+      "parentUuid": "65449074_ec76c20d",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "350521b3_06877f03",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -31,6 +67,24 @@
       "writtenOn": "2026-10-07T17:23:40Z",
       "side": 1,
       "message": "BTW, this bug isn\u0027t public for some reason, even though the doc is.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e90375_67b7c96d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Bug should be public, trying to work out how to make it public now",
+      "parentUuid": "350521b3_06877f03",
       "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -117,6 +171,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a2bb19_44a05d8f",
+        "filename": "core/fdrm/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "@thestig@chromium.org is correct, but I updated the commit message with a little more details.",
+      "parentUuid": "e72f73ba_f1f9e89a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f365d4c4_81233cd6",
@@ -130,6 +208,24 @@
       "writtenOn": "2026-10-07T17:23:40Z",
       "side": 1,
       "message": "Consistently put public_deps above deps.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27544987_e7d848d3",
+        "filename": "core/fpdfapi/parser/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f365d4c4_81233cd6",
       "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -151,6 +247,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f4a957_8c44290a",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c5fdf5_108f6cb7",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e248e17_a1eea1bc",
@@ -164,6 +278,24 @@
       "writtenOn": "2026-10-07T17:23:40Z",
       "side": 1,
       "message": "Should this just be pdfium_public_headers? More instances below.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8240c1_b3b9f5e8",
+        "filename": "fpdfsdk/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "It was added automatically by `gn check --fix`. I added `visibility` to `pdfium_public_headers_impl` so that it now adds `pdfium_public_headers` instead.",
+      "parentUuid": "5e248e17_a1eea1bc",
       "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -203,6 +335,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97e6981_1e1ed817",
+        "filename": "testing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa9a915_e1ddeaec",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa6bf1c7_890134b5",
@@ -216,6 +366,24 @@
       "writtenOn": "2026-10-07T17:23:40Z",
       "side": 1,
       "message": "Make this conditional on `pdf_enable_v8`.",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9597facd_7ceb04a6",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6bf1c7_890134b5",
       "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -237,6 +405,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053e0891_0451c65a",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf88519c_e9f75740",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00f6510_0806526b",
@@ -250,6 +436,24 @@
       "writtenOn": "2026-10-07T17:23:40Z",
       "side": 1,
       "message": "Make these conditional on `pdf_enable_v8`?",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a5571c_e7b9fa82",
+        "filename": "testing/pdfium_test/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-07T23:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00f6510_0806526b",
       "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
