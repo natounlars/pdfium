@@ -187,6 +187,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fa9a915_e1ddeaec",
+        "filename": "testing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T17:25:30Z",
+      "side": 1,
+      "message": "As such, this quickly makes trybots go red.",
+      "parentUuid": "dc9a1243_ec954c94",
+      "revId": "56c909398e0941c8c61880fb3a652e21f5b55f75",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa6bf1c7_890134b5",
         "filename": "testing/fuzzers/BUILD.gn",
         "patchSetId": 3
