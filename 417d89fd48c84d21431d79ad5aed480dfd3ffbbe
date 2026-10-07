@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fec9781_af28bef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-07T00:43:46Z",
+      "side": 1,
+      "message": "RGB tp ARGB and CopyYToAlpha",
+      "revId": "417d89fd48c84d21431d79ad5aed480dfd3ffbbe",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
