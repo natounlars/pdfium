@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "675068bb_16429462",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:31:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0f9a2d5_84b5cb3e",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c9fb18f_ac554bf6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -70,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7907549_f3c74ab6",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:31:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5bcb7313_f4d65274",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9caeef8_54ceccfc",
@@ -83,6 +119,24 @@
       "writtenOn": "2026-10-07T03:21:57Z",
       "side": 1,
       "message": "Leftover comment now?",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f255c53_25854edd",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:31:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e9caeef8_54ceccfc",
       "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -104,6 +158,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f574841d_37929e47",
+        "filename": "core/fxcodec/image_predictors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:31:56Z",
+      "side": 1,
+      "message": "I guess 16 bits per component and 4 colors is one possible way to reach this.",
+      "parentUuid": "98a78167_f0add6be",
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48e62f38_a42ff83e",
@@ -117,6 +189,30 @@
       "writtenOn": "2026-10-07T03:21:57Z",
       "side": 1,
       "message": "Just use 1u and such?",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "f68fcd10cdb1397a044d1486ec5eb66ee56c3a66",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66ffc76_e196dadb",
+        "filename": "core/fxcodec/image_predictors_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-07T23:31:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "48e62f38_a42ff83e",
       "range": {
         "startLine": 74,
         "startChar": 12,
