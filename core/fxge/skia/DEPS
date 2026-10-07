@@ -3,6 +3,9 @@ include_rules = [
 ]
 
 specific_include_rules = {
+  'cfx_dibbase_skia.cpp': [
+    '+third_party/libyuv/include/libyuv/convert_argb.h',
+  ],
   'fx_skia_device_embeddertest.cpp': [
     '+fpdfsdk',
   ]

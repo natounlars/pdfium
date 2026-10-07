@@ -4,6 +4,17 @@ include_rules = [
 ]
 
 specific_include_rules = {
+  "cfx_dibbase\.cpp": [
+    '+third_party/libyuv/include/libyuv/convert_argb.h',
+    '+third_party/libyuv/include/libyuv/convert_from_argb.h',
+    '+third_party/libyuv/include/libyuv/planar_functions.h',
+    '+third_party/libyuv/include/libyuv/rotate.h',
+    '+third_party/libyuv/include/libyuv/rotate_argb.h',
+  ],
+  "cfx_dibitmap\.cpp": [
+    '+third_party/libyuv/include/libyuv/convert_argb.h',
+    '+third_party/libyuv/include/libyuv/planar_functions.h',
+  ],
   "cfx_scanlinecompositor\.cpp": [
     '+third_party/libyuv/include/libyuv/convert_argb.h',
   ],
