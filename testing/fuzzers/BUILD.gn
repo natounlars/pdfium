@@ -100,6 +100,7 @@ source_set("fuzzer_init") {
 
 if (pdf_enable_xfa) {
   assert(pdf_enable_v8)
+
   source_set("fuzzer_xfa_process_state") {
     testonly = !is_component_build
     sources = [
@@ -107,9 +108,10 @@ if (pdf_enable_xfa) {
       "xfa_process_state.h",
     ]
     configs += [ ":fuzzer_config" ]
+    public_deps = [ "../../fxjs:gc" ]
     deps = [
-      "../../fxjs:gc",
       "//v8",
+      "//v8:v8_libplatform_headers",
     ]
   }
 }
@@ -124,6 +126,7 @@ source_set("fuzzer_init_public") {
     "../../:pdfium_public_headers",
     "../../core/fxcrt",
     "../../fpdfsdk",
+    "//v8:v8_config_headers",
   ]
   if (pdf_enable_v8) {
     configs += [ "//v8:external_startup_data" ]
@@ -163,6 +166,7 @@ source_set("fuzzer_helper") {
     "pdfium_fuzzer_helper.h",
   ]
   configs += [ ":fuzzer_config" ]
+  public_deps = [ "../../:pdfium_public_headers_impl" ]
   deps = [
     "../../:pdfium_public_headers",
     "../../core/fxcrt",
@@ -179,6 +183,7 @@ source_set("fuzzer_utils") {
     "pdfium_fuzzer_util.cc",
     "pdfium_fuzzer_util.h",
   ]
+  public_deps = [ "../../:pdfium_public_headers_impl" ]
   deps = [ "../../:pdfium_public_headers" ]
   include_dirs = [ "../.." ]
 }
@@ -201,6 +206,7 @@ template("pdfium_fuzzer") {
 
     impl_name = target_name + "_impl"
     template_target_name = target_name
+
     source_set("${target_name}_src") {
       testonly = true
       sources = [ "component_fuzzer_template.cc" ]
@@ -214,6 +220,7 @@ template("pdfium_fuzzer") {
   } else {
     impl_name = target_name + "_src"
   }
+
   source_set(impl_name) {
     testonly = true
     sources = invoker.sources
@@ -222,6 +229,7 @@ template("pdfium_fuzzer") {
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }
+    forward_variables_from(invoker, [ "public_deps" ])
     configs += [ ":fuzzer_config" ]
     if (is_component_build) {
       # |export| should be consistent with FPDF_EXPORT In public/fpdfview.h.
@@ -254,6 +262,7 @@ if (pdf_enable_v8) {
       "../../fxjs",
     ]
   }
+
   pdfium_fuzzer("pdf_fx_date_helpers_fuzzer") {
     sources = [ "pdf_fx_date_helpers_fuzzer.cc" ]
     deps = [
@@ -286,6 +295,7 @@ if (pdf_enable_v8) {
         "../../xfa/fgas/crt",
         "../../xfa/fxfa",
         "../../xfa/fxfa/parser",
+        "//v8:cppgc_headers",
       ]
       public_fuzzer = true
     }
@@ -304,7 +314,7 @@ if (pdf_enable_v8) {
         "pdf_codec_bmp_fuzzer.cc",
         "xfa_codec_fuzzer.h",
       ]
-      deps = [
+      public_deps = [
         "../../core/fxcodec",
         "../../core/fxcrt",
         "../../core/fxge",
@@ -316,7 +326,7 @@ if (pdf_enable_v8) {
         "pdf_codec_gif_fuzzer.cc",
         "xfa_codec_fuzzer.h",
       ]
-      deps = [
+      public_deps = [
         "../../core/fxcodec",
         "../../core/fxcrt",
         "../../core/fxge",
@@ -333,7 +343,7 @@ if (pdf_enable_v8) {
         "pdf_codec_jpeg_fuzzer.cc",
         "xfa_codec_fuzzer.h",
       ]
-      deps = [
+      public_deps = [
         "../../core/fxcodec",
         "../../core/fxcrt",
         "../../core/fxge",
@@ -345,7 +355,7 @@ if (pdf_enable_v8) {
         "pdf_codec_png_fuzzer.cc",
         "xfa_codec_fuzzer.h",
       ]
-      deps = [
+      public_deps = [
         "../../core/fxcodec",
         "../../core/fxcrt",
         "../../core/fxge",
@@ -357,7 +367,7 @@ if (pdf_enable_v8) {
         "pdf_codec_tiff_fuzzer.cc",
         "xfa_codec_fuzzer.h",
       ]
-      deps = [
+      public_deps = [
         "../../core/fxcodec",
         "../../core/fxcrt",
         "../../core/fxge",
@@ -426,6 +436,7 @@ if (pdf_enable_v8) {
         ":fuzzer_helper",
         "../../:pdfium_public_headers",
       ]
+      public_deps = [ "../../:pdfium_public_headers_impl" ]
       public_fuzzer = true
     }
   }
@@ -459,6 +470,7 @@ if (is_clang) {
       ]
       public_fuzzer = true
     }
+
     pdfium_fuzzer("pdf_xfa_raw_fuzzer") {
       sources = [ "pdf_xfa_raw_fuzzer.cc" ]
       deps = [
@@ -467,6 +479,7 @@ if (is_clang) {
       ]
       public_fuzzer = true
     }
+
     pdfium_fuzzer("pdf_xfa_xdp_fdp_fuzzer") {
       sources = [ "pdf_xfa_xdp_fdp_fuzzer.cc" ]
       deps = [
