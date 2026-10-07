@@ -22,6 +22,30 @@
       },
       "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1836f55_50dba6bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-07T21:55:04Z",
+      "side": 1,
+      "message": "Acknowledged.  lets assume it is correct and important.\n\nThe ARGBRotate needs a rewrite - currently it does a strided load into a vector and then writes a row.\nI plan to adapt TransposePlane to ARGB using tiles (16x16) math to transpose, and store.  RVV will need to be variable sized based on vector length, the same as SME.\n\nI\u0027ll investigate now and determine if thats why or a bug.",
+      "parentUuid": "90257a51_e9a9ff2c",
+      "range": {
+        "startLine": 41,
+        "startChar": 49,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
