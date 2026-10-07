@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7093c83c_8057d1f3",
+        "filename": "testing/resources/brotli_decodeparms.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T22:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ff604e_57380b63",
+      "revId": "420c88e62636538fbd180fe70803ba7131c14c84",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "572c0a26_76ce2ab4",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-10-07T18:16:13Z",
       "side": 1,
       "message": "Running Optipng on this gets it down to ~239B",
+      "revId": "420c88e62636538fbd180fe70803ba7131c14c84",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49d353f_0cd5f8fe",
+        "filename": "testing/resources/embedder_tests/brotli_decode_parms.png",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-07T22:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572c0a26_76ce2ab4",
       "revId": "420c88e62636538fbd180fe70803ba7131c14c84",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
