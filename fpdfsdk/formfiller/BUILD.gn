@@ -36,14 +36,17 @@ source_set("formfiller") {
     "../../:pdfium_strict_config",
     "../../:pdfium_noshorten_config",
   ]
+  public_deps = [
+    "../../:pdfium_public_headers_impl",
+    "../../core/fpdfdoc",
+    "../../core/fxcrt",
+    "../pwl",
+  ]
   deps = [
     "../../:pdfium_public_headers",
     "../../constants",
     "../../core/fpdfapi/page",
-    "../../core/fpdfdoc",
-    "../../core/fxcrt",
     "../../core/fxge",
-    "../pwl",
   ]
   visibility = [ "../../*" ]
 }
