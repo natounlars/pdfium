@@ -24,9 +24,10 @@ source_set("graphics") {
     "../../../:pdfium_noshorten_config",
     "../../:xfa_warnings",
   ]
-  deps = [
-    "../../../core/fxcrt",
-    "../../../core/fxge",
+  public_deps = [
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
   ]
+
   visibility = [ "../../../*" ]
 }

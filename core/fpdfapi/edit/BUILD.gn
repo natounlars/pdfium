@@ -30,13 +30,16 @@ source_set("edit") {
     "../../../:pdfium_strict_config",
     "../../../:pdfium_noshorten_config",
   ]
+  public_deps = [
+    "//third_party/pdfium/core/fpdfapi/parser",
+    "//third_party/pdfium/core/fxcrt",
+  ]
   deps = [
     "../../../constants",
-    "../../fxcrt",
     "../font",
     "../page",
-    "../parser",
     "//third_party/harfbuzz",
+    "//third_party/pdfium/core/fxge",
   ]
   visibility = [ "../../../*" ]
 }
@@ -74,6 +77,8 @@ pdfium_embeddertest_source_set("embeddertests") {
     "../../fxge",
     "../font",
     "../parser",
+    "//third_party/pdfium/testing:path_service",
+    "//third_party/pdfium/testing:test_support",
   ]
   pdfium_root_dir = "../../../"
 }

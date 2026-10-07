@@ -325,6 +325,8 @@ test("pdfium_unittests") {
     "testing/png_codec:unittests",
     "//testing/gmock",
     "//testing/gtest",
+    "//third_party/pdfium/testing:test_environments",
+    "//third_party/pdfium/testing:test_support",
   ]
   configs += [ ":pdfium_core_config" ]
   if (is_android) {
@@ -386,6 +388,8 @@ test("pdfium_embeddertests") {
     "testing/png_codec",
     "//testing/gmock",
     "//testing/gtest",
+    "//third_party/pdfium/testing:test_environments",
+    "//third_party/pdfium/testing:test_support",
   ]
   include_dirs = [ "testing/gmock/include" ]
   configs += [ ":pdfium_core_config" ]

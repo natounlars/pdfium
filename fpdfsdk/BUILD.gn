@@ -65,23 +65,26 @@ source_set("fpdfsdk") {
     "../:pdfium_strict_config",
     "../:pdfium_noshorten_config",
   ]
+  public_deps = [
+    "//third_party/pdfium:pdfium_public_headers_impl",
+    "//third_party/pdfium/core/fpdfapi/page",
+    "//third_party/pdfium/core/fpdfapi/parser",
+    "//third_party/pdfium/core/fpdfdoc",
+    "//third_party/pdfium/core/fxcrt",
+    "//third_party/pdfium/core/fxge",
+    "//third_party/pdfium/fpdfsdk/formfiller",
+    "//third_party/pdfium/fpdfsdk/pwl",
+  ]
   deps = [
     "../:pdfium_public_headers",
     "../constants",
     "../core/fdrm",
     "../core/fpdfapi/edit",
     "../core/fpdfapi/font",
-    "../core/fpdfapi/page",
-    "../core/fpdfapi/parser",
     "../core/fpdfapi/render",
-    "../core/fpdfdoc",
     "../core/fpdftext",
     "../core/fxcodec",
-    "../core/fxcrt",
-    "../core/fxge",
     "../fxjs",
-    "formfiller",
-    "pwl",
   ]
   allow_circular_includes_from = [
     "../fxjs",
@@ -117,6 +120,7 @@ pdfium_unittest_source_set("unittests") {
     "../core/fpdfapi/parser:unit_test_support",
     "../core/fpdfapi/render",
     "../core/fpdfdoc",
+    "//third_party/pdfium/testing:test_support",
   ]
   pdfium_root_dir = "../"
 }
@@ -159,6 +163,8 @@ pdfium_embeddertest_source_set("embeddertests") {
     "../core/fpdfapi/parser",
     "../core/fxcrt:test_support",
     "../core/fxge",
+    "//third_party/pdfium/testing:path_service",
+    "//third_party/pdfium/testing:test_support",
   ]
   pdfium_root_dir = "../"
 

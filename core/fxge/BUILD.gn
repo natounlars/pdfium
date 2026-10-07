@@ -117,8 +117,8 @@ source_set("fxge") {
     "../../:pdfium_strict_config",
     "../../:pdfium_noshorten_config",
   ]
-  deps = [ "../fxcrt" ]
-  public_deps = []
+  deps = [ "//third_party/abseil-cpp:absl" ]
+  public_deps = [ "//third_party/pdfium/core/fxcrt" ]
   defines = []
 
   if (is_component_build || use_system_freetype) {
@@ -281,6 +281,8 @@ pdfium_unittest_source_set("unittests") {
     "../fpdfapi/page",
     "../fpdfapi/parser",
     "../fxcrt:test_support",
+    "//third_party/pdfium/testing:path_service",
+    "//third_party/pdfium/testing:test_support",
   ]
   configs = []
   pdfium_root_dir = "../../"
