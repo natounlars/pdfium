@@ -19,10 +19,6 @@
 #include "core/fxge/dib/fx_dib.h"
 #include "core/fxge/renderdevicedriver_iface.h"
 
-#if BUILDFLAG(IS_WIN)
-#include <windows.h>
-#endif
-
 class CFX_DIBBase;
 class CFX_DIBitmap;
 class CFX_Font;
@@ -34,10 +30,6 @@ struct CFX_TextRenderOptions;
 struct TextCharPos;
 
 enum class BorderStyle { kSolid, kDash, kBeveled, kInset, kUnderline };
-
-#if BUILDFLAG(IS_WIN)
-class CFX_PSFontTracker;
-#endif
 
 #if defined(PDF_USE_SKIA)
 class SkCanvas;
@@ -62,25 +54,13 @@ class CFX_RenderDevice final {
       RetainPtr<CFX_DIBitmap> bitmap,
       RetainPtr<CFX_DIBitmap> backdrop_bitmap);
 
-  static std::unique_ptr<CFX_RenderDevice>
-  CreateForNewBitmap(int width, int height, FXDIB_Format format);
-
-  static std::unique_ptr<CFX_RenderDevice> CreateForNewBitmapWithBackdrop(
-      int width,
-      int height,
-      FXDIB_Format format,
-      RetainPtr<CFX_DIBitmap> backdrop);
-
-#if BUILDFLAG(IS_WIN)
-  static std::unique_ptr<CFX_RenderDevice> CreateForWindowsDC(
-      HDC hdc,
-      CFX_PSFontTracker* ps_font_tracker);
-#endif
-
 #if defined(PDF_USE_SKIA)
   static std::unique_ptr<CFX_RenderDevice> CreateForSkiaCanvas(
       SkCanvas& canvas);
 #endif
+
+  static std::unique_ptr<CFX_RenderDevice> CreateWithDriver(
+      std::unique_ptr<RenderDeviceDriverIface> driver);
 
   static CFX_Matrix GetFlipMatrix(float width,
                                   float height,
@@ -111,6 +91,9 @@ class CFX_RenderDevice final {
 #endif
   RetainPtr<CFX_DIBitmap> GetBitmap();
   RetainPtr<const CFX_DIBitmap> GetBitmap() const;
+  RenderDeviceDriverIface* GetDeviceDriver() const {
+    return device_driver_.get();
+  }
   [[nodiscard]] bool CreateCompatibleBitmap(const RetainPtr<CFX_DIBitmap>& pDIB,
                                             int width,
                                             int height) const;
@@ -254,9 +237,6 @@ class CFX_RenderDevice final {
 
  private:
   CFX_RenderDevice();
-#if BUILDFLAG(IS_WIN)
-  CFX_RenderDevice(HDC hdc, CFX_PSFontTracker* ps_font_tracker);
-#endif
 
   [[nodiscard]] bool Attach(RetainPtr<CFX_DIBitmap> pBitmap);
   [[nodiscard]] bool AttachWithRgbByteOrder(RetainPtr<CFX_DIBitmap> pBitmap,
@@ -268,18 +248,9 @@ class CFX_RenderDevice final {
   [[nodiscard]] bool AttachCanvas(SkCanvas& canvas);
 #endif
 
-  [[nodiscard]] bool Create(int width, int height, FXDIB_Format format);
-  [[nodiscard]] bool CreateWithBackdrop(int width,
-                                        int height,
-                                        FXDIB_Format format,
-                                        RetainPtr<CFX_DIBitmap> backdrop);
-
   void SetBitmap(RetainPtr<CFX_DIBitmap> bitmap);
 
   void SetDeviceDriver(std::unique_ptr<RenderDeviceDriverIface> pDriver);
-  RenderDeviceDriverIface* GetDeviceDriver() const {
-    return device_driver_.get();
-  }
 
   void InitDeviceInfo();
   void UpdateClipBox();
@@ -309,12 +280,6 @@ class CFX_RenderDevice final {
   bool AttachAggImpl(RetainPtr<CFX_DIBitmap> pBitmap,
                      bool bRgbByteOrder,
                      RetainPtr<CFX_DIBitmap> pBackdropBitmap);
-
-  // Implemented in agg/cfx_agg_devicedriver.cpp
-  bool CreateAgg(int width,
-                 int height,
-                 FXDIB_Format format,
-                 RetainPtr<CFX_DIBitmap> pBackdropBitmap);
 #endif
 
 #if defined(PDF_USE_SKIA)
@@ -322,12 +287,6 @@ class CFX_RenderDevice final {
   bool AttachSkiaImpl(RetainPtr<CFX_DIBitmap> pBitmap,
                       bool bRgbByteOrder,
                       RetainPtr<CFX_DIBitmap> pBackdropBitmap);
-
-  // Implemented in skia/fx_skia_device.cpp
-  bool CreateSkia(int width,
-                  int height,
-                  FXDIB_Format format,
-                  RetainPtr<CFX_DIBitmap> pBackdropBitmap);
 #endif
 
   RetainPtr<CFX_DIBitmap> bitmap_;
