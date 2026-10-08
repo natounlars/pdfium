@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a15006a_7f06b752",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T06:54:52Z",
+      "side": 1,
+      "message": "Do this in a separate CL to make the review easier?",
+      "revId": "fa571065e441e72310bf159085d34ea019554160",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bc6ee7_b1b16c81",
+        "filename": "core/fxge/win32/cgdi_device_driver.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T06:54:52Z",
+      "side": 1,
+      "message": "style",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "fa571065e441e72310bf159085d34ea019554160",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
