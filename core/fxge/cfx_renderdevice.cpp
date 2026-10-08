@@ -18,7 +18,12 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_safe_types.h"
+<<<<<<< PATCH SET (a5170b8628a09ffb15f72e21f20a4b86427288b2 Fix float-cast-overflow in CFX_RenderDevice::DrawPath())
+#include "core/fxcrt/numerics/safe_conversions.h"
+||||||| BASE      (e72afa79f63c9348d499974986db6de7d980bc36 Support building PDFium and running tests without FreeType)
+=======
 #include "core/fxcrt/notreached.h"
+>>>>>>> BASE      (9c866a447ca929bac93ed7da5f957fddb16ccde9 Use float literals in sycc_to_rgb())
 #include "core/fxcrt/ptr_util.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/zip.h"
@@ -666,7 +671,7 @@ bool CFX_RenderDevice::DrawPath(const CFX_Path& path,
         return false;
       }
 
-      int width = static_cast<int>(ceil(rect_f.right - rect_f.left));
+      int width = pdfium::ClampCeil<int>(rect_f.right - rect_f.left);
       if (width < 1) {
         width = 1;
         if (rect_i.left == rect_i.right) {
@@ -675,7 +680,7 @@ bool CFX_RenderDevice::DrawPath(const CFX_Path& path,
           }
         }
       }
-      int height = static_cast<int>(ceil(rect_f.top - rect_f.bottom));
+      int height = pdfium::ClampCeil<int>(rect_f.top - rect_f.bottom);
       if (height < 1) {
         height = 1;
         if (rect_i.bottom == rect_i.top) {
@@ -685,7 +690,7 @@ bool CFX_RenderDevice::DrawPath(const CFX_Path& path,
           }
         }
       }
-      if (rect_i.Width() >= width + 1) {
+      if (rect_i.Width() > width) {
         if (rect_f.left - static_cast<float>(rect_i.left) >
             static_cast<float>(rect_i.right) - rect_f.right) {
           if (!pdfium::CheckAdd(rect_i.left, 1).AssignIfValid(&rect_i.left)) {
@@ -697,7 +702,7 @@ bool CFX_RenderDevice::DrawPath(const CFX_Path& path,
           }
         }
       }
-      if (rect_i.Height() >= height + 1) {
+      if (rect_i.Height() > height) {
         if (rect_f.top - static_cast<float>(rect_i.top) >
             static_cast<float>(rect_i.bottom) - rect_f.bottom) {
           if (!pdfium::CheckAdd(rect_i.top, 1).AssignIfValid(&rect_i.top)) {
