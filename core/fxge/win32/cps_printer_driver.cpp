@@ -149,7 +149,8 @@ bool CPSPrinterDriver::DrawPath(const CFX_Path& path,
                                 const CFX_GraphStateData* pGraphState,
                                 FX_ARGB fill_color,
                                 FX_ARGB stroke_color,
-                                const CFX_FillRenderOptions& fill_options) {
+                                const CFX_FillRenderOptions& fill_options,
+                                bool group_knockout) {
   return psrenderer_.DrawPath(path, pObject2Device, pGraphState, fill_color,
                               stroke_color, fill_options);
 }
