@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c22aee_0f2c069f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-08T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da6d7953_a6b42328",
+      "revId": "00ed660dfe77ffc61dbb5cb80f783881c03eee48",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d07f6b6_a93d27bd",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "You can also try landing this CL in smaller pieces if that helps.",
       "parentUuid": "7d07f6b6_a93d27bd",
+      "revId": "00ed660dfe77ffc61dbb5cb80f783881c03eee48",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32de4e13_f73095f8",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5142933
+      },
+      "writtenOn": "2026-10-08T00:03:02Z",
+      "side": 1,
+      "message": "I took a look and it looks like that target only exists for the sake of circular dependency management, so I\u0027ll just do a refactor to skia to fix it.",
+      "parentUuid": "52542271_49ab6b60",
       "revId": "00ed660dfe77ffc61dbb5cb80f783881c03eee48",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
