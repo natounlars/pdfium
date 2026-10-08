@@ -119,6 +119,9 @@ source_set("page") {
     "../parser",
   ]
   deps = [ "//third_party/abseil-cpp:absl" ]
+  if (pdf_use_libyuv) {
+    deps += [ "//third_party/libyuv" ]
+  }
   allow_circular_includes_from = []
   if (pdf_use_skia) {
     allow_circular_includes_from += [ "../../fxge" ]

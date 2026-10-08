@@ -9,6 +9,9 @@ include_rules = [
 ]
 
 specific_include_rules = {
+  'fpdf_view\\.cpp': [
+    '+third_party/libyuv/include/libyuv/planar_functions.h',
+  ],
   'fpdf_view_embeddertest\\.cpp': [
     '+third_party/skia/include',
   ],

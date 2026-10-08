@@ -96,6 +96,14 @@ bool CFX_DIBitmap::Copy(RetainPtr<const CFX_DIBBase> source) {
   }
 
   SetPalette(source->GetPaletteSpan());
+#if defined(PDF_USE_LIBYUV)
+  if (!source->GetBuffer().empty()) {
+    libyuv::CopyPlane(source->GetBuffer().data(), source->GetPitch(),
+                      GetWritableBuffer().data(), GetPitch(),
+                      std::min(source->GetPitch(), GetPitch()), GetHeight());
+    return true;
+  }
+#endif
   for (int row = 0; row < source->GetHeight(); row++) {
     fxcrt::spancpy(GetWritableScanline(row), source->GetScanline(row));
   }
@@ -183,19 +191,30 @@ void CFX_DIBitmap::Clear(uint32_t color) {
 #endif
       [[fallthrough]];
     case FXDIB_Format::kBgra:
+#if defined(PDF_USE_LIBYUV)
+      libyuv::ARGBRect(buffer.data(), GetPitch(), 0, 0, GetWidth(), GetHeight(),
+                       color);
+#else
       for (int row = 0; row < GetHeight(); row++) {
         std::ranges::fill(GetWritableScanlineAs<uint32_t>(row), color);
       }
+#endif
       break;
 #if defined(PDF_USE_SKIA)
     case FXDIB_Format::kBgraPremul: {
       CHECK(CFX_GEModule::IsSkiaRenderer());
       const FX_BGRA_STRUCT<uint8_t> bgra =
           PreMultiplyColor(ArgbToBGRAStruct(color));
+#if defined(PDF_USE_LIBYUV)
+      libyuv::ARGBRect(
+          buffer.data(), GetPitch(), 0, 0, GetWidth(), GetHeight(),
+          ArgbEncode(bgra.alpha, bgra.red, bgra.green, bgra.blue));
+#else
       for (int row = 0; row < GetHeight(); row++) {
         std::ranges::fill(GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row),
                           bgra);
       }
+#endif
       break;
     }
 #endif  // defined(PDF_USE_SKIA)
@@ -282,6 +301,16 @@ void CFX_DIBitmap::TransferWithMultipleBPP(int dest_left,
       static_cast<size_t>(dest_left) * bytes_per_pixel;
   const size_t src_row_offset = static_cast<size_t>(src_left) * bytes_per_pixel;
   const size_t bytes_to_copy = static_cast<size_t>(width) * bytes_per_pixel;
+#if defined(PDF_USE_LIBYUV)
+  if (!source->GetBuffer().empty()) {
+    libyuv::CopyPlane(
+        source->GetScanline(src_top).subspan(src_row_offset).data(),
+        source->GetPitch(),
+        GetWritableScanline(dest_top).subspan(dest_row_offset).data(),
+        GetPitch(), static_cast<int>(bytes_to_copy), height);
+    return;
+  }
+#endif
   for (int row = 0; row < height; ++row) {
     pdfium::span<uint8_t> dest_span =
         GetWritableScanline(dest_top + row).subspan(dest_row_offset);
@@ -321,6 +350,13 @@ void CFX_DIBitmap::SetRedFromAlpha() {
   CHECK_EQ(FXDIB_Format::kBgra, GetFormat());
   CHECK(buffer_);
 
+#if defined(PDF_USE_LIBYUV)
+  static constexpr uint8_t kSetRedFromAlphaMask[16] = {
+      0, 1, 3, 3, 4, 5, 7, 7, 8, 9, 11, 11, 12, 13, 15, 15};
+  libyuv::ARGBShuffle(GetBuffer().data(), GetPitch(),
+                      GetWritableBuffer().data(), GetPitch(),
+                      kSetRedFromAlphaMask, GetWidth(), GetHeight());
+#else
   for (int row = 0; row < GetHeight(); row++) {
     auto scanline = GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row).first(
         static_cast<size_t>(GetWidth()));
@@ -328,6 +364,7 @@ void CFX_DIBitmap::SetRedFromAlpha() {
       pixel.red = pixel.alpha;
     }
   }
+#endif
 }
 
 void CFX_DIBitmap::SetUniformOpaqueAlpha() {
