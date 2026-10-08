@@ -873,11 +873,12 @@ bool CFX_RenderDevice::DrawFillStrokePath(
     backdrop->Copy(bitmap);
   }
   std::unique_ptr<CFX_RenderDevice> bitmap_device =
-      CFX_RenderDevice::CreateForBitmapWithBackdropAndGroupKnockout(
-          bitmap, std::move(backdrop), /*group_knockout=*/true);
+      CFX_RenderDevice::CreateForBitmapWithBackdrop(bitmap,
+                                                    std::move(backdrop));
   if (!bitmap_device) {
     return false;
   }
+  bitmap_device->SetGroupKnockout(true);
 
   CFX_Matrix matrix;
   if (pObject2Device) {
@@ -1644,6 +1645,10 @@ bool CFX_RenderDevice::MultiplyAlphaMask(RetainPtr<const CFX_DIBitmap> mask) {
   return device_driver_->MultiplyAlphaMask(std::move(mask));
 }
 
+void CFX_RenderDevice::SetGroupKnockout(bool group_knockout) {
+  device_driver_->SetGroupKnockout(group_knockout);
+}
+
 CFX_RenderDevice::StateRestorer::StateRestorer(CFX_RenderDevice* pDevice)
     : device_(pDevice) {
   device_->SaveState();
@@ -1659,30 +1664,27 @@ bool CFX_RenderDevice::Attach(RetainPtr<CFX_DIBitmap> pBitmap) {
 
 bool CFX_RenderDevice::AttachWithRgbByteOrder(RetainPtr<CFX_DIBitmap> pBitmap,
                                               bool bRgbByteOrder) {
-  return AttachImpl(std::move(pBitmap), bRgbByteOrder, nullptr, false);
+  return AttachImpl(std::move(pBitmap), bRgbByteOrder, nullptr);
 }
 
-bool CFX_RenderDevice::AttachWithBackdropAndGroupKnockout(
+bool CFX_RenderDevice::AttachWithBackdrop(
     RetainPtr<CFX_DIBitmap> pBitmap,
-    RetainPtr<CFX_DIBitmap> pBackdropBitmap,
-    bool bGroupKnockout) {
-  return AttachImpl(std::move(pBitmap), false, std::move(pBackdropBitmap),
-                    bGroupKnockout);
+    RetainPtr<CFX_DIBitmap> pBackdropBitmap) {
+  return AttachImpl(std::move(pBitmap), false, std::move(pBackdropBitmap));
 }
 
 bool CFX_RenderDevice::AttachImpl(RetainPtr<CFX_DIBitmap> pBitmap,
                                   bool bRgbByteOrder,
-                                  RetainPtr<CFX_DIBitmap> pBackdropBitmap,
-                                  bool bGroupKnockout) {
+                                  RetainPtr<CFX_DIBitmap> pBackdropBitmap) {
 #if defined(PDF_USE_SKIA)
   if (CFX_GEModule::IsSkiaRenderer()) {
     return AttachSkiaImpl(std::move(pBitmap), bRgbByteOrder,
-                          std::move(pBackdropBitmap), bGroupKnockout);
+                          std::move(pBackdropBitmap));
   }
 #endif
 #if defined(PDF_USE_AGG)
   return AttachAggImpl(std::move(pBitmap), bRgbByteOrder,
-                       std::move(pBackdropBitmap), bGroupKnockout);
+                       std::move(pBackdropBitmap));
 #else
   NOTREACHED();
 #endif
@@ -1741,15 +1743,13 @@ std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateForBitmap(
 }
 
 // static
-std::unique_ptr<CFX_RenderDevice>
-CFX_RenderDevice::CreateForBitmapWithBackdropAndGroupKnockout(
+std::unique_ptr<CFX_RenderDevice> CFX_RenderDevice::CreateForBitmapWithBackdrop(
     RetainPtr<CFX_DIBitmap> bitmap,
-    RetainPtr<CFX_DIBitmap> backdrop_bitmap,
-    bool group_knockout) {
+    RetainPtr<CFX_DIBitmap> backdrop_bitmap) {
   // Private ctor.
   auto device = pdfium::WrapUnique(new CFX_RenderDevice());
-  if (!device->AttachWithBackdropAndGroupKnockout(
-          std::move(bitmap), std::move(backdrop_bitmap), group_knockout)) {
+  if (!device->AttachWithBackdrop(std::move(bitmap),
+                                  std::move(backdrop_bitmap))) {
     return nullptr;
   }
   return device;
