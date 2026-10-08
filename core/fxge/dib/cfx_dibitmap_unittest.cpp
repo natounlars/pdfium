@@ -228,3 +228,22 @@ TEST(CFXDIBitmapTest, MultiplyAlphaMaskFromBgrx) {
   EXPECT_EQ(60u, out_row[1].red);
   EXPECT_EQ(0x34u, out_row[1].alpha);
 }
+
+TEST(CFXDIBitmapTest, SetRedFromAlpha) {
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(2, 1, FXDIB_Format::kBgra));
+  auto row = bitmap->GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(0);
+  row[0] = {10, 20, 30, 0x77};
+  row[1] = {40, 50, 60, 0xee};
+
+  bitmap->SetRedFromAlpha();
+  auto out_row = bitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(0);
+  EXPECT_EQ(10u, out_row[0].blue);
+  EXPECT_EQ(20u, out_row[0].green);
+  EXPECT_EQ(0x77u, out_row[0].red);
+  EXPECT_EQ(0x77u, out_row[0].alpha);
+  EXPECT_EQ(40u, out_row[1].blue);
+  EXPECT_EQ(50u, out_row[1].green);
+  EXPECT_EQ(0xeeu, out_row[1].red);
+  EXPECT_EQ(0xeeu, out_row[1].alpha);
+}

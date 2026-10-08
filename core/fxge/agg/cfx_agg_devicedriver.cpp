@@ -47,6 +47,12 @@
 #pragma GCC diagnostic pop
 #endif
 
+#if defined(PDF_USE_LIBYUV)
+#include "third_party/libyuv/include/libyuv/convert_argb.h"
+#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
+#endif
+
 namespace pdfium {
 namespace {
 
@@ -85,12 +91,17 @@ void RgbByteOrderCompositeRect(const RetainPtr<CFX_DIBitmap>& bitmap,
   if (src_alpha == 255) {
     if (bytes_per_pixel == 4) {
       const int src_abgr = FXARGB_TOBGRORDERDIB(src_argb);
+#if defined(PDF_USE_LIBYUV)
+      libyuv::ARGBRect(bitmap->GetWritableBuffer().data(), bitmap->GetPitch(),
+                       rect.left, rect.top, width, rect.Height(), src_abgr);
+#else
       for (int row = rect.top; row < rect.bottom; row++) {
         auto dest_row_span = bitmap->GetWritableScanlineAs<uint32_t>(row);
         std::ranges::fill(dest_row_span.subspan(static_cast<size_t>(rect.left),
                                                 static_cast<size_t>(width)),
                           src_abgr);
       }
+#endif
       return;
     }
 
@@ -180,6 +191,11 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
         auto src_scan =
             pSrcBitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(src_row).subspan(
                 static_cast<size_t>(src_left), static_cast<size_t>(width));
+#if defined(PDF_USE_LIBYUV)
+        libyuv::ARGBToABGR(pdfium::as_bytes(src_scan).data(), 0,
+                           pdfium::as_writable_bytes(dest_scan).data(), 0,
+                           width, 1);
+#else
         for (auto [input, output] : fxcrt::Zip(src_scan, dest_scan)) {
           // Compiler can't conclude that src_scan and dest_scan don't overlap.
           const uint8_t red = input.red;
@@ -191,6 +207,7 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
           output.blue = blue;
           output.alpha = alpha;
         }
+#endif
       }
       return;
     }
@@ -205,6 +222,11 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
       auto src_scan =
           pSrcBitmap->GetScanlineAs<FX_BGR_STRUCT<uint8_t>>(src_row).subspan(
               static_cast<size_t>(src_left), static_cast<size_t>(width));
+#if defined(PDF_USE_LIBYUV)
+      libyuv::RAWToRGB24(pdfium::as_bytes(src_scan).data(), 0,
+                         pdfium::as_writable_bytes(dest_scan).data(), 0, width,
+                         1);
+#else
       for (auto [input, output] : fxcrt::Zip(src_scan, dest_scan)) {
         // Compiler can't prove src_scan and dest_scan don't overlap.
         const uint8_t red = input.red;
@@ -214,6 +236,7 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
         output.green = green;
         output.blue = blue;
       }
+#endif
     }
     return;
   }
@@ -229,6 +252,11 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
       auto src_scan =
           pSrcBitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(src_row).subspan(
               static_cast<size_t>(src_left), static_cast<size_t>(width));
+#if defined(PDF_USE_LIBYUV)
+      libyuv::ARGBToRAW(pdfium::as_bytes(src_scan).data(), 0,
+                        pdfium::as_writable_bytes(dest_scan).data(), 0, width,
+                        1);
+#else
       for (auto [input, output] : fxcrt::Zip(src_scan, dest_scan)) {
         // Compiler can't prove src_scan and dest_scan don't overlap, avoid
         // interleaved load/stores.
@@ -239,6 +267,7 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
         output.green = green;
         output.blue = blue;
       }
+#endif
     }
     return;
   }
@@ -255,6 +284,11 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
       auto src_scan =
           pSrcBitmap->GetScanlineAs<FX_BGR_STRUCT<uint8_t>>(src_row).subspan(
               static_cast<size_t>(src_left), static_cast<size_t>(width));
+#if defined(PDF_USE_LIBYUV)
+      libyuv::RAWToARGB(pdfium::as_bytes(src_scan).data(), 0,
+                        pdfium::as_writable_bytes(dest_scan).data(), 0, width,
+                        1);
+#else
       for (auto [input, output] : fxcrt::Zip(src_scan, dest_scan)) {
         // Compiler can't prove src_scan and dest_scan don't overlap, avoid
         // interleaved load/stores.
@@ -266,6 +300,7 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
         output.blue = blue;
         output.alpha = 255;
       }
+#endif
     }
     return;
   }

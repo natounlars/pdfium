@@ -35,6 +35,10 @@ extern "C" {
 #endif
 }  // extern C
 
+#if defined(PDF_USE_LIBYUV)
+#include "third_party/libyuv/include/libyuv/convert_argb.h"
+#endif
+
 namespace {
 
 // For use with std::unique_ptr<TIFFOpenOptions>.
@@ -275,12 +279,18 @@ bool LibtiffTiffContext::Decode(RetainPtr<CFX_DIBitmap> bitmap) {
     return false;
   }
 
+#if defined(PDF_USE_LIBYUV)
+  libyuv::ARGBToABGR(bitmap->GetBuffer().data(), bitmap->GetPitch(),
+                     bitmap->GetWritableBuffer().data(), bitmap->GetPitch(),
+                     img_width, img_height);
+#else
   for (uint32_t row = 0; row < img_height; row++) {
     auto row_span = bitmap->GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row);
     for (auto& pixel : row_span) {
       std::swap(pixel.blue, pixel.red);
     }
   }
+#endif
   return true;
 }
 

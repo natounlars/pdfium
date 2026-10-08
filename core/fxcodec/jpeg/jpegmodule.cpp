@@ -29,6 +29,9 @@
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/fx_dib.h"
+#if defined(PDF_USE_LIBYUV)
+#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
+#endif
 #endif  // BUILDFLAG(IS_WIN)
 
 namespace fxcodec {
@@ -149,6 +152,13 @@ bool JpegModule::JpegEncode(const RetainPtr<const CFX_DIBBase>& pSource,
     if (nComponents > 1) {
       uint8_t* dest_scan = line_buf.get();
       if (nComponents == 3) {
+#if defined(PDF_USE_LIBYUV)
+        if (bytes_per_pixel == 3) {
+          libyuv::RAWToRGB24(src_scan.data(), 0, dest_scan, 0, width, 1);
+        } else {
+          libyuv::ARGBToRAW(src_scan.data(), 0, dest_scan, 0, width, 1);
+        }
+#else
         UNSAFE_TODO({
           for (uint32_t i = 0; i < width; i++) {
             ReverseCopy3Bytes(dest_scan, src_scan.data());
@@ -156,6 +166,7 @@ bool JpegModule::JpegEncode(const RetainPtr<const CFX_DIBBase>& pSource,
             src_scan = src_scan.subspan(static_cast<size_t>(bytes_per_pixel));
           }
         });
+#endif
       } else {
         UNSAFE_TODO({
           for (uint32_t i = 0; i < pitch; i++) {
