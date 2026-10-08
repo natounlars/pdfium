@@ -152,13 +152,14 @@ class RenderDeviceDriverIface {
                                int top,
                                float alpha,
                                BlendMode blend_type);
-  virtual void SetGroupKnockout(bool group_knockout);
 
   // For `CFX_SkiaDeviceDriver` only:
   // Syncs the current rendering result from the internal buffer to the output
   // bitmap if such internal buffer exists.
   virtual void SyncInternalBitmaps();
 #endif  // defined(PDF_USE_SKIA)
+
+  virtual void SetGroupKnockout(bool group_knockout);
 
   // Multiplies the device by a constant alpha, returning `true` on success.
   // Implementations CHECK the following conditions:

@@ -129,10 +129,10 @@ bool RenderDeviceDriverIface::SetBitsWithMask(
   return false;
 }
 
-void RenderDeviceDriverIface::SetGroupKnockout(bool group_knockout) {}
-
 void RenderDeviceDriverIface::SyncInternalBitmaps() {}
 #endif  // defined(PDF_USE_SKIA)
+
+void RenderDeviceDriverIface::SetGroupKnockout(bool group_knockout) {}
 
 RenderDeviceDriverIface::StartResult::StartResult(
     Result result,

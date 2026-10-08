@@ -34,8 +34,7 @@ class CFX_AggDeviceDriver final : public RenderDeviceDriverIface {
  public:
   CFX_AggDeviceDriver(RetainPtr<CFX_DIBitmap> pBitmap,
                       bool bRgbByteOrder,
-                      RetainPtr<CFX_DIBitmap> pBackdropBitmap,
-                      bool bGroupKnockout);
+                      RetainPtr<CFX_DIBitmap> pBackdropBitmap);
   ~CFX_AggDeviceDriver() override;
 
   void InitPlatform();
@@ -105,6 +104,7 @@ class CFX_AggDeviceDriver final : public RenderDeviceDriverIface {
   int GetDriverType() const override;
   bool MultiplyAlpha(float alpha) override;
   bool MultiplyAlphaMask(RetainPtr<const CFX_DIBitmap> mask) override;
+  void SetGroupKnockout(bool group_knockout) override;
 
  private:
   void RenderRasterizer(pdfium::agg::rasterizer_scanline_aa& rasterizer,
@@ -122,7 +122,7 @@ class CFX_AggDeviceDriver final : public RenderDeviceDriverIface {
 #endif
   CFX_FillRenderOptions fill_options_;
   const bool rgb_byte_order_;
-  const bool group_knockout_;
+  bool group_knockout_ = false;
   RetainPtr<CFX_DIBitmap> backdrop_bitmap_;
 };
 
