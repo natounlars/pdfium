@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c1e59a_05b7e195",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-08T06:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b12798c_8d937e88",
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50e78793_49152b91",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f256a2d6_07711555",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-08T06:06:28Z",
+      "side": 1,
+      "message": "It\u0027s this CL, but through fills rather than the clip change. `1751_1` contains 339 tiny filled paths (about 0.7 x 0.2 pt) that are rectangles with a collinear point on two edges, for example:\n\n```\n28.825 641.819 m 28.825 642.018 l 29.125 642.018 l 29.525 642.018 l\n29.525 641.819 l 29.125 641.819 l 28.825 641.819 l h f*\n```\n\nWith this CL, `GetRect()` recognizes them, so `CFX_RenderDevice::DrawPathWithBlend()` takes its `FillRect()` fast path and draws each one as at least one solid pixel instead of an anti-aliased speck. That explains all 436 changed pixels: if I rewrite just those 339 paths as plain 4-point rectangles and render them on main without this CL, the output is pixel-identical to rendering the original file with this CL. Comparing the full corpus with and without this CL, `1751_1` is the only test that changes.\n\nSo the new output matches what PDFium already does for the same rectangles written without the extra points. Would you prefer to update the `1751_1` expectations (I can upload a pdfium_tests CL; I\u0027ve only checked AGG locally, Skia probably changes too), or should I limit the collinear normalization to clip paths so fills render as before?",
+      "parentUuid": "50e78793_49152b91",
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76291a01_64e1c642",
         "filename": "core/fxge/cfx_path_unittest.cpp",
         "patchSetId": 3
@@ -48,6 +84,30 @@
       "writtenOn": "2026-10-07T23:20:21Z",
       "side": 1,
       "message": "constexpr",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 7
+      },
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b8ffe5_61305f97",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-08T06:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76291a01_64e1c642",
       "range": {
         "startLine": 303,
         "startChar": 2,
