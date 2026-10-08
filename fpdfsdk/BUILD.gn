@@ -98,6 +98,9 @@ source_set("fpdfsdk") {
     ]
     allow_circular_includes_from += [ "fpdfxfa" ]
   }
+  if (pdf_use_libyuv) {
+    deps += [ "../third_party/libyuv" ]
+  }
 }
 
 pdfium_unittest_source_set("unittests") {
