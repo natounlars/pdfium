@@ -41,6 +41,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de5b277_7d49e27d",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-10-08T07:19:33Z",
+      "side": 1,
+      "message": "Done, here and for the third entry: the size from the NULL-buffer query is now checked with ASSERT_EQ() and reused for the buffered call.",
+      "parentUuid": "63e176e6_ebf8723d",
+      "range": {
+        "startLine": 944,
+        "startChar": 2,
+        "endLine": 944,
+        "endChar": 11
+      },
+      "revId": "55ca903a5f8526949b8ad6aab8e4e2a7dcab89b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b827cd_254110a3",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-10-06T23:10:57Z",
       "side": 1,
       "message": "Maybe also write a sentinel pattern into `buffer` and check that is unmodified as well?",
+      "range": {
+        "startLine": 959,
+        "startChar": 36,
+        "endLine": 959,
+        "endChar": 46
+      },
+      "revId": "55ca903a5f8526949b8ad6aab8e4e2a7dcab89b6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ede5d4a_e5c97247",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 5059596
+      },
+      "writtenOn": "2026-10-08T07:19:33Z",
+      "side": 1,
+      "message": "Done. The buffer is now filled with a pattern before the lookup, and the test checks that every byte still holds the pattern afterwards.",
+      "parentUuid": "99b827cd_254110a3",
       "range": {
         "startLine": 959,
         "startChar": 36,
