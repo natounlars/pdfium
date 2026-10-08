@@ -96,6 +96,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3950124b_d2616156",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:29:05Z",
+      "side": 1,
+      "message": "Also, is libyuv stable enough where a \"libyuv into PDFium\" auto-roller will succeed 90%+ of the time? If so, I can just set that up and let it roll on its own.",
+      "parentUuid": "f20cc4a6_4deb3b1b",
+      "range": {
+        "startLine": 41,
+        "startChar": 49,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c51a6db_a1eaf17b",
