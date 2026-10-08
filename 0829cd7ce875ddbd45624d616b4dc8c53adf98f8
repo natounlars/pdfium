@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29cb747e_75b6a172",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:41:35Z",
+      "side": 1,
+      "message": "I was hoping you would make each path point its own line. When they are all on one line, it takes a bit more mental processing to read, at least for me.",
+      "parentUuid": "e9c1e59a_05b7e195",
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50e78793_49152b91",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "It\u0027s this CL, but through fills rather than the clip change. `1751_1` contains 339 tiny filled paths (about 0.7 x 0.2 pt) that are rectangles with a collinear point on two edges, for example:\n\n```\n28.825 641.819 m 28.825 642.018 l 29.125 642.018 l 29.525 642.018 l\n29.525 641.819 l 29.125 641.819 l 28.825 641.819 l h f*\n```\n\nWith this CL, `GetRect()` recognizes them, so `CFX_RenderDevice::DrawPathWithBlend()` takes its `FillRect()` fast path and draws each one as at least one solid pixel instead of an anti-aliased speck. That explains all 436 changed pixels: if I rewrite just those 339 paths as plain 4-point rectangles and render them on main without this CL, the output is pixel-identical to rendering the original file with this CL. Comparing the full corpus with and without this CL, `1751_1` is the only test that changes.\n\nSo the new output matches what PDFium already does for the same rectangles written without the extra points. Would you prefer to update the `1751_1` expectations (I can upload a pdfium_tests CL; I\u0027ve only checked AGG locally, Skia probably changes too), or should I limit the collinear normalization to clip paths so fills render as before?",
       "parentUuid": "50e78793_49152b91",
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb8b2df_cb394c63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:41:35Z",
+      "side": 1,
+      "message": "Updating the test result sounds reasonable. Hope you don\u0027t mind making a separate CL for that.\n\nI looked at the Skia image diff. It\u0027s similar to the AGG image diff.",
+      "parentUuid": "f256a2d6_07711555",
       "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
