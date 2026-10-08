@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d7bdc1_4d465c08",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T00:43:08Z",
+      "side": 1,
+      "message": "Can go back to where it was before this CL.",
+      "revId": "2d213dfda03cdac39b4dc803f8b972e3103f42f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce71e4ce_c51c1251",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T00:43:08Z",
+      "side": 1,
+      "message": "When populating `kids_`, should there be a check for the /Pg entry, to make sure it matches `page_`?",
+      "revId": "2d213dfda03cdac39b4dc803f8b972e3103f42f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266fba94_e32523a6",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T00:43:08Z",
+      "side": 1,
+      "message": "Can do `std::move(kid)` to avoid refchurns, like in earlier patchsets.",
+      "range": {
+        "startLine": 92,
+        "startChar": 66,
+        "endLine": 92,
+        "endChar": 69
+      },
+      "revId": "2d213dfda03cdac39b4dc803f8b972e3103f42f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
