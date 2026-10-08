@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d492ad91_94d2f5c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:09:05Z",
+      "side": 1,
+      "message": "wrap",
+      "revId": "99fe614e066d3c147101ac537c31a0e6e21091f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cd7c94_23aca6ad",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:09:05Z",
+      "side": 1,
+      "message": "Assign in else block and CHECK_EQ() the type. Same for others below.",
+      "revId": "99fe614e066d3c147101ac537c31a0e6e21091f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee42da1_7ecc51a5",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:09:05Z",
+      "side": 1,
+      "message": "This looks like FormatFloat()?",
+      "revId": "99fe614e066d3c147101ac537c31a0e6e21091f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbb4c7e_459dc422",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:09:05Z",
+      "side": 1,
+      "message": "\"none\" isn\u0027t an option here?",
+      "revId": "99fe614e066d3c147101ac537c31a0e6e21091f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e01bd0_fe603f3d",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:09:05Z",
+      "side": 1,
+      "message": "Is this ever null?",
+      "range": {
+        "startLine": 219,
+        "startChar": 14,
+        "endLine": 219,
+        "endChar": 20
+      },
+      "revId": "99fe614e066d3c147101ac537c31a0e6e21091f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0e7a21_a1c334b6",
+        "filename": "fpdfsdk/display_list_renderer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:09:05Z",
+      "side": 1,
+      "message": "const first",
+      "revId": "99fe614e066d3c147101ac537c31a0e6e21091f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
