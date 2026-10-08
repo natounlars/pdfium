@@ -16,6 +16,24 @@
       "message": "Did this break the PDFium into Chromium DEPS roll? https://pdfium-roll.skia.org/\n\nExample failure: https://ci.chromium.org/ui/p/chromium/builders/try/linux-libfuzzer-asan-rel/2953374/overview",
       "revId": "8d804d1424af0598d1aba3d085354689f709cb08",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e36ba5_7194c60c",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T15:38:37Z",
+      "side": 1,
+      "message": "I guessed correctly. Tiny revert here: https://pdfium-review.googlesource.com/c/160250",
+      "parentUuid": "c4fe4d5e_fb209ed0",
+      "revId": "8d804d1424af0598d1aba3d085354689f709cb08",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
