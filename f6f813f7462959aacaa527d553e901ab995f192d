@@ -72,6 +72,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20cc4a6_4deb3b1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-08T07:27:28Z",
+      "side": 1,
+      "message": "FYI, standalone PDFium does monthly DEPS rolls, so it will pick up libyuv updates at some point.",
+      "parentUuid": "b42dce2b_be0a8fe6",
+      "range": {
+        "startLine": 41,
+        "startChar": 49,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c51a6db_a1eaf17b",
