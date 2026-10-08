@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc748dda_54521513",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-08T18:03:02Z",
+      "side": 1,
+      "message": "The GDI trybots fail only on 1751_1, with digest 7d027bed…. That’s the same image I got by rendering 1751_1 on a Windows GitHub Actions runner, which reproduces the current _gdi expectation exactly on main. Uploaded https://pdfium-review.googlesource.com/c/pdfium_tests/+/160270 with it. Once it lands, I’ll roll DEPS here to pick up both pdfium_tests changes.",
+      "parentUuid": "603fdfe9_98be2e0d",
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76291a01_64e1c642",
         "filename": "core/fxge/cfx_path_unittest.cpp",
         "patchSetId": 3
