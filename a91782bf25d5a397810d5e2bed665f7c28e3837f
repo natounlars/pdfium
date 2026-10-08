@@ -16,6 +16,24 @@
       "message": "Wait, I don\u0027t think the PDF was updated, only the .in was. Needs to be regenerated.",
       "revId": "a91782bf25d5a397810d5e2bed665f7c28e3837f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e36c8e_baf4fafc",
+        "filename": "testing/resources/brotli_decodeparms.pdf",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-08T15:46:55Z",
+      "side": 1,
+      "message": "Good spotting.  Done.",
+      "parentUuid": "b1462115_7dc003fd",
+      "revId": "a91782bf25d5a397810d5e2bed665f7c28e3837f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
