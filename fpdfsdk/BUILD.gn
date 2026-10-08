@@ -100,6 +100,9 @@ source_set("fpdfsdk") {
     ]
     allow_circular_includes_from += [ "fpdfxfa" ]
   }
+  if (pdf_use_libyuv) {
+    deps += [ "//third_party/libyuv" ]
+  }
 }
 
 source_set("test_support") {

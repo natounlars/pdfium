@@ -60,6 +60,10 @@
 #include "fxjs/ijs_runtime.h"
 #include "public/fpdf_formfill.h"
 
+#if defined(PDF_USE_LIBYUV)
+#include "third_party/libyuv/include/libyuv/planar_functions.h"
+#endif
+
 #if defined(PDF_ENABLE_BROTLI)
 #include "core/fxcodec/brotli/brotli_decoder.h"
 #endif
@@ -1087,12 +1091,18 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFBitmap_FillRect(FPDF_BITMAP bitmap,
 
   const int row_end = fill_rect.top + fill_rect.Height();
   if (bpp == 32) {
+#if defined(PDF_USE_LIBYUV)
+    libyuv::ARGBRect(pBitmap->GetWritableBuffer().data(), pBitmap->GetPitch(),
+                     fill_rect.left, fill_rect.top, fill_rect.Width(),
+                     fill_rect.Height(), static_cast<uint32_t>(color));
+#else
     for (int row = fill_rect.top; row < row_end; ++row) {
       auto span32 = pBitmap->GetWritableScanlineAs<uint32_t>(row).subspan(
           static_cast<size_t>(fill_rect.left),
           static_cast<size_t>(fill_rect.Width()));
       std::ranges::fill(span32, static_cast<uint32_t>(color));
     }
+#endif
     return true;
   }
 

@@ -49,6 +49,10 @@
 #include "core/fxge/calculate_pitch.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 
+#if defined(PDF_USE_LIBYUV)
+#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
+#endif
+
 namespace {
 
 bool IsValidDimension(int value) {
@@ -800,6 +804,11 @@ RetainPtr<CFX_DIBitmap> CPDF_DIB::ConvertArgbJpxBitmapToRgb(
     return rgb_bitmap;
   }
 
+#if defined(PDF_USE_LIBYUV)
+  libyuv::ARGBToRGB24(argb_bitmap->GetBuffer().data(), argb_bitmap->GetPitch(),
+                      rgb_bitmap->GetWritableBuffer().data(),
+                      rgb_bitmap->GetPitch(), width, height);
+#else
   // TODO(thestig): Is there existing code that does this already?
   for (uint32_t row = 0; row < height; ++row) {
     auto src =
@@ -815,6 +824,7 @@ RetainPtr<CFX_DIBitmap> CPDF_DIB::ConvertArgbJpxBitmapToRgb(
       output.red = red;
     }
   }
+#endif
   return rgb_bitmap;
 }
 
