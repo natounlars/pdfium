@@ -48,6 +48,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42dce2b_be0a8fe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-08T06:59:18Z",
+      "side": 1,
+      "message": "Done.  an update to libyuv fixed it, and the speeds updated.\n\n## 1. RISC-V ARGBRotate Investigation (coralnpu_v2_sim RV32IMV Verilator)\n\n Why the old 0.06x / \u003c1x number happened on older libyuv: • In older third_party/libyuv (third_party/libyuv/files/include/libyuv/scale_row.h:187-188), HAS_SCALEARGBROWDOWNEVEN_RVV is commented out, so libyuv::ARGBRotate (ARGBTranspose) falls back to scalar ScaleARGBRowDownEven_C column-by-column (1,275 calls with strided reads of -5100 bytes), whereas PDFium\u0027s SwapXY reads rows sequentially. On Google Coral NPU v2 (coralnpu_v2_sim RV32IMV), that older C fallback is 0.45x (10,535,277 -\u003e 23, 161,737 cycles). • With current libyuv RVV (Transpose4x4_32_RVV tiled transpose in rotate_rvv.cc + ARGBMirrorRow_RVV), ARGBRotate on Google Coral NPU v2 is 12.40x faster (10,535,277 -\u003e 849,900 cycles) and ARGBMirror is 21.06x faster (10,531,974 -\u003e 500,022 cycles).",
+      "parentUuid": "a1836f55_50dba6bf",
+      "range": {
+        "startLine": 41,
+        "startChar": 49,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c51a6db_a1eaf17b",
@@ -61,6 +85,24 @@
       "writtenOn": "2026-10-07T23:24:51Z",
       "side": 1,
       "message": "There Skia-enabled build also failed.",
+      "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a22bb4d_37a40eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-08T06:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c51a6db_a1eaf17b",
       "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
