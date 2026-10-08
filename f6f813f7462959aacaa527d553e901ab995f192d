@@ -120,6 +120,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7f4b9f_0450c509",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-08T09:36:43Z",
+      "side": 1,
+      "message": "yes i think so.  it autorolls into chrome and is frequently rolled into google3 which has a taptrain test.  it would be good to manually do a test DEP roll to see if anything unexpected happens.\nthe platforms supported match.\nthe output is bit exact - the same on all cpus\nthe api rarely changes and attempts backward compatabilty\nif anything breaks there are many mechanisms to fix it\nmacros to disable cpus\na version macro you can check if a new api, incase you want to build against an old version\n\nit will break but i expect the chrome and google3 rolls will catch the issues",
+      "parentUuid": "3950124b_d2616156",
+      "range": {
+        "startLine": 41,
+        "startChar": 49,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "f6f813f7462959aacaa527d553e901ab995f192d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c51a6db_a1eaf17b",
