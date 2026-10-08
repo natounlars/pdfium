@@ -54,6 +54,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4272cba_6c8d1a66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-08T13:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29cb747e_75b6a172",
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50e78793_49152b91",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Updating the test result sounds reasonable. Hope you don\u0027t mind making a separate CL for that.\n\nI looked at the Skia image diff. It\u0027s similar to the AGG image diff.",
       "parentUuid": "f256a2d6_07711555",
+      "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3cdf3a_7bf71749",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-08T13:16:25Z",
+      "side": 1,
+      "message": "Not at all, and thanks for checking Skia. I uploaded https://pdfium-review.googlesource.com/c/pdfium_tests/+/160230 with the new AGG and Skia images. Both are pixel-identical to the PS3 tryjob output in Gold. GDI will change as well, since these paths now go through FillRect() instead of the GDI+ path fill, but I can\u0027t render GDI on macOS. Could you run win_xfa_gdi on PS5? Then I\u0027ll add the GDI image from Gold to that CL. Once it lands, I\u0027ll roll DEPS in this CL.",
+      "parentUuid": "7bb8b2df_cb394c63",
       "revId": "0829cd7ce875ddbd45624d616b4dc8c53adf98f8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
