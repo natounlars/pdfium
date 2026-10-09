@@ -221,12 +221,7 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
     EXPECT_TRUE(FPDFPath_SetDrawMode(red_rect, FPDF_FILLMODE_ALTERNATE, 0));
     FPDFPage_InsertObject(page.get(), red_rect);
     std::string display_list = RenderLoadedPageToDisplayList(page.get());
-    EXPECT_THAT(display_list, testing::HasSubstr(
-                                  "DrawDeviceText font=\"Tinos\" size=1.0000"));
-    EXPECT_THAT(ExtractTextLinesFromDisplayList(display_list),
-                testing::Contains("test"));
-    EXPECT_THAT(display_list, testing::HasSubstr(
-                                  "FillRect [10,762,30,782] color=0xffff0000"));
+    CompareDisplayList(display_list, "encrypted");
     EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
     SetWholeFileAvailable();
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
@@ -249,13 +244,7 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
     ASSERT_TRUE(doc);
     ScopedSavedPage page = LoadScopedSavedPage(0);
     ASSERT_TRUE(page);
-    std::string display_list = RenderSavedPageToDisplayList(page.get());
-    EXPECT_THAT(display_list, testing::HasSubstr(
-                                  "DrawDeviceText font=\"Tinos\" size=1.0000"));
-    EXPECT_THAT(ExtractTextLinesFromDisplayList(display_list),
-                testing::Contains("test"));
-    EXPECT_THAT(display_list, testing::HasSubstr(
-                                  "FillRect [10,762,30,782] color=0xffff0000"));
+    VerifySavedRenderingWithDisplayList(page.get(), "encrypted");
     EXPECT_EQ(test.permissions, FPDF_GetDocPermissions(saved_document()));
   }
 }
