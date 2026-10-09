@@ -5,23 +5,23 @@
 #include "public/fpdf_edit.h"
 
 #include <array>
+#include <string>
 
 #include "core/fxcrt/fx_system.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "testing/embedder_test.h"
-#include "testing/embedder_test_constants.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 using ::testing::Each;
 using ::testing::Eq;
 using ::testing::FloatEq;
 using ::testing::Gt;
+using ::testing::HasSubstr;
+using ::testing::Not;
 
 class FPDFEditPageEmbedderTest : public EmbedderTest {};
 
 TEST_F(FPDFEditPageEmbedderTest, Rotation) {
-  constexpr char kRotatedPng[] = "rectangles_rotated";
-
   {
     ASSERT_TRUE(OpenDocument("rectangles.pdf"));
     ScopedPage page = LoadScopedPage(0);
@@ -34,8 +34,9 @@ TEST_F(FPDFEditPageEmbedderTest, Rotation) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
 
     FPDFPage_SetRotation(page.get(), 1);
@@ -49,8 +50,9 @@ TEST_F(FPDFEditPageEmbedderTest, Rotation) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(300, page_width);
       EXPECT_EQ(200, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), kRotatedPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,300,200]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
   }
 
@@ -70,8 +72,9 @@ TEST_F(FPDFEditPageEmbedderTest, Rotation) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(300, page_width);
     EXPECT_EQ(200, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kRotatedPng);
+    std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(saved_dl, HasSubstr("SetBaseClip [0,0,300,200]"));
+    EXPECT_THAT(saved_dl, HasSubstr("DrawPath fill=0xffff0000"));
   }
 }
 
@@ -488,9 +491,6 @@ TEST_F(FPDFEditPageEmbedderTest, VerifyDashArraySaved) {
 }
 
 TEST_F(FPDFEditPageEmbedderTest, PageObjectActiveState) {
-  constexpr char kOneRectangleInactivePng[] =
-      "rectangles_one_rectangle_inactive";
-
   ASSERT_TRUE(OpenDocument("rectangles.pdf"));
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
@@ -498,10 +498,12 @@ TEST_F(FPDFEditPageEmbedderTest, PageObjectActiveState) {
   // Note the original count of page objects for the rectangles.
   EXPECT_EQ(8, FPDFPage_CountObjects(page.get()));
 
+  std::string original_dl;
   {
     // Render the page as is.
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+    original_dl = RenderLoadedPageToDisplayList(page.get());
+    EXPECT_THAT(original_dl, HasSubstr("DrawPath fill=0xffff0000"));
+    EXPECT_THAT(original_dl, HasSubstr("move(190.0000,0.0000)"));
   }
 
   {
@@ -515,8 +517,7 @@ TEST_F(FPDFEditPageEmbedderTest, PageObjectActiveState) {
     // Note that all page objects for the rectangles are present in the copy.
     EXPECT_EQ(8, FPDFPage_CountObjects(saved_page.get()));
 
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+    EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), original_dl);
   }
 
   // Mark one of the page objects as inactive.  It is still present in the page.
@@ -551,8 +552,9 @@ TEST_F(FPDFEditPageEmbedderTest, PageObjectActiveState) {
     EXPECT_EQ(7, FPDFPage_CountObjects(saved_page.get()));
 
     // The absence of the inactive page object affects the rendered result.
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kOneRectangleInactivePng);
+    std::string inactive_dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(inactive_dl, Not(HasSubstr("move(190.0000,0.0000)")));
+    EXPECT_THAT(inactive_dl, HasSubstr("DrawPath fill=0xffff0000"));
   }
 
   // Negative testing.
@@ -561,16 +563,15 @@ TEST_F(FPDFEditPageEmbedderTest, PageObjectActiveState) {
 }
 
 TEST_F(FPDFEditPageEmbedderTest, Bug378120423) {
-  constexpr char kBug378120423Png[] = "bug_378120423";
-
   ASSERT_TRUE(OpenDocument("bug_378120423.pdf"));
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
+  std::string original_dl;
   {
     // Render the page as is.
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmap(bitmap.get(), kBug378120423Png);
+    original_dl = RenderLoadedPageToDisplayList(page.get());
+    EXPECT_THAT(original_dl, HasSubstr("DrawPath"));
     EXPECT_EQ(1, FPDFPage_CountObjects(page.get()));
   }
 
@@ -579,8 +580,8 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378120423) {
   ASSERT_TRUE(FPDFPageObj_SetIsActive(page_obj, false));
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmap(bitmap.get(), pdfium::kBlankPage200x200Png);
+    std::string dl = RenderLoadedPageToDisplayList(page.get());
+    EXPECT_THAT(dl, Not(HasSubstr("DrawPath")));
     // `page_obj` can still be found. It is just deactivated.
     EXPECT_EQ(1, FPDFPage_CountObjects(page.get()));
   }
@@ -593,8 +594,8 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378120423) {
     ScopedSavedPage saved_page = LoadScopedSavedPage(0);
     ASSERT_TRUE(saved_page);
 
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmap(bitmap.get(), pdfium::kBlankPage200x200Png);
+    std::string dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(dl, Not(HasSubstr("DrawPath")));
     // `page_obj` did not get written out to the saved PDF.
     EXPECT_EQ(0, FPDFPage_CountObjects(saved_page.get()));
   }
@@ -603,8 +604,7 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378120423) {
   ASSERT_TRUE(FPDFPageObj_SetIsActive(page_obj, true));
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmap(bitmap.get(), kBug378120423Png);
+    EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), original_dl);
     EXPECT_EQ(1, FPDFPage_CountObjects(page.get()));
   }
 
@@ -616,8 +616,7 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378120423) {
     ScopedSavedPage saved_page = LoadScopedSavedPage(0);
     ASSERT_TRUE(saved_page);
 
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmap(bitmap.get(), kBug378120423Png);
+    EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), original_dl);
     EXPECT_EQ(1, FPDFPage_CountObjects(saved_page.get()));
   }
 }
@@ -627,10 +626,12 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
   static constexpr int kOriginalObjectCount = 8;
+  std::string original_dl;
   {
     // Sanity check rectangles.pdf before modifying it.
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+    original_dl = RenderLoadedPageToDisplayList(page.get());
+    EXPECT_THAT(original_dl, HasSubstr("DrawPath fill=0xffff0000"));
+    EXPECT_THAT(original_dl, Not(HasSubstr("line(40.0000,60.0000)")));
     EXPECT_EQ(kOriginalObjectCount, FPDFPage_CountObjects(page.get()));
   }
 
@@ -650,12 +651,13 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
 
   // Render `page` with the new path.
-  constexpr char kNewPathPng[] = "bug_378464305";
+  std::string new_path_dl;
   {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kNewPathPng);
+    new_path_dl = RenderLoadedPageToDisplayList(page.get());
+    EXPECT_THAT(new_path_dl, HasSubstr("line(40.0000,60.0000)"));
     EXPECT_EQ(kObjectCountWithNewPath, FPDFPage_CountObjects(page.get()));
   }
+  std::string saved_dl;
   {
     // Save a copy, open the copy, and render it.
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
@@ -664,8 +666,9 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
     ScopedSavedPage saved_page = LoadScopedSavedPage(0);
     ASSERT_TRUE(saved_page);
 
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kNewPathPng);
+    saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(saved_dl, HasSubstr("line(40.0000,60.0000)"));
+    EXPECT_THAT(saved_dl, HasSubstr("fill=0x7fff0000"));
     EXPECT_EQ(kObjectCountWithNewPath, FPDFPage_CountObjects(saved_page.get()));
   }
 
@@ -673,8 +676,7 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
   ASSERT_TRUE(FPDFPageObj_SetIsActive(path, false));
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+    EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), original_dl);
     // `path` can still be found. It is just deactivated.
     EXPECT_EQ(kObjectCountWithNewPath, FPDFPage_CountObjects(page.get()));
   }
@@ -687,8 +689,7 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
     ScopedSavedPage saved_page = LoadScopedSavedPage(0);
     ASSERT_TRUE(saved_page);
 
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+    EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), original_dl);
     // `path` did not get written out to the saved PDF.
     EXPECT_EQ(kOriginalObjectCount, FPDFPage_CountObjects(saved_page.get()));
   }
@@ -697,8 +698,7 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
   ASSERT_TRUE(FPDFPageObj_SetIsActive(path, true));
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kNewPathPng);
+    EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), new_path_dl);
     EXPECT_EQ(kObjectCountWithNewPath, FPDFPage_CountObjects(page.get()));
   }
 
@@ -710,8 +710,7 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
     ScopedSavedPage saved_page = LoadScopedSavedPage(0);
     ASSERT_TRUE(saved_page);
 
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kNewPathPng);
+    EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), saved_dl);
     EXPECT_EQ(kObjectCountWithNewPath, FPDFPage_CountObjects(saved_page.get()));
   }
 }
