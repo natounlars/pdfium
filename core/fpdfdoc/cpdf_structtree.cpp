@@ -6,6 +6,7 @@
 
 #include "core/fpdfdoc/cpdf_structtree.h"
 
+#include <set>
 #include <utility>
 
 #include "core/fpdfapi/parser/cpdf_array.h"
@@ -89,18 +90,19 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
   RetainPtr<const CPDF_Dictionary> pParentTree =
       tree_root_->GetDictFor("ParentTree");
   if (!pParentTree) {
+    std::set<const CPDF_Dictionary*> visited;
     if (pKids->IsDictionary()) {
       if (KidIsInPage(*pKids->GetDict())) {
-        kids_.push_back(
-            pdfium::MakeRetain<CPDF_StructElement>(this, pKids->GetDict()));
+        kids_.push_back(pdfium::MakeRetain<CPDF_StructElement>(
+            this, pKids->GetDict(), 1, &visited));
       }
     } else {
       const CPDF_Array* kids_array = pKids->AsArray();
       for (size_t i = 0; i < kids_count; ++i) {
         RetainPtr<const CPDF_Dictionary> kid = kids_array->GetDictAt(i);
         if (kid && KidIsInPage(*kid)) {
-          kids_.push_back(
-              pdfium::MakeRetain<CPDF_StructElement>(this, std::move(kid)));
+          kids_.push_back(pdfium::MakeRetain<CPDF_StructElement>(
+              this, std::move(kid), 1, &visited));
         }
       }
     }
