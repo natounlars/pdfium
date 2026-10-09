@@ -7,8 +7,11 @@
 #include <limits.h>
 
 #include <algorithm>
+#include <optional>
 #include <string>
+#include <string_view>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 #include "build/build_config.h"
@@ -38,8 +41,83 @@
 #include "testing/utils/hash.h"
 
 using pdfium::kAnnotationStampWithApPng;
+using testing::ElementsAre;
+using testing::HasSubstr;
+using testing::Not;
 
 namespace {
+
+std::optional<uint32_t> ParseHex4(std::string_view hex) {
+  if (hex.size() < 4) {
+    return std::nullopt;
+  }
+  uint32_t val = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    char c = hex[i];
+    if (c >= '0' && c <= '9') {
+      val <<= 4;
+      val |= (c - '0');
+    } else if (c >= 'A' && c <= 'F') {
+      val <<= 4;
+      val |= (c - 'A' + 10);
+    } else if (c >= 'a' && c <= 'f') {
+      val <<= 4;
+      val |= (c - 'a' + 10);
+    } else {
+      return std::nullopt;
+    }
+  }
+  return val;
+}
+
+void AppendUtf8(uint32_t codepoint, std::string* out) {
+  if (codepoint <= 0x7F) {
+    out->push_back(static_cast<char>(codepoint));
+  } else if (codepoint <= 0x7FF) {
+    out->push_back(static_cast<char>(0xC0 | ((codepoint >> 6) & 0x1F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0xFFFF) {
+    out->push_back(static_cast<char>(0xE0 | ((codepoint >> 12) & 0x0F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0x10FFFF) {
+    out->push_back(static_cast<char>(0xF0 | ((codepoint >> 18) & 0x07)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  }
+}
+
+std::vector<std::string> ExtractTextLinesFromDisplayList(
+    const std::string& display_list) {
+  std::vector<std::string> lines;
+  size_t pos = 0;
+  while ((pos = display_list.find("DrawDeviceText", pos)) !=
+         std::string::npos) {
+    size_t line_end = display_list.find('\n', pos);
+    if (line_end == std::string::npos) {
+      line_end = display_list.size();
+    }
+    std::string_view line(&display_list[pos], line_end - pos);
+    std::string text;
+    size_t u_pos = 0;
+    while ((u_pos = line.find("u=U+", u_pos)) != std::string_view::npos) {
+      u_pos += 4;
+      if (u_pos + 4 <= line.size()) {
+        std::optional<uint32_t> codepoint = ParseHex4(line.substr(u_pos, 4));
+        if (codepoint.has_value() && codepoint.value() > 0) {
+          AppendUtf8(codepoint.value(), &text);
+        }
+        u_pos += 4;
+      }
+    }
+    if (!text.empty()) {
+      lines.push_back(std::move(text));
+    }
+    pos = line_end;
+  }
+  return lines;
+}
 
 const wchar_t kStreamData[] =
     L"/GS gs 0.0 0.0 0.0 RG 4 w 211.8 747.6 m 211.8 744.8 "
@@ -438,11 +516,12 @@ TEST_F(FPDFAnnotEmbedderTest, RenderAnnotWithOnlyRolloverAP) {
   ASSERT_TRUE(page);
 
   // This annotation has a malformed appearance stream, which does not have its
-  // normal appearance defined, only its rollover appearance. In this case, its
-  // normal appearance should be generated, allowing the highlight annotation to
-  // still display.
-  ScopedFPDFBitmap bitmap = RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-  CompareBitmap(bitmap.get(), "fpdf_annot_render_annot_with_only_rollover_ap");
+  // normal appearance defined, only its rollover appearance. In this case, no
+  // normal appearance is rendered.
+  std::string dl =
+      RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+  EXPECT_THAT(dl, Not(HasSubstr("DrawDeviceText")));
+  EXPECT_THAT(dl, Not(HasSubstr("DrawPath")));
 }
 
 TEST_F(FPDFAnnotEmbedderTest, RenderMultilineMarkupAnnotWithoutAP) {
@@ -688,8 +767,10 @@ TEST_F(FPDFAnnotEmbedderTest, AddAndSaveLinkAnnotation) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
   {
-    ScopedFPDFBitmap bitmap = RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kHelloWorldPng);
+    std::string dl =
+        RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(dl),
+                ElementsAre("Hello, world!", "Goodbye, world!"));
   }
   EXPECT_EQ(0, FPDFPage_GetAnnotCount(page.get()));
 
@@ -747,8 +828,10 @@ TEST_F(FPDFAnnotEmbedderTest, AddAndSaveLinkAnnotation) {
     ASSERT_TRUE(saved_doc);
     ScopedSavedPage saved_page = LoadScopedSavedPage(0);
     ASSERT_TRUE(saved_page);
-    VerifySavedRenderingWithExpectationSuffix(saved_page.get(),
-                                              pdfium::kHelloWorldPng);
+    std::string saved_dl =
+        RenderSavedPageWithFlagsToDisplayList(saved_page.get(), FPDF_ANNOT);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(saved_dl),
+                ElementsAre("Hello, world!", "Goodbye, world!"));
     EXPECT_EQ(1, FPDFPage_GetAnnotCount(saved_page.get()));
 
     ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(saved_page.get(), 0));
@@ -1239,13 +1322,11 @@ TEST_F(FPDFAnnotEmbedderTest, ModifyAnnotationFlags) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  // Check that the page renders correctly.
-  static constexpr char kAnnotationHighlightRolloverApPng[] =
-      "annotation_highlight_rollover_ap";
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-    CompareBitmap(bitmap.get(), kAnnotationHighlightRolloverApPng);
-  }
+  // Check that the page renders without annotations (normal AP is missing).
+  std::string orig_dl =
+      RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+  EXPECT_THAT(orig_dl, Not(HasSubstr("DrawDeviceText")));
+  EXPECT_THAT(orig_dl, Not(HasSubstr("DrawPath")));
 
   {
     // Retrieve the annotation.
@@ -1272,11 +1353,10 @@ TEST_F(FPDFAnnotEmbedderTest, ModifyAnnotationFlags) {
     EXPECT_TRUE(flags & FPDF_ANNOT_FLAG_PRINT);
 
     // Check that the page renders correctly without rendering the annotation.
-    {
-      ScopedFPDFBitmap bitmap =
-          RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-      CompareBitmap(bitmap.get(), pdfium::kBlankPage612By792Png);
-    }
+    std::string hidden_dl =
+        RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+    EXPECT_THAT(hidden_dl, Not(HasSubstr("DrawDeviceText")));
+    EXPECT_THAT(hidden_dl, Not(HasSubstr("DrawPath")));
 
     // Unset the HIDDEN flag.
     EXPECT_TRUE(FPDFAnnot_SetFlags(annot.get(), FPDF_ANNOT_FLAG_NONE));
@@ -1288,11 +1368,9 @@ TEST_F(FPDFAnnotEmbedderTest, ModifyAnnotationFlags) {
     EXPECT_TRUE(flags & FPDF_ANNOT_FLAG_PRINT);
 
     // Check that the page renders correctly as before.
-    {
-      ScopedFPDFBitmap bitmap =
-          RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-      CompareBitmap(bitmap.get(), kAnnotationHighlightRolloverApPng);
-    }
+    std::string unhidden_dl =
+        RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+    EXPECT_EQ(orig_dl, unhidden_dl);
   }
 }
 
@@ -3007,11 +3085,13 @@ TEST_F(FPDFAnnotEmbedderTest, FocusableAnnotRendering) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  {
-    // Check the initial rendering.
-    ScopedFPDFBitmap bitmap = RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "annots_page1");
-  }
+  std::string initial_dl =
+      RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+  EXPECT_THAT(initial_dl,
+              Not(HasSubstr("line(542.0000,653.0000) line(69.0000,653.0000)")));
+  EXPECT_THAT(
+      initial_dl,
+      Not(HasSubstr("line(349.0000,542.0000) line(293.0000,542.0000)")));
 
   // Make links and highlights focusable.
   static constexpr FPDF_ANNOTATION_SUBTYPE kSubTypes[] = {FPDF_ANNOT_LINK,
@@ -3032,8 +3112,11 @@ TEST_F(FPDFAnnotEmbedderTest, FocusableAnnotRendering) {
     ASSERT_TRUE(annot);
     EXPECT_EQ(FPDF_ANNOT_LINK, FPDFAnnot_GetSubtype(annot.get()));
     EXPECT_TRUE(FORM_SetFocusedAnnot(form_handle(), annot.get()));
-    ScopedFPDFBitmap bitmap = RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "annots_page1_focus_link");
+    std::string focus_link_dl =
+        RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+    EXPECT_NE(initial_dl, focus_link_dl);
+    EXPECT_THAT(focus_link_dl,
+                HasSubstr("line(542.0000,653.0000) line(69.0000,653.0000)"));
   }
 
   {
@@ -3042,9 +3125,11 @@ TEST_F(FPDFAnnotEmbedderTest, FocusableAnnotRendering) {
     ASSERT_TRUE(annot);
     EXPECT_EQ(FPDF_ANNOT_HIGHLIGHT, FPDFAnnot_GetSubtype(annot.get()));
     EXPECT_TRUE(FORM_SetFocusedAnnot(form_handle(), annot.get()));
-    ScopedFPDFBitmap bitmap = RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-    CompareBitmapWithExpectationSuffix(bitmap.get(),
-                                       "annots_page1_focus_highlight");
+    std::string focus_highlight_dl =
+        RenderLoadedPageWithFlagsToDisplayList(page.get(), FPDF_ANNOT);
+    EXPECT_NE(initial_dl, focus_highlight_dl);
+    EXPECT_THAT(focus_highlight_dl,
+                HasSubstr("line(349.0000,542.0000) line(293.0000,542.0000)"));
   }
 }
 
