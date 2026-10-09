@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85787e6f_9be879c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-09T20:35:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure. You may want to consult the Copybara documentation. Nevertheless, this public Gerrit instance shows your account info.",
+      "parentUuid": "c3299ab9_01e7d0dc",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0d9cbb_1bb5274b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Do you want me to remove the GWSQ line?",
       "parentUuid": "7b0d9cbb_1bb5274b",
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76006d1_e36dd3bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-09T20:35:21Z",
+      "side": 1,
+      "message": "Yes please.",
+      "parentUuid": "2c1e8373_e2214bbd",
       "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
