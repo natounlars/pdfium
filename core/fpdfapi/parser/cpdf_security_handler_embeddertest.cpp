@@ -2,8 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <optional>
 #include <string>
+#include <string_view>
 #include <type_traits>
+#include <utility>
+#include <vector>
 
 #include "build/build_config.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
@@ -17,6 +21,7 @@
 #include "public/fpdfview.h"
 #include "testing/embedder_test.h"
 #include "testing/embedder_test_constants.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace {
@@ -36,6 +41,59 @@ const char kHotelLatin1[] =
     "h"
     "\xf4"
     "tel";
+
+constexpr std::optional<uint32_t> ParseHex4(std::string_view hex) {
+  if (hex.size() < 4) {
+    return std::nullopt;
+  }
+  uint32_t val = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    char c = hex[i];
+    val <<= 4;
+    if (c >= '0' && c <= '9') {
+      val |= (c - '0');
+    } else if (c >= 'A' && c <= 'F') {
+      val |= (c - 'A' + 10);
+    } else if (c >= 'a' && c <= 'f') {
+      val |= (c - 'a' + 10);
+    } else {
+      return std::nullopt;
+    }
+  }
+  return val;
+}
+
+std::vector<std::string> ExtractTextLinesFromDisplayList(
+    const std::string& display_list) {
+  std::vector<std::string> lines;
+  size_t pos = 0;
+  while ((pos = display_list.find("DrawDeviceText", pos)) !=
+         std::string::npos) {
+    size_t line_end = display_list.find('\n', pos);
+    if (line_end == std::string::npos) {
+      line_end = display_list.size();
+    }
+    std::string_view line(&display_list[pos], line_end - pos);
+    std::string text;
+    size_t u_pos = 0;
+    while ((u_pos = line.find("u=U+", u_pos)) != std::string_view::npos) {
+      u_pos += 4;
+      if (u_pos + 4 <= line.size()) {
+        std::optional<uint32_t> codepoint = ParseHex4(line.substr(u_pos, 4));
+        if (codepoint.has_value() && codepoint.value() > 0 &&
+            codepoint.value() < 128) {
+          text.push_back(static_cast<char>(codepoint.value()));
+        }
+        u_pos += 4;
+      }
+    }
+    if (!text.empty()) {
+      lines.push_back(std::move(text));
+    }
+    pos = line_end;
+  }
+  return lines;
+}
 
 }  // namespace
 
@@ -90,17 +148,29 @@ class CPDFSecurityHandlerEmbedderTest : public EmbedderTest {
   void VerifyHelloWorldPage(FPDF_PAGE page) {
     ASSERT_TRUE(page);
 
-    ScopedFPDFBitmap page_bitmap = RenderPage(page);
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       pdfium::kHelloWorldPng);
+    std::string display_list = RenderPageToDisplayList(page);
+    EXPECT_THAT(
+        display_list,
+        testing::HasSubstr("DrawDeviceText font=\"Tinos\" size=12.0000"));
+    EXPECT_THAT(
+        display_list,
+        testing::HasSubstr("DrawDeviceText font=\"Arimo\" size=16.0000"));
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(display_list),
+                testing::ElementsAre("Hello, world!", "Goodbye, world!"));
   }
 
   void VerifyModifiedHelloWorldPage(FPDF_PAGE page) {
     ASSERT_TRUE(page);
 
-    ScopedFPDFBitmap page_bitmap = RenderPage(page);
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       pdfium::kHelloWorldRemovedPng);
+    std::string display_list = RenderPageToDisplayList(page);
+    EXPECT_THAT(
+        display_list,
+        testing::HasSubstr("DrawDeviceText font=\"Tinos\" size=12.0000"));
+    EXPECT_THAT(
+        display_list,
+        testing::Not(testing::HasSubstr("DrawDeviceText font=\"Arimo\"")));
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(display_list),
+                testing::ElementsAre("Hello, world!"));
   }
 };
 
@@ -139,7 +209,6 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, OwnerPassword) {
 }
 
 TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
-  constexpr char kBasename[] = "encrypted";
   {
     ASSERT_TRUE(OpenDocumentWithOptions("encrypted.pdf", "5678",
                                         LinearizeOption::kMustLinearize,
@@ -151,8 +220,13 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
     EXPECT_TRUE(FPDFPageObj_SetFillColor(red_rect, 255, 0, 0, 255));
     EXPECT_TRUE(FPDFPath_SetDrawMode(red_rect, FPDF_FILLMODE_ALTERNATE, 0));
     FPDFPage_InsertObject(page.get(), red_rect);
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kBasename);
+    std::string display_list = RenderLoadedPageToDisplayList(page.get());
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "DrawDeviceText font=\"Tinos\" size=1.0000"));
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(display_list),
+                testing::Contains("test"));
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "FillRect [10,762,30,782] color=0xffff0000"));
     EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
     SetWholeFileAvailable();
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
@@ -175,7 +249,13 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, PasswordAfterGenerateSave) {
     ASSERT_TRUE(doc);
     ScopedSavedPage page = LoadScopedSavedPage(0);
     ASSERT_TRUE(page);
-    VerifySavedRenderingWithExpectationSuffix(page.get(), kBasename);
+    std::string display_list = RenderSavedPageToDisplayList(page.get());
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "DrawDeviceText font=\"Tinos\" size=1.0000"));
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(display_list),
+                testing::Contains("test"));
+    EXPECT_THAT(display_list, testing::HasSubstr(
+                                  "FillRect [10,762,30,782] color=0xffff0000"));
     EXPECT_EQ(test.permissions, FPDF_GetDocPermissions(saved_document()));
   }
 }

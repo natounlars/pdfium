@@ -32,7 +32,6 @@
 
 namespace {
 
-
 std::unique_ptr<CFX_RenderDevice> CreateDeviceForBitmap(int width, int height) {
   auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
   if (!bitmap->Create(width, height, FXDIB_Format::kBgra)) {
