@@ -6,6 +6,7 @@
 
 #include "core/fpdfdoc/cpdf_structtree.h"
 
+#include <set>
 #include <utility>
 
 #include "core/fpdfapi/parser/cpdf_array.h"
@@ -89,18 +90,39 @@ void CPDF_StructTree::LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict) {
   RetainPtr<const CPDF_Dictionary> pParentTree =
       tree_root_->GetDictFor("ParentTree");
   if (!pParentTree) {
+    std::set<const CPDF_Dictionary*> visited;
     if (pKids->IsDictionary()) {
+<<<<<<< PATCH SET (93af99b6703244fdf305ecb7bece7ec74a872ef3 Recursively build the structure element tree)
+      if (KidIsInPage(pKids->GetDict())) {
+        kids_.push_back(pdfium::MakeRetain<CPDF_StructElement>(
+            this, pKids->GetDict(), 1, &visited));
+||||||| BASE      (08564fe1ba35182a76dd2c787947245b1ac97743 Populate kids array even if ParentTree isn't present)
+      if (KidIsInPage(pKids->GetDict())) {
+        kids_.push_back(
+            pdfium::MakeRetain<CPDF_StructElement>(this, pKids->GetDict()));
+=======
       if (KidIsInPage(*(pKids->GetDict()))) {
         kids_.push_back(
             pdfium::MakeRetain<CPDF_StructElement>(this, pKids->GetDict()));
+>>>>>>> BASE      (a1b18f5f1eb685382e784ca997a119da66fd6a81 Populate kids array even if ParentTree isn't present)
       }
     } else {
       const CPDF_Array* kids_array = pKids->AsArray();
       for (size_t i = 0; i < kids_count; ++i) {
         RetainPtr<const CPDF_Dictionary> kid = kids_array->GetDictAt(i);
+<<<<<<< PATCH SET (93af99b6703244fdf305ecb7bece7ec74a872ef3 Recursively build the structure element tree)
+        if (kid && KidIsInPage(kid)) {
+          kids_.push_back(pdfium::MakeRetain<CPDF_StructElement>(
+              this, std::move(kid), 1, &visited));
+||||||| BASE      (08564fe1ba35182a76dd2c787947245b1ac97743 Populate kids array even if ParentTree isn't present)
+        if (kid && KidIsInPage(std::move(kid))) {
+          kids_.push_back(
+              pdfium::MakeRetain<CPDF_StructElement>(this, std::move(kid)));
+=======
         if (kid && KidIsInPage(*kid)) {
           kids_.push_back(
               pdfium::MakeRetain<CPDF_StructElement>(this, std::move(kid)));
+>>>>>>> BASE      (a1b18f5f1eb685382e784ca997a119da66fd6a81 Populate kids array even if ParentTree isn't present)
         }
       }
     }
