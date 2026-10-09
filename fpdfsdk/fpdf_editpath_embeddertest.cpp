@@ -2,19 +2,22 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <string>
+
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_system.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "public/fpdf_edit.h"
 #include "testing/embedder_test.h"
-#include "testing/embedder_test_constants.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+
+using ::testing::HasSubstr;
+using ::testing::Not;
 
 using FPDFEditPathEmbedderTest = EmbedderTest;
 
 namespace {
-
-constexpr char kRectanglesAndTrianglePng[] = "rectangles_and_triangle";
 
 ScopedFPDFPageObject CreateBlackTriangle() {
   ScopedFPDFPageObject path(FPDFPageObj_CreateNewPath(100, 50));
@@ -85,10 +88,8 @@ TEST_F(FPDFEditPathEmbedderTest, GetAndSetMatrixForPath) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  std::string original_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(original_dl, HasSubstr("DrawPath fill=0xffff0000"));
 
   FPDF_PAGEOBJECT path = FPDFPage_GetObject(page.get(), 0);
   ASSERT_TRUE(path);
@@ -104,20 +105,18 @@ TEST_F(FPDFEditPathEmbedderTest, GetAndSetMatrixForPath) {
   EXPECT_FLOAT_EQ(300.0f, matrix.f);
 
   ASSERT_TRUE(FPDFPageObj_SetMatrix(path, &matrix));
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), original_dl);
 
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), original_dl);
 
-  VerifySavedDocumentWithExpectationSuffix(pdfium::kRectanglesPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), original_dl);
 }
 
 TEST_F(FPDFEditPathEmbedderTest, GetAndSetMatrixForFormWithPath) {
@@ -125,10 +124,8 @@ TEST_F(FPDFEditPathEmbedderTest, GetAndSetMatrixForFormWithPath) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  std::string original_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(original_dl, HasSubstr("DrawPath fill=0xffff0000"));
 
   FPDF_PAGEOBJECT form = FPDFPage_GetObject(page.get(), 0);
   ASSERT_TRUE(form);
@@ -144,10 +141,7 @@ TEST_F(FPDFEditPathEmbedderTest, GetAndSetMatrixForFormWithPath) {
   EXPECT_FLOAT_EQ(300.0f, matrix.f);
 
   ASSERT_TRUE(FPDFPageObj_SetMatrix(form, &matrix));
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), original_dl);
 
   FPDF_PAGEOBJECT path = FPDFFormObj_GetObject(form, 0);
   ASSERT_TRUE(path);
@@ -162,20 +156,18 @@ TEST_F(FPDFEditPathEmbedderTest, GetAndSetMatrixForFormWithPath) {
   EXPECT_FLOAT_EQ(300.0f, matrix.f);
 
   ASSERT_TRUE(FPDFPageObj_SetMatrix(path, &matrix));
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), original_dl);
 
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  EXPECT_EQ(RenderLoadedPageToDisplayList(page.get()), original_dl);
 
-  VerifySavedDocumentWithExpectationSuffix(pdfium::kRectanglesPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), original_dl);
 }
 
 TEST_F(FPDFEditPathEmbedderTest, AddPathToRectangles) {
@@ -183,29 +175,37 @@ TEST_F(FPDFEditPathEmbedderTest, AddPathToRectangles) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  std::string before_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(before_dl, HasSubstr("DrawPath fill=0xffff0000"));
+  EXPECT_THAT(before_dl,
+              Not(HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000")));
+  EXPECT_THAT(before_dl, Not(HasSubstr("line(75.0000,75.0000")));
 
   ScopedFPDFPageObject path = CreateBlackTriangle();
   ASSERT_TRUE(path);
   FPDFPage_InsertObject(page.get(), path.release());
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kRectanglesAndTrianglePng);
-  }
+  std::string after_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(after_dl,
+              HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000"));
+  EXPECT_THAT(after_dl, HasSubstr("line(75.0000,75.0000"));
 
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kRectanglesAndTrianglePng);
-  }
+  EXPECT_THAT(RenderLoadedPageToDisplayList(page.get()),
+              HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000"));
+  EXPECT_THAT(RenderLoadedPageToDisplayList(page.get()),
+              HasSubstr("line(75.0000,75.0000"));
 
-  VerifySavedDocumentWithExpectationSuffix(kRectanglesAndTrianglePng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+  EXPECT_THAT(saved_dl,
+              HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000"));
+  EXPECT_THAT(saved_dl, HasSubstr("line(75.0000,75.0000"));
 }
 
 TEST_F(FPDFEditPathEmbedderTest, AddPathToRectanglesWithLeakyCTM) {
@@ -213,27 +213,35 @@ TEST_F(FPDFEditPathEmbedderTest, AddPathToRectanglesWithLeakyCTM) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  std::string before_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(before_dl, HasSubstr("DrawPath fill=0xffff0000"));
+  EXPECT_THAT(before_dl,
+              Not(HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000")));
+  EXPECT_THAT(before_dl, Not(HasSubstr("line(75.0000,75.0000")));
 
   ScopedFPDFPageObject path = CreateBlackTriangle();
   ASSERT_TRUE(path);
   FPDFPage_InsertObject(page.get(), path.release());
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kRectanglesAndTrianglePng);
-  }
+  std::string after_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(after_dl,
+              HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000"));
+  EXPECT_THAT(after_dl, HasSubstr("line(75.0000,75.0000"));
 
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kRectanglesAndTrianglePng);
-  }
+  EXPECT_THAT(RenderLoadedPageToDisplayList(page.get()),
+              HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000"));
+  EXPECT_THAT(RenderLoadedPageToDisplayList(page.get()),
+              HasSubstr("line(75.0000,75.0000"));
 
-  VerifySavedDocumentWithExpectationSuffix(kRectanglesAndTrianglePng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+  EXPECT_THAT(saved_dl,
+              HasSubstr("DrawPath fill=0xff000000 stroke=0x00000000"));
+  EXPECT_THAT(saved_dl, HasSubstr("line(75.0000,75.0000"));
 }
