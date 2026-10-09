@@ -46,6 +46,30 @@
       },
       "revId": "df33cdf9971f625473a4cc2bdba417120370619d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ad5db6_b3c3e0bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-09T12:59:38Z",
+      "side": 1,
+      "message": "Update it early returns, so while the ParentTree path has been added, the CTOR for elements always passes in visited as nullptr, which returns early, never entering the BuildStructTree() recursive path.",
+      "parentUuid": "fa997d3a_60160b55",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "df33cdf9971f625473a4cc2bdba417120370619d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
