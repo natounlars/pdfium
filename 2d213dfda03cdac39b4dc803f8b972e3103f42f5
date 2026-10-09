@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5bc4f43_50e57ab3",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-09T03:42:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68d7bdc1_4d465c08",
+      "revId": "2d213dfda03cdac39b4dc803f8b972e3103f42f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce71e4ce_c51c1251",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3279afb_0925182b",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-09T03:42:03Z",
+      "side": 1,
+      "message": "Yeah it should, I initially didn\u0027t as AddPageNode didn\u0027t do it but the ParentTree is scoped per page already. Done.\n\nNow here, the structure tree root doesn\u0027t have a Pg entry so rejecting it on that basis means no StructTree would be recorded. Thefore, I have made it such that it accepts the /Pg entry (which is optional anyway) being missing.",
+      "parentUuid": "ce71e4ce_c51c1251",
+      "revId": "2d213dfda03cdac39b4dc803f8b972e3103f42f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "266fba94_e32523a6",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-10-08T00:43:08Z",
       "side": 1,
       "message": "Can do `std::move(kid)` to avoid refchurns, like in earlier patchsets.",
+      "range": {
+        "startLine": 92,
+        "startChar": 66,
+        "endLine": 92,
+        "endChar": 69
+      },
+      "revId": "2d213dfda03cdac39b4dc803f8b972e3103f42f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9735a73d_c70ab38b",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-09T03:42:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266fba94_e32523a6",
       "range": {
         "startLine": 92,
         "startChar": 66,
