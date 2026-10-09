@@ -4,14 +4,20 @@
 
 #include "public/fpdf_transformpage.h"
 
+#include <string>
+
 #include "build/build_config.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "testing/embedder_test.h"
-#include "testing/embedder_test_constants.h"
+#include "testing/gmock/include/gmock/gmock.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 #include "testing/scoped_locale.h"
 #endif
+
+using testing::AnyOf;
+using testing::HasSubstr;
+using testing::Not;
 
 class FPDFTransformEmbedderTest : public EmbedderTest {};
 
@@ -206,8 +212,9 @@ TEST_F(FPDFTransformEmbedderTest, SetCropBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
 
     FPDFPage_SetCropBox(page.get(), 10, 20, 100, 150);
@@ -228,8 +235,8 @@ TEST_F(FPDFTransformEmbedderTest, SetCropBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(90, page_width);
       EXPECT_EQ(130, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_cropped");
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,90,130]"));
     }
   }
 
@@ -256,8 +263,8 @@ TEST_F(FPDFTransformEmbedderTest, SetCropBox) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(90, page_width);
     EXPECT_EQ(130, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_cropped");
+    std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(saved_dl, HasSubstr("SetBaseClip [0,0,90,130]"));
   }
 }
 
@@ -277,8 +284,9 @@ TEST_F(FPDFTransformEmbedderTest, SetMediaBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
 
     FPDFPage_SetMediaBox(page.get(), 20, 30, 100, 150);
@@ -299,8 +307,8 @@ TEST_F(FPDFTransformEmbedderTest, SetMediaBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(80, page_width);
       EXPECT_EQ(120, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_media_box");
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,80,120]"));
     }
   }
 
@@ -327,8 +335,8 @@ TEST_F(FPDFTransformEmbedderTest, SetMediaBox) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(80, page_width);
     EXPECT_EQ(120, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_media_box");
+    std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(saved_dl, HasSubstr("SetBaseClip [0,0,80,120]"));
   }
 }
 
@@ -395,8 +403,9 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSave) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
 
     {
@@ -412,8 +421,9 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSave) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
   }
 
@@ -432,8 +442,12 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSave) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(200, page_width);
     EXPECT_EQ(300, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_shrunk");
+    std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(saved_dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+    EXPECT_THAT(saved_dl,
+                AnyOf(HasSubstr("matrix=[0.5000,0.0000,0.0000,-0.5000"),
+                      HasSubstr("matrix=[0,5000,0,0000,0,0000,-0,5000")));
+    EXPECT_THAT(saved_dl, HasSubstr("DrawPath fill=0xffff0000"));
   }
 }
 
@@ -452,8 +466,9 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSaveWithLocale) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
 
     {
@@ -469,8 +484,9 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSaveWithLocale) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      std::string dl = RenderLoadedPageToDisplayList(page.get());
+      EXPECT_THAT(dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+      EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
     }
   }
 
@@ -489,8 +505,12 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSaveWithLocale) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(200, page_width);
     EXPECT_EQ(300, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_shrunk");
+    std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+    EXPECT_THAT(saved_dl, HasSubstr("SetBaseClip [0,0,200,300]"));
+    EXPECT_THAT(saved_dl,
+                AnyOf(HasSubstr("matrix=[0.5000,0.0000,0.0000,-0.5000"),
+                      HasSubstr("matrix=[0,5000,0,0000,0,0000,-0,5000")));
+    EXPECT_THAT(saved_dl, HasSubstr("DrawPath fill=0xffff0000"));
   }
 }
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
