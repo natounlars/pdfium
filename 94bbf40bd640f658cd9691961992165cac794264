@@ -16,6 +16,24 @@
       "message": "I added this in pdfium-review.googlesource.com/42893 to avoid a potential dangling pointer. Are you sure that can\u0027t happen anymore?",
       "revId": "94bbf40bd640f658cd9691961992165cac794264",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ab25f6_6414ab31",
+        "filename": "fpdfsdk/fpdf_flatten.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T23:04:16Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d5b70305_37c671a5",
+      "revId": "94bbf40bd640f658cd9691961992165cac794264",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
