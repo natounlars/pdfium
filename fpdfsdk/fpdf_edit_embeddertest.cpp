@@ -131,7 +131,6 @@ constexpr wchar_t kBottomText[] = L"I'm at the bottom of the page";
 
 constexpr wchar_t kLoadedFontText[] = L"I am testing my loaded font, WEE.";
 
-constexpr char kRedRectanglePng[] = "red_rectangle";
 
 // In embedded_images.pdf.
 constexpr char kEmbeddedImage33Checksum[] = "cb3637934bb3b95a6e4ae1ea9eb9e56e";
