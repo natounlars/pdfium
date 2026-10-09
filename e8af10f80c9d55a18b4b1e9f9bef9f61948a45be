@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4be608d_d7cb4648",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T15:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d97143_4c2c09a5",
+      "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf08ebd_8dfd4159",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-10-09T15:30:57Z",
       "side": 1,
       "message": "There is a double space here\n\n\n\n```suggestion\nonto the canvas. Pass as an argument when needed.\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0937eb2_a131fdf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T15:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf08ebd_8dfd4159",
       "range": {
         "startLine": 12,
         "startChar": 16,
@@ -58,6 +100,42 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9f7d29_2f06e2f4",
+        "filename": "core/fxge/agg/cfx_agg_devicedriver.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T15:51:51Z",
+      "side": 1,
+      "message": "Nah, options structs should come last by convention. The rationale being that sometimes a reasonable default \u003d value in the header can make them optional.",
+      "parentUuid": "fc0399ca_d2f6dfcb",
+      "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391105ba_66cdba0c",
+        "filename": "core/fxge/agg/cfx_agg_devicedriver.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T15:51:51Z",
+      "side": 1,
+      "message": "Nah, options structs like CFX_FillRenderOptions by convention belong at the very end of the argument list (rationale being that sometimes these ought be omitted if reasonable defaults are provided in the header).",
+      "parentUuid": "fc0399ca_d2f6dfcb",
+      "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4861be62_f5eb1a4c",
@@ -71,6 +149,24 @@
       "writtenOn": "2026-10-09T15:30:57Z",
       "side": 1,
       "message": "`/*group_knockout\u003d*/`?",
+      "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c623ec_d5305d4a",
+        "filename": "core/fxge/cfx_renderdevice.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T15:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4861be62_f5eb1a4c",
       "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -92,6 +188,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac00ad16_2f58125c",
+        "filename": "core/fxge/cfx_renderdevice.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T15:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbafd034_d9589e57",
+      "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19cb139f_3895679c",
@@ -105,6 +219,24 @@
       "writtenOn": "2026-10-09T15:30:57Z",
       "side": 1,
       "message": "This newline moved, intended?",
+      "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96efb3b7_e8671742",
+        "filename": "core/fxge/skia/fx_skia_device.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-09T15:51:51Z",
+      "side": 1,
+      "message": "Intentional. I prefer fewer newlines except in front of comments that apply to (groups of) members affected by the comment.",
+      "parentUuid": "19cb139f_3895679c",
       "revId": "e8af10f80c9d55a18b4b1e9f9bef9f61948a45be",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
