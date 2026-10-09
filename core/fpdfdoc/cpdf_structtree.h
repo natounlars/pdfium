@@ -32,13 +32,13 @@ class CPDF_StructTree {
   CPDF_StructElement* GetTopElement(size_t i) const { return kids_[i].Get(); }
   uint32_t GetPageObjNum() const { return page_->GetObjNum(); }
   ByteString GetRoleMapNameFor(ByteStringView type) const;
+  bool KidIsInPage(const CPDF_Dictionary& kid) const;
 
  private:
   using StructElementMap = std::map<RetainPtr<const CPDF_Dictionary>,
                                     RetainPtr<CPDF_StructElement>,
                                     std::less<>>;
 
-  bool KidIsInPage(const CPDF_Dictionary& kid) const;
   void LoadPageTree(RetainPtr<const CPDF_Dictionary> pPageDict);
   RetainPtr<CPDF_StructElement> AddPageNode(
       RetainPtr<const CPDF_Dictionary> dict,
