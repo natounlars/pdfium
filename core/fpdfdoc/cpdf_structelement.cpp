@@ -33,11 +33,48 @@ CPDF_StructElement::CPDF_StructElement(const CPDF_StructTree* pTree,
   LoadKids();
 }
 
+CPDF_StructElement::CPDF_StructElement(
+    const CPDF_StructTree* pTree,
+    RetainPtr<const CPDF_Dictionary> dict,
+    size_t depth,
+    std::set<const CPDF_Dictionary*>& visited)
+    : tree_(pTree),
+      dict_(std::move(dict)),
+      type_(tree_->GetRoleMapNameFor(GetRawType().AsStringView())
+                .AsStringView()) {
+  LoadKids();
+  BuildElementTree(depth, visited);
+}
+
 CPDF_StructElement::~CPDF_StructElement() {
   for (auto& kid : kids_) {
     if (kid.type_ == Kid::kElement && kid.element_) {
       kid.element_->SetParent(nullptr);
     }
+  }
+}
+
+void CPDF_StructElement::BuildElementTree(
+    size_t depth,
+    std::set<const CPDF_Dictionary*>& visited) {
+  constexpr size_t kMaxDepth = 32;
+  if (depth >= kMaxDepth) {
+    return;
+  }
+
+  if (!visited.insert(dict_.Get()).second) {
+    return;
+  }
+
+  // Only element_ needs to be filled in as all others are already filled by
+  // LoadKids() in the class CTOR.
+  for (auto& kid : kids_) {
+    if (!kid.dict_ || !tree_->KidIsInPage(*(kid.dict_))) {
+      continue;
+    }
+    kid.element_ = pdfium::MakeRetain<CPDF_StructElement>(tree_, kid.dict_,
+                                                          depth + 1, visited);
+    kid.element_->SetParent(this);
   }
 }
 
