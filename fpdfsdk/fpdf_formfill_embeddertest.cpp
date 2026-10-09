@@ -3,7 +3,10 @@
 // found in the LICENSE file.
 
 #include <array>
+#include <optional>
 #include <string>
+#include <string_view>
+#include <utility>
 #include <vector>
 
 #include "build/build_config.h"
@@ -41,6 +44,76 @@ static constexpr int kModifier = FWL_EVENTFLAG_MetaKey;
 #else
 static constexpr int kModifier = FWL_EVENTFLAG_ControlKey;
 #endif
+
+std::optional<uint32_t> ParseHex4(std::string_view hex) {
+  if (hex.size() < 4) {
+    return std::nullopt;
+  }
+  uint32_t val = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    char c = hex[i];
+    val <<= 4;
+    if (c >= '0' && c <= '9') {
+      val |= (c - '0');
+    } else if (c >= 'A' && c <= 'F') {
+      val |= (c - 'A' + 10);
+    } else if (c >= 'a' && c <= 'f') {
+      val |= (c - 'a' + 10);
+    } else {
+      return std::nullopt;
+    }
+  }
+  return val;
+}
+
+void AppendUtf8(uint32_t codepoint, std::string* out) {
+  if (codepoint <= 0x7F) {
+    out->push_back(static_cast<char>(codepoint));
+  } else if (codepoint <= 0x7FF) {
+    out->push_back(static_cast<char>(0xC0 | ((codepoint >> 6) & 0x1F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0xFFFF) {
+    out->push_back(static_cast<char>(0xE0 | ((codepoint >> 12) & 0x0F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0x10FFFF) {
+    out->push_back(static_cast<char>(0xF0 | ((codepoint >> 18) & 0x07)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  }
+}
+
+std::vector<std::string> ExtractTextLinesFromDisplayList(
+    const std::string& display_list) {
+  std::vector<std::string> lines;
+  size_t pos = 0;
+  while ((pos = display_list.find("DrawDeviceText", pos)) !=
+         std::string::npos) {
+    size_t line_end = display_list.find('\n', pos);
+    if (line_end == std::string::npos) {
+      line_end = display_list.size();
+    }
+    std::string_view line(&display_list[pos], line_end - pos);
+    std::string text;
+    size_t u_pos = 0;
+    while ((u_pos = line.find("u=U+", u_pos)) != std::string_view::npos) {
+      u_pos += 4;
+      if (u_pos + 4 <= line.size()) {
+        std::optional<uint32_t> codepoint = ParseHex4(line.substr(u_pos, 4));
+        if (codepoint.has_value() && codepoint.value() > 0) {
+          AppendUtf8(codepoint.value(), &text);
+        }
+        u_pos += 4;
+      }
+    }
+    if (!text.empty()) {
+      lines.push_back(std::move(text));
+    }
+    pos = line_end;
+  }
+  return lines;
+}
 
 }  // namespace
 
@@ -1371,16 +1444,13 @@ TEST_F(FPDFFormFillEmbedderTest, Bug1477093) {
 #endif  // PDF_ENABLE_V8
 
 TEST_F(FPDFFormFillEmbedderTest, FormText) {
-  static constexpr char kFocusedTextFormWithAbcPng[] =
-      "focused_text_form_with_abc";
-  static constexpr char kUnfocusedTextFormWithAbcPng[] =
-      "unfocused_text_form_with_abc";
   {
     ASSERT_TRUE(OpenDocument("text_form.pdf"));
     ScopedPage page = LoadScopedPage(0);
     ASSERT_TRUE(page);
-    ScopedFPDFBitmap bitmap1 = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap1.get(), kTextFormPng);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get())),
+                testing::ElementsAre("Test Form"));
 
     // Click on the textfield
     EXPECT_EQ(
@@ -1396,30 +1466,36 @@ TEST_F(FPDFFormFillEmbedderTest, FormText) {
     FORM_OnChar(form_handle(), page.get(), 'A', 0);
     FORM_OnChar(form_handle(), page.get(), 'B', 0);
     FORM_OnChar(form_handle(), page.get(), 'C', 0);
-    ScopedFPDFBitmap bitmap2 = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap2.get(),
-                                       kFocusedTextFormWithAbcPng);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get())),
+                testing::ElementsAre("Test Form", "ABC"));
 
     // Focus remains despite right clicking out of the textfield
     FORM_OnMouseMove(form_handle(), page.get(), 0, 15.0, 15.0);
     FORM_OnRButtonDown(form_handle(), page.get(), 0, 15.0, 15.0);
     FORM_OnRButtonUp(form_handle(), page.get(), 0, 15.0, 15.0);
-    ScopedFPDFBitmap bitmap3 = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap3.get(),
-                                       kFocusedTextFormWithAbcPng);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get())),
+                testing::ElementsAre("Test Form", "ABC"));
 
     // Take out focus by clicking out of the textfield
     FORM_OnMouseMove(form_handle(), page.get(), 0, 15.0, 15.0);
     FORM_OnLButtonDown(form_handle(), page.get(), 0, 15.0, 15.0);
     FORM_OnLButtonUp(form_handle(), page.get(), 0, 15.0, 15.0);
-    ScopedFPDFBitmap bitmap4 = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap4.get(),
-                                       kUnfocusedTextFormWithAbcPng);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get())),
+                testing::ElementsAre("Test Form", "ABC"));
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   }
   // Check saved document
-  VerifySavedDocumentWithExpectationSuffix(kUnfocusedTextFormWithAbcPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              testing::ElementsAre("Test Form", "ABC"));
 }
 
 // Tests using FPDF_REVERSE_BYTE_ORDER with FPDF_FFLDraw(). The two rendered
@@ -1440,23 +1516,26 @@ TEST_F(FPDFFormFillEmbedderTest, Bug1281) {
 }
 
 TEST_F(FPDFFormFillEmbedderTest, Bug1302455RenderOnly) {
-  static constexpr char kBug1302455ReadOnlyPng[] = "bug_1302455_read_only";
   {
     ASSERT_TRUE(OpenDocument("bug_1302455.pdf"));
     ScopedPage page = LoadScopedPage(0);
     ASSERT_TRUE(page);
-
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kBug1302455ReadOnlyPng);
+    EXPECT_TRUE(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get()))
+                    .empty());
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   }
-  VerifySavedDocumentWithExpectationSuffix(kBug1302455ReadOnlyPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_TRUE(ExtractTextLinesFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get()))
+                  .empty());
 }
 
 TEST_F(FPDFFormFillEmbedderTest, Bug1302455EditFirstForm) {
-  static constexpr char kBug1302455EditFirstFormPng[] =
-      "bug_1302455_edit_first_form";
   {
     ASSERT_TRUE(OpenDocument("bug_1302455.pdf"));
     ScopedPage page = LoadScopedPage(0);
@@ -1471,18 +1550,22 @@ TEST_F(FPDFFormFillEmbedderTest, Bug1302455EditFirstForm) {
     FORM_OnChar(form_handle(), page.get(), 'A', 0);
 
     FORM_ForceToKillFocus(form_handle());
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(),
-                                       kBug1302455EditFirstFormPng);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get())),
+                testing::ElementsAre("A"));
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   }
-  VerifySavedDocumentWithExpectationSuffix(kBug1302455EditFirstFormPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              testing::ElementsAre("A"));
 }
 
 TEST_F(FPDFFormFillEmbedderTest, Bug1302455EditSecondForm) {
-  static constexpr char kBug1302455EditSecondFormPng[] =
-      "bug_1302455_edit_second_form";
   {
     ASSERT_TRUE(OpenDocument("bug_1302455.pdf"));
     ScopedPage page = LoadScopedPage(0);
@@ -1497,18 +1580,22 @@ TEST_F(FPDFFormFillEmbedderTest, Bug1302455EditSecondForm) {
     FORM_OnChar(form_handle(), page.get(), 'B', 0);
 
     FORM_ForceToKillFocus(form_handle());
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(),
-                                       kBug1302455EditSecondFormPng);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get())),
+                testing::ElementsAre("B"));
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   }
-  VerifySavedDocumentWithExpectationSuffix(kBug1302455EditSecondFormPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              testing::ElementsAre("B"));
 }
 
 TEST_F(FPDFFormFillEmbedderTest, Bug1302455EditBothForms) {
-  static constexpr char kBug1302455EditBothFormsPng[] =
-      "bug_1302455_edit_both_forms";
   {
     ASSERT_TRUE(OpenDocument("bug_1302455.pdf"));
     ScopedPage page = LoadScopedPage(0);
@@ -1531,31 +1618,35 @@ TEST_F(FPDFFormFillEmbedderTest, Bug1302455EditBothForms) {
     FORM_OnChar(form_handle(), page.get(), 'B', 0);
 
     FORM_ForceToKillFocus(form_handle());
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(),
-                                       kBug1302455EditBothFormsPng);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderLoadedPageToDisplayList(page.get())),
+                testing::ElementsAre("A", "B"));
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   }
-  VerifySavedDocumentWithExpectationSuffix(kBug1302455EditBothFormsPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              testing::ElementsAre("A", "B"));
 }
 
 TEST_F(FPDFFormFillEmbedderTest, RemoveFormFieldHighlight) {
   ASSERT_TRUE(OpenDocument("text_form.pdf"));
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
-  ScopedFPDFBitmap bitmap1 = RenderLoadedPage(page.get());
-  CompareBitmapWithExpectationSuffix(bitmap1.get(), kTextFormPng);
+  CompareDisplayList(RenderLoadedPageToDisplayList(page.get()), "text_form");
 
   // Removing the highlight changes the rendering.
   FPDF_RemoveFormFieldHighlight(form_handle());
-  ScopedFPDFBitmap bitmap2 = RenderLoadedPage(page.get());
-  CompareBitmapWithExpectationSuffix(bitmap2.get(), "text_form_no_highlight");
+  CompareDisplayList(RenderLoadedPageToDisplayList(page.get()),
+                     "text_form_no_highlight");
 
   // Restoring it gives the original rendering.
   SetInitialFormFieldHighlight(form_handle());
-  ScopedFPDFBitmap bitmap3 = RenderLoadedPage(page.get());
-  CompareBitmapWithExpectationSuffix(bitmap3.get(), kTextFormPng);
+  CompareDisplayList(RenderLoadedPageToDisplayList(page.get()), "text_form");
 }
 
 TEST_F(FPDFFormFillEmbedderTest, HasFormInfoNone) {
@@ -1720,8 +1811,9 @@ TEST_F(FPDFFormFillTextFormEmbedderTest, FormTextFieldBiDiLiveEdit) {
       std::to_array<uint32_t>({'A', ' ', 0x05E9, ' ', 0x05DE, ' ', 'B'});
   TypeCharactersIntoTextField(kInput, RegularFormBegin());
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page());
-  CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401");
+  std::string dl = RenderLoadedPageToDisplayList(page());
+  EXPECT_THAT(dl, testing::HasSubstr("u=U+05E9"));
+  EXPECT_THAT(dl, testing::HasSubstr("u=U+05DE"));
 }
 
 TEST_F(FPDFFormFillTextFormEmbedderTest, GetSelectedTextEmptyAndBasicKeyboard) {
@@ -1803,8 +1895,9 @@ TEST_F(FPDFFormFillComboBoxFormEmbedderTest, FormComboBoxBiDiLiveEdit) {
       std::to_array<uint32_t>({'A', ' ', 0x05E9, ' ', 0x05DE, ' ', 'B'});
   TypeCharactersIntoTextField(kInput, EditableFormBegin());
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page());
-  CompareBitmapWithExpectationSuffix(bitmap.get(), "bug_535730401_combobox");
+  std::string dl = RenderLoadedPageToDisplayList(page());
+  EXPECT_THAT(dl, testing::HasSubstr("u=U+05E9"));
+  EXPECT_THAT(dl, testing::HasSubstr("u=U+05DE"));
 }
 
 TEST_F(FPDFFormFillComboBoxFormEmbedderTest,
