@@ -78,6 +78,24 @@ std::optional<uint32_t> ParseHex4(std::string_view hex) {
   return val;
 }
 
+void AppendUtf8(uint32_t codepoint, std::string* out) {
+  if (codepoint <= 0x7F) {
+    out->push_back(static_cast<char>(codepoint));
+  } else if (codepoint <= 0x7FF) {
+    out->push_back(static_cast<char>(0xC0 | ((codepoint >> 6) & 0x1F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0xFFFF) {
+    out->push_back(static_cast<char>(0xE0 | ((codepoint >> 12) & 0x0F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0x10FFFF) {
+    out->push_back(static_cast<char>(0xF0 | ((codepoint >> 18) & 0x07)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  }
+}
+
 std::vector<std::string> ExtractTextLinesFromDisplayList(
     const std::string& display_list) {
   std::vector<std::string> lines;
@@ -95,9 +113,8 @@ std::vector<std::string> ExtractTextLinesFromDisplayList(
       u_pos += 4;
       if (u_pos + 4 <= line.size()) {
         std::optional<uint32_t> codepoint = ParseHex4(line.substr(u_pos, 4));
-        if (codepoint.has_value() && codepoint.value() > 0 &&
-            codepoint.value() < 128) {
-          text.push_back(static_cast<char>(codepoint.value()));
+        if (codepoint.has_value() && codepoint.value() > 0) {
+          AppendUtf8(codepoint.value(), &text);
         }
         u_pos += 4;
       }
@@ -112,11 +129,9 @@ std::vector<std::string> ExtractTextLinesFromDisplayList(
 
 constexpr wchar_t kBottomText[] = L"I'm at the bottom of the page";
 
-constexpr char kBottomTextPng[] = "bottom_text";
-
 constexpr wchar_t kLoadedFontText[] = L"I am testing my loaded font, WEE.";
 
-constexpr char kLoadedTextPng[] = "loaded_text";
+constexpr char kRedRectanglePng[] = "red_rectangle";
 
 // In embedded_images.pdf.
 constexpr char kEmbeddedImage33Checksum[] = "cb3637934bb3b95a6e4ae1ea9eb9e56e";
@@ -915,14 +930,16 @@ TEST_F(FPDFEditEmbedderTest, SetPositions) {
   }
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
 
-  static constexpr char kExpected[] = "bug_410996566";
-  {
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kExpected);
-  }
+  std::string dl = RenderPageToDisplayList(page.get());
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(9.8640,0.0000)"));
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(68.4600,0.0000)"));
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocumentWithExpectationSuffix(kExpected);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), dl);
 }
 
 TEST_F(FPDFEditEmbedderTest, SetPositionsZeroFontSize) {
@@ -975,17 +992,18 @@ TEST_F(FPDFEditEmbedderTest, SetPositionsVertical) {
   });
   ASSERT_TRUE(FPDFText_SetPositions(page_object, kAbsolutePositions.data(),
                                     kAbsolutePositions.size()));
-
-  static constexpr char kExpected[] = "vertical_text_positioned";
-  {
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kExpected,
-                                       kFuzzyDiffOptions);
-  }
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
 
+  std::string dl = RenderPageToDisplayList(page.get());
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(-4.3320,-9.8160)"));
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(-1.6680,-60.2760)"));
+
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocumentWithExpectationSuffix(kExpected, kFuzzyDiffOptions);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), dl);
 }
 
 TEST_F(FPDFEditEmbedderTest, SetPositionsBengali2) {
@@ -1026,12 +1044,16 @@ TEST_F(FPDFEditEmbedderTest, SetPositionsBengali2) {
 
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
 
-  static constexpr char kExpected[] = "set_positions_bengali2";
-  ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-  CompareBitmapWithExpectationSuffix(page_bitmap.get(), kExpected);
+  std::string dl = RenderPageToDisplayList(page.get());
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(14.3200,0.0000)"));
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(74.7400,0.0000)"));
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocumentWithExpectationSuffix(kExpected);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), dl);
 }
 
 TEST_F(FPDFEditEmbedderTest, SetPositionsBengali3) {
@@ -1110,13 +1132,17 @@ TEST_F(FPDFEditEmbedderTest, SetPositionsBengali3) {
 
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
 
-  static constexpr char kExpected[] = "set_positions_bengali3";
-  ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-  CompareBitmapWithExpectationSuffix(page_bitmap.get(), kExpected,
-                                     kFuzzyDiffOptions);
+  std::string dl = RenderPageToDisplayList(page.get());
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(14.3200,0.0000)"));
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(55.7400,0.0000)"));
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(12.0400,0.0000)"));
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocumentWithExpectationSuffix(kExpected);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), dl);
 }
 
 TEST_F(FPDFEditEmbedderTest, SetCharcodesBadParams) {
@@ -2992,11 +3018,18 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), text_object1));
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(), kBottomTextPng);
+    EXPECT_THAT(
+        ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+        testing::ElementsAre("I'm at the bottom of the page"));
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-    VerifySavedDocumentWithExpectationSuffix(kBottomTextPng);
+    ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_document);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderSavedPageToDisplayList(saved_page.get())),
+                testing::ElementsAre("I'm at the bottom of the page"));
   }
 
   // Try another font
@@ -3010,14 +3043,20 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), text_object2));
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
-    static constexpr char kBottomTextAddedBoldTextPng[] =
-        "bottom_text_added_bold_text";
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kBottomTextAddedBoldTextPng);
+    EXPECT_THAT(
+        ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+        testing::ElementsAre("I'm at the bottom of the page",
+                             "Hi, I'm Bold. Times New Roman Bold."));
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-    VerifySavedDocumentWithExpectationSuffix(kBottomTextAddedBoldTextPng);
+    ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_document);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderSavedPageToDisplayList(saved_page.get())),
+                testing::ElementsAre("I'm at the bottom of the page",
+                                     "Hi, I'm Bold. Times New Roman Bold."));
   }
 
   // And some randomly transformed text
@@ -3030,15 +3069,22 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText) {
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), text_object3));
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   {
-    static constexpr char kBottomTextAddedBoldAndStretchedTextPng[] =
-        "bottom_text_added_bold_and_stretched_text";
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kBottomTextAddedBoldAndStretchedTextPng);
+    EXPECT_THAT(
+        ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+        testing::ElementsAre("I'm at the bottom of the page",
+                             "Hi, I'm Bold. Times New Roman Bold.",
+                             "Can you read me? <:)>"));
 
     EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-    VerifySavedDocumentWithExpectationSuffix(
-        kBottomTextAddedBoldAndStretchedTextPng);
+    ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_document);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+    EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                    RenderSavedPageToDisplayList(saved_page.get())),
+                testing::ElementsAre("I'm at the bottom of the page",
+                                     "Hi, I'm Bold. Times New Roman Bold.",
+                                     "Can you read me? <:)>"));
   }
 
   FS_MATRIX matrix;
@@ -3565,8 +3611,9 @@ TEST_F(FPDFEditEmbedderTest, AddStandardFontText2) {
   EXPECT_TRUE(FPDFText_SetText(text_object, text.get()));
   FPDFPageObj_Transform(text_object, 1, 0, 0, 1, 20, 20);
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), text_object));
-  ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-  CompareBitmapWithExpectationSuffix(page_bitmap.get(), kBottomTextPng);
+  EXPECT_THAT(
+      ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+      testing::ElementsAre("I'm at the bottom of the page"));
 }
 
 TEST_F(FPDFEditEmbedderTest, LoadStandardFonts) {
@@ -3917,8 +3964,9 @@ TEST_F(FPDFEditEmbedderTest, AddTrueTypeFontText) {
     EXPECT_TRUE(FPDFText_SetText(text_object, text.get()));
     FPDFPageObj_Transform(text_object, 1, 0, 0, 1, 400, 400);
     EXPECT_TRUE(FPDFPage_InsertObject(page.get(), text_object));
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(), kLoadedTextPng);
+    EXPECT_THAT(
+        ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+        testing::ElementsAre("I am testing my loaded font, WEE."));
 
     // Add some more text, same font
     FPDF_PAGEOBJECT text_object2 =
@@ -3928,14 +3976,22 @@ TEST_F(FPDFEditEmbedderTest, AddTrueTypeFontText) {
     FPDFPageObj_Transform(text_object2, 1, 0, 0, 1, 200, 200);
     EXPECT_TRUE(FPDFPage_InsertObject(page.get(), text_object2));
   }
-  static constexpr char kTruetypeFontTextPng[] = "truetype_font_text";
-  ScopedFPDFBitmap page_bitmap2 = RenderPage(page.get());
-  CompareBitmapWithExpectationSuffix(page_bitmap2.get(), kTruetypeFontTextPng);
+  EXPECT_THAT(
+      ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+      testing::ElementsAre("I am testing my loaded font, WEE.",
+                           "Bigger font size"));
 
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  VerifySavedDocumentWithExpectationSuffix(kTruetypeFontTextPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(ExtractTextLinesFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              testing::ElementsAre("I am testing my loaded font, WEE.",
+                                   "Bigger font size"));
 }
 
 TEST_F(FPDFEditEmbedderTest, TransformAnnot) {
@@ -3997,19 +4053,22 @@ TEST_F(FPDFEditEmbedderTest, AddCIDFontText) {
     EXPECT_TRUE(FPDFPage_InsertObject(page.get(), text_object2));
   }
 
-  // Check that the text renders properly.
-  static constexpr char kJapaneseCidFontTextPng[] = "japanese_cid_font_text";
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kJapaneseCidFontTextPng);
-  }
+  EXPECT_THAT(
+      ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+      testing::ElementsAre("ABCDEFGhijklmnop.", "こんにちは世界。ここに1番"));
 
   // Save the document.
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  VerifySavedDocumentWithExpectationSuffix(kJapaneseCidFontTextPng);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(
+      ExtractTextLinesFromDisplayList(
+          RenderSavedPageToDisplayList(saved_page.get())),
+      testing::ElementsAre("ABCDEFGhijklmnop.", "こんにちは世界。ここに1番"));
 }
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 
@@ -4477,11 +4536,10 @@ TEST_F(FPDFEditEmbedderTest, AddMarkedText) {
   EXPECT_EQ(kBlobLen, out_buffer_len);
   EXPECT_EQ(pdfium::span(kBlobData), blob_buffer);
 
-  // Render and check the bitmap is the expected one.
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(), kLoadedTextPng);
-  }
+  // Render and check the display list is the expected one.
+  EXPECT_THAT(
+      ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+      testing::ElementsAre("I am testing my loaded font, WEE."));
 
   // Now save the result.
   EXPECT_EQ(1, FPDFPage_CountObjects(page.get()));
@@ -4547,11 +4605,10 @@ TEST_F(FPDFEditEmbedderTest, AddMarkedTextWithFloat) {
   EXPECT_TRUE(FPDFPageObjMark_GetParamFloatValue(mark, "Pi", &float_value));
   EXPECT_FLOAT_EQ(3.14159f, float_value);
 
-  // Render and check the bitmap is the expected one.
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(), kLoadedTextPng);
-  }
+  // Render and check the display list is the expected one.
+  EXPECT_THAT(
+      ExtractTextLinesFromDisplayList(RenderPageToDisplayList(page.get())),
+      testing::ElementsAre("I am testing my loaded font, WEE."));
 
   // Now save the result.
   EXPECT_EQ(1, FPDFPage_CountObjects(page.get()));
@@ -5963,14 +6020,16 @@ TEST_F(FPDFEditEmbedderTest, Bug410996566) {
   }
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
 
-  static constexpr char kExpected[] = "bug_410996566";
-  {
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), kExpected);
-  }
+  std::string dl = RenderPageToDisplayList(page.get());
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(9.8640,0.0000)"));
+  EXPECT_THAT(dl, testing::HasSubstr("origin=(68.4600,0.0000)"));
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocumentWithExpectationSuffix(kExpected);
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(RenderSavedPageToDisplayList(saved_page.get()), dl);
 }
 
 TEST_F(FPDFEditEmbedderTest, Bug461845674) {
