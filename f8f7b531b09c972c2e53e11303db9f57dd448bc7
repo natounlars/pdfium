@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738aa756_01ec5275",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-09T17:58:11Z",
+      "side": 1,
+      "message": "Do you want to be properly credited here?",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0d9cbb_1bb5274b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-09T17:58:11Z",
+      "side": 1,
+      "message": "I don\u0027t know why Copybara likes to add this, but not useful in PDFium which doesn\u0027t use GWSQ.",
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
