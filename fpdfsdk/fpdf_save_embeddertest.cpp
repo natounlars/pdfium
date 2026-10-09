@@ -5,7 +5,10 @@
 #include <algorithm>
 #include <array>
 #include <iterator>
+#include <optional>
 #include <string>
+#include <string_view>
+#include <utility>
 #include <vector>
 
 #include "core/fxcrt/fx_coordinates.h"
@@ -29,6 +32,62 @@ using testing::ElementsAreArray;
 using testing::HasSubstr;
 using testing::Not;
 using testing::StartsWith;
+
+namespace {
+
+std::optional<uint32_t> ParseHex4(std::string_view hex) {
+  if (hex.size() < 4) {
+    return std::nullopt;
+  }
+  uint32_t val = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    char c = hex[i];
+    val <<= 4;
+    if (c >= '0' && c <= '9') {
+      val |= (c - '0');
+    } else if (c >= 'A' && c <= 'F') {
+      val |= (c - 'A' + 10);
+    } else if (c >= 'a' && c <= 'f') {
+      val |= (c - 'a' + 10);
+    } else {
+      return std::nullopt;
+    }
+  }
+  return val;
+}
+
+std::vector<std::vector<uint32_t>> ExtractLinesOfCodepointsFromDisplayList(
+    const std::string& display_list) {
+  std::vector<std::vector<uint32_t>> lines;
+  size_t pos = 0;
+  while ((pos = display_list.find("DrawDeviceText", pos)) !=
+         std::string::npos) {
+    size_t line_end = display_list.find('\n', pos);
+    if (line_end == std::string::npos) {
+      line_end = display_list.size();
+    }
+    std::string_view line(&display_list[pos], line_end - pos);
+    std::vector<uint32_t> codepoints;
+    size_t u_pos = 0;
+    while ((u_pos = line.find("u=U+", u_pos)) != std::string_view::npos) {
+      u_pos += 4;
+      if (u_pos + 4 <= line.size()) {
+        std::optional<uint32_t> codepoint = ParseHex4(line.substr(u_pos, 4));
+        if (codepoint.has_value()) {
+          codepoints.push_back(codepoint.value());
+        }
+        u_pos += 4;
+      }
+    }
+    if (!codepoints.empty()) {
+      lines.push_back(std::move(codepoints));
+    }
+    pos = line_end;
+  }
+  return lines;
+}
+
+}  // namespace
 
 class FPDFSaveEmbedderTest : public EmbedderTest {};
 
@@ -318,7 +377,6 @@ TEST_F(FPDFSaveEmbedderTest, IncrementalSaveWithModifications) {
 
 class FPDFSaveWithFontSubsetEmbedderTest : public FPDFSaveEmbedderTest {
  public:
-  static constexpr char kSaveNewTextFilename[] = "save_new_text";
   static constexpr std::array<FPDF_WCHAR, 38> kExpectedSingleTextAdded = {
       // "Hello, world!\r\n"
       'H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!', '\r',
@@ -410,8 +468,15 @@ TEST_F(FPDFSaveWithFontSubsetEmbedderTest, SaveWithoutSubsetWithNewText) {
   ASSERT_NO_FATAL_FAILURE(InsertNewTextObject(
       page.get(), font.get(), text.get(), CFX_PointF(10.0f, 10.0f)));
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  CompareBitmapWithExpectationSuffix(bitmap.get(), kSaveNewTextFilename);
+  const std::vector<std::vector<uint32_t>> kExpectedLines = {
+      {'H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'},
+      {'G', 'o', 'o', 'd', 'b', 'y', 'e', ',', ' ', 'w', 'o', 'r', 'l', 'd',
+       '!'},
+      {0x8FD9, 0x662F, 0x7B2C, 0x4E00, 0xF906, 0x3002},
+  };
+  EXPECT_EQ(ExtractLinesOfCodepointsFromDisplayList(
+                RenderLoadedPageToDisplayList(page.get())),
+            kExpectedLines);
 
   // Verify the file size increase is larger when not subsetting the new text's
   // font.
@@ -420,7 +485,15 @@ TEST_F(FPDFSaveWithFontSubsetEmbedderTest, SaveWithoutSubsetWithNewText) {
   EXPECT_EQ(5004u, GetString().size());
 
   // Verify the text is visible.
-  VerifySavedDocumentWithExpectationSuffix(kSaveNewTextFilename);
+  {
+    ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_doc);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+    EXPECT_EQ(ExtractLinesOfCodepointsFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              kExpectedLines);
+  }
 
   TestExtractedFont(kExpectedSingleTextAdded);
 }
@@ -438,8 +511,15 @@ TEST_F(FPDFSaveWithFontSubsetEmbedderTest, SaveWithSubsetWithNewText) {
   ASSERT_NO_FATAL_FAILURE(InsertNewTextObject(
       page.get(), font.get(), text.get(), CFX_PointF(10.0f, 10.0f)));
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  CompareBitmapWithExpectationSuffix(bitmap.get(), kSaveNewTextFilename);
+  const std::vector<std::vector<uint32_t>> kExpectedLines = {
+      {'H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'},
+      {'G', 'o', 'o', 'd', 'b', 'y', 'e', ',', ' ', 'w', 'o', 'r', 'l', 'd',
+       '!'},
+      {0x8FD9, 0x662F, 0x7B2C, 0x4E00, 0xF906, 0x3002},
+  };
+  EXPECT_EQ(ExtractLinesOfCodepointsFromDisplayList(
+                RenderLoadedPageToDisplayList(page.get())),
+            kExpectedLines);
 
   // Verify the file size increase is smaller when subsetting the new text's
   // font, since text only contains a subset of the characters in the test font.
@@ -448,7 +528,15 @@ TEST_F(FPDFSaveWithFontSubsetEmbedderTest, SaveWithSubsetWithNewText) {
   EXPECT_EQ(4454u, GetString().size());
 
   // Verify the text is visible.
-  VerifySavedDocumentWithExpectationSuffix(kSaveNewTextFilename);
+  {
+    ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_doc);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+    EXPECT_EQ(ExtractLinesOfCodepointsFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              kExpectedLines);
+  }
 
   TestExtractedFont(kExpectedSingleTextAdded);
 }
@@ -475,9 +563,16 @@ TEST_F(FPDFSaveWithFontSubsetEmbedderTest,
   ASSERT_NO_FATAL_FAILURE(InsertNewTextObject(
       page.get(), font2.get(), text2.get(), CFX_PointF(10.0f, 150.0f)));
 
-  constexpr char kSaveMultipleFontsFilename[] = "save_multiple_fonts";
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  CompareBitmapWithExpectationSuffix(bitmap.get(), kSaveMultipleFontsFilename);
+  const std::vector<std::vector<uint32_t>> kExpectedLines = {
+      {'H', 'e', 'l', 'l', 'o', ',', ' ', 'w', 'o', 'r', 'l', 'd', '!'},
+      {'G', 'o', 'o', 'd', 'b', 'y', 'e', ',', ' ', 'w', 'o', 'r', 'l', 'd',
+       '!'},
+      {0x8FD9, 0x662F, 0x7B2C, 0x4E00, 0xF906, 0x3002},
+      {'H', 'e', 'l', 'l', 'o', 0x00A0, 'a', 'g', 'a', 'i', 'n', '.'},
+  };
+  EXPECT_EQ(ExtractLinesOfCodepointsFromDisplayList(
+                RenderLoadedPageToDisplayList(page.get())),
+            kExpectedLines);
 
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_SUBSET_NEW_FONTS));
   EXPECT_THAT(GetString(), StartsWith("%PDF-1.7\r\n"));
@@ -486,7 +581,15 @@ TEST_F(FPDFSaveWithFontSubsetEmbedderTest,
   EXPECT_NEAR(GetString().size(), 12000u, 500u);
 
   // Verify the text is visible.
-  VerifySavedDocumentWithExpectationSuffix(kSaveMultipleFontsFilename);
+  {
+    ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_doc);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+    EXPECT_EQ(ExtractLinesOfCodepointsFromDisplayList(
+                  RenderSavedPageToDisplayList(saved_page.get())),
+              kExpectedLines);
+  }
 
   std::vector<FPDF_WCHAR> expected_multiple_text_added;
   expected_multiple_text_added.reserve(kExpectedSingleTextAdded.size() +
