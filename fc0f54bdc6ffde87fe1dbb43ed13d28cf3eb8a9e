@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d947d5c0_f07090db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-09T23:37:26Z",
+      "side": 1,
+      "message": "I\u0027m leaning towards not adding \"no_brotli\" builders and just always build with brotli support. If the config breaks, which is hopefully unlikely, those who care can submit a CL to fix it.",
+      "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
