@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3299ab9_01e7d0dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-09T20:12:56Z",
+      "side": 1,
+      "message": "I was actually hoping my @google.com mail address would not be published. Is that possible?",
+      "parentUuid": "738aa756_01ec5275",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0d9cbb_1bb5274b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2026-10-09T17:58:11Z",
       "side": 1,
       "message": "I don\u0027t know why Copybara likes to add this, but not useful in PDFium which doesn\u0027t use GWSQ.",
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1e8373_e2214bbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-09T20:12:56Z",
+      "side": 1,
+      "message": "Do you want me to remove the GWSQ line?",
+      "parentUuid": "7b0d9cbb_1bb5274b",
       "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
