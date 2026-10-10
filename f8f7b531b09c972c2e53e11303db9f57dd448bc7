@@ -72,6 +72,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d9c4c5_cc9f3ad9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-10T12:20:29Z",
+      "side": 1,
+      "message": "Nvm. It\u0027s already public thanks to my SAPI work.",
+      "parentUuid": "85787e6f_9be879c6",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 30
+      },
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b0d9cbb_1bb5274b",
@@ -121,6 +145,24 @@
       "side": 1,
       "message": "Yes please.",
       "parentUuid": "2c1e8373_e2214bbd",
+      "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f272254_682fc439",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-10T12:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76006d1_e36dd3bf",
       "revId": "f8f7b531b09c972c2e53e11303db9f57dd448bc7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
