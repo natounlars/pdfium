@@ -34,6 +34,24 @@
       "parentUuid": "d947d5c0_f07090db",
       "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa598e2_6856d4c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-10T05:04:11Z",
+      "side": 1,
+      "message": "I would want to keep this because of a few reasons.\n\n1. Detection latency: If a bad CL lands, usually CI catches it; removing these bots from CI removes the fact that issues with brotli disabled are caught. The tree closures don\u0027t catch it either because the bot is not present. Only an embedder eventually catches and reports it, which takes time for them, of course.\n\n2. BrotliDecode is new: At this time, BrotliDecode is still pretty new, with Acrobat and Preview still not supporting it, and so many people may disable Brotli as they compile, at least for now, because it reduces their binary size for a feature most writers and some readers still don\u0027t support.\n\n3. The CI bloat is small and temporary: These _no_brotli builders aren\u0027t likely to stay forever; they would likely be removed at some point in the future after getting perspectives from the community (maybe around when preview/acrobat gets brotli support) so they can adapt. Also, these replace the existing _brotli builders, so bot count doesn\u0027t increase.\n\nLet me know any reasons why you\u0027d not like to add the _no_brotli builders; there may be something I may have missed.",
+      "parentUuid": "a3afaacc_5ed12098",
+      "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
