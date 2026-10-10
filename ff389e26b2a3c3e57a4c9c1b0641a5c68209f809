@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9ec898_7ef5f74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-10T04:48:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure this actually helps. The safely problem with strcmp() is if the caller passes in a string that is not null terminated, then strcmp() can read it past the end. For that reason, strcmp() has been marked as unsafe. Here, this is just bypassing that through a std::string_view loophole.",
+      "revId": "ff389e26b2a3c3e57a4c9c1b0641a5c68209f809",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
