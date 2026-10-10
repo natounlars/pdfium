@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6c9752_fecc112e",
+        "filename": "core/fpdfapi/parser/cpdf_security_handler_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-10T20:28:53Z",
+      "side": 1,
+      "message": "Isn\u0027t this a duplicate of the code added in fpdfsdk/fpdf_edit_embeddertest.cpp?",
+      "revId": "4b1850f77e287051bb1f6b629666d2eb8450c984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f91f48e_0f9a050e",
+        "filename": "core/fpdfapi/parser/cpdf_security_handler_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-10T20:28:53Z",
+      "side": 1,
+      "message": "Instead of doing all this parsing and selectively choosing what to match, WDYT about just matching the entire string? \"DrawDeviceText font\u003d\"Times New Roman\" size\u003d12.0000 color\u003d0xff000000 ... (idx\u003d4,u\u003dU+0021,origin\u003d(60.6600,0.0000))]\"\n\nIt would be a bit verbose, but very simple. Can use constants in testing/embedder_test_constants.h for common ones like hello_world.",
+      "revId": "4b1850f77e287051bb1f6b629666d2eb8450c984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483d10eb_a03ab425",
+        "filename": "core/fpdfapi/parser/cpdf_security_handler_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-10T20:28:53Z",
+      "side": 1,
+      "message": "Take a std::string_view from `display_list` and then call substr()?",
+      "revId": "4b1850f77e287051bb1f6b629666d2eb8450c984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
