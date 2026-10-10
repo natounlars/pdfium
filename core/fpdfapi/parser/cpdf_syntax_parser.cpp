@@ -92,13 +92,20 @@ CPDF_SyntaxParser::CPDF_SyntaxParser(
     : CPDF_SyntaxParser(
           pdfium::MakeRetain<CPDF_ReadValidator>(std::move(pFileAccess),
                                                  nullptr),
-          0) {}
+          0,
+          nullptr) {}
 
 CPDF_SyntaxParser::CPDF_SyntaxParser(RetainPtr<CPDF_ReadValidator> validator,
                                      FX_FILESIZE HeaderOffset)
+    : CPDF_SyntaxParser(std::move(validator), HeaderOffset, nullptr) {}
+
+CPDF_SyntaxParser::CPDF_SyntaxParser(RetainPtr<CPDF_ReadValidator> validator,
+                                     FX_FILESIZE header_offset,
+                                     WeakPtr<ByteStringPool> pool)
     : file_access_(std::move(validator)),
-      header_offset_(HeaderOffset),
-      file_len_(file_access_->GetSize()) {
+      header_offset_(header_offset),
+      file_len_(file_access_->GetSize()),
+      pool_(std::move(pool)) {
   DCHECK_LE(header_offset_, file_len_);
 }
 
