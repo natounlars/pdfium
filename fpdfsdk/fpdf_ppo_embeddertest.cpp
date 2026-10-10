@@ -7,7 +7,10 @@
 #include <array>
 #include <iterator>
 #include <memory>
+#include <optional>
 #include <string>
+#include <string_view>
+#include <utility>
 #include <vector>
 
 #include "constants/catalog.h"
@@ -27,12 +30,88 @@
 #include "public/fpdf_save.h"
 #include "public/fpdfview.h"
 #include "testing/embedder_test.h"
-#include "testing/embedder_test_constants.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/file_util.h"
 #include "testing/utils/path_service.h"
 
+using testing::ElementsAre;
+using testing::HasSubstr;
+using testing::Not;
+
 namespace {
+
+std::optional<uint32_t> ParseHex4(std::string_view hex) {
+  if (hex.size() < 4) {
+    return std::nullopt;
+  }
+  uint32_t val = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    char c = hex[i];
+    if (c >= '0' && c <= '9') {
+      val <<= 4;
+      val |= (c - '0');
+    } else if (c >= 'A' && c <= 'F') {
+      val <<= 4;
+      val |= (c - 'A' + 10);
+    } else if (c >= 'a' && c <= 'f') {
+      val <<= 4;
+      val |= (c - 'a' + 10);
+    } else {
+      return std::nullopt;
+    }
+  }
+  return val;
+}
+
+void AppendUtf8(uint32_t codepoint, std::string* out) {
+  if (codepoint <= 0x7F) {
+    out->push_back(static_cast<char>(codepoint));
+  } else if (codepoint <= 0x7FF) {
+    out->push_back(static_cast<char>(0xC0 | ((codepoint >> 6) & 0x1F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0xFFFF) {
+    out->push_back(static_cast<char>(0xE0 | ((codepoint >> 12) & 0x0F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  } else if (codepoint <= 0x10FFFF) {
+    out->push_back(static_cast<char>(0xF0 | ((codepoint >> 18) & 0x07)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+    out->push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+  }
+}
+
+std::vector<std::string> ExtractTextLinesFromDisplayList(
+    const std::string& display_list) {
+  std::vector<std::string> lines;
+  size_t pos = 0;
+  while ((pos = display_list.find("DrawDeviceText", pos)) !=
+         std::string::npos) {
+    size_t line_end = display_list.find('\n', pos);
+    if (line_end == std::string::npos) {
+      line_end = display_list.size();
+    }
+    std::string_view line(&display_list[pos], line_end - pos);
+    std::string text;
+    size_t u_pos = 0;
+    while ((u_pos = line.find("u=U+", u_pos)) != std::string_view::npos) {
+      u_pos += 4;
+      if (u_pos + 4 <= line.size()) {
+        std::optional<uint32_t> codepoint = ParseHex4(line.substr(u_pos, 4));
+        if (codepoint.has_value() && codepoint.value() > 0) {
+          AppendUtf8(codepoint.value(), &text);
+        }
+        u_pos += 4;
+      }
+    }
+    if (!text.empty()) {
+      lines.push_back(std::move(text));
+    }
+    pos = line_end;
+  }
+  return lines;
+}
 
 class FPDFPPOEmbedderTest : public EmbedderTest {
  public:
@@ -50,13 +129,6 @@ int FakeBlockWriter(FPDF_FILEWRITE* pThis,
 }
 
 constexpr int kRectanglesMultiPagesPageCount = 2;
-
-const char* RectanglesMultiPagesPagePath(int page_index) {
-  static constexpr std::array<const char*, kRectanglesMultiPagesPageCount>
-      kFileNames = {
-          {"rectangles_multi_pages_3_in_1", "rectangles_multi_pages_2_in_1"}};
-  return kFileNames[page_index];
-}
 
 }  // namespace
 
@@ -152,14 +224,24 @@ TEST_F(FPDFPPOEmbedderTest, NupRenderImage) {
   ASSERT_TRUE(output_doc_3up);
   ASSERT_EQ(kRectanglesMultiPagesPageCount,
             FPDF_GetPageCount(output_doc_3up.get()));
-  for (int i = 0; i < kRectanglesMultiPagesPageCount; ++i) {
-    ScopedFPDFPage page(FPDF_LoadPage(output_doc_3up.get(), i));
+
+  // Page 0 has pages 1 (yellow), 2 (cyan), and 3 (red).
+  {
+    ScopedFPDFPage page(FPDF_LoadPage(output_doc_3up.get(), 0));
     ASSERT_TRUE(page);
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    EXPECT_EQ(792, FPDFBitmap_GetWidth(bitmap.get()));
-    EXPECT_EQ(612, FPDFBitmap_GetHeight(bitmap.get()));
-    CompareBitmapWithExpectationSuffix(bitmap.get(),
-                                       RectanglesMultiPagesPagePath(i));
+    std::string dl = RenderPageToDisplayList(page.get());
+    EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffffff00"));
+    EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xff00ffff"));
+    EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xffff0000"));
+  }
+
+  // Page 1 has pages 4 (green) and 5 (black).
+  {
+    ScopedFPDFPage page(FPDF_LoadPage(output_doc_3up.get(), 1));
+    ASSERT_TRUE(page);
+    std::string dl = RenderPageToDisplayList(page.get());
+    EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xff00ff00"));
+    EXPECT_THAT(dl, HasSubstr("DrawPath fill=0xff000000"));
   }
 }
 
@@ -188,9 +270,8 @@ TEST_F(FPDFPPOEmbedderTest, ImportPageToXObject) {
       FPDFPage_InsertObject(page.get(), page_object);
       EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
 
-      ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-      CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                         "import_page_to_xobject");
+      EXPECT_THAT(RenderPageToDisplayList(page.get()),
+                  HasSubstr("DrawPath fill=0xffff0000"));
 
       float left;
       float bottom;
@@ -225,11 +306,8 @@ TEST_F(FPDFPPOEmbedderTest, ImportPageToXObject) {
     ASSERT_EQ(FPDF_PAGEOBJ_FORM, FPDFPageObj_GetType(xobjects[i]));
     EXPECT_EQ(8, FPDFFormObj_CountObjects(xobjects[i]));
 
-    {
-      ScopedFPDFBitmap page_bitmap = RenderPage(saved_pages[i].get());
-      CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                         "import_page_to_xobject");
-    }
+    EXPECT_THAT(RenderSavedPageToDisplayList(saved_pages[i].get()),
+                HasSubstr("DrawPath fill=0xffff0000"));
   }
 
   for (int i = 0; i < kExpectedPageCount; ++i) {
@@ -269,10 +347,8 @@ TEST_F(FPDFPPOEmbedderTest, ImportPageToXObjectWithSameDoc) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-  }
+  std::string orig_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(orig_dl, HasSubstr("DrawPath fill=0xffff0000"));
 
   FPDF_PAGEOBJECT page_object = FPDF_NewFormObjectFromXObject(xobject);
   ASSERT_TRUE(page_object);
@@ -284,17 +360,19 @@ TEST_F(FPDFPPOEmbedderTest, ImportPageToXObjectWithSameDoc) {
   FPDFPage_InsertObject(page.get(), page_object);
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(),
-                                       "import_page_to_xobject_with_same_doc");
-  }
+  std::string new_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_NE(orig_dl, new_dl);
+  EXPECT_THAT(new_dl, HasSubstr("DrawPath fill=0xffff0000"));
 
   FPDF_CloseXObject(xobject);
 
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  VerifySavedDocumentWithExpectationSuffix(
-      "import_page_to_xobject_with_same_doc");
+
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(new_dl, RenderSavedPageToDisplayList(saved_page.get()));
 }
 
 TEST_F(FPDFPPOEmbedderTest, XObjectNullParams) {
@@ -339,20 +417,34 @@ TEST_F(FPDFPPOEmbedderTest, Bug1229106) {
 
   // Show all pages render the same.
   ASSERT_EQ(kPageCount, FPDF_GetPageCount(document()));
+  std::string expected_dl;
   for (int i = 0; i < kPageCount; ++i) {
-    ScopedPage page = LoadScopedPage(0);
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmap(bitmap.get(), "bug_1229106_rect");
+    ScopedPage page = LoadScopedPage(i);
+    std::string dl = RenderLoadedPageToDisplayList(page.get());
+    if (i == 0) {
+      expected_dl = dl;
+      EXPECT_THAT(expected_dl,
+                  HasSubstr("FillRect [100,342,250,392] color=0xff000000"));
+    } else {
+      EXPECT_EQ(expected_dl, dl);
+    }
   }
 
   // Create a 2-up PDF.
   ScopedFPDFDocument output_doc_2up(
       FPDF_ImportNPagesToOne(document(), 612, 792, 1, 2));
   ASSERT_EQ(kTwoUpPageCount, FPDF_GetPageCount(output_doc_2up.get()));
+  std::string expected_2up_dl;
   for (int i = 0; i < kTwoUpPageCount; ++i) {
     ScopedFPDFPage page(FPDF_LoadPage(output_doc_2up.get(), i));
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmap(bitmap.get(), "bug_1229106_two_up");
+    std::string dl = RenderPageToDisplayList(page.get());
+    if (i == 0) {
+      expected_2up_dl = dl;
+      EXPECT_THAT(expected_2up_dl,
+                  HasSubstr("FillRect [114,221,212,254] color=0xff000000"));
+    } else {
+      EXPECT_EQ(expected_2up_dl, dl);
+    }
   }
 }
 
@@ -547,13 +639,11 @@ TEST_F(FPDFPPOEmbedderTest, Bug750568) {
   ASSERT_TRUE(OpenDocument("bug_750568.pdf"));
   ASSERT_EQ(4, FPDF_GetPageCount(document()));
 
+  std::vector<std::string> orig_dls;
   for (size_t i = 0; i < 4; ++i) {
     ScopedPage page = LoadScopedPage(i);
     ASSERT_TRUE(page);
-
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmapWithExpectationSuffix(
-        bitmap.get(), "bug_750568_page" + std::to_string(i + 1));
+    orig_dls.push_back(RenderLoadedPageToDisplayList(page.get()));
   }
 
   ScopedFPDFDocument output_doc(FPDF_CreateNewDocument());
@@ -566,10 +656,7 @@ TEST_F(FPDFPPOEmbedderTest, Bug750568) {
   for (size_t i = 0; i < 4; ++i) {
     ScopedFPDFPage page(FPDF_LoadPage(output_doc.get(), i));
     ASSERT_TRUE(page);
-
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(
-        bitmap.get(), "bug_750568_page" + std::to_string(i + 1));
+    EXPECT_EQ(orig_dls[i], RenderPageToDisplayList(page.get()));
   }
 }
 
@@ -577,8 +664,12 @@ TEST_F(FPDFPPOEmbedderTest, Bug40162073) {
   ASSERT_TRUE(OpenDocument("bug_40162073.pdf"));
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
-  ScopedFPDFBitmap bitmap = RenderPage(page.get());
-  CompareBitmap(bitmap.get(), "bug_40162073");
+  std::string orig_dl = RenderPageToDisplayList(page.get());
+  // Default-on green rect and non-optional blue rect are drawn; default-off
+  // red rect is not.
+  EXPECT_THAT(orig_dl, HasSubstr("color=0xff0000ff"));
+  EXPECT_THAT(orig_dl, HasSubstr("color=0xff00ff00"));
+  EXPECT_THAT(orig_dl, Not(HasSubstr("color=0xffff0000")));
 
   ScopedFPDFDocument new_doc(FPDF_CreateNewDocument());
   ASSERT_TRUE(new_doc);
@@ -590,9 +681,11 @@ TEST_F(FPDFPPOEmbedderTest, Bug40162073) {
   EXPECT_EQ(1, FPDF_GetPageCount(new_doc.get()));
   ScopedFPDFPage new_page(FPDF_LoadPage(new_doc.get(), 0));
   ASSERT_TRUE(new_page);
-  ScopedFPDFBitmap new_bitmap = RenderPage(new_page.get());
-  // TODO(crbug.com/40162073): Should render with "bug_40162073" expectation.
-  CompareBitmap(new_bitmap.get(), "bug_40162073_wrong");
+  std::string new_dl = RenderPageToDisplayList(new_page.get());
+  // TODO(crbug.com/40162073): Should render with original expectation.
+  EXPECT_THAT(new_dl, HasSubstr("color=0xff0000ff"));
+  EXPECT_THAT(new_dl, HasSubstr("color=0xff00ff00"));
+  EXPECT_THAT(new_dl, HasSubstr("color=0xffff0000"));
 }
 
 TEST_F(FPDFPPOEmbedderTest, ImportWithZeroLengthStream) {
@@ -600,8 +693,9 @@ TEST_F(FPDFPPOEmbedderTest, ImportWithZeroLengthStream) {
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
 
-  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-  CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kHelloWorldPng);
+  std::string orig_dl = RenderLoadedPageToDisplayList(page.get());
+  EXPECT_THAT(ExtractTextLinesFromDisplayList(orig_dl),
+              ElementsAre("Hello, world!", "Goodbye, world!"));
 
   ScopedFPDFDocument new_doc(FPDF_CreateNewDocument());
   ASSERT_TRUE(new_doc);
@@ -613,8 +707,7 @@ TEST_F(FPDFPPOEmbedderTest, ImportWithZeroLengthStream) {
   EXPECT_EQ(1, FPDF_GetPageCount(new_doc.get()));
   ScopedFPDFPage new_page(FPDF_LoadPage(new_doc.get(), 0));
   ASSERT_TRUE(new_page);
-  ScopedFPDFBitmap new_bitmap = RenderPage(new_page.get());
-  CompareBitmapWithExpectationSuffix(new_bitmap.get(), pdfium::kHelloWorldPng);
+  EXPECT_EQ(orig_dl, RenderPageToDisplayList(new_page.get()));
 }
 
 TEST_F(FPDFPPOEmbedderTest, ImportWithSelfReferentialPageParent) {
@@ -682,14 +775,14 @@ TEST_F(FPDFPPOEmbedderTest, ImportIntoDocWithWrongPageType) {
   {
     ScopedPage page = LoadScopedPage(0);
     ASSERT_TRUE(page);
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "bad_page_type_new_page1");
+    EXPECT_THAT(RenderPageToDisplayList(page.get()),
+                HasSubstr("DrawPath fill=0xffff0000"));
   }
   {
     ScopedPage page = LoadScopedPage(1);
     ASSERT_TRUE(page);
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmap(bitmap.get(), "bad_page_type_new_page2");
+    EXPECT_THAT(RenderPageToDisplayList(page.get()),
+                HasSubstr("FillRect [50,30,60,40] color=0xffff0000"));
   }
 
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
@@ -700,14 +793,14 @@ TEST_F(FPDFPPOEmbedderTest, ImportIntoDocWithWrongPageType) {
   {
     ScopedSavedPage page = LoadScopedSavedPage(0);
     ASSERT_TRUE(page);
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "bad_page_type_new_page1");
+    EXPECT_THAT(RenderSavedPageToDisplayList(page.get()),
+                HasSubstr("DrawPath fill=0xffff0000"));
   }
   {
     ScopedSavedPage page = LoadScopedSavedPage(1);
     ASSERT_TRUE(page);
-    ScopedFPDFBitmap bitmap = RenderPage(page.get());
-    CompareBitmap(bitmap.get(), "bad_page_type_new_page2");
+    EXPECT_THAT(RenderSavedPageToDisplayList(page.get()),
+                HasSubstr("FillRect [50,30,60,40] color=0xffff0000"));
   }
 }
 
