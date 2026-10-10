@@ -16,6 +16,24 @@
       "message": "Leave this alone?",
       "revId": "c2edbcf052795ec3067cadb456b39cff34faa020",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f038363e_bfd31b26",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-10T00:16:39Z",
+      "side": 0,
+      "message": "Yeah, intermediate version needed these even in non-xfa, but final version doesn\u0027t.  Restored.",
+      "parentUuid": "4f11a3eb_61a65312",
+      "revId": "c2edbcf052795ec3067cadb456b39cff34faa020",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

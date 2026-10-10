@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "554c9deb_5954a01e",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-10T00:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7fc81a_da14778f",
+      "revId": "a960be204fe30ba8735927e4de7e22d4f0a2e97b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aeb7590_48bac94f",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1184a086_ba61ea6c",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-10T00:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aeb7590_48bac94f",
+      "revId": "a960be204fe30ba8735927e4de7e22d4f0a2e97b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c63b1ff_51571b97",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-10-09T23:14:18Z",
       "side": 1,
       "message": "Didn\u0027t https://pdfium-review.googlesource.com/c/160170 just get rid of this?",
+      "revId": "a960be204fe30ba8735927e4de7e22d4f0a2e97b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f149c00f_c46e694a",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-10T00:16:39Z",
+      "side": 1,
+      "message": "New small CL intersecting large old CL.  Removed.",
+      "parentUuid": "9c63b1ff_51571b97",
       "revId": "a960be204fe30ba8735927e4de7e22d4f0a2e97b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
