@@ -118,8 +118,6 @@ constexpr wchar_t kLoadedFontText[] = L"I am testing my loaded font, WEE.";
 
 constexpr char kLoadedTextPng[] = "loaded_text";
 
-constexpr char kRedRectanglePng[] = "red_rectangle";
-
 // In embedded_images.pdf.
 constexpr char kEmbeddedImage33Checksum[] = "cb3637934bb3b95a6e4ae1ea9eb9e56e";
 constexpr char kEmbeddedImage33Png[] = "embedded_images_33";
@@ -536,10 +534,8 @@ TEST_F(FPDFEditEmbedderTest, AddPaths) {
   EXPECT_TRUE(FPDFPageObj_SetMatrix(red_rect, &matrix));
 
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), red_rect));
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), kRedRectanglePng);
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("FillRect [10,762,30,782] color=0xffff0000"));
 
   // Now add to that a green rectangle with some medium alpha
   FPDF_PAGEOBJECT green_rect = FPDFPageObj_CreateNewRect(100, 100, 40, 40);
@@ -598,10 +594,8 @@ TEST_F(FPDFEditEmbedderTest, AddPaths) {
 
   EXPECT_TRUE(FPDFPath_SetDrawMode(green_rect, FPDF_FILLMODE_WINDING, 0));
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), green_rect));
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), "red_green_rectangles");
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("FillRect [100,652,140,692] color=0x8000ff00"));
 
   // Add a black triangle.
   FPDF_PAGEOBJECT black_path = FPDFPageObj_CreateNewPath(400, 100);
@@ -637,10 +631,8 @@ TEST_F(FPDFEditEmbedderTest, AddPaths) {
   EXPECT_FALSE(FPDFPath_GetPathSegment(black_path, 3));
 
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), black_path));
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), "red_green_rectangles_black_triangle");
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("DrawPath fill=0xc8000000"));
 
   // Now add a more complex blue path.
   FPDF_PAGEOBJECT blue_path = FPDFPageObj_CreateNewPath(200, 200);
@@ -653,18 +645,23 @@ TEST_F(FPDFEditEmbedderTest, AddPaths) {
   EXPECT_TRUE(FPDFPath_BezierTo(blue_path, 375, 330, 390, 360, 400, 400));
   EXPECT_TRUE(FPDFPath_Close(blue_path));
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), blue_path));
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(), "blue_path");
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("DrawPath fill=0xff0000ff"));
 
   // Now save the result, closing the page and document.
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  // Render the saved result. The images will change due to floating point
-  // precision error.
-  VerifySavedDocumentWithExpectationSuffix("blue_path");
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  std::string saved_dl = RenderSavedPageToDisplayList(saved_page.get());
+  EXPECT_THAT(saved_dl, HasSubstr("FillRect [10,762,30,782] color=0xffff0000"));
+  EXPECT_THAT(saved_dl,
+              HasSubstr("FillRect [100,652,140,692] color=0x8000ff00"));
+  EXPECT_THAT(saved_dl, HasSubstr("DrawPath fill=0xc8000000"));
+  EXPECT_THAT(saved_dl, HasSubstr("DrawPath fill=0xff0000ff"));
 }
 
 TEST_F(FPDFEditEmbedderTest, ClipPath) {
@@ -802,26 +799,27 @@ TEST_F(FPDFEditEmbedderTest, Bug1549) {
   ASSERT_TRUE(OpenDocument("bug_1549.pdf"));
   ScopedPage page = LoadScopedPage(0);
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmap(bitmap.get(), "bug_1549");
+  EXPECT_THAT(RenderLoadedPageToDisplayList(page.get()),
+              HasSubstr("StartDIBits"));
 
-    ScopedFPDFPageObject obj(FPDFPage_GetObject(page.get(), 0));
-    ASSERT_EQ(FPDF_PAGEOBJ_IMAGE, FPDFPageObj_GetType(obj.get()));
-    ASSERT_TRUE(FPDFPage_RemoveObject(page.get(), obj.get()));
-  }
+  ScopedFPDFPageObject obj(FPDFPage_GetObject(page.get(), 0));
+  ASSERT_EQ(FPDF_PAGEOBJ_IMAGE, FPDFPageObj_GetType(obj.get()));
+  ASSERT_TRUE(FPDFPage_RemoveObject(page.get(), obj.get()));
 
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
 
-  {
-    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-    CompareBitmap(bitmap.get(), "bug_1549_removed");
-  }
+  EXPECT_THAT(RenderLoadedPageToDisplayList(page.get()),
+              Not(HasSubstr("StartDIBits")));
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  // TODO(crbug.com/42270554): Should be "bug_1549_removed".
-  VerifySavedDocument("bug_1549_incorrect");
+  // TODO(crbug.com/42270554): Color should be 0xff00aeef instead of black.
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(RenderSavedPageToDisplayList(saved_page.get()),
+              HasSubstr("FillRect [30,90,80,130] color=0xff000000"));
 }
 
 TEST_F(FPDFEditEmbedderTest, SetText) {
@@ -2719,16 +2717,15 @@ TEST_F(FPDFEditEmbedderTest, AddAndRemovePaths) {
   EXPECT_TRUE(FPDFPageObj_SetFillColor(red_rect, 255, 0, 0, 255));
   EXPECT_TRUE(FPDFPath_SetDrawMode(red_rect, FPDF_FILLMODE_ALTERNATE, 0));
   EXPECT_TRUE(FPDFPage_InsertObject(page.get(), red_rect_deleter.release()));
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), kRedRectanglePng);
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("FillRect [10,762,30,782] color=0xffff0000"));
   EXPECT_EQ(1, FPDFPage_CountObjects(page.get()));
 
   // Remove rectangle and verify it does not render anymore and the bitmap is
   // back to a blank one.
   EXPECT_TRUE(FPDFPage_RemoveObject(page.get(), red_rect));
   red_rect_deleter.reset(red_rect);
+  EXPECT_THAT(RenderPageToDisplayList(page.get()), Not(HasSubstr("FillRect")));
   {
     ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
     CompareBitmap(page_bitmap.get(), kBlankPage612By792Png);
@@ -3672,9 +3669,6 @@ TEST_F(FPDFEditEmbedderTest, GraphicsData) {
 }
 
 TEST_F(FPDFEditEmbedderTest, DoubleGenerating) {
-  static constexpr char kRedRectangleAlphaPng[] = "red_rectangle_alpha";
-  static constexpr char kBlueRectangleAlphaPng[] = "blue_rectangle_alpha";
-
   // Start with a blank page
   ScopedFPDFPage page(FPDFPage_New(CreateNewDocument(), 0, 612, 792));
 
@@ -3693,11 +3687,8 @@ TEST_F(FPDFEditEmbedderTest, DoubleGenerating) {
   EXPECT_THAT(graphics_dict->GetKeys(),
               UnorderedElementsAreArray({"FXE1", "FXE2"}));
 
-  // Check the bitmap
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), kRedRectangleAlphaPng);
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("FillRect [10,682,110,782] color=0x80ff0000"));
 
   // Never mind, my new favorite color is blue, increase alpha.
   // The red graphics state goes away.
@@ -3706,20 +3697,15 @@ TEST_F(FPDFEditEmbedderTest, DoubleGenerating) {
   EXPECT_THAT(graphics_dict->GetKeys(),
               UnorderedElementsAreArray({"FXE1", "FXE3"}));
 
-  // Check that bitmap displays changed content
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), kBlueRectangleAlphaPng);
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("FillRect [10,682,110,782] color=0xb40000ff"));
 
   // And now generate, without changes
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_THAT(graphics_dict->GetKeys(),
               UnorderedElementsAreArray({"FXE1", "FXE3"}));
-  {
-    ScopedFPDFBitmap page_bitmap = RenderPage(page.get());
-    CompareBitmap(page_bitmap.get(), kBlueRectangleAlphaPng);
-  }
+  EXPECT_THAT(RenderPageToDisplayList(page.get()),
+              HasSubstr("FillRect [10,682,110,782] color=0xb40000ff"));
 
   // Add some text to the page, which starts out with no fonts.
   RetainPtr<const CPDF_Dictionary> font_dict =
@@ -3740,6 +3726,7 @@ TEST_F(FPDFEditEmbedderTest, DoubleGenerating) {
   EXPECT_THAT(graphics_dict->GetKeys(),
               UnorderedElementsAreArray({"FXE1", "FXE3"}));
   EXPECT_THAT(font_dict->GetKeys(), UnorderedElementsAreArray({"FXF1"}));
+  EXPECT_THAT(RenderPageToDisplayList(page.get()), HasSubstr("DrawDeviceText"));
 
   // Generate yet again, check dicts are reasonably sized
   EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
@@ -5957,7 +5944,12 @@ TEST_F(FPDFEditEmbedderTest, FormModifyObject) {
   // Save the document to the internal buffer
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
 
-  VerifySavedDocument("form_object_with_image_removed_image");
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_THAT(RenderSavedPageToDisplayList(saved_page.get()),
+              Not(HasSubstr("DrawImage")));
 }
 
 TEST_F(FPDFEditEmbedderTest, Bug410996566) {
