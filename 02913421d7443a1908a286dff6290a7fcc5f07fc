@@ -16,6 +16,24 @@
       "message": "Notice how there is already a check here for `name` being null. The concern with strcmp() is not whether it can take nullptr or not.",
       "revId": "02913421d7443a1908a286dff6290a7fcc5f07fc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b180e9_c27ac855",
+        "filename": "core/fpdfapi/font/cpdf_truetypefont.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-10T05:09:00Z",
+      "side": 1,
+      "message": "If the null checks are there already, I\u0027ll update this CL to have some of these names return std::string_view instead of char*. The compiler seemed to remove the -w-unsafe when the string_view trick was used, though, which is why I assumed the unsafety is from null inputs. Will update. Marking it as WIP in the mean time.",
+      "parentUuid": "4c8edca8_2acd8009",
+      "revId": "02913421d7443a1908a286dff6290a7fcc5f07fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
