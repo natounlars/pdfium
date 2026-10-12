@@ -149,8 +149,10 @@ TEST(CFXXMLInstructionTest, ParseAndReSaveInnerInstruction) {
 
   auto out_stream = pdfium::MakeRetain<StringWriteStream>();
   node->Save(out_stream);
+  // <node> has text children (the newlines around the instruction), so no
+  // newline is added after its start tag; only the instruction's own remains.
   EXPECT_EQ(
-      "<node>\n\n"
+      "<node>\n"
       "<?acrobat http://www.xfa.org/schema/xfa-template/3.3/ Display:1 ?>\n\n"
       "</node>\n",
       out_stream->ToString());

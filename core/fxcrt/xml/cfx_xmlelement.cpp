@@ -76,6 +76,30 @@ WideString CFX_XMLElement::GetTextData() const {
   return buffer;
 }
 
+namespace {
+
+// Saving adds newlines for readability, but only where they cannot change
+// content: between the children of an element that has no text children.
+// Inside elements with text (e.g. XFA data values such as <Qty>3</Qty>)
+// whitespace is significant, so a newline there would alter the value.
+bool HasOnlyElementChildren(const CFX_XMLNode* node) {
+  for (const CFX_XMLNode* child = node->GetFirstChild(); child;
+       child = child->GetNextSibling()) {
+    if (child->GetType() != CFX_XMLNode::Type::kElement) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool CanWriteNewlineAfter(const CFX_XMLNode* node) {
+  const CFX_XMLNode* parent = node->GetParent();
+  return !parent || parent->GetType() != CFX_XMLNode::Type::kElement ||
+         HasOnlyElementChildren(parent);
+}
+
+}  // namespace
+
 void CFX_XMLElement::Save(
     const RetainPtr<IFX_RetainableWriteStream>& pXMLStream) {
   ByteString bsNameEncoded = name_.ToUTF8();
@@ -91,11 +115,17 @@ void CFX_XMLElement::Save(
   }
 
   if (!GetFirstChild()) {
-    pXMLStream->WriteString(" />\n");
+    pXMLStream->WriteString(" />");
+    if (CanWriteNewlineAfter(this)) {
+      pXMLStream->WriteString("\n");
+    }
     return;
   }
 
-  pXMLStream->WriteString(">\n");
+  pXMLStream->WriteString(">");
+  if (HasOnlyElementChildren(this)) {
+    pXMLStream->WriteString("\n");
+  }
 
   for (CFX_XMLNode* pChild = GetFirstChild(); pChild;
        pChild = pChild->GetNextSibling()) {
@@ -103,7 +133,10 @@ void CFX_XMLElement::Save(
   }
   pXMLStream->WriteString("</");
   pXMLStream->WriteString(bsNameEncoded.AsStringView());
-  pXMLStream->WriteString(">\n");
+  pXMLStream->WriteString(">");
+  if (CanWriteNewlineAfter(this)) {
+    pXMLStream->WriteString("\n");
+  }
 }
 
 CFX_XMLElement* CFX_XMLElement::GetFirstChildNamed(WideStringView name) const {

@@ -142,12 +142,34 @@ TEST(CFXXMLElementTest, SaveWithChildren) {
   node.AppendLastChild(&char_data1);
 
   node.Save(stream);
+  // Text content is significant: no newlines may be added inside it.
   EXPECT_EQ(
-      "<node>\n"
+      "<node>"
       "Text Child 1"
-      "<node-child>\nText Child 2</node-child>\n"
+      "<node-child>Text Child 2</node-child>"
       "<![CDATA[Char Data]]>"
       "</node>\n",
+      stream->ToString());
+}
+
+TEST(CFXXMLElementTest, SaveElementOnlyChildrenIsPrettyPrinted) {
+  auto stream = pdfium::MakeRetain<StringWriteStream>();
+  CFX_XMLElement node(L"data");
+
+  CFX_XMLElement qty(L"Qty");
+  node.AppendLastChild(&qty);
+  CFX_XMLText qty_value(L"3");
+  qty.AppendLastChild(&qty_value);
+
+  CFX_XMLElement empty(L"Empty");
+  node.AppendLastChild(&empty);
+
+  node.Save(stream);
+  EXPECT_EQ(
+      "<data>\n"
+      "<Qty>3</Qty>\n"
+      "<Empty />\n"
+      "</data>\n",
       stream->ToString());
 }
 
