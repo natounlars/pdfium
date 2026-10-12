@@ -16,6 +16,24 @@
       "message": "Should have a comment to mention this can return an empty buffer if there is no data, or if the DIB is not backed by a contiguous buffer. In the latter case, the caller should use GetScanline().",
       "revId": "2c74c27199ff9be706825cf4eac792f6a5ded948",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee24be5_1f83534e",
+        "filename": "core/fxge/dib/cfx_dibbase.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-12T21:56:26Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "35353883_cb8d3ade",
+      "revId": "2c74c27199ff9be706825cf4eac792f6a5ded948",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
