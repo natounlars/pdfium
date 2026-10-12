@@ -16,6 +16,24 @@
       "message": "LG, but I didn\u0027t validate the math ....",
       "revId": "391eedb3dada875c07f541857d19670ddb6ff7c8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc2c12c_d4938d38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-12T23:10:18Z",
+      "side": 1,
+      "message": "Slight rewrite in patchset 2. It\u0027s test-only, so just documenting the existing behavior. The math looks ok.",
+      "parentUuid": "164a4e25_b78a9827",
+      "revId": "391eedb3dada875c07f541857d19670ddb6ff7c8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
