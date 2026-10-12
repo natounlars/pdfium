@@ -63,16 +63,12 @@ source_set("fxge") {
     "cfx_textrenderoptions.h",
     "dib/blend.cpp",
     "dib/blend.h",
-    "dib/cfx_bitmapstorer.cpp",
-    "dib/cfx_bitmapstorer.h",
     "dib/cfx_cmyk_to_srgb.cpp",
     "dib/cfx_cmyk_to_srgb.h",
     "dib/cfx_dibbase.cpp",
     "dib/cfx_dibbase.h",
     "dib/cfx_dibitmap.cpp",
     "dib/cfx_dibitmap.h",
-    "dib/cfx_imagestretcher.cpp",
-    "dib/cfx_imagestretcher.h",
     "dib/cfx_scanlinecompositor.cpp",
     "dib/cfx_scanlinecompositor.h",
     "dib/cstretchengine.cpp",
@@ -212,6 +208,10 @@ source_set("fxge") {
 
   if (pdf_use_agg || is_win) {
     sources += [
+      "dib/cfx_bitmapstorer.cpp",
+      "dib/cfx_bitmapstorer.h",
+      "dib/cfx_imagestretcher.cpp",
+      "dib/cfx_imagestretcher.h",
       "dib/cfx_imagetransformer.cpp",
       "dib/cfx_imagetransformer.h",
     ]
