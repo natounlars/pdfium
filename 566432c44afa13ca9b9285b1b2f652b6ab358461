@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d7eb2c_bc376bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T22:11:53Z",
+      "side": 1,
+      "message": "Thanks, and welcome. Is there a bug filed in the bug tracker regarding this issue?",
+      "revId": "566432c44afa13ca9b9285b1b2f652b6ab358461",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e243dbf2_ae1fa306",
+        "filename": "core/fxcrt/xml/cfx_xmlelement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T22:11:53Z",
+      "side": 1,
+      "message": "I would just fold these two routines together with an early return instead of the || ...",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4b081375_4ff667a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcrt/xml/cfx_xmlelement.cpp",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "  if (!parent) {\n    return true;\n  }\n  if (parent-\u003eGetType() !\u003d CFX_XMLNode::Type::kElement) {\n    return true;\n  }\n  return HasOnlyElementChildren(parent);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "566432c44afa13ca9b9285b1b2f652b6ab358461",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04b1320_1dabcbbb",
+        "filename": "core/fxcrt/xml/cfx_xmlelement_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T22:11:53Z",
+      "side": 1,
+      "message": "I\u0027d expect this change to be sufficient to cover testing. What does SaveElementOnlyChildrenIsPrettyPrinted add that isn\u0027t covered by this?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "093d6c96_c9731327",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcrt/xml/cfx_xmlelement_unittest.cpp",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "TEST(CFXXMLElementTest, SaveWithEntities) {\n  auto stream \u003d pdfium::MakeRetain\u003cStringWriteStream\u003e();\n  CFX_XMLElement node(L\"node\");\n  node.SetAttribute(L\"attr\", L\"a \u0026 b\");\n\n  CFX_XMLText text_child(L\"c \u003c d\");\n  node.AppendLastChild(\u0026text_child);\n\n  node.Save(stream);\n  EXPECT_EQ(\"\u003cnode attr\u003d\\\"a \u0026amp; b\\\"\u003ec \u0026lt; d\u003c/node\u003e\\n\", stream-\u003eToString());\n}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "566432c44afa13ca9b9285b1b2f652b6ab358461",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6de928_c0f66337",
+        "filename": "core/fxcrt/xml/cfx_xmlinstruction_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T22:11:53Z",
+      "side": 1,
+      "message": "comment not really needed here.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 74
+      },
+      "revId": "566432c44afa13ca9b9285b1b2f652b6ab358461",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
