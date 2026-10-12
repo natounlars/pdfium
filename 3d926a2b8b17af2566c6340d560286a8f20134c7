@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b424928b_40770b84",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T17:02:17Z",
+      "side": 1,
+      "message": "nit: /*header_offset\u003d*/ here and maybe elsewhere.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d8c872f_7e3ae6b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/parser/cpdf_syntax_parser.cpp",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "          /*header_offset\u003d*/0,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d926a2b8b17af2566c6340d560286a8f20134c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d0b3b8_77d72858",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T17:02:17Z",
+      "side": 1,
+      "message": "nit: header_offset here and in header.",
+      "range": {
+        "startLine": 99,
+        "startChar": 49,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "3d926a2b8b17af2566c6340d560286a8f20134c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d7afef_523705ff",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T17:02:17Z",
+      "side": 1,
+      "message": "do we still need this? It looks like we removed one call to this form, any remain?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2961538c_3367902d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/parser/cpdf_syntax_parser.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3d926a2b8b17af2566c6340d560286a8f20134c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
