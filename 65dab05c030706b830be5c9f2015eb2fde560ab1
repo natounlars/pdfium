@@ -16,6 +16,24 @@
       "message": "Does GetEmbedderTestDisplayListExpectationPath() need to support this case, or should it only use \"_expected.dump.txt\"? i.e. Can this be as simple as GetEmbedderTestExpectationPath(), and let CompareDisplayList() deal with files it cannot read.",
       "revId": "65dab05c030706b830be5c9f2015eb2fde560ab1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b17aaf_3db6e166",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T21:50:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ed65ca_91800e28",
+      "revId": "65dab05c030706b830be5c9f2015eb2fde560ab1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
