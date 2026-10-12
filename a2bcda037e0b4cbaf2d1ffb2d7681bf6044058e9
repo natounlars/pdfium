@@ -22,6 +22,30 @@
       },
       "revId": "a2bcda037e0b4cbaf2d1ffb2d7681bf6044058e9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f687b844_8fbdc605",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T22:27:26Z",
+      "side": 1,
+      "message": "Made it splice the dot as one would expect given the name.",
+      "parentUuid": "b7cbfdb1_17cd258c",
+      "range": {
+        "startLine": 300,
+        "startChar": 60,
+        "endLine": 300,
+        "endChar": 75
+      },
+      "revId": "a2bcda037e0b4cbaf2d1ffb2d7681bf6044058e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
