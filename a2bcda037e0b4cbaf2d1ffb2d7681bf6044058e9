@@ -46,6 +46,30 @@
       },
       "revId": "a2bcda037e0b4cbaf2d1ffb2d7681bf6044058e9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953e60ad_55b9adc5",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-12T22:29:55Z",
+      "side": 1,
+      "message": "That works too.",
+      "parentUuid": "f687b844_8fbdc605",
+      "range": {
+        "startLine": 300,
+        "startChar": 60,
+        "endLine": 300,
+        "endChar": 75
+      },
+      "revId": "a2bcda037e0b4cbaf2d1ffb2d7681bf6044058e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
