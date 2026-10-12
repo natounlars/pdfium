@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33348215_9cdfd716",
+        "filename": "core/fpdfapi/parser/cpdf_security_handler_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T16:30:48Z",
+      "side": 1,
+      "message": "Yes, but it all goes away later in the Chain ...",
+      "parentUuid": "0b6c9752_fecc112e",
+      "revId": "4b1850f77e287051bb1f6b629666d2eb8450c984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f91f48e_0f9a050e",
@@ -53,6 +71,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e867c09_1b712d14",
+        "filename": "core/fpdfapi/parser/cpdf_security_handler_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T16:30:48Z",
+      "side": 1,
+      "message": "Yep, but that comes later.",
+      "parentUuid": "986bd7ff_d4a1a952",
+      "revId": "4b1850f77e287051bb1f6b629666d2eb8450c984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "483d10eb_a03ab425",
@@ -66,6 +102,24 @@
       "writtenOn": "2026-10-10T20:28:53Z",
       "side": 1,
       "message": "Take a std::string_view from `display_list` and then call substr()?",
+      "revId": "4b1850f77e287051bb1f6b629666d2eb8450c984",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9d16c7_064b4fd0",
+        "filename": "core/fpdfapi/parser/cpdf_security_handler_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T16:30:48Z",
+      "side": 1,
+      "message": "Transient, again this CL is just to show that we have sufficient foo in the DisplayList to make a meaningful result.",
+      "parentUuid": "483d10eb_a03ab425",
       "revId": "4b1850f77e287051bb1f6b629666d2eb8450c984",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
