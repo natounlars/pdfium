@@ -78,6 +78,77 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb1621ca_69eb338f",
+        "filename": "core/fxcrt/xml/cfx_xmlelement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T22:17:15Z",
+      "side": 1,
+      "message": "Maybe the helper we want is WriteNewlineIfAllowed(this, pXLMStream) since these two calls seem to always occur in pairs.",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3438981d_751eaa64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxcrt/xml/cfx_xmlelement.cpp",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "void WriteNewlineIfAllowed(\n    const CFX_XMLNode* node,\n    const RetainPtr\u003cIFX_RetainableWriteStream\u003e\u0026 pXMLStream) {\n"
+            },
+            {
+              "path": "core/fxcrt/xml/cfx_xmlelement.cpp",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "  if (!parent || parent-\u003eGetType() !\u003d CFX_XMLNode::Type::kElement ||\n      HasOnlyElementChildren(parent)) {\n    pXMLStream-\u003eWriteString(\"\\n\");\n  }\n"
+            },
+            {
+              "path": "core/fxcrt/xml/cfx_xmlelement.cpp",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "    WriteNewlineIfAllowed(this, pXMLStream);\n"
+            },
+            {
+              "path": "core/fxcrt/xml/cfx_xmlelement.cpp",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "  WriteNewlineIfAllowed(this, pXMLStream);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "566432c44afa13ca9b9285b1b2f652b6ab358461",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a04b1320_1dabcbbb",
         "filename": "core/fxcrt/xml/cfx_xmlelement_unittest.cpp",
         "patchSetId": 1
