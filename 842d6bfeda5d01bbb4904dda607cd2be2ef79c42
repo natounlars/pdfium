@@ -46,6 +46,30 @@
       },
       "revId": "842d6bfeda5d01bbb4904dda607cd2be2ef79c42",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff89f4de_d87281ac",
+        "filename": "testing/tools/pngdiffer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T23:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a3376e_8c397ecf",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 159,
+        "endChar": 42
+      },
+      "revId": "842d6bfeda5d01bbb4904dda607cd2be2ef79c42",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
