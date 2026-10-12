@@ -1151,6 +1151,34 @@ void EmbedderTest::VerifySavedDocumentWithExpectationSuffix(
                                      options);
 }
 
+void EmbedderTest::VerifySavedRenderingWithDisplayList(
+    FPDF_PAGE page,
+    std::string_view expectation_name,
+    int flags) {
+  CHECK(page);
+  CHECK(saved_document());
+  std::string display_list = RenderSavedPageWithFlagsToDisplayList(page, flags);
+  CompareDisplayList(display_list, expectation_name);
+}
+
+void EmbedderTest::VerifySavedDocumentWithDisplayList(
+    std::string_view expectation_name,
+    int flags) {
+  ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
+  if (!saved_doc) {
+    ADD_FAILURE() << "Failed to open saved document";
+    return;
+  }
+
+  ScopedSavedPage page = LoadScopedSavedPage(0);
+  if (!page) {
+    ADD_FAILURE() << "Failed to load page 0 from saved document";
+    return;
+  }
+
+  VerifySavedRenderingWithDisplayList(page.get(), expectation_name, flags);
+}
+
 ScopedFPDFBitmap EmbedderTest::VerifySavedDocumentCommon() {
   ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
   if (!saved_doc) {
@@ -1263,6 +1291,48 @@ void EmbedderTest::CompareBitmapWithExpectationSuffix(
   }
 
   ReportMissingExpectation(bitmap);
+}
+
+// static
+std::string EmbedderTest::GetEmbedderTestDisplayListExpectationPath(
+    std::string_view expectation_name) {
+  std::string base = PathService::GetTestFilePath("embedder_tests");
+  if (base.empty()) {
+    return std::string();
+  }
+  base.push_back(PATH_SEPARATOR);
+
+  if (expectation_name.ends_with(".dump.txt")) {
+    return base + std::string(expectation_name);
+  }
+
+  std::string path_expected_dump =
+      base + std::string(expectation_name) + "_expected.dump.txt";
+  if (CanReadFile(path_expected_dump.c_str())) {
+    return path_expected_dump;
+  }
+  std::string path_dump = base + std::string(expectation_name) + ".dump.txt";
+  if (CanReadFile(path_dump.c_str())) {
+    return path_dump;
+  }
+  return path_expected_dump;
+}
+
+// static
+void EmbedderTest::CompareDisplayList(const std::string& display_list,
+                                      std::string_view expectation_name) {
+  std::string path =
+      GetEmbedderTestDisplayListExpectationPath(expectation_name);
+  SCOPED_TRACE(testing::Message() << "CompareDisplayList() with " << path);
+  std::vector<uint8_t> expected_data = GetFileContents(path.c_str());
+  if (expected_data.empty()) {
+    ADD_FAILURE() << "Missing or empty expectation file: " << path;
+    return;
+  }
+  std::string expected_text(reinterpret_cast<const char*>(expected_data.data()),
+                            expected_data.size());
+  std::erase(expected_text, '\r');
+  EXPECT_EQ(display_list, expected_text);
 }
 
 // static
