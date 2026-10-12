@@ -204,6 +204,24 @@
       "parentUuid": "bfa8dabf_e6cd3838",
       "revId": "d28dc0e6b412411a3b1749260d70a6394eec83e2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b265b6f_878d296f",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-12T07:26:48Z",
+      "side": 1,
+      "message": "-",
+      "parentUuid": "00e734a5_253c07de",
+      "revId": "d28dc0e6b412411a3b1749260d70a6394eec83e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
