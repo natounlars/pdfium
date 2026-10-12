@@ -22,6 +22,30 @@
       },
       "revId": "842d6bfeda5d01bbb4904dda607cd2be2ef79c42",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a3376e_8c397ecf",
+        "filename": "testing/tools/pngdiffer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T23:33:03Z",
+      "side": 1,
+      "message": "Exactly as desired.  Valid SSIMs are only 1.0 if the images are exactly equal, and the MSE test will pass in that case.  Keeping it this way defaults the existing to no SSIM matching.",
+      "parentUuid": "5a306a8f_add5b14f",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 159,
+        "endChar": 42
+      },
+      "revId": "842d6bfeda5d01bbb4904dda607cd2be2ef79c42",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
