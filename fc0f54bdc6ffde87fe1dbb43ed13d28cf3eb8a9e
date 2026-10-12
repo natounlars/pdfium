@@ -70,6 +70,24 @@
       "parentUuid": "2aa598e2_6856d4c5",
       "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51d6117_e210b220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-12T21:54:09Z",
+      "side": 1,
+      "message": "Basically, brotli is too small of a feature to fork off its own builders. Since it is additive (e.g. not a lot of special no-brotli case code that isn\u0027t hit otherwise), it is less likely to break on its own.  And we really do need to cut down on resources used by the queue ...",
+      "parentUuid": "5c4bf1cc_4e9c3525",
+      "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
