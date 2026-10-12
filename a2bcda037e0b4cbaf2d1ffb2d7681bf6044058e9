@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cbfdb1_17cd258c",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-12T22:23:40Z",
+      "side": 1,
+      "message": "Rename to something like expectation_ext_with_leading_dot, or add a comment to document that.",
+      "range": {
+        "startLine": 300,
+        "startChar": 60,
+        "endLine": 300,
+        "endChar": 75
+      },
+      "revId": "a2bcda037e0b4cbaf2d1ffb2d7681bf6044058e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
