@@ -52,6 +52,24 @@
       "parentUuid": "a3afaacc_5ed12098",
       "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4bf1cc_4e9c3525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-12T21:44:41Z",
+      "side": 1,
+      "message": "\u003e I would want to keep this because of a few reasons.\n\u003e \n\u003e 1. Detection latency: If a bad CL lands, usually CI catches it; removing these bots from CI removes the fact that issues with brotli disabled are caught. The tree closures don\u0027t catch it either because the bot is not present. Only an embedder eventually catches and reports it, which takes time for them, of course.\n\nYes, I understand this concern. Not having these bots is a deliberate trade-off between coverage and the number of build configurations PDFium CI/CQ supports. I expect the chances of a no-brotli bot breaking to be low, so just leave it as \"community supported\" without continuous testing. The same goes for USE_SYSTEM_LIBOPENJPEG2 and other build config tweaks that PDFium embedders can make.\n\n\u003e 2. BrotliDecode is new: At this time, BrotliDecode is still pretty new, with Acrobat and Preview still not supporting it, and so many people may disable Brotli as they compile, at least for now, because it reduces their binary size for a feature most writers and some readers still don\u0027t support.\n\nThis CL does not remove `pdf_enable_brotli`, so this reason does not apply directly here. That GN flag is not being removed yet.\n\n\u003e 3. The CI bloat is small and temporary: These _no_brotli builders aren\u0027t likely to stay forever; they would likely be removed at some point in the future after getting perspectives from the community (maybe around when preview/acrobat gets brotli support) so they can adapt. Also, these replace the existing _brotli builders, so bot count doesn\u0027t increase.\n\nRight, these bots will presumably go away at some point. So I\u0027m just saying remove them sooner rather than later.",
+      "parentUuid": "2aa598e2_6856d4c5",
+      "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
