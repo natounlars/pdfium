@@ -222,6 +222,24 @@
       "parentUuid": "00e734a5_253c07de",
       "revId": "d28dc0e6b412411a3b1749260d70a6394eec83e2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b04b12_863beeef",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-12T20:14:58Z",
+      "side": 1,
+      "message": "`HWY_SCALAR` can get auto-selected in builds where `HWY_BROKEN_EMU128` is true. If it\u0027s just a relatively simple #if check, then how about just adding it to avoid potentially breaking some PDFium embedder out there?\n\nFor using ScalableTag, that may help AVX2-capable CPUs gain more performance.",
+      "parentUuid": "5b265b6f_878d296f",
+      "revId": "d28dc0e6b412411a3b1749260d70a6394eec83e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
