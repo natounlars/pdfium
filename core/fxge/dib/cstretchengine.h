@@ -36,14 +36,6 @@ class CStretchEngine {
     return static_cast<uint8_t>(fixed >> kFixedPointBits);
   }
 
-  template <typename T>
-  static bool IsValidDestinationDimension(T value) {
-    // Note: Negate `kMaxImageDimension` in this check, and not the dimension
-    // value, since negating the dimension may be undefined behavior.
-    static constexpr int kMaxImageDimension = 1024 * 1024;
-    return value >= -kMaxImageDimension && value <= kMaxImageDimension;
-  }
-
   struct PixelWeight {
     void SetStartEnd(int src_start, int src_end, size_t weight_count) {
       CHECK_GE(src_start, 0);

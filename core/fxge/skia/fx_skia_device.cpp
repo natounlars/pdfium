@@ -47,8 +47,8 @@
 #include "core/fxge/cfx_renderdevice.h"
 #include "core/fxge/cfx_substfont.h"
 #include "core/fxge/cfx_textrenderoptions.h"
+#include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
-#include "core/fxge/dib/cstretchengine.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "core/fxge/text_char_pos.h"
 #include "third_party/skia/include/core/SkBlendMode.h"
@@ -1645,8 +1645,8 @@ bool CFX_SkiaDeviceDriver::StartDIBitsSkia(RetainPtr<const CFX_DIBBase> bitmap,
     if (!use_interpolate_bilinear) {
       float dest_width = ceilf(matrix.GetXUnit());
       float dest_height = ceilf(matrix.GetYUnit());
-      if (CStretchEngine::IsValidDestinationDimension(dest_width) &&
-          CStretchEngine::IsValidDestinationDimension(dest_height)) {
+      if (CFX_DIBBase::IsValidDestinationDimension(dest_width) &&
+          CFX_DIBBase::IsValidDestinationDimension(dest_height)) {
         use_interpolate_bilinear = bitmap->UseInterpolateBilinear(
             options, static_cast<int>(dest_width),
             static_cast<int>(dest_height));

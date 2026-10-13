@@ -44,6 +44,14 @@ class CFX_DIBBase : public Retainable {
 
   static constexpr uint32_t kPaletteSize = 256;
 
+  template <typename T>
+  static bool IsValidDestinationDimension(T value) {
+    // Note: Negate `kMaxImageDimension` in this check, and not the dimension
+    // value, since negating the dimension may be undefined behavior.
+    static constexpr int kMaxImageDimension = 1024 * 1024;
+    return value >= -kMaxImageDimension && value <= kMaxImageDimension;
+  }
+
   // Returns an empty buffer if there is no data, or if the DIB is not backed by
   // a contiguous buffer. In the latter case, the caller should use
   // GetScanline().

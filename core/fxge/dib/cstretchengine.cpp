@@ -215,8 +215,8 @@ CStretchEngine::CStretchEngine(ScanlineComposerIface* pDestBitmap,
     return;
   }
 
-  if (!IsValidDestinationDimension(dest_width_) ||
-      !IsValidDestinationDimension(dest_height_)) {
+  if (!CFX_DIBBase::IsValidDestinationDimension(dest_width_) ||
+      !CFX_DIBBase::IsValidDestinationDimension(dest_height_)) {
     return;
   }
 
