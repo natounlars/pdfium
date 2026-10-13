@@ -47,19 +47,6 @@ size_t TotalBytesForWeightCount(size_t weight_count) {
 
 }  // namespace
 
-// static
-bool CStretchEngine::UseInterpolateBilinear(
-    const FXDIB_ResampleOptions& options,
-    int dest_width,
-    int dest_height,
-    int src_width,
-    int src_height) {
-  return !options.bInterpolateBilinear && !options.bNoSmoothing &&
-         abs(dest_width) != 0 &&
-         abs(dest_height) / 8 <
-             static_cast<long long>(src_width) * src_height / abs(dest_width);
-}
-
 CStretchEngine::WeightTable::WeightTable() = default;
 
 CStretchEngine::WeightTable::~WeightTable() = default;
@@ -242,8 +229,7 @@ CStretchEngine::CStretchEngine(ScanlineComposerIface* pDestBitmap,
   if (options.bNoSmoothing) {
     resample_options_.bNoSmoothing = true;
   } else {
-    if (UseInterpolateBilinear(options, dest_width_, dest_height_, src_width_,
-                               src_height_)) {
+    if (source_->UseInterpolateBilinear(options, dest_width_, dest_height_)) {
       resample_options_.bInterpolateBilinear = true;
     } else {
       resample_options_ = options;

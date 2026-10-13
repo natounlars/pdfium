@@ -6,6 +6,8 @@
 
 #include "core/fxge/dib/cfx_dibbase.h"
 
+#include <stdlib.h>
+
 #include <algorithm>
 #include <array>
 #include <utility>
@@ -918,6 +920,15 @@ bool CFX_DIBBase::GetOverlapRect(int& dest_left,
   width = dest_rect.Width();
   height = dest_rect.Height();
   return true;
+}
+
+bool CFX_DIBBase::UseInterpolateBilinear(const FXDIB_ResampleOptions& options,
+                                         int dest_width,
+                                         int dest_height) const {
+  return !options.bInterpolateBilinear && !options.bNoSmoothing &&
+         abs(dest_width) != 0 &&
+         abs(dest_height) / 8 <
+             static_cast<long long>(GetWidth()) * GetHeight() / abs(dest_width);
 }
 
 void CFX_DIBBase::SetPalette(pdfium::span<const uint32_t> src_palette) {

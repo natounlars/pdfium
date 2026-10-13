@@ -36,14 +36,6 @@ class CStretchEngine {
     return static_cast<uint8_t>(fixed >> kFixedPointBits);
   }
 
-  // Indicates whether to manually set interpolate bilinear option to true to
-  // achieve a smoother rendering results.
-  static bool UseInterpolateBilinear(const FXDIB_ResampleOptions& options,
-                                     int dest_width,
-                                     int dest_height,
-                                     int src_width,
-                                     int src_height);
-
   template <typename T>
   static bool IsValidDestinationDimension(T value) {
     // Note: Negate `kMaxImageDimension` in this check, and not the dimension

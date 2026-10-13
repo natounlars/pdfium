@@ -1633,11 +1633,10 @@ bool CFX_SkiaDeviceDriver::StartDIBitsSkia(RetainPtr<const CFX_DIBBase> bitmap,
   {
     SkAutoCanvasRestore scoped_save_restore(canvas_, /*doSave=*/true);
 
-    const int width = bitmap->GetWidth();
-    const int height = bitmap->GetHeight();
-    SkMatrix skMatrix;
-    SetBitmapMatrix(matrix, width, height, &skMatrix);
-    canvas_->concat(skMatrix);
+    SkMatrix sk_matrix;
+    SetBitmapMatrix(matrix, bitmap->GetWidth(), bitmap->GetHeight(),
+                    &sk_matrix);
+    canvas_->concat(sk_matrix);
     SkPaint paint;
     SetBitmapPaint(bitmap->IsMaskFormat(), !fill_options_.aliased_path, alpha,
                    color, blend_type, &paint);
@@ -1648,9 +1647,9 @@ bool CFX_SkiaDeviceDriver::StartDIBitsSkia(RetainPtr<const CFX_DIBBase> bitmap,
       float dest_height = ceilf(matrix.GetYUnit());
       if (CStretchEngine::IsValidDestinationDimension(dest_width) &&
           CStretchEngine::IsValidDestinationDimension(dest_height)) {
-        use_interpolate_bilinear = CStretchEngine::UseInterpolateBilinear(
+        use_interpolate_bilinear = bitmap->UseInterpolateBilinear(
             options, static_cast<int>(dest_width),
-            static_cast<int>(dest_height), width, height);
+            static_cast<int>(dest_height));
       }
     }
     SkSamplingOptions sampling_options;
