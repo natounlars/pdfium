@@ -16,6 +16,24 @@
       "message": "I vaguely remember some recent (abandoned?) CL that had these strings as constants in testing/embedder_test_constants.h. Do we still want to do that for easier cross-reference?",
       "revId": "ebf2e4ccf22e6e783fe1a1a1868b9e70fb5a1586",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba330e28_199c4051",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-13T17:58:33Z",
+      "side": 1,
+      "message": "dunno.  String search works pretty well at a cost of an indirection when you want to find the actual file being loaded ...",
+      "parentUuid": "51f4fc9b_a97d0438",
+      "revId": "ebf2e4ccf22e6e783fe1a1a1868b9e70fb5a1586",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
