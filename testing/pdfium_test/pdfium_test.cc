@@ -1716,6 +1716,8 @@ bool PdfProcessor::ProcessPage(const int page_index) {
   FORM_OnBeforeClosePage(page, form());
   Idle();
 
+  form_fill_info_->loaded_pages.erase(page_index);
+
   return renderer->HasOutput();
 }
 
