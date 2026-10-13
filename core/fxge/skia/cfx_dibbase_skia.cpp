@@ -4,6 +4,7 @@
 
 #include "core/fxge/dib/cfx_dibbase.h"
 
+#include <math.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -14,6 +15,7 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_2d_size.h"
+#include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/fx_memory.h"
 #include "core/fxcrt/fx_memory_wrappers.h"
 #include "core/fxcrt/fx_safe_types.h"
@@ -25,12 +27,19 @@
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "third_party/skia/include/core/SkAlphaType.h"
+#include "third_party/skia/include/core/SkBlendMode.h"
+#include "third_party/skia/include/core/SkCanvas.h"
 #include "third_party/skia/include/core/SkColor.h"
 #include "third_party/skia/include/core/SkColorType.h"
 #include "third_party/skia/include/core/SkImage.h"
 #include "third_party/skia/include/core/SkImageInfo.h"
+#include "third_party/skia/include/core/SkMatrix.h"
+#include "third_party/skia/include/core/SkPaint.h"
 #include "third_party/skia/include/core/SkPixmap.h"
+#include "third_party/skia/include/core/SkRect.h"
 #include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkSamplingOptions.h"
+#include "third_party/skia/include/core/SkSurface.h"
 
 #if defined(PDF_USE_LIBYUV)
 #include "third_party/libyuv/include/libyuv/convert_argb.h"
@@ -320,4 +329,81 @@ sk_sp<SkImage> CFX_DIBBase::RealizeSkImage() const {
     default:
       NOTREACHED();
   }
+}
+
+RetainPtr<CFX_DIBitmap> CFX_DIBBase::TransformToSkia(
+    const CFX_Matrix& dest_matrix,
+    int* result_left,
+    int* result_top) const {
+  FX_RECT result_rect = dest_matrix.GetUnitRect().GetClosestRect();
+  if (result_rect.IsEmpty()) {
+    *result_left = 0;
+    *result_top = 0;
+    return nullptr;
+  }
+
+  *result_left = result_rect.left;
+  *result_top = result_rect.top;
+
+  auto transformed = pdfium::MakeRetain<CFX_DIBitmap>();
+  const FXDIB_Format dest_format =
+      IsMaskFormat() ? FXDIB_Format::k8bppMask : FXDIB_Format::kBgra;
+  if (!transformed->Create(result_rect.Width(), result_rect.Height(),
+                           dest_format)) {
+    return nullptr;
+  }
+
+  sk_sp<SkImage> skia_source = RealizeSkImage();
+  if (!skia_source) {
+    return nullptr;
+  }
+
+  const SkColorType color_type =
+      IsMaskFormat() ? kAlpha_8_SkColorType : kBGRA_8888_SkColorType;
+  const SkAlphaType alpha_type =
+      IsMaskFormat() ? kPremul_SkAlphaType : kUnpremul_SkAlphaType;
+  SkImageInfo image_info =
+      SkImageInfo::Make(transformed->GetWidth(), transformed->GetHeight(),
+                        color_type, alpha_type);
+  sk_sp<SkSurface> surface = SkSurfaces::WrapPixels(
+      image_info, transformed->GetWritableBuffer().data(),
+      transformed->GetPitch());
+  if (!surface) {
+    return nullptr;
+  }
+
+  const int width = GetWidth();
+  const int height = GetHeight();
+  SkMatrix sk_matrix = SkMatrix::MakeAll(
+      dest_matrix.a / width, -dest_matrix.c / height,
+      dest_matrix.c + dest_matrix.e - result_rect.left, dest_matrix.b / width,
+      -dest_matrix.d / height, dest_matrix.d + dest_matrix.f - result_rect.top,
+      0, 0, 1);
+
+  SkCanvas* canvas = surface->getCanvas();
+  canvas->concat(sk_matrix);
+
+  SkPaint paint;
+  paint.setAntiAlias(true);
+  paint.setBlendMode(SkBlendMode::kSrc);
+
+  bool use_interpolate_bilinear = false;
+  float dest_width = ceilf(dest_matrix.GetXUnit());
+  float dest_height = ceilf(dest_matrix.GetYUnit());
+  if (IsValidDestinationDimension(dest_width) &&
+      IsValidDestinationDimension(dest_height)) {
+    use_interpolate_bilinear = UseInterpolateBilinear(
+        FXDIB_ResampleOptions(), static_cast<int>(dest_width),
+        static_cast<int>(dest_height));
+  }
+  SkSamplingOptions sampling_options;
+  if (use_interpolate_bilinear) {
+    sampling_options =
+        SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear);
+  }
+
+  canvas->drawImageRect(skia_source, SkRect::MakeWH(width, height),
+                        SkRect::MakeWH(width, height), sampling_options, &paint,
+                        SkCanvas::kFast_SrcRectConstraint);
+  return transformed;
 }

@@ -29,7 +29,14 @@
 #include "core/fxge/dib/cfx_bitmapstorer.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/cfx_imagestretcher.h"
+
+#if defined(PDF_USE_AGG)
 #include "core/fxge/dib/cfx_imagetransformer.h"
+#endif
+
+#if defined(PDF_USE_SKIA)
+#include "core/fxge/cfx_gemodule.h"
+#endif
 
 #if defined(PDF_USE_LIBYUV)
 #include "third_party/libyuv/include/libyuv/convert_argb.h"
@@ -1299,6 +1306,12 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::SwapXY(bool bXFlip, bool bYFlip) const {
 RetainPtr<CFX_DIBitmap> CFX_DIBBase::TransformTo(const CFX_Matrix& mtDest,
                                                  int* result_left,
                                                  int* result_top) const {
+#if defined(PDF_USE_SKIA)
+  if (CFX_GEModule::IsSkiaRenderer()) {
+    return TransformToSkia(mtDest, result_left, result_top);
+  }
+#endif
+#if defined(PDF_USE_AGG)
   RetainPtr<const CFX_DIBBase> holder(this);
   CFX_ImageTransformer transformer(holder, mtDest, FXDIB_ResampleOptions(),
                                    nullptr);
@@ -1306,6 +1319,9 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::TransformTo(const CFX_Matrix& mtDest,
   *result_left = transformer.result().left;
   *result_top = transformer.result().top;
   return transformer.DetachBitmap();
+#else
+  NOTREACHED();
+#endif
 }
 
 RetainPtr<CFX_DIBitmap> CFX_DIBBase::StretchTo(

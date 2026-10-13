@@ -176,6 +176,12 @@ class CFX_DIBBase : public Retainable {
   DataVector<uint32_t> palette_;
 
  private:
+#if defined(PDF_USE_SKIA)
+  RetainPtr<CFX_DIBitmap> TransformToSkia(const CFX_Matrix& dest_matrix,
+                                          int* result_left,
+                                          int* result_top) const;
+#endif
+
   FXDIB_Format format_ = FXDIB_Format::kInvalid;
   int width_ = 0;
   int height_ = 0;

@@ -73,8 +73,6 @@ source_set("fxge") {
     "dib/cfx_dibitmap.h",
     "dib/cfx_imagestretcher.cpp",
     "dib/cfx_imagestretcher.h",
-    "dib/cfx_imagetransformer.cpp",
-    "dib/cfx_imagetransformer.h",
     "dib/cfx_scanlinecompositor.cpp",
     "dib/cfx_scanlinecompositor.h",
     "dib/cstretchengine.cpp",
@@ -210,6 +208,13 @@ source_set("fxge") {
       "agg/cfx_agg_imagerenderer.h",
     ]
     deps += [ "../../third_party:fx_agg" ]
+  }
+
+  if (pdf_use_agg || is_win) {
+    sources += [
+      "dib/cfx_imagetransformer.cpp",
+      "dib/cfx_imagetransformer.h",
+    ]
   }
 
   if (pdf_use_libyuv) {
