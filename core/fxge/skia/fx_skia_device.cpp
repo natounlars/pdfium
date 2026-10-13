@@ -765,6 +765,10 @@ bool CFX_SkiaDeviceDriver::DrawDeviceText(
     float font_size,
     uint32_t color,
     const CFX_TextRenderOptions& options) {
+  if (!ShouldDrawDeviceText(pFont, options)) {
+    return false;
+  }
+
   // `SkTextBlob` is built from `pFont`'s font data. If `pFont` doesn't contain
   // any font data, each text blob will have zero area to be drawn and the
   // drawing command will be rejected. In this case, fall back to drawing
