@@ -16,6 +16,47 @@
       "message": "Fighting with my past self.",
       "revId": "ccdab630b11776615bd07595d51043646782c611",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847776f6_463ceb30",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-13T16:56:19Z",
+      "side": 1,
+      "message": "Not blocking but super small nit: \"also\" no longer applies.",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a80fb0a6_625eba23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/cfx_path_unittest.cpp",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  // 4 points with a closed path makes a rect.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ccdab630b11776615bd07595d51043646782c611",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
