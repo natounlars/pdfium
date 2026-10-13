@@ -106,6 +106,24 @@
       "parentUuid": "a51d6117_e210b220",
       "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd6de75_d8edf86f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-13T08:29:07Z",
+      "side": 1,
+      "message": "\u003e The same goes for USE_SYSTEM_LIBOPENJPEG2 and other build config tweaks that PDFium embedders can make.\n\nFair point, but I\u0027d say the one thing with this is that people may frequently disable it for now due to point #2.\n\n\u003e This CL does not remove pdf_enable_brotli, so this reason does not apply directly here.\n\nWhen we plan to remove it, some embedders may still have it disabled due to point #2, which was what I meant.\n\nI would prefer the idea that Tom suggested to fold this in with no_v8; it keeps the path tested without increasing bloat. Will work on it.",
+      "parentUuid": "00f44bfb_a6bd9b9e",
+      "revId": "fc0f54bdc6ffde87fe1dbb43ed13d28cf3eb8a9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
