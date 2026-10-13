@@ -119,6 +119,12 @@ class CFX_DIBBase : public Retainable {
                       int& src_top,
                       const FX_RECT* clip_rect) const;
 
+  // Indicates whether to manually set interpolate bilinear option to true to
+  // achieve a smoother rendering result.
+  bool UseInterpolateBilinear(const FXDIB_ResampleOptions& options,
+                              int dest_width,
+                              int dest_height) const;
+
   bool IsPremultiplied() const {
 #if defined(PDF_USE_SKIA)
     return GetFormat() == FXDIB_Format::kBgraPremul;
