@@ -21,6 +21,7 @@
 #include "core/fxge/cfx_glyphcache.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "core/fxge/cfx_substfont.h"
+#include "core/fxge/cfx_textrenderoptions.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/fx_font.h"
 #include "core/fxge/text_char_pos.h"
@@ -110,8 +111,8 @@ bool CFX_AggDeviceDriver::DrawDeviceText(
     const CFX_Matrix& mtObject2Device,
     float font_size,
     uint32_t color,
-    const CFX_TextRenderOptions& /*options*/) {
-  if (!font) {
+    const CFX_TextRenderOptions& options) {
+  if (!font || !font->ShouldDrawDeviceText(options)) {
     return false;
   }
 
@@ -185,4 +186,22 @@ void CFX_Font::ReleasePlatformResource() {
     quartz2d.DestroyFont(platform_font_);
     platform_font_ = nullptr;
   }
+}
+
+bool CFX_Font::ShouldDrawDeviceText(
+    const CFX_TextRenderOptions& options) const {
+  if (options.font_is_cid) {
+    return false;
+  }
+
+  const ByteString ps_name = GetPsName();
+  if (ps_name.Contains("+ZJHL")) {
+    return false;
+  }
+
+  if (ps_name == "CNAAJI+cmex10") {
+    return false;
+  }
+
+  return true;
 }
