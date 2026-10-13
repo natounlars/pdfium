@@ -240,6 +240,24 @@
       "parentUuid": "5b265b6f_878d296f",
       "revId": "d28dc0e6b412411a3b1749260d70a6394eec83e2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc982ac_c0229369",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-13T08:03:58Z",
+      "side": 1,
+      "message": "Done, let\u0027s look at ScalableTag as a follow-up. I have to figure out how to properly test/benchmark that during development since I\u0027m fully on arm64.",
+      "parentUuid": "78b04b12_863beeef",
+      "revId": "d28dc0e6b412411a3b1749260d70a6394eec83e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
