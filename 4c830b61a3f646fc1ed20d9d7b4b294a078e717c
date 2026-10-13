@@ -16,6 +16,24 @@
       "message": "Alternatively, go back to std::unordered_map ?",
       "revId": "4c830b61a3f646fc1ed20d9d7b4b294a078e717c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dee9018_0f27a846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-13T21:44:16Z",
+      "side": 1,
+      "message": "But I want to keep my shiny new map.",
+      "parentUuid": "0303e203_3660511b",
+      "revId": "4c830b61a3f646fc1ed20d9d7b4b294a078e717c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
