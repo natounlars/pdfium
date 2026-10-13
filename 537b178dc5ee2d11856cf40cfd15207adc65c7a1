@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b428e8_3198d5f2",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-13T23:02:55Z",
+      "side": 1,
+      "message": "Similar to line 100, maybe assign to a variable?",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 71
+      },
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ff2b13_ba6a3972",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-13T23:02:55Z",
+      "side": 1,
+      "message": "Is the `+ 1` unnecessary because of line 149 and the `DCHECK_EQ` at line 154?",
+      "range": {
+        "startLine": 107,
+        "startChar": 34,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd96bcd6_dd640a1d",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-13T23:02:55Z",
+      "side": 1,
+      "message": "Maybe just check `normalized.size() \u003d\u003d expected_size` before adding to `normalized` at line 146 to skip the unnecessary push_back.",
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84243ddc_3ae83c4e",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-13T23:02:55Z",
+      "side": 1,
+      "message": "Should this assert that `path.GetRectOppositeCorner().has_value()`?",
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
