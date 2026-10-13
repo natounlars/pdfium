@@ -1716,6 +1716,8 @@ bool PdfProcessor::ProcessPage(const int page_index) {
   FORM_OnBeforeClosePage(page, form());
   Idle();
 
+  form_fill_info_->loaded_pages.erase(page_index);
+
   return renderer->HasOutput();
 }
 
@@ -1892,6 +1894,15 @@ void Processor::ProcessPdf(const std::string& name,
   }
 
   FORM_DoDocumentAAction(form.get(), FPDFDOC_AACTION_WC);
+  Idle(form.get());
+
+  // Pages that form-fill script loaded through FFI_GetPage (outside the
+  // processed range, or after their own ProcessPage() closed them) still have
+  // page views. Close them before the form environment goes away.
+  for (auto& [index, page] : form_callbacks.loaded_pages) {
+    FORM_OnBeforeClosePage(page.get(), form.get());
+  }
+  form_callbacks.loaded_pages.clear();
   Idle(form.get());
 
   fprintf(stderr, "Processed %d pages.\n", processed_pages);
