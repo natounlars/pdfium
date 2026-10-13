@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90210275_1b424342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-13T14:50:20Z",
+      "side": 1,
+      "message": "Alternatively, we could do:\n\n```diff\n--- a/testing/pdfium_test/pdfium_test.cc\n+++ b/testing/pdfium_test/pdfium_test.cc\n@@ -1868,6 +1868,18 @@\n   PdfProcessor pdf_processor(this, \u0026name, \u0026events, doc.get(), form.get(),\n                              \u0026form_callbacks);\n\n+  auto close_pages \u003d [\u0026]() {\n+    for (auto\u0026 [index, page] : form_callbacks.loaded_pages) {\n+      FORM_OnBeforeClosePage(page.get(), form.get());\n+    }\n+    form_callbacks.loaded_pages.clear();\n+    Idle(form.get());\n+  };\n+\n   for (int repetition \u003d 0; repetition \u003c render_repeats; ++repetition) {\n     for (int i \u003d first_page; i \u003c last_page; ++i) {\n       if (is_linearized) {\n@@ -1889,9 +1901,11 @@\n       }\n       Idle(form.get());\n     }\n+    close_pages();\n   }\n```\n\nand then we\u0027d only do full reloads for --render-repeats and not change any of the rest. Peak RSS stays high; in exchange we don\u0027t get the weird \"page only loaded from script\" case.\n\n...actually, my LLM claims that we have this state with a latent bug if d\"a script loads through FFI_GetPage after the last pass closed everything\". It says replacing `Idle(form.get());` with `close_pages();` two lines after that diff fixes it.\n\n(Or the CL as-is fixes it too.)\n\nI asked it to make a test for that latent bug, which I\u0027ll put in a separate CL.",
+      "revId": "9976d2ab22d8d5e3f8105a926470185c8e40a750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
