@@ -79,6 +79,24 @@
       "message": "Should this assert that `path.GetRectOppositeCorner().has_value()`?",
       "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e2cb0c_9a95e27c",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-13T23:16:44Z",
+      "side": 1,
+      "message": "It actually works without. If I copy this line and paste it under line 352, I get:\n\n```\ncfx_path_unittest.cpp:353: Failure\nExpected equality of these values:\n  CFX_PointF(2, 1)\n    Which is: 8-byte object...\n  path.GetRectOppositeCorner()\n    Which is: (nullopt)\n\n```\n\nI think it works as long as the code does not directly call `std::optional::value()` or `std::optional::operator*`. This file is a bit inconsistent in how it does checks for std::optional values. I can fix that in a follow-up.",
+      "parentUuid": "84243ddc_3ae83c4e",
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
