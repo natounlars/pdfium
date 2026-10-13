@@ -34,6 +34,24 @@
       "parentUuid": "51f4fc9b_a97d0438",
       "revId": "ebf2e4ccf22e6e783fe1a1a1868b9e70fb5a1586",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b275351_ccb8f45a",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-13T19:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba330e28_199c4051",
+      "revId": "ebf2e4ccf22e6e783fe1a1a1868b9e70fb5a1586",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
