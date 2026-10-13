@@ -71,8 +71,6 @@ source_set("fxge") {
     "dib/cfx_dibitmap.h",
     "dib/cfx_scanlinecompositor.cpp",
     "dib/cfx_scanlinecompositor.h",
-    "dib/cstretchengine.cpp",
-    "dib/cstretchengine.h",
     "dib/fx_dib.cpp",
     "dib/fx_dib.h",
     "dib/scanlinecomposer_iface.h",
@@ -192,6 +190,13 @@ source_set("fxge") {
     ]
   }
 
+  if (pdf_enable_xfa || pdf_use_agg || is_win) {
+    sources += [
+      "dib/cstretchengine.cpp",
+      "dib/cstretchengine.h",
+    ]
+  }
+
   if (pdf_use_agg) {
     sources += [
       "agg/cfx_agg_bitmapcomposer.cpp",
@@ -300,7 +305,6 @@ pdfium_unittest_source_set("unittests") {
     "dib/cfx_dibbase_unittest.cpp",
     "dib/cfx_dibitmap_unittest.cpp",
     "dib/cfx_scanlinecompositor_unittest.cpp",
-    "dib/cstretchengine_unittest.cpp",
     "dib/fx_dib_unittest.cpp",
     "fx_font_unittest.cpp",
   ]
@@ -338,6 +342,10 @@ pdfium_unittest_source_set("unittests") {
       "//build/rust:cxx_cppdeps",
     ]
     configs += [ ":skrifa_cxx_config" ]
+  }
+
+  if (pdf_enable_xfa || pdf_use_agg || is_win) {
+    sources += [ "dib/cstretchengine_unittest.cpp" ]
   }
 }
 
