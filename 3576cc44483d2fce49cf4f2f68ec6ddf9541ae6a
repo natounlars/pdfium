@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5489a6a_4bde1a35",
+        "filename": "docs/infra.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-13T16:44:31Z",
+      "side": 1,
+      "message": "New sub-header here. ### Builder Definitions or some such",
+      "fixSuggestions": [
+        {
+          "fixId": "3c196849_5576ef62",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/infra.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "### Builder Definitions\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3576cc44483d2fce49cf4f2f68ec6ddf9541ae6a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9fe28b_ea40b538",
+        "filename": "docs/infra.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-13T16:44:31Z",
+      "side": 1,
+      "message": "move to line 18 or so right after \u0027separate from the \u0027main\u0027 branch.\u0027",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "3576cc44483d2fce49cf4f2f68ec6ddf9541ae6a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869d2d77_150b4aba",
+        "filename": "docs/infra.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-13T16:44:31Z",
+      "side": 1,
+      "message": "Add header # Order of update\n\nLand the infra.config changes {before,after} the recipies.",
+      "revId": "3576cc44483d2fce49cf4f2f68ec6ddf9541ae6a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
