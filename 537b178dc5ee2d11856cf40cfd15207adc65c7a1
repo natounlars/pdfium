@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "990d649d_e0ddc4cf",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-13T23:32:10Z",
+      "side": 1,
+      "message": "Done, but I refactored it in a slightly different way.",
+      "parentUuid": "85b428e8_3198d5f2",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 71
+      },
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4ff2b13_ba6a3972",
@@ -47,6 +71,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ac6e48_bf641c01",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-13T23:32:10Z",
+      "side": 1,
+      "message": "- This is a reserve() call, so it doesn\u0027t actually change the vector\u0027s capacity. As such, it does not affect the DCHECK_EQ() on line 154.\n- This is really part of refactoring the hard coded value of 5. Since 5 becomes `expected_size`, 6 becomes `expected_size + 1`.\n- It was 6 to allow the for-loop below to go 1 over the expected capacity and reach the \"Too many points\" check without needing a re-allocation.",
+      "parentUuid": "b4ff2b13_ba6a3972",
+      "range": {
+        "startLine": 107,
+        "startChar": 34,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd96bcd6_dd640a1d",
@@ -60,6 +108,24 @@
       "writtenOn": "2026-10-13T23:02:55Z",
       "side": 1,
       "message": "Maybe just check `normalized.size() \u003d\u003d expected_size` before adding to `normalized` at line 146 to skip the unnecessary push_back.",
+      "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4951ea1c_3ea694b3",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-13T23:32:10Z",
+      "side": 1,
+      "message": "Sure. Will fix separately.",
+      "parentUuid": "cd96bcd6_dd640a1d",
       "revId": "537b178dc5ee2d11856cf40cfd15207adc65c7a1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
