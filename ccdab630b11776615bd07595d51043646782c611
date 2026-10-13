@@ -57,6 +57,30 @@
       ],
       "revId": "ccdab630b11776615bd07595d51043646782c611",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f1f651_1754670f",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-13T18:26:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "847776f6_463ceb30",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "ccdab630b11776615bd07595d51043646782c611",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
