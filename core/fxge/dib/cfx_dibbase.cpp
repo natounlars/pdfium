@@ -26,11 +26,11 @@
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/calculate_pitch.h"
-#include "core/fxge/dib/cfx_bitmapstorer.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
-#include "core/fxge/dib/cfx_imagestretcher.h"
 
 #if defined(PDF_USE_AGG)
+#include "core/fxge/dib/cfx_bitmapstorer.h"
+#include "core/fxge/dib/cfx_imagestretcher.h"
 #include "core/fxge/dib/cfx_imagetransformer.h"
 #endif
 
@@ -1329,7 +1329,6 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::StretchTo(
     int dest_height,
     const FXDIB_ResampleOptions& options,
     const FX_RECT* pClip) const {
-  RetainPtr<const CFX_DIBBase> holder(this);
   FX_RECT clip_rect(0, 0, abs(dest_width), abs(dest_height));
   if (pClip) {
     clip_rect.Intersect(*pClip);
@@ -1343,6 +1342,13 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::StretchTo(
     return ClipTo(clip_rect);
   }
 
+#if defined(PDF_USE_SKIA)
+  if (CFX_GEModule::IsSkiaRenderer()) {
+    return StretchToSkia(dest_width, dest_height, options, clip_rect);
+  }
+#endif
+#if defined(PDF_USE_AGG)
+  RetainPtr<const CFX_DIBBase> holder(this);
   CFX_BitmapStorer storer;
   CFX_ImageStretcher stretcher(&storer, holder, dest_width, dest_height,
                                clip_rect, options);
@@ -1351,6 +1357,9 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::StretchTo(
   }
 
   return storer.Detach();
+#else
+  NOTREACHED();
+#endif
 }
 
 // static

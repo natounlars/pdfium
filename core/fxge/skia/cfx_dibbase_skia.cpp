@@ -247,6 +247,51 @@ bool IsRGBColorGrayScale(uint32_t color) {
          FXARGB_R(color) == FXARGB_B(color);
 }
 
+SkSamplingOptions GetSamplingOptions(bool use_interpolate_bilinear) {
+  if (use_interpolate_bilinear) {
+    return SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear);
+  }
+  return SkSamplingOptions();
+}
+
+RetainPtr<CFX_DIBitmap> DrawSkImageToNewBitmap(
+    const sk_sp<SkImage>& skia_source,
+    int dest_width,
+    int dest_height,
+    FXDIB_Format dest_format,
+    SkColorType color_type,
+    SkAlphaType alpha_type,
+    const SkMatrix& sk_matrix,
+    const SkRect& dest_rect,
+    bool anti_alias,
+    bool use_interpolate_bilinear) {
+  auto result = pdfium::MakeRetain<CFX_DIBitmap>();
+  if (!result->Create(dest_width, dest_height, dest_format)) {
+    return nullptr;
+  }
+
+  SkImageInfo image_info =
+      SkImageInfo::Make(dest_width, dest_height, color_type, alpha_type);
+  sk_sp<SkSurface> surface = SkSurfaces::WrapPixels(
+      image_info, result->GetWritableBuffer().data(), result->GetPitch());
+  if (!surface) {
+    return nullptr;
+  }
+
+  SkCanvas* canvas = surface->getCanvas();
+  canvas->concat(sk_matrix);
+
+  SkPaint paint;
+  paint.setAntiAlias(anti_alias);
+  paint.setBlendMode(SkBlendMode::kSrc);
+
+  canvas->drawImageRect(
+      skia_source, SkRect::MakeWH(skia_source->width(), skia_source->height()),
+      dest_rect, GetSamplingOptions(use_interpolate_bilinear), &paint,
+      SkCanvas::kFast_SrcRectConstraint);
+  return result;
+}
+
 }  // namespace
 
 sk_sp<SkImage> CFX_DIBBase::RealizeSkImage() const {
@@ -331,6 +376,63 @@ sk_sp<SkImage> CFX_DIBBase::RealizeSkImage() const {
   }
 }
 
+RetainPtr<CFX_DIBitmap> CFX_DIBBase::StretchToSkia(
+    int dest_width,
+    int dest_height,
+    const FXDIB_ResampleOptions& options,
+    const FX_RECT& clip_rect) const {
+  DCHECK(!clip_rect.IsEmpty());
+  if (!IsValidDestinationDimension(dest_width) ||
+      !IsValidDestinationDimension(dest_height)) {
+    return nullptr;
+  }
+
+  sk_sp<SkImage> skia_source = RealizeSkImage();
+  if (!skia_source) {
+    return nullptr;
+  }
+
+  FXDIB_Format dest_format;
+  SkAlphaType alpha_type;
+  const SkColorType color_type = skia_source->colorType();
+  if (color_type == kAlpha_8_SkColorType) {
+    dest_format = FXDIB_Format::k8bppMask;
+    alpha_type = kPremul_SkAlphaType;
+  } else if (color_type == kGray_8_SkColorType) {
+    dest_format = FXDIB_Format::k8bppRgb;
+    alpha_type = kPremul_SkAlphaType;
+  } else {
+    DCHECK_EQ(color_type, kBGRA_8888_SkColorType);
+    if (GetFormat() == FXDIB_Format::kBgra) {
+      dest_format = FXDIB_Format::kBgra;
+      alpha_type = kUnpremul_SkAlphaType;
+    } else if (GetFormat() == FXDIB_Format::kBgraPremul) {
+      dest_format = FXDIB_Format::kBgraPremul;
+      alpha_type = kPremul_SkAlphaType;
+    } else {
+      dest_format = FXDIB_Format::kBgrx;
+      alpha_type = kOpaque_SkAlphaType;
+    }
+  }
+
+  SkMatrix sk_matrix = SkMatrix::MakeAll(
+      dest_width < 0 ? -1.0f : 1.0f, 0,
+      (dest_width < 0 ? -dest_width : 0) - clip_rect.left, 0,
+      dest_height < 0 ? -1.0f : 1.0f,
+      (dest_height < 0 ? -dest_height : 0) - clip_rect.top, 0, 0, 1);
+
+  bool use_interpolate_bilinear =
+      !options.bNoSmoothing &&
+      (options.bInterpolateBilinear ||
+       UseInterpolateBilinear(options, dest_width, dest_height));
+
+  return DrawSkImageToNewBitmap(
+      skia_source, clip_rect.Width(), clip_rect.Height(), dest_format,
+      color_type, alpha_type, sk_matrix,
+      SkRect::MakeWH(abs(dest_width), abs(dest_height)),
+      /*anti_alias=*/!options.bNoSmoothing, use_interpolate_bilinear);
+}
+
 RetainPtr<CFX_DIBitmap> CFX_DIBBase::TransformToSkia(
     const CFX_Matrix& dest_matrix,
     int* result_left,
@@ -345,32 +447,17 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::TransformToSkia(
   *result_left = result_rect.left;
   *result_top = result_rect.top;
 
-  auto transformed = pdfium::MakeRetain<CFX_DIBitmap>();
-  const FXDIB_Format dest_format =
-      IsMaskFormat() ? FXDIB_Format::k8bppMask : FXDIB_Format::kBgra;
-  if (!transformed->Create(result_rect.Width(), result_rect.Height(),
-                           dest_format)) {
-    return nullptr;
-  }
-
   sk_sp<SkImage> skia_source = RealizeSkImage();
   if (!skia_source) {
     return nullptr;
   }
 
+  const FXDIB_Format dest_format =
+      IsMaskFormat() ? FXDIB_Format::k8bppMask : FXDIB_Format::kBgra;
   const SkColorType color_type =
       IsMaskFormat() ? kAlpha_8_SkColorType : kBGRA_8888_SkColorType;
   const SkAlphaType alpha_type =
       IsMaskFormat() ? kPremul_SkAlphaType : kUnpremul_SkAlphaType;
-  SkImageInfo image_info =
-      SkImageInfo::Make(transformed->GetWidth(), transformed->GetHeight(),
-                        color_type, alpha_type);
-  sk_sp<SkSurface> surface = SkSurfaces::WrapPixels(
-      image_info, transformed->GetWritableBuffer().data(),
-      transformed->GetPitch());
-  if (!surface) {
-    return nullptr;
-  }
 
   const int width = GetWidth();
   const int height = GetHeight();
@@ -379,13 +466,6 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::TransformToSkia(
       dest_matrix.c + dest_matrix.e - result_rect.left, dest_matrix.b / width,
       -dest_matrix.d / height, dest_matrix.d + dest_matrix.f - result_rect.top,
       0, 0, 1);
-
-  SkCanvas* canvas = surface->getCanvas();
-  canvas->concat(sk_matrix);
-
-  SkPaint paint;
-  paint.setAntiAlias(true);
-  paint.setBlendMode(SkBlendMode::kSrc);
 
   bool use_interpolate_bilinear = false;
   float dest_width = ceilf(dest_matrix.GetXUnit());
@@ -396,14 +476,9 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::TransformToSkia(
         FXDIB_ResampleOptions(), static_cast<int>(dest_width),
         static_cast<int>(dest_height));
   }
-  SkSamplingOptions sampling_options;
-  if (use_interpolate_bilinear) {
-    sampling_options =
-        SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear);
-  }
 
-  canvas->drawImageRect(skia_source, SkRect::MakeWH(width, height),
-                        SkRect::MakeWH(width, height), sampling_options, &paint,
-                        SkCanvas::kFast_SrcRectConstraint);
-  return transformed;
+  return DrawSkImageToNewBitmap(
+      skia_source, result_rect.Width(), result_rect.Height(), dest_format,
+      color_type, alpha_type, sk_matrix, SkRect::MakeWH(width, height),
+      /*anti_alias=*/true, use_interpolate_bilinear);
 }

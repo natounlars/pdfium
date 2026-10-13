@@ -177,6 +177,10 @@ class CFX_DIBBase : public Retainable {
 
  private:
 #if defined(PDF_USE_SKIA)
+  RetainPtr<CFX_DIBitmap> StretchToSkia(int dest_width,
+                                        int dest_height,
+                                        const FXDIB_ResampleOptions& options,
+                                        const FX_RECT& clip_rect) const;
   RetainPtr<CFX_DIBitmap> TransformToSkia(const CFX_Matrix& dest_matrix,
                                           int* result_left,
                                           int* result_top) const;
