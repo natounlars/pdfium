@@ -178,6 +178,10 @@ class RenderDeviceDriverIface {
   // The backing bitmap for `this` will be converted to format
   // `FXDIB_Format::kBgra` on success.
   virtual bool MultiplyAlphaMask(RetainPtr<const CFX_DIBitmap> mask) = 0;
+
+ protected:
+  static bool ShouldDrawDeviceText(const CFX_Font* font,
+                                   const CFX_TextRenderOptions& options);
 };
 
 #endif  // CORE_FXGE_RENDERDEVICEDRIVER_IFACE_H_

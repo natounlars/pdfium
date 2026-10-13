@@ -8,8 +8,11 @@
 
 #include <utility>
 
+#include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/fx_coordinates.h"
+#include "core/fxge/cfx_font.h"
 #include "core/fxge/cfx_path.h"
+#include "core/fxge/cfx_textrenderoptions.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 
 RenderDeviceDriverIface::~RenderDeviceDriverIface() = default;
@@ -131,6 +134,27 @@ bool RenderDeviceDriverIface::SetBitsWithMask(
 
 void RenderDeviceDriverIface::SyncInternalBitmaps() {}
 #endif  // defined(PDF_USE_SKIA)
+
+// static
+bool RenderDeviceDriverIface::ShouldDrawDeviceText(
+    const CFX_Font* font,
+    const CFX_TextRenderOptions& options) {
+#if BUILDFLAG(IS_APPLE)
+  if (options.font_is_cid) {
+    return false;
+  }
+
+  const ByteString ps_name = font->GetPsName();
+  if (ps_name.Contains("+ZJHL")) {
+    return false;
+  }
+
+  if (ps_name == "CNAAJI+cmex10") {
+    return false;
+  }
+#endif
+  return true;
+}
 
 RenderDeviceDriverIface::StartResult::StartResult(
     Result result,
