@@ -16,6 +16,24 @@
       "message": "Alternatively, we could do:\n\n```diff\n--- a/testing/pdfium_test/pdfium_test.cc\n+++ b/testing/pdfium_test/pdfium_test.cc\n@@ -1868,6 +1868,18 @@\n   PdfProcessor pdf_processor(this, \u0026name, \u0026events, doc.get(), form.get(),\n                              \u0026form_callbacks);\n\n+  auto close_pages \u003d [\u0026]() {\n+    for (auto\u0026 [index, page] : form_callbacks.loaded_pages) {\n+      FORM_OnBeforeClosePage(page.get(), form.get());\n+    }\n+    form_callbacks.loaded_pages.clear();\n+    Idle(form.get());\n+  };\n+\n   for (int repetition \u003d 0; repetition \u003c render_repeats; ++repetition) {\n     for (int i \u003d first_page; i \u003c last_page; ++i) {\n       if (is_linearized) {\n@@ -1889,9 +1901,11 @@\n       }\n       Idle(form.get());\n     }\n+    close_pages();\n   }\n```\n\nand then we\u0027d only do full reloads for --render-repeats and not change any of the rest. Peak RSS stays high; in exchange we don\u0027t get the weird \"page only loaded from script\" case.\n\n...actually, my LLM claims that we have this state with a latent bug if d\"a script loads through FFI_GetPage after the last pass closed everything\". It says replacing `Idle(form.get());` with `close_pages();` two lines after that diff fixes it.\n\n(Or the CL as-is fixes it too.)\n\nI asked it to make a test for that latent bug, which I\u0027ll put in a separate CL.",
       "revId": "9976d2ab22d8d5e3f8105a926470185c8e40a750",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd00709_e7ca4d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-13T14:57:50Z",
+      "side": 1,
+      "message": "https://pdfium-review.googlesource.com/c/pdfium/+/160810 is that test. the llm claims it\u0027s also possible to hit this with `--pages\u003d` set just right (or wrong):\n\nllm:\n\n```\nout/release_xfa_v8_msan/pdfium_test --send-events --time\u003d1399672130 --pages\u003d1 \\\n    /tmp/bug_976753.pdf\n```\n\n\u003e (--pages is 0-based, so --pages\u003d1 is the second page only — the one with Field1.)\n\n\u003e What should happen on main, in an XFA+V8 MSan build: processing page 1 → mousedown/H into Field1 → enter script → setFocus(Field0) → GetPageViewAtIndex(0) → FFI_GetPage(0) → pdfium_test loads page 0 with a page view and focuses Field0 (creating its CFWL_Edit) → ProcessPage(1) closes page 1, page 0 keeps its view → FPDFDOC_ExitFormFillEnvironment GCs with that view\u0027s widgets still rooted → the same use-of-uninitialized-value in CPDFXFA_DocEnvironment::InvalidateRect at FPDF_CloseDocument, same stack as the bot\u0027s. Without MSan there\u0027s no visible symptom, so it has to be the MSan build.\n\nEither of the two diffs (the one I sent, or the alternative one I mentioned above that doesn\u0027t unload pages as aggressively when not using --render-bench) allegedly fixes this.",
+      "parentUuid": "90210275_1b424342",
+      "revId": "9976d2ab22d8d5e3f8105a926470185c8e40a750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
