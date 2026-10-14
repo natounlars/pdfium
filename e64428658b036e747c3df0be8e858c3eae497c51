@@ -3,6 +3,149 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ef08247_17af266f",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "Why not make `group_count` a size_t to start with?",
+      "range": {
+        "startLine": 520,
+        "startChar": 32,
+        "endLine": 520,
+        "endChar": 51
+      },
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ecacd0_d7018a76",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "subspan\u003c1u\u003e() and similarly elsewhere for various constant N values.",
+      "range": {
+        "startLine": 566,
+        "startChar": 24,
+        "endLine": 566,
+        "endChar": 35
+      },
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8767343e_2cb0da63",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "Line 593 looks ok, but here and below, it looks like this line is awkwardly wedged between the `dest` declaration and usage.",
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858db0f0_1bed15e2",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "Would it be easier if `dest_col` was not relative?",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 66
+      },
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d058df_9df0aaa1",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "Is this comment needed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 55,
+        "endLine": 18,
+        "endChar": 77
+      },
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9c5e0b_2d889bf4",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "pdfium_presubmit bot is red. Add a new core/fxge/dib/DEPS so it allows cstretchengine_hwy.cpp to include third_party/highway/src/hwy headers.",
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6751a967_8fdeaeaf",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "Blank line not needed?",
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "445cdadf_aaf24b2d",
         "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
         "patchSetId": 7
@@ -14,6 +157,23 @@
       "writtenOn": "2026-10-14T06:01:34Z",
       "side": 1,
       "message": "Instead of adding this scalar implementation, wouldn\u0027t it be easier to just not do any planning and let ContinueStretchHorz() naturally take the pre-existing path?",
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed66929_2bd8e1bc",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:27:43Z",
+      "side": 1,
+      "message": "Add boilerplate `// SAFETY: ...` comments here and below to explain HWY_DYNAMIC_DISPATCH() uses pointer arithmatics.",
       "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
