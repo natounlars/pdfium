@@ -16,6 +16,23 @@
       "message": "These are passing now on mac -- the mac-specific fallback has been moved out of the path of the display-list driver.",
       "revId": "40f1570557f42b5b7fa6affd680c4f0373d742cd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f03212_d6710586",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T22:07:46Z",
+      "side": 1,
+      "message": "Retain the old comment as well?",
+      "revId": "40f1570557f42b5b7fa6affd680c4f0373d742cd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
