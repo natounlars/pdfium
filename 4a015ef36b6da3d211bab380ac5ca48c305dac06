@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289af34a_b05e667a",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T18:27:10Z",
+      "side": 1,
+      "message": "Is it possible for cstretchengine_hwy.h to expose a function that returns this bool result? Then more of the Highway bits are contained within cstretchengine_hwy.cpp.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a19f6f2_32434cd6",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T18:27:10Z",
+      "side": 1,
+      "message": "In comments, please consistently refer to variables by wrapping them in backticks.",
+      "range": {
+        "startLine": 351,
+        "startChar": 61,
+        "endLine": 351,
+        "endChar": 73
+      },
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e26c1ee_afa64ae7",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T18:27:10Z",
+      "side": 1,
+      "message": "static_cast not needed? Also line 668 and others.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497b0206_1a5c8809",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T18:27:10Z",
+      "side": 1,
+      "message": "Reminder to clang-format. e.g. This can be on the previous line.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196447cf_fdd5a3eb",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T18:27:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these really be NOTREACHED(), since the planning code will not schedule calls into the Highway impl?",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
