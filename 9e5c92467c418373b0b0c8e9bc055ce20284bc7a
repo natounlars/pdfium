@@ -16,6 +16,24 @@
       "message": "What\u0027s the difference between active and passive? Why is FFI_SetCursor considered passive while FFI_SetTimer is considered active?",
       "revId": "9e5c92467c418373b0b0c8e9bc055ce20284bc7a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64527a9a_2f7213b8",
+        "filename": "fpdfsdk/cpdfsdk_formfillenvironment.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-14T17:58:10Z",
+      "side": 1,
+      "message": "Passive is one that allows other FFI functions to occur, short-circuiting operations.  See 4a36628222b    Passive FFI callbacks (e.g. FFI_OutputSelectedRect, FFI_Invalidate)\n    are notifications invoked during internal operations such as painting.\n    Embedders must not re-entrantly execute form actions or load/close\n    pages during these callbacks.\n    \n    Track passive callbacks using CPDFSDK_FormFillEnvironment\u0027s\n    in_passive_ffi_callback_ flag, and early-return from entry points\n    such as FORM_OnAfterLoadPage, FORM_OnBeforeClosePage, and\n    FORM_Do*Action when invoked re-entrantly.\n    \n    Active retrieval callbacks such as FFI_GetPage remain unflagged, as\n    page loading is expected in those paths.",
+      "parentUuid": "c54bbae8_552d4c6e",
+      "revId": "9e5c92467c418373b0b0c8e9bc055ce20284bc7a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
