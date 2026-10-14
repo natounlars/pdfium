@@ -75,6 +75,9 @@ CPDFSDK_FormFillEnvironment::CPDFSDK_FormFillEnvironment(
 }
 
 CPDFSDK_FormFillEnvironment::~CPDFSDK_FormFillEnvironment() {
+  CHECK(!in_active_ffi_callback_);
+  CHECK(!in_passive_ffi_callback_);
+
   being_destroyed_ = true;
   OnDetachFromDocument();
 
@@ -134,7 +137,9 @@ CPDFSDK_PageView* CPDFSDK_FormFillEnvironment::GetCurrentView() {
   return pPage ? GetOrCreatePageView(pPage) : nullptr;
 }
 
-IPDF_Page* CPDFSDK_FormFillEnvironment::GetCurrentPage() const {
+IPDF_Page* CPDFSDK_FormFillEnvironment::GetCurrentPage() {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (info_ && info_->FFI_GetCurrentPage) {
     return IPDFPageFromFPDFPage(info_->FFI_GetCurrentPage(
         info_, FPDFDocumentFromCPDFDocument(cpdfdoc_.Get())));
@@ -143,6 +148,8 @@ IPDF_Page* CPDFSDK_FormFillEnvironment::GetCurrentPage() const {
 }
 
 WideString CPDFSDK_FormFillEnvironment::GetLanguage() {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
 #ifdef PDF_ENABLE_XFA
   if (!info_ || info_->version < 2 || !info_->FFI_GetLanguage) {
     return WideString();
@@ -167,6 +174,8 @@ WideString CPDFSDK_FormFillEnvironment::GetLanguage() {
 }
 
 WideString CPDFSDK_FormFillEnvironment::GetPlatform() {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
 #ifdef PDF_ENABLE_XFA
   if (!info_ || info_->version < 2 || !info_->FFI_GetPlatform) {
     return WideString();
@@ -228,6 +237,8 @@ int CPDFSDK_FormFillEnvironment::JS_appResponse(
 }
 
 void CPDFSDK_FormFillEnvironment::JS_appBeep(int nType) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   IPDF_JSPLATFORM* js_platform = GetJSPlatform();
   if (!js_platform || !js_platform->app_beep) {
     return;
@@ -237,6 +248,8 @@ void CPDFSDK_FormFillEnvironment::JS_appBeep(int nType) {
 }
 
 WideString CPDFSDK_FormFillEnvironment::JS_fieldBrowse() {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   IPDF_JSPLATFORM* js_platform = GetJSPlatform();
   if (!js_platform || !js_platform->Field_browse) {
     return WideString();
@@ -304,6 +317,8 @@ void CPDFSDK_FormFillEnvironment::JS_docprint(FPDF_BOOL bUI,
 }
 
 void CPDFSDK_FormFillEnvironment::JS_docgotoPage(int nPageNum) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   IPDF_JSPLATFORM* js_platform = GetJSPlatform();
   if (!js_platform || !js_platform->Doc_gotoPage) {
     return;
@@ -313,6 +328,8 @@ void CPDFSDK_FormFillEnvironment::JS_docgotoPage(int nPageNum) {
 }
 
 WideString CPDFSDK_FormFillEnvironment::JS_docGetFilePath() {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   return GetFilePath();
 }
 #endif  // PDF_ENABLE_V8
@@ -396,6 +413,8 @@ void CPDFSDK_FormFillEnvironment::SetCursor(
 
 int CPDFSDK_FormFillEnvironment::SetTimer(int uElapse,
                                           TimerCallback lpTimerFunc) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (info_ && info_->FFI_SetTimer) {
     return info_->FFI_SetTimer(info_, uElapse, lpTimerFunc);
   }
@@ -403,6 +422,8 @@ int CPDFSDK_FormFillEnvironment::SetTimer(int uElapse,
 }
 
 void CPDFSDK_FormFillEnvironment::KillTimer(int nTimerID) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (info_ && info_->FFI_KillTimer) {
     info_->FFI_KillTimer(info_, nTimerID);
   }
@@ -418,6 +439,8 @@ void CPDFSDK_FormFillEnvironment::OnChange() {
 
 void CPDFSDK_FormFillEnvironment::ExecuteNamedAction(
     const ByteString& namedAction) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (info_ && info_->FFI_ExecuteNamedAction) {
     info_->FFI_ExecuteNamedAction(info_, namedAction.c_str());
   }
@@ -468,6 +491,8 @@ void CPDFSDK_FormFillEnvironment::OnFormat(ObservedPtr<CPDFSDK_Annot>& pAnnot) {
 
 void CPDFSDK_FormFillEnvironment::DoURIAction(const ByteString& bsURI,
                                               Mask<FWL_EVENTFLAG> modifiers) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (!info_) {
     return;
   }
@@ -511,7 +536,9 @@ void CPDFSDK_FormFillEnvironment::DisplayCaret(IPDF_Page* page,
   }
 }
 
-int CPDFSDK_FormFillEnvironment::GetCurrentPageIndex() const {
+int CPDFSDK_FormFillEnvironment::GetCurrentPageIndex() {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (!info_ || info_->version < 2 || !info_->FFI_GetCurrentPageIndex) {
     return -1;
   }
@@ -528,6 +555,8 @@ void CPDFSDK_FormFillEnvironment::SetCurrentPage(int iCurPage) {
 }
 
 void CPDFSDK_FormFillEnvironment::GotoURL(const WideString& wsURL) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (!info_ || info_->version < 2 || !info_->FFI_GotoURL) {
     return;
   }
@@ -595,6 +624,8 @@ FPDF_FILEHANDLER* CPDFSDK_FormFillEnvironment::OpenFile(int fileType,
 
 RetainPtr<IFX_SeekableReadStream> CPDFSDK_FormFillEnvironment::DownloadFromURL(
     const WideString& url) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (!info_ || info_->version < 2 || !info_->FFI_DownloadFromURL) {
     return nullptr;
   }
@@ -659,7 +690,9 @@ FPDF_BOOL CPDFSDK_FormFillEnvironment::PutRequestURL(
 }
 
 void CPDFSDK_FormFillEnvironment::PageEvent(int iPageCount,
-                                            uint32_t dwEventType) const {
+                                            uint32_t dwEventType) {
+  AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+  in_active_ffi_callback_ = true;
   if (info_ && info_->version >= 2 && info_->FFI_PageEvent) {
     info_->FFI_PageEvent(info_, iPageCount, dwEventType);
   }
@@ -782,6 +815,8 @@ void CPDFSDK_FormFillEnvironment::RemovePageView(IPDF_Page* pUnderlyingPage) {
   // be created. We then have two page views pointing to the same page and
   // bad things happen.
   if (pPageView->IsValidSDKAnnot(GetFocusAnnot())) {
+    AutoRestorer<bool> restorer(&in_active_ffi_callback_);
+    in_active_ffi_callback_ = true;
     KillFocusAnnot({});
   }
 
