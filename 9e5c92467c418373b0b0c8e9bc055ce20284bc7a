@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54bbae8_552d4c6e",
+        "filename": "fpdfsdk/cpdfsdk_formfillenvironment.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T17:55:16Z",
+      "side": 1,
+      "message": "What\u0027s the difference between active and passive? Why is FFI_SetCursor considered passive while FFI_SetTimer is considered active?",
+      "revId": "9e5c92467c418373b0b0c8e9bc055ce20284bc7a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
