@@ -28,51 +28,25 @@ class CJS_EventContextStub final : public IJS_EventContext {
   void OnPage_Close() override {}
   void OnPage_InView() override {}
   void OnPage_OutView() override {}
-  void OnField_MouseDown(bool bModifier,
-                         bool bShift,
-                         CPDF_FormField* pTarget) override {}
-  void OnField_MouseEnter(bool bModifier,
-                          bool bShift,
-                          CPDF_FormField* pTarget) override {}
-  void OnField_MouseExit(bool bModifier,
-                         bool bShift,
-                         CPDF_FormField* pTarget) override {}
-  void OnField_MouseUp(bool bModifier,
-                       bool bShift,
-                       CPDF_FormField* pTarget) override {}
-  void OnField_Focus(bool bModifier,
-                     bool bShift,
-                     CPDF_FormField* pTarget,
-                     WideString* Value) override {}
-  void OnField_Blur(bool bModifier,
-                    bool bShift,
-                    CPDF_FormField* pTarget,
-                    WideString* Value) override {}
+  void OnField_MouseDown(CFFL_FieldAction* data,
+                         CPDF_FormField* target) override {}
+  void OnField_MouseEnter(CFFL_FieldAction* data,
+                          CPDF_FormField* target) override {}
+  void OnField_MouseExit(CFFL_FieldAction* data,
+                         CPDF_FormField* target) override {}
+  void OnField_MouseUp(CFFL_FieldAction* data,
+                       CPDF_FormField* target) override {}
+  void OnField_Focus(CFFL_FieldAction* data, CPDF_FormField* target) override {}
+  void OnField_Blur(CFFL_FieldAction* data, CPDF_FormField* target) override {}
   void OnField_Calculate(CPDF_FormField* pSource,
                          CPDF_FormField* pTarget,
                          WideString* pValue,
                          bool* pRc) override {}
   void OnField_Format(CPDF_FormField* pTarget, WideString* Value) override {}
-  void OnField_Keystroke(WideString* strChange,
-                         const WideString& strChangeEx,
-                         bool KeyDown,
-                         bool bModifier,
-                         int* nSelEnd,
-                         int* nSelStart,
-                         bool bShift,
-                         CPDF_FormField* pTarget,
-                         WideString* Value,
-                         bool bWillCommit,
-                         bool bFieldFull,
-                         bool* bRc) override {}
-  void OnField_Validate(WideString* strChange,
-                        const WideString& strChangeEx,
-                        bool bKeyDown,
-                        bool bModifier,
-                        bool bShift,
-                        CPDF_FormField* pTarget,
-                        WideString* Value,
-                        bool* bRc) override {}
+  void OnField_Keystroke(CFFL_FieldAction* data,
+                         CPDF_FormField* target) override {}
+  void OnField_Validate(CFFL_FieldAction* data,
+                        CPDF_FormField* target) override {}
   void OnExternal_Exec() override {}
 };
 
