@@ -12,6 +12,7 @@
 #include "core/fxcrt/widestring.h"
 #include "fxjs/ijs_runtime.h"
 
+struct CFFL_FieldAction;
 class CPDF_FormField;
 
 // Records the details of an event and triggers JS execution for it. There
@@ -36,51 +37,26 @@ class IJS_EventContext {
   virtual void OnPage_InView() = 0;
   virtual void OnPage_OutView() = 0;
 
-  virtual void OnField_MouseDown(bool bModifier,
-                                 bool bShift,
-                                 CPDF_FormField* pTarget) = 0;
-  virtual void OnField_MouseEnter(bool bModifier,
-                                  bool bShift,
-                                  CPDF_FormField* pTarget) = 0;
-  virtual void OnField_MouseExit(bool bModifier,
-                                 bool bShift,
-                                 CPDF_FormField* pTarget) = 0;
-  virtual void OnField_MouseUp(bool bModifier,
-                               bool bShift,
-                               CPDF_FormField* pTarget) = 0;
-  virtual void OnField_Focus(bool bModifier,
-                             bool bShift,
-                             CPDF_FormField* pTarget,
-                             WideString* Value) = 0;
-  virtual void OnField_Blur(bool bModifier,
-                            bool bShift,
-                            CPDF_FormField* pTarget,
-                            WideString* Value) = 0;
+  virtual void OnField_MouseDown(CFFL_FieldAction* data,
+                                 CPDF_FormField* target) = 0;
+  virtual void OnField_MouseEnter(CFFL_FieldAction* data,
+                                  CPDF_FormField* target) = 0;
+  virtual void OnField_MouseExit(CFFL_FieldAction* data,
+                                 CPDF_FormField* target) = 0;
+  virtual void OnField_MouseUp(CFFL_FieldAction* data,
+                               CPDF_FormField* target) = 0;
+  virtual void OnField_Focus(CFFL_FieldAction* data,
+                             CPDF_FormField* target) = 0;
+  virtual void OnField_Blur(CFFL_FieldAction* data, CPDF_FormField* target) = 0;
   virtual void OnField_Calculate(CPDF_FormField* pSource,
                                  CPDF_FormField* pTarget,
                                  WideString* Value,
                                  bool* bRc) = 0;
   virtual void OnField_Format(CPDF_FormField* pTarget, WideString* Value) = 0;
-  virtual void OnField_Keystroke(WideString* strChange,
-                                 const WideString& strChangeEx,
-                                 bool KeyDown,
-                                 bool bModifier,
-                                 int* nSelEnd,
-                                 int* nSelStart,
-                                 bool bShift,
-                                 CPDF_FormField* pTarget,
-                                 WideString* Value,
-                                 bool bWillCommit,
-                                 bool bFieldFull,
-                                 bool* bRc) = 0;
-  virtual void OnField_Validate(WideString* strChange,
-                                const WideString& strChangeEx,
-                                bool bKeyDown,
-                                bool bModifier,
-                                bool bShift,
-                                CPDF_FormField* pTarget,
-                                WideString* Value,
-                                bool* bRc) = 0;
+  virtual void OnField_Keystroke(CFFL_FieldAction* data,
+                                 CPDF_FormField* target) = 0;
+  virtual void OnField_Validate(CFFL_FieldAction* data,
+                                CPDF_FormField* target) = 0;
 
   virtual void OnExternal_Exec() = 0;
 };

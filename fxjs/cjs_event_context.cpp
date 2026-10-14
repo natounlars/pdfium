@@ -10,6 +10,7 @@
 #include "core/fxcrt/autorestorer.h"
 #include "core/fxcrt/check.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
+#include "fpdfsdk/formfiller/cffl_fieldaction.h"
 #include "fxjs/cjs_field.h"
 #include "fxjs/cjs_runtime.h"
 #include "fxjs/js_define.h"
@@ -142,118 +143,93 @@ void CJS_EventContext::OnPage_OutView() {
   Initialize(Kind::kPageOutView);
 }
 
-void CJS_EventContext::OnField_MouseEnter(bool bModifier,
-                                          bool bShift,
-                                          CPDF_FormField* pTarget) {
+void CJS_EventContext::OnField_MouseEnter(CFFL_FieldAction* data,
+                                          CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldMouseEnter);
-  modifier_ = bModifier;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
+  modifier_ = data->modifier;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
 }
 
-void CJS_EventContext::OnField_MouseExit(bool bModifier,
-                                         bool bShift,
-                                         CPDF_FormField* pTarget) {
+void CJS_EventContext::OnField_MouseExit(CFFL_FieldAction* data,
+                                         CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldMouseExit);
-  modifier_ = bModifier;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
+  modifier_ = data->modifier;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
 }
 
-void CJS_EventContext::OnField_MouseDown(bool bModifier,
-                                         bool bShift,
-                                         CPDF_FormField* pTarget) {
+void CJS_EventContext::OnField_MouseDown(CFFL_FieldAction* data,
+                                         CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldMouseDown);
-  modifier_ = bModifier;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
+  modifier_ = data->modifier;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
 }
 
-void CJS_EventContext::OnField_MouseUp(bool bModifier,
-                                       bool bShift,
-                                       CPDF_FormField* pTarget) {
+void CJS_EventContext::OnField_MouseUp(CFFL_FieldAction* data,
+                                       CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldMouseUp);
-  modifier_ = bModifier;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
+  modifier_ = data->modifier;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
 }
 
-void CJS_EventContext::OnField_Focus(bool bModifier,
-                                     bool bShift,
-                                     CPDF_FormField* pTarget,
-                                     WideString* pValue) {
-  DCHECK(pValue);
+void CJS_EventContext::OnField_Focus(CFFL_FieldAction* data,
+                                     CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldFocus);
-  modifier_ = bModifier;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
-  value_ = pValue;
+  modifier_ = data->modifier;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
+  value_ = &data->value;
 }
 
-void CJS_EventContext::OnField_Blur(bool bModifier,
-                                    bool bShift,
-                                    CPDF_FormField* pTarget,
-                                    WideString* pValue) {
-  DCHECK(pValue);
+void CJS_EventContext::OnField_Blur(CFFL_FieldAction* data,
+                                    CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldBlur);
-  modifier_ = bModifier;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
-  value_ = pValue;
+  modifier_ = data->modifier;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
+  value_ = &data->value;
 }
 
-void CJS_EventContext::OnField_Keystroke(WideString* strChange,
-                                         const WideString& strChangeEx,
-                                         bool KeyDown,
-                                         bool bModifier,
-                                         int* pSelEnd,
-                                         int* pSelStart,
-                                         bool bShift,
-                                         CPDF_FormField* pTarget,
-                                         WideString* pValue,
-                                         bool bWillCommit,
-                                         bool bFieldFull,
-                                         bool* pbRc) {
-  DCHECK(pValue);
-  DCHECK(pbRc);
-  DCHECK(pSelStart);
-  DCHECK(pSelEnd);
-
+void CJS_EventContext::OnField_Keystroke(CFFL_FieldAction* data,
+                                         CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldKeystroke);
   commit_key_ = 0;
-  change_ = strChange;
-  change_ex_ = strChangeEx;
-  key_down_ = KeyDown;
-  modifier_ = bModifier;
-  sel_end_ = pSelEnd;
-  sel_start_ = pSelStart;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
-  value_ = pValue;
-  will_commit_ = bWillCommit;
-  pb_rc_ = pbRc;
-  field_full_ = bFieldFull;
+  change_ = &data->change;
+  change_ex_ = data->change_ex;
+  key_down_ = data->key_down;
+  modifier_ = data->modifier;
+  sel_end_ = &data->sel_end;
+  sel_start_ = &data->sel_start;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
+  value_ = &data->value;
+  will_commit_ = data->will_commit;
+  pb_rc_ = &data->rc;
+  field_full_ = data->field_full;
 }
 
-void CJS_EventContext::OnField_Validate(WideString* strChange,
-                                        const WideString& strChangeEx,
-                                        bool bKeyDown,
-                                        bool bModifier,
-                                        bool bShift,
-                                        CPDF_FormField* pTarget,
-                                        WideString* pValue,
-                                        bool* pbRc) {
-  DCHECK(pValue);
-  DCHECK(pbRc);
+void CJS_EventContext::OnField_Validate(CFFL_FieldAction* data,
+                                        CPDF_FormField* target) {
+  DCHECK(data);
   Initialize(Kind::kFieldValidate);
-  change_ = strChange;
-  change_ex_ = strChangeEx;
-  key_down_ = bKeyDown;
-  modifier_ = bModifier;
-  shift_ = bShift;
-  target_name_ = pTarget->GetFullName();
-  value_ = pValue;
-  pb_rc_ = pbRc;
+  change_ = &data->change;
+  change_ex_ = data->change_ex;
+  key_down_ = data->key_down;
+  modifier_ = data->modifier;
+  shift_ = data->shift;
+  target_name_ = target->GetFullName();
+  value_ = &data->value;
+  pb_rc_ = &data->rc;
 }
 
 void CJS_EventContext::OnField_Calculate(CPDF_FormField* pSource,

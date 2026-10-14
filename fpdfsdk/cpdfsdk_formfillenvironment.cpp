@@ -1248,35 +1248,28 @@ void CPDFSDK_FormFillEnvironment::RunFieldJavaScript(
   RunScript(script, [type, data, pFormField](IJS_EventContext* context) {
     switch (type) {
       case CPDF_AAction::kCursorEnter:
-        context->OnField_MouseEnter(data->modifier, data->shift, pFormField);
+        context->OnField_MouseEnter(data, pFormField);
         break;
       case CPDF_AAction::kCursorExit:
-        context->OnField_MouseExit(data->modifier, data->shift, pFormField);
+        context->OnField_MouseExit(data, pFormField);
         break;
       case CPDF_AAction::kButtonDown:
-        context->OnField_MouseDown(data->modifier, data->shift, pFormField);
+        context->OnField_MouseDown(data, pFormField);
         break;
       case CPDF_AAction::kButtonUp:
-        context->OnField_MouseUp(data->modifier, data->shift, pFormField);
+        context->OnField_MouseUp(data, pFormField);
         break;
       case CPDF_AAction::kGetFocus:
-        context->OnField_Focus(data->modifier, data->shift, pFormField,
-                               &data->value);
+        context->OnField_Focus(data, pFormField);
         break;
       case CPDF_AAction::kLoseFocus:
-        context->OnField_Blur(data->modifier, data->shift, pFormField,
-                              &data->value);
+        context->OnField_Blur(data, pFormField);
         break;
       case CPDF_AAction::kKeyStroke:
-        context->OnField_Keystroke(
-            &data->change, data->change_ex, data->key_down, data->modifier,
-            &data->sel_end, &data->sel_start, data->shift, pFormField,
-            &data->value, data->will_commit, data->field_full, &data->rc);
+        context->OnField_Keystroke(data, pFormField);
         break;
       case CPDF_AAction::kValidate:
-        context->OnField_Validate(&data->change, data->change_ex,
-                                  data->key_down, data->modifier, data->shift,
-                                  pFormField, &data->value, &data->rc);
+        context->OnField_Validate(data, pFormField);
         break;
       default:
         NOTREACHED();
