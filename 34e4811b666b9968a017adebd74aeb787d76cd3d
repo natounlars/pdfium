@@ -33,6 +33,24 @@
       "message": "Not sure if this should be slightly fancier like Chromium\u0027s base/auto_reset.h.",
       "revId": "34e4811b666b9968a017adebd74aeb787d76cd3d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466222a3_8d3af0e2",
+        "filename": "core/fxcrt/autorestorer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-14T18:25:49Z",
+      "side": 1,
+      "message": "Not needed until we start autorestoring things that require moves, say.",
+      "parentUuid": "55523374_f8853447",
+      "revId": "34e4811b666b9968a017adebd74aeb787d76cd3d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
