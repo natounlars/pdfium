@@ -1253,7 +1253,7 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
   for (auto [charpos, glyph] : fxcrt::Zip(pCharPos, pdfium::span(glyphs))) {
     glyph.device_origin_ = text2Device.Transform(charpos.origin_);
     glyph.origin_.x = anti_alias_is_lcd
-                          ? static_cast<int>(floor(glyph.device_origin_.x))
+                          ? pdfium::ClampFloor<int>(glyph.device_origin_.x)
                           : FXSYS_roundf(glyph.device_origin_.x);
     glyph.origin_.y = FXSYS_roundf(glyph.device_origin_.y);
 
@@ -1350,7 +1350,8 @@ bool CFX_RenderDevice::DrawNormalText(pdfium::span<const TextCharPos> pCharPos,
       continue;
     }
     ncols /= 3;
-    int x_subpixel = static_cast<int>(glyph.device_origin_.x * 3) % 3;
+    int x_subpixel =
+        pdfium::saturated_cast<int>(glyph.device_origin_.x * 3) % 3;
     int start_col = std::max(point->x, 0);
     FX_SAFE_INT32 end_col_safe = point->x;
     end_col_safe += ncols;
