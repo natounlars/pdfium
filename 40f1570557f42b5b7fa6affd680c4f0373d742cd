@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c155c5d_368a1595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-14T21:59:37Z",
+      "side": 1,
+      "message": "These are passing now on mac -- the mac-specific fallback has been moved out of the path of the display-list driver.",
+      "revId": "40f1570557f42b5b7fa6affd680c4f0373d742cd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
