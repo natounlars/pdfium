@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445cdadf_aaf24b2d",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T06:01:34Z",
+      "side": 1,
+      "message": "Instead of adding this scalar implementation, wouldn\u0027t it be easier to just not do any planning and let ContinueStretchHorz() naturally take the pre-existing path?",
+      "revId": "e64428658b036e747c3df0be8e858c3eae497c51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
