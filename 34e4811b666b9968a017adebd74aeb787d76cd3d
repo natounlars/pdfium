@@ -16,6 +16,23 @@
       "message": "Avoids accidentally restoring the variable you didn\u0027t update ...",
       "revId": "34e4811b666b9968a017adebd74aeb787d76cd3d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55523374_f8853447",
+        "filename": "core/fxcrt/autorestorer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T18:23:44Z",
+      "side": 1,
+      "message": "Not sure if this should be slightly fancier like Chromium\u0027s base/auto_reset.h.",
+      "revId": "34e4811b666b9968a017adebd74aeb787d76cd3d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
