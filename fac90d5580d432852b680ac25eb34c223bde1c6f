@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901e4d24_c2b812dd",
+        "filename": "core/fxge/apple/fx_apple_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T02:10:01Z",
+      "side": 0,
+      "message": "Ya, I saw this oddball while looking around the codebase to review the parent CL.",
+      "revId": "fac90d5580d432852b680ac25eb34c223bde1c6f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
