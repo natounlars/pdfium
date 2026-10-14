@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b42288b_47ecb7de",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "If the height of `src_clip_` is very small, is it still worth it to do this planning?",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "289af34a_b05e667a",
         "filename": "core/fxge/dib/cstretchengine.cpp",
         "patchSetId": 8
@@ -36,6 +53,63 @@
         "startChar": 61,
         "endLine": 351,
         "endChar": 73
+      },
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c368a9a_35714411",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "Check `dest_clip_.Width() \u003c\u003d 0` closer to the top and return earlier if that happens.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2e36d7_5d9b8c1f",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "Instead of building in this vector, and then copying into `horz_groups_`, how about building directly into `horz_groups_`? If the `fittings` value is too low, revert with `horz_groups_.resize(original_group_size);`.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4234fcbc_764eb0f7",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "nit: Since there are no other loop counters, how about just using `i`?",
+      "range": {
+        "startLine": 443,
+        "startChar": 11,
+        "endLine": 443,
+        "endChar": 12
       },
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -77,6 +151,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "599538a8_4585dd6b",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "AI says this variable ordering reduces struct size by minimizing padding - move `taps` and `wide` to the end.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5879982_a57786f5",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "Can move back into the !HWY_SCALAR block.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "196447cf_fdd5a3eb",
         "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
         "patchSetId": 8
@@ -88,6 +196,40 @@
       "writtenOn": "2026-10-14T18:27:10Z",
       "side": 1,
       "message": "Shouldn\u0027t these really be NOTREACHED(), since the planning code will not schedule calls into the Highway impl?",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a637a942_10613475",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "AI says: \"Replacing hn::Div(hn::Mul(w0, alpha0), k255) with hn::ShiftRight\u003c7\u003e(hn::MulHigh(hn::Mul(w0, alpha0), hn::Set(d32, 0x80808081u))) avoids the 64-bit double conversions and divpd/fdiv.2d instructions while remaining bit-exact for all uint32_t.\"",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0fb618_f5ccc8cc",
+        "filename": "core/fxge/dib/cstretchengine_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-14T20:01:38Z",
+      "side": 1,
+      "message": "These tests should call GTEST_SKIP() if Highway is scalar.",
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
