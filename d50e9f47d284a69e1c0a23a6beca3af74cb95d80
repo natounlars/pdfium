@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3965c1e1_c75abf90",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-15T17:14:45Z",
+      "side": 1,
+      "message": "Apologies! I dismissed the old one since I rewrote the commit message (by hand), and then independently (by hand) used the same word here 😅\n\n(\"drop a cache\" is kind of idiomatic though, no? that seems like a very common phrase to me now that i think about it some more)",
+      "parentUuid": "99b5adac_27f7327d",
+      "range": {
+        "startLine": 1893,
+        "startChar": 7,
+        "endLine": 1893,
+        "endChar": 11
+      },
+      "revId": "d50e9f47d284a69e1c0a23a6beca3af74cb95d80",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6439431_189c19be",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de92866_dcf0743c",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-15T17:14:45Z",
+      "side": 1,
+      "message": "Not enough for everything though. I like to break along semantic boundaries if it doesn\u0027t cost additional lines.",
+      "parentUuid": "e6439431_189c19be",
+      "revId": "d50e9f47d284a69e1c0a23a6beca3af74cb95d80",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d61308_9d16b483",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-10-15T17:05:19Z",
       "side": 1,
       "message": "Not used, switch to `_`?",
+      "range": {
+        "startLine": 1895,
+        "startChar": 16,
+        "endLine": 1895,
+        "endChar": 21
+      },
+      "revId": "d50e9f47d284a69e1c0a23a6beca3af74cb95d80",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6982db1a_99251ba8",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-15T17:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d61308_9d16b483",
       "range": {
         "startLine": 1895,
         "startChar": 16,
