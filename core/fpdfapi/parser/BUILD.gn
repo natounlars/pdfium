@@ -5,6 +5,24 @@
 import("../../../pdfium.gni")
 import("../../../testing/test.gni")
 
+if (enable_rust && enable_rust_cxx) {
+  import("//build/rust/rust_static_library.gni")
+
+  rust_static_library("cpdf_syntax_parser_rs") {
+    crate_name = "cpdf_syntax_parser_rs"
+    allow_unsafe = true
+    crate_root = "cpdf_syntax_parser_ffi.rs"
+    sources = [ crate_root ]
+    cxx_bindings = [ crate_root ]
+    public_configs = [ ":pdfium_parser_rust_ffi_config" ]
+    deps = [ "//build/rust:cxx_cppdeps" ]
+  }
+
+  config("pdfium_parser_rust_ffi_config") {
+    include_dirs = [ "$target_gen_dir/../../.." ]
+  }
+}
+
 source_set("parser") {
   sources = [
     "cfdf_document.cpp",
@@ -96,6 +114,16 @@ source_set("parser") {
     deps += [ "../../fxge" ]
     allow_circular_includes_from += [ "../../fxge" ]
   }
+  if (enable_rust && enable_rust_cxx) {
+    sources += [
+      "cpdf_rust_syntax_parser.cpp",
+      "cpdf_rust_syntax_parser.h",
+    ]
+    deps += [
+      ":cpdf_syntax_parser_rs",
+      "//build/rust:cxx_cppdeps",
+    ]
+  }
 }
 
 source_set("unit_test_support") {
@@ -152,6 +180,9 @@ pdfium_unittest_source_set("unittests") {
 
   if (pdf_enable_xfa) {
     sources += [ "cpdf_seekablemultistream_unittest.cpp" ]
+  }
+  if (enable_rust && enable_rust_cxx) {
+    sources += [ "cpdf_rust_syntax_parser_unittest.cpp" ]
   }
 }
 
