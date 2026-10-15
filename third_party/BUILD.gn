@@ -169,6 +169,7 @@ if (pdf_enable_freetype && pdf_bundle_freetype) {
       "//third_party/freetype/src/include/freetype/tttables.h",
       "//third_party/freetype/src/include/freetype/tttags.h",
       "//third_party/freetype/src/include/ft2build.h",
+      "//third_party/freetype/src/src/autofit/autofit.c",
       "//third_party/freetype/src/src/base/ftbase.c",
       "//third_party/freetype/src/src/base/ftbase.h",
       "//third_party/freetype/src/src/base/ftbitmap.c",

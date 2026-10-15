@@ -1,11 +1,8 @@
 --- third_party/freetype/include/freetype/config/ftmodule.h	2017-03-07 20:15:52.781636524 -0800
 +++ third_party/freetype/include/freetype/config/ftmodule.h	2017-03-22 22:57:58.536233071 -0700
-@@ -10,15 +10,15 @@
-  *
-  */
+@@ -12,13 +12,13 @@
  
--FT_USE_MODULE( FT_Module_Class, autofit_module_class )
-+//FT_USE_MODULE( FT_Module_Class, autofit_module_class )
+ FT_USE_MODULE( FT_Module_Class, autofit_module_class )
  FT_USE_MODULE( FT_Driver_ClassRec, tt_driver_class )
  FT_USE_MODULE( FT_Driver_ClassRec, t1_driver_class )
  FT_USE_MODULE( FT_Driver_ClassRec, cff_driver_class )
