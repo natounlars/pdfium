@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b5adac_27f7327d",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T17:05:19Z",
+      "side": 1,
+      "message": "\"Clear\" ?",
+      "range": {
+        "startLine": 1893,
+        "startChar": 7,
+        "endLine": 1893,
+        "endChar": 11
+      },
+      "revId": "d50e9f47d284a69e1c0a23a6beca3af74cb95d80",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6439431_189c19be",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T17:05:19Z",
+      "side": 1,
+      "message": "Still have a little bit of room on the previous line.",
+      "revId": "d50e9f47d284a69e1c0a23a6beca3af74cb95d80",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d61308_9d16b483",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T17:05:19Z",
+      "side": 1,
+      "message": "Not used, switch to `_`?",
+      "range": {
+        "startLine": 1895,
+        "startChar": 16,
+        "endLine": 1895,
+        "endChar": 21
+      },
+      "revId": "d50e9f47d284a69e1c0a23a6beca3af74cb95d80",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
