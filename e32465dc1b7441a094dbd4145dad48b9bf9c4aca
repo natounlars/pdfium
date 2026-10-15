@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75d38b5_cc73b3d7",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T23:24:05Z",
+      "side": 1,
+      "message": "Use existing anonymous namespace. It\u0027s so close! ^",
+      "revId": "e32465dc1b7441a094dbd4145dad48b9bf9c4aca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66902895_53faa792",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T23:24:05Z",
+      "side": 1,
+      "message": "I think all the callers check this. Maybe CFX_Face::UnicodeFromAdobeName() can also have `CHECK(name)`? Maybe also try avoiding C-strings in another CL later.",
+      "range": {
+        "startLine": 537,
+        "startChar": 5,
+        "endLine": 537,
+        "endChar": 15
+      },
+      "revId": "e32465dc1b7441a094dbd4145dad48b9bf9c4aca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e682e217_c8622cc7",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T23:24:05Z",
+      "side": 1,
+      "message": "ByteStringView?",
+      "revId": "e32465dc1b7441a094dbd4145dad48b9bf9c4aca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb6a2e2_540c02bf",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T23:24:05Z",
+      "side": 1,
+      "message": "Can be done with existing helpers?",
+      "revId": "e32465dc1b7441a094dbd4145dad48b9bf9c4aca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99954dc_05d4553d",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T23:24:05Z",
+      "side": 1,
+      "message": "I don\u0027t see \"std::\" in this file.",
+      "revId": "e32465dc1b7441a094dbd4145dad48b9bf9c4aca",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
