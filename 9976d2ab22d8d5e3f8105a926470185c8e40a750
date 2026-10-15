@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a45c896_6f9bf0fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-15T16:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e90495_36a237c1",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "9976d2ab22d8d5e3f8105a926470185c8e40a750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a5732d_2fb58851",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-10-15T00:24:49Z",
       "side": 1,
       "message": "go/avoid-we here and below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "9976d2ab22d8d5e3f8105a926470185c8e40a750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3635928_a0a821a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-15T16:44:47Z",
+      "side": 1,
+      "message": "my last name is literally \"we\"ber, i just can\u0027t help it\n\n(done)",
+      "parentUuid": "d5a5732d_2fb58851",
       "range": {
         "startLine": 18,
         "startChar": 22,
@@ -96,6 +144,24 @@
       "side": 1,
       "message": "I like the alternative a bit more. Though close_pages() can just be inlined and doesn\u0027t need to be a lambda.",
       "parentUuid": "acd00709_e7ca4d51",
+      "revId": "9976d2ab22d8d5e3f8105a926470185c8e40a750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf39938_9c7a874f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-10-15T16:44:47Z",
+      "side": 1,
+      "message": "\u003e I like the alternative a bit more.\n\nSure, switched to that :)\n\nRe \"Though close_pages() can just be inlined and doesn\u0027t need to be a lambda.\", I wrote this above:\n\n\u003e ...actually, my LLM claims that we have this state with a latent bug if \"a script loads through FFI_GetPage after the last pass closed everything\". It says replacing Idle(form.get()); with close_pages(); two lines after that diff fixes it.\n\nI can put that part in a separate CL. Then I\u0027ll outline close_page() at that point, I suppose, so done.",
+      "parentUuid": "f4d4f5a4_8671a1a9",
       "revId": "9976d2ab22d8d5e3f8105a926470185c8e40a750",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
