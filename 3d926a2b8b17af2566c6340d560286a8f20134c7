@@ -42,6 +42,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25106cb_35aa39eb",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T00:03:51Z",
+      "side": 1,
+      "message": "Prepended CL.",
+      "parentUuid": "b424928b_40770b84",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "3d926a2b8b17af2566c6340d560286a8f20134c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d0b3b8_77d72858",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-10-12T17:02:17Z",
       "side": 1,
       "message": "nit: header_offset here and in header.",
+      "range": {
+        "startLine": 99,
+        "startChar": 49,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "3d926a2b8b17af2566c6340d560286a8f20134c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621a2a5b_fd19cf40",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T00:03:51Z",
+      "side": 1,
+      "message": "Prepended CL.",
+      "parentUuid": "e0d0b3b8_77d72858",
       "range": {
         "startLine": 99,
         "startChar": 49,
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "3d926a2b8b17af2566c6340d560286a8f20134c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91dcd886_094fe528",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T00:03:51Z",
+      "side": 1,
+      "message": "This CL didn\u0027t remove any CreateForTesting() calls, but I prepended a CL to do that.",
+      "parentUuid": "54d7afef_523705ff",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 61
+      },
       "revId": "3d926a2b8b17af2566c6340d560286a8f20134c7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
