@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72825096_d4801aea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8078d3_20d7504b",
+      "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34016d80_916b58d6",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-10-15T16:41:38Z",
       "side": 1,
       "message": "Needs a slight update - shorten to just \"never call these\".",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e16d14_53a1da93",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34016d80_916b58d6",
       "range": {
         "startLine": 35,
         "startChar": 35,
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d58f55c_0e385f22",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38358c8e_367925de",
+      "range": {
+        "startLine": 87,
+        "startChar": 49,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ba1f6cd_02e535a8",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-10-15T16:41:38Z",
       "side": 1,
       "message": "No `else` after a return.",
+      "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c62169_73099b2e",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba1f6cd_02e535a8",
       "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -104,6 +188,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e1ba16_2e2bb0c9",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca9c02a1_9982f8aa",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 38
+      },
+      "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11ab6293_36b640fb",
@@ -121,6 +229,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03759d51_3e9b21fe",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ab6293_36b640fb",
+      "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5fa3c72_7411dc26",
@@ -134,6 +260,24 @@
       "writtenOn": "2026-10-15T16:41:38Z",
       "side": 1,
       "message": "Chromium bans \u003crandom\u003e and PDFium doesn\u0027t use it either. Instead of throwing random numbers at the new code, how about making a deterministic generator to test a variety of values? Then it will take less time to run, is deterministic, and hopefully target some corner cases.",
+      "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6be24ca_9a576959",
+        "filename": "core/fxge/dib/cstretchengine_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5fa3c72_7411dc26",
       "revId": "d0e94aa35f1a45a487ec8df220d9e508e64a868c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
