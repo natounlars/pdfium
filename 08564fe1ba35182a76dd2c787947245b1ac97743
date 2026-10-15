@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5e2d1966_e561f15c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8109a01d_cad9fcd4",
+      "range": {
+        "startLine": 10,
+        "startChar": 51,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f258ee77_6ffa9210",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 17
@@ -58,6 +82,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e20d52b_cb6104d1",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3d7945_6e9e6b02",
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "273e8788_c02a6371",
@@ -71,6 +113,30 @@
       "writtenOn": "2026-10-15T08:14:59Z",
       "side": 1,
       "message": "At least in this CL, `page_` is never null. Can also use GetPageObjNum().",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30a0493_46553443",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "273e8788_c02a6371",
       "range": {
         "startLine": 62,
         "startChar": 11,
@@ -98,6 +164,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e35735a_300d24c5",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b24ef53_2b914e13",
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be995cb7_0680a5d4",
@@ -121,6 +205,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac61c30_d2c0499c",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T15:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be995cb7_0680a5d4",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fac4a81_e70d34de",
@@ -134,6 +242,24 @@
       "writtenOn": "2026-10-15T08:14:59Z",
       "side": 1,
       "message": "Not sure about moving this. Because of line 102, the block above sometimes will make `kids_` a different size.",
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746b53d3_b7b1aaa0",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T15:30:39Z",
+      "side": 1,
+      "message": "That path is only for !pParentTree and always returns before this line hits. The reason this was moved is to avoid the resize, which would be unneeded when pushing back in the !pParentTree part.",
+      "parentUuid": "5fac4a81_e70d34de",
       "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
