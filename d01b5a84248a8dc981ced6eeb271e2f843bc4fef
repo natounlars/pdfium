@@ -67,6 +67,97 @@
       "message": "Seems like there certainly are a couple things that could deref, want to maybe take another look thru this cl first before its r4r",
       "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5237e562_36ff836a",
+        "filename": "core/fpdfapi/page/cpdf_occontext.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T16:40:52Z",
+      "side": 1,
+      "message": "ocg?",
+      "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca29057_220b7170",
+        "filename": "core/fpdfapi/page/cpdf_occontext.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T16:40:52Z",
+      "side": 1,
+      "message": "Array could be nullptr.",
+      "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4060b2b3_304d4685",
+        "filename": "core/fpdfapi/page/cpdf_occontext.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T16:40:52Z",
+      "side": 1,
+      "message": "Why redo the computatio instead of writing it to an unordred map which would be more efficient?",
+      "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b272774d_1b014b12",
+        "filename": "core/fpdfapi/page/cpdf_occontext.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T16:40:52Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80efdd60_81bb57aa",
+        "filename": "core/fpdfapi/page/cpdf_occontext.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-15T16:40:52Z",
+      "side": 1,
+      "message": "I\u0027m like 90% sure this doesn\u0027t need fxcrt::",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "d01b5a84248a8dc981ced6eeb271e2f843bc4fef",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
