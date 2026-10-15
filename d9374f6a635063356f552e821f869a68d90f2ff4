@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76f6074_0d178a83",
+        "filename": "testing/resources/embedder_tests/set_positions_bengali2.png",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T00:35:03Z",
+      "side": 0,
+      "message": "For the Bengali ones, it would be easier to look at visually and make sure they match what, Blink would render. I guess developers can do that manually, and then trust the display list representation is correct.\n\nThe associated tests are checking FPDFText_SetCharcodes() / FPDFText_SetPositions() behaved correctly, so can\u0027t convert to pixel tests.",
+      "revId": "d9374f6a635063356f552e821f869a68d90f2ff4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
