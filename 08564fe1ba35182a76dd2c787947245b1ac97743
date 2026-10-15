@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8109a01d_cad9fcd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T08:14:59Z",
+      "side": 1,
+      "message": "Typo: \"KidsInPage\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 51,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f258ee77_6ffa9210",
@@ -14,6 +37,103 @@
       "writtenOn": "2026-10-09T03:56:21Z",
       "side": 1,
       "message": "Infra failure?",
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3d7945_6e9e6b02",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T08:14:59Z",
+      "side": 1,
+      "message": "Combine the ToReference() call into the previous line. No need for `page` and `ref`.",
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273e8788_c02a6371",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T08:14:59Z",
+      "side": 1,
+      "message": "At least in this CL, `page_` is never null. Can also use GetPageObjNum().",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b24ef53_2b914e13",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T08:14:59Z",
+      "side": 1,
+      "message": "Reformat to:\n\n```\n// Comment now fits on 1 line\nreturn true;\n```",
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be995cb7_0680a5d4",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T08:14:59Z",
+      "side": 1,
+      "message": "Can\u0027t have double moves here and on line 104. Just make KidIsInPage() take a const-ref. No need to retain.",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fac4a81_e70d34de",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-15T08:14:59Z",
+      "side": 1,
+      "message": "Not sure about moving this. Because of line 102, the block above sometimes will make `kids_` a different size.",
       "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
