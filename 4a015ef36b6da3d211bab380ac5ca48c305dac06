@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76cef29_b215b45a",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Around 8 is the crossover point. Below that planning loses, but by at most ~33µs (at height 1). We could add the condition but it won\u0027t win us a lot.",
+      "parentUuid": "7b42288b_47ecb7de",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289af34a_b05e667a",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-14T18:27:10Z",
       "side": 1,
       "message": "Is it possible for cstretchengine_hwy.h to expose a function that returns this bool result? Then more of the Highway bits are contained within cstretchengine_hwy.cpp.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57acd9d_dd0792d1",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289af34a_b05e667a",
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +94,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30243118_b79cfbd4",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a19f6f2_32434cd6",
+      "range": {
+        "startLine": 351,
+        "startChar": 61,
+        "endLine": 351,
+        "endChar": 73
+      },
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c368a9a_35714411",
@@ -75,6 +135,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000b703b_7eed2ca9",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c368a9a_35714411",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c2e36d7_5d9b8c1f",
@@ -88,6 +166,24 @@
       "writtenOn": "2026-10-14T20:01:38Z",
       "side": 1,
       "message": "Instead of building in this vector, and then copying into `horz_groups_`, how about building directly into `horz_groups_`? If the `fittings` value is too low, revert with `horz_groups_.resize(original_group_size);`.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b42829_fa7b9641",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2e36d7_5d9b8c1f",
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -115,6 +211,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794aeabe_5531ab39",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4234fcbc_764eb0f7",
+      "range": {
+        "startLine": 443,
+        "startChar": 11,
+        "endLine": 443,
+        "endChar": 12
+      },
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e26c1ee_afa64ae7",
@@ -128,6 +248,24 @@
       "writtenOn": "2026-10-14T18:27:10Z",
       "side": 1,
       "message": "static_cast not needed? Also line 668 and others.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bd2740_f2acc4a0",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e26c1ee_afa64ae7",
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -149,6 +287,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc3a37f_bc689010",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "497b0206_1a5c8809",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599538a8_4585dd6b",
@@ -162,6 +318,24 @@
       "writtenOn": "2026-10-14T20:01:38Z",
       "side": 1,
       "message": "AI says this variable ordering reduces struct size by minimizing padding - move `taps` and `wide` to the end.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8ff137_6a53ce6b",
+        "filename": "core/fxge/dib/cstretchengine.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599538a8_4585dd6b",
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -183,6 +357,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb9bb34_c8915ba2",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5879982_a57786f5",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "196447cf_fdd5a3eb",
@@ -196,6 +388,24 @@
       "writtenOn": "2026-10-14T18:27:10Z",
       "side": 1,
       "message": "Shouldn\u0027t these really be NOTREACHED(), since the planning code will not schedule calls into the Highway impl?",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb6c9ef_adfd5766",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196447cf_fdd5a3eb",
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -217,6 +427,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a40f9d5_f412939b",
+        "filename": "core/fxge/dib/cstretchengine_hwy.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a637a942_10613475",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0fb618_f5ccc8cc",
@@ -230,6 +458,24 @@
       "writtenOn": "2026-10-14T20:01:38Z",
       "side": 1,
       "message": "These tests should call GTEST_SKIP() if Highway is scalar.",
+      "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392d7db4_aec87bc5",
+        "filename": "core/fxge/dib/cstretchengine_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-10-15T09:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0fb618_f5ccc8cc",
       "revId": "4a015ef36b6da3d211bab380ac5ca48c305dac06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
