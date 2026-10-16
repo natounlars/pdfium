@@ -1,6 +1,98 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7110a67e_fdf97382",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-16T23:08:39Z",
+      "side": 1,
+      "message": "Is `const` necessary if we already have `constexpr`?",
+      "range": {
+        "startLine": 305,
+        "startChar": 45,
+        "endLine": 305,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ddebf616_7925a0c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "constexpr auto kAltTableDate \u003d std::to_array\u003cuint8_t\u003e({\n"
+            },
+            {
+              "path": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "constexpr auto kAltTableTime \u003d std::to_array\u003cuint8_t\u003e({\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c23ee0e43e132a70052ffa180f2327eb3f77a63f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cc96f5_afc102d1",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-16T23:08:39Z",
+      "side": 1,
+      "message": "`const auto\u0026`",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad8a3368_544965a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+              "range": {
+                "startLine": 322,
+                "startChar": 0,
+                "endLine": 323,
+                "endChar": 0
+              },
+              "replacement": "  const auto\u0026 alt_table \u003d bIsDate ? kAltTableDate : kAltTableTime;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c23ee0e43e132a70052ffa180f2327eb3f77a63f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f310d862_4bf14991",
