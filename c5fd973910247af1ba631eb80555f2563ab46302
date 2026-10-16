@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3779f05d_6eba69e2",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T18:54:44Z",
+      "side": 1,
+      "message": "CHECK()",
+      "revId": "c5fd973910247af1ba631eb80555f2563ab46302",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa19b94b_0d6ea393",
         "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
         "patchSetId": 11
