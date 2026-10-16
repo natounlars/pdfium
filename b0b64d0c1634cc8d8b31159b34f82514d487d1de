@@ -22,6 +22,30 @@
       },
       "revId": "b0b64d0c1634cc8d8b31159b34f82514d487d1de",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7987a88a_0ff9bfcb",
+        "filename": "fxjs/xfa/cfxjse_class.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-16T22:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4beca0f9_eb67540b",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "b0b64d0c1634cc8d8b31159b34f82514d487d1de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
