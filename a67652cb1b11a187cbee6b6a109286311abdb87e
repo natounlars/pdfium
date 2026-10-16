@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95bbbf3_f3a1c1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T23:55:48Z",
+      "side": 1,
+      "message": "This file is a bit long, so just doing some mass renaming in addition to renaming AlternateDateTimeSymbols().",
+      "revId": "a67652cb1b11a187cbee6b6a109286311abdb87e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
