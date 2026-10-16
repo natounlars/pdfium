@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df81233d_1474bafb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T18:41:16Z",
+      "side": 1,
+      "message": "Since FunctionName and ClassName look the same in Google C++ style, it would be nice to write FunctionName() to make it more obvious.",
+      "range": {
+        "startLine": 7,
+        "startChar": 45,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "445aac95afb4146ee3d0e53da69e2f47e8d5fb57",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecb3808d_e184f1c9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
