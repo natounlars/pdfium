@@ -53,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1f2548_3bb214f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T01:53:58Z",
+      "side": 1,
+      "message": "I don\u0027t have any better ideas. On failure, currently the font list will just be empty, and the code that looks up fonts will get no results. That can happen anyway even if the font enumeration did not fail. So the calling code has to handle that anyway. Knowing there was an enumeration failure doesn\u0027t improve anything AFAICT, but I didn\u0027t look super hard.",
+      "parentUuid": "f15eb2a4_d4ec8e1e",
+      "revId": "101f379cc1882fcd80754fc3e71e3702aa8350d1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5327c0e9_bb51aa4c",
