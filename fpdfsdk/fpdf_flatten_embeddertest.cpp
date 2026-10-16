@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <string>
+#include <vector>
+
 #include "build/build_config.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "public/fpdf_flatten.h"
