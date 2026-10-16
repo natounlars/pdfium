@@ -16,6 +16,23 @@
       "message": "Needs re-stamp, stray file removed.",
       "revId": "05910e39bd88821b8140e8c9ee81176248eaa1d9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea172f0_99b2d848",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T22:32:22Z",
+      "side": 1,
+      "message": "Still have another stray file.",
+      "revId": "05910e39bd88821b8140e8c9ee81176248eaa1d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
