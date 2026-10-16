@@ -52,7 +52,14 @@ void V8FunctionCallback_Wrapper(
     return;
   }
 
-  pFunctionInfo->callbackProc(CFXJSE_HostObject::FromV8(info.This()), info);
+  // Reject receivers whose binding has been cleared instead of handing a null
+  // host object to the callback.
+  CFXJSE_HostObject* pHostObject = CFXJSE_HostObject::FromV8(info.This());
+  if (!pHostObject) {
+    FXJSE_ThrowMessage(info.GetIsolate(), "Invalid receiver.");
+    return;
+  }
+  pFunctionInfo->callbackProc(pHostObject, info);
 }
 
 void V8ConstructorCallback_Wrapper(
