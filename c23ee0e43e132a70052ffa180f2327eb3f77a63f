@@ -52,6 +52,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37823cac_cf8bfcac",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T23:26:04Z",
+      "side": 1,
+      "message": "Most non-test code writes it with the const. So this is consistent.",
+      "parentUuid": "7110a67e_fdf97382",
+      "range": {
+        "startLine": 305,
+        "startChar": 45,
+        "endLine": 305,
+        "endChar": 51
+      },
+      "revId": "c23ee0e43e132a70052ffa180f2327eb3f77a63f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70cc96f5_afc102d1",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "c23ee0e43e132a70052ffa180f2327eb3f77a63f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1d7f1f_7df57da1",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T23:26:04Z",
+      "side": 1,
+      "message": "Right. It\u0027s not a span.",
+      "parentUuid": "70cc96f5_afc102d1",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 12
+      },
       "revId": "c23ee0e43e132a70052ffa180f2327eb3f77a63f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
