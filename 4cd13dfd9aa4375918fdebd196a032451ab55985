@@ -50,6 +50,24 @@
       "message": "ChromeOS LTS Sheriff LGTM (Please get merge approval on bug before submitting)",
       "revId": "4cd13dfd9aa4375918fdebd196a032451ab55985",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fe5d01_783eaef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-16T01:57:03Z",
+      "side": 1,
+      "message": "Do you know why the automation didn\u0027t create a merge request for M154, like it did for M156 and others?",
+      "parentUuid": "5cf74852_1a10823b",
+      "revId": "4cd13dfd9aa4375918fdebd196a032451ab55985",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
