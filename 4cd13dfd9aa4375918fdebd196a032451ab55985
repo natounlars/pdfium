@@ -68,6 +68,24 @@
       "parentUuid": "5cf74852_1a10823b",
       "revId": "4cd13dfd9aa4375918fdebd196a032451ab55985",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18655cdf_157ef82c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5238619
+      },
+      "writtenOn": "2026-10-16T05:53:26Z",
+      "side": 1,
+      "message": "@qkim@google.com Told me that it was failing to create a CL for M154. He has more context",
+      "parentUuid": "e5fe5d01_783eaef9",
+      "revId": "4cd13dfd9aa4375918fdebd196a032451ab55985",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
