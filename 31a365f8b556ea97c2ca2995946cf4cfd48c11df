@@ -16,6 +16,24 @@
       "message": "Please run `git cl format` which then runs `gn format` and collapses this into 1 line sans comma. (Like line 170)",
       "revId": "31a365f8b556ea97c2ca2995946cf4cfd48c11df",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67b211d_43fd898c",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5250136
+      },
+      "writtenOn": "2026-10-17T01:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca8b34c_0ddc6344",
+      "revId": "31a365f8b556ea97c2ca2995946cf4cfd48c11df",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
