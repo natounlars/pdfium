@@ -4,10 +4,11 @@
 
 #include "public/fpdf_transformpage.h"
 
+#include <string>
+
 #include "build/build_config.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "testing/embedder_test.h"
-#include "testing/embedder_test_constants.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 #include "testing/scoped_locale.h"
@@ -206,8 +207,8 @@ TEST_F(FPDFTransformEmbedderTest, SetCropBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      CompareDisplayList(RenderLoadedPageToDisplayList(page.get()),
+                         "rectangles");
     }
 
     FPDFPage_SetCropBox(page.get(), 10, 20, 100, 150);
@@ -228,8 +229,8 @@ TEST_F(FPDFTransformEmbedderTest, SetCropBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(90, page_width);
       EXPECT_EQ(130, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_cropped");
+      CompareDisplayList(RenderLoadedPageToDisplayList(page.get()),
+                         "rectangles_cropped");
     }
   }
 
@@ -256,8 +257,8 @@ TEST_F(FPDFTransformEmbedderTest, SetCropBox) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(90, page_width);
     EXPECT_EQ(130, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_cropped");
+    CompareDisplayList(RenderSavedPageToDisplayList(saved_page.get()),
+                       "rectangles_cropped");
   }
 }
 
@@ -277,8 +278,8 @@ TEST_F(FPDFTransformEmbedderTest, SetMediaBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      CompareDisplayList(RenderLoadedPageToDisplayList(page.get()),
+                         "rectangles");
     }
 
     FPDFPage_SetMediaBox(page.get(), 20, 30, 100, 150);
@@ -299,8 +300,8 @@ TEST_F(FPDFTransformEmbedderTest, SetMediaBox) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(80, page_width);
       EXPECT_EQ(120, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_media_box");
+      CompareDisplayList(RenderLoadedPageToDisplayList(page.get()),
+                         "rectangles_media_box");
     }
   }
 
@@ -327,8 +328,8 @@ TEST_F(FPDFTransformEmbedderTest, SetMediaBox) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(80, page_width);
     EXPECT_EQ(120, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_media_box");
+    CompareDisplayList(RenderSavedPageToDisplayList(saved_page.get()),
+                       "rectangles_media_box");
   }
 }
 
@@ -395,8 +396,8 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSave) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      CompareDisplayList(RenderLoadedPageToDisplayList(page.get()),
+                         "rectangles");
     }
 
     {
@@ -412,8 +413,8 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSave) {
       const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
       EXPECT_EQ(200, page_width);
       EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
+      CompareDisplayList(RenderLoadedPageToDisplayList(page.get()),
+                         "rectangles");
     }
   }
 
@@ -432,52 +433,33 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSave) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(200, page_width);
     EXPECT_EQ(300, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_shrunk");
+    CompareDisplayList(RenderSavedPageToDisplayList(saved_page.get()),
+                       "rectangles_shrunk");
   }
 }
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSaveWithLocale) {
-  pdfium::ScopedLocale scoped_locale("da_DK.UTF-8");
-
   {
+    pdfium::ScopedLocale scoped_locale("da_DK.UTF-8");
+
     ASSERT_TRUE(OpenDocument("rectangles.pdf"));
     ScopedPage page = LoadScopedPage(0);
     ASSERT_TRUE(page);
 
-    {
-      // Render the page as is.
-      const int page_width = static_cast<int>(FPDF_GetPageWidth(page.get()));
-      const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
-      EXPECT_EQ(200, page_width);
-      EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-    }
+    const FS_MATRIX half_matrix{0.5, 0, 0, 0.5, 0, 0};
+    EXPECT_TRUE(FPDFPage_TransFormWithClip(page.get(), &half_matrix, nullptr));
+    const int page_width = static_cast<int>(FPDF_GetPageWidth(page.get()));
+    const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
+    EXPECT_EQ(200, page_width);
+    EXPECT_EQ(300, page_height);
 
-    {
-      // Render the page after transforming.
-      // Note that the change should affect the rendering, but does not.
-      // It should behaves just like the case below, rather than the case above.
-      // TODO(crbug.com/42270329): The checksum after invoking
-      // `FPDFPage_TransFormWithClip()` below should match `ShrunkChecksum()`.
-      const FS_MATRIX half_matrix{0.5, 0, 0, 0.5, 0, 0};
-      EXPECT_TRUE(
-          FPDFPage_TransFormWithClip(page.get(), &half_matrix, nullptr));
-      const int page_width = static_cast<int>(FPDF_GetPageWidth(page.get()));
-      const int page_height = static_cast<int>(FPDF_GetPageHeight(page.get()));
-      EXPECT_EQ(200, page_width);
-      EXPECT_EQ(300, page_height);
-      ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
-      CompareBitmapWithExpectationSuffix(bitmap.get(), pdfium::kRectanglesPng);
-    }
+    EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   }
 
   {
     // Save a copy, open the copy, and render it.
     // Note that it renders the transform.
-    EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
     ScopedSavedDoc saved_document = OpenScopedSavedDocument();
     ASSERT_TRUE(saved_document);
     ScopedSavedPage saved_page = LoadScopedSavedPage(0);
@@ -489,8 +471,8 @@ TEST_F(FPDFTransformEmbedderTest, TransFormWithClipAndSaveWithLocale) {
         static_cast<int>(FPDF_GetPageHeight(saved_page.get()));
     EXPECT_EQ(200, page_width);
     EXPECT_EQ(300, page_height);
-    ScopedFPDFBitmap bitmap = RenderSavedPage(saved_page.get());
-    CompareBitmapWithExpectationSuffix(bitmap.get(), "rectangles_shrunk");
+    CompareDisplayList(RenderSavedPageToDisplayList(saved_page.get()),
+                       "rectangles_shrunk");
   }
 }
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
