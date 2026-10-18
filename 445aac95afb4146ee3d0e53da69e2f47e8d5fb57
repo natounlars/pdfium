@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c47022e7_9b9984b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-18T14:55:05Z",
+      "side": 1,
+      "message": "Does it even make sense to have these values in the commit message? These are internal buganizer IDs.\n\nApart from that, why does pdfium\u0027s copybara workflow not automatically transpose that? The all caps is the internal standard, it\u0027s not written by authors it\u0027s written by our tooling.",
+      "parentUuid": "ecb3808d_e184f1c9",
+      "revId": "445aac95afb4146ee3d0e53da69e2f47e8d5fb57",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a70fba0_ef500693",
         "filename": "core/fxge/cfx_renderdevice.cpp",
         "patchSetId": 2
