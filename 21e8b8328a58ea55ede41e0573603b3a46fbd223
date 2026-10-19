@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3922cb9_e5620331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-19T22:04:28Z",
+      "side": 1,
+      "message": "In third_party/libopenjpeg/opj_malloc.h, the comment says `@return Returns a void pointer to the allocated space, or NULL if there is insufficient memory available`.\n\nIf the implementation provided by PDFium is crashing instead of returning NULL, then that is the root cause that should be fixed. Whereas this CL:\n\n1. Only fixes one instance and not the root cause.\n2. Sets an artificial limit. What if the environment running the code actually has plenty of memory and can successfully allocate more than this limit?",
+      "revId": "21e8b8328a58ea55ede41e0573603b3a46fbd223",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
