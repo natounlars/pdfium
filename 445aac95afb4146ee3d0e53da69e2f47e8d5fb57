@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5e536d_b63c9292",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-19T13:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df81233d_1474bafb",
+      "range": {
+        "startLine": 7,
+        "startChar": 45,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "445aac95afb4146ee3d0e53da69e2f47e8d5fb57",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecb3808d_e184f1c9",
@@ -72,6 +96,24 @@
       "writtenOn": "2026-10-16T17:34:33Z",
       "side": 1,
       "message": "IWYU: core/fxcrt/numerics/safe_conversions.h",
+      "revId": "445aac95afb4146ee3d0e53da69e2f47e8d5fb57",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b348bbf2_a56de33e",
+        "filename": "core/fxge/cfx_renderdevice.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-19T13:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a70fba0_ef500693",
       "revId": "445aac95afb4146ee3d0e53da69e2f47e8d5fb57",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
