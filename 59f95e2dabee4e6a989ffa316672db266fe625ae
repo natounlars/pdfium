@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb059bda_06c0d12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-19T11:42:07Z",
+      "side": 1,
+      "message": "Hey guys, found this report about an OOM and pushed a PR for it on the OpenJPEG end; however, a few commits ago on the OpenJPEG end, I saw [1].\n\n[1] - https://github.com/uclouvain/openjpeg/pull/1654/changes (Note that OpenJPEG is considered unmaintained)\n\nTherefore, I decided to make the change [2] and cherry-pick it here in case that doesn\u0027t get reviewed.\n\n[2] - https://github.com/uclouvain/openjpeg/pull/1679\n\nUsed [3] as a reference for how to put custom modifications into PDFium, but given that it IS cherry-picked off the change and that change has not been merged yet, I was not sure whether I should write just \"cherry-picked\" or what it does.\n\n[3] - https://pdfium-review.googlesource.com/c/pdfium/+/157011\n\nCredits to the original reporter for the find and a suggested fix idea.",
+      "revId": "59f95e2dabee4e6a989ffa316672db266fe625ae",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
