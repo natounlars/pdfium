@@ -39,6 +39,7 @@ Local Modifications:
 0051-opj_j2k_copy_default_double_free.patch: Fix a double free.
 0052-opj_j2k_copy_default_mcc_records.patch: Fix MCC records count.
 0053-opj_copy_image_header.patch: Propagate image header copy failures and validate component counts.
+0054-Patch-OOM-in-opj_j2k_update_image_data: Cherry-pick from https://github.com/uclouvain/openjpeg/pull/1679
 
 Note:
 
