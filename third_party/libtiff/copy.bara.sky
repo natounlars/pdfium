@@ -1,0 +1,38 @@
+load("//crowbar", "crowbar_workflow")
+
+crowbar_workflow(
+    origin_files = glob([
+        "LICENSE.md",
+        "libtiff/t4.h",
+        "libtiff/tif_*.c",
+        "libtiff/tif_*.h",
+        "libtiff/tiff.h",
+        "libtiff/tiffio.h",
+        "libtiff/tiffiop.h",
+        "libtiff/uvcode.h",
+    ], exclude = [
+        "libtiff/tif_jbig.c",
+        "libtiff/tif_jpeg_12.c",
+        "libtiff/tif_lerc.c",
+        "libtiff/tif_lzma.c",
+        "libtiff/tif_ojpeg.c",
+        "libtiff/tif_unix.c",
+        "libtiff/tif_webp.c",
+        "libtiff/tif_win32.c",
+        "libtiff/tif_zip.c",
+        "libtiff/tif_zstd.c",
+    ]),
+    transformations = [
+        core.move("src/libtiff", "src"),
+        patch.apply(
+            patches = [
+                "patches/0000-build-config.patch",
+                "patches/0001-no-error-handlers.patch",
+                "patches/0028-nstrips-OOM.patch",
+                "patches/0031-safe_size_ingtStripContig.patch",
+                "patches/0033-avail-out-overflow.patch",
+                "patches/0034-shrink-TIFFFaxTabEnt.patch",
+            ],
+        ),
+    ],
+)
