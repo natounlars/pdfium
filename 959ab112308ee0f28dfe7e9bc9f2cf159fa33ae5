@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b49ceedd_0553a9db",
+        "filename": "third_party/libopenjpeg/README.pdfium",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-20T19:57:12Z",
+      "side": 1,
+      "message": "Given Chromium has the same issue fpr 3P libraries, what is the preferred organization method there? Put it in copy.bara.sky or README.chromium?",
+      "parentUuid": "4048898d_005d39ba",
+      "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7f1cf2c6_9d0a6c41",
         "filename": "third_party/libopenjpeg/README.pdfium",
         "patchSetId": 2
@@ -66,6 +84,41 @@
           ]
         }
       ],
+      "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f5b755_508cd485",
+        "filename": "third_party/libopenjpeg/README.pdfium",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-20T19:57:12Z",
+      "side": 1,
+      "message": "The current checked-in version seems fine. If we need to generate it, we can revisit that in the future.",
+      "parentUuid": "7f1cf2c6_9d0a6c41",
+      "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95864de_3d1d8f34",
+        "filename": "third_party/libopenjpeg/copy.bara.sky",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-20T19:57:12Z",
+      "side": 1,
+      "message": "Similar question as the others. Should this do a glob and exclude, or just explicitly list the files to include?",
       "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
