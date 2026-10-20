@@ -1,0 +1,53 @@
+load("//crowbar", "crowbar_workflow")
+
+crowbar_workflow(
+    origin_files = glob([
+        "LICENSE",
+        "src/lib/openjp2/*.c",
+        "src/lib/openjp2/*.h",
+    ], exclude = [
+        "src/lib/openjp2/bench_dwt.c",
+        "src/lib/openjp2/cidx_manager.c",
+        "src/lib/openjp2/cidx_manager.h",
+        "src/lib/openjp2/indexbox_manager.h",
+        "src/lib/openjp2/opj_malloc.c",
+        "src/lib/openjp2/phix_manager.c",
+        "src/lib/openjp2/ppix_manager.c",
+        "src/lib/openjp2/t1_ht_generate_luts.c",
+        "src/lib/openjp2/test_sparse_array.c",
+        "src/lib/openjp2/thix_manager.c",
+        "src/lib/openjp2/tpix_manager.c",
+    ]),
+    transformations = [
+        core.move("src/src/lib/openjp2", "src"),
+        patch.apply(
+            patches = [
+                "patches/0003-dwt-decode.patch",
+                "patches/0005-jp2_apply_pclr.patch",
+                "patches/0006-tcd_init_tile.patch",
+                "patches/0007-jp2_read_cmap.patch",
+                "patches/0009-opj_pi_next.patch",
+                "patches/0011-j2k_update_image_data.patch",
+                "patches/0012-mct_sse.patch",
+                "patches/0014-opj_jp2_read_ihdr_leak.patch",
+                "patches/0015-read_SPCod_SPCoc_overflow.patch",
+                "patches/0016-read_SQcd_SQcc_overflow.patch",
+                "patches/0019-tcd_init_tile.patch",
+                "patches/0022-jp2_apply_pclr_overflow.patch",
+                "patches/0023-opj_j2k_read_mct_records.patch",
+                "patches/0025-opj_j2k_add_mct_null_data.patch",
+                "patches/0034-opj_malloc.patch",
+                "patches/0039-opj_mqc_renorme.patch",
+                "patches/0041-remove_opj_clock.patch",
+                "patches/0046-func-ptr-mixup.patch",
+                "patches/0047-opj_j2k_read_sod.patch",
+                "patches/0048-dwt_neon_9-7_idwt.patch",
+                "patches/0049-dwt_neon_5-3_idwt.patch",
+                "patches/0050-opj_pi_initialise_encode_overflow.patch",
+                "patches/0051-opj_j2k_copy_default_double_free.patch",
+                "patches/0052-opj_j2k_copy_default_mcc_records.patch",
+                "patches/0053-opj_copy_image_header.patch",
+            ],
+        ),
+    ],
+)
