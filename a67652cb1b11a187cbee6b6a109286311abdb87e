@@ -39,6 +39,30 @@
       },
       "revId": "a67652cb1b11a187cbee6b6a109286311abdb87e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44abd574_fc2c7a6f",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3599,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-20T20:48:22Z",
+      "side": 1,
+      "message": "Renamed to `locale_value` since that doesn\u0027t shadow anything else.",
+      "parentUuid": "1f297ca4_4cc2ff9a",
+      "range": {
+        "startLine": 3599,
+        "startChar": 25,
+        "endLine": 3599,
+        "endChar": 34
+      },
+      "revId": "a67652cb1b11a187cbee6b6a109286311abdb87e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
