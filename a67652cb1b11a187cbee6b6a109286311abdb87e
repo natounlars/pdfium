@@ -16,6 +16,29 @@
       "message": "This file is a bit long, so just doing some mass renaming in addition to renaming AlternateDateTimeSymbols().",
       "revId": "a67652cb1b11a187cbee6b6a109286311abdb87e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f297ca4_4cc2ff9a",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3599,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-20T16:31:43Z",
+      "side": 1,
+      "message": "`temp_locale` or `temp_locale_value`?",
+      "range": {
+        "startLine": 3599,
+        "startChar": 25,
+        "endLine": 3599,
+        "endChar": 34
+      },
+      "revId": "a67652cb1b11a187cbee6b6a109286311abdb87e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
