@@ -51,6 +51,23 @@
       "parentUuid": "32c61b5d_b37dc7dd",
       "revId": "9f16ac86f11a7a2b202cf50b52cdfd86cfbb26da",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d643bff_3756b15b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-20T17:59:17Z",
+      "side": 1,
+      "message": "Gerrit has trouble with CL chains, so probably this needs a rebase.",
+      "revId": "9f16ac86f11a7a2b202cf50b52cdfd86cfbb26da",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
