@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c082a3b_305ab605",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-20T23:09:26Z",
+      "side": 1,
+      "message": "Yes because the latest nightly fuzztest run didn\u0027t trigger the bug.",
+      "parentUuid": "47c79802_20417492",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "47c689d715a80da1deb40428686f4f76146c12c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe391466_cc53c22f",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-10-19T15:53:33Z",
       "side": 1,
       "message": "There seems to be some leftover conflict markers here",
+      "revId": "47c689d715a80da1deb40428686f4f76146c12c7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe0a346_a89db3f3",
+        "filename": "core/fxge/cfx_renderdevice.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-20T23:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe391466_cc53c22f",
       "revId": "47c689d715a80da1deb40428686f4f76146c12c7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
