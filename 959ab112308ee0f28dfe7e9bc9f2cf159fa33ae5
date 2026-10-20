@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d6398a_46c31027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3508092
+      },
+      "writtenOn": "2026-10-20T07:44:37Z",
+      "side": 1,
+      "message": "lgtm, verified workflow is correct % question for Lei",
+      "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4048898d_005d39ba",
+        "filename": "third_party/libopenjpeg/README.pdfium",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3508092
+      },
+      "writtenOn": "2026-10-20T07:44:37Z",
+      "side": 1,
+      "message": "I\u0027ll let Lei decide,\n\nThe patches content can alternatively be written in copy.bara.sky as comments (may be easier to keep things in sync)\n\nIn here, you can write, see copy.bara.sky for patches and their purposes.",
+      "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1cf2c6_9d0a6c41",
+        "filename": "third_party/libopenjpeg/README.pdfium",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3508092
+      },
+      "writtenOn": "2026-10-20T07:44:37Z",
+      "side": 1,
+      "message": "Question for Lei,\n\nIt\u0027s possible to generate these in copybara workflow (by writing a custom transformation step). Do you prefer to generate these files?\n\nCopybara can extract versions from upstream libopenjpeg and generate the config headers using a template (like what I did here: https://chromium-review.git.corp.google.com/c/chromium/src/+/8564734/3/third_party/usb_ids/copy.bara.sky).\n\nPlease let Maksim know your preferred choice :)",
+      "fixSuggestions": [
+        {
+          "fixId": "93789ba0_dcd1d586",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "third_party/libopenjpeg/README.pdfium",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
