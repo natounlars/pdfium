@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cfe0a7a_86908e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3508092
+      },
+      "writtenOn": "2026-10-20T03:01:31Z",
+      "side": 1,
+      "message": "lgtm (i can\u0027t vote Code-Review in pdfium)",
+      "revId": "9f16ac86f11a7a2b202cf50b52cdfd86cfbb26da",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
