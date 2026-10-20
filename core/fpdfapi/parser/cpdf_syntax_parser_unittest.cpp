@@ -9,12 +9,43 @@
 #include "core/fpdfapi/parser/cpdf_syntax_parser.h"
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/fx_extension.h"
+#include "core/fxcrt/fx_stream.h"
+#include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/span.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/path_service.h"
 
 using testing::ElementsAre;
 using testing::IsEmpty;
+
+namespace {
+
+class FailAfterFirstReadStream final : public IFX_SeekableReadStream {
+ public:
+  CONSTRUCT_VIA_MAKE_RETAIN;
+
+  // IFX_SeekableReadStream overrides:
+  bool ReadBlockAtOffset(pdfium::span<uint8_t> buffer,
+                         FX_FILESIZE offset) override {
+    if (did_read_) {
+      return false;
+    }
+    did_read_ = true;
+    return stream_->ReadBlockAtOffset(buffer, offset);
+  }
+  FX_FILESIZE GetSize() override { return stream_->GetSize(); }
+
+ private:
+  explicit FailAfterFirstReadStream(pdfium::span<const uint8_t> data)
+      : stream_(pdfium::MakeRetain<CFX_ReadOnlySpanStream>(data)) {}
+  ~FailAfterFirstReadStream() override = default;
+
+  RetainPtr<CFX_ReadOnlySpanStream> const stream_;
+  bool did_read_ = false;
+};
+
+}  // namespace
 
 TEST(SyntaxParserTest, ReadHexString) {
   {
@@ -146,4 +177,14 @@ TEST(SyntaxParserTest, PeekNextWord) {
   CPDF_SyntaxParser parser(pdfium::MakeRetain<CFX_ReadOnlySpanStream>(data));
   EXPECT_EQ("WORD", parser.PeekNextWord());
   EXPECT_EQ("WORD", parser.GetNextWord().word);
+}
+
+// TODO(crbug.com/572302944): Enable this test when it stops crashing.
+TEST(SyntaxParserTest, DISABLED_ReadStreamError) {
+  static constexpr char kData[] =
+      "1 0 obj\n<</Length 4>>stream\ntest\nendstream\nendobj";
+  CPDF_SyntaxParser parser(pdfium::MakeRetain<FailAfterFirstReadStream>(
+      ByteStringView(kData).unsigned_span()));
+  EXPECT_FALSE(
+      parser.GetIndirectObject(nullptr, CPDF_SyntaxParser::ParseType::kLoose));
 }
