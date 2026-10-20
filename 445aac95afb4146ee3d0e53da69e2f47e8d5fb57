@@ -137,6 +137,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2ef933_de63f115",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5229910
+      },
+      "writtenOn": "2026-10-20T23:15:14Z",
+      "side": 1,
+      "message": "Ups sorry, missed that we had two issues here. Done. I also reopened the bug.",
+      "parentUuid": "ee760a15_08a61b57",
+      "revId": "445aac95afb4146ee3d0e53da69e2f47e8d5fb57",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a70fba0_ef500693",
