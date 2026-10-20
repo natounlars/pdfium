@@ -16,6 +16,23 @@
       "message": "lgtm (i can\u0027t vote Code-Review in pdfium)",
       "revId": "9f16ac86f11a7a2b202cf50b52cdfd86cfbb26da",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c61b5d_b37dc7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3508092
+      },
+      "writtenOn": "2026-10-20T03:02:13Z",
+      "side": 1,
+      "message": "Lei, do you mind adding me to pdfium committer (i think Maksim\u0027s CL still need two committer votes to pass review enforcement)",
+      "revId": "9f16ac86f11a7a2b202cf50b52cdfd86cfbb26da",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
