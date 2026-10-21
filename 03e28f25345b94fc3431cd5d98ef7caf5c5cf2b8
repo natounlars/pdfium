@@ -16,6 +16,23 @@
       "message": "PTAL. I\u0027ll get another PDFium committer to CR+1 afterwards.",
       "revId": "03e28f25345b94fc3431cd5d98ef7caf5c5cf2b8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b2c194_d44b6924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3508092
+      },
+      "writtenOn": "2026-10-21T00:47:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "03e28f25345b94fc3431cd5d98ef7caf5c5cf2b8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
