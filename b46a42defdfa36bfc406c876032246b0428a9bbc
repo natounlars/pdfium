@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "b46a42defdfa36bfc406c876032246b0428a9bbc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07a8c77_3d0b57ab",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T03:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f824ad16_b46fa635",
+      "revId": "b46a42defdfa36bfc406c876032246b0428a9bbc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
