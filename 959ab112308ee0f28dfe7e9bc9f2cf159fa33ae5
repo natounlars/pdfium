@@ -139,6 +139,24 @@
       "parentUuid": "a95864de_3d1d8f34",
       "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71547c4d_460bed4b",
+        "filename": "third_party/libopenjpeg/copy.bara.sky",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T00:11:47Z",
+      "side": 1,
+      "message": "Let\u0027s list all the files explicitly.\n- It\u0027s easier to reason about than \"everything except ...\". \n- it\u0027s easier to check against the BUILD.gn file list.",
+      "parentUuid": "972a57ef_cea49df1",
+      "revId": "959ab112308ee0f28dfe7e9bc9f2cf159fa33ae5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
