@@ -16,6 +16,40 @@
       "message": "improved the libyuv RVV performance for ARGBRect and ARGBShuffle for Coral",
       "revId": "5d814a8487e3ea6729127512e7d9fe5e863b343a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00f514b_fb59c161",
+        "filename": "core/fpdfapi/page/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T18:03:41Z",
+      "side": 1,
+      "message": "Move under line 125.",
+      "revId": "5d814a8487e3ea6729127512e7d9fe5e863b343a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6847366e_ed20ba3a",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T18:03:41Z",
+      "side": 1,
+      "message": "Ha!",
+      "revId": "5d814a8487e3ea6729127512e7d9fe5e863b343a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
