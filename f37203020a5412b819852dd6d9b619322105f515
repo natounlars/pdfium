@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb6507a_4e22c3b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T19:08:39Z",
+      "side": 1,
+      "message": "nit: Newline after.",
+      "revId": "f37203020a5412b819852dd6d9b619322105f515",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d11913_8581beaa",
+        "filename": "testing/fuzzers/pdf_xfa_raw_fuzzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T19:08:39Z",
+      "side": 1,
+      "message": "Can this just use operator\u003d ?",
+      "revId": "f37203020a5412b819852dd6d9b619322105f515",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
