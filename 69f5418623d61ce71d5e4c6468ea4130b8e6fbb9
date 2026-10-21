@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b9f065_62801be1",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-21T17:36:10Z",
+      "side": 1,
+      "message": "Here too? Not sure as cl format doesn\u0027t flag this (but `yapf` does), despite it being consistent with everything else. Adding the newline here too.",
+      "revId": "69f5418623d61ce71d5e4c6468ea4130b8e6fbb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
