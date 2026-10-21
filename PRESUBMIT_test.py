@@ -92,5 +92,44 @@ class CheckChangeOnUploadTest(unittest.TestCase):
       self.assertIn(path, error)
 
 
-if __name__ == '__main__':
-  unittest.main()
+class CheckForSuperfluousStlIncludesInHeadersTest(unittest.TestCase):
+
+  def testGoodFiles(self):
+    mock_input_api = MockInputApi()
+    mock_input_api.files = [
+        # The check is not smart enough to figure out which definitions correspond
+        # to which header.
+        MockFile('other/path/foo.h', ['#include <string>', 'std::vector']),
+        # The check is not smart enough to do IWYU.
+        MockFile('other/path/bar.h',
+                 ['#include "base/check.h"', 'std::vector']),
+        MockFile('other/path/qux.h', ['#include "base/stl_util.h"', 'foobar']),
+        MockFile('other/path/baz.h', ['#include "set/vector.h"', 'bazzab']),
+        # Third-party libraries (except Blink) are excluded.
+        MockFile('third_party/foo/foo.h',
+                 ['#include <vector>', 'no_std_namespace']),
+        MockFile('ios/third_party/foo/foo.h',
+                 ['#include <vector>', 'no_std_namespace']),
+        # The check is only for header files.
+        MockFile('other/path/not_checked.cc', ['#include <vector>', 'bazbaz']),
+    ]
+    results = PRESUBMIT.CheckForSuperfluousStlIncludesInHeaders(
+        mock_input_api, MockOutputApi())
+    self.assertEqual(0, len(results))
+
+  def testBadFiles(self):
+    mock_input_api = MockInputApi()
+    mock_input_api.files = [
+        MockFile('other/path/foo.h', ['#include <vector>', 'vector']),
+        MockFile('other/path/bar.h',
+                 ['#include <limits>', '#include <set>', 'no_std_namespace']),
+        # Blink is not excluded, despite being in third-party.
+        MockFile('third_party/blink/foo.h',
+                 ['#include <vector>', 'no_std_namespace']),
+    ]
+    results = PRESUBMIT.CheckForSuperfluousStlIncludesInHeaders(
+        mock_input_api, MockOutputApi())
+    self.assertEqual(1, len(results))
+    self.assertIn('foo.h: Includes STL', results[0].message)
+    self.assertIn('bar.h: Includes STL', results[0].message)
+    self.assertIn('third_party/blink/foo.h: Includes STL', results[0].message)

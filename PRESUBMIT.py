@@ -563,6 +563,10 @@ def _CheckUselessForwardDeclarations(input_api, output_api):
   return results
 
 
+def _HasCPlusPlusHeaderFiles(input_api):
+  return not input_api.AffectedExtensions().isdisjoint(_CXX_HEADER_EXTENSIONS)
+
+
 def ChecksCommon(input_api, output_api):
   results = []
 
@@ -609,6 +613,57 @@ def CheckNoIOStreamInHeaders(input_api, output_api):
             'Instead, #include <ostream>. See http://crbug.com/94794', files)
     ]
   return []
+
+
+def CheckForSuperfluousStlIncludesInHeaders(input_api, output_api):
+  if not _HasCPlusPlusHeaderFiles(input_api):
+    return []
+  stl_include_re = input_api.re.compile(r'^#include\s+<('
+                                        r'algorithm|'
+                                        r'array|'
+                                        r'limits|'
+                                        r'list|'
+                                        r'map|'
+                                        r'memory|'
+                                        r'queue|'
+                                        r'set|'
+                                        r'string|'
+                                        r'unordered_map|'
+                                        r'unordered_set|'
+                                        r'utility|'
+                                        r'vector)>')
+  std_namespace_re = input_api.re.compile(r'std::')
+  errors = []
+  file_filter = lambda f: input_api.FilterSourceFile(
+      f,
+      files_to_skip=input_api.DEFAULT_FILES_TO_SKIP +
+      (_THIRD_PARTY_EXCEPT_BLINK,))
+  for f in input_api.AffectedFiles(file_filter=file_filter):
+    if not _IsCPlusPlusHeaderFile(input_api, f.LocalPath()):
+      continue
+
+    uses_std_namespace = False
+    has_stl_include = False
+    for line in f.NewContents():
+      if has_stl_include and uses_std_namespace:
+        break
+
+      if not has_stl_include and stl_include_re.search(line):
+        has_stl_include = True
+        continue
+
+      if not uses_std_namespace and (std_namespace_re.search(line) or
+                                     'no-std-usage-because-pch-file' in line):
+        uses_std_namespace = True
+        continue
+
+    if has_stl_include and not uses_std_namespace:
+      errors.append('%s: Includes STL header(s) but does not reference std::' %
+                    f.LocalPath())
+  if errors:
+    return [output_api.PresubmitPromptWarning('\n'.join(errors))]
+  return []
+
 
 def CheckChangeOnUpload(input_api, output_api):
   results = []
