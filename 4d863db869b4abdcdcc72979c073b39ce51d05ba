@@ -22,6 +22,30 @@
       },
       "revId": "4d863db869b4abdcdcc72979c073b39ce51d05ba",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2f4a6c_34c2978e",
+        "filename": "testing/tools/coverage/coverage_report.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T19:00:52Z",
+      "side": 1,
+      "message": "There\u0027s an pre-existing issue where a Skia-only build and a Skia+AGG build has the identical `--show-config` output. I filed crbug.com/576312222 for that. Can add a TODO here for now.",
+      "parentUuid": "a42b3d71_18390392",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 23
+      },
+      "revId": "4d863db869b4abdcdcc72979c073b39ce51d05ba",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
