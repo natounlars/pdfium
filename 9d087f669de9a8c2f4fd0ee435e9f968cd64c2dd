@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa40c37a_5890d712",
+        "filename": "third_party/libtiff/copy.bara.sky",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-21T17:20:32Z",
+      "side": 1,
+      "message": "Nit: Drop `glob(...)` and pass a plain `origin_files \u003d [...]` list directly to match https://pdfium-review.googlesource.com/c/pdfium/+/161510.",
+      "isAi": true,
+      "revId": "9d087f669de9a8c2f4fd0ee435e9f968cd64c2dd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
