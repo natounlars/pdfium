@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19c9c3a_189d67bb",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T17:43:52Z",
+      "side": 1,
+      "message": "The regex doesn\u0027t match Chromium\u0027s copy. There\u0027s also no _HasCPlusPlusHeaderFiles() call. Why not just take Chromium\u0027s copy verbatim?",
+      "revId": "ca956e04585f86116631853e17ced2b12281af2d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590313e1_53d39679",
+        "filename": "PRESUBMIT_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-21T17:43:52Z",
+      "side": 1,
+      "message": "Please try running PRESUBMIT_test.py. They don\u0027t pass.",
+      "revId": "ca956e04585f86116631853e17ced2b12281af2d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
