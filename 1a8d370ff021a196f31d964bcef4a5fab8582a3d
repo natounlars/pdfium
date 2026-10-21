@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406f58e7_1ef16cdd",
+        "filename": "third_party/libopenjpeg/copy.bara.sky",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-21T17:55:17Z",
+      "side": 1,
+      "message": "Nit: `crowbar_workflow` accepts `list[str]` directly (`origin_files \u003d [...]`), so we can drop `glob(...)` here to match https://pdfium-review.googlesource.com/c/pdfium/+/161510.",
+      "isAi": true,
+      "revId": "1a8d370ff021a196f31d964bcef4a5fab8582a3d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
