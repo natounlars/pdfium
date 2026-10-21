@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1bde37_55c5a440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-10-21T08:22:09Z",
+      "side": 1,
+      "message": "improved the libyuv RVV performance for ARGBRect and ARGBShuffle for Coral",
+      "revId": "5d814a8487e3ea6729127512e7d9fe5e863b343a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
