@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f824ad16_b46fa635",
+        "filename": "core/fpdfapi/parser/cpdf_syntax_parser_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-21T00:41:01Z",
+      "side": 1,
+      "message": "Can `FailAfterFirstReadStream` inherit from `CFX_ReadOnlySpanStream` directly instead of wrapping `stream_` and forwarding `GetSize()`?",
+      "isAi": true,
+      "revId": "b46a42defdfa36bfc406c876032246b0428a9bbc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
