@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696d49af_6a3c0f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-21T17:57:19Z",
+      "side": 1,
+      "message": "Will work on it soon, tried to use chromium\u0027s verbatum version and it seems like the mock APIs that PDFium and Chromium use differ, would probably involve some adapting.",
+      "revId": "6238325b5f379c19850e4a74300f0d663e0787f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
