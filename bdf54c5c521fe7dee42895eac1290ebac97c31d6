@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99abca6b_f390ea8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-22T00:30:53Z",
+      "side": 1,
+      "message": "Read naive human written CL description. Then facepalm.",
+      "revId": "bdf54c5c521fe7dee42895eac1290ebac97c31d6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
