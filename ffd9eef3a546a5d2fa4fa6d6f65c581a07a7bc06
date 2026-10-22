@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4025ee67_e8087df2",
+        "filename": "third_party/libtiff/tiffconf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-22T18:45:47Z",
+      "side": 1,
+      "message": "Should 0000-build-config.patch also be updated to match?",
+      "isAi": true,
+      "revId": "ffd9eef3a546a5d2fa4fa6d6f65c581a07a7bc06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
