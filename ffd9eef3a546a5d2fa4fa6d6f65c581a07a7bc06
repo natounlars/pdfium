@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "ffd9eef3a546a5d2fa4fa6d6f65c581a07a7bc06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ece5df5_08e01fe9",
+        "filename": "third_party/libtiff/tiffconf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-22T19:35:32Z",
+      "side": 1,
+      "message": "Not anymore. After https://pdfium-review.googlesource.com/c/161432, 0000-build-config.patch no longer creates tiffconf.h, and third_party/libtiff/README.pdfium now says tiffconf.h is outside of third_party/libtiff/src, so not patched.",
+      "parentUuid": "4025ee67_e8087df2",
+      "revId": "ffd9eef3a546a5d2fa4fa6d6f65c581a07a7bc06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
