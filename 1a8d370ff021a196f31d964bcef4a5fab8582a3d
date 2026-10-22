@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "1a8d370ff021a196f31d964bcef4a5fab8582a3d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0784a0b9_163d204e",
+        "filename": "third_party/libopenjpeg/copy.bara.sky",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5254288
+      },
+      "writtenOn": "2026-10-22T06:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406f58e7_1ef16cdd",
+      "revId": "1a8d370ff021a196f31d964bcef4a5fab8582a3d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
