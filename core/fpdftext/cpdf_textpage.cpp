@@ -182,6 +182,88 @@ bool IsRightToLeft(const CPDF_TextObject& text_obj) {
          CFX_BidiChar::Direction::kRight;
 }
 
+// A range of characters in a temporary line that CloseTempLine() reorders as
+// one unit.
+struct TempLineUnit {
+  size_t start;
+  size_t count;
+};
+
+// Returns the units of a temporary line. Each /ActualText string is one unit,
+// apart from its leading and trailing spaces. Every other character is a unit
+// of its own.
+std::vector<TempLineUnit> GetTempLineUnits(
+    WideStringView text,
+    pdfium::span<const CPDF_TextPage::CharInfo> chars) {
+  std::vector<TempLineUnit> units;
+  units.reserve(chars.size());
+  size_t start = 0;
+  while (start < chars.size()) {
+    size_t end = start + 1;
+    if (chars[start].char_type() == CPDF_TextPage::CharType::kActualText) {
+      while (end < chars.size() &&
+             chars[end].char_type() == CPDF_TextPage::CharType::kActualText &&
+             chars[end].text_object() == chars[start].text_object()) {
+        ++end;
+      }
+      // Reorder leading and trailing spaces like spaces between text objects.
+      while (start < end && text[start] == L' ') {
+        units.push_back({start, 1});
+        ++start;
+      }
+      size_t trailing = end;
+      while (trailing > start && text[trailing - 1] == L' ') {
+        --trailing;
+      }
+      if (trailing > start) {
+        units.push_back({start, trailing - start});
+      }
+      for (size_t i = trailing; i < end; ++i) {
+        units.push_back({i, 1});
+      }
+    } else {
+      units.push_back({start, 1});
+    }
+    start = end;
+  }
+  return units;
+}
+
+// Returns a character with the bidi direction of `text` as a whole.
+wchar_t GetBidiPlaceholder(WideStringView text) {
+  if (text.GetLength() == 1) {
+    return text[0];
+  }
+
+  size_t right_count = 0;
+  size_t left_count = 0;
+  bool has_weak = false;
+  const CFX_BidiString bidi(WideString(text), /*auto_order=*/false);
+  for (const auto& segment : bidi) {
+    switch (segment.direction) {
+      case CFX_BidiChar::Direction::kRight:
+        ++right_count;
+        break;
+      case CFX_BidiChar::Direction::kLeft:
+        ++left_count;
+        break;
+      case CFX_BidiChar::Direction::kLeftWeak:
+        has_weak = true;
+        break;
+      case CFX_BidiChar::Direction::kNeutral:
+        break;
+    }
+  }
+  // Same majority rule as CFX_BidiString's automatic ordering.
+  if (right_count > left_count) {
+    return 0x05D0;  // Hebrew letter alef.
+  }
+  if (left_count > 0) {
+    return L'A';
+  }
+  return has_weak ? L'0' : L'!';
+}
+
 int GetCharWidth(uint32_t charCode, CPDF_Font* font) {
   if (charCode == CPDF_Font::kInvalidCharCode) {
     return 0;
@@ -851,39 +933,44 @@ void CPDF_TextPage::CloseTempLine() {
   }
 
   const WideString str = temp_text_buf_.MakeString();
-  CFX_BidiString bidi(str, /*auto_order=*/true);
-  if (rtl_) {
+  // /ActualText strings are in logical order already. Reorder each one as a
+  // single unit, so it moves as a whole and keeps its own order.
+  const std::vector<TempLineUnit> units =
+      GetTempLineUnits(str.AsStringView(), temp_char_list_);
+  WideString unit_text;
+  unit_text.Reserve(units.size());
+  for (const TempLineUnit& unit : units) {
+    unit_text +=
+        GetBidiPlaceholder(str.AsStringView().Substr(unit.start, unit.count));
+  }
+  CFX_BidiString bidi(unit_text, /*auto_order=*/false);
+  if (rtl_ || CFX_BidiString(str, /*auto_order=*/true).OverallDirection() ==
+                  CFX_BidiChar::Direction::kRight) {
     bidi.SetOverallDirectionRight();
   }
+  auto add_unit = [this, &str](const TempLineUnit& unit, bool is_rtl) {
+    for (auto [c, info] : fxcrt::Zip(
+             str.span().subspan(unit.start, unit.count),
+             pdfium::span(temp_char_list_).subspan(unit.start, unit.count))) {
+      AddCharInfo(c, info, is_rtl);
+    }
+  };
   CFX_BidiChar::Direction current_direction = bidi.OverallDirection();
   for (const auto& segment : bidi) {
-    auto str_span = str.span().subspan(segment.start, segment.count);
-    auto char_span =
-        pdfium::span(temp_char_list_).subspan(segment.start, segment.count);
+    auto unit_span = pdfium::span(units).subspan(segment.start, segment.count);
     if (segment.direction == CFX_BidiChar::Direction::kRight ||
         (segment.direction == CFX_BidiChar::Direction::kNeutral &&
          current_direction == CFX_BidiChar::Direction::kRight)) {
       current_direction = CFX_BidiChar::Direction::kRight;
-      const bool is_actual_text =
-          !char_span.empty() &&
-          char_span[0].char_type() == CharType::kActualText;
-      if (is_actual_text) {
-        // Since /ActualText strings are already in logical order, pass their
-        // characters in forward order instead of reversing them.
-        for (auto [c, info] : fxcrt::Zip(str_span, char_span)) {
-          AddCharInfo(c, info, /*is_rtl=*/true);
-        }
-      } else {
-        for (size_t i = segment.count; i > 0; --i) {
-          AddCharInfo(str_span[i - 1], char_span[i - 1], /*is_rtl=*/true);
-        }
+      for (size_t i = segment.count; i > 0; --i) {
+        add_unit(unit_span[i - 1], /*is_rtl=*/true);
       }
     } else {
       if (segment.direction != CFX_BidiChar::Direction::kLeftWeak) {
         current_direction = CFX_BidiChar::Direction::kLeft;
       }
-      for (auto [c, info] : fxcrt::Zip(str_span, char_span)) {
-        AddCharInfo(c, info, /*is_rtl=*/false);
+      for (const TempLineUnit& unit : unit_span) {
+        add_unit(unit, /*is_rtl=*/false);
       }
     }
   }
@@ -1013,7 +1100,7 @@ CPDF_TextPage::MarkedContentState CPDF_TextPage::PreMarkedContent(
   return MarkedContentState::kDelay;
 }
 
-bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
+void CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
   CPDF_TextObject* const text_obj = obj.text_obj_;
   const CPDF_ContentMarks* marks = text_obj->GetContentMarks();
   const size_t content_marks_count = marks->CountItems();
@@ -1026,7 +1113,7 @@ bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
     }
   }
   if (actual_text.IsEmpty()) {
-    return false;
+    return;
   }
 
   const bool is_rtl =
@@ -1063,7 +1150,6 @@ bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
         CharInfo(CharType::kActualText, CPDF_Font::kInvalidCharCode, wc,
                  text_obj->GetPos(), char_box, matrix, text_obj));
   }
-  return is_rtl;
 }
 
 void CPDF_TextPage::FindPreviousTextObject() {
@@ -1123,16 +1209,8 @@ void CPDF_TextPage::ProcessTransformedTextObjects() {
       curline_rect_ = text_obj->GetRect();
     }
 
-    // Save these before ProcessMarkedContent() or ProcessTextObjectItems()
-    // modifies the containers.
-    const size_t orig_char_list_index = temp_char_list_.size();
-    const size_t orig_buf_index = temp_text_buf_.GetLength();
     if (ePreMKC == MarkedContentState::kDelay) {
-      if (ProcessMarkedContent(obj)) {
-        // TODO(thestig): It would be nicer if there was a way to avoid doing
-        // this second reversal.
-        ReverseTempTextBufs(orig_char_list_index, orig_buf_index);
-      }
+      ProcessMarkedContent(obj);
       prev_text_obj_ = text_obj;
       prev_matrix_ = form_matrix;
       continue;
@@ -1142,6 +1220,9 @@ void CPDF_TextPage::ProcessTransformedTextObjects() {
     prev_matrix_ = form_matrix;
 
     const CFX_Matrix matrix = text_obj->GetTextMatrix() * form_matrix;
+    // Save these before ProcessTextObjectItems() modifies the containers.
+    const size_t orig_char_list_index = temp_char_list_.size();
+    const size_t orig_buf_index = temp_text_buf_.GetLength();
     if (ProcessTextObjectItems(text_obj, form_matrix, matrix)) {
       ReverseTempTextBufs(orig_char_list_index, orig_buf_index);
     }
