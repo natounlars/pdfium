@@ -18,6 +18,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd49ec7_5b59c8a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-23T18:49:35Z",
+      "side": 1,
+      "message": "WDYT about first extending testing/tools/fixup_pdf_template.py to have `{{header_version x y}}` to generate a \"PDF-x.y\" header, since `{{header}}` is hard-coded to 1.7. Then add pdf20_minimal.in and generate pdf20_minimal.pdf?",
+      "revId": "2c43b2d4896c247d913eb802d5762da2804a0354",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d31524a_371f6443",
