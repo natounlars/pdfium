@@ -1387,6 +1387,10 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
   const float base_space = CalculateBaseSpace(text_object, matrix) +
                            CalculateBaseSpaceAdjustment(text_object, matrix);
   RetainPtr<CPDF_Font> const font = text_object->GetFont();
+  // RTL text with a mirrored matrix (determinant < 0) gets reversed by the
+  // caller as well as by CloseTempLine().
+  const bool reversed_twice = IsRightToLeft(*text_object) &&
+                              (matrix.a * matrix.d - matrix.b * matrix.c) < 0;
 
   float spacing = 0;
   const size_t nItems = text_object->CountItems();
@@ -1474,7 +1478,16 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
       }
     }
     if (add_unicode) {
-      for (wchar_t c : unicode) {
+      // CloseTempLine() reverses RTL text character by character. When one
+      // glyph maps to several RTL characters, such as the lam-alef ligature,
+      // add them in reverse so that reversal restores their ToUnicode order.
+      const size_t length = unicode.GetLength();
+      const bool reverse =
+          length > 1 && !reversed_twice &&
+          CFX_BidiString(unicode, /*auto_order=*/true).OverallDirection() ==
+              CFX_BidiChar::Direction::kRight;
+      for (size_t j = 0; j < length; ++j) {
+        const wchar_t c = unicode[reverse ? length - 1 - j : j];
         charinfo.set_unicode(c);
         temp_text_buf_.AppendChar(c ? c : 0xfffe);
         temp_char_list_.push_back(charinfo);
@@ -1488,9 +1501,8 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
     }
   }
   // Tell the caller to reverse the temporary text buffers if RTL text has a
-  // mirrored matrix (determinant < 0).
-  const bool is_rtl = IsRightToLeft(*text_object);
-  return is_rtl && (matrix.a * matrix.d - matrix.b * matrix.c) < 0;
+  // mirrored matrix.
+  return reversed_twice;
 }
 
 bool CPDF_TextPage::IsSameTextObject(CPDF_TextObject* text_obj1,

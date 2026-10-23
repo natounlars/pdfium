@@ -2577,6 +2577,26 @@ TEST_F(FPDFTextEmbedderTest, ActualTextRtl) {
               ElementsAreArray(kExpectedText));
 }
 
+TEST_F(FPDFTextEmbedderTest, RtlMultiCharGlyph) {
+  ASSERT_TRUE(OpenDocument("rtl_multi_char_glyph.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ScopedFPDFTextPage text_page(FPDFText_LoadPage(page.get()));
+  ASSERT_TRUE(text_page);
+
+  // سلام, where the lam-alef glyph keeps its ToUnicode order.
+  static constexpr auto kExpectedText =
+      std::to_array<unsigned short>({0x0633, 0x0644, 0x0627, 0x0645, '\0'});
+  static constexpr int kExpectedTextSize = std::size(kExpectedText);
+
+  unsigned short buffer[64] = {};
+  EXPECT_EQ(kExpectedTextSize,
+            FPDFText_GetText(text_page.get(), 0, std::size(buffer), buffer));
+  EXPECT_THAT(pdfium::span(buffer).first<kExpectedTextSize>(),
+              ElementsAreArray(kExpectedText));
+}
+
 TEST_F(FPDFTextEmbedderTest, Arabic) {
   ASSERT_TRUE(OpenDocument("arabic.pdf"));
   ScopedPage page = LoadScopedPage(0);
