@@ -17,6 +17,10 @@
 
 namespace {
 
+bool PointsEqual(const CFX_PointF& p1, const CFX_PointF& p2) {
+  return FXSYS_IsFloatEqual(p1.x, p2.x) && FXSYS_IsFloatEqual(p1.y, p2.y);
+}
+
 bool IsRectPreTransform(const std::vector<CFX_Path::Point>& points) {
   if (points.size() != 5 && points.size() != 4) {
     return false;
@@ -26,12 +30,12 @@ bool IsRectPreTransform(const std::vector<CFX_Path::Point>& points) {
     return false;
   }
 
-  if (points.size() == 5 && points[0].point_ != points[4].point_) {
+  if (points.size() == 5 && !PointsEqual(points[0].point_, points[4].point_)) {
     return false;
   }
 
-  if (points[0].point_ == points[2].point_ ||
-      points[1].point_ == points[3].point_) {
+  if (PointsEqual(points[0].point_, points[2].point_) ||
+      PointsEqual(points[1].point_, points[3].point_)) {
     return false;
   }
 
@@ -44,7 +48,7 @@ bool IsRectPreTransform(const std::vector<CFX_Path::Point>& points) {
 }
 
 bool XYBothNotEqual(const CFX_PointF& p1, const CFX_PointF& p2) {
-  return p1.x != p2.x && p1.y != p2.y;
+  return !FXSYS_IsFloatEqual(p1.x, p2.x) && !FXSYS_IsFloatEqual(p1.y, p2.y);
 }
 
 bool IsRectImpl(const std::vector<CFX_Path::Point>& points) {
