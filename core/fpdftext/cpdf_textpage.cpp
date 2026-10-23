@@ -182,6 +182,37 @@ bool IsRightToLeft(const CPDF_TextObject& text_obj) {
          CFX_BidiChar::Direction::kRight;
 }
 
+// Returns the indices of `text`, which is in logical order, in the visual order
+// that CPDF_TextPage::CloseTempLine() expects for a run in direction `is_rtl`,
+// so its bidi reordering restores the logical order.
+std::vector<size_t> GetVisualOrder(const WideString& text, bool is_rtl) {
+  CFX_BidiString bidi(text, /*auto_order=*/false);
+  if (is_rtl) {
+    bidi.SetOverallDirectionRight();
+  }
+  CFX_BidiChar::Direction current_direction = bidi.OverallDirection();
+  std::vector<size_t> order;
+  order.reserve(text.GetLength());
+  for (const auto& segment : bidi) {
+    if (segment.direction == CFX_BidiChar::Direction::kRight ||
+        (segment.direction == CFX_BidiChar::Direction::kNeutral &&
+         current_direction == CFX_BidiChar::Direction::kRight)) {
+      current_direction = CFX_BidiChar::Direction::kRight;
+      for (size_t i = segment.count; i > 0; --i) {
+        order.push_back(segment.start + i - 1);
+      }
+    } else {
+      if (segment.direction != CFX_BidiChar::Direction::kLeftWeak) {
+        current_direction = CFX_BidiChar::Direction::kLeft;
+      }
+      for (size_t i = 0; i < segment.count; ++i) {
+        order.push_back(segment.start + i);
+      }
+    }
+  }
+  return order;
+}
+
 int GetCharWidth(uint32_t charCode, CPDF_Font* font) {
   if (charCode == CPDF_Font::kInvalidCharCode) {
     return 0;
@@ -854,19 +885,8 @@ void CPDF_TextPage::CloseTempLine() {
         (segment.direction == CFX_BidiChar::Direction::kNeutral &&
          current_direction == CFX_BidiChar::Direction::kRight)) {
       current_direction = CFX_BidiChar::Direction::kRight;
-      const bool is_actual_text =
-          !char_span.empty() &&
-          char_span[0].char_type() == CharType::kActualText;
-      if (is_actual_text) {
-        // Since /ActualText strings are already in logical order, pass their
-        // characters in forward order instead of reversing them.
-        for (auto [c, info] : fxcrt::Zip(str_span, char_span)) {
-          AddCharInfo(c, info, /*is_rtl=*/true);
-        }
-      } else {
-        for (size_t i = segment.count; i > 0; --i) {
-          AddCharInfo(str_span[i - 1], char_span[i - 1], /*is_rtl=*/true);
-        }
+      for (size_t i = segment.count; i > 0; --i) {
+        AddCharInfo(str_span[i - 1], char_span[i - 1], /*is_rtl=*/true);
       }
     } else {
       if (segment.direction != CFX_BidiChar::Direction::kLeftWeak) {
@@ -1003,7 +1023,7 @@ CPDF_TextPage::MarkedContentState CPDF_TextPage::PreMarkedContent(
   return MarkedContentState::kDelay;
 }
 
-bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
+void CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
   CPDF_TextObject* const text_obj = obj.text_obj_;
   const CPDF_ContentMarks* marks = text_obj->GetContentMarks();
   const size_t content_marks_count = marks->CountItems();
@@ -1016,7 +1036,7 @@ bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
     }
   }
   if (actual_text.IsEmpty()) {
-    return false;
+    return;
   }
 
   const bool is_rtl =
@@ -1026,19 +1046,15 @@ bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
            CFX_BidiChar::Direction::kRight);
   CFX_Matrix matrix = text_obj->GetTextMatrix() * obj.form_matrix_;
   CFX_FloatRect rect = text_obj->GetRect();
-  float step = 0;
+  rect.right = rect.left + (rect.Width() / actual_text.GetLength());
+  const float step = rect.Width();
 
-  if (is_rtl) {
-    rect.left = rect.right - (rect.Width() / actual_text.GetLength());
-    step = -rect.Width();
-  } else {
-    rect.right = rect.left + (rect.Width() / actual_text.GetLength());
-    step = rect.Width();
-  }
-
+  // Like the characters of a text object, add the /ActualText characters in
+  // visual order. CloseTempLine() reorders them back to logical order.
   RetainPtr<CPDF_Font> const font = text_obj->GetFont();
-  for (size_t k = 0; k < actual_text.GetLength(); ++k) {
-    wchar_t wc = actual_text[k];
+  const std::vector<size_t> visual_order = GetVisualOrder(actual_text, is_rtl);
+  for (size_t position = 0; position < visual_order.size(); ++position) {
+    wchar_t wc = actual_text[visual_order[position]];
     if (wc <= 0x80 && !isprint(wc)) {
       wc = 0x20;
     }
@@ -1047,13 +1063,12 @@ bool CPDF_TextPage::ProcessMarkedContent(const TransformedTextObject& obj) {
     }
 
     CFX_FloatRect char_box(rect);
-    char_box.Translate(k * step, 0);
+    char_box.Translate(position * step, 0);
     temp_text_buf_.AppendChar(wc);
     temp_char_list_.push_back(
         CharInfo(CharType::kActualText, CPDF_Font::kInvalidCharCode, wc,
                  text_obj->GetPos(), char_box, matrix, text_obj));
   }
-  return is_rtl;
 }
 
 void CPDF_TextPage::FindPreviousTextObject() {
@@ -1113,16 +1128,8 @@ void CPDF_TextPage::ProcessTransformedTextObjects() {
       curline_rect_ = text_obj->GetRect();
     }
 
-    // Save these before ProcessMarkedContent() or ProcessTextObjectItems()
-    // modifies the containers.
-    const size_t orig_char_list_index = temp_char_list_.size();
-    const size_t orig_buf_index = temp_text_buf_.GetLength();
     if (ePreMKC == MarkedContentState::kDelay) {
-      if (ProcessMarkedContent(obj)) {
-        // TODO(thestig): It would be nicer if there was a way to avoid doing
-        // this second reversal.
-        ReverseTempTextBufs(orig_char_list_index, orig_buf_index);
-      }
+      ProcessMarkedContent(obj);
       prev_text_obj_ = text_obj;
       prev_matrix_ = form_matrix;
       continue;
@@ -1132,6 +1139,9 @@ void CPDF_TextPage::ProcessTransformedTextObjects() {
     prev_matrix_ = form_matrix;
 
     const CFX_Matrix matrix = text_obj->GetTextMatrix() * form_matrix;
+    // Save these before ProcessTextObjectItems() modifies the containers.
+    const size_t orig_char_list_index = temp_char_list_.size();
+    const size_t orig_buf_index = temp_text_buf_.GetLength();
     if (ProcessTextObjectItems(text_obj, form_matrix, matrix)) {
       ReverseTempTextBufs(orig_char_list_index, orig_buf_index);
     }
