@@ -51,16 +51,39 @@ void CFX_AggClipRgn::IntersectMask(int left,
     box_ = new_box;
     return;
   }
+  const int width = new_box.Width();
+  const size_t width_size = static_cast<size_t>(width);
+  const size_t mask_offset = static_cast<size_t>(new_box.left - left);
+
+  if (new_box == box_ && mask_->HasOneRef()) {
+    for (int row = new_box.top; row < new_box.bottom; row++) {
+      pdfium::span<const uint8_t> mask_scan =
+          pMask->GetScanline(row - top).subspan(mask_offset, width_size);
+      pdfium::span<uint8_t> dest_scan =
+          mask_->GetWritableScanline(row - box_.top).first(width_size);
+      for (size_t col = 0; col < width_size; col++) {
+        dest_scan[col] = (static_cast<uint32_t>(dest_scan[col]) *
+                          static_cast<uint32_t>(mask_scan[col]) * 0x8081) >>
+                         23;
+      }
+    }
+    return;
+  }
+
+  const size_t old_offset = static_cast<size_t>(new_box.left - box_.left);
   auto new_dib = pdfium::MakeRetain<CFX_DIBitmap>();
-  CHECK(new_dib->Create(new_box.Width(), new_box.Height(),
-                        FXDIB_Format::k8bppMask));
+  CHECK(new_dib->Create(width, new_box.Height(), FXDIB_Format::k8bppMask));
   for (int row = new_box.top; row < new_box.bottom; row++) {
-    pdfium::span<const uint8_t> old_scan = mask_->GetScanline(row - box_.top);
-    pdfium::span<const uint8_t> mask_scan = pMask->GetScanline(row - top);
-    auto new_scan = new_dib->GetWritableScanline(row - new_box.top);
-    for (int col = new_box.left; col < new_box.right; col++) {
-      new_scan[col - new_box.left] =
-          old_scan[col - box_.left] * mask_scan[col - left] / 255;
+    pdfium::span<const uint8_t> old_scan =
+        mask_->GetScanline(row - box_.top).subspan(old_offset, width_size);
+    pdfium::span<const uint8_t> mask_scan =
+        pMask->GetScanline(row - top).subspan(mask_offset, width_size);
+    pdfium::span<uint8_t> dest_scan =
+        new_dib->GetWritableScanline(row - new_box.top).first(width_size);
+    for (size_t col = 0; col < width_size; col++) {
+      dest_scan[col] = (static_cast<uint32_t>(old_scan[col]) *
+                        static_cast<uint32_t>(mask_scan[col]) * 0x8081) >>
+                       23;
     }
   }
   box_ = new_box;
