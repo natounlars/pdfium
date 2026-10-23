@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27a1fee_24cd6000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-23T18:07:57Z",
+      "side": 1,
+      "message": "Hey guys, this CL is a small fix to the issue shown in the previous CL. Thanks!",
+      "revId": "ea15fcde83a0367d0be34db6496dc23e8354841c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
