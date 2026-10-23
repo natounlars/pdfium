@@ -1,0 +1,139 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e34534_31fc4f0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-23T19:01:44Z",
+      "side": 1,
+      "message": "Nit: add `()` after function names.",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "2aa2e5830c8464dce30e8a807e5ef8dea69d8acc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024193be_b7db39be",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-23T19:01:44Z",
+      "side": 1,
+      "message": "The function below is named `IsZeroWidthSpace()` and the commit message states non-space characters are preserved while filtering spacing objects. However, `0x200C` (ZWNJ), `0x200D` (ZWJ), and `0x2060` (Word Joiner) are format controls rather than space characters. If the intent was only to filter zero-width spaces (as in https://crbug.com/491516663 for `0x200B`), should ZWNJ/ZWJ be omitted? Or if the intent is to drop all invisible format controls, should the function and commit message be renamed to reflect that?",
+      "isAi": true,
+      "revId": "2aa2e5830c8464dce30e8a807e5ef8dea69d8acc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3ab02b_2386187c",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-23T19:01:44Z",
+      "side": 1,
+      "message": "`text_object-\u003eGetFont()` can return null for malformed or font-less text objects. Can we check `if (!font) { return false; }` before calling `font-\u003eUnicodeFromCharCode()`?",
+      "isAi": true,
+      "revId": "2aa2e5830c8464dce30e8a807e5ef8dea69d8acc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54bfaa8_d56160f8",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-23T19:01:44Z",
+      "side": 1,
+      "message": "`item.char_code_ \u003d\u003d 32` assumes ASCII encoding: the space in `bug_444176962.pdf` also has `Width() \u003d\u003d 0`, and only avoids getting dropped here because its charcode is 5 instead of 32. Also, for multi-item objects, returning `true` inside the loop drops the entire object even if the other items are visible characters.",
+      "isAi": true,
+      "revId": "2aa2e5830c8464dce30e8a807e5ef8dea69d8acc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b424489_0d0e607d",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-23T19:01:44Z",
+      "side": 1,
+      "message": "Merge conflicts with https://pdfium-review.googlesource.com/161590.",
+      "revId": "2aa2e5830c8464dce30e8a807e5ef8dea69d8acc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8745178_52f3d8d9",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-23T19:01:44Z",
+      "side": 1,
+      "message": "Should this be `continue` instead of `return`? Returning here exits the loop early and drops all subsequent text objects on the page.",
+      "isAi": true,
+      "revId": "2aa2e5830c8464dce30e8a807e5ef8dea69d8acc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b924b8a3_06653a86",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-23T19:01:44Z",
+      "side": 1,
+      "message": "`kResult`?",
+      "range": {
+        "startLine": 2440,
+        "startChar": 24,
+        "endLine": 2440,
+        "endChar": 43
+      },
+      "revId": "2aa2e5830c8464dce30e8a807e5ef8dea69d8acc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
