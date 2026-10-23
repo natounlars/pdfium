@@ -2523,8 +2523,8 @@ TEST_F(FPDFTextEmbedderTest, ActualTextRtl) {
        0x05de, 0x05d9, 0x05dd, '\r', '\n',
        // Third line:
        'M', 'i', 'r', 'r', 'o', 'r', 'e', 'd', ' ',
-       // ם:
-       0x05dd, ']', '(', '\r', '\n',
+       // ם[) (/ActualText, not mirrored):
+       0x05dd, '[', ')', '\r', '\n',
        // Pure RTL case:
        // שלום (logical order):
        0x05e9, 0x05dc, 0x05d5, 0x05dd, '\r', '\n',
@@ -2571,6 +2571,39 @@ TEST_F(FPDFTextEmbedderTest, ActualTextRtl) {
   static constexpr int kExpectedTextSize = std::size(kExpectedText);
 
   unsigned short buffer[256] = {};
+  EXPECT_EQ(kExpectedTextSize,
+            FPDFText_GetText(text_page.get(), 0, std::size(buffer), buffer));
+  EXPECT_THAT(pdfium::span(buffer).first<kExpectedTextSize>(),
+              ElementsAreArray(kExpectedText));
+}
+
+TEST_F(FPDFTextEmbedderTest, ActualTextOnRtlGlyphs) {
+  ASSERT_TRUE(OpenDocument("actual_text_rtl_glyphs.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ScopedFPDFTextPage text_page(FPDFText_LoadPage(page.get()));
+  ASSERT_TRUE(text_page);
+
+  static constexpr auto kExpectedText = std::to_array<unsigned short>(
+      {// בין (literal text):
+       0x05d1, 0x05d9, 0x05df, '\r', '\n',
+       // בין (/ActualText, logical order):
+       0x05d1, 0x05d9, 0x05df, '\r', '\n',
+       // ב'ין. (/ActualText, logical order):
+       0x05d1, '\'', 0x05d9, 0x05df, '.', '\r', '\n',
+       // בין123 (/ActualText, logical order):
+       0x05d1, 0x05d9, 0x05df, '1', '2', '3', '\r', '\n',
+       // Latin text, then בין. (/ActualText, logical order):
+       'H', 'e', 'l', 'l', 'o', ' ', 'w', 'o', 'r', 'l', 'd', ' ', 0x05d1,
+       0x05d9, 0x05df, '.', '\r', '\n',
+       // 1- בין (/ActualText, logical order):
+       '1', '-', ' ', 0x05d1, 0x05d9, 0x05df, '\r', '\n',
+       // שלום 123!? (/ActualText and Latin punctuation, logical order):
+       0x05e9, 0x05dc, 0x05d5, 0x05dd, ' ', '1', '2', '3', '!', '?', '\0'});
+  static constexpr int kExpectedTextSize = std::size(kExpectedText);
+
+  unsigned short buffer[128] = {};
   EXPECT_EQ(kExpectedTextSize,
             FPDFText_GetText(text_page.get(), 0, std::size(buffer), buffer));
   EXPECT_THAT(pdfium::span(buffer).first<kExpectedTextSize>(),
