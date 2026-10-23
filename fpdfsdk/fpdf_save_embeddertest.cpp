@@ -509,3 +509,30 @@ TEST_F(FPDFSaveWithFontSubsetEmbedderTest,
 
   TestExtractedFont(expected_multiple_text_added);
 }
+<<<<<<< PATCH SET (ea15fcde83a0367d0be34db6496dc23e8354841c Fix incorrect PDF major version in save header)
+
+TEST_F(FPDFSaveEmbedderTest, Pdf2FileVersion) {
+  ASSERT_TRUE(OpenDocument("pdf20_minimal.pdf"));
+  int version = 0;
+  ASSERT_TRUE(FPDF_GetFileVersion(document(), &version));
+  ASSERT_EQ(version, 20);
+
+  FPDF_SaveAsCopy(document(), this, FPDF_NO_INCREMENTAL);
+
+  EXPECT_THAT(GetString(), StartsWith("%PDF-2.0\r\n"));
+}
+||||||| BASE      (2c43b2d4896c247d913eb802d5762da2804a0354 Add test for PDF 2.0 file save header issue)
+
+TEST_F(FPDFSaveEmbedderTest, Pdf2FileVersion) {
+  ASSERT_TRUE(OpenDocument("pdf20_minimal.pdf"));
+  int version = 0;
+  ASSERT_TRUE(FPDF_GetFileVersion(document(), &version));
+  ASSERT_EQ(version, 20);
+
+  FPDF_SaveAsCopy(document(), this, FPDF_NO_INCREMENTAL);
+
+  // TODO(crbug.com/576363144): Needs to be 2.0
+  EXPECT_THAT(GetString(), StartsWith("%PDF-1.0\r\n"));
+}
+=======
+>>>>>>> BASE      (ffc4f4e5d1f260fa4077d955d670424e5c14aa9c Add test for PDF 2.0 file save header issue)
