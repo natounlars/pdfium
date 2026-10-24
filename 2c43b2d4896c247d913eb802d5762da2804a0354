@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a607db_6fbe59b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-24T17:27:26Z",
+      "side": 1,
+      "message": "That would make sense, the reason I just checked in the PDF without this is because fixup_pdf_template.py couldn\u0027t let me set it to anything but 1.7.\n\nI would like the syntax to be maybe `{{header x.y}}` with `{{header}}` still existing with the default of 1.7\n\nPrepended CL.",
+      "parentUuid": "8fd49ec7_5b59c8a2",
+      "revId": "2c43b2d4896c247d913eb802d5762da2804a0354",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d31524a_371f6443",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Move this above `FPDFSaveWithFontSubsetEmbedderTest` so the `FPDFSaveEmbedderTest` tests stay grouped together.",
       "isAi": true,
+      "revId": "2c43b2d4896c247d913eb802d5762da2804a0354",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad419b27_7e51468d",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-24T17:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d31524a_371f6443",
       "revId": "2c43b2d4896c247d913eb802d5762da2804a0354",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -71,6 +107,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f11262_9a819d39",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-24T17:27:26Z",
+      "side": 1,
+      "message": "Done but used `ASSERT_TRUE()` as the test can\u0027t continue if the file didn\u0027t save.",
+      "parentUuid": "99890438_24935ac5",
+      "revId": "2c43b2d4896c247d913eb802d5762da2804a0354",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a95bf96_9c7ecae3",
@@ -85,6 +139,24 @@
       "side": 1,
       "message": "Please add a corresponding `testing/resources/pdf20_minimal.in` template and generate this file with `testing/tools/fixup_pdf_template.py`.",
       "isAi": true,
+      "revId": "2c43b2d4896c247d913eb802d5762da2804a0354",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae84a58_f6d33605",
+        "filename": "testing/resources/pdf20_minimal.pdf",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-24T17:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a95bf96_9c7ecae3",
       "revId": "2c43b2d4896c247d913eb802d5762da2804a0354",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
