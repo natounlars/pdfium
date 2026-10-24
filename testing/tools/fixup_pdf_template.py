@@ -45,8 +45,8 @@ class StreamLenState:
 
 
 class TemplateProcessor:
-  HEADER_TOKEN = b'{{header}}'
-  HEADER_REPLACEMENT = b'%PDF-1.7\n%\xa0\xf2\xa4\xf4'
+  FIXED_HEADER_TOKEN = b'{{header}}'
+  FIXED_HEADER_REPLACEMENT = b'%PDF-1.7\n%\xa0\xf2\xa4\xf4'
 
   XREF_TOKEN = b'{{xref}}'
   XREF_REPLACEMENT = b'xref\n%d %d\n'
@@ -72,6 +72,12 @@ class TemplateProcessor:
 
   STREAMLEN_TOKEN = b'{{streamlen}}'
   STREAMLEN_REPLACEMENT = b'/Length %d'
+
+  HEADER_PATTERN = re.compile(rb'\{\{header (\d+\.\d+)\}\}')
+
+  @staticmethod
+  def HEADER_REPLACEMENT(match):
+    return b'%%PDF-' + match.group(1) + b'\n%\xa0\xf2\xa4\xf4'
 
   def __init__(self):
     self.streamlen_state = StreamLenState.START
@@ -116,8 +122,11 @@ class TemplateProcessor:
         self.streamlens[-1] += len(line)
 
   def process_line(self, line):
-    if self.HEADER_TOKEN in line:
-      line = line.replace(self.HEADER_TOKEN, self.HEADER_REPLACEMENT)
+    if self.HEADER_PATTERN.search(line):
+      line = self.HEADER_PATTERN.sub(self.HEADER_REPLACEMENT, line)
+    if self.FIXED_HEADER_TOKEN in line:
+      line = line.replace(self.FIXED_HEADER_TOKEN,
+                          self.FIXED_HEADER_REPLACEMENT)
     if self.STREAMLEN_TOKEN in line:
       sub = self.STREAMLEN_REPLACEMENT % self.streamlens.pop(0)
       line = re.sub(self.STREAMLEN_TOKEN, sub, line)
