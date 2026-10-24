@@ -7,10 +7,13 @@
 #include <stdint.h>
 
 #include <array>
+#include <random>
+#include <vector>
 
 #include "build/build_config.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
+#include "core/fxge/dib/cfx_scanlinecompositor_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -908,5 +911,140 @@ TEST(ScanlineCompositorTest, CompositeRgbBitmapLineBgrToBgraNormal) {
         {.blue = 150, .green = 140, .red = 130, .alpha = 255},
     };
     EXPECT_THAT(dest_scan, ElementsAreArray(kExpectedRgba));
+  }
+}
+
+namespace {
+
+// Independent re-derivation of CompositeRowBgra2BgraSimd's contract
+// (AlphaUnion()/AlphaMerge(), fx_dib.h); not copied from the kernel.
+FX_BGRA_STRUCT<uint8_t> RefBgra2Bgra(const FX_BGRA_STRUCT<uint8_t>& src,
+                                     const FX_BGRA_STRUCT<uint8_t>& back) {
+  if (back.alpha == 0) {
+    return src;
+  }
+  if (src.alpha == 0) {
+    return back;
+  }
+  const int dest_alpha = back.alpha + src.alpha - back.alpha * src.alpha / 255;
+  const int ratio = src.alpha * 255 / dest_alpha;
+  return {
+      .blue = static_cast<uint8_t>(AlphaMerge(back.blue, src.blue, ratio)),
+      .green = static_cast<uint8_t>(AlphaMerge(back.green, src.green, ratio)),
+      .red = static_cast<uint8_t>(AlphaMerge(back.red, src.red, ratio)),
+      .alpha = static_cast<uint8_t>(dest_alpha),
+  };
+}
+
+// 0/255/mid, category from RNG so src and dest alpha stay independent -> covers
+// mid-over-mid (non-255 divisor).
+uint8_t PickAlpha(std::mt19937& rng) {
+  switch (std::uniform_int_distribution<int>(0, 3)(rng)) {
+    case 0:
+      return 0;
+    case 1:
+      return 255;
+    default:
+      return static_cast<uint8_t>(
+          std::uniform_int_distribution<int>(0, 255)(rng));
+  }
+}
+
+void CheckBgra2Bgra(size_t width) {
+  std::mt19937 rng(0xB06A + static_cast<unsigned>(width));
+  std::uniform_int_distribution<int> byte(0, 255);
+  std::vector<FX_BGRA_STRUCT<uint8_t>> src(width);
+  std::vector<FX_BGRA_STRUCT<uint8_t>> dest(width);
+  for (size_t i = 0; i < width; ++i) {
+    src[i] = {.blue = static_cast<uint8_t>(byte(rng)),
+              .green = static_cast<uint8_t>(byte(rng)),
+              .red = static_cast<uint8_t>(byte(rng)),
+              .alpha = PickAlpha(rng)};
+    dest[i] = {.blue = static_cast<uint8_t>(byte(rng)),
+               .green = static_cast<uint8_t>(byte(rng)),
+               .red = static_cast<uint8_t>(byte(rng)),
+               .alpha = PickAlpha(rng)};
+  }
+  std::vector<FX_BGRA_STRUCT<uint8_t>> expected(width);
+  for (size_t i = 0; i < width; ++i) {
+    expected[i] = RefBgra2Bgra(src[i], dest[i]);
+  }
+  CompositeRowBgra2BgraSimd(src, dest);
+  for (size_t i = 0; i < width; ++i) {
+    EXPECT_EQ(expected[i], dest[i]) << "width " << width << " pixel " << i;
+  }
+}
+
+void CheckBgra2BgrxForceOpaque(size_t width) {
+  std::mt19937 rng(0xF0A + static_cast<unsigned>(width));
+  std::uniform_int_distribution<int> byte(0, 255);
+  std::vector<FX_BGRA_STRUCT<uint8_t>> src(width);
+  for (auto& p : src) {
+    p = {.blue = static_cast<uint8_t>(byte(rng)),
+         .green = static_cast<uint8_t>(byte(rng)),
+         .red = static_cast<uint8_t>(byte(rng)),
+         .alpha = static_cast<uint8_t>(byte(rng))};  // src alpha ignored
+  }
+  // sentinel dest; expect src.rgb, alpha 0xFF
+  std::vector<FX_BGRA_STRUCT<uint8_t>> dest(
+      width, {.blue = 0xAA, .green = 0xAA, .red = 0xAA, .alpha = 0xAA});
+  CompositeRowBgra2BgrxForceOpaqueSimd(src, dest);
+  for (size_t i = 0; i < width; ++i) {
+    const FX_BGRA_STRUCT<uint8_t> want = {.blue = src[i].blue,
+                                          .green = src[i].green,
+                                          .red = src[i].red,
+                                          .alpha = 255};
+    EXPECT_EQ(want, dest[i]) << "width " << width << " pixel " << i;
+  }
+}
+
+}  // namespace
+
+// Vector body + sub-vector tail across widths spanning the SSE4/AVX2/AVX-512
+// lane counts (4/8/16).
+TEST(ScanlineCompositorSimdTest, Bgra2BgraMatchesScalar) {
+  for (size_t width : {1u,  2u,  3u,  4u,  5u,  6u,  7u,  8u,  9u,   15u,
+                       16u, 17u, 31u, 32u, 33u, 63u, 64u, 65u, 100u, 257u}) {
+    CheckBgra2Bgra(width);
+  }
+}
+
+// Opaque copy: rgb preserved, alpha forced 0xFF, across vector/tail widths.
+TEST(ScanlineCompositorSimdTest, Bgra2BgrxForceOpaqueMatchesScalar) {
+  for (size_t width : {1u,  2u,  3u,  4u,  5u,  6u,  7u,  8u,  9u,   15u,
+                       16u, 17u, 31u, 32u, 33u, 63u, 64u, 65u, 100u, 257u}) {
+    CheckBgra2BgrxForceOpaque(width);
+  }
+}
+
+// BGR24 -> BGRx expand via public path. RGB copied verbatim; padding byte
+// 0xFF under libyuv, untouched by scalar (kBgrx padding, not displayed).
+TEST(ScanlineCompositorSimdTest, CompositeRgbBitmapLineBgr24ToBgrx) {
+  constexpr int kWidth = 67;  // non-multiple-of-16: exercises libyuv tail
+  std::mt19937 rng(0xB24B);
+  std::uniform_int_distribution<int> byte(0, 255);
+
+  std::vector<uint8_t> src(static_cast<size_t>(kWidth) * 3);
+  for (uint8_t& b : src) {
+    b = static_cast<uint8_t>(byte(rng));
+  }
+  constexpr uint8_t kPad = 0x3C;  // sentinel: 0xFF-stamp vs left-as-is
+  std::vector<uint8_t> dest(static_cast<size_t>(kWidth) * 4, kPad);
+
+  CFX_ScanlineCompositor compositor;
+  ASSERT_TRUE(compositor.Init(FXDIB_Format::kBgrx, FXDIB_Format::kBgr,
+                              /*src_palette=*/{}, /*mask_color=*/0,
+                              BlendMode::kNormal, /*bRgbByteOrder=*/false));
+  compositor.CompositeRgbBitmapLine(dest, src, kWidth, /*clip_scan=*/{});
+
+  for (int i = 0; i < kWidth; ++i) {
+    EXPECT_EQ(dest[i * 4 + 0], src[i * 3 + 0]) << "blue @ " << i;
+    EXPECT_EQ(dest[i * 4 + 1], src[i * 3 + 1]) << "green @ " << i;
+    EXPECT_EQ(dest[i * 4 + 2], src[i * 3 + 2]) << "red @ " << i;
+#if defined(PDF_USE_LIBYUV)
+    EXPECT_EQ(dest[i * 4 + 3], 0xFF) << "padding @ " << i;  // libyuv 0xFF
+#else
+    EXPECT_EQ(dest[i * 4 + 3], kPad) << "padding @ " << i;  // scalar leaves it
+#endif
   }
 }

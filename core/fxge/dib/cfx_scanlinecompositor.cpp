@@ -19,6 +19,7 @@
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/dib/blend.h"
+#include "core/fxge/dib/cfx_scanlinecompositor_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
 
 #if defined(PDF_USE_LIBYUV)
@@ -464,9 +465,14 @@ void CompositeRow_Bgr2Bgra_NoBlend_NoClip(
     return;
   }
   CHECK_EQ(src_Bpp, 4);
-  CopyRowToOpaqueBgra(dest_span,
-                      fxcrt::reinterpret_span<const FX_BGRA_STRUCT<uint8_t>>(
-                          src_span.first(width * 4)));
+  auto bgra_src = fxcrt::reinterpret_span<const FX_BGRA_STRUCT<uint8_t>>(
+      src_span.first(width * 4));
+  if constexpr (std::is_same_v<DestPixelStruct, FX_BGRA_STRUCT<uint8_t>>) {
+    // SIMD: packed-BGRA src/dest, opaque copy (alpha forced 0xFF)
+    CompositeRowBgra2BgrxForceOpaqueSimd(bgra_src, dest_span);
+    return;
+  }
+  CopyRowToOpaqueBgra(dest_span, bgra_src);
 }
 
 template <typename DestPixelStruct>
@@ -651,6 +657,11 @@ void CompositeRowBgra2Bgra(pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src_span,
           CompositePixelBgra2BgraBlend(input, src_alpha, output, blend_type);
         }
       }
+      return;
+    }
+    if constexpr (std::is_same_v<DestPixelStruct, FX_BGRA_STRUCT<uint8_t>>) {
+      // SIMD: packed-BGRA, normal, no clip
+      CompositeRowBgra2BgraSimd(src_span, dest_span);
       return;
     }
     for (auto [input, output] : fxcrt::Zip(src_span, dest_span)) {
@@ -2144,6 +2155,16 @@ void CFX_ScanlineCompositor::CompositeRgbBitmapLineSrcBgrx(
                                             dest_Bpp, src_Bpp, clip_scan);
           return;
         }
+#if defined(PDF_USE_LIBYUV)
+        if (dest_Bpp == 4 && src_Bpp == 3) {
+          // BGR24 -> BGRx expand; libyuv stamps 4th byte 0xFF vs scalar's
+          // untouched. kBgrx padding, non-displayed: no output impact.
+          const int px = pdfium::checked_cast<int>(width);
+          libyuv::RGB24ToARGB(src_scan.data(), px * 3, dest_scan.data(), px * 4,
+                              px, 1);
+          return;
+        }
+#endif
         CompositeRow_Rgb2Rgb_NoBlend_NoClip(dest_scan, src_scan, width,
                                             dest_Bpp, src_Bpp);
         return;
