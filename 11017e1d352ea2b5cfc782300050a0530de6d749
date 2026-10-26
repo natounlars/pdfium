@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0b0e37_d85ba39e",
+        "filename": "core/fxcrt/autorestorer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-26T21:11:07Z",
+      "side": 1,
+      "message": "I think this would help base, but it depends where you want to get the error message.  Without this, it will blow up in std::exchange below, which seems more misleading than here.  But it is not strictly required.\n\nSome might even want to break SFINAE by static_asserting this, but breaking SFNIAE is bad even if it gives a meaningful error.",
+      "parentUuid": "35db07ab_a111eeb7",
+      "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85562535_7db4ac31",
@@ -71,6 +89,48 @@
       "writtenOn": "2026-10-26T21:04:59Z",
       "side": 1,
       "message": "Backticks everywhere.",
+      "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970a7f08_64b60fbb",
+        "filename": "core/fxcrt/autorestorer_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-26T21:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c46bbfe_add654ce",
+      "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1dc3a6_aaa82c7c",
+        "filename": "core/fxcrt/autorestorer_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-26T21:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85562535_7db4ac31",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 98,
+        "endChar": 41
+      },
       "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
