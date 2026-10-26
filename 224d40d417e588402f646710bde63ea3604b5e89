@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79ed175_db732eff",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-26T15:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f21611f_593c75e4",
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1717fd23_94af9fe6",
@@ -52,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae60b904_c07e99f6",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-26T15:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1717fd23_94af9fe6",
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8872fbae_bd28f677",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-10-26T15:21:47Z",
       "side": 1,
       "message": "Generally not recommended: https://google.github.io/styleguide/pyguide.html#217-function-and-method-decorators",
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3290128_7c04fed2",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-26T15:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8872fbae_bd28f677",
       "revId": "224d40d417e588402f646710bde63ea3604b5e89",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -92,6 +146,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e371d4_35e88de0",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-26T15:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df9161fc_354d0e9c",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4256ba7c_f29d11e9",
@@ -105,6 +183,24 @@
       "writtenOn": "2026-10-26T15:28:49Z",
       "side": 1,
       "message": "Please double check to make sure this is correct.",
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbba9a89_0c1375bb",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-26T15:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4256ba7c_f29d11e9",
       "revId": "224d40d417e588402f646710bde63ea3604b5e89",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
