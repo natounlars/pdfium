@@ -5,6 +5,8 @@
 #ifndef CORE_FXCRT_AUTORESTORER_H_
 #define CORE_FXCRT_AUTORESTORER_H_
 
+#include <utility>
+
 #include "core/fxcrt/fx_memory.h"
 #include "core/fxcrt/unowned_ptr.h"
 
@@ -18,14 +20,15 @@ class AutoRestorer {
   explicit AutoRestorer(T* location)
       : location_(location), old_value_(*location) {}
 
-  AutoRestorer(T* location, const T& new_value)
-      : location_(location), old_value_(*location) {
-    *location = new_value;
+  template <typename U>
+  AutoRestorer(T* location, U&& new_value)
+      : location_(location), old_value_(std::move(*location)) {
+    *location = std::forward<U>(new_value);
   }
 
   ~AutoRestorer() {
     if (location_) {
-      *location_ = old_value_;
+      *location_ = std::move(old_value_);
     }
   }
 
@@ -33,7 +36,7 @@ class AutoRestorer {
 
  private:
   UnownedPtr<T> location_;
-  const T old_value_;
+  T old_value_;
 };
 
 }  // namespace fxcrt
