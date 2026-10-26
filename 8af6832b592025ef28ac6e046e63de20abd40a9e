@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ef6ca2_5602b3ac",
+        "filename": "fpdfsdk/fpdf_editpath_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:37:11Z",
+      "side": 1,
+      "message": "I guess one minor downside is that different ways of rendering the same image have different display lists.",
+      "revId": "8af6832b592025ef28ac6e046e63de20abd40a9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
