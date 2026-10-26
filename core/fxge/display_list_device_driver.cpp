@@ -26,7 +26,9 @@ ByteString FormatFloat(float val) {
   if (fabs(val) < 0.00005f) {
     val = 0.0f;
   }
-  return ByteString::Format("%.4f", val);
+  ByteString result = ByteString::Format("%.4f", val);
+  result.Replace(",", ".");
+  return result;
 }
 
 ByteString FormatColor(uint32_t color) {
@@ -215,9 +217,10 @@ bool DisplayListDeviceDriver::DrawPath(
   if (pGraphState) {
     const char* cap = FormatLineCap(pGraphState->line_cap());
     const char* join = FormatLineJoin(pGraphState->line_join());
-    stroke_str = ByteString::Format("width=%.4f cap=%s join=%s miter=%.4f",
-                                    pGraphState->line_width(), cap, join,
-                                    pGraphState->miter_limit());
+    stroke_str = ByteString(
+        {"width=", FormatFloat(pGraphState->line_width()).AsStringView(),
+         " cap=", cap, " join=", join,
+         " miter=", FormatFloat(pGraphState->miter_limit()).AsStringView()});
   } else {
     stroke_str = "none";
   }
@@ -242,9 +245,10 @@ bool DisplayListDeviceDriver::FillRect(const FX_RECT& rect,
 bool DisplayListDeviceDriver::DrawCosmeticLine(const CFX_PointF& ptMoveTo,
                                                const CFX_PointF& ptLineTo,
                                                uint32_t color) {
-  display_list_ += ByteString::Format(
-      "DrawCosmeticLine (%.4f,%.4f)->(%.4f,%.4f) color=0x%08x\n", ptMoveTo.x,
-      ptMoveTo.y, ptLineTo.x, ptLineTo.y, color);
+  display_list_ +=
+      ByteString({"DrawCosmeticLine ", FormatPoint(ptMoveTo).AsStringView(),
+                  "->", FormatPoint(ptLineTo).AsStringView(),
+                  " color=", FormatColor(color).AsStringView(), "\n"});
   return true;
 }
 
@@ -326,7 +330,8 @@ bool DisplayListDeviceDriver::DrawDeviceText(
 }
 
 bool DisplayListDeviceDriver::MultiplyAlpha(float alpha) {
-  display_list_ += ByteString::Format("MultiplyAlpha alpha=%.4f\n", alpha);
+  display_list_ += ByteString(
+      {"MultiplyAlpha alpha=", FormatFloat(alpha).AsStringView(), "\n"});
   return true;
 }
 
