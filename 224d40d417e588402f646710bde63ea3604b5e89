@@ -16,6 +16,63 @@
       "message": "Hey guys, quick CL to update fixup_pdf_template.py. Not linking to the bug since it seems a bit more unrelated. Thanks!",
       "revId": "224d40d417e588402f646710bde63ea3604b5e89",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1717fd23_94af9fe6",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T15:21:47Z",
+      "side": 1,
+      "message": "Put this near `FIXED_HEADER_TOKEN` so the header constants are grouped together?",
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8872fbae_bd28f677",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T15:21:47Z",
+      "side": 1,
+      "message": "Generally not recommended: https://google.github.io/styleguide/pyguide.html#217-function-and-method-decorators",
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9161fc_354d0e9c",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T15:21:47Z",
+      "side": 1,
+      "message": "Function names shouldn\u0027t be all caps. Taking a step back, notice `STARTXREFOBJ_PATTERN` and others do not need a separate function to work.",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
