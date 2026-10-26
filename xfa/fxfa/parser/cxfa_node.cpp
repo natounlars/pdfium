@@ -36,7 +36,7 @@
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/fx_font.h"
 #include "fxjs/fxv8.h"
-#include "fxjs/gc/container_trace.h"
+#include "fxjs/gc/containers.h"
 #include "fxjs/xfa/cfxjse_engine.h"
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
 #include "fxjs/xfa/cjx_node.h"
@@ -2934,10 +2934,12 @@ CXFA_Node::BoolScriptResult CXFA_Node::ExecuteBoolScript(
       context, pEventParam->targeted_ ? this : nullptr, pEventParam);
   context->SetRunAtType(script->GetRunAt());
 
-  std::vector<cppgc::Persistent<CXFA_Node>> refNodes;
+  auto* ref_nodes = cppgc::MakeGarbageCollected<GCedVector<CXFA_Node>>(
+      doc->GetHeap()->GetAllocationHandle());
+  cppgc::Persistent<GCedVector<CXFA_Node>> persistent_ref_nodes(ref_nodes);
   if (pEventParam->type_ == XFA_EVENT_InitCalculate ||
       pEventParam->type_ == XFA_EVENT_Calculate) {
-    context->SetNodesOfRunScript(&refNodes);
+    context->SetNodesOfRunScript(&persistent_ref_nodes->storage);
   }
 
   CFXJSE_Context::ExecutionResult exec_result;
@@ -2975,7 +2977,7 @@ CXFA_Node::BoolScriptResult CXFA_Node::ExecuteBoolScript(
           pDocView->AddValidateNode(this);
         }
       }
-      for (CXFA_Node* pRefNode : refNodes) {
+      for (CXFA_Node* pRefNode : persistent_ref_nodes->storage) {
         if (pRefNode == this) {
           continue;
         }

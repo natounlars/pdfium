@@ -952,14 +952,13 @@ v8::Local<v8::Object> CFXJSE_Engine::GetOrCreateJSBindingFromMap(
 }
 
 void CFXJSE_Engine::SetNodesOfRunScript(
-    std::vector<cppgc::Persistent<CXFA_Node>>* pArray) {
+    std::vector<cppgc::Member<CXFA_Node>>* pArray) {
   script_node_array_ = pArray;
 }
 
 void CFXJSE_Engine::AddNodesOfRunScript(CXFA_Node* pNode) {
-  if (script_node_array_ &&
-      !pdfium::Contains(*script_node_array_, pNode,
-                        &cppgc::Persistent<CXFA_Node>::Get)) {
+  if (script_node_array_ && !pdfium::Contains(*script_node_array_, pNode,
+                                              &cppgc::Member<CXFA_Node>::Get)) {
     script_node_array_->emplace_back(pNode);
   }
 }

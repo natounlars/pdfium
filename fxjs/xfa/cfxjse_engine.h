@@ -16,6 +16,7 @@
 #include "core/fxcrt/unowned_ptr.h"
 #include "fxjs/cfx_isolate_wrapper.h"
 #include "fxjs/xfa/cfxjse_context.h"
+#include "v8/include/cppgc/member.h"
 #include "v8/include/cppgc/persistent.h"
 #include "v8/include/v8-forward.h"
 #include "v8/include/v8-persistent-handle.h"
@@ -152,7 +153,7 @@ class CFXJSE_Engine final : public CFX_IsolateWrapper {
   CFXJSE_Class* GetJseNormalClass() const { return js_class_; }
   CXFA_Document* GetDocument() const { return document_.Get(); }
 
-  void SetNodesOfRunScript(std::vector<cppgc::Persistent<CXFA_Node>>* pArray);
+  void SetNodesOfRunScript(std::vector<cppgc::Member<CXFA_Node>>* pArray);
   void AddNodesOfRunScript(CXFA_Node* pNode);
 
   void SetRunAtType(XFA_AttributeValue eRunAt) { run_at_type_ = eRunAt; }
@@ -209,7 +210,7 @@ class CFXJSE_Engine final : public CFX_IsolateWrapper {
   cppgc::Persistent<CXFA_Node> target_;
   UnownedPtr<CXFA_EventParam> event_param_;
   std::vector<cppgc::Persistent<CXFA_Node>> up_object_array_;
-  UnownedPtr<std::vector<cppgc::Persistent<CXFA_Node>>> script_node_array_;
+  UnownedPtr<std::vector<cppgc::Member<CXFA_Node>>> script_node_array_;
   std::unique_ptr<CFXJSE_NodeHelper> const node_helper_;
   std::unique_ptr<CFXJSE_ResolveProcessor> const resolve_processor_;
   std::unique_ptr<CFXJSE_FormCalcContext> form_calc_context_;
