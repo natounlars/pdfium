@@ -16,6 +16,364 @@
       "message": "Please review",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c72a8ac_8649eca4",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "CopyRowToOpaqueBgra() takes the destination first. Should the new code match that convention?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826a899d_d704f826",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "nit: Add a static assert, like line 458.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77090041_d2b55048",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "nit: Also static assert.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49643e2_910b69c2",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Instead of adding this here, how changing CompositeRow_Rgb2Rgb_NoBlend_NoClip() instead?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dba72e4_3357f74a",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "nit: Check `src_Bpp` first to match the comment below.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba43d9c1_c42cf70d",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Casting from int to int seems silly.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d483205_fba0e464",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Should the code work even when `HWY_SCALAR` is set?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9117b977_05faf4ac",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "The rest of the directory uses .cpp files, so please rename this.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8c003c_677bddff",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Should there also be a `src_alpha \u003d\u003d 255` check?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0758e505_a3aae86d",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as `m255`?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7323144_82546fbd",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Is this FXARGB_GetDIB()?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c894cb5_8a0a8354",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "And are these FXARGB_B() and friends?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdba5421_2d7260a8",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Would this still work if the parameters used some form of `FX_BGRA_STRUCT\u003cuint8_t\u003e`?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eab38f2_06f61f03",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "nit: Can this be named \"alpha_ff\" or at least \"a_ff\" so readers can more easily parse the name?",
+      "range": {
+        "startLine": 147,
+        "startChar": 13,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccafe9a0_a0cd2d6c",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "- As-is: Use std::min()?\n- This should match the pre-condition set in cfx_scanlinecompositor_hwy.h.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdacd56a_a31d9854",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "Does this simplify to `hn::Or(v, aff)`?",
+      "range": {
+        "startLine": 154,
+        "startChar": 31,
+        "endLine": 154,
+        "endChar": 59
+      },
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc08a1b_6c3e39d4",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "This seems too strict compared to fxcrt::Zip().",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794f4117_95357973",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "nit: The names in the comments here should match the actual parameter names.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cbc19e_58497dff",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "nit: Same here. Also consistently wrap in backticks.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23db8a34_85a5e3a2",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:30:38Z",
+      "side": 1,
+      "message": "In the code review for core/fxge/dib/cstretchengine_hwy.cpp, the suggestion was to avoid randomizing. Can the unit tests in this CL do the same?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
