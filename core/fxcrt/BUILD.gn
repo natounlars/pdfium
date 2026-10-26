@@ -208,8 +208,12 @@ source_set("test_support") {
   sources = [
     "fx_coordinates_test_support.cpp",
     "fx_coordinates_test_support.h",
+    "scoped_locale.h",
     "string_test_support.cpp",
   ]
+  if (is_linux || is_chromeos) {
+    sources += [ "scoped_locale.cpp" ]
+  }
   configs += [ "../../:pdfium_strict_config" ]
   deps = [ ":fxcrt" ]
 }
