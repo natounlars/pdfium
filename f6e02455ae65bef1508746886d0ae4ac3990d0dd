@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e446e3_d8d16dc6",
+        "filename": "testing/resources/pdf20_minimal.pdf",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T15:29:37Z",
+      "side": 1,
+      "message": "Please make sure the new header is correct.",
+      "revId": "f6e02455ae65bef1508746886d0ae4ac3990d0dd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
