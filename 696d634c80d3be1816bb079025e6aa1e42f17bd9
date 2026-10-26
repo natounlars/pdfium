@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4822c846_1ef4d11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-26T19:46:04Z",
+      "side": 1,
+      "message": "[Jetski AI Review: PS 8 (in progress)]\nSubject: Use incremental affine stepping in DrawAxialShading()\n\nCONV\u003db478ff19-9429-4b63-919a-ceb294002f68\nhttps://jetski.corp.google.com/box/andyphan-lin.c.googlers.com/c/b478ff19-9429-4b63-919a-ceb294002f68",
+      "isAi": true,
+      "revId": "696d634c80d3be1816bb079025e6aa1e42f17bd9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
