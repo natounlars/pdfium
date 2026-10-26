@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85845474_9947fe54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-26T20:36:12Z",
+      "side": 1,
+      "message": "Turns out we will need chrome\u0027s fancy-version for some cppgc types.",
+      "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
