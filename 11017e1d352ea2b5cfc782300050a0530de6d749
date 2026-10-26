@@ -16,6 +16,63 @@
       "message": "Turns out we will need chrome\u0027s fancy-version for some cppgc types.",
       "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35db07ab_a111eeb7",
+        "filename": "core/fxcrt/autorestorer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T21:04:59Z",
+      "side": 1,
+      "message": "Should base::AutoReset get this too? Or should AutoRestorer omit this?",
+      "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85562535_7db4ac31",
+        "filename": "core/fxcrt/autorestorer_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T21:04:59Z",
+      "side": 1,
+      "message": "More backticks.",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 98,
+        "endChar": 41
+      },
+      "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c46bbfe_add654ce",
+        "filename": "core/fxcrt/autorestorer_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T21:04:59Z",
+      "side": 1,
+      "message": "Backticks everywhere.",
+      "revId": "11017e1d352ea2b5cfc782300050a0530de6d749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
