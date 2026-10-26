@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcb351c_42b2ceaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-26T23:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c14b1f3d_42168097",
+      "revId": "592731a784e01723076d3513768c9e402461b784",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0827ad_d53d6052",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-26T23:02:20Z",
       "side": 1,
       "message": "Intentional change?",
+      "revId": "592731a784e01723076d3513768c9e402461b784",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44735431_e2efe7a1",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-26T23:03:29Z",
+      "side": 1,
+      "message": "Yes, see updated description, was getting commas not dots in one test as noted in hopefully fixed cl description.",
+      "parentUuid": "ef0827ad_d53d6052",
       "revId": "592731a784e01723076d3513768c9e402461b784",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
