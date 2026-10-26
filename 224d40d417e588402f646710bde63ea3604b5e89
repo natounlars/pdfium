@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f21611f_593c75e4",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T15:22:36Z",
+      "side": 1,
+      "message": "Documentation needs to be updated as well.",
+      "revId": "224d40d417e588402f646710bde63ea3604b5e89",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1717fd23_94af9fe6",
         "filename": "testing/tools/fixup_pdf_template.py",
         "patchSetId": 3
