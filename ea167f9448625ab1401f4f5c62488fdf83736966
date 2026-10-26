@@ -51,6 +51,24 @@
       "message": "Can entry points into this file, like DrawPath() here, add `pdfium::ScopedLocale` to force the locale back to en-US on Linux/ChromeOS?",
       "revId": "ea167f9448625ab1401f4f5c62488fdf83736966",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c7abd6_d8c6b33d",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:32:03Z",
+      "side": 1,
+      "message": "This would scale better if tests started using other locales with different rules.",
+      "parentUuid": "86f93ad4_6c0b2650",
+      "revId": "ea167f9448625ab1401f4f5c62488fdf83736966",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
