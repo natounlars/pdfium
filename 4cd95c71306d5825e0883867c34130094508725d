@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fa4893_76ad06a4",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-26T16:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847a9a82_4d3f8681",
+      "revId": "4cd95c71306d5825e0883867c34130094508725d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92dece9b_4d2cef18",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-26T16:19:41Z",
       "side": 1,
       "message": "Probably no need to call re.match() and then re.sub(). Just call `self.HEADER_PATTERN.sub(self.HEADER_REPLACEMENT, line)`.",
+      "revId": "4cd95c71306d5825e0883867c34130094508725d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc34a2c_cbe73c66",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-26T16:41:18Z",
+      "side": 1,
+      "message": "Seems like some other places in the file also check it even when it may not be needed for replacement, perhaps to make it more readable, which is why I initially thought about leaving as is. Done now.",
+      "parentUuid": "92dece9b_4d2cef18",
       "revId": "4cd95c71306d5825e0883867c34130094508725d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
