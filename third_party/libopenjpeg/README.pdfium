@@ -36,6 +36,15 @@ Local Modifications:
 0048-dwt_neon_9-7_idwt.patch: Cherry-pick https://github.com/uclouvain/openjpeg/pull/1629
 0049-dwt_neon_5-3_idwt.patch: Cherry-pick https://github.com/uclouvain/openjpeg/pull/1630
 0050-opj_pi_initialise_encode_overflow.patch: Cherry-pick https://github.com/uclouvain/openjpeg/pull/1619
+<<<<<<< HEAD   (6fb120b2b21fc1c213ad39539ac54201e2c4106a [M150] Correctly initialize current cell in agg::outline_aa)
+||||||| BASE   (37a2c72b6effeeafbdb89588a57b15b91cedc250 Roll Instrumented Libraries from 423262e4438b to 83128b60913)
+0051-opj_j2k_copy_default_double_free.patch: Fix a double free.
+0052-opj_j2k_copy_default_mcc_records.patch: Fix MCC records count.
+=======
+0051-opj_j2k_copy_default_double_free.patch: Fix a double free.
+0052-opj_j2k_copy_default_mcc_records.patch: Fix MCC records count.
+0053-opj_copy_image_header.patch: Propagate image header copy failures and validate component counts.
+>>>>>>> CHANGE (0a42f6e64f28603f3aee118a1c140e9bd0647b71 Improve memory allocation failure handling in OpenJPEG)
 
 Note:
 
