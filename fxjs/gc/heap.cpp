@@ -139,6 +139,19 @@ FXGCScopedHeap FXGC_CreateHeap(v8::Isolate* isolate) {
       std::make_shared<CFXGC_Platform>(),
       cppgc::Heap::HeapOptions{
           {},
+          // Do not enable conservative stack scanning. Invoking `Trace()` on an
+          // object that is not fully constructed is hazardous because
+          // incomplete vtables and uninitialized member fields cause crashes or
+          // dereference garbage pointers. cppgc-aware objects avoid this
+          // hazard through `HeapObjectHeader` bits that track whether
+          // construction is complete; when the in-construction bit is set,
+          // cppgc skips `Trace()` and falls back to scanning the inline payload
+          // conservatively. Standard library containers (`std::vector`,
+          // `std::list`, `std::map`) do not possess these header bits and store
+          // elements in out-of-line heap buffers. Consequently, conservative
+          // scanning misses out-of-line pointers, and tracing unconstructed
+          // containers crashes, preventing conservative stack scanning from
+          // being safely enabled.
           cppgc::Heap::StackSupport::kNoConservativeStackScan,
           cppgc::Heap::MarkingType::kAtomic,
           cppgc::Heap::SweepingType::kIncrementalAndConcurrent,
