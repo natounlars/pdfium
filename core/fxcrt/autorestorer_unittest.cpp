@@ -3,6 +3,10 @@
 // found in the LICENSE file.
 
 #include "core/fxcrt/autorestorer.h"
+
+#include <memory>
+#include <utility>
+
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -49,6 +53,11 @@ TEST(fxcrt, AutoRestorerUnownedPtr) {
   {
     AutoRestorer<UnownedPtr<int>> restorer(&ptr);
     ptr = &y;
+    EXPECT_EQ(&y, ptr);
+  }
+  EXPECT_EQ(&x, ptr);
+  {
+    AutoRestorer<UnownedPtr<int>> restorer(&ptr, &y);
     EXPECT_EQ(&y, ptr);
   }
   EXPECT_EQ(&x, ptr);
@@ -103,12 +112,68 @@ TEST(fxcrt, AutoRestorerRetainPtr) {
   }
   EXPECT_EQ(&obj1, ptr.Get());
 
-  // |obj1| now kept alive again by |ptr|.
+  // |obj1| now kept alive again by |ptr|. Moving avoided ref churn.
   EXPECT_TRUE(obj1.alive());
-  EXPECT_EQ(3, obj1.retain_count());
-  EXPECT_EQ(2, obj1.release_count());
+  EXPECT_EQ(2, obj1.retain_count());
+  EXPECT_EQ(1, obj1.release_count());
 
   // |obj2| dead.
+  EXPECT_FALSE(obj2.alive());
+  EXPECT_EQ(1, obj2.retain_count());
+  EXPECT_EQ(1, obj2.release_count());
+}
+
+TEST(fxcrt, AutoRestorerRetainPtrCopy) {
+  PseudoRetainable obj1;
+  PseudoRetainable obj2;
+  RetainPtr<PseudoRetainable> ptr1(&obj1);
+  RetainPtr<PseudoRetainable> ptr2(&obj2);
+  EXPECT_EQ(1, obj1.retain_count());
+  EXPECT_EQ(0, obj1.release_count());
+  EXPECT_EQ(1, obj2.retain_count());
+  EXPECT_EQ(0, obj2.release_count());
+  {
+    AutoRestorer<RetainPtr<PseudoRetainable>> restorer(&ptr1, ptr2);
+    EXPECT_EQ(&obj2, ptr1.Get());
+    EXPECT_EQ(&obj2, ptr2.Get());
+    EXPECT_EQ(1, obj1.retain_count());
+    EXPECT_EQ(0, obj1.release_count());
+    EXPECT_EQ(2, obj2.retain_count());
+    EXPECT_EQ(0, obj2.release_count());
+  }
+  EXPECT_EQ(&obj1, ptr1.Get());
+  EXPECT_EQ(&obj2, ptr2.Get());
+  EXPECT_TRUE(obj1.alive());
+  EXPECT_EQ(1, obj1.retain_count());
+  EXPECT_EQ(0, obj1.release_count());
+  EXPECT_TRUE(obj2.alive());
+  EXPECT_EQ(2, obj2.retain_count());
+  EXPECT_EQ(1, obj2.release_count());
+}
+
+TEST(fxcrt, AutoRestorerRetainPtrMove) {
+  PseudoRetainable obj1;
+  PseudoRetainable obj2;
+  RetainPtr<PseudoRetainable> ptr1(&obj1);
+  RetainPtr<PseudoRetainable> ptr2(&obj2);
+  EXPECT_EQ(1, obj1.retain_count());
+  EXPECT_EQ(0, obj1.release_count());
+  EXPECT_EQ(1, obj2.retain_count());
+  EXPECT_EQ(0, obj2.release_count());
+  {
+    AutoRestorer<RetainPtr<PseudoRetainable>> restorer(&ptr1, std::move(ptr2));
+    EXPECT_EQ(&obj2, ptr1.Get());
+    EXPECT_FALSE(ptr2);
+    EXPECT_EQ(1, obj1.retain_count());
+    EXPECT_EQ(0, obj1.release_count());
+    EXPECT_EQ(1, obj2.retain_count());
+    EXPECT_EQ(0, obj2.release_count());
+  }
+  EXPECT_EQ(&obj1, ptr1.Get());
+  EXPECT_FALSE(ptr2);
+  EXPECT_TRUE(obj1.alive());
+  EXPECT_EQ(1, obj1.retain_count());
+  EXPECT_EQ(0, obj1.release_count());
   EXPECT_FALSE(obj2.alive());
   EXPECT_EQ(1, obj2.retain_count());
   EXPECT_EQ(1, obj2.release_count());
@@ -167,4 +232,26 @@ TEST(fxcrt, AutoRestorerRetainPtrAbandon) {
   EXPECT_TRUE(obj2.alive());
   EXPECT_EQ(1, obj2.retain_count());
   EXPECT_EQ(0, obj2.release_count());
+}
+
+static_assert(std::is_constructible_v<AutoRestorer<int>, int*, int>);
+static_assert(!std::is_constructible_v<AutoRestorer<int>, int*, const char*>);
+
+TEST(fxcrt, AutoRestorerUniquePtr) {
+  auto ptr = std::make_unique<int>(5);
+  {
+    AutoRestorer<std::unique_ptr<int>> restorer(&ptr, std::make_unique<int>(6));
+    EXPECT_EQ(6, *ptr);
+  }
+  EXPECT_EQ(5, *ptr);
+}
+
+TEST(fxcrt, AutoRestorerUniquePtrAbandon) {
+  auto ptr = std::make_unique<int>(5);
+  {
+    AutoRestorer<std::unique_ptr<int>> restorer(&ptr, std::make_unique<int>(6));
+    EXPECT_EQ(6, *ptr);
+    restorer.AbandonRestoration();
+  }
+  EXPECT_EQ(6, *ptr);
 }
