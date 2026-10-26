@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b87379_3757a047",
+        "filename": "core/fxge/agg/cfx_agg_cliprgn.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:54:56Z",
+      "side": 1,
+      "message": "Can `width` be negative? Maybe finish creating `new_dib` first before casting (unchecked) to a size_t? CFX_DIBitmap::Create() takes care of the check.",
+      "revId": "cb74a43f693233e8a844413f269b3aa1f52e2631",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460148cf_de58443f",
+        "filename": "core/fxge/agg/cfx_agg_cliprgn.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:54:56Z",
+      "side": 1,
+      "message": "Use fxcrt::Zip()?",
+      "revId": "cb74a43f693233e8a844413f269b3aa1f52e2631",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
