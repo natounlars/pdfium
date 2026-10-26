@@ -16,6 +16,24 @@
       "message": "Did this get lost?",
       "revId": "09c6ccf13811f1c2b812b1c401b7a1ad455c2641",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0804a7af_d3e51511",
+        "filename": "fpdfsdk/fpdf_transformpage_embeddertest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-26T22:56:30Z",
+      "side": 0,
+      "message": "Fixed the botched edit.",
+      "parentUuid": "774c17d3_86667b79",
+      "revId": "09c6ccf13811f1c2b812b1c401b7a1ad455c2641",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
