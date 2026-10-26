@@ -16,6 +16,23 @@
       "message": "Botched CL description now.",
       "revId": "592731a784e01723076d3513768c9e402461b784",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0827ad_d53d6052",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T23:02:20Z",
+      "side": 1,
+      "message": "Intentional change?",
+      "revId": "592731a784e01723076d3513768c9e402461b784",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
