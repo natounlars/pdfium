@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6fa69c_af0732c6",
+        "filename": "core/fpdfapi/render/cpdf_rendershading.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T18:40:00Z",
+      "side": 1,
+      "message": "Separately: Add a test case to cover this branch? I wonder how this code managed to go this long without ever causing a problem here.",
+      "revId": "85f8eb3ea98b1cf11bcbb90c29a75fbcc149405c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d219ef90_cae3375f",
+        "filename": "core/fpdfapi/render/cpdf_rendershading.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T18:40:00Z",
+      "side": 1,
+      "message": "Does computing `num_0 / axis_len_square` and `delta_num / axis_len_square` outside the for-loop help?",
+      "revId": "85f8eb3ea98b1cf11bcbb90c29a75fbcc149405c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b73563_fa098c22",
+        "filename": "core/fpdfapi/render/cpdf_rendershading.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-26T18:40:00Z",
+      "side": 1,
+      "message": "`++column;` ?",
+      "revId": "85f8eb3ea98b1cf11bcbb90c29a75fbcc149405c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
