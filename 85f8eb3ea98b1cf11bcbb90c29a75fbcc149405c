@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74de57e7_3f812394",
+        "filename": "core/fpdfapi/render/cpdf_rendershading.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-26T19:20:01Z",
+      "side": 1,
+      "message": "Prepended a CL and just moved the change there.",
+      "parentUuid": "bb6fa69c_af0732c6",
+      "revId": "85f8eb3ea98b1cf11bcbb90c29a75fbcc149405c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d219ef90_cae3375f",
@@ -52,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccd1fc5_134e1748",
+        "filename": "core/fpdfapi/render/cpdf_rendershading.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-26T19:20:01Z",
+      "side": 1,
+      "message": "Yep, done.",
+      "parentUuid": "d219ef90_cae3375f",
+      "revId": "85f8eb3ea98b1cf11bcbb90c29a75fbcc149405c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9b73563_fa098c22",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-10-26T18:40:00Z",
       "side": 1,
       "message": "`++column;` ?",
+      "revId": "85f8eb3ea98b1cf11bcbb90c29a75fbcc149405c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf0658b_46f54c4b",
+        "filename": "core/fpdfapi/render/cpdf_rendershading.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-26T19:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b73563_fa098c22",
       "revId": "85f8eb3ea98b1cf11bcbb90c29a75fbcc149405c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
