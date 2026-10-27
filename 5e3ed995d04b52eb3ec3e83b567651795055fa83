@@ -33,6 +33,24 @@
       "message": "It may help to split this into 2 CLs:\n\n- CL 1 just adds the test case and document the current behavior, with a TODO to fix the bug.\n- CL 2 fixes the behavior and updates the test case.",
       "revId": "5e3ed995d04b52eb3ec3e83b567651795055fa83",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17656a10_c2276488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-27T08:42:16Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/pdfium/+/162270 adds the test with the current output and a TODO, and this CL now just updates the expectation.",
+      "parentUuid": "6ba47db3_7aa81433",
+      "revId": "5e3ed995d04b52eb3ec3e83b567651795055fa83",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
