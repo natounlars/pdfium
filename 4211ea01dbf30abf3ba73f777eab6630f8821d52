@@ -16,6 +16,80 @@
       "message": "I have modified the code as per the comments.",
       "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0493237_7007366b",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-27T22:47:38Z",
+      "side": 1,
+      "message": "Is this AlphaMerge() from core/fxge/dib/fx_dib.h?",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8ee064_e54a3641",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-27T22:47:38Z",
+      "side": 1,
+      "message": "Does this simplify to `if (hn::AllTrue(d, hn::Or(copy_src, keep_dest))) {` ?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3c7671_b278cd9b",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-27T22:47:38Z",
+      "side": 1,
+      "message": "Actually, fxcrt::Zip()\u0027s behavior is:\n\n```\n// - Size is determined by the first view, which must be smaller than the\n//   other view(s).\n```",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad78109_b6bf3d47",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-27T22:47:38Z",
+      "side": 1,
+      "message": "With this cycle, `hn::AllFalse(d, general)` may not ever evaluate to true for some targets.",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
