@@ -16,6 +16,24 @@
       "message": "Same here. How about split this so there\u0027s a CL that only adds FPDFTextEmbedderTest.ActualTextOnRtlGlyphs?",
       "revId": "4238b64392b91aad43ffb53cbd7285eed7ed3d49",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad3d952_50b738ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-27T08:42:28Z",
+      "side": 1,
+      "message": "Done. https://pdfium-review.googlesource.com/c/pdfium/+/162250 adds the test with the current output and TODOs, and this CL now just updates the expectations.",
+      "parentUuid": "0531f6d2_6ec15e16",
+      "revId": "4238b64392b91aad43ffb53cbd7285eed7ed3d49",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
