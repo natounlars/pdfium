@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51622a93_7c55820b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-27T21:22:39Z",
+      "side": 1,
+      "message": "Nit: \"to roll the\"",
+      "isAi": true,
+      "revId": "09469fe6827dd1c688ba68ce52a9f9baed81556f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
