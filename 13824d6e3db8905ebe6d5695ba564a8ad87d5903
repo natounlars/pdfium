@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "961b1b92_8d20907b",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c72a8ac_8649eca4",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826a899d_d704f826",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "nit: Add a static assert, like line 458.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194c9475_b7390f07",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826a899d_d704f826",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -69,6 +105,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf29724_c5de89ef",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77090041_d2b55048",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c49643e2_910b69c2",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "Instead of adding this here, how changing CompositeRow_Rgb2Rgb_NoBlend_NoClip() instead?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68115ea_7b3c335e",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49643e2_910b69c2",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -103,6 +175,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "696ed35b_3827790a",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dba72e4_3357f74a",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba43d9c1_c42cf70d",
@@ -116,6 +206,24 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "Casting from int to int seems silly.",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c3dade_ddee0b7c",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Dropped.",
+      "parentUuid": "ba43d9c1_c42cf70d",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -154,6 +262,42 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89988bf_23d7323f",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9117b977_05faf4ac",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23744994_ddd151ba",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Yes. The kernels use only ScalableTag and portable ops which are available on HWY_SCALAR. Verified by HWY_COMPILE_ONLY_SCALAR build and unit tests for ScanlineCompositor.",
+      "parentUuid": "6d483205_fba0e464",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f8c003c_677bddff",
@@ -167,6 +311,24 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "Should there also be a `src_alpha \u003d\u003d 255` check?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7225e8_a001d61d",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8c003c_677bddff",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -188,6 +350,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11495e8_c8e92011",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Yes, removed the duplicate and reused m255 everywhere.",
+      "parentUuid": "0758e505_a3aae86d",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7323144_82546fbd",
@@ -201,6 +381,24 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "Is this FXARGB_GetDIB()?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b39d82a_0cdc1744",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Yes, modified.",
+      "parentUuid": "d7323144_82546fbd",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -222,6 +420,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88bebc3_846e0519",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Yes, modified.",
+      "parentUuid": "0c894cb5_8a0a8354",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdba5421_2d7260a8",
@@ -235,6 +451,24 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "Would this still work if the parameters used some form of `FX_BGRA_STRUCT\u003cuint8_t\u003e`?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d112ffb_33435455",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Yes. The CompositeRow Simd functions take pdfium::span\u003cFX_BGRA_STRUCT\u003cuint8_t\u003e\u003e. The internal Run kernels keep raw bytes as spans because Highway\u0027s LoadU and StoreU operate byte-wise. So the struct spans are changed to bytes at the boundary.",
+      "parentUuid": "fdba5421_2d7260a8",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -262,6 +496,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb66342_2ad1b708",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eab38f2_06f61f03",
+      "range": {
+        "startLine": 147,
+        "startChar": 13,
+        "endLine": 147,
+        "endChar": 16
+      },
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccafe9a0_a0cd2d6c",
@@ -279,6 +537,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c84889_0ccfc90e",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccafe9a0_a0cd2d6c",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdacd56a_a31d9854",
@@ -292,6 +568,30 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "Does this simplify to `hn::Or(v, aff)`?",
+      "range": {
+        "startLine": 154,
+        "startChar": 31,
+        "endLine": 154,
+        "endChar": 59
+      },
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf012b59_8329fb11",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Yes, simplified.",
+      "parentUuid": "fdacd56a_a31d9854",
       "range": {
         "startLine": 154,
         "startChar": 31,
@@ -342,6 +642,48 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dfb4c8_18527469",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Modified.",
+      "parentUuid": "6dc08a1b_6c3e39d4",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36b085e_cf83a3fd",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "794f4117_95357973",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7cbc19e_58497dff",
@@ -359,6 +701,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0271979_6f05a60e",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7cbc19e_58497dff",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23db8a34_85a5e3a2",
@@ -372,6 +732,24 @@
       "writtenOn": "2026-10-26T23:30:38Z",
       "side": 1,
       "message": "In the code review for core/fxge/dib/cstretchengine_hwy.cpp, the suggestion was to avoid randomizing. Can the unit tests in this CL do the same?",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f4a0ec_bef9c920",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-27T11:46:26Z",
+      "side": 1,
+      "message": "Removed randomizing. Tests now use deterministic inputs that cover all category pairs.",
+      "parentUuid": "23db8a34_85a5e3a2",
       "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
