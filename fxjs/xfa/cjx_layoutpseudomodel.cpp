@@ -404,7 +404,6 @@ CJS_Result CJX_LayoutPseudoModel::pageContent(
   auto* pDocLayout = CXFA_LayoutProcessor::FromDocument(doc);
   auto* pArrayNodeList = cppgc::MakeGarbageCollected<CXFA_ArrayNodeList>(
       doc->GetHeap()->GetAllocationHandle(), doc);
-  doc->GetNodeOwner()->PersistList(pArrayNodeList);
   pArrayNodeList->SetArrayNodeList(
       GetObjArray(pDocLayout, index, wsType, bOnPageArea));
   return CJS_Result::Success(runtime->NewNormalXFAObject(pArrayNodeList));

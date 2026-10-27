@@ -39,6 +39,5 @@ CJS_Result CJX_Container::getDeltas(CFXJSE_Engine* runtime,
   CXFA_Document* doc = GetDocument();
   auto* pList = cppgc::MakeGarbageCollected<CXFA_ArrayNodeList>(
       doc->GetHeap()->GetAllocationHandle(), doc);
-  doc->GetNodeOwner()->PersistList(pList);
   return CJS_Result::Success(runtime->NewNormalXFAObject(pList));
 }

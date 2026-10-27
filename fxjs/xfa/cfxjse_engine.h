@@ -169,6 +169,9 @@ class CFXJSE_Engine final : public CFX_IsolateWrapper {
   bool IsResolvingNodes() const { return resolving_nodes_; }
 
   CFXJSE_Context* GetJseContextForTest() const { return GetJseContext(); }
+  size_t GetListBindingCountForTesting() const {
+    return map_list_to_binding_.size();
+  }
 
  private:
   CJS_Runtime* GetCJSRuntime() const;
@@ -200,10 +203,18 @@ class CFXJSE_Engine final : public CFX_IsolateWrapper {
   std::unique_ptr<CFXJSE_Context> js_context_;
   UnownedPtr<CFXJSE_Class> js_class_;
   CXFA_Script::Type script_type_ = CXFA_Script::Type::Unknown;
+  struct ListBinding {
+    cppgc::Persistent<CJX_Object> persistent_object;
+    v8::Global<v8::Object> global_object;
+  };
+
+  static void ListWeakCallback(const v8::WeakCallbackInfo<CJX_Object>& data);
+
   // |map_object_to_value_| is what ensures the v8 object bound to a
   // CJX_Object remains valid for the lifetime of the engine.
   std::map<cppgc::Persistent<CJX_Object>, v8::Global<v8::Object>>
       map_object_to_object_;
+  std::map<UnownedPtr<CJX_Object>, ListBinding> map_list_to_binding_;
   std::map<cppgc::Persistent<CJX_Object>, std::unique_ptr<CFXJSE_Context>>
       map_variable_to_context_;
   cppgc::Persistent<CXFA_Node> target_;

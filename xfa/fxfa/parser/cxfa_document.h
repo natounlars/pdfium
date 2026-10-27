@@ -26,7 +26,6 @@
 #include "xfa/fxfa/fxfa.h"
 #include "xfa/fxfa/fxfa_basic.h"
 #include "xfa/fxfa/parser/cxfa_localemgr.h"
-#include "xfa/fxfa/parser/cxfa_nodeowner.h"
 
 class CFXJSE_Engine;
 class CJS_Runtime;
@@ -92,7 +91,6 @@ class CXFA_Document final : public cppgc::GarbageCollected<CXFA_Document> {
   CFXJSE_Engine* GetScriptContext() const;
 
   CXFA_FFNotify* GetNotify() const { return notify_; }
-  CXFA_NodeOwner* GetNodeOwner() { return node_owner_; }
   FXGC_Heap* GetHeap() const;
   CXFA_LocaleMgr* GetLocaleMgr();
   CXFA_Object* GetXFAObject(XFA_HashCode wsNodeNameHash);
@@ -160,7 +158,6 @@ class CXFA_Document final : public cppgc::GarbageCollected<CXFA_Document> {
   UnownedPtr<FXGC_Heap> heap_;
   std::unique_ptr<CFXJSE_Engine> script_context_;
   cppgc::Member<CXFA_FFNotify> const notify_;
-  cppgc::Member<CXFA_NodeOwner> const node_owner_;
   cppgc::Member<CXFA_Node> root_node_;
   cppgc::Member<LayoutProcessorIface> layout_processor_;
   cppgc::Member<CXFA_LocaleMgr> locale_mgr_;

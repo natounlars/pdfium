@@ -51,7 +51,6 @@ CJS_Result CJX_Form::formNodes(CFXJSE_Engine* runtime,
   CXFA_Document* doc = GetDocument();
   auto* pFormNodes = cppgc::MakeGarbageCollected<CXFA_ArrayNodeList>(
       doc->GetHeap()->GetAllocationHandle(), doc);
-  doc->GetNodeOwner()->PersistList(pFormNodes);
 
   v8::Local<v8::Value> value = runtime->GetOrCreateJSBindingFromMap(pFormNodes);
   return CJS_Result::Success(value);

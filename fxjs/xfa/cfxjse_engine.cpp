@@ -170,6 +170,12 @@ CFXJSE_Engine::~CFXJSE_Engine() {
     const v8::Global<v8::Object>& binding = pair.second;
     FXJSE_ClearObjectBinding(v8::Local<v8::Object>::New(GetIsolate(), binding));
   }
+  for (auto& pair : map_list_to_binding_) {
+    FXJSE_ClearObjectBinding(
+        v8::Local<v8::Object>::New(GetIsolate(), pair.second.global_object));
+    pair.second.global_object.Reset();
+  }
+  map_list_to_binding_.clear();
   for (const auto& pair : map_variable_to_context_) {
     FXJSE_ClearObjectBinding(pair.second->GetGlobalObject());
   }
@@ -943,9 +949,17 @@ v8::Local<v8::Object> CFXJSE_Engine::GetOrCreateJSBindingFromMap(
   RunVariablesScript(CXFA_Script::FromNode(pObject->AsNode()));
 
   CJX_Object* pCJXObject = pObject->JSObject();
-  auto iter = map_object_to_object_.find(pCJXObject);
-  if (iter != map_object_to_object_.end()) {
-    return v8::Local<v8::Object>::New(GetIsolate(), iter->second);
+  if (pObject->IsList()) {
+    auto iter = map_list_to_binding_.find(pCJXObject);
+    if (iter != map_list_to_binding_.end()) {
+      return v8::Local<v8::Object>::New(GetIsolate(),
+                                        iter->second.global_object);
+    }
+  } else {
+    auto iter = map_object_to_object_.find(pCJXObject);
+    if (iter != map_object_to_object_.end()) {
+      return v8::Local<v8::Object>::New(GetIsolate(), iter->second);
+    }
   }
 
   return NewNormalXFAObject(pObject);
@@ -989,6 +1003,37 @@ v8::Local<v8::Object> CFXJSE_Engine::NewNormalXFAObject(CXFA_Object* obj) {
   CJX_Object* js_object = obj->JSObject();
   v8::Local<v8::Object> binding = js_object->NewBoundV8Object(
       GetIsolate(), GetJseNormalClass()->GetTemplate(GetIsolate()));
-  map_object_to_object_[js_object].Reset(GetIsolate(), binding);
+  if (obj->IsList()) {
+    auto& entry = map_list_to_binding_[js_object];
+    entry.persistent_object = js_object;
+    entry.global_object.Reset(GetIsolate(), binding);
+    entry.global_object.SetWeak(js_object, ListWeakCallback,
+                                v8::WeakCallbackType::kParameter);
+  } else {
+    map_object_to_object_[js_object].Reset(GetIsolate(), binding);
+  }
   return scope.Escape(binding);
+}
+
+// static
+void CFXJSE_Engine::ListWeakCallback(
+    const v8::WeakCallbackInfo<CJX_Object>& data) {
+  CJX_Object* js_obj = data.GetParameter();
+  CXFA_Object* xfa_obj = js_obj ? js_obj->GetXFAObject() : nullptr;
+  if (!xfa_obj) {
+    return;
+  }
+  CXFA_Document* doc = xfa_obj->GetDocument();
+  if (!doc) {
+    return;
+  }
+  CFXJSE_Engine* engine = doc->GetScriptContext();
+  if (!engine) {
+    return;
+  }
+  auto it = engine->map_list_to_binding_.find(js_obj);
+  if (it != engine->map_list_to_binding_.end()) {
+    it->second.global_object.Reset();
+    engine->map_list_to_binding_.erase(it);
+  }
 }

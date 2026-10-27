@@ -1349,8 +1349,6 @@ CXFA_Document::CXFA_Document(CXFA_FFNotify* notify,
                              LayoutProcessorIface* pLayout)
     : heap_(heap),
       notify_(notify),
-      node_owner_(cppgc::MakeGarbageCollected<CXFA_NodeOwner>(
-          heap->GetAllocationHandle())),
       layout_processor_(pLayout) {
   if (layout_processor_) {
     layout_processor_->SetDocument(this);
@@ -1361,7 +1359,6 @@ CXFA_Document::~CXFA_Document() = default;
 
 void CXFA_Document::Trace(cppgc::Visitor* visitor) const {
   visitor->Trace(notify_);
-  visitor->Trace(node_owner_);
   visitor->Trace(root_node_);
   visitor->Trace(locale_mgr_);
   visitor->Trace(layout_processor_);

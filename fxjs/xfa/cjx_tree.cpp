@@ -138,11 +138,9 @@ void CJX_Tree::nodes(v8::Isolate* pIsolate,
   CXFA_Document* doc = GetDocument();
   auto* pNodeList = cppgc::MakeGarbageCollected<CXFA_AttachNodeList>(
       doc->GetHeap()->GetAllocationHandle(), doc, GetXFANode());
-  doc->GetNodeOwner()->PersistList(pNodeList);
 
   CFXJSE_Engine* pEngine = doc->GetScriptContext();
-  *pValue = pNodeList->JSObject()->NewBoundV8Object(
-      pIsolate, pEngine->GetJseNormalClass()->GetTemplate(pIsolate));
+  *pValue = pEngine->NewNormalXFAObject(pNodeList);
 }
 
 void CJX_Tree::parent(v8::Isolate* pIsolate,
@@ -216,7 +214,6 @@ v8::Local<v8::Value> CJX_Tree::ResolveNodeList(v8::Isolate* pIsolate,
   CXFA_Document* doc = GetDocument();
   auto* pNodeList = cppgc::MakeGarbageCollected<CXFA_ArrayNodeList>(
       doc->GetHeap()->GetAllocationHandle(), doc);
-  doc->GetNodeOwner()->PersistList(pNodeList);
 
   CFXJSE_Engine* pScriptContext = doc->GetScriptContext();
   std::optional<CFXJSE_Engine::ResolveResult> maybeResult =
@@ -250,6 +247,5 @@ v8::Local<v8::Value> CJX_Tree::ResolveNodeList(v8::Isolate* pIsolate,
       }
     }
   }
-  return pNodeList->JSObject()->NewBoundV8Object(
-      pIsolate, pScriptContext->GetJseNormalClass()->GetTemplate(pIsolate));
+  return pScriptContext->NewNormalXFAObject(pNodeList);
 }
