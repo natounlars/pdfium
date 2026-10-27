@@ -87,6 +87,24 @@
       "parentUuid": "86f93ad4_6c0b2650",
       "revId": "ea167f9448625ab1401f4f5c62488fdf83736966",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054dcfbe_f43c5bd9",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-27T16:24:07Z",
+      "side": 1,
+      "message": "Locale now setup by prequel CL.",
+      "parentUuid": "b81a5e14_b99a2424",
+      "revId": "ea167f9448625ab1401f4f5c62488fdf83736966",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
