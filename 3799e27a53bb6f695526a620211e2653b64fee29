@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562a1eb9_ec8d03d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-27T00:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35aab994_72ee1970",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "3799e27a53bb6f695526a620211e2653b64fee29",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bb62359_9f4c43cb",
@@ -47,6 +71,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1592c4b6_8252a7e2",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-27T00:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bb62359_9f4c43cb",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "3799e27a53bb6f695526a620211e2653b64fee29",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6861d004_49e6a9dd",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-10-27T00:13:08Z",
       "side": 1,
       "message": "Just use a single EXPECT_EQ() to match https://pdfium-review.googlesource.com/c/160870 and line 103?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "3799e27a53bb6f695526a620211e2653b64fee29",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff46b11_7e2667b9",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-27T00:29:29Z",
+      "side": 1,
+      "message": "`CFX_FloatRect::operator\u003d\u003d` uses exact float equality, so it would look like:\n```\nEXPECT_EQ(CFX_FloatRect(0.99999988f, 2, 2.99999976f, 5),\n          path.GetRect(\u0026kMicroDeviationMatrix))\n```",
+      "parentUuid": "6861d004_49e6a9dd",
       "range": {
         "startLine": 88,
         "startChar": 0,
