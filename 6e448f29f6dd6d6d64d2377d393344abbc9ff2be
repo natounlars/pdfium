@@ -16,6 +16,23 @@
       "message": "The bug was approved for M150 LTS. PTAL.",
       "revId": "6e448f29f6dd6d6d64d2377d393344abbc9ff2be",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9562d454_f35489fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8381
+      },
+      "writtenOn": "2026-10-27T10:04:01Z",
+      "side": 1,
+      "message": "LTS LGTM",
+      "revId": "6e448f29f6dd6d6d64d2377d393344abbc9ff2be",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
