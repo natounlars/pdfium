@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "09469fe6827dd1c688ba68ce52a9f9baed81556f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4d9a84_4424e29c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-27T21:24:56Z",
+      "side": 1,
+      "message": "I need a new keyboard, or fingers, or both.",
+      "parentUuid": "51622a93_7c55820b",
+      "revId": "09469fe6827dd1c688ba68ce52a9f9baed81556f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
