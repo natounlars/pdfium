@@ -2523,8 +2523,8 @@ TEST_F(FPDFTextEmbedderTest, ActualTextRtl) {
        0x05de, 0x05d9, 0x05dd, '\r', '\n',
        // Third line:
        'M', 'i', 'r', 'r', 'o', 'r', 'e', 'd', ' ',
-       // ם:
-       0x05dd, ']', '(', '\r', '\n',
+       // ם[) (/ActualText, not mirrored):
+       0x05dd, '[', ')', '\r', '\n',
        // Pure RTL case:
        // שלום (logical order):
        0x05e9, 0x05dc, 0x05d5, 0x05dd, '\r', '\n',
@@ -2588,19 +2588,19 @@ TEST_F(FPDFTextEmbedderTest, ActualTextOnRtlGlyphs) {
   static constexpr auto kExpectedText = std::to_array<unsigned short>(
       {// בין (literal text):
        0x05d1, 0x05d9, 0x05df, '\r', '\n',
-       // TODO(crbug.com/525087036): Should be בין in logical order.
-       0x05df, 0x05d9, 0x05d1, '\r', '\n',
-       // TODO(crbug.com/525087036): Should be ב'ין. in logical order.
-       0x05d1, '\'', 0x05df, 0x05d9, '.', '\r', '\n',
-       // TODO(crbug.com/525087036): Should be בין123 in logical order.
-       0x05df, 0x05d9, 0x05d1, '3', '2', '1', '\r', '\n',
-       // TODO(crbug.com/525087036): Should end with בין. in logical order.
-       'H', 'e', 'l', 'l', 'o', ' ', 'w', 'o', 'r', 'l', 'd', ' ', '.', 0x05df,
-       0x05d9, 0x05d1, '\r', '\n',
-       // TODO(crbug.com/525087036): Should be 1- בין in logical order.
-       '-', '1', ' ', 0x05df, 0x05d9, 0x05d1, '\r', '\n',
-       // TODO(crbug.com/525087036): Should be שלום 123!? in logical order.
-       0x05dd, 0x05d5, 0x05dc, 0x05e9, ' ', '3', '2', '1', '!', '?', '\0'});
+       // בין (/ActualText, logical order):
+       0x05d1, 0x05d9, 0x05df, '\r', '\n',
+       // ב'ין. (/ActualText, logical order):
+       0x05d1, '\'', 0x05d9, 0x05df, '.', '\r', '\n',
+       // בין123 (/ActualText, logical order):
+       0x05d1, 0x05d9, 0x05df, '1', '2', '3', '\r', '\n',
+       // Latin text, then בין. (/ActualText, logical order):
+       'H', 'e', 'l', 'l', 'o', ' ', 'w', 'o', 'r', 'l', 'd', ' ', 0x05d1,
+       0x05d9, 0x05df, '.', '\r', '\n',
+       // 1- בין (/ActualText, logical order):
+       '1', '-', ' ', 0x05d1, 0x05d9, 0x05df, '\r', '\n',
+       // שלום 123!? (/ActualText and Latin punctuation, logical order):
+       0x05e9, 0x05dc, 0x05d5, 0x05dd, ' ', '1', '2', '3', '!', '?', '\0'});
   static constexpr int kExpectedTextSize = std::size(kExpectedText);
 
   unsigned short buffer[128] = {};
