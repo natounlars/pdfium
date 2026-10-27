@@ -16,6 +16,24 @@
       "message": "Python says `testing/tools/fixup_pdf_template.py:55: SyntaxWarning: invalid escape sequence \u0027\\g\u0027`. Easiest thing to do is to add the extra slash.",
       "revId": "0feac36fcdccf2cadc4605f2d06f28b270bd3801",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "379a6f34_99b19a14",
+        "filename": "testing/tools/fixup_pdf_template.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-27T16:56:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2716503_e7d151a4",
+      "revId": "0feac36fcdccf2cadc4605f2d06f28b270bd3801",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
