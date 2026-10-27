@@ -2606,9 +2606,8 @@ TEST_F(FPDFTextEmbedderTest, RtlMultiCharGlyph) {
   ASSERT_TRUE(text_page);
 
   static constexpr auto kExpectedText = std::to_array<unsigned short>(
-      {// TODO(crbug.com/575985355): Should be سلام, with lam and alef in
-       // ToUnicode order.
-       0x0633, 0x0627, 0x0644, 0x0645, '\r', '\n',
+      {// سلام, with lam and alef in ToUnicode order:
+       0x0633, 0x0644, 0x0627, 0x0645, '\r', '\n',
        // سلام (mirrored matrix):
        0x0633, 0x0644, 0x0627, 0x0645, '\0'});
   static constexpr int kExpectedTextSize = std::size(kExpectedText);
