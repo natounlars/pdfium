@@ -95,17 +95,18 @@ TEST_F(CPDFCreatorEmbedderTest, SingleSubsectionXrefWithFreeObjectLinkedList) {
 
   static constexpr char kExpectedXrefAndTrailerPrefix[] =
       "xref\r\n"
-      "0 1\r\n"
-      "0000000000 65535 f\r\n"
-      "2 1\r\n"
+      "0 8\r\n"
+      "0000000001 65535 f\r\n"
+      "0000000003 65535 f\r\n"
       "0000000017 00000 n\r\n"
-      "4 1\r\n"
+      "0000000005 65535 f\r\n"
       "0000000066 00000 n\r\n"
-      "7 1\r\n"
+      "0000000006 65535 f\r\n"
+      "0000000000 65535 f\r\n"
       "0000000122 00000 n\r\n"
-      "trailer\r\n";
+      "trailer\r\n"
+      "<</Root 2 0 R /Size 8/ID[<";
 
-  // TODO(crbug.com/42271313): xref section should not have gaps.
   EXPECT_THAT(GetString(), testing::HasSubstr(kExpectedXrefAndTrailerPrefix));
 
   // Also make sure the saved PDF still loads.

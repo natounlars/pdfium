@@ -345,69 +345,52 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage3() {
   DCHECK(stage_ >= Stage::kInitWriteXRefs80 ||
          stage_ < Stage::kWriteTrailerAndFinish90);
 
-  uint32_t dwLastObjNum = last_obj_num_;
   if (stage_ == Stage::kInitWriteXRefs80) {
     xref_start_ = archive_->CurrentOffset();
     if (!is_incremental_ || !parser_->IsXRefStream()) {
-      if (!is_incremental_ || parser_->GetLastXRefOffset() == 0) {
-        ByteString str;
-        str = pdfium::Contains(object_offsets_, 1)
-                  ? "xref\r\n"
-                  : "xref\r\n0 1\r\n0000000000 65535 f\r\n";
-        if (!archive_->WriteString(str.AsStringView())) {
-          return Stage::kInvalid;
-        }
-
-        cur_obj_num_ = 1;
-        stage_ = Stage::kWriteXrefsNotIncremental81;
-      } else {
-        if (!archive_->WriteString("xref\r\n")) {
-          return Stage::kInvalid;
-        }
-
-        cur_obj_num_ = 0;
-        stage_ = Stage::kWriteXrefsIncremental82;
+      if (!archive_->WriteString("xref\r\n")) {
+        return Stage::kInvalid;
       }
+
+      cur_obj_num_ = 0;
+      stage_ = (!is_incremental_ || parser_->GetLastXRefOffset() == 0)
+                   ? Stage::kWriteXrefsNotIncremental81
+                   : Stage::kWriteXrefsIncremental82;
     } else {
       stage_ = Stage::kWriteTrailerAndFinish90;
     }
   }
   if (stage_ == Stage::kWriteXrefsNotIncremental81) {
-    ByteString str;
-    uint32_t i = cur_obj_num_;
-    uint32_t j;
-    while (i <= dwLastObjNum) {
-      while (i <= dwLastObjNum && !pdfium::Contains(object_offsets_, i)) {
-        i++;
-      }
+    // Per ISO 32000-1:2008, section 7.5.4, a file that has never been
+    // incrementally updated shall contain only one subsection starting at
+    // object 0, with free entries forming a linked list starting and ending at
+    // object 0.
+    ByteString str = ByteString::Format("0 %u\r\n", last_obj_num_ + 1);
+    if (!archive_->WriteString(str.AsStringView())) {
+      return Stage::kInvalid;
+    }
 
-      if (i > dwLastObjNum) {
-        break;
-      }
-
-      j = i;
-      while (j <= dwLastObjNum && pdfium::Contains(object_offsets_, j)) {
-        j++;
-      }
-
-      if (i == 1) {
-        str = ByteString::Format("0 %d\r\n0000000000 65535 f\r\n", j);
+    uint32_t next_free = 0;
+    for (uint32_t obj_num = cur_obj_num_; obj_num <= last_obj_num_; ++obj_num) {
+      const auto it =
+          obj_num > 0 ? object_offsets_.find(obj_num) : object_offsets_.end();
+      if (it != object_offsets_.end()) {
+        str = ByteString::Format("%010lld 00000 n\r\n",
+                                 static_cast<long long>(it->second));
       } else {
-        str = ByteString::Format("%d %d\r\n", i, j - i);
+        if (next_free <= obj_num) {
+          next_free = obj_num + 1;
+          while (next_free <= last_obj_num_ &&
+                 pdfium::Contains(object_offsets_, next_free)) {
+            ++next_free;
+          }
+        }
+        const uint32_t next_free_entry =
+            next_free <= last_obj_num_ ? next_free : 0;
+        str = ByteString::Format("%010u 65535 f\r\n", next_free_entry);
       }
-
       if (!archive_->WriteString(str.AsStringView())) {
         return Stage::kInvalid;
-      }
-
-      while (i < j) {
-        str = ByteString::Format("%010d 00000 n\r\n", object_offsets_[i++]);
-        if (!archive_->WriteString(str.AsStringView())) {
-          return Stage::kInvalid;
-        }
-      }
-      if (i > dwLastObjNum) {
-        break;
       }
     }
     stage_ = Stage::kWriteTrailerAndFinish90;
