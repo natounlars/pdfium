@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "42c48c29_da7dce35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b0f81a7_c2c16f1a",
+      "range": {
+        "startLine": 12,
+        "startChar": 29,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "677d1bae_f83193b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -64,6 +88,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb1a368_1cb6cd94",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "I read it briefly, but you\u0027re the expert.  I\u0027ve removed most of it.",
+      "parentUuid": "9180df60_b2db38d2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9cfabf0_f05e6773",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "I\u0027m not sure what \"unified stack scanners\" mean",
+      "range": {
+        "startLine": 14,
+        "startChar": 66,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421dc1ba_d6a3ad0f",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cfabf0_f05e6773",
       "range": {
         "startLine": 14,
         "startChar": 66,
@@ -110,6 +182,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25ea86d_7b011ebd",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93220823_7dfdef57",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ea41a2f_6b03d49c",
@@ -123,6 +219,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "Presentation?\nI can parse it and I understand what\u0027s going on (mostly because I\u0027m already familiar with the suubject matter), but the slide structure with speaker notes feels a bit odd in my opinion.",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ef4a3e_a9775c55",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea41a2f_6b03d49c",
       "range": {
         "startLine": 26,
         "startChar": 3,
@@ -156,6 +276,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9330d88_9a17597b",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c59ec7_20715cef",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 42
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6466ec2_2b3cf125",
@@ -169,6 +313,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "Afaict PDFium is getting the exact same blink-gc clang plugin check that blink is getting (up to collections support). I\u0027m not sure there\u0027s really a diff here.",
+      "range": {
+        "startLine": 92,
+        "startChar": 39,
+        "endLine": 92,
+        "endChar": 68
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12396586_50d3ca94",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6466ec2_2b3cf125",
       "range": {
         "startLine": 92,
         "startChar": 39,
@@ -202,6 +370,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec38173_ba3e35ad",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d03076_a69f9b67",
+      "range": {
+        "startLine": 93,
+        "startChar": 53,
+        "endLine": 93,
+        "endChar": 76
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28cf633c_2ce5cb22",
@@ -215,6 +407,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "In both cases v8 has a cage and cppgc has a separate cage. This is exactly the same in both configurations.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 75
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151a7449_62226424",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28cf633c_2ce5cb22",
       "range": {
         "startLine": 94,
         "startChar": 2,
@@ -248,6 +464,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "516d7f9e_3c60b13a",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6776ecae_51388355",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 95,
+        "endChar": 47
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16ae5ca5_52bbbca3",
@@ -261,6 +501,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "This doesn\u0027t happen for in-construction objects. The crash 3 lines below would not happen.\nI understand this slide is setting up for the next slide to explain how CSS handles in-constructions objects, but it\u0027s presenting a non-existent issue and that confusing in my opinion.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 72
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbc6513_9f1d26fc",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16ae5ca5_52bbbca3",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -294,6 +558,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74370411_6c572ceb",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd35173f_61417ca3",
+      "range": {
+        "startLine": 161,
+        "startChar": 27,
+        "endLine": 161,
+        "endChar": 37
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e78267d5_c47d58be",
@@ -307,6 +595,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "That the important bit imo, not the HeapObjectHeader.\\\nI\u0027d argue the HeapObjectHeader is a side-effect or consequence of allocating outside the cppgc heap.",
+      "range": {
+        "startLine": 187,
+        "startChar": 39,
+        "endLine": 187,
+        "endChar": 63
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bad7c8_e531b7ea",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e78267d5_c47d58be",
       "range": {
         "startLine": 187,
         "startChar": 39,
@@ -363,6 +675,54 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e04dbf3_fe853c6a",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0e4b5b_a1554ba6",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8926927_32c43246",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa87e03_9211979e",
+      "range": {
+        "startLine": 199,
+        "startChar": 18,
+        "endLine": 199,
+        "endChar": 69
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b9801c_0f6220c5",
@@ -376,6 +736,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "We don\u0027t track heap object headers. Conservative stack scanning will iterate the page until it finds the right object. The problem is that stl container backing stores aren\u0027t allocated on the cppgc heap.",
+      "range": {
+        "startLine": 205,
+        "startChar": 52,
+        "endLine": 205,
+        "endChar": 74
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c97c776_38e92e83",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b9801c_0f6220c5",
       "range": {
         "startLine": 205,
         "startChar": 52,
@@ -409,6 +793,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b9e5dc_42b765a7",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c3f64c_38caf31c",
+      "range": {
+        "startLine": 247,
+        "startChar": 26,
+        "endLine": 247,
+        "endChar": 77
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d87b47d_37a38899",
@@ -432,6 +840,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93160716_8255f606",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d87b47d_37a38899",
+      "range": {
+        "startLine": 255,
+        "startChar": 46,
+        "endLine": 255,
+        "endChar": 78
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73353710_9ce2c0b2",
@@ -445,6 +877,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "std::vector doesn\u0027t need `MemberIfNeeded`. Use std:::map instead to make this example more realistic?",
+      "range": {
+        "startLine": 325,
+        "startChar": 7,
+        "endLine": 325,
+        "endChar": 13
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23440726_bfc3af0a",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73353710_9ce2c0b2",
       "range": {
         "startLine": 325,
         "startChar": 7,
@@ -501,6 +957,54 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50dd069a_7e1c6a1a",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33a061b_c41c8f47",
+      "range": {
+        "startLine": 393,
+        "startChar": 45,
+        "endLine": 393,
+        "endChar": 72
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af31328_5cb0119b",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3c30cc_10215797",
+      "range": {
+        "startLine": 393,
+        "startChar": 19,
+        "endLine": 393,
+        "endChar": 25
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21dd4d15_86198fd0",
@@ -514,6 +1018,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "GCed objects held directly from stack are fine. GCed objects held from an on-stack STL container are not and need to be rooted.",
+      "range": {
+        "startLine": 425,
+        "startChar": 5,
+        "endLine": 425,
+        "endChar": 18
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655023f1_d16d5c3e",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21dd4d15_86198fd0",
       "range": {
         "startLine": 425,
         "startChar": 5,
@@ -547,6 +1075,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b6186b_d277a1c6",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d29278_658d0c7a",
+      "range": {
+        "startLine": 428,
+        "startChar": 13,
+        "endLine": 428,
+        "endChar": 45
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd78146_1d4bb2e0",
@@ -560,6 +1112,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "This is outdated for conservative stack scanning. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc-internal/visitor.cc;drc\u003d689c4fe9f23645596a2c5cfba414cad67fd5d7c9;l\u003d89",
+      "range": {
+        "startLine": 454,
+        "startChar": 4,
+        "endLine": 454,
+        "endChar": 65
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97bab5c5_76d01900",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd78146_1d4bb2e0",
       "range": {
         "startLine": 454,
         "startChar": 4,
@@ -593,6 +1169,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9dcb330_53e4dd3f",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60b68ca_3b70900c",
+      "range": {
+        "startLine": 469,
+        "startChar": 4,
+        "endLine": 469,
+        "endChar": 27
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "675127c4_b6abcfff",
@@ -606,6 +1206,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "`HeapArray` doesn\u0027t exist. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/heap/collection_support/ for the relevant implementations.",
+      "range": {
+        "startLine": 484,
+        "startChar": 26,
+        "endLine": 484,
+        "endChar": 35
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20cf3a4b_0b6a550f",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "675127c4_b6abcfff",
       "range": {
         "startLine": 484,
         "startChar": 26,
@@ -639,6 +1263,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8f0776_00f87c26",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85c91ae0_597953df",
+      "range": {
+        "startLine": 493,
+        "startChar": 65,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a8e143e_7f40501b",
@@ -652,6 +1300,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "Only without incremental marking.",
+      "range": {
+        "startLine": 507,
+        "startChar": 50,
+        "endLine": 507,
+        "endChar": 54
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3803bbf5_5cfa8824",
+        "filename": "docs/oilpan-experience.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8e143e_7f40501b",
       "range": {
         "startLine": 507,
         "startChar": 50,
@@ -685,6 +1357,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f56890e_67bb456c",
+        "filename": "fxjs/gc/containers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5415f3eb_524ad3cd",
+      "range": {
+        "startLine": 24,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af7b7860_d256aec5",
@@ -698,6 +1394,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "This should be `Member\u003cT\u003e`. `internal::MemberIfNeeded` is redundant here since if you don\u0027t have a GCed type, then you can simply use a regular `std::vector` in your code.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d77a326_f497c0a0",
+        "filename": "fxjs/gc/containers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af7b7860_d256aec5",
       "range": {
         "startLine": 49,
         "startChar": 14,
@@ -731,6 +1451,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eee07cd_af35f2ba",
+        "filename": "fxjs/gc/containers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f540ef_631d0440",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32cbb099_8f6c0234",
@@ -744,6 +1488,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "Same as GCedVector.",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea845d5_31ea97fb",
+        "filename": "fxjs/gc/containers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32cbb099_8f6c0234",
       "range": {
         "startLine": 71,
         "startChar": 22,
@@ -777,6 +1545,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a57715_3100102c",
+        "filename": "fxjs/gc/containers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e0fe4d_e7c0feb7",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 38
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85feda3_21038649",
@@ -790,6 +1582,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "This is the only container that actually needs `MemberIfNeeded`. Can we move `MemberIfNeeded` into `GCedMap`?",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1542e6aa_bed33a96",
+        "filename": "fxjs/gc/containers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Its already internal and I think reads clearer out on its own.",
+      "parentUuid": "f85feda3_21038649",
       "range": {
         "startLine": 82,
         "startChar": 7,
@@ -823,6 +1639,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd22100_706d5f90",
+        "filename": "fxjs/gc/containers_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c9d397_bfb4030a",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c62852f_554f13e9",
@@ -836,6 +1676,30 @@
       "writtenOn": "2026-10-28T17:27:04Z",
       "side": 1,
       "message": "This comment is wrong and needs updating. See my comment on the commit message. The issue is that we won\u0027t even find the backing store and therefore won\u0027t try to trace it.\nDisabling conservative stack scanning was so that we never get a GC with stack. With your GCedVector (and other containers) I believe we enable conservative stack scanning (as long as incremental marking stays disabled).",
+      "range": {
+        "startLine": 142,
+        "startChar": 10,
+        "endLine": 142,
+        "endChar": 12
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6350dfdc_cf076e34",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c62852f_554f13e9",
       "range": {
         "startLine": 142,
         "startChar": 10,
