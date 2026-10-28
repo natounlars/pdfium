@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7747918_11bc1d07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T00:44:06Z",
+      "side": 1,
+      "message": "Please document how to create this subsetted font, similar to how third_party/NotoSansBengali3/README.pdfium contains instructions on how to create that font.",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d598308e_8f8a9df5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -31,6 +48,92 @@
       "writtenOn": "2026-10-28T00:26:22Z",
       "side": 1,
       "message": "Does this CL supercede https://pdfium-review.googlesource.com/c/162250 ?",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be490e3d_123f8de9",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T00:44:06Z",
+      "side": 1,
+      "message": "Just write \"Variant 2\" so there\u0027s no ambiguity about whether \"Page 1\u0027 is the 1st page or 2nd page. Most readers are not going to be able to figure it out without looking in arabic_actual_text_ordering.pdf.",
+      "range": {
+        "startLine": 2607,
+        "startChar": 5,
+        "endLine": 2607,
+        "endChar": 22
+      },
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649c2e86_88a6541e",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T00:44:06Z",
+      "side": 1,
+      "message": "First do `ASSERT_GE(num_chars, 0);`",
+      "range": {
+        "startLine": 2634,
+        "startChar": 43,
+        "endLine": 2634,
+        "endChar": 73
+      },
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb04d99c_46c53288",
+        "filename": "testing/resources/arabic_actual_text_ordering.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T00:44:06Z",
+      "side": 1,
+      "message": "I assume there are 4 pages so it is easier to see how the 4 variants behave, and so CPDF_TextPage does not mix them up in some way. Given that, there\u0027s are only a few glyphs on each page. Does the page size need to be this big?",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0f1fbb_d62c4383",
+        "filename": "testing/resources/arabic_actual_text_ordering.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T00:44:06Z",
+      "side": 1,
+      "message": "Since all /Page objects have identical /MediaBox and /Resources, just consolidate them into the /Pages object.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 4
+      },
       "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
