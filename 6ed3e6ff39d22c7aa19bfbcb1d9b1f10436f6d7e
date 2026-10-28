@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf95443_1a6d7f36",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-28T07:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb999dd8_89e12e74",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "6ed3e6ff39d22c7aa19bfbcb1d9b1f10436f6d7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ed64aa4_53289bd2",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-10-28T05:37:09Z",
       "side": 1,
       "message": "Not needed. Line 81-82 already handle this.",
+      "revId": "6ed3e6ff39d22c7aa19bfbcb1d9b1f10436f6d7e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca77dc50_ce2b4f5b",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-10-28T07:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ed64aa4_53289bd2",
       "revId": "6ed3e6ff39d22c7aa19bfbcb1d9b1f10436f6d7e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
