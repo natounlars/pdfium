@@ -5,6 +5,7 @@
 #include "testing/embedder_test.h"
 
 #include <algorithm>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <utility>
@@ -1311,6 +1312,10 @@ void EmbedderTest::CompareDisplayList(const std::string& display_list,
   std::string path =
       GetEmbedderTestDisplayListExpectationPath(expectation_name);
   SCOPED_TRACE(testing::Message() << "CompareDisplayList() with " << path);
+  if (EmbedderTestEnvironment::GetInstance()->write_pngs()) {
+    std::ofstream out(path, std::ios::binary);
+    out << display_list;
+  }
   std::vector<uint8_t> expected_data = GetFileContents(path.c_str());
   if (expected_data.empty()) {
     ADD_FAILURE() << "Missing or empty expectation file: " << path;
