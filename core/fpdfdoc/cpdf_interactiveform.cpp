@@ -7,7 +7,6 @@
 #include "core/fpdfdoc/cpdf_interactiveform.h"
 
 #include <optional>
-#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -32,108 +31,23 @@
 #include "core/fpdfdoc/cpdf_filespec.h"
 #include "core/fpdfdoc/cpdf_formcontrol.h"
 #include "core/fxcrt/check.h"
-#include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fx_codepage.h"
-#include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxge/fx_font.h"
-
-#if BUILDFLAG(IS_WIN)
-#include "core/fxcrt/win/win_util.h"
-#endif
 
 namespace {
 
 constexpr int kMaxRecursion = 32;
 
+ByteString GetNativeFontName(FX_Charset charset) {
 #if BUILDFLAG(IS_WIN)
-struct PDF_FONTDATA {
-  bool bFind;
-  LOGFONTA lf;
-};
-
-int CALLBACK EnumFontFamExProc(ENUMLOGFONTEXA* lpelfe,
-                               NEWTEXTMETRICEX* lpntme,
-                               DWORD FontType,
-                               LPARAM lParam) {
-  if (FontType != 0x004 ||
-      UNSAFE_TODO(strchr(lpelfe->elfLogFont.lfFaceName, '@'))) {
-    return 1;
-  }
-
-  PDF_FONTDATA* pData = (PDF_FONTDATA*)lParam;
-  pData->lf = lpelfe->elfLogFont;
-  pData->bFind = true;
-  return 0;
-}
-
-bool RetrieveSpecificFont(FX_Charset charset,
-                          LPCSTR pcsFontName,
-                          LOGFONTA& lf) {
-  lf = {};  // Aggregate initialization, not construction.
-  static_assert(std::is_aggregate_v<std::remove_reference_t<decltype(lf)>>);
-  lf.lfCharSet = static_cast<int>(charset);
-  lf.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
-  if (pcsFontName) {
-    // TODO(dsinclair): Should this be strncpy?
-    // NOLINTNEXTLINE(runtime/printf)
-    UNSAFE_TODO(strcpy(lf.lfFaceName, pcsFontName));
-  }
-
-  PDF_FONTDATA fd = {};  // Aggregate initialization, not construction.
-  static_assert(std::is_aggregate_v<decltype(fd)>);
-  HDC hDC = ::GetDC(nullptr);
-  EnumFontFamiliesExA(hDC, &lf, (FONTENUMPROCA)EnumFontFamExProc, (LPARAM)&fd,
-                      0);
-  ::ReleaseDC(nullptr, hDC);
-  if (fd.bFind) {
-    UNSAFE_TODO(FXSYS_memcpy(&lf, &fd.lf, sizeof(LOGFONTA)));
-  }
-  return fd.bFind;
-}
-#endif  // BUILDFLAG(IS_WIN)
-
-ByteString GetNativeFontName(FX_Charset charset, void* log_font) {
-  ByteString font_name;
-#if BUILDFLAG(IS_WIN)
-  LOGFONTA lf = {};
   if (charset == FX_Charset::kANSI) {
     return CFX_Font::kDefaultAnsiFontName;
   }
-
-  if (!pdfium::IsUser32AndGdi32Available()) {
-    // Without GDI32 and User32, GetDC / EnumFontFamiliesExW / ReleaseDC all
-    // fail, which is called by RetrieveSpecificFont. We won't be able to look
-    // up native fonts without GDI.
-    return ByteString();
-  }
-
-  bool result = false;
-  const ByteString default_font_name =
-      CFX_Font::GetDefaultFontNameByCharset(charset);
-  if (!default_font_name.IsEmpty()) {
-    result = RetrieveSpecificFont(charset, default_font_name.c_str(), lf);
-  }
-  if (!result) {
-    result =
-        RetrieveSpecificFont(charset, CFX_Font::kUniversalDefaultFontName, lf);
-  }
-  if (!result) {
-    result = RetrieveSpecificFont(charset, "Microsoft Sans Serif", lf);
-  }
-  if (!result) {
-    result = RetrieveSpecificFont(charset, nullptr, lf);
-  }
-  if (result) {
-    if (log_font) {
-      UNSAFE_TODO(FXSYS_memcpy(log_font, &lf, sizeof(LOGFONTA)));
-    }
-    font_name = lf.lfFaceName;
-  }
 #endif
-  return font_name;
+  return ByteString();
 }
 
 ByteString GenerateNewFontResourceName(const CPDF_Dictionary* resource_dict,
@@ -185,13 +99,8 @@ RetainPtr<CPDF_Font> AddNativeFont(FX_Charset charset,
   DCHECK(document);
 
 #if BUILDFLAG(IS_WIN)
-  LOGFONTA lf;
-  ByteString font_name = GetNativeFontName(charset, &lf);
-  if (!font_name.IsEmpty()) {
-    if (font_name == CFX_Font::kDefaultAnsiFontName) {
-      return AddStandardFont(document);
-    }
-    return CPDF_DocPageData::FromDocument(document)->AddWindowsFont(&lf);
+  if (charset == FX_Charset::kANSI) {
+    return AddStandardFont(document);
   }
 #endif
   return nullptr;
@@ -308,21 +217,9 @@ RetainPtr<CPDF_Dictionary> InitDict(CPDF_Document* document) {
       pdfium::catalog::kAcroForm, document, form_dict->GetObjNum());
 
   ByteString base_name;
-  FX_Charset charset = GetNativeCharSet();
   RetainPtr<CPDF_Font> font = AddStandardFont(document);
   if (font) {
     AddFont(form_dict.Get(), document, font, &base_name);
-  }
-  if (charset != FX_Charset::kANSI) {
-    ByteString font_name = GetNativeFontName(charset, nullptr);
-    if (!font || font_name != CFX_Font::kDefaultAnsiFontName) {
-      RetainPtr<CPDF_Font> native_font = AddNativeFont(charset, document);
-      if (native_font) {
-        base_name.clear();
-        AddFont(form_dict.Get(), document, native_font, &base_name);
-        font = std::move(native_font);
-      }
-    }
   }
   ByteString default_appearance =
       font ? ByteString(
@@ -642,7 +539,7 @@ RetainPtr<CPDF_Font> CPDF_InteractiveForm::AddNativeInteractiveFormFont(
     *name_tag = std::move(tag);
     return font;
   }
-  ByteString font_name = GetNativeFontName(charset, nullptr);
+  ByteString font_name = GetNativeFontName(charset);
   if (FindFontFromDoc(form_dict.Get(), document, font_name, font, name_tag)) {
     return font;
   }

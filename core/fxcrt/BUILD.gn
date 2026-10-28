@@ -190,9 +190,6 @@ source_set("fxcrt") {
       "cfx_fileaccess_windows.h",
       "code_point_view.cpp",
       "fx_folder_windows.cpp",
-      "win/scoped_select_object.h",
-      "win/win_util.cc",
-      "win/win_util.h",
     ]
   }
   if (pdf_enable_xfa) {

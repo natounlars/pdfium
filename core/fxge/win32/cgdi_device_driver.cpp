@@ -31,7 +31,6 @@
 #include "core/fxge/win32/cgdi_printer_driver.h"
 #include "core/fxge/win32/cps_printer_driver.h"
 #include "core/fxge/win32/ctext_only_printer_driver.h"
-#include "core/fxge/win32/cwin32_platform.h"
 
 #if defined(PDF_USE_AGG)
 #include "third_party/agg23/agg_clip_liang_barsky.h"
@@ -420,10 +419,6 @@ bool CGdiDeviceDriver::RenderCapGetBits() const {
   return render_cap_get_bits_;
 }
 
-bool CGdiDeviceDriver::RenderCapAlphaImage() const {
-  return render_cap_alpha_image_;
-}
-
 int CGdiDeviceDriver::GetPixelWidth() const {
   return width_;
 }
@@ -658,10 +653,7 @@ bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
                                 uint32_t stroke_color,
                                 bool group_knockout,
                                 const CFX_FillRenderOptions& fill_options) {
-  auto* pPlatform =
-      static_cast<CWin32Platform*>(CFX_GEModule::Get()->GetPlatform());
-  if (!(pGraphState || stroke_color == 0) &&
-      !pPlatform->gdiplus_ext_.IsAvailable()) {
+  if (!(pGraphState || stroke_color == 0)) {
     CFX_FloatRect bbox_f = path.GetBoundingBox();
     if (pMatrix) {
       bbox_f = pMatrix->TransformRect(bbox_f);
@@ -682,24 +674,10 @@ bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
   int stroke_alpha = FXARGB_A(stroke_color);
   bool bDrawAlpha = (fill_alpha > 0 && fill_alpha < 255) ||
                     (stroke_alpha > 0 && stroke_alpha < 255 && pGraphState);
-  if (!pPlatform->gdiplus_ext_.IsAvailable() && bDrawAlpha) {
+  if (bDrawAlpha) {
     return false;
   }
 
-  if (pPlatform->gdiplus_ext_.IsAvailable()) {
-    if (bDrawAlpha ||
-        ((device_type_ != DeviceType::kPrinter && !fill_options.full_cover) ||
-         (pGraphState && !pGraphState->dash_array().empty()))) {
-      if (!((!pMatrix || !pMatrix->WillScale()) && pGraphState &&
-            pGraphState->line_width() == 1.0f && path.IsRect())) {
-        if (pPlatform->gdiplus_ext_.DrawPath(dc_handle_, path, pMatrix,
-                                             pGraphState, fill_color,
-                                             stroke_color, fill_options)) {
-          return true;
-        }
-      }
-    }
-  }
   const bool fill =
       fill_options.fill_type != CFX_FillRenderOptions::FillType::kNoFill;
   HPEN hPen = nullptr;

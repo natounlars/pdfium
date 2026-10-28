@@ -733,28 +733,6 @@ bool CFX_FontMapper::HasLocalizedFont(ByteStringView name) const {
   return false;
 }
 
-#if BUILDFLAG(IS_WIN)
-std::optional<ByteString> CFX_FontMapper::InstalledFontNameStartingWith(
-    const ByteString& name) const {
-  for (const auto& thisname : installed_ttfonts_) {
-    if (thisname.First(name.GetLength()) == name) {
-      return thisname;
-    }
-  }
-  return std::nullopt;
-}
-
-std::optional<ByteString> CFX_FontMapper::LocalizedFontNameStartingWith(
-    const ByteString& name) const {
-  for (const auto& thispair : localized_ttfonts_) {
-    if (thispair.first.First(name.GetLength()) == name) {
-      return thispair.second;
-    }
-  }
-  return std::nullopt;
-}
-#endif  // BUILDFLAG(IS_WIN)
-
 #ifdef PDF_ENABLE_XFA
 FixedSizeDataVector<uint8_t> CFX_FontMapper::RawBytesForIndex(size_t index) {
   CHECK_LT(index, face_array_.size());
