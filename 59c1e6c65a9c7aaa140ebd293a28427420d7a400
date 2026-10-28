@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "afee6d39_6e037ae1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T19:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2631c30b_eb444051",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "59c1e6c65a9c7aaa140ebd293a28427420d7a400",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ee6f3ec8_fdcef790",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Is it a lot of work to add a second flag? Or add --write-expectations and make --write-png an alias for that?",
       "parentUuid": "ee6f3ec8_fdcef790",
+      "revId": "59c1e6c65a9c7aaa140ebd293a28427420d7a400",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4c8510_d5dfa4d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T19:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ffe4485_70fab7a0",
       "revId": "59c1e6c65a9c7aaa140ebd293a28427420d7a400",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
