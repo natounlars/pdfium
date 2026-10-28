@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "421e7f28_8f1ba83f",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T23:17:55Z",
+      "side": 1,
+      "message": "I separately have a not-yet-uploaded CL that has the following test expectation:\n\n{0x0633, 0x0644, 0x0627, 0x0645, \u0027 \u0027, 0x06a9, 0x0644, 0x0627, 0x0633, \u0027 \u0027, 0x0644, 0x0627, 0x0644, 0x0647}\n\nSince that is what came out of the PDF in the bug report. WDYT about expanding the test case in this CL to be more like the PDF in the bug report, and then again with the mirrored matrix?",
+      "revId": "da5ee19ccf68161d362256fffa04a1fecd098a9a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58758fa7_188bbd99",
         "filename": "testing/resources/rtl_multi_char_glyph.in",
         "patchSetId": 2
