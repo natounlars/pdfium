@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beea24c1_0902fbc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-28T19:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d876630c_447c08d6",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7747918_11bc1d07",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-28T00:44:06Z",
       "side": 1,
       "message": "Please document how to create this subsetted font, similar to how third_party/NotoSansBengali3/README.pdfium contains instructions on how to create that font.",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67d04fd_8a081439",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-28T19:24:11Z",
+      "side": 1,
+      "message": "Done.\n\nIt\u0027s a bit complicated because I just asked the LLM to do it but I put the commands in the comments in the .in file since there isn\u0027t a nice directory to put the documentation in like that one you pointed to.\n\nI tried to get it to avoid the need for the second step with the cmap python script thing but it was failing. The problem is around simple fonts vs fonts that have two-byte character codes. I think it should be possible somehow to change the font type so a direct subsetting works but it seemed like a bigger change to this CL and it\u0027s a rabbit hole that didn\u0027t seem useful.",
+      "parentUuid": "d7747918_11bc1d07",
       "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f25451c_6fef70df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-28T19:24:11Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure. I think it might be valuable to have both. I tried to get this out now because I want them to rebase on top of this so I can understand how their patch changes the results on this case that I know for sure what to expect on.\n\nTo be honest it\u0027s very hard to know if any given test case is showing correct behavior or not. At least this one I trust because I already dug into the details on it.",
+      "parentUuid": "d598308e_8f8a9df5",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be490e3d_123f8de9",
@@ -65,6 +119,30 @@
       "writtenOn": "2026-10-28T00:44:06Z",
       "side": 1,
       "message": "Just write \"Variant 2\" so there\u0027s no ambiguity about whether \"Page 1\u0027 is the 1st page or 2nd page. Most readers are not going to be able to figure it out without looking in arabic_actual_text_ordering.pdf.",
+      "range": {
+        "startLine": 2607,
+        "startChar": 5,
+        "endLine": 2607,
+        "endChar": 22
+      },
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050ce964_8323b440",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-28T19:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be490e3d_123f8de9",
       "range": {
         "startLine": 2607,
         "startChar": 5,
@@ -98,6 +176,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "208d5b56_0bf09d3d",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-28T19:24:11Z",
+      "side": 1,
+      "message": "Done.\n\nFunny, I actually removed that on purpose. I had decided we don\u0027t need to test that GetText returns \u003e 0 responses here since it\u0027s documented to do so. Also internally the span does the bounds check as well. However there\u0027s no real harm in doing the check. I just thought it would be nice to keep the test as simple and focused as possible.",
+      "parentUuid": "649c2e86_88a6541e",
+      "range": {
+        "startLine": 2634,
+        "startChar": 43,
+        "endLine": 2634,
+        "endChar": 73
+      },
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb04d99c_46c53288",
@@ -115,6 +217,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cb1c3e_35dda5f3",
+        "filename": "testing/resources/arabic_actual_text_ordering.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-28T19:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb04d99c_46c53288",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb0f1fbb_d62c4383",
@@ -128,6 +248,30 @@
       "writtenOn": "2026-10-28T00:44:06Z",
       "side": 1,
       "message": "Since all /Page objects have identical /MediaBox and /Resources, just consolidate them into the /Pages object.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1da3fa_4968ba3b",
+        "filename": "testing/resources/arabic_actual_text_ordering.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-28T19:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb0f1fbb_d62c4383",
       "range": {
         "startLine": 29,
         "startChar": 0,
