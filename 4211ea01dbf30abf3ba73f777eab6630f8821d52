@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ac4d40_eb17654a",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-28T05:51:49Z",
+      "side": 1,
+      "message": "Yes, it is. Replaced with AlphaMerge calls, also renamed the helper above to AlphaMergeLanes.",
+      "parentUuid": "e0493237_7007366b",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe8ee064_e54a3641",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-10-27T22:47:38Z",
       "side": 1,
       "message": "Does this simplify to `if (hn::AllTrue(d, hn::Or(copy_src, keep_dest))) {` ?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88a40d7_e3299ba8",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-28T05:51:49Z",
+      "side": 1,
+      "message": "Yes, simplified.",
+      "parentUuid": "fe8ee064_e54a3641",
       "range": {
         "startLine": 89,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6bc2f9_f25974fa",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-28T05:51:49Z",
+      "side": 1,
+      "message": "Modified the comment.",
+      "parentUuid": "de3c7671_b278cd9b",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad78109_b6bf3d47",
@@ -88,6 +148,24 @@
       "writtenOn": "2026-10-27T22:47:38Z",
       "side": 1,
       "message": "With this cycle, `hn::AllFalse(d, general)` may not ever evaluate to true for some targets.",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790fa6e3_23e3b780",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-28T05:51:49Z",
+      "side": 1,
+      "message": "Ack. Modified the tests.",
+      "parentUuid": "5ad78109_b6bf3d47",
       "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
