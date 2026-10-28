@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "046e47b6_21c1005b",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T05:37:09Z",
+      "side": 1,
+      "message": "Can still use GetPageObjNum() on the RHS.",
+      "parentUuid": "b30a0493_46553443",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "08564fe1ba35182a76dd2c787947245b1ac97743",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b24ef53_2b914e13",
         "filename": "core/fpdfdoc/cpdf_structtree.cpp",
         "patchSetId": 17
