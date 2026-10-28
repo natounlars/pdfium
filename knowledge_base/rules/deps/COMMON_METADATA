@@ -6,7 +6,10 @@ agentic_review {
   capability_groups {
     path_expression: "(?:.*/)?DEPS"
     path_expression: "DEPS"
+    rules: "knowledge_base/rules/deps/avoid-temporary-gerrit-refs-in-deps.md"
     rules: "knowledge_base/rules/deps/deduplicate-and-sort-deps-include-rules.md"
+    rules: "knowledge_base/rules/deps/gate-hooks-on-checkout-condition.md"
+    rules: "knowledge_base/rules/deps/negative-include-rules-in-subsystem-deps.md"
     rules: "knowledge_base/rules/deps/omit-unused-upstream-packages.md"
     rules: "knowledge_base/rules/deps/use-vars-for-deps-revisions.md"
   }

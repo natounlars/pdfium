@@ -1,0 +1,17 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/testing/avoid-defensive-validation-in-test-setters.md"
+  }
+  capability_groups {
+    path_expression: "testing/(?:.*/)?[^/]*\\.sh"
+    path_expression: "tools/(?:.*/)?[^/]*\\.sh"
+    rules: "knowledge_base/rules/testing/clarify-environment-preconditions-in-scripts.md"
+  }
+}

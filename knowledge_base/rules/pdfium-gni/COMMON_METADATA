@@ -1,0 +1,11 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.gni"
+    path_expression: "pdfium\\.gni"
+    rules: "knowledge_base/rules/pdfium-gni/initialize-gn-build-args-with-overrides.md"
+  }
+}
