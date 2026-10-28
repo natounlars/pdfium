@@ -51,7 +51,6 @@
 #include <crtdbg.h>
 #include <errhandlingapi.h>
 #include <io.h>
-#include <wingdi.h>
 
 #include "testing/pdfium_test/win32/com_factory.h"
 #else
@@ -128,9 +127,6 @@ enum class RendererType {
 #if defined(PDF_USE_AGG)
   kAgg,
 #endif  // defined(PDF_USE_AGG)
-#ifdef _WIN32
-  kGdi,
-#endif  // _WIN32
 #if defined(PDF_USE_SKIA)
   kSkia,
 #endif  // defined(PDF_USE_SKIA)
@@ -586,11 +582,6 @@ bool ParseCommandLine(const std::vector<std::string>& args,
         options->use_renderer_type = RendererType::kAgg;
       }
 #endif  // defined(PDF_USE_AGG)
-#ifdef _WIN32
-      if (value == "gdi") {
-        options->use_renderer_type = RendererType::kGdi;
-      }
-#endif  // _WIN32
 #if defined(PDF_USE_SKIA)
       if (value == "skia") {
         options->use_renderer_type = RendererType::kSkia;
@@ -1226,134 +1217,6 @@ class ProgressiveBitmapPageRenderer : public BitmapPageRenderer {
   bool to_be_continued_ = false;
 };
 
-#ifdef _WIN32
-class ScopedGdiDc final {
- public:
-  ~ScopedGdiDc() { Reset(nullptr); }
-
-  void Reset(HDC dc) {
-    if (dc_) {
-      [[maybe_unused]] BOOL success = DeleteDC(dc_);
-      DCHECK(success);
-    }
-    dc_ = dc;
-  }
-
-  HDC Get() const { return dc_; }
-
- private:
-  HDC dc_ = nullptr;
-};
-
-class ScopedGdiObject final {
- public:
-  ~ScopedGdiObject() { Reset(nullptr); }
-
-  void Reset(HGDIOBJ object) {
-    if (object_) {
-      [[maybe_unused]] BOOL success = DeleteObject(object_);
-      DCHECK(success);
-    }
-    object_ = object;
-  }
-
-  HGDIOBJ Get() const { return object_; }
-
- private:
-  HGDIOBJ object_ = nullptr;
-};
-
-class GdiDisplayPageRenderer : public BitmapPageRenderer {
- public:
-  GdiDisplayPageRenderer(FPDF_PAGE page,
-                         int width,
-                         int height,
-                         int flags,
-                         const std::function<void()>& idler,
-                         PageWriter writer)
-      : BitmapPageRenderer(page,
-                           /*width=*/width,
-                           /*height=*/height,
-                           /*flags=*/flags,
-                           idler,
-                           /*render_premultiplied_alpha=*/false,
-                           std::move(writer)) {}
-
-  ~GdiDisplayPageRenderer() override {
-    // Need to free `bitmap()` first, in case it points at `dib_` memory.
-    ResetBitmap();
-  }
-
-  bool Start() override {
-    // Create an in-memory DC compatible with the display.
-    dc_.Reset(CreateCompatibleDC(/*hdc=*/nullptr));
-    if (!dc_.Get()) {
-      return false;
-    }
-
-    // Create a BGRA DIB and select it into the in-memory DC.
-    BITMAPINFO dib_info;
-    UNSAFE_TODO(FXSYS_memset(&dib_info, 0, sizeof(BITMAPINFO)));
-    dib_info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-    dib_info.bmiHeader.biWidth = width();
-    dib_info.bmiHeader.biHeight = -height();  // top-down
-    dib_info.bmiHeader.biPlanes = 1;
-    dib_info.bmiHeader.biBitCount = 32;
-    dib_info.bmiHeader.biCompression = BI_RGB;
-
-    VOID* dib_pixels;
-    dib_.Reset(CreateDIBSection(dc_.Get(), &dib_info, DIB_RGB_COLORS,
-                                &dib_pixels, /*hSection=*/nullptr,
-                                /*offset=*/0));
-    if (!dib_.Get() || !InitializeBitmap(dib_pixels)) {
-      return false;
-    }
-
-    HGDIOBJ old_obj = SelectObject(dc_.Get(), dib_.Get());
-    CHECK(old_obj);
-    CHECK_NE(old_obj, HGDI_ERROR);
-
-    // Render into the in-memory DC.
-    FPDF_BOOL render_result =
-        FPDF_RenderPage(dc_.Get(), page(), /*start_x=*/0, /*start_y=*/0,
-                        /*size_x=*/width(), /*size_y=*/height(), /*rotate=*/0,
-                        /*flags=*/flags());
-    if (!render_result) {
-      return false;
-    }
-
-    bool result = !!GdiFlush();
-    HGDIOBJ dib_obj = SelectObject(dc_.Get(), old_obj);
-    CHECK((GetObjectType(old_obj) != OBJ_REGION && dib_obj) ||
-          (GetObjectType(old_obj) == OBJ_REGION && dib_obj != HGDI_ERROR));
-    return result;
-  }
-
-  void Finish(FPDF_FORMHANDLE /*form*/) override {
-    // Note that `fpdf_formfill.h` does not support GDI.
-
-    // The GDI backend doesn't support alpha and clears the alpha component to
-    // transparent, so clear the alpha component back to opaque.
-    const int stride = FPDFBitmap_GetStride(bitmap());
-    DCHECK_EQ(width() * sizeof(uint32_t), static_cast<size_t>(stride));
-    const int pixel_stride = stride / sizeof(uint32_t);
-
-    uint32_t* scanline =
-        reinterpret_cast<uint32_t*>(FPDFBitmap_GetBuffer(bitmap()));
-    for (int row = 0; row < height(); ++row) {
-      for (int column = 0; column < width(); ++column) {
-        UNSAFE_TODO(scanline[column]) |= 0xFF000000;
-      }
-      UNSAFE_TODO(scanline += pixel_stride);
-    }
-  }
-
- private:
-  ScopedGdiDc dc_;
-  ScopedGdiObject dib_;
-};
-#endif  // _WIN32
-
 #ifdef PDF_USE_SKIA
 class SkCanvasPageRenderer : public PageRenderer {
  public:
@@ -1669,14 +1532,6 @@ bool PdfProcessor::ProcessPage(const int page_index) {
       break;
   }
 
-#ifdef _WIN32
-  if (!renderer && options().use_renderer_type == RendererType::kGdi) {
-    renderer = std::make_unique<GdiDisplayPageRenderer>(
-        page, /*width=*/width, /*height=*/height, /*flags=*/flags, page_idler,
-        std::move(writer));
-  }
-#endif  // _WIN32
-
   // Client programs will be setting these values when rendering.
   // This is a sample color scheme with distinct colors.
   // Used only when `options().forced_color` is true.
@@ -1932,9 +1787,6 @@ void ShowConfig() {
 #ifdef PDF_USE_SKIA
   append_config("SKIA");
 #endif
-#ifdef _WIN32
-  append_config("GDI");
-#endif
 #ifdef PDF_ENABLE_RUST_BMP
   append_config("RUST_BMP");
 #endif
@@ -1986,19 +1838,11 @@ constexpr char kUsageString[] =
     "<pdf-name>.thumbnail.raw.<page-number>.png\n"
 
 #if defined(PDF_USE_SKIA)
-#ifdef _WIN32
-    "  --use-renderer         - renderer to use, one of [agg | gdi | skia]\n"
-#else
     "  --use-renderer         - renderer to use, one of [agg | skia]\n"
-#endif  // _WIN32
     "  --render-premultiplied - render image using premultiplied alpha when "
     "the renderer is Skia\n"
 #else
-#ifdef _WIN32
-    "  --use-renderer         - renderer to use, one of [agg | gdi]\n"
-#else
     "  --use-renderer         - renderer to use, one of [agg]\n"
-#endif  // _WIN32
 #endif  // defined(PDF_USE_SKIA)
 #if defined(PDF_ENABLE_FONTATIONS)
     "  --fontations           - Use fontations back-end library\n"
@@ -2121,12 +1965,6 @@ int main(int argc, const char* argv[]) {
       config.m_RendererType = FPDF_RENDERERTYPE_AGG;
       break;
 #endif  // defined(PDF_USE_AGG)
-#ifdef _WIN32
-    case RendererType::kGdi:
-      // GDI renderer uses `FPDF_RenderPage()`, rather than a renderer type.
-      config.m_RendererType = GetDefaultRendererType();
-      break;
-#endif  // _WIN32
 #if defined(PDF_USE_SKIA)
     case RendererType::kSkia:
       config.m_RendererType = FPDF_RENDERERTYPE_SKIA;

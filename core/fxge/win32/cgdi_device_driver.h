@@ -25,12 +25,11 @@ class CGdiDeviceDriver : public RenderDeviceDriverIface {
       CFX_PSFontTracker* ps_font_tracker);
 
  protected:
-  CGdiDeviceDriver(HDC hdc, DeviceType device_type);
+  explicit CGdiDeviceDriver(HDC hdc);
   ~CGdiDeviceDriver() override;
 
   // RenderDeviceDriverIface:
   DeviceType GetDeviceType() const override;
-  bool RenderCapGetBits() const override;
   int GetPixelWidth() const override;
   int GetPixelHeight() const override;
   int GetBitsPerPixel() const override;
@@ -83,8 +82,6 @@ class CGdiDeviceDriver : public RenderDeviceDriverIface {
   int width_;
   int height_;
   int bits_per_pixel_;
-  const DeviceType device_type_;
-  bool render_cap_get_bits_ = false;
   std::optional<FX_RECT> base_clip_box_;
 };
 
