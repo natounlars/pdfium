@@ -8,6 +8,11 @@ agentic_review {
     rules: "agents/knowledge_base/rules/core/avoid-redundant-keyexist-before-cpdf-dictionary-getters.md"
   }
   capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/capture-object-number-from-add-indirect-object.md"
+  }
+  capability_groups {
     path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"

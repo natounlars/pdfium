@@ -1,0 +1,19 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "(?:.*/)?DEPS"
+    path_expression: "DEPS"
+    rules: "agents/knowledge_base/rules/deps/deduplicate-and-sort-deps-include-rules.md"
+    rules: "agents/knowledge_base/rules/deps/omit-unused-upstream-packages.md"
+    rules: "agents/knowledge_base/rules/deps/use-vars-for-deps-revisions.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?DEPS"
+    path_expression: "(?:.*/)?[^/]*\\.(?:gn|gni)"
+    path_expression: "DEPS"
+    rules: "agents/knowledge_base/rules/deps/include-deps-roll-details-in-cl-description.md"
+  }
+}
