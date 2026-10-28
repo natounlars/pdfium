@@ -146,7 +146,13 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling freetype
   # and whatever else without interference from each other.
+<<<<<<< HEAD   (fa4d5f8fbd89ea07273529daf9fd24fe1c7f6b9a [M156] Improve memory allocation failure handling in OpenJPE)
   'freetype_revision': '4800589f76dc62fbe523a74a59e0d4850a5dd7df',
+||||||| BASE   (3fee6113b317026c0b4c7365837ba89b692fcfc1 Roll third_party/freetype/src/ b76738eff..891f904e2 (18 comm)
+  'freetype_revision': '6f5bcbbad52e111296bff1bf115c4504d31f3cef',
+=======
+  'freetype_revision': '891f904e2e7b4289f615598cd4b69832f87d2f3a',
+>>>>>>> CHANGE (00a936084c7872bb970d442eef837209a290374f Roll third_party/freetype/src/ 6f5bcbbad..891f904e2 (3 commi)
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling GN CIPD package version
   # and whatever else without interference from each other.
