@@ -69,7 +69,7 @@ void EmbedderTestEnvironment::AddFlags(int argc, char** argv) {
 }
 
 void EmbedderTestEnvironment::AddFlag(const std::string& flag) {
-  if (flag == "--write-pngs") {
+  if (flag == "--write-pngs" || flag == "--write-results") {
     write_pngs_ = true;
     return;
   }
