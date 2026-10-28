@@ -1,0 +1,37 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "third_party/.*"
+    rules: "agents/knowledge_base/rules/general/assert-preconditions-and-assumptions-with-dcheck.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/general/avoid-redundant-local-alias-variables.md"
+    rules: "agents/knowledge_base/rules/general/avoid-use-after-move.md"
+    rules: "agents/knowledge_base/rules/general/check-fallible-operation-return-values.md"
+    rules: "agents/knowledge_base/rules/general/guard-feature-specific-members-and-types.md"
+    rules: "agents/knowledge_base/rules/general/omit-redundant-null-check-before-dereference.md"
+    rules: "agents/knowledge_base/rules/general/order-declarations-for-destruction-lifetime.md"
+    rules: "agents/knowledge_base/rules/general/use-scoped-fpdf-wrappers.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.h"
+    rules: "agents/knowledge_base/rules/general/include-header-for-return-by-value-types.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:c|cc|cpp|gn|gni|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/general/list-source-and-header-files-in-gn-sources.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|gn|gni|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/general/match-conditional-compilation-guards-between-declarations-an.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/.*"
+    rules: "agents/knowledge_base/rules/general/prefer-span-slicing-over-pointer-arithmetic.md"
+  }
+}

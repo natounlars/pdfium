@@ -1,0 +1,67 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "core/.*"
+    rules: "agents/knowledge_base/rules/core/avoid-redundant-keyexist-before-cpdf-dictionary-getters.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/detect-cycles-when-traversing-pdf-objects.md"
+    rules: "agents/knowledge_base/rules/core/prefer-as-methods-over-to-helpers-when-cpdf-object-non-null.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/guard-icu-ubidi-string-length-overflow.md"
+  }
+  capability_groups {
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/no-in-place-format-mutation-of-caller-bitmaps.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/prefer-if-not-obj-for-lazy-initialization.md"
+    rules: "agents/knowledge_base/rules/core/use-cfx-fontmapper-maketag-for-font-tags.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/.*"
+    rules: "agents/knowledge_base/rules/core/prefer-retainptr-constructor-for-cpdf-object-subtype.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "core/fxge/freetype/fx_freetype\\.h"
+    path_expression_exclusion: "third_party/.*"
+    rules: "agents/knowledge_base/rules/core/prefer-standard-types-over-third-party-typedefs.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcodec/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/progressive-decoder-distinguish-fatal-from-need-more-data.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxbarcode/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "public/.*"
+    path_expression_exclusion: "third_party/.*"
+    rules: "agents/knowledge_base/rules/core/return-bytestring-over-const-char-pointer.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/use-calculate-pitch-helpers.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/use-pixel-structs-with-reinterpret-span.md"
+  }
+}

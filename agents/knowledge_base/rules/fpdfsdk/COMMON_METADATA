@@ -1,0 +1,48 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/do-not-destroy-handles-passed-to-ownership-taking-apis.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/return-empty-utf16-string-for-missing-public-api-properties.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/strictly-validate-public-library-config-with-check.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/validate-converted-handles-before-dereference.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/validate-public-c-api-pointer-and-string-params.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*unittest[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/test-null-pointer-combinations-in-c-api.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/use-fpdf-wchar-and-sizeof-for-public-api-wide-strings.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/verify-return-value-before-reading-out-parameters.md"
+  }
+}
