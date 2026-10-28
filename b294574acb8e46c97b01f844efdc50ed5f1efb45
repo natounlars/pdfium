@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433702d6_6fc7a51d",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-28T20:42:56Z",
+      "side": 1,
+      "message": "Consider adding a test covering the `/K` array path and `/Pg` filtering when `/ParentTree` is missing. `bug_1768.pdf` only exercises a single dictionary without `/Pg`.",
+      "isAi": true,
+      "revId": "b294574acb8e46c97b01f844efdc50ed5f1efb45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3f41f6_cc7944bb",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-28T20:42:56Z",
+      "side": 1,
+      "message": "Use `ASSERT_TRUE(root)` and check `FPDF_StructElement_CountChildren(root)`?",
+      "isAi": true,
+      "revId": "b294574acb8e46c97b01f844efdc50ed5f1efb45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e050f7a_4edfc52d",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-28T20:42:56Z",
+      "side": 1,
+      "message": "Nit: use `crbug.com/562574833` since 42270779 was closed in favor of it.",
+      "isAi": true,
+      "revId": "b294574acb8e46c97b01f844efdc50ed5f1efb45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
