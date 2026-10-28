@@ -4,6 +4,43 @@
 
 agentic_review {
   capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/avoid-calling-public-apis-from-public-api-implementations.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/avoid-public-api-prefixes-for-internal-helpers.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/avoid-redundant-fpdf-handle-conversions.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/cast-to-declared-return-type-in-public-apis.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/deduplicate-handle-lookup-and-validation.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/define-bidirectional-fpdf-handle-conversions.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/omit-redundant-null-checks-before-fpdf-handle-conversions.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/range-check-public-api-enum-args.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/return-empty-utf16-string-for-missing-public-api-properties.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/strictly-validate-public-library-config-with-check.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/validate-converted-handles-before-dereference.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/validate-matching-documents-for-public-handles.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/validate-public-c-api-pointer-and-string-params.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/validate-signed-dimensions-before-unsigned-out-param.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/verify-form-field-selection-state.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/wrap-owning-c-api-handles-in-unique-ptr.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/avoid-full-dib-loading-for-image-metadata.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/check-delete-page-return-value-before-updating-state.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/key-cidfont-widths-by-cid-not-gid.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/support-single-digit-xy-pdf-version-format.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/calculate-timezone-offset-via-mday.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfdoc/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/disambiguate-structelement-from-document-handles.md"
+  }
+  capability_groups {
     path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
     path_expression: "public/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
@@ -12,11 +49,38 @@ agentic_review {
     rules: "agents/knowledge_base/rules/fpdfsdk/do-not-destroy-handles-passed-to-ownership-taking-apis.md"
   }
   capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:cc|cpp)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/fpdfsdk-pass-zero-buffer-length-when-querying-size-with-null.md"
+  }
+  capability_groups {
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "agents/knowledge_base/rules/fpdfsdk/return-empty-utf16-string-for-missing-public-api-properties.md"
-    rules: "agents/knowledge_base/rules/fpdfsdk/strictly-validate-public-library-config-with-check.md"
-    rules: "agents/knowledge_base/rules/fpdfsdk/validate-converted-handles-before-dereference.md"
-    rules: "agents/knowledge_base/rules/fpdfsdk/validate-public-c-api-pointer-and-string-params.md"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/no-unsafe-buffer-usage-on-public-c-apis.md"
+    rules: "agents/knowledge_base/rules/fpdfsdk/preserve-public-api-backward-compatibility.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/pass-current-element-in-hierarchy-traversal.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/pass-zero-for-default-save-flags.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/return-fpdf-bool-and-use-out-params-for-public-c-api-structs.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/reuse-fs-rectf-instead-of-custom-rect-struct.md"
   }
   capability_groups {
     path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
@@ -28,6 +92,11 @@ agentic_review {
     rules: "agents/knowledge_base/rules/fpdfsdk/test-null-pointer-combinations-in-c-api.md"
   }
   capability_groups {
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/test-page-object-insertion-ordering-and-split-streams.md"
+  }
+  capability_groups {
     path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
@@ -36,6 +105,13 @@ agentic_review {
     path_expression: "samples/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     rules: "agents/knowledge_base/rules/fpdfsdk/use-fpdf-wchar-and-sizeof-for-public-api-wide-strings.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/fpdfsdk/verify-coordinate-out-parameter-order-in-c-api-calls.md"
   }
   capability_groups {
     path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"

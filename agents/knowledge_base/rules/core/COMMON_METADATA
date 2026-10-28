@@ -4,8 +4,106 @@
 
 agentic_review {
   capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/allow-negative-tiling-pattern-steps.md"
+  }
+  capability_groups {
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/apply-row-offset-before-column-offset-when-slicing-2d-spans.md"
+    rules: "agents/knowledge_base/rules/core/avoid-redundant-realizeifneeded-on-cfx-dibitmap.md"
+    rules: "agents/knowledge_base/rules/core/blend-premultiplied-pixels-directly-in-premultiplied-space.md"
+    rules: "agents/knowledge_base/rules/core/check-stylable-range-for-standard-font-style-decoding.md"
+    rules: "agents/knowledge_base/rules/core/core-prefer-variation-over-mm-in-font-names.md"
+    rules: "agents/knowledge_base/rules/core/deduplicate-pixel-conversion-and-palette-loops.md"
+    rules: "agents/knowledge_base/rules/core/match-pixel-channel-byte-offsets-to-format-layout.md"
+    rules: "agents/knowledge_base/rules/core/no-in-place-format-mutation-of-caller-bitmaps.md"
+    rules: "agents/knowledge_base/rules/core/prefer-skautocanvasrestore-over-manual-restore.md"
+    rules: "agents/knowledge_base/rules/core/prefix-backend-files-and-classes-with-subsystem-identifier.md"
+    rules: "agents/knowledge_base/rules/core/reuse-shared-dib-palette-helpers.md"
+    rules: "agents/knowledge_base/rules/core/scale-channel-directly-by-float-alpha.md"
+    rules: "agents/knowledge_base/rules/core/test-path-geometry-clipping-per-element-type.md"
+    rules: "agents/knowledge_base/rules/core/use-base-weight-for-generic-font-variation-params.md"
+    rules: "agents/knowledge_base/rules/core/use-bitmap-composition-not-transfer-for-overlapping-graphics.md"
+    rules: "agents/knowledge_base/rules/core/use-render-device-driver-dimension-accessors.md"
+    rules: "agents/knowledge_base/rules/core/use-standard-font-attribute-predicate-names.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/assert-document-consistency-when-delegating.md"
+    rules: "agents/knowledge_base/rules/core/avoid-speculative-pdf-parser-abbreviations.md"
+    rules: "agents/knowledge_base/rules/core/retrieve-harfbuzz-blob-length-via-get-data.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/assert-stream-length-metadata-matches-actual-size.md"
+    rules: "agents/knowledge_base/rules/core/use-pixel-structs-with-reinterpret-span.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/avoid-cloning-cpdf-objects-for-queries.md"
+    rules: "agents/knowledge_base/rules/core/avoid-redundant-dchecks-on-stock-objects.md"
+    rules: "agents/knowledge_base/rules/core/call-cpdf-object-getdirect-unconditionally.md"
+    rules: "agents/knowledge_base/rules/core/check-empty-dictionary-string-before-storing.md"
+    rules: "agents/knowledge_base/rules/core/check-key-existence-directly-when-fixing-up-dict.md"
+    rules: "agents/knowledge_base/rules/core/move-datavector-into-cpdf-stream.md"
+    rules: "agents/knowledge_base/rules/core/omit-redundant-cpdf-formobject-form-null-checks.md"
+    rules: "agents/knowledge_base/rules/core/prefer-if-not-obj-for-lazy-initialization.md"
+    rules: "agents/knowledge_base/rules/core/use-cfx-fontmapper-maketag-for-font-tags.md"
+    rules: "agents/knowledge_base/rules/core/use-widestring-for-cpdf-string-encoding.md"
+    rules: "agents/knowledge_base/rules/core/verify-cpdf-number-is-integer-for-spec-integers.md"
+  }
+  capability_groups {
     path_expression: "core/.*"
     rules: "agents/knowledge_base/rules/core/avoid-redundant-keyexist-before-cpdf-dictionary-getters.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxbarcode/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "(?:.*/)?[^/]*_embeddertest\\.cpp"
+    path_expression_exclusion: "(?:.*/)?[^/]*_unittest\\.cpp"
+    path_expression_exclusion: "testing/.*"
+    rules: "agents/knowledge_base/rules/core/avoid-std-string-view-in-core.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/avoid-subclassing-containers-for-initialization.md"
+    rules: "agents/knowledge_base/rules/core/extract-scalar-metric-conversions-to-utility-functions.md"
+    rules: "agents/knowledge_base/rules/core/name-unconsumed-buffer-spans-explicitly.md"
+    rules: "agents/knowledge_base/rules/core/no-defensive-empty-check-on-flate-encode.md"
+    rules: "agents/knowledge_base/rules/core/omit-c-library-prefixes-in-wrapper-methods.md"
+    rules: "agents/knowledge_base/rules/core/omit-param-hints-in-decoder-buffer-growth-retries.md"
+    rules: "agents/knowledge_base/rules/core/preserve-device-independence-in-dib-classes.md"
+    rules: "agents/knowledge_base/rules/core/preserve-input-buffer-on-in-out-param-refactor-failure.md"
+    rules: "agents/knowledge_base/rules/core/sanitize-untrusted-color-floats-with-clamping.md"
+    rules: "agents/knowledge_base/rules/core/spell-out-row-in-image-and-raster-code.md"
+    rules: "agents/knowledge_base/rules/core/use-calculate-pitch-helpers.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/bulk-scanline-updates-for-bitmap-rectangles.md"
+  }
+  capability_groups {
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.rs"
+    rules: "agents/knowledge_base/rules/core/cache-expensive-font-properties-at-construction.md"
+    rules: "agents/knowledge_base/rules/core/compute-bare-cff-cid-count-from-charset-max.md"
+    rules: "agents/knowledge_base/rules/core/stream-font-outlines-via-generic-outline-pen.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/call-cpdf-object-virtual-accessors-directly.md"
+    rules: "agents/knowledge_base/rules/core/detect-cycles-when-traversing-pdf-objects.md"
+    rules: "agents/knowledge_base/rules/core/prefer-as-methods-over-to-helpers-when-cpdf-object-non-null.md"
+    rules: "agents/knowledge_base/rules/core/reset-member-state-on-error-bailout.md"
   }
   capability_groups {
     path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
@@ -13,40 +111,143 @@ agentic_review {
     rules: "agents/knowledge_base/rules/core/capture-object-number-from-add-indirect-object.md"
   }
   capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/check-uninitialized-shared-copy-on-write-before-getter.md"
+    rules: "agents/knowledge_base/rules/core/color-components-vs-image-channels.md"
+    rules: "agents/knowledge_base/rules/core/prefix-unnamespaced-global-helpers-with-fx.md"
+    rules: "agents/knowledge_base/rules/core/skip-rotation-matrix-transformations-when-rotation-is-zero.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/parser/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/construct-retainptr-in-cpdf-downcast-helpers.md"
+  }
+  capability_groups {
     path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "agents/knowledge_base/rules/core/detect-cycles-when-traversing-pdf-objects.md"
-    rules: "agents/knowledge_base/rules/core/prefer-as-methods-over-to-helpers-when-cpdf-object-non-null.md"
+    rules: "agents/knowledge_base/rules/core/core-skip-inactive-page-objects-during-traversal.md"
+    rules: "agents/knowledge_base/rules/core/disallow-cpdf-name-for-strict-string-entries.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/render/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/delegate-bitmap-rendering-wrappers-to-device-methods.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "core/fxcodec/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/determine-jpx-decode-action-from-colorspace-and-channels.md"
+  }
+  capability_groups {
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/fgas/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/disambiguate-stream-record-wrapper-types.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfdoc/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/do-not-reuse-cpvt-variabletext-across-loops.md"
+    rules: "agents/knowledge_base/rules/core/position-cpvt-variabletext-iterator-by-lineplace.md"
+    rules: "agents/knowledge_base/rules/core/sync-appearance-stream-generation-counterparts.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcodec/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/document-buffer-cursor-flush.md"
+    rules: "agents/knowledge_base/rules/core/preserve-decoder-state-and-context-cleanup-on-error.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "core/fpdfdoc/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/document-format-requirements-for-conditional-dictionary-entr.md"
+    rules: "agents/knowledge_base/rules/core/pdf-dictionary-key-slash-notation-in-comments.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/fgas/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "core/fxge/cfx_face\\.[^/]*"
+    path_expression_exclusion: "core/fxge/freetype/.*"
+    rules: "agents/knowledge_base/rules/core/encapsulate-freetype-stream-in-cfx-face.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "core/fxge/freetype/fx_freetype\\.h"
+    path_expression_exclusion: "third_party/.*"
+    rules: "agents/knowledge_base/rules/core/encapsulate-low-level-third-party-operations.md"
+    rules: "agents/knowledge_base/rules/core/prefer-standard-types-over-third-party-typedefs.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/fxcrt-wrapper-header-naming.md"
+    rules: "agents/knowledge_base/rules/core/pass-allocation-size-to-fx-outofmemoryterminate.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcodec/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/grow-stream-decode-buffers-iteratively.md"
+    rules: "agents/knowledge_base/rules/core/progressive-decoder-distinguish-fatal-from-need-more-data.md"
+    rules: "agents/knowledge_base/rules/core/standard-stream-decoder-decompression-limit.md"
+    rules: "agents/knowledge_base/rules/core/validate-image-decoder-bits-per-pixel.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "core/fpdfdoc/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "core/fpdftext/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/guard-against-zero-font-size-before-division.md"
   }
   capability_groups {
     path_expression: "core/fxcrt/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
     rules: "agents/knowledge_base/rules/core/guard-icu-ubidi-string-length-overflow.md"
-  }
-  capability_groups {
-    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "agents/knowledge_base/rules/core/no-in-place-format-mutation-of-caller-bitmaps.md"
+    rules: "agents/knowledge_base/rules/core/prefer-string-constructors-over-manual-buffer-allocation.md"
   }
   capability_groups {
     path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "agents/knowledge_base/rules/core/prefer-if-not-obj-for-lazy-initialization.md"
-    rules: "agents/knowledge_base/rules/core/use-cfx-fontmapper-maketag-for-font-tags.md"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/handle-duplicates-when-pruning-pdf-arrays.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdftext/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/fgas/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/include-mirrored-punctuation-in-rtl-tests.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/no-preprocessor-guards-around-runtime-renderer-checks.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:gn|gni)"
+    rules: "agents/knowledge_base/rules/core/no-public-or-fpdfsdk-deps-in-core.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfdoc/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/omit-redundant-dcheck-in-file-local-helpers.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.h"
+    path_expression: "core/fxcrt/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    rules: "agents/knowledge_base/rules/core/parameterize-owned-container-in-wrapper-templates.md"
+  }
+  capability_groups {
+    path_expression: "core/fdrm/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "core/fpdfapi/parser/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/pass-exact-crypto-key-subspan.md"
   }
   capability_groups {
     path_expression: "core/fxcrt/.*"
     rules: "agents/knowledge_base/rules/core/prefer-retainptr-constructor-for-cpdf-object-subtype.md"
   }
   capability_groups {
-    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    path_expression_exclusion: "core/fxge/freetype/fx_freetype\\.h"
-    path_expression_exclusion: "third_party/.*"
-    rules: "agents/knowledge_base/rules/core/prefer-standard-types-over-third-party-typedefs.md"
+    path_expression: "core/fpdftext/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/preserve-field-swapping-invariants-on-reverse.md"
   }
   capability_groups {
-    path_expression: "core/fxcodec/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "agents/knowledge_base/rules/core/progressive-decoder-distinguish-fatal-from-need-more-data.md"
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/preserve-gdi-device-capability-conditions-in-driver-creation.md"
   }
   capability_groups {
     path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
@@ -60,13 +261,27 @@ agentic_review {
     rules: "agents/knowledge_base/rules/core/return-bytestring-over-const-char-pointer.md"
   }
   capability_groups {
-    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "agents/knowledge_base/rules/core/use-calculate-pitch-helpers.md"
+    path_expression: "core/fpdfapi/parser/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/return-success-when-skipping-older-xref-entries.md"
+    rules: "agents/knowledge_base/rules/core/treat-kmax-object-number-as-inclusive-upper-bound.md"
+  }
+  capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/reuse-maybe-remove-subsetted-font-prefix.md"
   }
   capability_groups {
     path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "agents/knowledge_base/rules/core/use-pixel-structs-with-reinterpret-span.md"
+    path_expression: "fxbarcode/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/core/use-cfx-matrix-unit-methods.md"
+    rules: "agents/knowledge_base/rules/core/use-format-helpers-for-bitmap-components.md"
+    rules: "agents/knowledge_base/rules/core/use-fx2dsizeordie-for-2d-sizes.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcodec/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp)"
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp)"
+    rules: "agents/knowledge_base/rules/core/use-subsystem-wrapper-helpers-for-third-party-c-apis.md"
   }
 }

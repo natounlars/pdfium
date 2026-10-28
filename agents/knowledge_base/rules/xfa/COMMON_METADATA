@@ -1,0 +1,18 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "fxjs/xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/xfa/consistent-camelcase-for-p-prefixed-pointer-params.md"
+    rules: "agents/knowledge_base/rules/xfa/validate-matching-xfa-element-type-in-fromnode.md"
+    rules: "agents/knowledge_base/rules/xfa/validate-node-packet-type-before-mutating-state.md"
+  }
+  capability_groups {
+    path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "agents/knowledge_base/rules/xfa/use-clear-on-cppgc-member-handles.md"
+  }
+}

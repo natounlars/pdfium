@@ -7,21 +7,36 @@ agentic_review {
     path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     rules: "agents/knowledge_base/rules/public/align-parameter-hyphens-in-public-header-comments.md"
     rules: "agents/knowledge_base/rules/public/avoid-internal-count-sentinels-in-public-enums.md"
+    rules: "agents/knowledge_base/rules/public/document-getters-for-auto-calculated-public-api-attributes.md"
     rules: "agents/knowledge_base/rules/public/document-public-api-failure-and-invalid-input-return-values.md"
     rules: "agents/knowledge_base/rules/public/document-public-api-parameter-lifetimes.md"
     rules: "agents/knowledge_base/rules/public/document-public-constant-and-macro-groups.md"
+    rules: "agents/knowledge_base/rules/public/keep-public-c-api-types-unconditional.md"
   }
   capability_groups {
     path_expression: "public/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    rules: "agents/knowledge_base/rules/public/concise-parameter-references-in-public-headers.md"
+    rules: "agents/knowledge_base/rules/public/declare-getters-before-setters-in-public-headers.md"
+    rules: "agents/knowledge_base/rules/public/document-default-state-on-public-api-setters.md"
     rules: "agents/knowledge_base/rules/public/document-general-behavior-in-public-headers.md"
+    rules: "agents/knowledge_base/rules/public/document-public-api-flags-parameters.md"
     rules: "agents/knowledge_base/rules/public/document-public-api-index-parameter-bounds.md"
     rules: "agents/knowledge_base/rules/public/document-text-direction-in-public-text-apis.md"
     rules: "agents/knowledge_base/rules/public/mark-new-public-apis-experimental.md"
     rules: "agents/knowledge_base/rules/public/prefer-byte-pointer-over-void-pointer-in-public-headers.md"
+    rules: "agents/knowledge_base/rules/public/use-fpdf-bool-in-public-headers.md"
+    rules: "agents/knowledge_base/rules/public/use-size-t-for-public-api-buffer-lengths.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    rules: "agents/knowledge_base/rules/public/distinguish-raw-vs-decoded-stream-data-apis.md"
+    rules: "agents/knowledge_base/rules/public/omit-redundant-type-names-in-c-api-suffixes.md"
   }
   capability_groups {
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     rules: "agents/knowledge_base/rules/public/increment-and-guard-versioned-public-structs.md"
+    rules: "agents/knowledge_base/rules/public/split-independent-public-api-additions.md"
   }
 }
