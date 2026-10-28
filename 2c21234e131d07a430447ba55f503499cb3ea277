@@ -70,6 +70,24 @@
       "parentUuid": "c0601251_c1f30e8f",
       "revId": "2c21234e131d07a430447ba55f503499cb3ea277",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc22511_9c0f3890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T18:10:39Z",
+      "side": 1,
+      "message": "Red Rust bots are likely due to recipe changes in crrev.com/c/8670300.",
+      "parentUuid": "8f3e3c8f_2f1eedd5",
+      "revId": "2c21234e131d07a430447ba55f503499cb3ea277",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
