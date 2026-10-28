@@ -5,6 +5,7 @@
 agentic_review {
   capability_groups {
     path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/public/align-parameter-hyphens-in-public-header-comments.md"
     rules: "knowledge_base/rules/public/avoid-internal-count-sentinels-in-public-enums.md"
     rules: "knowledge_base/rules/public/document-public-api-failure-and-invalid-input-return-values.md"
     rules: "knowledge_base/rules/public/document-public-api-parameter-lifetimes.md"
@@ -12,6 +13,7 @@ agentic_review {
   }
   capability_groups {
     path_expression: "public/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    rules: "knowledge_base/rules/public/document-general-behavior-in-public-headers.md"
     rules: "knowledge_base/rules/public/document-public-api-index-parameter-bounds.md"
     rules: "knowledge_base/rules/public/document-text-direction-in-public-text-apis.md"
     rules: "knowledge_base/rules/public/mark-new-public-apis-experimental.md"

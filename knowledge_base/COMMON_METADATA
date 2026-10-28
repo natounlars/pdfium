@@ -8,6 +8,11 @@ agentic_review {
     rules: "knowledge_base/rules/core/avoid-redundant-keyexist-before-cpdf-dictionary-getters.md"
   }
   capability_groups {
+    path_expression: "core/fpdfapi/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/core/capture-object-number-from-add-indirect-object.md"
+  }
+  capability_groups {
     path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
@@ -32,7 +37,26 @@ agentic_review {
   capability_groups {
     path_expression: "core/fxcrt/.*"
     rules: "knowledge_base/rules/core/prefer-retainptr-constructor-for-cpdf-object-subtype.md"
+    rules: "knowledge_base/rules/general/advance-spans-incrementally-in-loops.md"
+    rules: "knowledge_base/rules/general/avoid-redundant-size-alongside-spans.md"
+    rules: "knowledge_base/rules/general/bind-local-span-before-deriving-subspans.md"
+    rules: "knowledge_base/rules/general/move-retainptr-to-by-value-sink.md"
+    rules: "knowledge_base/rules/general/omit-redundant-fxcrt-namespace-qualification.md"
+    rules: "knowledge_base/rules/general/pass-span-by-value.md"
+    rules: "knowledge_base/rules/general/prefer-as-bytes-over-reinterpret-cast-for-byte-spans.md"
+    rules: "knowledge_base/rules/general/prefer-fxcrt-copy-over-spancpy.md"
+    rules: "knowledge_base/rules/general/prefer-fxcrt-to-underlying-for-enum-conversions.md"
+    rules: "knowledge_base/rules/general/prefer-span-first-over-subspan-zero.md"
+    rules: "knowledge_base/rules/general/prefer-span-over-raw-span-for-locals.md"
     rules: "knowledge_base/rules/general/prefer-span-slicing-over-pointer-arithmetic.md"
+    rules: "knowledge_base/rules/general/prefer-templated-span-slicing-for-constants.md"
+    rules: "knowledge_base/rules/general/preserve-zero-length-validation-in-span-refactoring.md"
+    rules: "knowledge_base/rules/general/propagate-retainptr-instead-of-raw-pointers.md"
+    rules: "knowledge_base/rules/general/rely-on-implicit-span-conversion.md"
+    rules: "knowledge_base/rules/general/return-const-span-from-read-only-templated-accessors.md"
+    rules: "knowledge_base/rules/general/return-spans-from-buffer-accessors.md"
+    rules: "knowledge_base/rules/general/use-const-for-read-only-spans-and-pointers.md"
+    rules: "knowledge_base/rules/general/use-data-vector-or-byte-spans-for-binary-data.md"
   }
   capability_groups {
     path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
@@ -64,6 +88,19 @@ agentic_review {
     path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     rules: "knowledge_base/rules/core/use-pixel-structs-with-reinterpret-span.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?DEPS"
+    path_expression: "DEPS"
+    rules: "knowledge_base/rules/deps/deduplicate-and-sort-deps-include-rules.md"
+    rules: "knowledge_base/rules/deps/omit-unused-upstream-packages.md"
+    rules: "knowledge_base/rules/deps/use-vars-for-deps-revisions.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?DEPS"
+    path_expression: "(?:.*/)?[^/]*\\.(?:gn|gni)"
+    path_expression: "DEPS"
+    rules: "knowledge_base/rules/deps/include-deps-roll-details-in-cl-description.md"
   }
   capability_groups {
     path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
@@ -108,34 +145,670 @@ agentic_review {
     rules: "knowledge_base/rules/fpdfsdk/verify-return-value-before-reading-out-parameters.md"
   }
   capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/accurate-test-scenario-comments.md"
+    rules: "knowledge_base/rules/general/avoid-redundant-subsumed-test-assertions.md"
+    rules: "knowledge_base/rules/general/initialize-out-params-to-sentinel-in-tests.md"
+    rules: "knowledge_base/rules/general/prefer-gmock-container-matchers.md"
+  }
+  capability_groups {
+    rules: "knowledge_base/rules/general/accurately-describe-behavior-in-commit-message.md"
+    rules: "knowledge_base/rules/general/avoid-unrelated-drive-by-edits.md"
+    rules: "knowledge_base/rules/general/document-manual-dependency-roll-changes-in-commit-message.md"
+    rules: "knowledge_base/rules/general/explain-distinct-changes-in-cl-description.md"
+    rules: "knowledge_base/rules/general/separate-bug-fixes-and-refactorings.md"
+    rules: "knowledge_base/rules/general/split-precursor-changes-into-dedicated-cls.md"
+    rules: "knowledge_base/rules/general/update-cl-description-with-review-changes.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bCount\\b"
+    rules: "knowledge_base/rules/general/assert-enum-values-individually-not-by-count.md"
+    rules: "knowledge_base/rules/general/avoid-unused-or-speculative-enum-values.md"
+    rules: "knowledge_base/rules/general/prefer-count-over-number-for-quantities.md"
+    rules: "knowledge_base/rules/general/prefer-std-size-for-array-length.md"
+    rules: "knowledge_base/rules/general/reuse-existing-constants.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*_embeddertest\\.cpp"
+    path_expression: "(?:.*/)?[^/]*_unittest\\.cpp"
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/assert-exact-expected-values-in-tests.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bCHECK\\b"
+    rules: "knowledge_base/rules/general/assert-null-global-pointer-before-initialization.md"
+    rules: "knowledge_base/rules/general/avoid-redundant-assertions-after-guard-branches.md"
+    rules: "knowledge_base/rules/general/avoid-redundant-loop-invariant-checks.md"
+    rules: "knowledge_base/rules/general/bind-repeated-accessors-to-local-reference.md"
+    rules: "knowledge_base/rules/general/no-redundant-parentheses-in-initializations.md"
+    rules: "knowledge_base/rules/general/omit-redundant-null-check-before-dereference.md"
+    rules: "knowledge_base/rules/general/prefer-comparison-check-macros.md"
+    rules: "knowledge_base/rules/general/prefer-targeted-if-over-sparse-switch.md"
+  }
+  capability_groups {
     path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
     path_expression_exclusion: "third_party/.*"
     rules: "knowledge_base/rules/general/assert-preconditions-and-assumptions-with-dcheck.md"
+    rules: "knowledge_base/rules/general/avoid-gratuitous-code-movement.md"
+    rules: "knowledge_base/rules/general/avoid-passing-redundant-member-derived-arguments.md"
+    rules: "knowledge_base/rules/general/avoid-redundant-getter-methods.md"
+    rules: "knowledge_base/rules/general/eliminate-unused-or-invariant-parameters.md"
+    rules: "knowledge_base/rules/general/guard-multiplicative-calculations-against-integer-overflow.md"
+    rules: "knowledge_base/rules/general/precompute-loop-invariant-values.md"
+    rules: "knowledge_base/rules/general/prefer-c-headers-over-cpp-wrappers.md"
+    rules: "knowledge_base/rules/general/prefer-size-over-length-for-strings.md"
+    rules: "knowledge_base/rules/general/remove-unused-methods-and-members.md"
+    rules: "knowledge_base/rules/general/sort-sequential-assertions-constants-and-table-entries.md"
+    rules: "knowledge_base/rules/general/sync-argument-comments-with-parameter-names.md"
+    rules: "knowledge_base/rules/general/update-parameter-names-when-specializing-types.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:gn|gni)"
+    rules: "knowledge_base/rules/general/avoid-appending-empty-lists-in-gn-files.md"
+    rules: "knowledge_base/rules/general/root-relative-gn-dependencies.md"
   }
   capability_groups {
     path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
-    rules: "knowledge_base/rules/general/avoid-redundant-local-alias-variables.md"
-    rules: "knowledge_base/rules/general/avoid-use-after-move.md"
-    rules: "knowledge_base/rules/general/check-fallible-operation-return-values.md"
+    content_patterns: "\\bContext\\b"
+    rules: "knowledge_base/rules/general/avoid-boilerplate-title-headers-in-comments.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bstd::vector\\b"
+    rules: "knowledge_base/rules/general/avoid-defensive-oom-fallbacks.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bBUILDFLAG\\b"
+    rules: "knowledge_base/rules/general/avoid-duplicate-fallback-across-preprocessor-conditionals.md"
     rules: "knowledge_base/rules/general/guard-feature-specific-members-and-types.md"
-    rules: "knowledge_base/rules/general/omit-redundant-null-check-before-dereference.md"
+    rules: "knowledge_base/rules/general/reference-exact-symbol-names-in-comments.md"
+    rules: "knowledge_base/rules/general/separate-include-groups-with-blank-lines.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bZero\\b"
+    rules: "knowledge_base/rules/general/avoid-duplicating-logic-across-related-getters.md"
+    rules: "knowledge_base/rules/general/avoid-expressions-in-multi-eval-macros.md"
+    rules: "knowledge_base/rules/general/single-precision-math-functions-for-floats.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|gn|gni|h|hpp|mm|py|sh)"
+    rules: "knowledge_base/rules/general/avoid-first-person-pronouns-in-comments.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bcount\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-associative-lookup.md"
+    rules: "knowledge_base/rules/general/encapsulate-repetitive-guard-conditions-in-helpers.md"
+    rules: "knowledge_base/rules/general/extract-duplicated-logic-into-helper-functions.md"
+    rules: "knowledge_base/rules/general/prefer-std-ranges-algorithms-over-manual-loops.md"
+    rules: "knowledge_base/rules/general/use-accurate-terminology-in-doc-comments.md"
+    rules: "knowledge_base/rules/general/use-pdfium-contains-for-container-membership.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bpdfium\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-bounds-checks-before-container-indexing.md"
+    rules: "knowledge_base/rules/general/avoid-redundant-local-alias-variables.md"
+    rules: "knowledge_base/rules/general/omit-redundant-static-cast-on-safe-implicit-conversions.md"
     rules: "knowledge_base/rules/general/order-declarations-for-destruction-lifetime.md"
+    rules: "knowledge_base/rules/general/prefer-smart-pointer-assignment-over-reset.md"
+    rules: "knowledge_base/rules/general/prefer-static-cast-after-range-validation.md"
+    rules: "knowledge_base/rules/general/prefer-std-array-for-fixed-size-members.md"
+    rules: "knowledge_base/rules/general/prefer-subspans-over-iterator-arithmetic.md"
+    rules: "knowledge_base/rules/general/prevent-integer-overflow-in-subrange-bounds.md"
+    rules: "knowledge_base/rules/general/require-safety-comment-on-unsafe-buffers.md"
+    rules: "knowledge_base/rules/general/return-default-constructed-instances-on-early-exit.md"
+    rules: "knowledge_base/rules/general/use-type-aliases-for-complex-template-types.md"
+    rules: "knowledge_base/rules/general/use-unsigned-literal-suffix-for-size-t.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bholds_alternative\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-check-after-ensuring-invariant.md"
+    rules: "knowledge_base/rules/general/no-redundant-variant-discriminator.md"
+    rules: "knowledge_base/rules/general/use-monostate-for-empty-variant-state.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bdefined\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-descriptions-in-doc-comments.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*\\}?\\s*else\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-else-after-return.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bIsEmpty\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-empty-checks.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bNOTREACHED\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-initialization-before-exhaustive-branching.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bstd::nullopt\\b"
+    rules: "knowledge_base/rules/general/avoid-redundant-zero-initialization-of-defaulted-structs.md"
+    rules: "knowledge_base/rules/general/prefer-early-returns-to-reduce-nesting.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm|star)"
+    rules: "knowledge_base/rules/general/avoid-single-caller-default-arguments.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/avoid-tautological-test-assertions.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bHelper\\b"
+    rules: "knowledge_base/rules/general/avoid-trivial-single-caller-helpers.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\}\\s*\\([^)]*\\)\\s*;"
+    rules: "knowledge_base/rules/general/avoid-unnecessary-immediately-invoked-lambda.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "knowledge_base/rules/general/avoid-unsafe-buffers-on-safe-containers.md"
+    rules: "knowledge_base/rules/general/document-caller-preconditions-in-header-comments.md"
+    rules: "knowledge_base/rules/general/document-temporary-or-transitional-behavior.md"
+    rules: "knowledge_base/rules/general/document-workaround-and-utility-rationale.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bRetainPtr\\b"
+    rules: "knowledge_base/rules/general/avoid-use-after-move.md"
+    rules: "knowledge_base/rules/general/document-caller-takes-ownership-on-release.md"
+    rules: "knowledge_base/rules/general/no-redundant-nullptr-after-move.md"
+    rules: "knowledge_base/rules/general/omit-redundant-nullptr-init-for-smart-pointers.md"
+    rules: "knowledge_base/rules/general/order-data-members-to-minimize-padding.md"
+    rules: "knowledge_base/rules/general/prefer-assignment-syntax-for-return-values.md"
+    rules: "knowledge_base/rules/general/prefer-const-cpdf-accessors-for-reading.md"
+    rules: "knowledge_base/rules/general/prefer-member-methods-to-preserve-private-accessors.md"
+    rules: "knowledge_base/rules/general/preserve-defensive-checks-when-refactoring.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bRead\\b"
+    rules: "knowledge_base/rules/general/cache-and-reuse-helper-results.md"
+    rules: "knowledge_base/rules/general/check-fallible-operation-return-values.md"
+    rules: "knowledge_base/rules/general/name-boolean-flags-for-controlled-behavior.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bstatic_cast\\b"
+    rules: "knowledge_base/rules/general/centralize-third-party-enum-conversions.md"
+    rules: "knowledge_base/rules/general/prefer-int-over-int32-t.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bFPDF_EXPORT\\b"
+    rules: "knowledge_base/rules/general/cite-pdf-spec-in-documentation-comments.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bconstructor\\b"
+    rules: "knowledge_base/rules/general/colocate-comments-with-described-logic.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "(?:.*/)?[^/]*unittest[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/colocate-tests-for-same-api.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\belse\\s+if\\s*\\("
+    rules: "knowledge_base/rules/general/combine-nested-if-statements.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/conditionally-include-guarded-headers.md"
+    rules: "knowledge_base/rules/general/delete-commented-out-code.md"
+    rules: "knowledge_base/rules/general/document-upstream-origin-and-modifications.md"
+    rules: "knowledge_base/rules/general/keep-comments-embedder-agnostic.md"
+    rules: "knowledge_base/rules/general/remove-obsolete-todo-comments.md"
+    rules: "knowledge_base/rules/general/separate-drive-by-renames-from-functional-changes.md"
+    rules: "knowledge_base/rules/general/update-comments-when-refactoring-identifiers.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\blast\\b"
+    rules: "knowledge_base/rules/general/consistent-naming-across-sibling-variables.md"
+    rules: "knowledge_base/rules/general/document-skipped-binary-specification-fields.md"
+    rules: "knowledge_base/rules/general/prefer-descriptive-names-over-generic-value-identifiers.md"
+    rules: "knowledge_base/rules/general/prefer-range-for-over-manual-indexing.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bstd::optional\\b"
+    rules: "knowledge_base/rules/general/consistent-optional-presence-checks.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test.*"
+    path_expression: "testing/.*"
+    path_expression_exclusion: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/cover-new-methods-and-logic-with-tests.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*do\\b"
+    rules: "knowledge_base/rules/general/curly-braces-on-conditionals-and-loops.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/declare-one-variable-per-line.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bShould\\b"
+    rules: "knowledge_base/rules/general/defer-fallback-to-trailing-else-branch.md"
+    rules: "knowledge_base/rules/general/idiomatic-positive-predicates-for-boolean-methods.md"
+    rules: "knowledge_base/rules/general/name-predicates-as-queries.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|mm)"
+    rules: "knowledge_base/rules/general/define-functions-in-matching-source-files.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/define-named-constexpr-constants-for-magic-numbers.md"
+    rules: "knowledge_base/rules/general/prefer-direct-geometry-comparison.md"
+    rules: "knowledge_base/rules/general/use-boolean-conversion-for-pointer-null-checks.md"
+    rules: "knowledge_base/rules/general/use-todo-for-tests-asserting-buggy-behavior.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bhould\\b"
+    rules: "knowledge_base/rules/general/define-trivial-accessors-inline-in-header.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*unittest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/descriptive-test-case-names.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bDataVector\\b"
+    rules: "knowledge_base/rules/general/document-actual-return-values-and-fallbacks.md"
+    rules: "knowledge_base/rules/general/use-range-constructor-instead-of-sizing-and-memcpy.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bScoped\\b"
+    rules: "knowledge_base/rules/general/document-conditional-behavior-accurately.md"
     rules: "knowledge_base/rules/general/use-scoped-fpdf-wrappers.md"
   }
   capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bGoogleTest\\b"
+    rules: "knowledge_base/rules/general/document-gtest-printto-precedence.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bTransform\\b"
+    rules: "knowledge_base/rules/general/document-non-obvious-calculations.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/document-non-obvious-expected-values-and-offsets-in-tests.md"
+    rules: "knowledge_base/rules/general/gtest-expected-before-actual-argument-order.md"
+    rules: "knowledge_base/rules/general/use-add-failure-in-test-error-branches.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bindicates\\b"
+    rules: "knowledge_base/rules/general/document-non-obvious-parameters-on-legacy-functions.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bvalues\\b"
+    rules: "knowledge_base/rules/general/document-non-obvious-value-ranges-and-edge-cases.md"
+  }
+  capability_groups {
     path_expression: "(?:.*/)?[^/]*\\.h"
+    rules: "knowledge_base/rules/general/document-return-values-on-setter-and-override-functions.md"
     rules: "knowledge_base/rules/general/include-header-for-return-by-value-types.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.cc"
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.cpp"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    rules: "knowledge_base/rules/general/embeddertest-use-loadsavedpage-for-saved-documents.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:gn|gni)"
+    path_expression: "BUILD\\.gn"
+    rules: "knowledge_base/rules/general/explicit-gn-dependencies-and-group-targets.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\buint\\b"
+    rules: "knowledge_base/rules/general/group-struct-members-by-type-and-conditionality.md"
+    rules: "knowledge_base/rules/general/match-return-literal-to-declared-return-type.md"
+    rules: "knowledge_base/rules/general/prefer-constexpr-for-simple-inline-functions.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "knowledge_base/rules/general/handle-test-helper-failure-with-sentinel.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*(?:[A-Za-z_]\\w*(?:<[^>]+>)?\\s+)?(?:[A-Za-z_]\\w*::)+[A-Za-z_]\\w*\\s*\\([^;]*\\)"
+    rules: "knowledge_base/rules/general/include-parameter-names-in-declarations.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\b[a-zA-Z_]\\w*\\s*=\\s*(?:true|false)\\s*;"
+    rules: "knowledge_base/rules/general/initialize-boolean-directly-from-condition.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*(?:m_\\w+|\\w+_)(?:\\[[^\\]]+\\])?\\s*=\\s*[^;=]+;"
+    rules: "knowledge_base/rules/general/initialize-members-via-constructor-initializer-list.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test.*"
+    path_expression: "testing/.*"
+    path_expression_exclusion: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/keep-test-helpers-out-of-production-headers.md"
   }
   capability_groups {
     path_expression: "(?:.*/)?[^/]*\\.(?:c|cc|cpp|gn|gni|h|hpp|mm)"
     rules: "knowledge_base/rules/general/list-source-and-header-files-in-gn-sources.md"
   }
   capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*(?:const\\s+)?auto(?:[*&]|\\s+[*&])?\\s+[a-z_]\\w*\\s*=[^=]"
+    rules: "knowledge_base/rules/general/mark-immutable-local-variables-const.md"
+  }
+  capability_groups {
     path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|gn|gni|h|hpp|mm)"
     rules: "knowledge_base/rules/general/match-conditional-compilation-guards-between-declarations-an.md"
   }
   capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "namespace\\s*\\{"
+    rules: "knowledge_base/rules/general/move-stateless-helpers-to-anonymous-namespaces.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bConvert\\b"
+    rules: "knowledge_base/rules/general/name-conversion-functions-target-from-source.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "knowledge_base/rules/general/narrow-scanline-spans-to-width-for-range-loop.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bPDFium\\b"
+    rules: "knowledge_base/rules/general/no-legacy-foxit-copyright-in-new-files.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*using\\s+[A-Za-z_]\\w*\\s*="
+    rules: "knowledge_base/rules/general/no-redundant-using-in-enclosing-namespace.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\b[A-Z]\\w*::k[A-Z]\\w*\\b"
+    rules: "knowledge_base/rules/general/omit-redundant-class-qualification-in-class-scope.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: ",\\s*(?:0u?|false|true|nullptr|\"\"|\\{\\})\\s*\\)"
+    rules: "knowledge_base/rules/general/omit-redundant-default-arguments-at-call-sites.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bTearDown\\b"
+    rules: "knowledge_base/rules/general/omit-redundant-forwarding-overrides.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "third_party/.*"
+    rules: "knowledge_base/rules/general/order-compound-preprocessor-guard-terms-consistently.md"
+    rules: "knowledge_base/rules/general/prefer-if-defined-over-ifdef.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bswitch\\s*\\([^)]*\\)"
+    rules: "knowledge_base/rules/general/order-switch-cases-by-enum-declaration.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "[&|^]\\s*[A-Za-z0-9_:().->]+\\s*(?:&&|\\|\\|)"
+    rules: "knowledge_base/rules/general/parenthesize-bitwise-in-logical-expressions.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bByteString\\b"
+    rules: "knowledge_base/rules/general/pass-generic-template-parameters-by-const-reference.md"
+    rules: "knowledge_base/rules/general/pass-non-pod-parameters-by-const-reference.md"
+    rules: "knowledge_base/rules/general/pass-transient-arguments-as-parameters.md"
+    rules: "knowledge_base/rules/general/prefer-cpdf-dictionary-and-array-typed-getters.md"
+    rules: "knowledge_base/rules/general/reserve-capacity-when-length-known.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/pass-nullptr-for-zero-count-array.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\b[a-z_]\\w*\\.[a-z_]\\w*\\s*="
+    rules: "knowledge_base/rules/general/prefer-designated-initializers-for-aggregates.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bGetFamily\\b"
+    rules: "knowledge_base/rules/general/prefer-direct-as-call-over-is-check-before-downcast.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\b(?:const\\s+)?auto\\s+\\w+\\s*=\\s*[A-Za-z_][\\w:]*(?:<[^;>]*>)?\\s*\\(\\s*\\)\\s*;"
+    rules: "knowledge_base/rules/general/prefer-direct-default-initialization.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\?\\s*[^:\\n]+\\s*:\\s*"
+    rules: "knowledge_base/rules/general/prefer-early-return-or-break-over-state-flags.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\w+\\[\\s*0\\s*\\]"
+    rules: "knowledge_base/rules/general/prefer-empty-and-back-on-containers.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bstd::array\\b"
+    rules: "knowledge_base/rules/general/prefer-empty-braces-for-zero-initialization.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/prefer-exact-bitmap-matching-in-embedder-tests.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "knowledge_base/rules/general/prefer-gtest-comparison-macros-over-boolean-checks.md"
+    rules: "knowledge_base/rules/general/split-repro-test-from-bug-fix.md"
+    rules: "knowledge_base/rules/general/verify-baseline-state-before-mutating-pages-in-tests.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "!\\w+\\s*\\?[^:]+:[^;]+"
+    rules: "knowledge_base/rules/general/prefer-positive-conditionals-with-else.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bstd::clamp\\b"
+    rules: "knowledge_base/rules/general/prefer-std-min-max-clamp-over-branching.md"
+    rules: "knowledge_base/rules/general/use-precise-bounding-terminology-in-comments.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bmake_optional\\b"
+    rules: "knowledge_base/rules/general/prefer-std-optional-over-ad-hoc-boolean-struct.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bswitch\\s*\\([^)]+\\)"
+    rules: "knowledge_base/rules/general/prefer-switch-over-if-else-chains.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "&&[^;\\n]*\\|\\|"
+    rules: "knowledge_base/rules/general/prefer-ternary-for-mutually-exclusive-conditions.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\b\\w+\\s*[!=]=\\s*[^;?:\\n]+\\.c?end\\(\\)"
+    rules: "knowledge_base/rules/general/prefer-ternary-for-simple-conditional-assignments.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "knowledge_base/rules/general/prefer-type-alias-for-empty-test-fixtures.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bCheckedNumeric\\b"
+    rules: "knowledge_base/rules/general/prefer-unary-negation-over-multiplying-by-negative-one.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression_exclusion: "third_party/.*"
+    rules: "knowledge_base/rules/general/preserve-explanatory-comments-during-refactoring.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bInterface\\b"
+    rules: "knowledge_base/rules/general/pure-virtual-interface-methods.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*return\\s+(?:true|false)\\s*;"
+    rules: "knowledge_base/rules/general/return-boolean-expressions-directly.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bresize\\b"
+    rules: "knowledge_base/rules/general/return-braced-initializer-lists-directly.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\s*default\\s*:"
+    rules: "knowledge_base/rules/general/return-directly-from-switch-default.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bheight\\b"
+    rules: "knowledge_base/rules/general/reuse-extracted-variable-over-re-evaluation.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bMask\\b"
+    rules: "knowledge_base/rules/general/scope-class-specific-types-inside-class.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bfxcrt\\b"
+    rules: "knowledge_base/rules/general/structured-bindings-for-zipped-iteration.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?BUILD\\.gn"
+    path_expression: "(?:.*/)?[^/]*_embeddertest\\.cpp"
+    path_expression: "(?:.*/)?[^/]*_embeddertest\\.h"
+    path_expression: "(?:.*/)?[^/]*_unittest\\.cpp"
+    path_expression: "(?:.*/)?[^/]*_unittest\\.h"
+    path_expression: "BUILD\\.gn"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/test-internal-subsystems-in-unittests-not-embeddertests.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp)"
+    rules: "knowledge_base/rules/general/test-malformed-and-boundary-inputs.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*_embeddertest\\.cpp"
+    path_expression: "(?:.*/)?[^/]*_unittest\\.cpp"
+    path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/use-assert-over-expect-before-pointer-dereference.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\boffset\\b"
+    rules: "knowledge_base/rules/general/use-cfx-point-for-coordinates.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    content_patterns: "\\bflag\\b"
+    rules: "knowledge_base/rules/general/use-enum-class-for-states-and-modes.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/.*"
+    path_expression_exclusion: "third_party/.*"
+    rules: "knowledge_base/rules/general/use-fxcrt-mask-for-enum-bitflags.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    path_expression_exclusion: "core/fxcrt/fx_memcpy_wrappers\\.h"
+    path_expression_exclusion: "core/fxcrt/fx_memcpy_wrappers_unittest\\.cpp"
+    rules: "knowledge_base/rules/general/use-fxsys-mem-wrappers-for-buffer-operations.md"
+  }
+  capability_groups {
     path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/public/align-parameter-hyphens-in-public-header-comments.md"
     rules: "knowledge_base/rules/public/avoid-internal-count-sentinels-in-public-enums.md"
     rules: "knowledge_base/rules/public/document-public-api-failure-and-invalid-input-return-values.md"
     rules: "knowledge_base/rules/public/document-public-api-parameter-lifetimes.md"
@@ -143,6 +816,7 @@ agentic_review {
   }
   capability_groups {
     path_expression: "public/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    rules: "knowledge_base/rules/public/document-general-behavior-in-public-headers.md"
     rules: "knowledge_base/rules/public/document-public-api-index-parameter-bounds.md"
     rules: "knowledge_base/rules/public/document-text-direction-in-public-text-apis.md"
     rules: "knowledge_base/rules/public/mark-new-public-apis-experimental.md"
