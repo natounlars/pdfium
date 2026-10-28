@@ -71,6 +71,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10116553_fd533b46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T21:52:35Z",
+      "side": 1,
+      "message": "I was thinking here in the CL description, but the comments in the .in file is better.",
+      "parentUuid": "d67d04fd_8a081439",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d598308e_8f8a9df5",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I\u0027m not 100% sure. I think it might be valuable to have both. I tried to get this out now because I want them to rebase on top of this so I can understand how their patch changes the results on this case that I know for sure what to expect on.\n\nTo be honest it\u0027s very hard to know if any given test case is showing correct behavior or not. At least this one I trust because I already dug into the details on it.",
       "parentUuid": "d598308e_8f8a9df5",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c34aaa_b12da983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T21:52:35Z",
+      "side": 1,
+      "message": "I thought you might know, which is why I added you to those RTL CLs. I\u0027ll try to help take a look.",
+      "parentUuid": "1f25451c_6fef70df",
       "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -190,6 +226,30 @@
       "side": 1,
       "message": "Done.\n\nFunny, I actually removed that on purpose. I had decided we don\u0027t need to test that GetText returns \u003e 0 responses here since it\u0027s documented to do so. Also internally the span does the bounds check as well. However there\u0027s no real harm in doing the check. I just thought it would be nice to keep the test as simple and focused as possible.",
       "parentUuid": "649c2e86_88a6541e",
+      "range": {
+        "startLine": 2634,
+        "startChar": 43,
+        "endLine": 2634,
+        "endChar": 73
+      },
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8033d80b_0c4e4e7e",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T21:52:35Z",
+      "side": 1,
+      "message": "It just looks weird to do a static_cast\u003csize_t\u003e() on an int when it is not obvious if the int is negative or not.",
+      "parentUuid": "208d5b56_0bf09d3d",
       "range": {
         "startLine": 2634,
         "startChar": 43,
