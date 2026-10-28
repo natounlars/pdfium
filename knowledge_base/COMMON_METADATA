@@ -1,0 +1,156 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "core/.*"
+    rules: "knowledge_base/rules/core/avoid-redundant-keyexist-before-cpdf-dictionary-getters.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/core/detect-cycles-when-traversing-pdf-objects.md"
+    rules: "knowledge_base/rules/core/prefer-as-methods-over-to-helpers-when-cpdf-object-non-null.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp)"
+    rules: "knowledge_base/rules/core/guard-icu-ubidi-string-length-overflow.md"
+  }
+  capability_groups {
+    path_expression: "core/fxge/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/core/no-in-place-format-mutation-of-caller-bitmaps.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/core/prefer-if-not-obj-for-lazy-initialization.md"
+    rules: "knowledge_base/rules/core/use-cfx-fontmapper-maketag-for-font-tags.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcrt/.*"
+    rules: "knowledge_base/rules/core/prefer-retainptr-constructor-for-cpdf-object-subtype.md"
+    rules: "knowledge_base/rules/general/prefer-span-slicing-over-pointer-arithmetic.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "core/fxge/freetype/fx_freetype\\.h"
+    path_expression_exclusion: "third_party/.*"
+    rules: "knowledge_base/rules/core/prefer-standard-types-over-third-party-typedefs.md"
+  }
+  capability_groups {
+    path_expression: "core/fxcodec/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/core/progressive-decoder-distinguish-fatal-from-need-more-data.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxbarcode/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fxjs/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "xfa/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "public/.*"
+    path_expression_exclusion: "third_party/.*"
+    rules: "knowledge_base/rules/core/return-bytestring-over-const-char-pointer.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/core/use-calculate-pitch-helpers.md"
+  }
+  capability_groups {
+    path_expression: "core/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/core/use-pixel-structs-with-reinterpret-span.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:c|cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/fpdfsdk/do-not-destroy-handles-passed-to-ownership-taking-apis.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/fpdfsdk/return-empty-utf16-string-for-missing-public-api-properties.md"
+    rules: "knowledge_base/rules/fpdfsdk/strictly-validate-public-library-config-with-check.md"
+    rules: "knowledge_base/rules/fpdfsdk/validate-converted-handles-before-dereference.md"
+    rules: "knowledge_base/rules/fpdfsdk/validate-public-c-api-pointer-and-string-params.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*unittest[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    rules: "knowledge_base/rules/fpdfsdk/test-null-pointer-combinations-in-c-api.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*embedder_test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*embeddertest[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/fpdfsdk/use-fpdf-wchar-and-sizeof-for-public-api-wide-strings.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*test[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "(?:.*/)?test/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "samples/(?:.*/)?[^/]*\\.(?:cc|cpp|h)"
+    path_expression: "testing/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/fpdfsdk/verify-return-value-before-reading-out-parameters.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression_exclusion: "third_party/.*"
+    rules: "knowledge_base/rules/general/assert-preconditions-and-assumptions-with-dcheck.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/avoid-redundant-local-alias-variables.md"
+    rules: "knowledge_base/rules/general/avoid-use-after-move.md"
+    rules: "knowledge_base/rules/general/check-fallible-operation-return-values.md"
+    rules: "knowledge_base/rules/general/guard-feature-specific-members-and-types.md"
+    rules: "knowledge_base/rules/general/omit-redundant-null-check-before-dereference.md"
+    rules: "knowledge_base/rules/general/order-declarations-for-destruction-lifetime.md"
+    rules: "knowledge_base/rules/general/use-scoped-fpdf-wrappers.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.h"
+    rules: "knowledge_base/rules/general/include-header-for-return-by-value-types.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:c|cc|cpp|gn|gni|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/list-source-and-header-files-in-gn-sources.md"
+  }
+  capability_groups {
+    path_expression: "(?:.*/)?[^/]*\\.(?:cc|cpp|gn|gni|h|hpp|mm)"
+    rules: "knowledge_base/rules/general/match-conditional-compilation-guards-between-declarations-an.md"
+  }
+  capability_groups {
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/public/avoid-internal-count-sentinels-in-public-enums.md"
+    rules: "knowledge_base/rules/public/document-public-api-failure-and-invalid-input-return-values.md"
+    rules: "knowledge_base/rules/public/document-public-api-parameter-lifetimes.md"
+    rules: "knowledge_base/rules/public/document-public-constant-and-macro-groups.md"
+  }
+  capability_groups {
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    rules: "knowledge_base/rules/public/document-public-api-index-parameter-bounds.md"
+    rules: "knowledge_base/rules/public/document-text-direction-in-public-text-apis.md"
+    rules: "knowledge_base/rules/public/mark-new-public-apis-experimental.md"
+    rules: "knowledge_base/rules/public/prefer-byte-pointer-over-void-pointer-in-public-headers.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/public/increment-and-guard-versioned-public-structs.md"
+  }
+}
