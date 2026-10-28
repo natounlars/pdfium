@@ -1,0 +1,25 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/public/avoid-internal-count-sentinels-in-public-enums.md"
+    rules: "knowledge_base/rules/public/document-public-api-failure-and-invalid-input-return-values.md"
+    rules: "knowledge_base/rules/public/document-public-api-parameter-lifetimes.md"
+    rules: "knowledge_base/rules/public/document-public-constant-and-macro-groups.md"
+  }
+  capability_groups {
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:h|hpp)"
+    rules: "knowledge_base/rules/public/document-public-api-index-parameter-bounds.md"
+    rules: "knowledge_base/rules/public/document-text-direction-in-public-text-apis.md"
+    rules: "knowledge_base/rules/public/mark-new-public-apis-experimental.md"
+    rules: "knowledge_base/rules/public/prefer-byte-pointer-over-void-pointer-in-public-headers.md"
+  }
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    path_expression: "public/(?:.*/)?[^/]*\\.(?:cc|cpp|h|hpp|mm)"
+    rules: "knowledge_base/rules/public/increment-and-guard-versioned-public-structs.md"
+  }
+}
