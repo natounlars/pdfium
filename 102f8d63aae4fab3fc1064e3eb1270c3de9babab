@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f44b7e5_f2a7b8d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-28T16:51:36Z",
+      "side": 1,
+      "message": "I believe passing vs. red bot displayed is that the unchanged patch set was made to pass as a result of the rebase at the same time the formerly failing bots were removed from the set run by the CQ.",
+      "revId": "102f8d63aae4fab3fc1064e3eb1270c3de9babab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
