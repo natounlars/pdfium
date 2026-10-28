@@ -1,0 +1,10 @@
+# Copyright 2026 The PDFium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+agentic_review {
+  capability_groups {
+    path_expression: "fpdfsdk/(?:.*/)?[^/]*\\.(?:cc|cpp|h|mm)"
+    rules: "knowledge_base/rules/fpdfsdk/validate-converted-handles-before-dereference.md"
+  }
+}
