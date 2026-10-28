@@ -14,16 +14,9 @@
 #include "core/fxcrt/fx_system.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
-#include "core/fxge/win32/cwin32_platform.h"
 
 CGdiDisplayDriver::CGdiDisplayDriver(HDC hDC)
-    : CGdiDeviceDriver(hDC, DeviceType::kDisplay) {
-  auto* pPlatform =
-      static_cast<CWin32Platform*>(CFX_GEModule::Get()->GetPlatform());
-  if (pPlatform->gdiplus_ext_.IsAvailable()) {
-    render_cap_alpha_image_ = true;
-  }
-}
+    : CGdiDeviceDriver(hDC, DeviceType::kDisplay) {}
 
 CGdiDisplayDriver::~CGdiDisplayDriver() = default;
 
@@ -192,13 +185,6 @@ bool CGdiDisplayDriver::StretchDIBits(RetainPtr<const CFX_DIBBase> bitmap,
                      image_rect.top + clip_rect.top, BlendMode::kNormal);
   }
   if (bitmap->IsAlphaFormat()) {
-    auto* pPlatform =
-        static_cast<CWin32Platform*>(CFX_GEModule::Get()->GetPlatform());
-    if (pPlatform->gdiplus_ext_.IsAvailable()) {
-      return pPlatform->gdiplus_ext_.StretchDIBits(
-          dc_handle_, std::move(bitmap), dest_left, dest_top, dest_width,
-          dest_height);
-    }
     return UseFoxitStretchEngine(std::move(bitmap), color, dest_left, dest_top,
                                  dest_width, dest_height, pClipRect,
                                  FXDIB_ResampleOptions());

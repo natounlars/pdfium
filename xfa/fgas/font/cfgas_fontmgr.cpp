@@ -10,23 +10,17 @@
 
 #include <algorithm>
 #include <array>
-#include <iterator>
 #include <memory>
-#include <type_traits>
 #include <utility>
 
 #include "build/build_config.h"
-#include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/cfx_read_only_container_stream.h"
-#include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/containers/contains.h"
-#include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fixed_size_data_vector.h"
 #include "core/fxcrt/fx_codepage.h"
 #include "core/fxcrt/fx_extension.h"
-#include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
@@ -39,10 +33,6 @@
 #include "core/fxge/fx_fontencoding.h"
 #include "xfa/fgas/font/cfgas_gefont.h"
 #include "xfa/fgas/font/fgas_fontutils.h"
-
-#if BUILDFLAG(IS_WIN)
-#include "core/fxcrt/win/win_util.h"
-#endif
 
 namespace {
 
@@ -66,169 +56,11 @@ uint32_t LongFormHash(FX_CodePage wCodePage,
 
 }  // namespace
 
-#if BUILDFLAG(IS_WIN)
-
-namespace {
-
-struct FX_FONTMATCHPARAMS {
-  const wchar_t* pwsFamily;
-  uint32_t dwFontStyles;
-  uint32_t dwUSB;
-  bool matchParagraphStyle;
-  wchar_t wUnicode;
-  FX_CodePage wCodePage;
-};
-
-int32_t GetSimilarityScore(FX_FONTDESCRIPTOR const* font,
-                           uint32_t dwFontStyles) {
-  int32_t iValue = 0;
-  if (FontStyleIsSymbolic(dwFontStyles) ==
-      FontStyleIsSymbolic(font->dwFontStyles)) {
-    iValue += 64;
-  }
-  if (FontStyleIsFixedPitch(dwFontStyles) ==
-      FontStyleIsFixedPitch(font->dwFontStyles)) {
-    iValue += 32;
-  }
-  if (FontStyleIsSerif(dwFontStyles) == FontStyleIsSerif(font->dwFontStyles)) {
-    iValue += 16;
-  }
-  if (FontStyleIsScript(dwFontStyles) ==
-      FontStyleIsScript(font->dwFontStyles)) {
-    iValue += 8;
-  }
-  return iValue;
-}
-
-const FX_FONTDESCRIPTOR* MatchDefaultFont(
-    FX_FONTMATCHPARAMS* pParams,
-    const std::deque<FX_FONTDESCRIPTOR>& fonts) {
-  const FX_FONTDESCRIPTOR* pBestFont = nullptr;
-  int32_t iBestSimilar = 0;
-  for (const auto& font : fonts) {
-    if (FontStyleIsForceBold(font.dwFontStyles) &&
-        FontStyleIsItalic(font.dwFontStyles)) {
-      continue;
-    }
-
-    if (pParams->pwsFamily) {
-      if (FXSYS_wcsicmp(pParams->pwsFamily, font.wsFontFace)) {
-        continue;
-      }
-      if (font.uCharSet == FX_Charset::kSymbol) {
-        return &font;
-      }
-    }
-    if (font.uCharSet == FX_Charset::kSymbol) {
-      continue;
-    }
-    if (pParams->wCodePage != FX_CodePage::kFailure) {
-      if (FX_GetCodePageFromCharset(font.uCharSet) != pParams->wCodePage) {
-        continue;
-      }
-    } else {
-      if (pParams->dwUSB < 128) {
-        uint32_t dwByte = pParams->dwUSB / 32;
-        uint32_t dwUSB = 1 << (pParams->dwUSB % 32);
-        if ((font.FontSignature.fsUsb[dwByte] & dwUSB) == 0) {
-          continue;
-        }
-      }
-    }
-    if (pParams->matchParagraphStyle) {
-      if ((font.dwFontStyles & 0x0F) == (pParams->dwFontStyles & 0x0F)) {
-        return &font;
-      }
-      continue;
-    }
-    if (pParams->pwsFamily) {
-      if (FXSYS_wcsicmp(pParams->pwsFamily, font.wsFontFace) == 0) {
-        return &font;
-      }
-    }
-    int32_t iSimilarValue = GetSimilarityScore(&font, pParams->dwFontStyles);
-    if (iBestSimilar < iSimilarValue) {
-      iBestSimilar = iSimilarValue;
-      pBestFont = &font;
-    }
-  }
-  return iBestSimilar < 1 ? nullptr : pBestFont;
-}
-
-uint32_t GetGdiFontStyles(const LOGFONTW& lf) {
-  uint32_t dwStyles = 0;
-  if ((lf.lfPitchAndFamily & 0x03) == FIXED_PITCH) {
-    dwStyles |= pdfium::kFontStyleFixedPitch;
-  }
-  uint8_t nFamilies = lf.lfPitchAndFamily & 0xF0;
-  if (nFamilies == FF_ROMAN) {
-    dwStyles |= pdfium::kFontStyleSerif;
-  }
-  if (nFamilies == FF_SCRIPT) {
-    dwStyles |= pdfium::kFontStyleScript;
-  }
-  if (lf.lfCharSet == SYMBOL_CHARSET) {
-    dwStyles |= pdfium::kFontStyleSymbolic;
-  }
-  return dwStyles;
-}
-
-int32_t CALLBACK GdiFontEnumProc(ENUMLOGFONTEX* lpelfe,
-                                 NEWTEXTMETRICEX* lpntme,
-                                 DWORD dwFontType,
-                                 LPARAM lParam) {
-  if (dwFontType != TRUETYPE_FONTTYPE) {
-    return 1;
-  }
-  const LOGFONTW& lf = ((LPENUMLOGFONTEXW)lpelfe)->elfLogFont;
-  if (lf.lfFaceName[0] == L'@') {
-    return 1;
-  }
-  FX_FONTDESCRIPTOR font = {};  // Aggregate initialization.
-  static_assert(std::is_aggregate_v<decltype(font)>);
-  font.uCharSet = FX_GetCharsetFromInt(lf.lfCharSet);
-  font.dwFontStyles = GetGdiFontStyles(lf);
-  static_assert(sizeof(font.wsFontFace) == sizeof(lf.lfFaceName));
-  pdfium::span(font.wsFontFace).copy_from_nonoverlapping(lf.lfFaceName);
-  static_assert(sizeof(font.FontSignature) == sizeof(lpntme->ntmFontSig));
-  pdfium::byte_span_from_ref(font.FontSignature)
-      .copy_from_nonoverlapping(pdfium::byte_span_from_ref(lpntme->ntmFontSig));
-  reinterpret_cast<std::deque<FX_FONTDESCRIPTOR>*>(lParam)->push_back(font);
-  return 1;
-}
-
-std::deque<FX_FONTDESCRIPTOR> EnumGdiFonts(WideStringView face_name) {
-  std::deque<FX_FONTDESCRIPTOR> fonts;
-  if (!pdfium::IsUser32AndGdi32Available()) {
-    // Without GDI32 and User32, GetDC / EnumFontFamiliesExW / ReleaseDC all
-    // fail.
-    return fonts;
-  }
-
-  LOGFONTW lfFind = {};  // Aggregate initialization.
-  static_assert(std::is_aggregate_v<decltype(lfFind)>);
-  lfFind.lfCharSet = DEFAULT_CHARSET;
-  if (!face_name.IsEmpty()) {
-    pdfium::span<wchar_t> dest_face_name_with_null(lfFind.lfFaceName);
-    pdfium::span<const wchar_t> src_face_name = face_name.span();
-    src_face_name = src_face_name.first(
-        std::min(dest_face_name_with_null.size() - 1, src_face_name.size()));
-    dest_face_name_with_null.copy_prefix_from(src_face_name);
-    dest_face_name_with_null[src_face_name.size() + 1] = 0;
-  }
-  HDC hdc = ::GetDC(nullptr);
-  CHECK(hdc);
-  EnumFontFamiliesExW(hdc, (LPLOGFONTW)&lfFind, (FONTENUMPROCW)GdiFontEnumProc,
-                      (LPARAM)&fonts, 0);
-  ::ReleaseDC(nullptr, hdc);
-  return fonts;
-}
-
-}  // namespace
-
-CFGAS_FontMgr::CFGAS_FontMgr() : font_faces_(EnumGdiFonts({})) {}
+CFGAS_FontMgr::CFGAS_FontMgr() = default;
 
 CFGAS_FontMgr::~CFGAS_FontMgr() = default;
+
+#if BUILDFLAG(IS_WIN)
 
 bool CFGAS_FontMgr::EnumFonts() {
   return true;
@@ -241,74 +73,7 @@ RetainPtr<CFGAS_GEFont> CFGAS_FontMgr::GetFontByUnicodeImpl(
     uint32_t dwHash,
     FX_CodePage wCodePage,
     uint16_t wBitField) {
-  const FX_FONTDESCRIPTOR* pFD = FindFont(pszFontFamily, dwFontStyles, false,
-                                          wCodePage, wBitField, wUnicode);
-  if (!pFD && pszFontFamily) {
-    pFD =
-        FindFont(nullptr, dwFontStyles, false, wCodePage, wBitField, wUnicode);
-  }
-  if (!pFD) {
-    return nullptr;
-  }
-
-  FX_CodePage newCodePage = FX_GetCodePageFromCharset(pFD->uCharSet);
-  RetainPtr<CFGAS_GEFont> font =
-      CFGAS_GEFont::LoadFont(pFD->wsFontFace, dwFontStyles, newCodePage);
-  if (!font) {
-    return nullptr;
-  }
-
-  font->SetLogicalFontStyle(dwFontStyles);
-  if (!font->VerifyUnicode(wUnicode)) {
-    failed_unicodes_set_.insert(wUnicode);
-    return nullptr;
-  }
-
-  hash_2fonts_[dwHash].push_back(font);
-  return font;
-}
-
-const FX_FONTDESCRIPTOR* CFGAS_FontMgr::FindFont(const wchar_t* pszFontFamily,
-                                                 uint32_t dwFontStyles,
-                                                 bool matchParagraphStyle,
-                                                 FX_CodePage wCodePage,
-                                                 uint32_t dwUSB,
-                                                 wchar_t wUnicode) {
-  FX_FONTMATCHPARAMS params = {};  // Aggregate initialization.
-  static_assert(std::is_aggregate_v<decltype(params)>);
-  params.dwUSB = dwUSB;
-  params.wUnicode = wUnicode;
-  params.wCodePage = wCodePage;
-  params.pwsFamily = pszFontFamily;
-  params.dwFontStyles = dwFontStyles;
-  params.matchParagraphStyle = matchParagraphStyle;
-
-  const FX_FONTDESCRIPTOR* pDesc = MatchDefaultFont(&params, font_faces_);
-  if (pDesc) {
-    return pDesc;
-  }
-
-  if (!pszFontFamily) {
-    return nullptr;
-  }
-
-  // Use a named object to store the returned value of EnumGdiFonts() instead
-  // of using a temporary object. This can prevent use-after-free issues since
-  // pDesc may point to one of std::deque object's elements.
-  std::deque<FX_FONTDESCRIPTOR> namedFonts = EnumGdiFonts(pszFontFamily);
-  params.pwsFamily = nullptr;
-  pDesc = MatchDefaultFont(&params, namedFonts);
-  if (!pDesc) {
-    return nullptr;
-  }
-
-  auto it = std::find(font_faces_.rbegin(), font_faces_.rend(), *pDesc);
-  if (it != font_faces_.rend()) {
-    return &*it;
-  }
-
-  font_faces_.push_back(*pDesc);
-  return &font_faces_.back();
+  return nullptr;
 }
 
 #else  // BUILDFLAG(IS_WIN)
@@ -394,7 +159,6 @@ uint16_t FX_GetUnicodeBit(wchar_t wcUnicode) {
   const FGAS_FONTUSB* x = FGAS_GetUnicodeBitField(wcUnicode);
   return x ? x->wBitField : FGAS_FONTUSB::kNoBitField;
 }
-
 
 RetainPtr<CFX_ReadOnlyFixedSizeDataVectorStream> CreateFontStream(
     CFX_FontMapper* font_mapper,
@@ -535,10 +299,6 @@ bool CFGAS_FontDescriptor::VerifyUnicode(wchar_t unicode) {
   return face_->SelectCharMap(fxge::FontEncoding::kUnicode) &&
          face_->GetCharIndex(unicode);
 }
-
-CFGAS_FontMgr::CFGAS_FontMgr() = default;
-
-CFGAS_FontMgr::~CFGAS_FontMgr() = default;
 
 void CFGAS_FontMgr::EnsureFontsEnumerated() {
   if (fonts_enumerated_) {
@@ -711,23 +471,7 @@ RetainPtr<CFGAS_GEFont> CFGAS_FontMgr::GetFontByCodePage(
   }
 
 #if BUILDFLAG(IS_WIN)
-  const FX_FONTDESCRIPTOR* pFD =
-      FindFont(pszFontFamily, dwFontStyles, true, wCodePage,
-               FGAS_FONTUSB::kNoBitField, 0);
-  if (!pFD) {
-    pFD = FindFont(nullptr, dwFontStyles, true, wCodePage,
-                   FGAS_FONTUSB::kNoBitField, 0);
-  }
-  if (!pFD) {
-    pFD = FindFont(nullptr, dwFontStyles, false, wCodePage,
-                   FGAS_FONTUSB::kNoBitField, 0);
-  }
-  if (!pFD) {
-    return nullptr;
-  }
-
-  RetainPtr<CFGAS_GEFont> font =
-      CFGAS_GEFont::LoadFont(pFD->wsFontFace, dwFontStyles, wCodePage);
+  return nullptr;
 #else   // BUILDFLAG(IS_WIN)
   if (!pdfium::Contains(hash_to_candidates_map_, dwHash)) {
     hash_to_candidates_map_[dwHash] =
@@ -740,8 +484,6 @@ RetainPtr<CFGAS_GEFont> CFGAS_FontMgr::GetFontByCodePage(
   CFGAS_FontDescriptor* pDesc = hash_to_candidates_map_[dwHash].front().font;
   RetainPtr<CFGAS_GEFont> font =
       LoadFontInternal(pDesc->face_name_, pDesc->face_index_);
-#endif  // BUILDFLAG(IS_WIN)
-
   if (!font) {
     return nullptr;
   }
@@ -749,6 +491,7 @@ RetainPtr<CFGAS_GEFont> CFGAS_FontMgr::GetFontByCodePage(
   font->SetLogicalFontStyle(dwFontStyles);
   font_vector->push_back(font);
   return font;
+#endif  // BUILDFLAG(IS_WIN)
 }
 
 RetainPtr<CFGAS_GEFont> CFGAS_FontMgr::GetFontByUnicode(
@@ -779,32 +522,7 @@ RetainPtr<CFGAS_GEFont> CFGAS_FontMgr::LoadFont(const wchar_t* pszFontFamily,
                                                 uint32_t dwFontStyles,
                                                 FX_CodePage wCodePage) {
 #if BUILDFLAG(IS_WIN)
-  uint32_t dwHash = ShortFormHash(wCodePage, dwFontStyles, pszFontFamily);
-  std::vector<RetainPtr<CFGAS_GEFont>>* font_array = &hash_2fonts_[dwHash];
-  if (!font_array->empty()) {
-    return font_array->front();
-  }
-
-  const FX_FONTDESCRIPTOR* pFD =
-      FindFont(pszFontFamily, dwFontStyles, true, wCodePage,
-               FGAS_FONTUSB::kNoBitField, 0);
-  if (!pFD) {
-    pFD = FindFont(pszFontFamily, dwFontStyles, false, wCodePage,
-                   FGAS_FONTUSB::kNoBitField, 0);
-  }
-  if (!pFD) {
-    return nullptr;
-  }
-
-  RetainPtr<CFGAS_GEFont> font =
-      CFGAS_GEFont::LoadFont(pFD->wsFontFace, dwFontStyles, wCodePage);
-  if (!font) {
-    return nullptr;
-  }
-
-  font->SetLogicalFontStyle(dwFontStyles);
-  font_array->push_back(font);
-  return font;
+  return nullptr;
 #else   // BUILDFLAG(IS_WIN)
   return GetFontByCodePage(wCodePage, dwFontStyles, pszFontFamily);
 #endif  // BUILDFLAG(IS_WIN)
