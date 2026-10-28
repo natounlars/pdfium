@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0601251_c1f30e8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-28T17:57:14Z",
+      "side": 1,
+      "message": "Tests failing... Might have to involve more merges.",
+      "revId": "2c21234e131d07a430447ba55f503499cb3ea277",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf369cc5_d0e903fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-28T17:57:14Z",
+      "side": 1,
+      "message": "[AI Review: PS 3 (in progress)]\nSubject: M156: Skip drawing zero-sized text in CFX_RenderDevice::DrawNormalText()",
+      "isAi": true,
+      "revId": "2c21234e131d07a430447ba55f503499cb3ea277",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
