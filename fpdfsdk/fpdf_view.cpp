@@ -618,13 +618,8 @@ void RenderBitmap(CFX_RenderDevice* device,
   dest->Clear(0xffffffff);
   dest->CompositeBitmap(0, 0, size_x_bm, size_y_bm, std::move(source), 0, 0,
                         BlendMode::kNormal);
-
-  if (device->GetDeviceType() == DeviceType::kPrinter) {
-    device->StretchDIBits(std::move(dest), mask_area.left, mask_area.top,
-                          size_x_bm, size_y_bm);
-  } else {
-    device->SetDIBits(std::move(dest), mask_area.left, mask_area.top);
-  }
+  device->StretchDIBits(std::move(dest), mask_area.left, mask_area.top,
+                        size_x_bm, size_y_bm);
 }
 
 }  // namespace
@@ -704,20 +699,15 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDF_RenderPage(HDC dc,
     if (!win_dc) {
       return false;
     }
-    bool bitsStretched = false;
-    if (win_dc->GetDeviceType() == DeviceType::kPrinter) {
-      auto dest_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
-      if (dest_bitmap->Create(size_x, size_y, FXDIB_Format::kBgrx)) {
-        std::ranges::fill(dest_bitmap->GetWritableBuffer().first(
-                              pBitmap->GetPitch() * size_y),
-                          -1);
-        dest_bitmap->CompositeBitmap(0, 0, size_x, size_y, pBitmap, 0, 0,
-                                     BlendMode::kNormal);
-        win_dc->StretchDIBits(std::move(dest_bitmap), 0, 0, size_x, size_y);
-        bitsStretched = true;
-      }
-    }
-    if (!bitsStretched) {
+    auto dest_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+    if (dest_bitmap->Create(size_x, size_y, FXDIB_Format::kBgrx)) {
+      std::ranges::fill(
+          dest_bitmap->GetWritableBuffer().first(pBitmap->GetPitch() * size_y),
+          -1);
+      dest_bitmap->CompositeBitmap(0, 0, size_x, size_y, pBitmap, 0, 0,
+                                   BlendMode::kNormal);
+      win_dc->StretchDIBits(std::move(dest_bitmap), 0, 0, size_x, size_y);
+    } else {
       win_dc->SetDIBits(std::move(pBitmap), 0, 0);
     }
     return true;

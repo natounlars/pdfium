@@ -25,7 +25,7 @@
 #include "core/fxge/text_char_pos.h"
 
 CGdiPrinterDriver::CGdiPrinterDriver(HDC hDC)
-    : CGdiDeviceDriver(hDC, DeviceType::kPrinter),
+    : CGdiDeviceDriver(hDC),
       horz_size_(::GetDeviceCaps(dc_handle_, HORZSIZE)),
       vert_size_(::GetDeviceCaps(dc_handle_, VERTSIZE)) {}
 

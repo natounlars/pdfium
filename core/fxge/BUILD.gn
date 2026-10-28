@@ -155,8 +155,6 @@ source_set("fxge") {
       "win32/cfx_psrenderer.h",
       "win32/cgdi_device_driver.cpp",
       "win32/cgdi_device_driver.h",
-      "win32/cgdi_display_driver.cpp",
-      "win32/cgdi_display_driver.h",
       "win32/cgdi_printer_driver.cpp",
       "win32/cgdi_printer_driver.h",
       "win32/cps_printer_driver.cpp",

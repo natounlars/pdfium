@@ -27,7 +27,6 @@
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
-#include "core/fxge/win32/cgdi_display_driver.h"
 #include "core/fxge/win32/cgdi_printer_driver.h"
 #include "core/fxge/win32/cps_printer_driver.h"
 #include "core/fxge/win32/ctext_only_printer_driver.h"
@@ -369,7 +368,7 @@ std::unique_ptr<RenderDeviceDriverIface> CGdiDeviceDriver::CreateDriver(
       device_type == DT_CHARSTREAM || obj_type == OBJ_ENHMETADC;
 
   if (!use_printer) {
-    return std::make_unique<CGdiDisplayDriver>(hdc);
+    return nullptr;
   }
 
   WindowsPrintMode print_mode = CFX_GEModule::Get()->GetPrintMode();
@@ -386,8 +385,7 @@ std::unique_ptr<RenderDeviceDriverIface> CGdiDeviceDriver::CreateDriver(
       hdc, print_mode, ps_font_tracker, CFX_GEModule::Get()->GetEncoderIface());
 }
 
-CGdiDeviceDriver::CGdiDeviceDriver(HDC hdc, DeviceType device_type)
-    : dc_handle_(hdc), device_type_(device_type) {
+CGdiDeviceDriver::CGdiDeviceDriver(HDC hdc) : dc_handle_(hdc) {
   SetStretchBltMode(dc_handle_, HALFTONE);
   DWORD obj_type = GetObjectType(dc_handle_);
   metafile_dctype_ = obj_type == OBJ_ENHMETADC || obj_type == OBJ_ENHMETAFILE;
@@ -406,17 +404,12 @@ CGdiDeviceDriver::CGdiDeviceDriver(HDC hdc, DeviceType device_type)
     width_ = ::GetDeviceCaps(dc_handle_, HORZRES);
     height_ = ::GetDeviceCaps(dc_handle_, VERTRES);
   }
-  render_cap_get_bits_ = device_type_ == DeviceType::kDisplay;
 }
 
 CGdiDeviceDriver::~CGdiDeviceDriver() = default;
 
 DeviceType CGdiDeviceDriver::GetDeviceType() const {
-  return device_type_;
-}
-
-bool CGdiDeviceDriver::RenderCapGetBits() const {
-  return render_cap_get_bits_;
+  return DeviceType::kPrinter;
 }
 
 int CGdiDeviceDriver::GetPixelWidth() const {
@@ -448,40 +441,25 @@ bool CGdiDeviceDriver::GDI_SetDIBits(RetainPtr<const CFX_DIBBase> source,
                                      const FX_RECT& src_rect,
                                      int left,
                                      int top) {
-  if (device_type_ == DeviceType::kPrinter) {
-    RetainPtr<const CFX_DIBitmap> flipped_source =
-        source->FlipImage(/*bXFlip=*/false, /*bYFlip=*/true);
-    if (!flipped_source) {
-      return false;
-    }
-
-    CHECK(!flipped_source->GetBuffer().empty());
-    FixedSizeDataVector<uint8_t> info = GetBitmapInfoHeader(flipped_source);
-    auto* header = reinterpret_cast<BITMAPINFOHEADER*>(info.span().data());
-    header->biHeight *= -1;
-    FX_RECT dst_rect(0, 0, src_rect.Width(), src_rect.Height());
-    dst_rect.Intersect(0, 0, flipped_source->GetWidth(),
-                       flipped_source->GetHeight());
-    int dst_width = dst_rect.Width();
-    int dst_height = dst_rect.Height();
-    ::StretchDIBits(dc_handle_, left, top, dst_width, dst_height, 0, 0,
-                    dst_width, dst_height, flipped_source->GetBuffer().data(),
-                    reinterpret_cast<BITMAPINFO*>(header), DIB_RGB_COLORS,
-                    SRCCOPY);
-    return true;
-  }
-
-  RetainPtr<const CFX_DIBitmap> realized_source = source->RealizeIfNeeded();
-  if (!realized_source) {
+  RetainPtr<const CFX_DIBitmap> flipped_source =
+      source->FlipImage(/*bXFlip=*/false, /*bYFlip=*/true);
+  if (!flipped_source) {
     return false;
   }
-  FixedSizeDataVector<uint8_t> info = GetBitmapInfoHeader(realized_source);
+
+  CHECK(!flipped_source->GetBuffer().empty());
+  FixedSizeDataVector<uint8_t> info = GetBitmapInfoHeader(flipped_source);
   auto* header = reinterpret_cast<BITMAPINFOHEADER*>(info.span().data());
-  ::SetDIBitsToDevice(
-      dc_handle_, left, top, src_rect.Width(), src_rect.Height(), src_rect.left,
-      realized_source->GetHeight() - src_rect.bottom, 0,
-      realized_source->GetHeight(), realized_source->GetBuffer().data(),
-      reinterpret_cast<BITMAPINFO*>(header), DIB_RGB_COLORS);
+  header->biHeight *= -1;
+  FX_RECT dst_rect(0, 0, src_rect.Width(), src_rect.Height());
+  dst_rect.Intersect(0, 0, flipped_source->GetWidth(),
+                     flipped_source->GetHeight());
+  int dst_width = dst_rect.Width();
+  int dst_height = dst_rect.Height();
+  ::StretchDIBits(dc_handle_, left, top, dst_width, dst_height, 0, 0, dst_width,
+                  dst_height, flipped_source->GetBuffer().data(),
+                  reinterpret_cast<BITMAPINFO*>(header), DIB_RGB_COLORS,
+                  SRCCOPY);
   return true;
 }
 
@@ -504,9 +482,8 @@ bool CGdiDeviceDriver::GDI_StretchDIBits(RetainPtr<const CFX_DIBBase> source,
   }
 
   RetainPtr<const CFX_DIBitmap> realized_source;
-  if (device_type_ == DeviceType::kPrinter &&
-      ((int64_t)source->GetWidth() * source->GetHeight() >
-       (int64_t)abs(dest_width) * abs(dest_height))) {
+  if ((int64_t)source->GetWidth() * source->GetHeight() >
+      (int64_t)abs(dest_width) * abs(dest_height)) {
     realized_source = source->StretchTo(dest_width, dest_height,
                                         FXDIB_ResampleOptions(), nullptr);
   } else {

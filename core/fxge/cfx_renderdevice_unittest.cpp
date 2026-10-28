@@ -155,10 +155,10 @@ class CFXWindowsRenderDeviceTest : public testing::Test {
     testing::Test::SetUp();
 
     // Get a device context with Windows GDI.
-    dc_handle_ = CreateCompatibleDC(nullptr);
+    dc_handle_.reset(::CreateEnhMetaFile(nullptr, nullptr, nullptr, nullptr));
     ASSERT_TRUE(dc_handle_);
     device_ = CFX_RenderDevice::CreateWithDriver(
-        CGdiDeviceDriver::CreateDriver(dc_handle_, &psfont_tracker_));
+        CGdiDeviceDriver::CreateDriver(dc_handle_.get(), &psfont_tracker_));
     ASSERT_TRUE(device_);
     device_->SaveState();
   }
@@ -166,12 +166,12 @@ class CFXWindowsRenderDeviceTest : public testing::Test {
   void TearDown() override {
     device_->RestoreState(false);
     device_.reset();
-    DeleteDC(dc_handle_);
+    dc_handle_.reset();
     testing::Test::TearDown();
   }
 
  protected:
-  HDC dc_handle_;
+  ScopedEnhMetaFileDC dc_handle_;
   CFX_PSFontTracker psfont_tracker_;
   std::unique_ptr<CFX_RenderDevice> device_;
 };

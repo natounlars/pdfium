@@ -44,7 +44,7 @@ def _ParseFuzzyAction(token):
 _VALID_COLUMN_VALUES = {
     1: {'*', 'win', 'mac', 'mac_arm', 'mac_x86', 'linux'},
     2: {'*', 'nov8', 'v8', 'xfa'},
-    3: {'*', 'agg', 'gdi', 'gdi_agg', 'gdi_skia', 'skia'},
+    3: {'*', 'agg', 'skia'},
     4: {'*', 'freetype', 'fontations'},
 }
 
@@ -80,10 +80,7 @@ class Suppressor:
                rendering_option, font_engine):
     self.has_v8 = not js_disabled and 'V8' in features
     self.has_xfa = not js_disabled and not xfa_disabled and 'XFA' in features
-    if rendering_option == 'gdi':
-      self.rendering_option = 'gdi_skia' if 'SKIA' in features else 'gdi_agg'
-    else:
-      self.rendering_option = rendering_option
+    self.rendering_option = rendering_option
     self.font_engine = font_engine
     self.suppression_set = set()
     self.execution_suppression_set = set()
@@ -140,15 +137,6 @@ class Suppressor:
       return f'{os_name}_{mac_platform}' in os_column
     return False
 
-  @staticmethod
-  def _MatchRenderer(rendering_option, rendering_option_column):
-    if ('*' in rendering_option_column or
-        rendering_option in rendering_option_column):
-      return True
-    if rendering_option.startswith('gdi_'):
-      return 'gdi' in rendering_option_column
-    return False
-
   def _MatchSuppression(self, item, os_name, mac_platform, engine,
                         rendering_option, font_engine):
     os_column = item[1].split(",")
@@ -157,8 +145,8 @@ class Suppressor:
     font_engine_column = item[4].split(",")
     return (Suppressor._MatchOs(os_name, mac_platform, os_column) and
             ('*' in engine_column or engine in engine_column) and
-            Suppressor._MatchRenderer(rendering_option,
-                                      rendering_option_column) and
+            ('*' in rendering_option_column or
+             rendering_option in rendering_option_column) and
             ('*' in font_engine_column or font_engine in font_engine_column))
 
   def IsResultSuppressed(self, input_filename):
