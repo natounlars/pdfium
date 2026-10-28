@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d876630c_447c08d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T00:26:22Z",
+      "side": 1,
+      "message": "We\u0027ve only tagged Chromium CLs, because on the PDFium side, the CLs are essentially generic PDF bugs.",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d598308e_8f8a9df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-28T00:26:22Z",
+      "side": 1,
+      "message": "Does this CL supercede https://pdfium-review.googlesource.com/c/162250 ?",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
