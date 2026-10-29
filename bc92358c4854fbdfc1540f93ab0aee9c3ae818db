@@ -108,6 +108,24 @@
       "message": "I think this case is unclear and should be removed from this test. It\u0027s obvious that /ActualText sections should be reproduced exactly but in this case it\u0027s not obvious in the PDF spec whether or not this segment should be reversed.\n\nIf you put the punctuation in the /ActualText that would be fine. I just can\u0027t agree with the TODO comment saying the expectation is this should appear as !? in text extraction. I believe this is a specification gap and it\u0027s ambiguous what the extracted text should be unless the PDF contains /ActualText etc to specify it\n\nSo I think we should take this part out of the tests or move it into an /ActualText so that we can submit the other non-controversial cases.",
       "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3394bd_2f7a817b",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T18:40:29Z",
+      "side": 1,
+      "message": "Actually I think this entire last case should be removed. In https://pdfium-review.googlesource.com/c/pdfium/+/162291 I submitted test cases for consecutive RTL /ActualText segments and in that case it\u0027s clear what ordering the PDF reader should extract as. I think this case of /ActualText\u003cnumbers\u003e /ActualText\u003chebrew\u003e is underspecified.\n\nPDFium needs to resolve this ambiguity somehow but I\u0027m not willing to commit to a position right now in this CL review. So I\u0027d prefer to check in only the test cases that are clearly specified in untagged PDFs.\n\nSo maybe there should be a test case covering these ambiguous cases but we need to be careful about what heuristic we chose and check for consistency with other readers on the market and I think it should be separated from the clearly specified cases.",
+      "parentUuid": "7c56c23e_2fc0effb",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
