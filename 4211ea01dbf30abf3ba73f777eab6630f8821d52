@@ -153,6 +153,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46926c45_0be3b45b",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-29T11:11:40Z",
+      "side": 1,
+      "message": "Changed the behaviour as well (earlier only comment was changed).",
+      "parentUuid": "733fb0ed_4750b1d6",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad78109_b6bf3d47",

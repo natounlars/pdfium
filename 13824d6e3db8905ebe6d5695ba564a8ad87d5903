@@ -71,6 +71,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65350a4d_1dac0cd1",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-29T11:11:40Z",
+      "side": 1,
+      "message": "Reverted to (src, dest) for both CompositeRowBgra2BgraSimd() and CompositeRowBgra2BgrxForceOpaqueSimd().",
+      "parentUuid": "dd976c1b_727e792d",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826a899d_d704f826",
