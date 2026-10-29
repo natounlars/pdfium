@@ -34,11 +34,11 @@ _LINUX_NOBLE_DIMENSIONS = {
 }
 _MACOS_INTEL_DIMENSIONS = {
     "cpu": "x86-64",
-    "os": "Mac-15",
+    "os": "Mac-26",
 }
 _MACOS_ARM_DIMENSIONS = {
     "cpu": "arm64",
-    "os": "Mac-15",
+    "os": "Mac-26",
 }
 _WINDOWS_INTEL_DIMENSIONS = {
     "cores": "8",
