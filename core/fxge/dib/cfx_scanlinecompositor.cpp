@@ -14,7 +14,6 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/notreached.h"
-#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/zip.h"
@@ -22,7 +21,7 @@
 #include "core/fxge/dib/fx_dib.h"
 
 #if defined(PDF_USE_LIBYUV)
-#include "third_party/libyuv/include/libyuv/convert_argb.h"
+#include "core/fxge/dib/libyuv_wrapper.h"
 #endif
 
 #if defined(PDF_USE_SKIA)
@@ -447,14 +446,11 @@ void CompositeRow_Bgr2Bgra_NoBlend_NoClip(
     auto bgr_span = fxcrt::reinterpret_span<const FX_BGR_STRUCT<uint8_t>>(
         src_span.first(width * 3));
 #if defined(PDF_USE_LIBYUV)
-    const int pixel_count = pdfium::checked_cast<int>(width);
-    const uint8_t* src_bytes = pdfium::as_bytes(bgr_span).data();
-    uint8_t* dest_bytes = pdfium::as_writable_bytes(dest_span).data();
     if constexpr (std::is_same_v<DestPixelStruct, FX_BGRA_STRUCT<uint8_t>>) {
-      libyuv::RGB24ToARGB(src_bytes, 0, dest_bytes, 0, pixel_count, 1);
+      fxge::RGB24ToARGB(bgr_span, dest_span);
     } else {
       static_assert(std::is_same_v<DestPixelStruct, FX_RGBA_STRUCT<uint8_t>>);
-      libyuv::RAWToARGB(src_bytes, 0, dest_bytes, 0, pixel_count, 1);
+      fxge::RAWToARGB(bgr_span, dest_span);
     }
 #else
     CopyRowToOpaqueBgra(dest_span, bgr_span);

@@ -218,6 +218,10 @@ source_set("fxge") {
   }
 
   if (pdf_use_libyuv) {
+    sources += [
+      "dib/libyuv_wrapper.cpp",
+      "dib/libyuv_wrapper.h",
+    ]
     deps += [ "//third_party/libyuv" ]
   }
 

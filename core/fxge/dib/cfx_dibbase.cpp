@@ -30,6 +30,7 @@
 #include "core/fxge/dib/cfx_imagetransformer.h"
 
 #if defined(PDF_USE_LIBYUV)
+#include "core/fxge/dib/libyuv_wrapper.h"
 #include "third_party/libyuv/include/libyuv/convert_argb.h"
 #include "third_party/libyuv/include/libyuv/convert_from_argb.h"
 #include "third_party/libyuv/include/libyuv/planar_functions.h"
@@ -57,20 +58,18 @@ void ConvertBuffer_RgbToArgbPremul(
                         dest_pitch, width, height);
     return;
   }
+#endif
 
   for (int row = 0; row < height; ++row) {
-    auto dest_span = dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch));
-    auto src_span = src_bitmap->GetScanline(src_top + row)
-                        .subspan(Fx2DSizeOrDie(src_left, 3));
-    libyuv::RGB24ToARGB(src_span.data(), 0, dest_span.data(), 0, width, 1);
-  }
-#else
-  for (int row = 0; row < height; ++row) {
     auto dest_span = fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
-        dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch)));
+                         dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch)))
+                         .first(static_cast<size_t>(width));
     auto src_span =
         src_bitmap->GetScanlineAs<FX_BGR_STRUCT<uint8_t>>(src_top + row)
-            .subspan(static_cast<size_t>(src_left));
+            .subspan(static_cast<size_t>(src_left), static_cast<size_t>(width));
+#if defined(PDF_USE_LIBYUV)
+    fxge::RGB24ToARGB(src_span, dest_span);
+#else
     for (auto [input, output] : fxcrt::Zip(src_span, dest_span)) {
       // Avoid interleaved load/stores.
       const uint8_t blue = input.blue;
@@ -81,8 +80,8 @@ void ConvertBuffer_RgbToArgbPremul(
       output.red = red;
       output.alpha = 255;
     }
-  }
 #endif
+  }
 }
 
 void ConvertBuffer_ArgbPremulToRgb(
@@ -499,13 +498,19 @@ void ConvertBuffer_32bppRgbToRgb24(
 #endif
 
   for (int row = 0; row < height; ++row) {
+#if defined(PDF_USE_LIBYUV)
+    auto dest_span = fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(
+                         dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch)))
+                         .first(static_cast<size_t>(width));
+    auto src_span =
+        pSrcBitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(src_top + row)
+            .subspan(static_cast<size_t>(src_left), static_cast<size_t>(width));
+    fxge::ARGBToRGB24(src_span, dest_span);
+#else
     uint8_t* dest_scan =
         dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch)).data();
     const uint8_t* src_scan =
         pSrcBitmap->GetScanline(src_top + row).subspan(x_offset).data();
-#if defined(PDF_USE_LIBYUV)
-    libyuv::ARGBToRGB24(src_scan, 0, dest_scan, 0, width, 1);
-#else
     UNSAFE_TODO({
       for (int col = 0; col < width; ++col) {
         FXSYS_memcpy(dest_scan, src_scan, 3);
@@ -956,9 +961,8 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::CloneAlphaMask() const {
 
   for (int row = 0; row < GetHeight(); ++row) {
 #if defined(PDF_USE_LIBYUV)
-    libyuv::ARGBExtractAlpha(GetScanline(row).data(), 0,
-                             pMask->GetWritableScanline(row).data(), 0,
-                             GetWidth(), 1);
+    fxge::ARGBExtractAlpha(GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row),
+                           pMask->GetWritableScanlineAs<uint8_t>(row));
 #else
     const uint8_t* src_scan = GetScanline(row).subspan<3u>().data();
     uint8_t* dest_scan = pMask->GetWritableScanline(row).data();
@@ -1026,13 +1030,13 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
 #endif
 
     for (int row = 0; row < GetHeight(); ++row) {
-      const uint8_t* src_scan = GetScanline(row).data();
-      uint8_t* dest_scan =
-          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-              .data();
+      const int dest_row = bYFlip ? GetHeight() - row - 1 : row;
 #if defined(PDF_USE_LIBYUV)
-      libyuv::MirrorPlane(src_scan, 0, dest_scan, 0, GetWidth(), 1);
+      fxge::MirrorPlane(GetScanlineAs<uint8_t>(row),
+                        pFlipped->GetWritableScanlineAs<uint8_t>(dest_row));
 #else
+      const uint8_t* src_scan = GetScanline(row).data();
+      uint8_t* dest_scan = pFlipped->GetWritableScanline(dest_row).data();
       UNSAFE_TODO({
         dest_scan += (GetWidth() - 1) * bytes_per_pixel;
         for (int col = 0; col < GetWidth(); ++col) {
@@ -1058,13 +1062,14 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
 #endif
 
     for (int row = 0; row < GetHeight(); ++row) {
-      const uint8_t* src_scan = GetScanline(row).data();
-      uint8_t* dest_scan =
-          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-              .data();
+      const int dest_row = bYFlip ? GetHeight() - row - 1 : row;
 #if defined(PDF_USE_LIBYUV)
-      libyuv::RGB24Mirror(src_scan, 0, dest_scan, 0, GetWidth(), 1);
+      fxge::RGB24Mirror(
+          GetScanlineAs<FX_BGR_STRUCT<uint8_t>>(row),
+          pFlipped->GetWritableScanlineAs<FX_BGR_STRUCT<uint8_t>>(dest_row));
 #else
+      const uint8_t* src_scan = GetScanline(row).data();
+      uint8_t* dest_scan = pFlipped->GetWritableScanline(dest_row).data();
       UNSAFE_TODO({
         dest_scan += (GetWidth() - 1) * bytes_per_pixel;
         for (int col = 0; col < GetWidth(); ++col) {
@@ -1089,13 +1094,14 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
 #endif
 
   for (int row = 0; row < GetHeight(); ++row) {
-    const uint8_t* src_scan = GetScanline(row).data();
-    uint8_t* dest_scan =
-        pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-            .data();
+    const int dest_row = bYFlip ? GetHeight() - row - 1 : row;
 #if defined(PDF_USE_LIBYUV)
-    libyuv::ARGBMirror(src_scan, 0, dest_scan, 0, GetWidth(), 1);
+    fxge::ARGBMirror(
+        GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row),
+        pFlipped->GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(dest_row));
 #else
+    const uint8_t* src_scan = GetScanline(row).data();
+    uint8_t* dest_scan = pFlipped->GetWritableScanline(dest_row).data();
     UNSAFE_TODO({
       dest_scan += (GetWidth() - 1) * bytes_per_pixel;
       for (int col = 0; col < GetWidth(); ++col) {

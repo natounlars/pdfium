@@ -33,6 +33,7 @@
 #include "third_party/skia/include/core/SkRefCnt.h"
 
 #if defined(PDF_USE_LIBYUV)
+#include "core/fxge/dib/libyuv_wrapper.h"
 #include "third_party/libyuv/include/libyuv/convert_argb.h"
 #endif
 
@@ -155,9 +156,9 @@ sk_sp<SkImage> CreateSkiaImageFrom24BppDib(const CFX_DIBBase& source) {
     return nullptr;
   }
 
-  const size_t min_row_bytes =
-      fxge::CalculatePitch8OrDie(source.GetBPP(), /*components=*/1, width);
-  DCHECK_LE(min_row_bytes, source.GetPitch());
+  DCHECK_LE(
+      fxge::CalculatePitch8OrDie(source.GetBPP(), /*components=*/1, width),
+      source.GetPitch());
 
   if (!source.GetBuffer().empty()) {
     libyuv::RGB24ToARGB(source.GetBuffer().data(), source.GetPitch(),
@@ -167,12 +168,12 @@ sk_sp<SkImage> CreateSkiaImageFrom24BppDib(const CFX_DIBBase& source) {
     // SAFETY: `output` allocated with `output_size` bytes above.
     auto output_span = UNSAFE_BUFFERS(pdfium::span(output.get(), output_size));
     for (int row = 0; row < height; ++row) {
-      pdfium::span<const uint8_t> scanline = source.GetScanline(row);
-      ValidateScanlineSize(scanline, min_row_bytes);
-      libyuv::RGB24ToARGB(
-          scanline.data(), 0,
-          output_span.subspan(Fx2DSizeOrDie(row, dst_row_bytes)).data(), 0,
-          width, 1);
+      auto dst_span =
+          fxcrt::reinterpret_span<FX_BGRA_STRUCT<uint8_t>>(
+              output_span.subspan(Fx2DSizeOrDie(row, dst_row_bytes)))
+              .first(static_cast<size_t>(width));
+      fxge::RGB24ToARGB(source.GetScanlineAs<FX_BGR_STRUCT<uint8_t>>(row),
+                        dst_span);
     }
   }
 
