@@ -16,6 +16,219 @@
       "message": "Modified as per comments",
       "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600478da_4635204c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "Just some nits ... thank you for the contribution.",
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbfbaf8_24c220b0",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we want to have a single file providing all highway implementations like, say, fx_highway.h. No matter, something for later.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb92edc_94ada726",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "nit: We can avoid manual multiplication by 4 if we apply .first() after the reinterpret_span. Probably should have done this at pre-existing line 488 as well.",
+      "range": {
+        "startLine": 469,
+        "startChar": 15,
+        "endLine": 469,
+        "endChar": 31
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf1118e_b2760881",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "nit: strike. simply saying reduces to  plain copy is sufficient and less confusing.",
+      "range": {
+        "startLine": 672,
+        "startChar": 34,
+        "endLine": 673,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "386cd240_dcf648cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+              "range": {
+                "startLine": 672,
+                "startChar": 0,
+                "endLine": 673,
+                "endChar": 0
+              },
+              "replacement": "          // Fully opaque source: AlphaUnion() and the ratio would be 255, and\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76960028_95399116",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "nit: Maybe have a comment about optimizing for the completely invisible case.",
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa0d36c_177c86f3",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "nit: these comments seem to be implementation details, all the callers really need to knowis that  this is just a SIMD replacement for \u003csomething\u003e. Probably should go in the .cpp file.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bd9b35_93b82d7f",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "nit: unify with existing anonymous namespace at top.",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 11
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf2ed20_2ddea76a",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "nit: place inside CheckBgra2Bgra().",
+      "range": {
+        "startLine": 939,
+        "startChar": 0,
+        "endLine": 939,
+        "endChar": 66
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50e47d4_4325a14b",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:17:59Z",
+      "side": 1,
+      "message": "nit: could probably zip, but as you like.",
+      "range": {
+        "startLine": 960,
+        "startChar": 1,
+        "endLine": 962,
+        "endChar": 3
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
