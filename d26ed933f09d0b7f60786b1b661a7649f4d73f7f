@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccc2c9f_4f090f1f",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2958,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-29T18:56:58Z",
+      "side": 1,
+      "message": "Note that underneath, these get \"merged\" with `kFontationsDiffOptions` in testing/utils/pixel_diff_util.h.",
+      "revId": "d26ed933f09d0b7f60786b1b661a7649f4d73f7f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
