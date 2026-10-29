@@ -52,6 +52,24 @@
       "parentUuid": "c991c1fc_f3f41915",
       "revId": "cd24f3909c72c36907215dd34a3d59bbac84393b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec6ceda_5d11aea7",
+        "filename": "testing/resources/arabic_actual_text_ordering.in",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T16:59:13Z",
+      "side": 1,
+      "message": "Done. Oops good catch.",
+      "parentUuid": "ef437397_d67c1507",
+      "revId": "cd24f3909c72c36907215dd34a3d59bbac84393b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
