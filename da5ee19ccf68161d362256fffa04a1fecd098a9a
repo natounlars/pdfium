@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dcac7b_701a7fa4",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-29T11:03:07Z",
+      "side": 1,
+      "message": "Done. The fixture now draws سلام کلاس لاله, once normally and once with a mirrored matrix. On main the first line comes out as سالم کالس الله, like in the bug report. The mirrored line already matches your expectation.",
+      "parentUuid": "421e7f28_8f1ba83f",
+      "revId": "da5ee19ccf68161d362256fffa04a1fecd098a9a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58758fa7_188bbd99",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-27T17:38:10Z",
       "side": 1,
       "message": "You should be able to leave out the hebrew font completely and just use the /ToUnicode like the arabic.in file does.",
+      "revId": "da5ee19ccf68161d362256fffa04a1fecd098a9a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840a66c2_98f5a7eb",
+        "filename": "testing/resources/rtl_multi_char_glyph.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-29T11:03:07Z",
+      "side": 1,
+      "message": "Done. The fixture now uses a non-embedded TrueType font with only a /ToUnicode map, like arabic.in.",
+      "parentUuid": "58758fa7_188bbd99",
       "revId": "da5ee19ccf68161d362256fffa04a1fecd098a9a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
