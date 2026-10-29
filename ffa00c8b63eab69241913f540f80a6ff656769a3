@@ -1687,6 +1687,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6cf5b75_4e7cfd65",
+        "filename": "fxjs/gc/containers_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T15:43:49Z",
+      "side": 1,
+      "message": "Sorry, meant to say, I want to see that the object\u0027s destrutor was run and in turn that cleared the observer, not just that the weak pointer got cleared by cppgc, so leaving this.",
+      "parentUuid": "130825c7_20c3c9b5",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "ffa00c8b63eab69241913f540f80a6ff656769a3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c62852f_554f13e9",

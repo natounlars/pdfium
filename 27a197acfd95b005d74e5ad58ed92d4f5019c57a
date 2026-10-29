@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "558e7db9_18c1b001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T15:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4d3473_7541ac52",
+      "range": {
+        "startLine": 13,
+        "startChar": 15,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "27a197acfd95b005d74e5ad58ed92d4f5019c57a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1564ebd_f0db1090",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-10-29T09:06:10Z",
       "side": 1,
       "message": "stack scanning will **not** try to trace them",
+      "range": {
+        "startLine": 144,
+        "startChar": 13,
+        "endLine": 144,
+        "endChar": 44
+      },
+      "revId": "27a197acfd95b005d74e5ad58ed92d4f5019c57a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a98cd9_09569e5f",
+        "filename": "fxjs/gc/heap.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T15:43:49Z",
+      "side": 1,
+      "message": "ugh, thanks. Good  catch.",
+      "parentUuid": "a1564ebd_f0db1090",
       "range": {
         "startLine": 144,
         "startChar": 13,
