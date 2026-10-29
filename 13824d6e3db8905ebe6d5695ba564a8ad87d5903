@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd976c1b_727e792d",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-29T01:05:13Z",
+      "side": 1,
+      "message": "Sorry for the flip-flop, but I realized the function name is \"composite row foo to bar\", then the parameters should be (src, dest) as that reads better. The code internal to cfx_scanlinecompositor_hwy.cpp mostly use that convention too and never changed between patchsets.",
+      "parentUuid": "961b1b92_8d20907b",
+      "revId": "13824d6e3db8905ebe6d5695ba564a8ad87d5903",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "826a899d_d704f826",
         "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
         "patchSetId": 1

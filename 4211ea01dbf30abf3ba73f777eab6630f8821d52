@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "733fb0ed_4750b1d6",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-29T01:05:13Z",
+      "side": 1,
+      "message": "The behavior here still does not match fxcrt::Zip(). To be clear, cfx_scanlinecompositor.cpp code usually have: `fxcrt::Zip(src_span, dest_span)`. Based on that, the code here should also use `src_span` pixel count as the number of pixels to process. `dest_span` pixel count must be equal or larger. (The zip.h comment has its own error...)",
+      "parentUuid": "9a6bc2f9_f25974fa",
+      "revId": "4211ea01dbf30abf3ba73f777eab6630f8821d52",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ad78109_b6bf3d47",
         "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
         "patchSetId": 3
