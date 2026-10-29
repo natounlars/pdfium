@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include <algorithm>
+#include <optional>
 #include <utility>
 
 #include "constants/catalog.h"
@@ -176,6 +177,12 @@ void CPDFXFA_Context::SetFormFillEnv(
 }
 
 bool CPDFXFA_Context::LoadXFADoc() {
+  v8::Isolate* isolate = GetIsolate();
+  std::optional<v8::Isolate::Scope> isolate_scope;
+  if (isolate) {
+    isolate_scope.emplace(isolate);
+  }
+
   load_status_ = LoadStatus::kLoading;
   xfa_page_list_.clear();
 
