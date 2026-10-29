@@ -162,6 +162,14 @@ bool IsRectIntersect(const CFX_FloatRect& rect1, const CFX_FloatRect& rect2) {
   return !rect.IsEmpty();
 }
 
+// Returns whether every character in `text` is strongly right-to-left.
+bool IsAllStrongRightToLeft(WideStringView text) {
+  return std::ranges::all_of(text, [](wchar_t c) {
+    const BidiClass bidi_class = pdfium::unicode::GetBidiClass(c);
+    return bidi_class == BidiClass::kR || bidi_class == BidiClass::kAL;
+  });
+}
+
 bool IsRightToLeft(const CPDF_TextObject& text_obj) {
   RetainPtr<const CPDF_Font> font = text_obj.GetFont();
   const size_t nItems = text_obj.CountItems();
@@ -1397,6 +1405,11 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
   const float base_space = CalculateBaseSpace(text_object, matrix) +
                            CalculateBaseSpaceAdjustment(text_object, matrix);
   RetainPtr<CPDF_Font> const font = text_object->GetFont();
+  // The caller also reverses RTL text with a mirrored matrix (determinant < 0),
+  // on top of the reversal in CloseTempLine().
+  const bool caller_reverses =
+      (matrix.a * matrix.d - matrix.b * matrix.c) < 0 &&
+      IsRightToLeft(*text_object);
 
   float spacing = 0;
   const size_t nItems = text_object->CountItems();
@@ -1484,10 +1497,19 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
       }
     }
     if (add_unicode) {
+      const size_t char_list_index = temp_char_list_.size();
+      const size_t buf_index = temp_text_buf_.GetLength();
       for (wchar_t c : unicode) {
         charinfo.set_unicode(c);
         temp_text_buf_.AppendChar(c ? c : 0xfffe);
         temp_char_list_.push_back(charinfo);
+      }
+      // CloseTempLine() reverses RTL text character by character. When one
+      // glyph maps to several RTL characters, such as the lam-alef ligature,
+      // reverse them here so that reversal restores their ToUnicode order.
+      if (unicode.GetLength() > 1 && !caller_reverses &&
+          IsAllStrongRightToLeft(unicode.AsStringView())) {
+        ReverseTempTextBufs(char_list_index, buf_index);
       }
     } else if (i == 0) {
       WideStringView str = temp_text_buf_.AsStringView();
@@ -1497,10 +1519,7 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
       }
     }
   }
-  // Tell the caller to reverse the temporary text buffers if RTL text has a
-  // mirrored matrix (determinant < 0).
-  const bool is_rtl = IsRightToLeft(*text_object);
-  return is_rtl && (matrix.a * matrix.d - matrix.b * matrix.c) < 0;
+  return caller_reverses;
 }
 
 bool CPDF_TextPage::IsSameTextObject(CPDF_TextObject* text_obj1,
