@@ -142,6 +142,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc332322_1d502d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T17:43:50Z",
+      "side": 1,
+      "message": "I talked with Gemini about this and I believe the tests are doing different things. This test is primarily about combining marks (and some ordering problems with whitespace) while that test is about the double reversing problem in /ActualText rtl segments + the interction with punctuation segments. Their test doesn\u0027t contain any combining marks.",
+      "parentUuid": "32c34aaa_b12da983",
+      "revId": "7845e9db795c38591ff861fa81851ac275c8f7a7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be490e3d_123f8de9",
