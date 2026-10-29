@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98e889a_0222dec1",
+        "filename": "core/fxcodec/jpeg/jpegmodule.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-29T18:24:19Z",
+      "side": 1,
+      "message": "Waiting for https://pdfium-review.googlesource.com/c/pdfium/+/160210/4/core/fxcodec/jpeg/jpegmodule.cpp to land before working on this one.",
+      "revId": "ccf906f6b8e79da4675ae8e2344c7ace273a4f60",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
