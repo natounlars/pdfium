@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6275edfa_543281b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9622e60f_dc30b753",
+      "revId": "64516a1eda14acfa42a49bee8dd87719525f7d79",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3059e8f9_c679d9a2",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-29T18:33:53Z",
       "side": 1,
       "message": "Should these options be selected based on `EmbedderTestEnvironment::GetInstance()-\u003efontations()` ?",
+      "revId": "64516a1eda14acfa42a49bee8dd87719525f7d79",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4717483_05ac07b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-29T18:51:40Z",
+      "side": 1,
+      "message": "Indeedy.",
+      "parentUuid": "3059e8f9_c679d9a2",
       "revId": "64516a1eda14acfa42a49bee8dd87719525f7d79",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
