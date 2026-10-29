@@ -16,6 +16,24 @@
       "message": "Wrap at 80 columns.",
       "revId": "cd24f3909c72c36907215dd34a3d59bbac84393b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c991c1fc_f3f41915",
+        "filename": "testing/resources/arabic_actual_text_ordering.in",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T16:52:02Z",
+      "side": 1,
+      "message": "Done. This is an easy tell that the code is AI generated :)",
+      "parentUuid": "e2d6c33d_699d1592",
+      "revId": "cd24f3909c72c36907215dd34a3d59bbac84393b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
