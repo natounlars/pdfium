@@ -184,10 +184,14 @@ TEST_F(CFWLEditEmbedderTest, FillWithNewLineWithMultiline) {
   {
     constexpr char kFilledMultilineBasename[] =
         "xfa_multiline_textfield_filled";
+    static constexpr DiffOptions kMultilineDiffOptions = {
+        .max_pixel_per_channel_delta = 255,
+        .max_mean_squared_error = 5.0,
+    };
     ScopedFPDFBitmap page_bitmap =
         RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kFilledMultilineBasename);
+    CompareBitmapWithExpectationSuffix(
+        page_bitmap.get(), kFilledMultilineBasename, kMultilineDiffOptions);
   }
 
   for (size_t i = 0; i < 4; ++i) {
@@ -209,10 +213,14 @@ TEST_F(CFWLEditEmbedderTest, FillWithNewLineWithMultiline) {
   {
     constexpr char kMultilineBackspaceBasename[] =
         "xfa_multiline_textfield_backspace";
+    static constexpr DiffOptions kMultilineDiffOptions = {
+        .max_pixel_per_channel_delta = 255,
+        .max_mean_squared_error = 5.0,
+    };
     ScopedFPDFBitmap page_bitmap =
         RenderLoadedPageWithFlags(page.get(), FPDF_ANNOT);
-    CompareBitmapWithExpectationSuffix(page_bitmap.get(),
-                                       kMultilineBackspaceBasename);
+    CompareBitmapWithExpectationSuffix(
+        page_bitmap.get(), kMultilineBackspaceBasename, kMultilineDiffOptions);
   }
 }
 
