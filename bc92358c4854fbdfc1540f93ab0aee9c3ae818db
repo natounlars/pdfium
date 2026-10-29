@@ -16,6 +16,98 @@
       "message": "Add a TODO here that these characters should not be mirrored because it is /ActualText. I think we missed that when we worked on that CL. I think it\u0027s true that in the PDF spec it says /ActualText contents should not be modified.",
       "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639124d2_a57db3b3",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T18:27:09Z",
+      "side": 1,
+      "message": "I think we need to do some converging between this test and ActualTextRtl. I think the reason this test is different is:\n\n 1. This test uses RTL text inside the marked content sequence which changes the branching of the code that processes this (even though logically the underlying glyphs shouldn\u0027t matter)\n 2. This test includes numbers and punctation which involves some branches not covered by the previous one\n \nSo really I think these should be the same test and potentially you could just add your new cases to that one but also that test is getting pretty big so maybe it makes sense to break it up like this.\n\nSo maybe what I\u0027m asking for here is to just rename the test suite. \"Glyphs\" covers 1 but not 2. Maybe it would also help to have a comment explaining these differences so in the future someone can clean up this situation.",
+      "range": {
+        "startLine": 2580,
+        "startChar": 29,
+        "endLine": 2580,
+        "endChar": 50
+      },
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff21a8eb_480ee014",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2593,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T18:27:09Z",
+      "side": 1,
+      "message": "In all of these, it would be nicer to more clearly list what the exact expectation should be in the same syntax as used below. I believe this one should be {0x05d1, \u0027\\\u0027\u0027, 0x05d9, 0x05df, \u0027.\u0027} for example.\n\nOtherwise future reviewers will have to check the unicode to hex mapping to determine if a change matches the TODO expectations or not.",
+      "fixSuggestions": [
+        {
+          "fixId": "687fc004_92b84836",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "fpdfsdk/fpdf_text_embeddertest.cpp",
+              "range": {
+                "startLine": 2593,
+                "startChar": 0,
+                "endLine": 2594,
+                "endChar": 0
+              },
+              "replacement": "       // TODO(crbug.com/525087036): Should be {0x05d1, \u0027\\\u0027\u0027, 0x05d9, 0x05df, \u0027.\u0027} in logical order.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7aae91_c20c2182",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T18:27:09Z",
+      "side": 1,
+      "message": "Nit: I\u0027d maybe leave this one out since the test purports to be a test of /ActualText and this is not /ActualText. It\u0027s still probably useful coverage though to have the /ToUnicode test it just doesn\u0027t really logically belong in this test case.\n\nKind of debatable, I wouldn\u0027t be upset if this got left in.",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c56c23e_2fc0effb",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T18:27:09Z",
+      "side": 1,
+      "message": "I think this case is unclear and should be removed from this test. It\u0027s obvious that /ActualText sections should be reproduced exactly but in this case it\u0027s not obvious in the PDF spec whether or not this segment should be reversed.\n\nIf you put the punctuation in the /ActualText that would be fine. I just can\u0027t agree with the TODO comment saying the expectation is this should appear as !? in text extraction. I believe this is a specification gap and it\u0027s ambiguous what the extracted text should be unless the PDF contains /ActualText etc to specify it\n\nSo I think we should take this part out of the tests or move it into an /ActualText so that we can submit the other non-controversial cases.",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
