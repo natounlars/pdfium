@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbe32dc_c2218862",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T17:34:27Z",
+      "side": 1,
+      "message": "Add a TODO here that these characters should not be mirrored because it is /ActualText. I think we missed that when we worked on that CL. I think it\u0027s true that in the PDF spec it says /ActualText contents should not be modified.",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
