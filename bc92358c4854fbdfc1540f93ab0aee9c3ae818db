@@ -126,6 +126,24 @@
       "parentUuid": "7c56c23e_2fc0effb",
       "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c176e944_6358d2a1",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T18:43:43Z",
+      "side": 1,
+      "message": "Just to clairfy, the issue is in my test case the consecutive /ActualText spans are all RTL. In this case numbers have bidi class EN which is a weak ordering class. So it\u0027s not specified that they should be treated as RTL just because there are other nearby RTL segments. It\u0027s a similar issue with the punctuation.",
+      "parentUuid": "5a3394bd_2f7a817b",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
