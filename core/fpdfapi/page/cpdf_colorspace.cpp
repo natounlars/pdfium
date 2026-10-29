@@ -41,7 +41,9 @@
 #include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/maybe_owned.h"
 #include "core/fxcrt/notreached.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/scoped_set_insertion.h"
+#include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/dib/fx_dib.h"
@@ -812,7 +814,11 @@ void CPDF_CalRGB::TranslateImageLine(pdfium::span<uint8_t> dest_span,
                                      int image_height,
                                      bool bTransMask) const {
   CHECK(!bTransMask);  // Only applies to CMYK colorspaces.
-  fxcodec::ReverseRGB(dest_span, src_span, pixels);
+  const size_t count = pdfium::checked_cast<size_t>(pixels);
+  fxcodec::ReverseRGB(
+      fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_span).first(count),
+      fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_span).first(
+          count));
 }
 
 CPDF_LabCS::CPDF_LabCS() : CPDF_ColorSpace(Family::kLab) {}
@@ -997,7 +1003,11 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
   CHECK(!bTransMask);  // Only applies to CMYK colorspaces.
 
   if (profile_->IsSRGB()) {
-    fxcodec::ReverseRGB(dest_span, src_span, pixels);
+    const size_t count = pdfium::checked_cast<size_t>(pixels);
+    fxcodec::ReverseRGB(
+        fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_span).first(count),
+        fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_span).first(
+            count));
     return;
   }
   if (!profile_->IsSupported()) {

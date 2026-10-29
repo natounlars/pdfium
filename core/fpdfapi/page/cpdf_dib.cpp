@@ -1131,12 +1131,16 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
   auto dest_pixels =
       fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_scan).first(width);
   switch (bpc_) {
-    case 8:
+    case 8: {
       // The whole translation is the per-pixel RGB-to-BGR byte swap;
       // ReverseRGB() is that swap, in a form the compiler vectorizes
       // (the destination scanline buffer never overlaps the source).
-      fxcodec::ReverseRGB(dest_scan, src_scan, GetWidth());
+      auto src_pixels =
+          fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_scan).first(
+              width);
+      fxcodec::ReverseRGB(dest_pixels, src_pixels);
       break;
+    }
     case 16: {
       // Keep each component's high byte, in BGR order.
       auto src_pixels =

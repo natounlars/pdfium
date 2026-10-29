@@ -17,6 +17,8 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/notreached.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
+#include "core/fxcrt/span_util.h"
 #include "core/fxge/dib/cfx_cmyk_to_srgb.h"
 
 namespace {
@@ -97,10 +99,16 @@ void CPDF_DeviceCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
         rgb_out = rgb_out.subspan<1u>();
       }
       break;
-    case Family::kDeviceRGB:
+    case Family::kDeviceRGB: {
       CHECK(!bTransMask);  // bTransMask only allowed for CMYK colorspaces.
-      fxcodec::ReverseRGB(dest_span, src_span, pixels);
+      const size_t count = pdfium::checked_cast<size_t>(pixels);
+      fxcodec::ReverseRGB(
+          fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_span).first(
+              count),
+          fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_span).first(
+              count));
       break;
+    }
     case Family::kDeviceCMYK: {
       auto cmyk_in =
           fxcrt::reinterpret_span<const FX_CMYK_STRUCT<uint8_t>>(src_span);

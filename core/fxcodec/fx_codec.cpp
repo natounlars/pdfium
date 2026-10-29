@@ -6,11 +6,10 @@
 
 #include "core/fxcodec/fx_codec.h"
 
-#include "core/fxcrt/numerics/safe_conversions.h"
-#include "core/fxcrt/span_util.h"
-#include "core/fxge/dib/fx_dib.h"
+#include "core/fxcrt/check_op.h"
 
 #if defined(PDF_USE_LIBYUV)
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "third_party/libyuv/include/libyuv/planar_functions.h"
 #else
 #include <utility>
@@ -44,23 +43,16 @@ CFX_DIBAttribute::CFX_DIBAttribute() = default;
 CFX_DIBAttribute::~CFX_DIBAttribute() = default;
 #endif  // PDF_ENABLE_XFA
 
-void ReverseRGB(pdfium::span<uint8_t> pDestBuf,
-                pdfium::span<const uint8_t> pSrcBuf,
-                int pixels) {
-  const size_t count = pdfium::checked_cast<size_t>(pixels);
-  auto dst_span =
-      fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(pDestBuf).first(count);
-
-  const auto src_span =
-      fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(pSrcBuf).first(
-          count);
-
+void ReverseRGB(pdfium::span<FX_BGR_STRUCT<uint8_t>> dst_span,
+                pdfium::span<const FX_RGB_STRUCT<uint8_t>> src_span) {
+  CHECK_EQ(dst_span.size(), src_span.size());
 #if defined(PDF_USE_LIBYUV)
-  libyuv::RGB24ToRAW(pdfium::as_bytes(src_span).data(), pixels * 3,
-                     pdfium::as_writable_bytes(dst_span).data(), pixels * 3,
-                     pixels, 1);
+  libyuv::RGB24ToRAW(pdfium::as_bytes(src_span).data(), 0,
+                     pdfium::as_writable_bytes(dst_span).data(), 0,
+                     pdfium::checked_cast<int>(dst_span.size()), 1);
 #else
-  if (dst_span.data() == src_span.data()) {
+  if (reinterpret_cast<const void*>(dst_span.data()) ==
+      reinterpret_cast<const void*>(src_span.data())) {
     for (auto& pix : dst_span) {
       std::swap(pix.red, pix.blue);
     }
@@ -72,9 +64,9 @@ void ReverseRGB(pdfium::span<uint8_t> pDestBuf,
     const uint8_t blue = src_pix.blue;
     const uint8_t green = src_pix.green;
     const uint8_t red = src_pix.red;
-    dst_pix.red = blue;
+    dst_pix.blue = blue;
     dst_pix.green = green;
-    dst_pix.blue = red;
+    dst_pix.red = red;
   }
 #endif
 }
