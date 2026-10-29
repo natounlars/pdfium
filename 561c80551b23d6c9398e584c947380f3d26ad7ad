@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1f966a_b211c366",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-29T00:37:51Z",
+      "side": 1,
+      "message": "Can shrink this to 400. The adjust lines 33, 78, etc accordingly.",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "561c80551b23d6c9398e584c947380f3d26ad7ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
