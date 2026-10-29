@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77e0b123_1536cd3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T17:31:32Z",
+      "side": 1,
+      "message": "I think the problem here is more architectural and fundamental and should not be spot patched like this. Patches like this confuse the issue and make the tangle of overlapping bugs even more complicated.\n\nSo my vote on this CL is -1.",
+      "revId": "57a5f35cca38e316eee8949e22343a362b2d09ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2e38f48_3bdcee6f",
         "filename": "core/fpdftext/cpdf_textpage.cpp",
         "patchSetId": 5
