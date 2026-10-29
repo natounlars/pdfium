@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5628b85a_8b085812",
+        "filename": "xfa/fwl/cfwl_edit_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-29T17:52:44Z",
+      "side": 1,
+      "message": "Is setting this to 255 still useful? I guess this means only the MSE check still applies?",
+      "revId": "64516a1eda14acfa42a49bee8dd87719525f7d79",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
