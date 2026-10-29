@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e38f48_3bdcee6f",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T17:21:53Z",
+      "side": 1,
+      "message": "I don\u0027t think this scheme of using a placeholder character to hack the bidi result is a robust and maintainable way to solve this problem. It\u0027s a bizzare idea to run the bidi algorithm on a string that is not actually the string we\u0027re processing.\n\nSurely there\u0027s a better, more logical way to solve this problem.",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 934,
+        "endChar": 52
+      },
+      "revId": "57a5f35cca38e316eee8949e22343a362b2d09ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3809e97_601ae09a",
+        "filename": "core/fpdftext/cpdf_textpage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-10-29T17:21:53Z",
+      "side": 1,
+      "message": "It\u0027s a very strange concept to lie to AddCharInfo about the rtl status of the text based on whether it is kActualText or not.\n\nI think there\u0027s a larger question here about if AddCharInfo should be doing the mirror char swapping at all. It\u0027s not immediately obvious to me what the answer should be.",
+      "revId": "57a5f35cca38e316eee8949e22343a362b2d09ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
