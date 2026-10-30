@@ -58,6 +58,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ebc269_df8189d3",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ddbfbaf8_24c220b0",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb92edc_94ada726",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-10-29T18:17:59Z",
       "side": 1,
       "message": "nit: We can avoid manual multiplication by 4 if we apply .first() after the reinterpret_span. Probably should have done this at pre-existing line 488 as well.",
+      "range": {
+        "startLine": 469,
+        "startChar": 15,
+        "endLine": 469,
+        "endChar": 31
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a7e4e2_dc3a006f",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb92edc_94ada726",
       "range": {
         "startLine": 469,
         "startChar": 15,
@@ -122,6 +170,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49060f0_ce84821d",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf1118e_b2760881",
+      "range": {
+        "startLine": 672,
+        "startChar": 34,
+        "endLine": 673,
+        "endChar": 76
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76960028_95399116",
@@ -139,6 +211,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4285d05_da77a594",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76960028_95399116",
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaa0d36c_177c86f3",
@@ -152,6 +242,30 @@
       "writtenOn": "2026-10-29T18:17:59Z",
       "side": 1,
       "message": "nit: these comments seem to be implementation details, all the callers really need to knowis that  this is just a SIMD replacement for \u003csomething\u003e. Probably should go in the .cpp file.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff03bfe0_538a1897",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa0d36c_177c86f3",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -185,6 +299,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ffc446_a06cce7a",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65bd9b35_93b82d7f",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 11
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf2ed20_2ddea76a",
@@ -208,6 +346,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be9e215_5bf9b625",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf2ed20_2ddea76a",
+      "range": {
+        "startLine": 939,
+        "startChar": 0,
+        "endLine": 939,
+        "endChar": 66
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c50e47d4_4325a14b",
@@ -221,6 +383,30 @@
       "writtenOn": "2026-10-29T18:17:59Z",
       "side": 1,
       "message": "nit: could probably zip, but as you like.",
+      "range": {
+        "startLine": 960,
+        "startChar": 1,
+        "endLine": 962,
+        "endChar": 3
+      },
+      "revId": "2c70073fa6f9e305dd3c13b4460025f9092002a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22c1cc0_281cc9f3",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-10-30T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50e47d4_4325a14b",
       "range": {
         "startLine": 960,
         "startChar": 1,
