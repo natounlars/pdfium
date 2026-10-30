@@ -2935,10 +2935,10 @@ CXFA_Node::BoolScriptResult CXFA_Node::ExecuteBoolScript(
   context->SetRunAtType(script->GetRunAt());
 
   std::vector<cppgc::Persistent<CXFA_Node>> refNodes;
-  if (pEventParam->type_ == XFA_EVENT_InitCalculate ||
-      pEventParam->type_ == XFA_EVENT_Calculate) {
-    context->SetNodesOfRunScript(&refNodes);
-  }
+  const bool needs_ref_nodes = pEventParam->type_ == XFA_EVENT_InitCalculate ||
+                               pEventParam->type_ == XFA_EVENT_Calculate;
+  CFXJSE_Engine::ScriptNodeArrayScope node_array_scope(
+      context, needs_ref_nodes ? &refNodes : nullptr);
 
   CFXJSE_Context::ExecutionResult exec_result;
   {
@@ -2988,7 +2988,6 @@ CXFA_Node::BoolScriptResult CXFA_Node::ExecuteBoolScript(
       }
     }
   }
-  context->SetNodesOfRunScript(nullptr);
 
   return {iRet, !value.IsEmpty() && fxv8::IsBoolean(value) &&
                     fxv8::ReentrantToBooleanHelper(isolate, value)};
