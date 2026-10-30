@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97672e2_f6f90752",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-30T21:05:30Z",
+      "side": 1,
+      "message": "Nit: the removed formula is `1 - min(1, C + K)` (`(1 - C) * (1 - K)` is the `bTransMask` branch).",
+      "isAi": true,
+      "revId": "07cf4e3e66f4405cdc31f43de3dfe9cb9d7f26c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca04b3e_b53128b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-30T21:05:30Z",
+      "side": 1,
+      "message": "Maybe this instead:\n\n```\n1. CPDF_DeviceCS::TranslateImageLine() is unreachable because CPDF_DIB\n   resets EnableStdConversion() when image loading finishes, before\n   CPDF_DIB::GetScanline() translates scanlines.\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "07cf4e3e66f4405cdc31f43de3dfe9cb9d7f26c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb50e37_ad59d6c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-10-30T21:05:30Z",
+      "side": 1,
+      "message": "Nit: `This CL`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "07cf4e3e66f4405cdc31f43de3dfe9cb9d7f26c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
