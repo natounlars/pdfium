@@ -56,13 +56,16 @@ sk_sp<SkFontMgr> CreateSkiaFontManagerFallback(
 // static
 sk_sp<SkFontMgr> CreateSkiaFontManager(CFX_FontMgr::FontBackend backend) {
 #if BUILDFLAG(IS_WIN)
-  return SkFontMgr_New_DirectWrite();
-#elif BUILDFLAG(IS_APPLE)
-  return SkFontMgr_New_CoreText(nullptr);
-#else
-  // This is a SkFontMgr which will use FreeType to decode font data.
-  return CreateSkiaFontManagerFallback(backend);
+  if (backend != CFX_FontMgr::FontBackend::kFontations) {
+    return SkFontMgr_New_DirectWrite();
+  }
 #endif
+#if BUILDFLAG(IS_APPLE)
+  if (backend != CFX_FontMgr::FontBackend::kFontations) {
+    return SkFontMgr_New_CoreText(nullptr);
+  }
+#endif
+  return CreateSkiaFontManagerFallback(backend);
 }
 #endif  // defined(PDF_USE_SKIA)
 }  // namespace
