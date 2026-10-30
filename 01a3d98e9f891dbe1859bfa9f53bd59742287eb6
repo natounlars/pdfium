@@ -16,6 +16,23 @@
       "message": "Lei, can you please trigger dry-run for this? Thanks!",
       "revId": "01a3d98e9f891dbe1859bfa9f53bd59742287eb6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a894c7_326a7016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3664505
+      },
+      "writtenOn": "2026-10-30T01:39:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "01a3d98e9f891dbe1859bfa9f53bd59742287eb6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
