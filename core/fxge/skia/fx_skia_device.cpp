@@ -72,6 +72,7 @@
 #include "third_party/skia/include/core/SkShader.h"
 #include "third_party/skia/include/core/SkStream.h"
 #include "third_party/skia/include/core/SkSurface.h"
+#include "third_party/skia/include/core/SkSurfaceProps.h"
 #include "third_party/skia/include/core/SkTextBlob.h"
 #include "third_party/skia/include/core/SkTileMode.h"
 #include "third_party/skia/include/core/SkTypeface.h"
@@ -735,8 +736,19 @@ CFX_SkiaDeviceDriver::CFX_SkiaDeviceDriver(
 
   SkImageInfo imageInfo = SkImageInfo::Make(
       bitmap_->GetWidth(), bitmap_->GetHeight(), color_type, alpha_type);
-  surface_ = SkSurfaces::WrapPixels(
-      imageInfo, bitmap_->GetWritableBuffer().data(), bitmap_->GetPitch());
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (CFX_GEModule::IsFontations()) {
+    const SkSurfaceProps props(/*flags=*/0, kUnknown_SkPixelGeometry,
+                               /*textContrast=*/0.0f, /*textGamma=*/1.0f);
+    surface_ =
+        SkSurfaces::WrapPixels(imageInfo, bitmap_->GetWritableBuffer().data(),
+                               bitmap_->GetPitch(), &props);
+  }
+#endif
+  if (!surface_) {
+    surface_ = SkSurfaces::WrapPixels(
+        imageInfo, bitmap_->GetWritableBuffer().data(), bitmap_->GetPitch());
+  }
   canvas_ = surface_->getCanvas();
 }
 

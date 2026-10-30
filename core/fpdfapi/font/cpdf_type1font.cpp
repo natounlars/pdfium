@@ -138,8 +138,12 @@ void CPDF_Type1Font::LoadGlyphMap() {
   }
 
 #if BUILDFLAG(IS_APPLE)
+#if defined(PDF_ENABLE_FONTATIONS)
+  bool bCoreText = !CFX_GEModule::IsFontations();
+#else
   bool bCoreText = true;
-  if (!font_.GetPlatformFont()) {
+#endif
+  if (bCoreText && !font_.GetPlatformFont()) {
     if (font_.GetPsName() == "DFHeiStd-W5") {
       bCoreText = false;
     }
@@ -162,7 +166,9 @@ void CPDF_Type1Font::LoadGlyphMap() {
           uint16_t unicode = prefix[j] * 256 + charcode;
           glyph_index_[charcode] = face->GetCharIndex(unicode);
 #if BUILDFLAG(IS_APPLE)
-          CalcExtGID(charcode);
+          if (bCoreText) {
+            CalcExtGID(charcode);
+          }
 #endif
           if (glyph_index_[charcode]) {
             bGotOne = true;
@@ -195,14 +201,18 @@ void CPDF_Type1Font::LoadGlyphMap() {
       glyph_index_[charcode] =
           face->GetCharIndex(encoding_.UnicodeFromCharCode(charcode));
 #if BUILDFLAG(IS_APPLE)
-      CalcExtGID(charcode);
+      if (bCoreText) {
+        CalcExtGID(charcode);
+      }
 #endif
       if (glyph_index_[charcode] == 0 &&
           UNSAFE_TODO(strcmp(name, kNotDef)) == 0) {
         encoding_.SetUnicode(charcode, 0x20);
         glyph_index_[charcode] = face->GetCharIndex(0x20);
 #if BUILDFLAG(IS_APPLE)
-        CalcExtGID(charcode);
+        if (bCoreText) {
+          CalcExtGID(charcode);
+        }
 #endif
       }
     }

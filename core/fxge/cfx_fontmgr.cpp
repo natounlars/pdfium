@@ -32,9 +32,9 @@
 #endif  // BUILDFLAG(IS_WIN)
 #endif  // PDF_USE_SKIA
 
+#if defined(PDF_USE_SKIA)
 namespace {
 
-#if defined(PDF_USE_SKIA)
 // A singleton SkFontMgr which can be used to decode raw font data or
 // otherwise get access to system fonts.
 sk_sp<SkFontMgr> CreateSkiaFontManagerFallback(
@@ -46,29 +46,31 @@ sk_sp<SkFontMgr> CreateSkiaFontManagerFallback(
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 #if defined(PDF_ENABLE_FREETYPE)
-  // This is a SkFontMgr which will use FreeType to decode font data.
-  return SkFontMgr_New_Custom_Empty();
-#else
-  return nullptr;
+  if (backend == CFX_FontMgr::FontBackend::kFreeType) {
+    // This is a SkFontMgr which will use FreeType to decode font data.
+    return SkFontMgr_New_Custom_Empty();
+  }
 #endif  // defined(PDF_ENABLE_FREETYPE)
+  return nullptr;
 }
 
 // static
 sk_sp<SkFontMgr> CreateSkiaFontManager(CFX_FontMgr::FontBackend backend) {
 #if BUILDFLAG(IS_WIN)
-  if (backend != CFX_FontMgr::FontBackend::kFontations) {
+  if (backend == CFX_FontMgr::FontBackend::kFreeType) {
     return SkFontMgr_New_DirectWrite();
   }
 #endif
 #if BUILDFLAG(IS_APPLE)
-  if (backend != CFX_FontMgr::FontBackend::kFontations) {
+  if (backend == CFX_FontMgr::FontBackend::kFreeType) {
     return SkFontMgr_New_CoreText(nullptr);
   }
 #endif
   return CreateSkiaFontManagerFallback(backend);
 }
-#endif  // defined(PDF_USE_SKIA)
+
 }  // namespace
+#endif  // defined(PDF_USE_SKIA)
 
 CFX_FontMgr::CFX_FontMgr([[maybe_unused]] FontBackend backend)
     :

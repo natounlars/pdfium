@@ -326,6 +326,11 @@ bool CFX_Font::IsSubstFontBold() const {
 #if BUILDFLAG(IS_APPLE)
 bool CFX_Font::ShouldDrawDeviceText(
     const CFX_TextRenderOptions& options) const {
+#if defined(PDF_ENABLE_FONTATIONS)
+  if (CFX_GEModule::IsFontations()) {
+    return true;
+  }
+#endif
   if (options.font_is_cid) {
     return false;
   }

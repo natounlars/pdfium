@@ -95,12 +95,13 @@ TEST_F(CFDETextOutTest, DrawLogicTextBasic) {
   const char* checksum = []() {
 #if defined(PDF_USE_SKIA)
     if (CFX_GEModule::IsSkiaRenderer()) {
+#if defined(PDF_ENABLE_FONTATIONS)
+      if (CFX_GEModule::IsFontations()) {
+        return "08516bd79fb49140f3187ad17b651ab5";
+      }
+#endif
 #if BUILDFLAG(IS_WIN)
       return "02c55ce12d3c31ae32fa08fe59c38996";
-#elif defined(PDF_ENABLE_FONTATIONS)
-      if (CFX_GEModule::IsFontations()) {
-        return "8a6b320f8a4ae1febfc6e50513506dcf";
-      }
 #endif
     }
 #endif
@@ -146,7 +147,7 @@ class CFDETextOutLargeBitmapTest : public CFDETextOutTest {
     if (CFX_GEModule::IsSkiaRenderer()) {
 #if defined(PDF_ENABLE_FONTATIONS)
       if (CFX_GEModule::IsFontations()) {
-        return "8b657167ef063bca5adb38f6a5d5ae54";
+        return "2936c2bbe2344e18352205aeb489555c";
       }
 #endif
       return "e9aaffff1ea680bd5dc40a7b8904788d";
