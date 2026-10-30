@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2670d3_e53cff27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-30T20:28:46Z",
+      "side": 1,
+      "message": "crrev.com/c/8694745",
+      "revId": "8c12643d40e431c9b62b973801f4194c27e2793a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fd022b_c8ca4166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-10-30T20:28:46Z",
+      "side": 1,
+      "message": "Thanks for getting rid of this half-baked code. I\u0027m hoping the PDFium -\u003e Chromium auto-roller would run soonish, so this CL can be its own DEPS roll into Chromium.",
+      "revId": "8c12643d40e431c9b62b973801f4194c27e2793a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
