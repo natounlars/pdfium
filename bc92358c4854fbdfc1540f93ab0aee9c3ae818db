@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36827c04_a74f28d8",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-30T08:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffbe32dc_c2218862",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "639124d2_a57db3b3",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-10-29T18:27:09Z",
       "side": 1,
       "message": "I think we need to do some converging between this test and ActualTextRtl. I think the reason this test is different is:\n\n 1. This test uses RTL text inside the marked content sequence which changes the branching of the code that processes this (even though logically the underlying glyphs shouldn\u0027t matter)\n 2. This test includes numbers and punctation which involves some branches not covered by the previous one\n \nSo really I think these should be the same test and potentially you could just add your new cases to that one but also that test is getting pretty big so maybe it makes sense to break it up like this.\n\nSo maybe what I\u0027m asking for here is to just rename the test suite. \"Glyphs\" covers 1 but not 2. Maybe it would also help to have a comment explaining these differences so in the future someone can clean up this situation.",
+      "range": {
+        "startLine": 2580,
+        "startChar": 29,
+        "endLine": 2580,
+        "endChar": 50
+      },
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a268ca62_da5c3b7d",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-30T08:53:30Z",
+      "side": 1,
+      "message": "Renamed to ActualTextOnRtlGlyphsWithNumbersAndPunctuation and added a comment explaining how it differs from ActualTextRtl.",
+      "parentUuid": "639124d2_a57db3b3",
       "range": {
         "startLine": 2580,
         "startChar": 29,
@@ -76,6 +118,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "461687fe_c8a52d9c",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2593,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-30T08:53:30Z",
+      "side": 1,
+      "message": "Done, all TODOs now list the expected arrays.",
+      "parentUuid": "ff21a8eb_480ee014",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa7aae91_c20c2182",
@@ -89,6 +149,24 @@
       "writtenOn": "2026-10-29T18:27:09Z",
       "side": 1,
       "message": "Nit: I\u0027d maybe leave this one out since the test purports to be a test of /ActualText and this is not /ActualText. It\u0027s still probably useful coverage though to have the /ToUnicode test it just doesn\u0027t really logically belong in this test case.\n\nKind of debatable, I wouldn\u0027t be upset if this got left in.",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34226edd_ddcfbb73",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-30T08:53:30Z",
+      "side": 1,
+      "message": "I kept this one as a contrast: the same glyphs come out right without /ActualText, which shows the other lines go wrong because of /ActualText. Happy to drop it if you prefer.",
+      "parentUuid": "aa7aae91_c20c2182",
       "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -142,6 +220,24 @@
       "side": 1,
       "message": "Just to clairfy, the issue is in my test case the consecutive /ActualText spans are all RTL. In this case numbers have bidi class EN which is a weak ordering class. So it\u0027s not specified that they should be treated as RTL just because there are other nearby RTL segments. It\u0027s a similar issue with the punctuation.",
       "parentUuid": "5a3394bd_2f7a817b",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dcb10eb_502734c0",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5219827
+      },
+      "writtenOn": "2026-10-30T08:53:30Z",
+      "side": 1,
+      "message": "Removed the whole case. Agreed that digits and punctuation next to RTL /ActualText are underspecified.",
+      "parentUuid": "c176e944_6358d2a1",
       "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
