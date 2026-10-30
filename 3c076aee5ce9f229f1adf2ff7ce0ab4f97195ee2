@@ -22,6 +22,30 @@
       },
       "revId": "3c076aee5ce9f229f1adf2ff7ce0ab4f97195ee2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262a8a63_7648af70",
+        "filename": "fpdfsdk/fpdf_view_embeddertest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-30T20:16:55Z",
+      "side": 1,
+      "message": "Ooops.  Meant to fix that before landing ... done.",
+      "parentUuid": "58cb634d_cff17197",
+      "range": {
+        "startLine": 2104,
+        "startChar": 29,
+        "endLine": 2104,
+        "endChar": 45
+      },
+      "revId": "3c076aee5ce9f229f1adf2ff7ce0ab4f97195ee2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
