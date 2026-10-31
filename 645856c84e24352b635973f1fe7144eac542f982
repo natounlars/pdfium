@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea074f3_3c5a4da8",
+        "filename": "core/fpdfapi/page/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-10-31T16:46:40Z",
+      "side": 1,
+      "message": "This is screaming \"Layering Violation !!!\" at me :) ... this pixel-processing foo should live in either fxge or fxcodec as a function to be called there ... where it already depends on libyuv.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0813ac1_fa1ffe91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/BUILD.gn",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "645856c84e24352b635973f1fe7144eac542f982",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
