@@ -6,6 +6,7 @@ specific_include_rules = {
     '+third_party/skia/include',
   ],
   "fx_codec\\.cpp": [
+    '+third_party/libyuv/include/libyuv/convert_from_argb.h',
     '+third_party/libyuv/include/libyuv/planar_functions.h',
   ],
 }

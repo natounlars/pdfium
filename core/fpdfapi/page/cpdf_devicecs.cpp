@@ -97,10 +97,18 @@ void CPDF_DeviceCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
         rgb_out = rgb_out.subspan<1u>();
       }
       break;
-    case Family::kDeviceRGB:
+    case Family::kDeviceRGB: {
       CHECK(!bTransMask);  // bTransMask only allowed for CMYK colorspaces.
-      fxcodec::ReverseRGB(dest_span, src_span, pixels);
+      const size_t count = pdfium::checked_cast<size_t>(pixels);
+      auto dst_pixels =
+          fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_span).first(
+              count);
+      auto src_pixels =
+          fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_span).first(
+              count);
+      fxcodec::RGBToBGR(dst_pixels, src_pixels);
       break;
+    }
     case Family::kDeviceCMYK: {
       auto cmyk_in =
           fxcrt::reinterpret_span<const FX_CMYK_STRUCT<uint8_t>>(src_span);
