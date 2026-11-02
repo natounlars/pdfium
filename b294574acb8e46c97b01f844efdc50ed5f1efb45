@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "219d0091_fb47663d",
+        "filename": "core/fpdfdoc/cpdf_structtree.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-02T07:26:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433702d6_6fc7a51d",
+      "revId": "b294574acb8e46c97b01f844efdc50ed5f1efb45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d3f41f6_cc7944bb",
@@ -37,6 +55,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91b80e7_1e4b770b",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-02T07:26:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d3f41f6_cc7944bb",
+      "revId": "b294574acb8e46c97b01f844efdc50ed5f1efb45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e050f7a_4edfc52d",
@@ -51,6 +87,24 @@
       "side": 1,
       "message": "Nit: use `crbug.com/562574833` since 42270779 was closed in favor of it.",
       "isAi": true,
+      "revId": "b294574acb8e46c97b01f844efdc50ed5f1efb45",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092a247c_60c87691",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-02T07:26:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e050f7a_4edfc52d",
       "revId": "b294574acb8e46c97b01f844efdc50ed5f1efb45",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
