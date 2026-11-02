@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f673aacf_76b6dc75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-02T22:30:45Z",
+      "side": 1,
+      "message": "Is there an associated bug for this?",
+      "revId": "1f43fe679ee9291591d6a7ce519600593cadcdc6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753dd353_e87db4f2",
+        "filename": "core/fpdfapi/render/fpdf_render_pattern_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-02T22:30:45Z",
+      "side": 1,
+      "message": "Pixel test?",
+      "revId": "1f43fe679ee9291591d6a7ce519600593cadcdc6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
