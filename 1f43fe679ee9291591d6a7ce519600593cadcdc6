@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34568e9_7e1a64cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-02T23:05:40Z",
+      "side": 1,
+      "message": "Not yet.  I just filed one. This was something the bot noticed ...",
+      "parentUuid": "f673aacf_76b6dc75",
+      "revId": "1f43fe679ee9291591d6a7ce519600593cadcdc6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "753dd353_e87db4f2",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-02T22:30:45Z",
       "side": 1,
       "message": "Pixel test?",
+      "revId": "1f43fe679ee9291591d6a7ce519600593cadcdc6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6866dd_0f5667db",
+        "filename": "core/fpdfapi/render/fpdf_render_pattern_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-02T23:05:40Z",
+      "side": 1,
+      "message": "We don\u0027t care what is renredered so we skip all the diff issues with an embedder tests.",
+      "parentUuid": "753dd353_e87db4f2",
       "revId": "1f43fe679ee9291591d6a7ce519600593cadcdc6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
