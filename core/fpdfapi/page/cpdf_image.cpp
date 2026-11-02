@@ -26,6 +26,7 @@
 #include "core/fpdfapi/parser/cpdf_reference.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fpdfapi/parser/cpdf_string.h"
+#include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
@@ -289,28 +290,29 @@ void CPDF_Image::SetImage(const RetainPtr<CFX_DIBitmap>& pBitmap) {
   DataVector<uint8_t> dest_buf(Fx2DSizeOrDie(dest_pitch, BitmapHeight));
   pdfium::span<uint8_t> dest_span = pdfium::span(dest_buf);
   pdfium::span<const uint8_t> src_span = pBitmap->GetBuffer();
-  const int32_t src_pitch = pBitmap->GetPitch();
+  const size_t src_pitch = pdfium::checked_cast<size_t>(pBitmap->GetPitch());
   if (bCopyWithoutAlpha) {
     for (int32_t i = 0; i < BitmapHeight; i++) {
-      dest_span = fxcrt::spancpy(dest_span, src_span.first(dest_pitch));
-      src_span = src_span.subspan(static_cast<size_t>(src_pitch));
+      fxcrt::spancpy(dest_span.take_first(dest_pitch),
+                     src_span.take_first(src_pitch).first(dest_pitch));
+    }
+  } else if (bpp == 24) {
+    for (int32_t row = 0; row < BitmapHeight; row++) {
+      auto dest_row = fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(
+          dest_span.take_first(dest_pitch));
+      auto src_row = fxcrt::reinterpret_span<const FX_BGR_STRUCT<uint8_t>>(
+          src_span.take_first(src_pitch));
+      fxcodec::RGBToBGR(dest_row,
+                        src_row.first(static_cast<size_t>(BitmapWidth)));
     }
   } else {
-    const size_t src_step = bpp == 24 ? 3 : 4;
     for (int32_t row = 0; row < BitmapHeight; row++) {
-      uint8_t* dest_ptr = dest_span.data();
-      const uint8_t* src_ptr = src_span.data();
-      for (int32_t column = 0; column < BitmapWidth; column++) {
-        UNSAFE_TODO({
-          dest_ptr[0] = src_ptr[2];
-          dest_ptr[1] = src_ptr[1];
-          dest_ptr[2] = src_ptr[0];
-          dest_ptr += 3;
-          src_ptr += src_step;
-        });
-      }
-      dest_span = dest_span.subspan(dest_pitch);
-      src_span = src_span.subspan(static_cast<size_t>(src_pitch));
+      auto dest_row = fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(
+          dest_span.take_first(dest_pitch));
+      auto src_row = fxcrt::reinterpret_span<const FX_BGRA_STRUCT<uint8_t>>(
+          src_span.take_first(src_pitch));
+      fxcodec::RGBAToBGR(dest_row,
+                         src_row.first(static_cast<size_t>(BitmapWidth)));
     }
   }
 

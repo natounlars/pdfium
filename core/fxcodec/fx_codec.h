@@ -10,6 +10,7 @@
 #include <stdint.h>
 
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/fx_dib.h"
 
 namespace fxcodec {
 
@@ -34,9 +35,15 @@ class CFX_DIBAttribute {
 };
 #endif  // PDF_ENABLE_XFA
 
-void ReverseRGB(pdfium::span<uint8_t> pDestBuf,
-                pdfium::span<const uint8_t> pSrcBuf,
-                int pixels);
+void RGBToBGR(pdfium::span<FX_BGR_STRUCT<uint8_t>> dest,
+              pdfium::span<const FX_RGB_STRUCT<uint8_t>> src);
+void RGBToBGR(pdfium::span<FX_RGB_STRUCT<uint8_t>> dest,
+              pdfium::span<const FX_BGR_STRUCT<uint8_t>> src);
+
+void RGBAToBGR(pdfium::span<FX_BGR_STRUCT<uint8_t>> dest,
+               pdfium::span<const FX_RGBA_STRUCT<uint8_t>> src);
+void RGBAToBGR(pdfium::span<FX_RGB_STRUCT<uint8_t>> dest,
+               pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src);
 
 // Can be called only after CFX_GEModule::Create().
 void RegisterEncoders();

@@ -812,7 +812,13 @@ void CPDF_CalRGB::TranslateImageLine(pdfium::span<uint8_t> dest_span,
                                      int image_height,
                                      bool bTransMask) const {
   CHECK(!bTransMask);  // Only applies to CMYK colorspaces.
-  fxcodec::ReverseRGB(dest_span, src_span, pixels);
+  const size_t count = pdfium::checked_cast<size_t>(pixels);
+  auto dst_pixels =
+      fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_span).first(count);
+  auto src_pixels =
+      fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_span).first(
+          count);
+  fxcodec::RGBToBGR(dst_pixels, src_pixels);
 }
 
 CPDF_LabCS::CPDF_LabCS() : CPDF_ColorSpace(Family::kLab) {}
@@ -997,7 +1003,13 @@ void CPDF_ICCBasedCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
   CHECK(!bTransMask);  // Only applies to CMYK colorspaces.
 
   if (profile_->IsSRGB()) {
-    fxcodec::ReverseRGB(dest_span, src_span, pixels);
+    const size_t count = pdfium::checked_cast<size_t>(pixels);
+    auto dst_pixels =
+        fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_span).first(count);
+    auto src_pixels =
+        fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_span).first(
+            count);
+    fxcodec::RGBToBGR(dst_pixels, src_pixels);
     return;
   }
   if (!profile_->IsSupported()) {

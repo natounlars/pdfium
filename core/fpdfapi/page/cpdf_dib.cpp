@@ -552,7 +552,7 @@ bool CPDF_DIB::ComponentCountMatchesColorSpace() const {
 // - no color key mask (its comparisons read components in R,G,B order),
 // - a color space whose whole translation is the bare swap: DeviceRGB,
 //   CalRGB, or ICCBased with an sRGB profile (whose TranslateImageLine()
-//   is exactly fxcodec::ReverseRGB()); every other case goes through a
+//   is exactly fxcodec::RGBToBGR()); every other case goes through a
 //   real conversion,
 // - 3 components at 8 bpc (the swap case).
 bool CPDF_DIB::ShouldDecodeJpegToBgr() const {
@@ -564,7 +564,7 @@ bool CPDF_DIB::ShouldDecodeJpegToBgr() const {
     return true;
   }
   // For an sRGB profile, CPDF_ICCBasedCS::TranslateImageLine() is exactly
-  // fxcodec::ReverseRGB(), so the whole translation is the swap. Any other
+  // fxcodec::RGBToBGR(), so the whole translation is the swap. Any other
   // profile converts through the alternate color space instead, which is not
   // a swap, so those keep the translate path.
   if (family_ == CPDF_ColorSpace::Family::kICCBased &&
@@ -1127,20 +1127,32 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
     return true;
   }
 
+  const size_t width = pdfium::checked_cast<size_t>(GetWidth());
+  auto dest_pixels =
+      fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_scan).first(width);
+  if (components_ == 4 && bpc_ == 8) {
+    auto src_pixels =
+        fxcrt::reinterpret_span<const FX_RGBA_STRUCT<uint8_t>>(src_scan).first(
+            width);
+    fxcodec::RGBAToBGR(dest_pixels, src_pixels);
+    return true;
+  }
+
   if (components_ != 3) {
     return true;
   }
 
-  const size_t width = pdfium::checked_cast<size_t>(GetWidth());
-  auto dest_pixels =
-      fxcrt::reinterpret_span<FX_BGR_STRUCT<uint8_t>>(dest_scan).first(width);
   switch (bpc_) {
-    case 8:
+    case 8: {
       // The whole translation is the per-pixel RGB-to-BGR byte swap;
-      // ReverseRGB() is that swap, in a form the compiler vectorizes
+      // RGBToBGR() is that swap, in a form the compiler vectorizes
       // (the destination scanline buffer never overlaps the source).
-      fxcodec::ReverseRGB(dest_scan, src_scan, GetWidth());
+      auto src_pixels =
+          fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(src_scan).first(
+              width);
+      fxcodec::RGBToBGR(dest_pixels, src_pixels);
       break;
+    }
     case 16: {
       // Keep each component's high byte, in BGR order.
       auto src_pixels =
