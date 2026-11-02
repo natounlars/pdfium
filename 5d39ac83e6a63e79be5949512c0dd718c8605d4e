@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8642b241_8ef62ac4",
+        "filename": "core/fxcrt/autorestorer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-02T23:21:17Z",
+      "side": 1,
+      "message": "U lives for life of AutoRestorer even if there isn\u0027t a place to assign it to.",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "5d39ac83e6a63e79be5949512c0dd718c8605d4e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
