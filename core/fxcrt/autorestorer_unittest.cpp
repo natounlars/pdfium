@@ -46,6 +46,20 @@ TEST(fxcrt, AutoRestorerAbandon) {
   EXPECT_EQ(6, x);
 }
 
+TEST(fxcrt, AutoRestorerNullLocation) {
+  {
+    AutoRestorer<int> restorer(nullptr);
+  }
+  {
+    AutoRestorer<int> restorer(nullptr, 6);
+  }
+}
+
+TEST(fxcrt, AutoRestorerNullLocationMoveOnly) {
+  AutoRestorer<std::unique_ptr<int>> restorer(nullptr,
+                                              std::make_unique<int>(6));
+}
+
 TEST(fxcrt, AutoRestorerUnownedPtr) {
   int x = 5;
   int y = 6;

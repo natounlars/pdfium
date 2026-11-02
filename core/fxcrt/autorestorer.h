@@ -19,13 +19,16 @@ class [[maybe_unused, nodiscard]] AutoRestorer {
   FX_STACK_ALLOCATED();
 
   explicit AutoRestorer(T* location)
-      : location_(location), old_value_(*location) {}
+    requires std::copy_constructible<T>
+      : location_(location), old_value_(location ? *location : T{}) {}
 
   template <typename U>
     requires std::is_assignable_v<T&, U>
   AutoRestorer(T* location, U&& new_value)
       : location_(location),
-        old_value_(std::exchange(*location, std::forward<U>(new_value))) {}
+        old_value_(location
+                       ? std::exchange(*location, std::forward<U>(new_value))
+                       : T{}) {}
 
   ~AutoRestorer() {
     if (location_) {
