@@ -2647,10 +2647,9 @@ TEST_F(FPDFTextEmbedderTest, RtlMultiCharGlyph) {
   ASSERT_TRUE(text_page);
 
   static constexpr auto kExpectedText = std::to_array<unsigned short>(
-      {// TODO(crbug.com/575985355): Should be سلام کلاس لاله, with lam and
-       // alef in ToUnicode order.
-       0x0633, 0x0627, 0x0644, 0x0645, ' ', 0x06a9, 0x0627, 0x0644, 0x0633, ' ',
-       0x0627, 0x0644, 0x0644, 0x0647, '\r', '\n',
+      {// سلام کلاس لاله, with lam and alef in ToUnicode order:
+       0x0633, 0x0644, 0x0627, 0x0645, ' ', 0x06a9, 0x0644, 0x0627, 0x0633, ' ',
+       0x0644, 0x0627, 0x0644, 0x0647, '\r', '\n',
        // سلام کلاس لاله (mirrored matrix):
        0x0633, 0x0644, 0x0627, 0x0645, ' ', 0x06a9, 0x0644, 0x0627, 0x0633, ' ',
        0x0644, 0x0627, 0x0644, 0x0647, '\0'});
