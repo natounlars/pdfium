@@ -19,6 +19,7 @@
 #include "core/fpdfapi/page/cpdf_pattern.h"
 #include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_object.h"
+#include "core/fxcrt/autorestorer.h"
 #include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/observed_ptr.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -66,6 +67,20 @@ class CPDF_ColorSpace : public Retainable, public Observable {
     kDeviceN = 9,
     kIndexed = 10,
     kPattern = 11,
+  };
+
+  class [[nodiscard]] ScopedStdConversion {
+   public:
+    FX_STACK_ALLOCATED();
+
+    ScopedStdConversion(CPDF_ColorSpace* cs, bool value);
+    ~ScopedStdConversion();
+
+    ScopedStdConversion(const ScopedStdConversion&) = delete;
+    ScopedStdConversion& operator=(const ScopedStdConversion&) = delete;
+
+   private:
+    AutoRestorer<bool> restorer_;
   };
 
   static void InitializeGlobals();
@@ -124,7 +139,7 @@ class CPDF_ColorSpace : public Retainable, public Observable {
                                   int image_width,
                                   int image_height,
                                   bool is_transparency_mask) const;
-  virtual void EnableStdConversion(bool bEnabled);
+
   virtual bool IsNormal() const;
 
   // Returns `this` as a CPDF_PatternCS* if `this` is a pattern.
@@ -146,7 +161,7 @@ class CPDF_ColorSpace : public Retainable, public Observable {
   // components count.
   void SetComponentsForStockCS(uint32_t nComponents);
 
-  bool IsStdConversionEnabled() const { return std_conversion_ != 0; }
+  bool IsStdConversionEnabled() const { return std_conversion_; }
   bool HasSameArray(const CPDF_Object* pObj) const { return array_ == pObj; }
 
  private:
@@ -157,7 +172,9 @@ class CPDF_ColorSpace : public Retainable, public Observable {
       ByteStringView bsFamilyName);
 
   const Family family_;
-  uint32_t std_conversion_ = 0;
+  // When true, converts using the equations in ISO 32000-1:2008, 8.6.4.4.
+  // Otherwise, permits conversion using a more visually appealing approach.
+  bool std_conversion_ = false;
   uint32_t components_ = 0;
   RetainPtr<const CPDF_Array> array_;
 };
