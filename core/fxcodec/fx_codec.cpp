@@ -6,11 +6,13 @@
 
 #include "core/fxcodec/fx_codec.h"
 
+#include "core/fxcrt/check_op.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxge/dib/fx_dib.h"
 
 #if defined(PDF_USE_LIBYUV)
+#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
 #include "third_party/libyuv/include/libyuv/planar_functions.h"
 #else
 #include <utility>
@@ -44,36 +46,51 @@ CFX_DIBAttribute::CFX_DIBAttribute() = default;
 CFX_DIBAttribute::~CFX_DIBAttribute() = default;
 #endif  // PDF_ENABLE_XFA
 
-void ReverseRGB(pdfium::span<uint8_t> pDestBuf,
-                pdfium::span<const uint8_t> pSrcBuf,
-                int pixels) {
-  const size_t count = pdfium::checked_cast<size_t>(pixels);
-  auto dst_span =
-      fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(pDestBuf).first(count);
-
-  const auto src_span =
-      fxcrt::reinterpret_span<const FX_RGB_STRUCT<uint8_t>>(pSrcBuf).first(
-          count);
-
+void RGBToBGR(pdfium::span<FX_BGR_STRUCT<uint8_t>> dest,
+              pdfium::span<const FX_RGB_STRUCT<uint8_t>> src) {
+  CHECK_LE(src.size(), dest.size());
+  const int pixels = pdfium::checked_cast<int>(src.size());
 #if defined(PDF_USE_LIBYUV)
-  libyuv::RGB24ToRAW(pdfium::as_bytes(src_span).data(), 0,
-                     pdfium::as_writable_bytes(dst_span).data(), 0, pixels, 1);
+  libyuv::RGB24ToRAW(pdfium::as_bytes(src).data(), 0,
+                     pdfium::as_writable_bytes(dest).data(), 0, pixels, 1);
 #else
-  if (dst_span.data() == src_span.data()) {
-    for (auto& pix : dst_span) {
+  if (reinterpret_cast<const void*>(dest.data()) ==
+      reinterpret_cast<const void*>(src.data())) {
+    for (auto& pix : dest.first(src.size())) {
       std::swap(pix.red, pix.blue);
     }
     return;
   }
-  for (auto [src_pix, dst_pix] : fxcrt::Zip(src_span, dst_span)) {
-    // Compiler can't prove `src_span` and `dst_span` aren't aliased, so use
-    // locals to avoid interleaved loads/stores.
+  for (auto [src_pix, dst_pix] : fxcrt::Zip(src, dest)) {
+    // Compiler can't prove `src` and `dest` aren't aliased, so use locals to
+    // avoid interleaved loads/stores.
     const uint8_t blue = src_pix.blue;
     const uint8_t green = src_pix.green;
     const uint8_t red = src_pix.red;
-    dst_pix.red = blue;
+    dst_pix.blue = blue;
     dst_pix.green = green;
-    dst_pix.blue = red;
+    dst_pix.red = red;
+  }
+#endif
+}
+
+void RGBAToBGR(pdfium::span<FX_BGR_STRUCT<uint8_t>> dest,
+               pdfium::span<const FX_RGBA_STRUCT<uint8_t>> src) {
+  CHECK_LE(src.size(), dest.size());
+  const int pixels = pdfium::checked_cast<int>(src.size());
+#if defined(PDF_USE_LIBYUV)
+  libyuv::ARGBToRAW(pdfium::as_bytes(src).data(), 0,
+                    pdfium::as_writable_bytes(dest).data(), 0, pixels, 1);
+#else
+  for (auto [src_pix, dst_pix] : fxcrt::Zip(src, dest)) {
+    // Compiler can't prove `src` and `dest` aren't aliased, so use locals to
+    // avoid interleaved loads/stores.
+    const uint8_t blue = src_pix.blue;
+    const uint8_t green = src_pix.green;
+    const uint8_t red = src_pix.red;
+    dst_pix.blue = blue;
+    dst_pix.green = green;
+    dst_pix.red = red;
   }
 #endif
 }
