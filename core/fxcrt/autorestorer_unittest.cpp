@@ -46,6 +46,35 @@ TEST(fxcrt, AutoRestorerAbandon) {
   EXPECT_EQ(6, x);
 }
 
+TEST(fxcrt, AutoRestorerNullLocation) {
+  {
+    AutoRestorer<int> restorer(nullptr);
+  }
+  {
+    AutoRestorer<int> restorer(nullptr, 6);
+  }
+}
+
+TEST(fxcrt, AutoRestorerNullLocationMoveOnly) {
+  struct CustomDeleter {
+    void operator()(int* p) const {
+      if (deleted) {
+        *deleted = true;
+      }
+      delete p;
+    }
+    UnownedPtr<bool> deleted;
+  };
+  bool deleted = false;
+  using CustomPtr = std::unique_ptr<int, CustomDeleter>;
+  {
+    AutoRestorer<CustomPtr> restorer(
+        nullptr, CustomPtr(new int(6), CustomDeleter{&deleted}));
+    EXPECT_FALSE(deleted);
+  }
+  EXPECT_TRUE(deleted);
+}
+
 TEST(fxcrt, AutoRestorerUnownedPtr) {
   int x = 5;
   int y = 6;

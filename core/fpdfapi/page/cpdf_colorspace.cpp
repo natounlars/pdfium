@@ -659,13 +659,11 @@ void CPDF_ColorSpace::TranslateImageLine(pdfium::span<uint8_t> dest_span,
   });
 }
 
-void CPDF_ColorSpace::EnableStdConversion(bool bEnabled) {
-  if (bEnabled) {
-    std_conversion_++;
-  } else if (std_conversion_) {
-    std_conversion_--;
-  }
-}
+CPDF_ColorSpace::ScopedStdConversion::ScopedStdConversion(CPDF_ColorSpace* cs,
+                                                          bool value)
+    : restorer_(cs ? &cs->std_conversion_ : nullptr, value) {}
+
+CPDF_ColorSpace::ScopedStdConversion::~ScopedStdConversion() = default;
 
 bool CPDF_ColorSpace::IsNormal() const {
   return GetFamily() == Family::kDeviceGray ||
