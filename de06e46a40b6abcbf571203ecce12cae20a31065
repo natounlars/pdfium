@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eee4ca9_412cc7bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-02T07:44:40Z",
+      "side": 1,
+      "message": "Hi @andyphan@chromium.org, apologies for the delay in getting back to this. PS19 addresses your comments; see replies inline. I left the annot-count thread open since the result differs from what we expected. Could a reviewer please trigger a CQ dry run? Thanks!",
+      "revId": "de06e46a40b6abcbf571203ecce12cae20a31065",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "273c3c08_e66b85b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-02T07:44:40Z",
+      "side": 1,
+      "message": "Done. Added \"See ISO 32000-1:2008, section 12.5.3, Table 165.\"",
+      "parentUuid": "f63c2c11_618a12b3",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7c968358_357100a1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 16
@@ -127,6 +151,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99daaf7c_ebac25cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-02T07:44:40Z",
+      "side": 1,
+      "message": "Done. Ran optipng -o7 on all 12 expectation PNGs. It\u0027s lossless; I checked that the decoded pixels are identical to the previous images.",
+      "parentUuid": "2a9aee54_d0020a65",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74423670_6cce4717",
@@ -140,6 +182,24 @@
       "writtenOn": "2026-08-03T22:29:03Z",
       "side": 1,
       "message": "While we\u0027re here, want to do the Hidden flag too? ISO 32000-1:2008, Table 165.",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af933fb9_8235c4a5",
+        "filename": "fpdfsdk/fpdf_flatten.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-02T07:44:40Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! I looked into it, and it seems the Hidden flag is already handled a few lines above this: ParserAnnots() skips any annotation with kHidden set (if (nAnnotFlag \u0026 pdfium::annotation_flags::kHidden) continue;, line 136), before the display/print branch. As far as I can tell, that covers both FLAT_NORMALDISPLAY and FLAT_PRINT, which matches Table 165 saying Hidden annotations should be neither displayed nor printed.\n\nThe issue this CL fixes is that the NORMALDISPLAY branch checked kInvisible, which per Table 165 only applies to non-standard annotation types with no handler, instead of kNoView.\n\nIf you\u0027d like, I\u0027m happy to add a test case for the Hidden flag as well. Please let me know if I\u0027ve missed anything!",
+      "parentUuid": "74423670_6cce4717",
       "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -163,6 +223,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fe464bd_4d67c981",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-02T07:44:40Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I added the check, but when I ran it the count after flattening came out as 0 rather than initial_annot_count. As far as I can tell, on success FPDFPage_Flatten() removes the page\u0027s whole /Annots array (pPageDict-\u003eRemoveFor(kAnnots) at the end of the function), including annotations it skipped. So the NoView annotations aren\u0027t kept as annotations; they just aren\u0027t drawn into the page content, which is what the PNG expectation checks. I added a comment in the test explaining this.\n\nThe count is also 0 without this fix, so this check documents the existing behavior rather than testing the fix itself.\n\nI wasn\u0027t sure whether flatten is meant to drop skipped annotations like this, or whether they should be kept on the page. If you think they should be kept, I\u0027m happy to look into it, here or in a follow-up CL, whichever you prefer. Please let me know if I\u0027ve misunderstood anything here.",
+      "parentUuid": "b884d61b_702cc2ff",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f105d664_fc1dde11",
         "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
         "patchSetId": 16
@@ -174,6 +252,24 @@
       "writtenOn": "2026-08-03T22:29:03Z",
       "side": 1,
       "message": "Same here, but I think it should be 0?",
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a9ca96_0b5b6698",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-02T07:44:40Z",
+      "side": 1,
+      "message": "Done. Added EXPECT_EQ(0, FPDFPage_GetAnnotCount(page.get())), and you\u0027re right, it\u0027s 0.",
+      "parentUuid": "f105d664_fc1dde11",
       "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -191,6 +287,30 @@
       "writtenOn": "2026-08-03T22:29:03Z",
       "side": 1,
       "message": "Is having both `_print` suffixes redundant?",
+      "range": {
+        "startLine": 236,
+        "startChar": 70,
+        "endLine": 236,
+        "endChar": 76
+      },
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286f62b2_01fcb0a6",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-02T07:44:40Z",
+      "side": 1,
+      "message": "Yes. Renamed the suffix to flatten_noview_print_annot and renamed the 6 expectation PNGs to match.",
+      "parentUuid": "94cf213e_8d2d84ce",
       "range": {
         "startLine": 236,
         "startChar": 70,
