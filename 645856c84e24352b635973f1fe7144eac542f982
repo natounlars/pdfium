@@ -40,6 +40,70 @@
       ],
       "revId": "645856c84e24352b635973f1fe7144eac542f982",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ca926a_9d67581f",
+        "filename": "core/fpdfapi/page/cpdf_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-02T17:57:07Z",
+      "side": 1,
+      "message": "In other words, if fxcodec::ARGBToRaw() existed and wrapped this #ifdef, we\u0027d avoid new deps?",
+      "range": {
+        "startLine": 312,
+        "startChar": 12,
+        "endLine": 312,
+        "endChar": 21
+      },
+      "revId": "645856c84e24352b635973f1fe7144eac542f982",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35303c4_cea29743",
+        "filename": "core/fpdfapi/page/cpdf_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-02T17:57:07Z",
+      "side": 1,
+      "message": "much like the above, I think I\u0027d be happier if we didn\u0027t trust yuv to not overflow on image dimensions and did the same span operations here per-line.  This would be slower, but ...",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e57ed0b_6e5800d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fpdfapi/page/cpdf_image.cpp",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 314,
+                "endChar": 0
+              },
+              "replacement": "    for (int32_t row \u003d 0; row \u003c BitmapHeight; row++) {\n      libyuv::ARGBToRAW(src_span.data(), src_pitch, dest_span.data(),\n                        dest_pitch, BitmapWidth, 1);\n      dest_span \u003d dest_span.subspan(dest_pitch);\n      src_span \u003d src_span.subspan(static_cast\u003csize_t\u003e(src_pitch));\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "645856c84e24352b635973f1fe7144eac542f982",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
