@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ba8721_b7d84382",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-02T17:41:37Z",
+      "side": 1,
+      "message": "This rev is about a year old, as are all the other changes. Are we sure the bots are picking up the right versions?",
+      "range": {
+        "startLine": 9,
+        "startChar": 95,
+        "endLine": 9,
+        "endChar": 107
+      },
+      "revId": "d363cc3f46f411a5be9ea426c6d763c7d82c50c8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
