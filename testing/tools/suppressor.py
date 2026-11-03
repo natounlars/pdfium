@@ -42,10 +42,10 @@ def _ParseFuzzyAction(token):
 # Legal values for each predicate column, keyed by column index. Column 0 is
 # the test file name, which is unconstrained.
 _VALID_COLUMN_VALUES = {
-    1: {'*', 'win', 'mac', 'mac_arm', 'mac_x86', 'linux'},
-    2: {'*', 'nov8', 'v8', 'xfa'},
-    3: {'*', 'agg', 'gdi', 'gdi_agg', 'gdi_skia', 'skia'},
-    4: {'*', 'freetype', 'fontations'},
+    1: {'*', 'nov8', 'v8', 'xfa'},
+    2: {'*', 'agg', 'gdi', 'gdi_agg', 'gdi_skia', 'skia'},
+    3: {'*', 'freetype', 'fontations'},
+    4: {'*', 'win', 'mac', 'mac_arm', 'mac_x86', 'linux'},
 }
 
 # Legal keywords for the action in column 5.
@@ -70,8 +70,8 @@ def _ParseAction(token):
 
 
 def _SuppressionSpecificity(item):
-  """Scores columns 1-4 as a little-endian specificity bitmask."""
-  return sum((item[col] != '*') << (col - 1) for col in range(1, 5))
+  """Scores columns 1-4 as a big-endian specificity bitmask."""
+  return sum((item[col] != '*') << (4 - col) for col in range(1, 5))
 
 
 class Suppressor:
@@ -151,15 +151,15 @@ class Suppressor:
 
   def _MatchSuppression(self, item, os_name, mac_platform, engine,
                         rendering_option, font_engine):
-    os_column = item[1].split(",")
-    engine_column = item[2].split(",")
-    rendering_option_column = item[3].split(",")
-    font_engine_column = item[4].split(",")
-    return (Suppressor._MatchOs(os_name, mac_platform, os_column) and
-            ('*' in engine_column or engine in engine_column) and
+    engine_column = item[1].split(",")
+    rendering_option_column = item[2].split(",")
+    font_engine_column = item[3].split(",")
+    os_column = item[4].split(",")
+    return (('*' in engine_column or engine in engine_column) and
             Suppressor._MatchRenderer(rendering_option,
                                       rendering_option_column) and
-            ('*' in font_engine_column or font_engine in font_engine_column))
+            ('*' in font_engine_column or font_engine in font_engine_column) and
+            Suppressor._MatchOs(os_name, mac_platform, os_column))
 
   def IsResultSuppressed(self, input_filename):
     if input_filename in self.suppression_set:
