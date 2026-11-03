@@ -463,4 +463,174 @@ TEST(fxcodec, YUV420ToRGB) {
   FX_Free(img.comps);
 }
 
+TEST(fxcodec, YUV422ToRGB) {
+  opj_image_comp_t u = {};
+  u.dx = 2;
+  u.dy = 1;
+  u.w = 16;
+  u.h = 16;
+  u.prec = 8;
+  u.bpp = 8;
+  opj_image_comp_t v = {};
+  v.dx = 2;
+  v.dy = 1;
+  v.w = 16;
+  v.h = 16;
+  v.prec = 8;
+  v.bpp = 8;
+  opj_image_comp_t y = {};
+  y.dx = 1;
+  y.dy = 1;
+  y.w = 32;
+  y.h = 16;
+  y.prec = 8;
+  y.bpp = 8;
+  opj_image_t img = {};
+  img.numcomps = 3;
+  img.color_space = OPJ_CLRSPC_SYCC;
+  img.comps = FX_Alloc(opj_image_comp_t, 3);
+  img.x1 = y.w;
+  img.y1 = y.h;
+  y.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(y.w * y.h * sizeof(OPJ_INT32)));
+  v.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(v.w * v.h * sizeof(OPJ_INT32)));
+  u.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(u.w * u.h * sizeof(OPJ_INT32)));
+
+  UNSAFE_TODO({
+    FXSYS_memset(y.data, 1, y.w * y.h * sizeof(OPJ_INT32));
+    FXSYS_memset(u.data, 0, u.w * u.h * sizeof(OPJ_INT32));
+    FXSYS_memset(v.data, 0, v.w * v.h * sizeof(OPJ_INT32));
+    img.comps[0] = y;
+    img.comps[1] = u;
+    img.comps[2] = v;
+    CJPX_Decoder::Sycc422ToRgbForTesting(&img);
+    EXPECT_EQ(32u, img.comps[0].w);
+    EXPECT_EQ(16u, img.comps[0].h);
+    EXPECT_EQ(32u, img.comps[1].w);
+    EXPECT_EQ(16u, img.comps[1].h);
+    EXPECT_EQ(32u, img.comps[2].w);
+    EXPECT_EQ(16u, img.comps[2].h);
+    opj_image_data_free(img.comps[0].data);
+    opj_image_data_free(img.comps[1].data);
+    opj_image_data_free(img.comps[2].data);
+  });
+  FX_Free(img.comps);
+}
+
+TEST(fxcodec, YUV444ToRGB) {
+  opj_image_comp_t u = {};
+  u.dx = 1;
+  u.dy = 1;
+  u.w = 16;
+  u.h = 16;
+  u.prec = 8;
+  u.bpp = 8;
+  opj_image_comp_t v = {};
+  v.dx = 1;
+  v.dy = 1;
+  v.w = 16;
+  v.h = 16;
+  v.prec = 8;
+  v.bpp = 8;
+  opj_image_comp_t y = {};
+  y.dx = 1;
+  y.dy = 1;
+  y.w = 16;
+  y.h = 16;
+  y.prec = 8;
+  y.bpp = 8;
+  opj_image_t img = {};
+  img.numcomps = 3;
+  img.color_space = OPJ_CLRSPC_SYCC;
+  img.comps = FX_Alloc(opj_image_comp_t, 3);
+  img.x1 = y.w;
+  img.y1 = y.h;
+  y.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(y.w * y.h * sizeof(OPJ_INT32)));
+  v.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(v.w * v.h * sizeof(OPJ_INT32)));
+  u.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(u.w * u.h * sizeof(OPJ_INT32)));
+
+  UNSAFE_TODO({
+    FXSYS_memset(y.data, 1, y.w * y.h * sizeof(OPJ_INT32));
+    FXSYS_memset(u.data, 0, u.w * u.h * sizeof(OPJ_INT32));
+    FXSYS_memset(v.data, 0, v.w * v.h * sizeof(OPJ_INT32));
+    img.comps[0] = y;
+    img.comps[1] = u;
+    img.comps[2] = v;
+    CJPX_Decoder::Sycc444ToRgbForTesting(&img);
+    EXPECT_EQ(16u, img.comps[0].w);
+    EXPECT_EQ(16u, img.comps[0].h);
+    EXPECT_EQ(16u, img.comps[1].w);
+    EXPECT_EQ(16u, img.comps[1].h);
+    EXPECT_EQ(16u, img.comps[2].w);
+    EXPECT_EQ(16u, img.comps[2].h);
+    opj_image_data_free(img.comps[0].data);
+    opj_image_data_free(img.comps[1].data);
+    opj_image_data_free(img.comps[2].data);
+  });
+  FX_Free(img.comps);
+}
+
+TEST(fxcodec, ColorSyccToRGB) {
+  opj_image_t img = {};
+  img.numcomps = 2;
+  img.color_space = OPJ_CLRSPC_SYCC;
+  img.comps = FX_Alloc(opj_image_comp_t, 2);
+  CJPX_Decoder::ColorSyccToRgbForTesting(&img);
+  EXPECT_EQ(OPJ_CLRSPC_GRAY, img.color_space);
+  FX_Free(img.comps);
+
+  opj_image_comp_t u = {};
+  u.dx = 1;
+  u.dy = 1;
+  u.w = 16;
+  u.h = 16;
+  u.prec = 8;
+  u.bpp = 8;
+  opj_image_comp_t v = {};
+  v.dx = 1;
+  v.dy = 1;
+  v.w = 16;
+  v.h = 16;
+  v.prec = 8;
+  v.bpp = 8;
+  opj_image_comp_t y = {};
+  y.dx = 1;
+  y.dy = 1;
+  y.w = 16;
+  y.h = 16;
+  y.prec = 8;
+  y.bpp = 8;
+
+  img = {};
+  img.numcomps = 3;
+  img.color_space = OPJ_CLRSPC_SYCC;
+  img.comps = FX_Alloc(opj_image_comp_t, 3);
+  y.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(y.w * y.h * sizeof(OPJ_INT32)));
+  v.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(v.w * v.h * sizeof(OPJ_INT32)));
+  u.data = static_cast<OPJ_INT32*>(
+      opj_image_data_alloc(u.w * u.h * sizeof(OPJ_INT32)));
+
+  UNSAFE_TODO({
+    FXSYS_memset(y.data, 1, y.w * y.h * sizeof(OPJ_INT32));
+    FXSYS_memset(u.data, 0, u.w * u.h * sizeof(OPJ_INT32));
+    FXSYS_memset(v.data, 0, v.w * v.h * sizeof(OPJ_INT32));
+    img.comps[0] = y;
+    img.comps[1] = u;
+    img.comps[2] = v;
+    CJPX_Decoder::ColorSyccToRgbForTesting(&img);
+    EXPECT_EQ(OPJ_CLRSPC_SRGB, img.color_space);
+    opj_image_data_free(img.comps[0].data);
+    opj_image_data_free(img.comps[1].data);
+    opj_image_data_free(img.comps[2].data);
+  });
+  FX_Free(img.comps);
+}
+
 }  // namespace fxcodec
