@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e044c32b_d88ffb40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-03T01:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97672e2_f6f90752",
+      "revId": "07cf4e3e66f4405cdc31f43de3dfe9cb9d7f26c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ca04b3e_b53128b2",
@@ -42,6 +60,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff22dd4_88418091",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-03T01:53:22Z",
+      "side": 1,
+      "message": "Sure, more details is fine.",
+      "parentUuid": "6ca04b3e_b53128b2",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "07cf4e3e66f4405cdc31f43de3dfe9cb9d7f26c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bb50e37_ad59d6c1",
@@ -55,6 +97,30 @@
       "writtenOn": "2026-10-30T21:05:30Z",
       "side": 1,
       "message": "Nit: `This CL`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "07cf4e3e66f4405cdc31f43de3dfe9cb9d7f26c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32d6145_aad628cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-03T01:53:22Z",
+      "side": 1,
+      "message": "I honestly don\u0027t know who hallucinated that.",
+      "parentUuid": "9bb50e37_ad59d6c1",
       "range": {
         "startLine": 33,
         "startChar": 0,
