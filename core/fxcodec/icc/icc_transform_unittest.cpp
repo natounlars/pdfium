@@ -81,17 +81,23 @@ TEST(IccTransformTest, SRGBProfile) {
 }
 
 TEST(IccTransformTest, LabProfile) {
-  // cmsCreateTransform currently fails for Lab profiles because
-  // IccTransform::CreateTransformSRGB constructs `srcFormat` with
-  // `BYTES_SH(0)` but omits `FLOAT_SH(1)`, so lcms2 does not recognize it
-  // as `TYPE_Lab_DBL`.
   cmsHPROFILE profile = cmsCreateLab4Profile(nullptr);
   ASSERT_TRUE(profile);
   DataVector<uint8_t> profile_data = SerializeProfile(profile);
   cmsCloseProfile(profile);
   ASSERT_FALSE(profile_data.empty());
 
-  EXPECT_FALSE(IccTransform::CreateTransformSRGB(profile_data));
+  std::unique_ptr<IccTransform> transform =
+      IccTransform::CreateTransformSRGB(profile_data);
+  ASSERT_TRUE(transform);
+
+  // L*=100, a*=0, b*=0 is diffuse white.
+  static constexpr float kLabWhite[3] = {100.0f, 0.0f, 0.0f};
+  float dst_rgb[3] = {0.0f, 0.0f, 0.0f};
+  transform->Translate(kLabWhite, dst_rgb);
+  EXPECT_NEAR(dst_rgb[0], 1.0f, 0.05f);
+  EXPECT_NEAR(dst_rgb[1], 1.0f, 0.05f);
+  EXPECT_NEAR(dst_rgb[2], 1.0f, 0.05f);
 }
 
 TEST(IccTransformTest, GrayProfile) {
