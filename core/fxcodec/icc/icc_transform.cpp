@@ -77,8 +77,8 @@ std::unique_ptr<IccTransform> IccTransform::CreateTransformSRGB(
   bool bLab = false;
   bool bNormal = false;
   if (srcCS == cmsSigLabData) {
-    srcFormat =
-        COLORSPACE_SH(PT_Lab) | CHANNELS_SH(nSrcComponents) | BYTES_SH(0);
+    srcFormat = FLOAT_SH(1) | COLORSPACE_SH(PT_Lab) |
+                CHANNELS_SH(nSrcComponents) | BYTES_SH(0);
     bLab = true;
   } else {
     srcFormat =
