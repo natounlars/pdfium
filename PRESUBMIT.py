@@ -490,18 +490,28 @@ def _CheckPngNames(input_api, output_api):
   For most directories, including those used for pixel tests, they must be in
   the form of:
 
-  NAME_expected(_(agg|skia))?(_(linux|mac|win|gdi))?.pdf.\d+.png
+  NAME_expected(_<engine>)?(_<renderer>)?(_<font_engine>)?
+      (_<platform>)?.pdf.\d+.png
 
   This must be the same format as the one in testing/corpus's PRESUBMIT.py.
 
   For testing/resources/embedder_tests, they must be in the form of:
 
-  NAME(_(agg|skia))?(_(linux|mac|win|gdi))?.png
+  NAME(_<engine>)?(_<renderer>)?(_<font_engine>)?(_<platform>)?.png
   """
-  expected_pattern = input_api.re.compile(
-      r'.+_expected(_(agg|skia))?(_(linux|mac|win|gdi))?\.pdf\.\d+.png')
+  expected_pattern = input_api.re.compile(r'.+_expected'
+                                          r'(_(nov8|v8|xfa))?'
+                                          r'(_(gdi_agg|gdi_skia|agg|gdi|skia))?'
+                                          r'(_(fontations|freetype))?'
+                                          r'(_(mac_arm|mac_x86|linux|mac|win))?'
+                                          r'\.pdf\.\d+\.png')
   expected_embedder_tests_pattern = input_api.re.compile(
-      r'.+(_(agg|skia))?(_(linux|mac|win|gdi))?\.png')
+      r'.+'
+      r'(_(nov8|v8|xfa))?'
+      r'(_(gdi_agg|gdi_skia|agg|gdi|skia))?'
+      r'(_(fontations|freetype))?'
+      r'(_(mac_arm|mac_x86|linux|mac|win))?'
+      r'\.png')
   results = []
   for f in input_api.AffectedFiles(include_deletes=False):
     if not f.LocalPath().endswith('.png'):
