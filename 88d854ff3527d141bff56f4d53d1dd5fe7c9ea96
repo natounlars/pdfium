@@ -16,6 +16,24 @@
       "message": "This is just catching up to early October. After this roll, the next FT type commit causes a small rendering difference.",
       "revId": "88d854ff3527d141bff56f4d53d1dd5fe7c9ea96",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc479a7e_962a39f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-03T18:44:35Z",
+      "side": 1,
+      "message": "Huh, I must\u0027ve missed rolling FT all the way after https://pdfium-review.googlesource.com/159790/11 and https://pdfium-review.googlesource.com/159950. Thanks.",
+      "parentUuid": "86c82ca5_48e56d7e",
+      "revId": "88d854ff3527d141bff56f4d53d1dd5fe7c9ea96",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
