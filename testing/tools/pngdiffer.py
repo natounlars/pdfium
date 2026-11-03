@@ -3,6 +3,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from collections import defaultdict
 from dataclasses import dataclass
 import itertools
 import os
@@ -13,14 +14,6 @@ EXACT_MATCHING = 'exact'
 FUZZY_MATCHING = 'fuzzy'
 
 _PNG_OPTIMIZER = 'optipng'
-
-# Each suffix order acts like a path along a tree, with the leaves being the
-# most specific, and the root being the least specific.
-_COMMON_SUFFIX_ORDER = ('_{os}', '')
-_AGG_SUFFIX_ORDER = ('_agg_{os}', '_agg') + _COMMON_SUFFIX_ORDER
-_GDI_AGG_SUFFIX_ORDER = ('_gdi',) + _COMMON_SUFFIX_ORDER
-_GDI_SKIA_SUFFIX_ORDER = ('_skia_gdi', '_gdi') + _COMMON_SUFFIX_ORDER
-_SKIA_SUFFIX_ORDER = ('_skia_{os}', '_skia') + _COMMON_SUFFIX_ORDER
 
 
 @dataclass
@@ -66,25 +59,10 @@ class ImageDiff:
 
 class PNGDiffer:
 
-  def __init__(self, finder, reverse_byte_order, rendering_option,
-               default_renderer):
+  def __init__(self, finder, reverse_byte_order, test_suppressor):
     self.pdfium_diff_path = finder.ExecutablePath('pdfium_diff')
-    self.os_name = finder.os_name
     self.reverse_byte_order = reverse_byte_order
-
-    self.suffix_order = None
-    if rendering_option == 'gdi':
-      if default_renderer == 'agg':
-        self.suffix_order = _GDI_AGG_SUFFIX_ORDER
-      elif default_renderer == 'skia':
-        self.suffix_order = _GDI_SKIA_SUFFIX_ORDER
-    elif rendering_option == 'agg':
-      self.suffix_order = _AGG_SUFFIX_ORDER
-    elif rendering_option == 'skia':
-      self.suffix_order = _SKIA_SUFFIX_ORDER
-
-    if not self.suffix_order:
-      raise ValueError(f'rendering_option={rendering_option}')
+    self.test_suppressor = test_suppressor
 
   def CheckMissingTools(self, regenerate_expected):
     if regenerate_expected and not shutil.which(_PNG_OPTIMIZER):
@@ -94,7 +72,7 @@ class PNGDiffer:
   def GetActualFiles(self, input_filename, source_dir, working_dir):
     actual_paths = []
     path_templates = _PathTemplates(input_filename, source_dir, working_dir,
-                                    self.os_name, self.suffix_order)
+                                    self.test_suppressor)
 
     for page in itertools.count():
       actual_path = path_templates.GetActualPath(page)
@@ -245,7 +223,7 @@ class PNGDiffer:
     image_diffs = []
 
     path_templates = _PathTemplates(input_filename, source_dir, working_dir,
-                                    self.os_name, self.suffix_order)
+                                    self.test_suppressor)
     for page in itertools.count():
       page_diff = ImageDiff(actual_path=path_templates.GetActualPath(page))
       if not os.path.exists(page_diff.actual_path):
@@ -296,7 +274,7 @@ class PNGDiffer:
   def Regenerate(self, input_filename, source_dir, working_dir,
                  image_matching_algorithm):
     path_templates = _PathTemplates(input_filename, source_dir, working_dir,
-                                    self.os_name, self.suffix_order)
+                                    self.test_suppressor)
     for page in itertools.count():
       expected_paths = path_templates.GetExpectedPaths(page)
 
@@ -354,25 +332,41 @@ _DIFF_TEMPLATE = '.pdf.%d.diff.png'
 
 class _PathTemplates:
 
-  def __init__(self, input_filename, source_dir, working_dir, os_name,
-               suffix_order):
+  def __init__(self, input_filename, source_dir, working_dir, test_suppressor):
     input_root, _ = os.path.splitext(input_filename)
     self.actual_path_template = os.path.join(working_dir,
                                              input_root + _ACTUAL_TEMPLATE)
     self.diff_path_template = os.path.join(working_dir,
                                            input_root + _DIFF_TEMPLATE)
+    self.base_expected_template = os.path.join(
+        source_dir, f'{input_root}_expected{_ACTUAL_TEMPLATE}')
 
-    # Pre-create the available templates from most to least specific. We
-    # generally expect the most specific case to match first.
-    self.expected_templates = []
-    for suffix in suffix_order:
-      formatted_suffix = suffix.format(os=os_name)
-      self.expected_templates.append(
-          os.path.join(
-              source_dir,
-              f'{input_root}_expected{formatted_suffix}{_ACTUAL_TEMPLATE}',
-          ))
-    assert self.expected_templates
+    # Scan existing expected files for `input_root` in `source_dir` and rank
+    # matching files per page from most to least specific.
+    scored_by_page = defaultdict(list)
+    prefix = f'{input_root}_expected'
+    for entry in os.listdir(source_dir):
+      if not (entry.startswith(prefix) and entry.endswith('.png')):
+        continue
+      stem, tail = entry.rsplit('_expected', 1)
+      if stem != input_root or '.pdf.' not in tail:
+        continue
+      suffix, rest = tail.rsplit('.pdf.', 1)
+      page_str = rest[:-len('.png')]
+      if not page_str.isdigit():
+        continue
+      score = test_suppressor.MatchAndScoreExpectedSuffix(
+          input_filename, suffix)
+      if score is not None:
+        scored_by_page[int(page_str)].append(
+            (score, os.path.join(source_dir, entry)))
+
+    self.expected_paths_by_page = {
+        page: [
+            path
+            for _, path in sorted(scored, key=lambda x: x[0], reverse=True)
+        ] for page, scored in scored_by_page.items()
+    }
 
   def GetActualPath(self, page):
     return self.actual_path_template % page
@@ -380,17 +374,12 @@ class _PathTemplates:
   def GetDiffPath(self, page):
     return self.diff_path_template % page
 
-  def _GetPossibleExpectedPaths(self, page):
-    return [template % page for template in self.expected_templates]
-
   def GetExpectedPaths(self, page):
-    return list(filter(os.path.exists, self._GetPossibleExpectedPaths(page)))
+    return list(self.expected_paths_by_page.get(page, ()))
 
   def GetExpectedPath(self, page, default_to_base=True):
     """Returns the most specific expected path that exists."""
-    last_not_found_expected_path = None
-    for expected_path in self._GetPossibleExpectedPaths(page):
-      if os.path.exists(expected_path):
-        return expected_path
-      last_not_found_expected_path = expected_path
-    return last_not_found_expected_path if default_to_base else None
+    paths = self.GetExpectedPaths(page)
+    if paths:
+      return paths[0]
+    return self.base_expected_template % page if default_to_base else None
