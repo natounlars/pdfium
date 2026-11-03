@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be23338e_f9fc1199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-03T01:05:09Z",
+      "side": 1,
+      "message": "Conflicts with https://pdfium-review.googlesource.com/c/162130 - rebase?",
+      "revId": "67f8599574d56260399f2039e3fc5d1a865b20fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
