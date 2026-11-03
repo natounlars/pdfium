@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82f5ff5_6af11c03",
+        "filename": "core/fxge/cfx_folderfontinfo.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-03T21:50:26Z",
+      "side": 1,
+      "message": "Both return values are ignored here, and this is the only caller of `ScanFile()`.",
+      "isAi": true,
+      "revId": "95fb422c751a204d52b185aecea1e4fabf06ceee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0974df4_0d0aed7f",
+        "filename": "core/fxge/cfx_fontmapper_unittest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-03T21:50:26Z",
+      "side": 1,
+      "message": "Is `WillOnce()` needed here? `LoadInstalledFonts()` ignores the return value.",
+      "isAi": true,
+      "revId": "95fb422c751a204d52b185aecea1e4fabf06ceee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
