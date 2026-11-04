@@ -280,3 +280,59 @@ TEST_F(CJSPublicMethodsEmbedderTest, BlockingScope) {
   }
   EXPECT_FALSE(runtime.IsBlocking());
 }
+
+TEST_F(CJSPublicMethodsEmbedderTest, AlertIfPossibleBlocking) {
+  class AlertDelegate : public EmbedderTest::Delegate {
+   public:
+    explicit AlertDelegate(CJS_Runtime* runtime) : runtime_(runtime) {}
+    int Alert(FPDF_WIDESTRING message,
+              FPDF_WIDESTRING title,
+              int type,
+              int icon) override {
+      alert_called_ = true;
+      was_blocking_ = runtime_->IsBlocking();
+      return 0;
+    }
+    bool alert_called_ = false;
+    bool was_blocking_ = false;
+    UnownedPtr<CJS_Runtime> runtime_;
+  };
+
+  v8::Isolate::Scope isolate_scope(isolate());
+  v8::HandleScope handle_scope(isolate());
+  v8::Context::Scope context_scope(GetV8Context());
+
+  ASSERT_TRUE(OpenDocument("calculate.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  CJS_Runtime runtime(
+      CPDFSDKFormFillEnvironmentFromFPDFFormHandle(form_handle()));
+  AlertDelegate& delegate = SetOwnedDelegate<AlertDelegate>(&runtime);
+
+  runtime.NewEventContext();
+  auto* handler = runtime.GetCurrentEventContext();
+
+  WideString val = L"50";
+  bool valid = true;
+  handler->SetValueForTest(&val);
+  handler->SetRCForTest(&valid);
+
+  v8::LocalVector<v8::Value> params(runtime.GetIsolate());
+  params.push_back(runtime.NewBoolean(true));
+  params.push_back(runtime.NewNumber(100));
+  params.push_back(runtime.NewBoolean(true));
+  params.push_back(runtime.NewNumber(200));
+
+  EXPECT_FALSE(runtime.IsBlocking());
+  CJS_Result ret = CJS_PublicMethods::AFRange_Validate(&runtime, params);
+  EXPECT_FALSE(runtime.IsBlocking());
+  EXPECT_TRUE(delegate.alert_called_);
+  EXPECT_TRUE(delegate.was_blocking_);
+  EXPECT_FALSE(valid);
+  EXPECT_TRUE(!ret.HasError());
+
+  handler->SetValueForTest(nullptr);
+  handler->SetRCForTest(nullptr);
+  delegate.runtime_ = nullptr;
+}
