@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05ad7c5_eb62e4a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:55:39Z",
+      "side": 1,
+      "message": "Not gonna escape using one of the these fake eskape hatches.",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af600052_b925e031",
+        "filename": "core/fpdfapi/page/cpdf_indexedcs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:55:39Z",
+      "side": 1,
+      "message": "Still needed here and elsewhere after removing FX_DATA_PARTITION_EXCEPTION() usage? Remove?",
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aead616_321f9f08",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:55:39Z",
+      "side": 1,
+      "message": "No need to reorder?",
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3895d6af_5f027532",
+        "filename": "core/fxcrt/fx_memory_wrappers_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:55:39Z",
+      "side": 1,
+      "message": "Redundant with TaggedType now?",
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
