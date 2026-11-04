@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ff2348_64d17d19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-04T23:38:28Z",
+      "side": 1,
+      "message": "`CJS_Runtime::BlockingScope`",
+      "isAi": true,
+      "revId": "5a527228d466a4d51bf6987d2d469970b9706d11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
