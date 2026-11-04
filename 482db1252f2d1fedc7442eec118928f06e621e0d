@@ -16,6 +16,24 @@
       "message": "I guess https://pdfium-review.googlesource.com/c/158171 is obsolete?",
       "revId": "482db1252f2d1fedc7442eec118928f06e621e0d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b73a2e9_3145d7d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-04T23:44:15Z",
+      "side": 1,
+      "message": "abandond that earlier CL in favor of this one.",
+      "parentUuid": "80ccbf28_3c151162",
+      "revId": "482db1252f2d1fedc7442eec118928f06e621e0d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
