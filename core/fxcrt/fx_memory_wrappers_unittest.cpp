@@ -15,6 +15,8 @@
 namespace {
 
 struct OnlyNumbers {
+  static constexpr bool kIsDataPartitionSafe = true;
+
   int x;
   int y;
 };
@@ -30,12 +32,15 @@ struct TemplatedTaggedType {
   T a;
 };
 
+struct IncompleteType;
+
 }  // namespace
 
-FX_DATA_PARTITION_EXCEPTION(OnlyNumbers);
+FX_EXTERNAL_DATA_PARTITION_SAFE(IncompleteType);
 
 static_assert(FxDataPartitionType<int>);
 static_assert(FxDataPartitionType<float>);
+static_assert(FxDataPartitionType<IncompleteType>);
 static_assert(FxDataPartitionType<OnlyNumbers>);
 static_assert(FxDataPartitionType<TaggedType>);
 static_assert(FxDataPartitionType<TemplatedTaggedType<int>>);
