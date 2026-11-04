@@ -110,6 +110,16 @@ struct FX_LAB_STRUCT {
   T b_star = 0;
 };
 
+// Decodes an 8-bit PDF/ICC Lab sample into CIE L*a*b* floats per ISO 32000-1
+// section 8.6.5.6.
+inline FX_LAB_STRUCT<float> DecodeLab(FX_LAB_STRUCT<uint8_t> lab) {
+  return {
+      static_cast<float>(lab.lightness_star * 100) / 255.0f,
+      static_cast<float>(lab.a_star - 128),
+      static_cast<float>(lab.b_star - 128),
+  };
+}
+
 struct FXDIB_ResampleOptions {
   FXDIB_ResampleOptions();
 
@@ -289,6 +299,7 @@ using fxge::ArgbToBGRStruct;
 using fxge::ArgbToColorRef;
 using fxge::BlendMode;
 using fxge::CmykEncode;
+using fxge::DecodeLab;
 using fxge::FX_ABGR_STRUCT;
 using fxge::FX_ARGB;
 using fxge::FX_BGR_STRUCT;
