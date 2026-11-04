@@ -34,6 +34,24 @@
       "parentUuid": "33278e8e_45774d1f",
       "revId": "a1c3ac452acd37a9c1e85f942d941000c0771d5a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b189fa_8e77dfbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-04T00:53:45Z",
+      "side": 1,
+      "message": "In other words, when trying to determine the most specific image to match, we need a ranking between the columns and this puts them into rank order.",
+      "parentUuid": "bce2a8b2_5766e6c2",
+      "revId": "a1c3ac452acd37a9c1e85f942d941000c0771d5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
