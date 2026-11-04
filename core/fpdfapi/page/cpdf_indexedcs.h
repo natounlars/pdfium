@@ -17,10 +17,11 @@
 class CPDF_Document;
 
 struct IndexedColorMinMax {
+  static constexpr bool kIsDataPartitionSafe = true;
+
   float min;
   float max;
 };
-FX_DATA_PARTITION_EXCEPTION(IndexedColorMinMax);
 
 class CPDF_IndexedCS final : public CPDF_BasedCS {
  public:

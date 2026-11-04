@@ -26,11 +26,11 @@ class CPDF_Page;
 class CPDF_TextObject;
 
 struct TextPageCharSegment {
+  static constexpr bool kIsDataPartitionSafe = true;
+
   int index;
   int count;
 };
-
-FX_DATA_PARTITION_EXCEPTION(TextPageCharSegment);
 
 class CPDF_TextPage {
  public:
