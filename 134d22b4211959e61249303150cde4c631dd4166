@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d526adec_7bab6ea6",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:38:49Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad41aba_ed066407",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:38:49Z",
+      "side": 1,
+      "message": "Everyone knows what the Mona Lisa looks like. Just check and modify the known positions.",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78465404_38a277f6",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:38:49Z",
+      "side": 1,
+      "message": "But we all know the Mona Lisa is protected by bulletproof glass. This feeble attempt to damage it with *soft*ware will fail.",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17e8aba_df8a6fd6",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-04T23:38:49Z",
+      "side": 1,
+      "message": "std::ranges::fill()?",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
