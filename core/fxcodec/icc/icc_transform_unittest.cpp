@@ -81,17 +81,33 @@ TEST(IccTransformTest, SRGBProfile) {
 }
 
 TEST(IccTransformTest, LabProfile) {
-  // cmsCreateTransform currently fails for Lab profiles because
-  // IccTransform::CreateTransformSRGB constructs `srcFormat` with
-  // `BYTES_SH(0)` but omits `FLOAT_SH(1)`, so lcms2 does not recognize it
-  // as `TYPE_Lab_DBL`.
   cmsHPROFILE profile = cmsCreateLab4Profile(nullptr);
   ASSERT_TRUE(profile);
   DataVector<uint8_t> profile_data = SerializeProfile(profile);
   cmsCloseProfile(profile);
   ASSERT_FALSE(profile_data.empty());
 
-  EXPECT_FALSE(IccTransform::CreateTransformSRGB(profile_data));
+  std::unique_ptr<IccTransform> transform =
+      IccTransform::CreateTransformSRGB(profile_data);
+  ASSERT_TRUE(transform);
+
+  // L*=100, a*=0, b*=0 is diffuse white.
+  static constexpr float kLabWhite[3] = {100.0f, 0.0f, 0.0f};
+  float dst_rgb[3] = {0.0f, 0.0f, 0.0f};
+  transform->Translate(kLabWhite, dst_rgb);
+  EXPECT_NEAR(dst_rgb[0], 1.0f, 0.05f);
+  EXPECT_NEAR(dst_rgb[1], 1.0f, 0.05f);
+  EXPECT_NEAR(dst_rgb[2], 1.0f, 0.05f);
+
+  // Translate scanline with 8-bit Lab samples.
+  // 1 pixel = 3 bytes (L=255, a=128, b=128 is diffuse white).
+  // Note that destination is BGR_8 format per cmsCreateTransform.
+  static constexpr uint8_t kLabWhitePixel[3] = {255, 128, 128};
+  uint8_t dst_pixel[3] = {0, 0, 0};
+  transform->TranslateScanline(dst_pixel, kLabWhitePixel, 1);
+  EXPECT_NEAR(dst_pixel[0], 255, 5);  // B
+  EXPECT_NEAR(dst_pixel[1], 255, 5);  // G
+  EXPECT_NEAR(dst_pixel[2], 255, 5);  // R
 }
 
 TEST(IccTransformTest, GrayProfile) {
