@@ -30,11 +30,7 @@
 #include "core/fxge/dib/cfx_imagetransformer.h"
 
 #if defined(PDF_USE_LIBYUV)
-#include "third_party/libyuv/include/libyuv/convert_argb.h"
-#include "third_party/libyuv/include/libyuv/convert_from_argb.h"
-#include "third_party/libyuv/include/libyuv/planar_functions.h"
-#include "third_party/libyuv/include/libyuv/rotate.h"
-#include "third_party/libyuv/include/libyuv/rotate_argb.h"
+#include "core/fxge/fx_libyuv_wrappers.h"
 #endif
 
 namespace {
@@ -49,20 +45,20 @@ void ConvertBuffer_RgbToArgbPremul(
     int src_left,
     int src_top) {
 #if defined(PDF_USE_LIBYUV)
+  const size_t x_offset = Fx2DSizeOrDie(src_left, 3);
   if (!src_bitmap->GetBuffer().empty()) {
-    const uint8_t* src_buf = src_bitmap->GetScanline(src_top)
-                                 .subspan(Fx2DSizeOrDie(src_left, 3))
-                                 .data();
-    libyuv::RGB24ToARGB(src_buf, src_bitmap->GetPitch(), dest_buf.data(),
-                        dest_pitch, width, height);
+    const size_t y_offset = Fx2DSizeOrDie(src_top, src_bitmap->GetPitch());
+    pdfium::span<const uint8_t> src_span =
+        src_bitmap->GetBuffer().subspan(y_offset).subspan(x_offset);
+    pdfium::RGB24ToARGB(src_span, src_bitmap->GetPitch(), dest_buf, dest_pitch,
+                        width, height);
     return;
   }
 
   for (int row = 0; row < height; ++row) {
     auto dest_span = dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch));
-    auto src_span = src_bitmap->GetScanline(src_top + row)
-                        .subspan(Fx2DSizeOrDie(src_left, 3));
-    libyuv::RGB24ToARGB(src_span.data(), 0, dest_span.data(), 0, width, 1);
+    auto src_span = src_bitmap->GetScanline(src_top + row).subspan(x_offset);
+    pdfium::RGB24ToARGBRow(src_span, dest_span, width);
   }
 #else
   for (int row = 0; row < height; ++row) {
@@ -490,22 +486,25 @@ void ConvertBuffer_32bppRgbToRgb24(
   const size_t x_offset = Fx2DSizeOrDie(src_left, 4);
 #if defined(PDF_USE_LIBYUV)
   if (!pSrcBitmap->GetBuffer().empty()) {
-    const uint8_t* src_buf =
-        pSrcBitmap->GetScanline(src_top).subspan(x_offset).data();
-    libyuv::ARGBToRGB24(src_buf, pSrcBitmap->GetPitch(), dest_buf.data(),
-                        dest_pitch, width, height);
+    const size_t y_offset = Fx2DSizeOrDie(src_top, pSrcBitmap->GetPitch());
+    pdfium::span<const uint8_t> src_span =
+        pSrcBitmap->GetBuffer().subspan(y_offset).subspan(x_offset);
+    pdfium::ARGBToRGB24(src_span, pSrcBitmap->GetPitch(), dest_buf, dest_pitch,
+                        width, height);
     return;
   }
 #endif
 
   for (int row = 0; row < height; ++row) {
-    uint8_t* dest_scan =
-        dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch)).data();
-    const uint8_t* src_scan =
-        pSrcBitmap->GetScanline(src_top + row).subspan(x_offset).data();
+    pdfium::span<uint8_t> dest_span =
+        dest_buf.subspan(Fx2DSizeOrDie(row, dest_pitch));
+    pdfium::span<const uint8_t> src_span =
+        pSrcBitmap->GetScanline(src_top + row).subspan(x_offset);
 #if defined(PDF_USE_LIBYUV)
-    libyuv::ARGBToRGB24(src_scan, 0, dest_scan, 0, width, 1);
+    pdfium::ARGBToRGB24Row(src_span, dest_span, width);
 #else
+    uint8_t* dest_scan = dest_span.data();
+    const uint8_t* src_scan = src_span.data();
     UNSAFE_TODO({
       for (int col = 0; col < width; ++col) {
         FXSYS_memcpy(dest_scan, src_scan, 3);
@@ -947,18 +946,17 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::CloneAlphaMask() const {
 
 #if defined(PDF_USE_LIBYUV)
   if (!GetBuffer().empty()) {
-    libyuv::ARGBExtractAlpha(GetBuffer().data(), GetPitch(),
-                             pMask->GetWritableBuffer().data(),
-                             pMask->GetPitch(), GetWidth(), GetHeight());
+    pdfium::ARGBExtractAlpha(GetBuffer(), GetPitch(),
+                             pMask->GetWritableBuffer(), pMask->GetPitch(),
+                             GetWidth(), GetHeight());
     return pMask;
   }
 #endif
 
   for (int row = 0; row < GetHeight(); ++row) {
 #if defined(PDF_USE_LIBYUV)
-    libyuv::ARGBExtractAlpha(GetScanline(row).data(), 0,
-                             pMask->GetWritableScanline(row).data(), 0,
-                             GetWidth(), 1);
+    pdfium::ARGBExtractAlphaRow(GetScanline(row),
+                                pMask->GetWritableScanline(row), GetWidth());
 #else
     const uint8_t* src_scan = GetScanline(row).subspan<3u>().data();
     uint8_t* dest_scan = pMask->GetWritableScanline(row).data();
@@ -1017,23 +1015,23 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
   if (bytes_per_pixel == 1) {
 #if defined(PDF_USE_LIBYUV)
     if (!GetBuffer().empty()) {
-      libyuv::MirrorPlane(GetBuffer().data(), GetPitch(),
-                          pFlipped->GetWritableBuffer().data(),
-                          pFlipped->GetPitch(), GetWidth(),
-                          bYFlip ? -GetHeight() : GetHeight());
+      pdfium::MirrorPlane(GetBuffer(), GetPitch(),
+                          pFlipped->GetWritableBuffer(), pFlipped->GetPitch(),
+                          GetWidth(), bYFlip ? -GetHeight() : GetHeight());
       return pFlipped;
     }
 #endif
 
     for (int row = 0; row < GetHeight(); ++row) {
-      const uint8_t* src_scan = GetScanline(row).data();
-      uint8_t* dest_scan =
-          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-              .data();
+      pdfium::span<const uint8_t> src_span = GetScanline(row);
+      pdfium::span<uint8_t> dest_span =
+          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row);
 #if defined(PDF_USE_LIBYUV)
-      libyuv::MirrorPlane(src_scan, 0, dest_scan, 0, GetWidth(), 1);
+      pdfium::MirrorPlaneRow(src_span, dest_span, GetWidth());
 #else
       UNSAFE_TODO({
+        const uint8_t* src_scan = src_span.data();
+        uint8_t* dest_scan = dest_span.data();
         dest_scan += (GetWidth() - 1) * bytes_per_pixel;
         for (int col = 0; col < GetWidth(); ++col) {
           *dest_scan = *src_scan;
@@ -1049,23 +1047,23 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
   if (bytes_per_pixel == 3) {
 #if defined(PDF_USE_LIBYUV)
     if (!GetBuffer().empty()) {
-      libyuv::RGB24Mirror(GetBuffer().data(), GetPitch(),
-                          pFlipped->GetWritableBuffer().data(),
-                          pFlipped->GetPitch(), GetWidth(),
-                          bYFlip ? -GetHeight() : GetHeight());
+      pdfium::RGB24Mirror(GetBuffer(), GetPitch(),
+                          pFlipped->GetWritableBuffer(), pFlipped->GetPitch(),
+                          GetWidth(), bYFlip ? -GetHeight() : GetHeight());
       return pFlipped;
     }
 #endif
 
     for (int row = 0; row < GetHeight(); ++row) {
-      const uint8_t* src_scan = GetScanline(row).data();
-      uint8_t* dest_scan =
-          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-              .data();
+      pdfium::span<const uint8_t> src_span = GetScanline(row);
+      pdfium::span<uint8_t> dest_span =
+          pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row);
 #if defined(PDF_USE_LIBYUV)
-      libyuv::RGB24Mirror(src_scan, 0, dest_scan, 0, GetWidth(), 1);
+      pdfium::RGB24MirrorRow(src_span, dest_span, GetWidth());
 #else
       UNSAFE_TODO({
+        const uint8_t* src_scan = src_span.data();
+        uint8_t* dest_scan = dest_span.data();
         dest_scan += (GetWidth() - 1) * bytes_per_pixel;
         for (int col = 0; col < GetWidth(); ++col) {
           FXSYS_memcpy(dest_scan, src_scan, 3);
@@ -1081,22 +1079,23 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::FlipImage(bool bXFlip, bool bYFlip) const {
   CHECK_EQ(bytes_per_pixel, 4);
 #if defined(PDF_USE_LIBYUV)
   if (!GetBuffer().empty()) {
-    libyuv::ARGBMirror(
-        GetBuffer().data(), GetPitch(), pFlipped->GetWritableBuffer().data(),
-        pFlipped->GetPitch(), GetWidth(), bYFlip ? -GetHeight() : GetHeight());
+    pdfium::ARGBMirror(GetBuffer(), GetPitch(), pFlipped->GetWritableBuffer(),
+                       pFlipped->GetPitch(), GetWidth(),
+                       bYFlip ? -GetHeight() : GetHeight());
     return pFlipped;
   }
 #endif
 
   for (int row = 0; row < GetHeight(); ++row) {
-    const uint8_t* src_scan = GetScanline(row).data();
-    uint8_t* dest_scan =
-        pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row)
-            .data();
+    pdfium::span<const uint8_t> src_span = GetScanline(row);
+    pdfium::span<uint8_t> dest_span =
+        pFlipped->GetWritableScanline(bYFlip ? GetHeight() - row - 1 : row);
 #if defined(PDF_USE_LIBYUV)
-    libyuv::ARGBMirror(src_scan, 0, dest_scan, 0, GetWidth(), 1);
+    pdfium::ARGBMirrorRow(src_span, dest_span, GetWidth());
 #else
     UNSAFE_TODO({
+      const uint8_t* src_scan = src_span.data();
+      uint8_t* dest_scan = dest_span.data();
       dest_scan += (GetWidth() - 1) * bytes_per_pixel;
       for (int col = 0; col < GetWidth(); ++col) {
         const auto* src_scan32 = reinterpret_cast<const uint32_t*>(src_scan);
@@ -1184,30 +1183,29 @@ RetainPtr<CFX_DIBitmap> CFX_DIBBase::SwapXY(bool bXFlip, bool bYFlip) const {
   if (bytes_per_pixel == 1 || bytes_per_pixel == 4) {
     RetainPtr<const CFX_DIBitmap> realized = RealizeIfNeeded();
     if (realized) {
-      const uint8_t* src_buf = realized->GetBuffer().data();
+      pdfium::span<const uint8_t> src_span = realized->GetBuffer();
       const int src_pitch = realized->GetPitch();
-      uint8_t* dst_buf = dest_span.data();
       if (bytes_per_pixel == 1) {
         if (bXFlip && bYFlip) {
-          libyuv::RotatePlane270(realized->GetScanline(GetHeight() - 1).data(),
-                                 -src_pitch, dst_buf, dest_pitch, GetWidth(),
-                                 GetHeight());
+          pdfium::RotatePlane270(src_span, src_pitch, dest_span, dest_pitch,
+                                 GetWidth(), -GetHeight());
         } else if (bXFlip) {
-          libyuv::RotatePlane90(src_buf, src_pitch, dst_buf, dest_pitch,
+          pdfium::RotatePlane90(src_span, src_pitch, dest_span, dest_pitch,
                                 GetWidth(), GetHeight());
         } else if (bYFlip) {
-          libyuv::RotatePlane270(src_buf, src_pitch, dst_buf, dest_pitch,
+          pdfium::RotatePlane270(src_span, src_pitch, dest_span, dest_pitch,
                                  GetWidth(), GetHeight());
         } else {
-          libyuv::TransposePlane(src_buf, src_pitch, dst_buf, dest_pitch,
+          pdfium::TransposePlane(src_span, src_pitch, dest_span, dest_pitch,
                                  GetWidth(), GetHeight());
         }
         return pTransBitmap;
       }
-      if (libyuv::ARGBRotate(
-              src_buf, src_pitch, dst_buf, dest_pitch, GetWidth(),
-              bXFlip == bYFlip ? -GetHeight() : GetHeight(),
-              bYFlip ? libyuv::kRotate270 : libyuv::kRotate90) == 0) {
+      const int height = bXFlip == bYFlip ? -GetHeight() : GetHeight();
+      const auto rotate_fn =
+          bYFlip ? &pdfium::ARGBRotate270 : &pdfium::ARGBRotate90;
+      if (rotate_fn(src_span, src_pitch, dest_span, dest_pitch, GetWidth(),
+                    height)) {
         return pTransBitmap;
       }
     }
