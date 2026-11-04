@@ -83,6 +83,78 @@ TEST(JpegModuleTest, CreateDecoderValid) {
   EXPECT_GE(scanline0.size(), 360u);
 }
 
+#if !defined(PDF_ENABLE_RUST_JPEG)
+TEST(JpegModuleTest, RewindMismatchedDimensionsFails) {
+  std::vector<uint8_t> jpeg_data = LoadMonaLisa();
+  ASSERT_FALSE(jpeg_data.empty());
+
+  std::unique_ptr<ScanlineDecoder> decoder =
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 1, false);
+  ASSERT_TRUE(decoder);
+  EXPECT_FALSE(decoder->GetScanline(0).empty());
+  EXPECT_FALSE(decoder->GetScanline(1).empty());
+
+  // Find SOF0 marker (0xFF, 0xC0) and mutate the width.
+  bool found_sof0 = false;
+  for (size_t i = 0; i + 8 < jpeg_data.size(); ++i) {
+    if (jpeg_data[i] == 0xFF && jpeg_data[i + 1] == 0xC0) {
+      // Width is at offset i + 7 (big-endian 16-bit).
+      jpeg_data[i + 7] = 0x00;
+      jpeg_data[i + 8] = 0xF0;  // 240
+      found_sof0 = true;
+      break;
+    }
+  }
+  ASSERT_TRUE(found_sof0);
+
+  // Rewind should reject the altered width and fail rather than overflowing.
+  EXPECT_TRUE(decoder->GetScanline(0).empty());
+}
+
+TEST(JpegModuleTest, RewindMismatchedComponentsFails) {
+  std::vector<uint8_t> jpeg_data = LoadMonaLisa();
+  ASSERT_FALSE(jpeg_data.empty());
+
+  std::unique_ptr<ScanlineDecoder> decoder =
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 1, false);
+  ASSERT_TRUE(decoder);
+  EXPECT_FALSE(decoder->GetScanline(0).empty());
+  EXPECT_FALSE(decoder->GetScanline(1).empty());
+
+  // Find SOF0 marker (0xFF, 0xC0) and mutate the component count.
+  bool found_sof0 = false;
+  for (size_t i = 0; i + 9 < jpeg_data.size(); ++i) {
+    if (jpeg_data[i] == 0xFF && jpeg_data[i + 1] == 0xC0) {
+      // Component count is at offset i + 9.
+      jpeg_data[i + 9] = 1;
+      found_sof0 = true;
+      break;
+    }
+  }
+  ASSERT_TRUE(found_sof0);
+
+  // Rewind should reject the altered component count.
+  EXPECT_TRUE(decoder->GetScanline(0).empty());
+}
+
+TEST(JpegModuleTest, RewindCorruptedDataFails) {
+  std::vector<uint8_t> jpeg_data = LoadMonaLisa();
+  ASSERT_FALSE(jpeg_data.empty());
+
+  std::unique_ptr<ScanlineDecoder> decoder =
+      JpegModule::CreateDecoder(jpeg_data, 120, 120, 3, true, 1, false);
+  ASSERT_TRUE(decoder);
+  EXPECT_FALSE(decoder->GetScanline(0).empty());
+  EXPECT_FALSE(decoder->GetScanline(1).empty());
+
+  // Corrupt the header bytes in the backing buffer.
+  std::fill(jpeg_data.begin(), jpeg_data.begin() + 10, 0);
+
+  // Rewind should fail cleanly.
+  EXPECT_TRUE(decoder->GetScanline(0).empty());
+}
+#endif  // !defined(PDF_ENABLE_RUST_JPEG)
+
 TEST(JpegModuleTest, CreateDecoderDownscaled) {
   std::vector<uint8_t> jpeg_data = LoadMonaLisa();
   ASSERT_FALSE(jpeg_data.empty());
