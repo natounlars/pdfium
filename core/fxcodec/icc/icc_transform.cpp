@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <memory>
 
+#include "core/fxcrt/check_op.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
@@ -77,8 +78,8 @@ std::unique_ptr<IccTransform> IccTransform::CreateTransformSRGB(
   bool bLab = false;
   bool bNormal = false;
   if (srcCS == cmsSigLabData) {
-    srcFormat =
-        COLORSPACE_SH(PT_Lab) | CHANNELS_SH(nSrcComponents) | BYTES_SH(0);
+    srcFormat = FLOAT_SH(1) | COLORSPACE_SH(PT_Lab) |
+                CHANNELS_SH(nSrcComponents) | BYTES_SH(4);
     bLab = true;
   } else {
     srcFormat =
@@ -124,8 +125,8 @@ void IccTransform::Translate(pdfium::span<const float> src_values,
   // go over all the places which set transform to verify that only
   // `src_values.size()` components are used.
   if (lab_) {
-    DataVector<double> inputs(std::max<size_t>(src_values.size(), 16));
-    for (uint32_t i = 0; i < src_values.size(); ++i) {
+    DataVector<float> inputs(std::max<size_t>(src_values.size(), 16));
+    for (size_t i = 0; i < src_values.size(); ++i) {
       inputs[i] = src_values[i];
     }
     cmsDoTransform(transform_, inputs.data(), output, 1);
@@ -142,10 +143,24 @@ void IccTransform::Translate(pdfium::span<const float> src_values,
   dest_values[2] = output[0] / 255.0f;
 }
 
-void IccTransform::TranslateScanline(pdfium::span<uint8_t> pDest,
-                                     pdfium::span<const uint8_t> pSrc,
+void IccTransform::TranslateScanline(pdfium::span<uint8_t> dest,
+                                     pdfium::span<const uint8_t> src,
                                      int32_t pixels) {
-  cmsDoTransform(transform_, pSrc.data(), pDest.data(), pixels);
+  const cmsUInt32Number format = cmsGetTransformInputFormat(transform_);
+  CHECK_EQ(T_FLOAT(format), 0u);
+  CHECK_EQ(T_BYTES(format), 1u);
+  CHECK_EQ(T_CHANNELS(format), static_cast<uint32_t>(src_components_));
+  cmsDoTransform(transform_, src.data(), dest.data(), pixels);
+}
+
+void IccTransform::TranslateScanline(pdfium::span<uint8_t> dest,
+                                     pdfium::span<const float> src,
+                                     int32_t pixels) {
+  const cmsUInt32Number format = cmsGetTransformInputFormat(transform_);
+  CHECK_EQ(T_FLOAT(format), 1u);
+  CHECK_EQ(T_BYTES(format), 4u);
+  CHECK_EQ(T_CHANNELS(format), static_cast<uint32_t>(src_components_));
+  cmsDoTransform(transform_, src.data(), dest.data(), pixels);
 }
 
 // static
