@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4859a1bb_2b1ffb27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-04T19:49:23Z",
+      "side": 1,
+      "message": "Nit: remove extra blank line.",
+      "isAi": true,
+      "revId": "979cbbaf8172833eb106958b3cc54eb581ee5155",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4792dbe5_cae2f5ca",
+        "filename": "core/fxcodec/icc/icc_transform.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-04T19:49:23Z",
+      "side": 1,
+      "message": "Now that `CreateTransformSRGB()` succeeds for Lab profiles (configuring `transform_` for 24-byte `double[3]` inputs via `BYTES_SH(0)`), `Translate()` handles `lab_` by widening `src_values` into a `DataVector\u003cdouble\u003e`, but `TranslateScanline()` has no `lab_` check and passes 3-byte-per-pixel `uint8_t` scanlines directly to `cmsDoTransform()`, causing an out-of-bounds read. Should `TranslateScanline()` also handle `lab_`?",
+      "isAi": true,
+      "revId": "979cbbaf8172833eb106958b3cc54eb581ee5155",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
