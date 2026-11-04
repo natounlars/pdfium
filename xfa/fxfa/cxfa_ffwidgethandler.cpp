@@ -208,8 +208,8 @@ bool CXFA_FFWidgetHandler::HasEvent(CXFA_Node* pNode,
     default:
       break;
   }
-  return !pNode->GetEventByActivity(kXFAEventActivity[eEventType], false)
-              .empty();
+  return !pNode->GetEventsByActivity(kXFAEventActivity[eEventType], false)
+              ->storage.empty();
 }
 
 XFA_EventError CXFA_FFWidgetHandler::ProcessEvent(CXFA_Node* pNode,

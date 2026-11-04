@@ -2565,11 +2565,14 @@ XFA_EventError CXFA_Node::ProcessEvent(CXFA_FFDocView* pDocView,
     return XFA_EventError::kNotExist;
   }
 
-  std::vector<CXFA_Event*> eventArray =
-      GetEventByActivity(iActivity, pEventParam->is_form_ready_);
+  cppgc::Persistent<GCedVector<CXFA_Event>> event_array =
+      GetEventsByActivity(iActivity, pEventParam->is_form_ready_);
   bool first = true;
   XFA_EventError iRet = XFA_EventError::kNotExist;
-  for (CXFA_Event* event : eventArray) {
+  for (CXFA_Event* event : event_array->storage) {
+    if (event->GetParent() != this) {
+      continue;
+    }
     XFA_EventError result =
         ProcessEventInternal(pDocView, iActivity, event, pEventParam);
     if (first || result == XFA_EventError::kSuccess) {
@@ -3221,10 +3224,12 @@ CFX_RectF CXFA_Node::GetUIMargin() {
                    bottom.value_or(0.0));
 }
 
-std::vector<CXFA_Event*> CXFA_Node::GetEventByActivity(
+cppgc::Persistent<GCedVector<CXFA_Event>> CXFA_Node::GetEventsByActivity(
     XFA_AttributeValue iActivity,
     bool bIsFormReady) {
-  std::vector<CXFA_Event*> events;
+  cppgc::Persistent<GCedVector<CXFA_Event>> events =
+      cppgc::MakeGarbageCollected<GCedVector<CXFA_Event>>(
+          GetDocument()->GetHeap()->GetAllocationHandle());
   for (CXFA_Node* node : GetNodeListForType(XFA_Element::Event)) {
     auto* event = static_cast<CXFA_Event*>(node);
     if (event->GetActivity() != iActivity) {
@@ -3232,20 +3237,20 @@ std::vector<CXFA_Event*> CXFA_Node::GetEventByActivity(
     }
 
     if (iActivity != XFA_AttributeValue::Ready) {
-      events.push_back(event);
+      events->storage.push_back(event);
       continue;
     }
 
     WideString wsRef = event->GetRef();
     if (bIsFormReady) {
       if (wsRef == WideStringView(L"$form")) {
-        events.push_back(event);
+        events->storage.push_back(event);
       }
       continue;
     }
 
     if (wsRef == WideStringView(L"$layout")) {
-      events.push_back(event);
+      events->storage.push_back(event);
     }
   }
   return events;
