@@ -16,6 +16,24 @@
       "message": "Is this an intentional change?",
       "revId": "7cfcb7eb8566e204265a68d72bfb9633957647a8",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45943388_f613b56f",
+        "filename": "xfa/fxfa/parser/cxfa_node.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-04T19:39:14Z",
+      "side": 1,
+      "message": "Yes, this corresponds to the \"skip any events detached from the node\nduring iteration.\" in the CL description.",
+      "parentUuid": "cbc1fa2b_da9f6f3f",
+      "revId": "7cfcb7eb8566e204265a68d72bfb9633957647a8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
