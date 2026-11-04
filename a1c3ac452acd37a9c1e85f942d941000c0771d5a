@@ -16,6 +16,24 @@
       "message": "Can this CL update testing/tools/suppressor.py without changing the format of the SUPPRESSIONS file? The rendering support and font engine platforms can change over time, but the platform column likely will stick around forevaaaar. I imagine that\u0027s why it was on the left to start with.",
       "revId": "a1c3ac452acd37a9c1e85f942d941000c0771d5a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce2a8b2_5766e6c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-04T00:21:39Z",
+      "side": 1,
+      "message": "we could, but would like a foolish consistency",
+      "parentUuid": "33278e8e_45774d1f",
+      "revId": "a1c3ac452acd37a9c1e85f942d941000c0771d5a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
