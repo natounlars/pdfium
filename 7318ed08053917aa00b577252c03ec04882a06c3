@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c21532_6f8802a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 36
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e3092a_4b67162d",
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "679dc994_3c716100",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Consider adding a test covering circular `/K` references and max recursion depth when `/ParentTree` is missing. `bug_1768.pdf` only exercises a shallow acyclic tree.",
       "isAi": true,
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358e2a1c_da1d67a9",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "Wouldn\u0027t those have to be 2 different tests. The function breaks out on both max depth and repetition of an element i.e. these two testcases test different codepaths. Adding the one with the circular `/K` in this CL. Let me know if you would like me to move that (and another test with further recursion depth) to a follow up CL.",
+      "parentUuid": "679dc994_3c716100",
       "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f9d877_2c9da573",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d891ea7d_fa7a7878",
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b37b90_3995a26b",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Should this also check `tree_-\u003eKidIsInPage(*kids_[i].dict_)`? `LoadKid()` only checks `/Pg` for `MCR` and `OBJR` dicts, not `Kid::kElement`.",
       "isAi": true,
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbfabe2_a055cae1",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b37b90_3995a26b",
       "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -91,6 +163,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "349b7e5b_d14460c7",
+        "filename": "core/fpdfdoc/cpdf_structelement.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "I can use depth \u003e\u003d which would fix it.",
+      "parentUuid": "69305950_7a678ab3",
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3f31947_f6676ca6",
@@ -105,6 +195,24 @@
       "side": 1,
       "message": "Can we overload a 4-arg constructor taking `std::set\u003cconst CPDF_Dictionary*\u003e\u0026 visited` instead of defaulting `depth \u003d 0` and `visited \u003d nullptr`?",
       "isAi": true,
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcf136d_8bcc6311",
+        "filename": "core/fpdfdoc/cpdf_structelement.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f31947_f6676ca6",
       "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -127,6 +235,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ef86d7_010bdd59",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360b8237_b6ecee78",
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcbe6fe9_ef271548",
@@ -141,6 +267,24 @@
       "side": 1,
       "message": "`FPDF_StructElement_CountChildren()` returns 1 (not 0) for leaf elements with an integer `/K` MCID, so this branch never runs. Can we check the exact expected MCIDs (`0` to `7` for leaves, `-1` otherwise)?",
       "isAi": true,
+      "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f31c3ab_6170c838",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-04T05:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbe6fe9_ef271548",
       "revId": "7318ed08053917aa00b577252c03ec04882a06c3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
