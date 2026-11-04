@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38aba217_6540614f",
+        "filename": "fxjs/cjs_publicmethods_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-04T23:56:49Z",
+      "side": 1,
+      "message": "Can we use `EmbedderTestMockDelegate` and `EXPECT_CALL(delegate, Alert)` here instead of defining `AlertDelegate` inside the test body?\n\n```\n  CJS_Runtime runtime(\n      CPDFSDKFormFillEnvironmentFromFPDFFormHandle(form_handle()));\n  auto\u0026 delegate \u003d SetOwnedDelegate\u003cEmbedderTestMockDelegate\u003e();\n  EXPECT_CALL(delegate, Alert).WillOnce([\u0026] {\n    EXPECT_TRUE(runtime.IsBlocking());\n    return 0;\n  });\n```",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "6135470cafcfbac47fe651971531a52a7456973b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b592a4_7e50d8ef",
+        "filename": "fxjs/cjs_publicmethods_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-04T23:56:49Z",
+      "side": 1,
+      "message": "`EXPECT_FALSE(ret.HasError());`?",
+      "isAi": true,
+      "revId": "6135470cafcfbac47fe651971531a52a7456973b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
