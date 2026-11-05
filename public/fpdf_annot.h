@@ -1019,6 +1019,35 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFAnnot_SetURI(FPDF_ANNOTATION annot,
                                                      const char* uri);
 
 // Experimental API.
+// Add a GoTo action to |annot|, overwriting the existing action, if any.
+// The destination page is specified by |dest_page_index|.
+//
+//   annot          - handle to a link annotation.
+//   dest_page_index - the page index of the destination page.
+//
+// Returns true if successful.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToAction(FPDF_ANNOTATION annot, int dest_page_index);
+
+// Experimental API.
+// Add a GoTo action to |annot|, overwriting the existing action, if any.
+// The destination page is specified by |dest_page|.
+//
+//   annot          - handle to a link annotation.
+//   dest_page_index - the page index of the destination page.
+//   left           - the left coordinate of the destination page.
+//   top            - the top coordinate of the destination page.
+//   zoom           - the zoom factor of the destination page.
+//
+// Returns true if successful.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToActionWithXYZ(FPDF_ANNOTATION annot,
+                               int dest_page_index,
+                               float left,
+                               float top,
+                               float zoom);
+
+// Experimental API.
 // Get the attachment from |annot|.
 //
 //   annot - handle to a file annotation.
