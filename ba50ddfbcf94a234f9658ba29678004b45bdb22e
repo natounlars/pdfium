@@ -16,6 +16,24 @@
       "message": "What happened to these 2 calls?",
       "revId": "ba50ddfbcf94a234f9658ba29678004b45bdb22e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcc2e9b_2591c026",
+        "filename": "core/fxcodec/jpeg/libjpeg_scanline_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T01:10:53Z",
+      "side": 0,
+      "message": "We set these in InitDecode(). They are only recomputed here because prior to this CL they could change during rewind.  Now we reject that case.",
+      "parentUuid": "627882c3_1640ef92",
+      "revId": "ba50ddfbcf94a234f9658ba29678004b45bdb22e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
