@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1617ab5_2352b7ad",
+        "filename": "xfa/fgas/crt/cfgas_stringformatter.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T22:34:51Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "83c57eff75eedef18310bc2cadbd9b3ad2c8e04e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
