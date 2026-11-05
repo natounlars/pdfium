@@ -377,6 +377,35 @@ std::optional<FX_COLORREF> GetWidgetFontColor(FPDF_FORMHANDLE handle,
   return widget ? widget->GetTextColor() : std::nullopt;
 }
 
+bool FPDFAnnot_SetGoToActionCommon(FPDF_ANNOTATION annot,
+                                   int dest_page_index,
+                                   float* left,
+                                   float* top,
+                                   float* zoom) {
+  if (dest_page_index < 0 || FPDFAnnot_GetSubtype(annot) != FPDF_ANNOT_LINK) {
+    return false;
+  }
+
+  RetainPtr<CPDF_Dictionary> annot_dict =
+      GetMutableAnnotDictFromFPDFAnnotation(annot);
+  auto action = annot_dict->SetNewFor<CPDF_Dictionary>("A");
+  action->SetNewFor<CPDF_Name>("Type", "Action");
+  action->SetNewFor<CPDF_Name>("S", "GoTo");
+  auto dest_array = action->SetNewFor<CPDF_Array>("D");
+  dest_array->AppendNew<CPDF_Number>(dest_page_index);  // Page Index.
+  dest_array->AppendNew<CPDF_Name>("XYZ");
+  if (left) {
+    dest_array->AppendNew<CPDF_Number>(*left);
+  }
+  if (top) {
+    dest_array->AppendNew<CPDF_Number>(*top);
+  }
+  if (zoom) {
+    dest_array->AppendNew<CPDF_Number>(*zoom);
+  }
+  return true;
+}
+
 }  // namespace
 
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
@@ -1708,6 +1737,22 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFAnnot_SetURI(FPDF_ANNOTATION annot,
   action->SetNewFor<CPDF_Name>("S", "URI");
   action->SetNewFor<CPDF_String>("URI", uri);
   return true;
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToAction(FPDF_ANNOTATION annot, int dest_page_index) {
+  return FPDFAnnot_SetGoToActionCommon(annot, dest_page_index, nullptr, nullptr,
+                                       nullptr);
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToActionWithXYZ(FPDF_ANNOTATION annot,
+                               int dest_page_index,
+                               float left,
+                               float top,
+                               float zoom) {
+  return FPDFAnnot_SetGoToActionCommon(annot, dest_page_index, &left, &top,
+                                       &zoom);
 }
 
 FPDF_EXPORT FPDF_ATTACHMENT FPDF_CALLCONV
