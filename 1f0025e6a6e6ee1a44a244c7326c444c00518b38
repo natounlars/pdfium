@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d23bb78_a44517ac",
+        "filename": "core/fxge/cfx_cttnametable_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T22:05:38Z",
+      "side": 1,
+      "message": "ElementsAre() here too.",
+      "revId": "1f0025e6a6e6ee1a44a244c7326c444c00518b38",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
