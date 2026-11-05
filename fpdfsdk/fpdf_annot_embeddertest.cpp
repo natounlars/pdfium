@@ -133,6 +133,44 @@ void ExpectHighlightAnnotsAreReferences(FPDF_PAGE page) {
   }
 }
 
+void CheckAnnotationDestination(FPDF_DOCUMENT doc,
+                                FPDF_ANNOTATION annot,
+                                int expected_page_index,
+                                std::optional<float> expected_left,
+                                std::optional<float> expected_top,
+                                std::optional<float> expected_zoom) {
+  ASSERT_TRUE(annot);
+
+  FPDF_LINK link = FPDFAnnot_GetLink(annot);
+  ASSERT_TRUE(link);
+  FPDF_ACTION action = FPDFLink_GetAction(link);
+  ASSERT_TRUE(action);
+  EXPECT_EQ(PDFACTION_GOTO, static_cast<int>(FPDFAction_GetType(action)));
+
+  FPDF_DEST dest = FPDFAction_GetDest(doc, action);
+  ASSERT_TRUE(dest);
+
+  int page_index = FPDFDest_GetDestPageIndex(doc, dest);
+  EXPECT_EQ(expected_page_index, page_index);
+
+  FPDF_BOOL has_left, has_top, has_zoom;
+  float x, y, zoom;
+  EXPECT_TRUE(FPDFDest_GetLocationInPage(dest, &has_left, &has_top, &has_zoom,
+                                         &x, &y, &zoom));
+  EXPECT_EQ(expected_left.has_value(), has_left);
+  EXPECT_EQ(expected_top.has_value(), has_top);
+  EXPECT_EQ(expected_zoom.has_value(), has_zoom);
+  if (expected_left.has_value()) {
+    EXPECT_FLOAT_EQ(expected_left.value(), x);
+  }
+  if (expected_top.has_value()) {
+    EXPECT_FLOAT_EQ(expected_top.value(), y);
+  }
+  if (expected_zoom.has_value()) {
+    EXPECT_FLOAT_EQ(expected_zoom.value(), zoom);
+  }
+}
+
 }  // namespace
 
 class FPDFAnnotEmbedderTest : public EmbedderTest {};
@@ -3878,4 +3916,33 @@ TEST_F(FPDFAnnotEmbedderTest, SharedFormXObjectMatrix) {
   EXPECT_FLOAT_EQ(1.0f, matrix2.d);
   EXPECT_FLOAT_EQ(-10.395f, matrix2.e);
   EXPECT_FLOAT_EQ(-5.42212f, matrix2.f);
+}
+
+TEST_F(FPDFAnnotEmbedderTest, SetAndVerifyGoToAction) {
+  ASSERT_TRUE(OpenDocument("annots_action_handling.pdf"));
+
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ASSERT_EQ(6, FPDFPage_GetAnnotCount(page.get()));
+
+  ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 2));
+  ASSERT_TRUE(annot);
+
+  constexpr float kExpectedLeft = 10.0f;
+  constexpr float kExpectedTop = 792.0f;
+  constexpr float kExpectedZoom = 1.5f;
+
+  EXPECT_TRUE(FPDFAnnot_SetGoToAction(document(), annot.get(), 1,
+                                      &kExpectedLeft, &kExpectedTop,
+                                      &kExpectedZoom));
+
+  CheckAnnotationDestination(document(), annot.get(), 1, kExpectedLeft,
+                             kExpectedTop, kExpectedZoom);
+
+  EXPECT_TRUE(FPDFAnnot_SetGoToAction(document(), annot.get(), 1, nullptr,
+                                      nullptr, nullptr));
+
+  CheckAnnotationDestination(document(), annot.get(), 1, std::nullopt,
+                             std::nullopt, std::nullopt);
 }
