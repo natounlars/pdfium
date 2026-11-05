@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd84463_b7682395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T22:01:25Z",
+      "side": 1,
+      "message": "Let\u0027s do it.  Feel free to delete this test when it happens. Thanks.",
+      "parentUuid": "4d3a0ded_30be870a",
+      "range": {
+        "startLine": 15,
+        "startChar": 38,
+        "endLine": 15,
+        "endChar": 68
+      },
+      "revId": "dc5f80c0f477bb8ce80d3fd2db42cb506257194c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304b19f9_97d451f0",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-11-05T21:31:33Z",
       "side": 1,
       "message": "Call once. Maybe check with testing::ElementsAre().",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "dc5f80c0f477bb8ce80d3fd2db42cb506257194c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d982e46_5786d694",
+        "filename": "core/fxge/cfx_cttnametable_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T22:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304b19f9_97d451f0",
       "range": {
         "startLine": 26,
         "startChar": 22,
