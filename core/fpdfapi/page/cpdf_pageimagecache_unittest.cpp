@@ -251,4 +251,69 @@ TEST_F(CPDFPageImageCacheTest, NonMcuAlignedDctIsNotReduced) {
   page->AsPDFPage()->ClearView();
 }
 
+TEST_F(CPDFPageImageCacheTest, DeferRealizeUntilFirstCacheHit) {
+  std::string file_path =
+      PathService::GetTestFilePath("jpeg_reduced_size_with_smask.pdf");
+  ASSERT_FALSE(file_path.empty());
+  auto document =
+      std::make_unique<CPDF_Document>(std::make_unique<CPDF_DocRenderData>(),
+                                      std::make_unique<CPDF_DocPageData>());
+  ASSERT_EQ(
+      document->LoadDoc(
+          CFX_FileAccessStream::CreateFromFilename(file_path.c_str()), nullptr),
+      CPDF_Parser::SUCCESS);
+
+  RetainPtr<CPDF_Dictionary> page_dict = document->GetMutablePageDictionary(0);
+  ASSERT_TRUE(page_dict);
+  auto page =
+      pdfium::MakeRetain<CPDF_Page>(document.get(), std::move(page_dict));
+  page->AddPageImageCache();
+  page->ParseContent();
+
+  CPDF_PageImageCache* page_image_cache = page->GetPageImageCache();
+  ASSERT_TRUE(page_image_cache);
+
+  CPDF_PageObject* page_obj = page->GetPageObjectByIndex(0);
+  ASSERT_TRUE(page_obj);
+  CPDF_ImageObject* image = page_obj->AsImage();
+  ASSERT_TRUE(image);
+
+  // First load (cache miss): caches unrealized CPDF_DIB and mask.
+  bool should_continue = page_image_cache->StartGetCachedBitmap(
+      image->GetImage(), nullptr, page->GetMutablePageResources(),
+      CPDF_ColorSpace::Family::kUnknown, /*bLoadMask=*/true, {50, 50});
+  while (should_continue) {
+    should_continue = page_image_cache->Continue(nullptr);
+  }
+  RetainPtr<CFX_DIBBase> first_bitmap = page_image_cache->DetachCurBitmap();
+  RetainPtr<CFX_DIBBase> first_mask = page_image_cache->DetachCurMask();
+  ASSERT_TRUE(first_bitmap);
+  ASSERT_TRUE(first_mask);
+
+  // Second request (cache hit): realizes the cached bitmap and mask in place.
+  EXPECT_FALSE(page_image_cache->StartGetCachedBitmap(
+      image->GetImage(), nullptr, page->GetMutablePageResources(),
+      CPDF_ColorSpace::Family::kUnknown, /*bLoadMask=*/true, {50, 50}));
+  RetainPtr<CFX_DIBBase> hit_bitmap = page_image_cache->DetachCurBitmap();
+  RetainPtr<CFX_DIBBase> hit_mask = page_image_cache->DetachCurMask();
+  ASSERT_TRUE(hit_bitmap);
+  ASSERT_TRUE(hit_mask);
+  EXPECT_NE(first_bitmap.Get(), hit_bitmap.Get());
+  EXPECT_NE(first_mask.Get(), hit_mask.Get());
+  EXPECT_EQ(first_bitmap->GetWidth(), hit_bitmap->GetWidth());
+  EXPECT_EQ(first_bitmap->GetHeight(), hit_bitmap->GetHeight());
+  EXPECT_EQ(first_mask->GetWidth(), hit_mask->GetWidth());
+  EXPECT_EQ(first_mask->GetHeight(), hit_mask->GetHeight());
+
+  // Third request (second cache hit): reuses the already-realized bitmap/mask.
+  EXPECT_FALSE(page_image_cache->StartGetCachedBitmap(
+      image->GetImage(), nullptr, page->GetMutablePageResources(),
+      CPDF_ColorSpace::Family::kUnknown, /*bLoadMask=*/true, {50, 50}));
+  EXPECT_EQ(hit_bitmap.Get(), page_image_cache->DetachCurBitmap().Get());
+  EXPECT_EQ(hit_mask.Get(), page_image_cache->DetachCurMask().Get());
+
+  ASSERT_TRUE(page->AsPDFPage());
+  page->AsPDFPage()->ClearView();
+}
+
 }  // namespace pdfium
