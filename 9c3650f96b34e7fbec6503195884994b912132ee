@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8e2989_295b8dad",
+        "filename": "core/fxge/skia/cfx_dibbase_skia.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T01:09:00Z",
+      "side": 1,
+      "message": "can we get away with tryuninit?",
+      "range": {
+        "startLine": 151,
+        "startChar": 50,
+        "endLine": 151,
+        "endChar": 55
+      },
+      "revId": "9c3650f96b34e7fbec6503195884994b912132ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d126e1b3_b83197fa",
+        "filename": "core/fxge/skia/cfx_dibbase_skia.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T01:09:00Z",
+      "side": 1,
+      "message": "In some sense there is a pre-existing mismatch between FX_FREE() as required by the comment for release() and whatever skia might do to dispose of it?",
+      "range": {
+        "startLine": 176,
+        "startChar": 20,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "9c3650f96b34e7fbec6503195884994b912132ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
