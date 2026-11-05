@@ -3771,3 +3771,62 @@ TEST_F(FPDFAnnotEmbedderTest, SharedFormXObjectMatrix) {
   EXPECT_FLOAT_EQ(-10.395f, matrix2.e);
   EXPECT_FLOAT_EQ(-5.42212f, matrix2.f);
 }
+
+TEST_F(FPDFAnnotEmbedderTest, SetAndVerifyGoToAction) {
+  ASSERT_TRUE(OpenDocument("annots_action_handling.pdf"));
+
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ASSERT_EQ(6, FPDFPage_GetAnnotCount(page.get()));
+
+  ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 2));
+  ASSERT_TRUE(annot);
+
+  constexpr float kExpectedLeft = 10.0f;
+  constexpr float kExpectedTop = 792.0f;
+  constexpr float kExpectedZoom = 1.5f;
+
+  EXPECT_TRUE(FPDFAnnot_SetGoToAction(document(), annot.get(), 1,
+                                      &kExpectedLeft, &kExpectedTop,
+                                      &kExpectedZoom));
+
+  FPDF_LINK link = FPDFAnnot_GetLink(annot.get());
+  ASSERT_TRUE(link);
+  FPDF_ACTION action = FPDFLink_GetAction(link);
+  ASSERT_TRUE(action);
+  EXPECT_EQ(PDFACTION_GOTO, static_cast<int>(FPDFAction_GetType(action)));
+
+  FPDF_DEST dest = FPDFAction_GetDest(document(), action);
+  ASSERT_TRUE(dest);
+
+  EXPECT_EQ(1, FPDFDest_GetDestPageIndex(document(), dest));
+
+  FPDF_BOOL has_left = false;
+  FPDF_BOOL has_top = false;
+  FPDF_BOOL has_zoom = false;
+  float x = 0.0f;
+  float y = 0.0f;
+  float zoom = 0.0f;
+
+  EXPECT_TRUE(FPDFDest_GetLocationInPage(dest, &has_left, &has_top, &has_zoom,
+                                         &x, &y, &zoom));
+
+  EXPECT_TRUE(has_left);
+  EXPECT_TRUE(has_top);
+  EXPECT_TRUE(has_zoom);
+
+  EXPECT_FLOAT_EQ(kExpectedLeft, x);
+  EXPECT_FLOAT_EQ(kExpectedTop, y);
+  EXPECT_FLOAT_EQ(kExpectedZoom, zoom);
+
+  EXPECT_TRUE(FPDFAnnot_SetGoToAction(document(), annot.get(), 1, nullptr,
+                                      nullptr, nullptr));
+
+  EXPECT_TRUE(FPDFDest_GetLocationInPage(dest, &has_left, &has_top, &has_zoom,
+                                         &x, &y, &zoom));
+
+  EXPECT_FALSE(has_left);
+  EXPECT_FALSE(has_top);
+  EXPECT_FALSE(has_zoom);
+}
