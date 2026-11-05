@@ -52,6 +52,24 @@
       "parentUuid": "8fcc2e9b_2591c026",
       "revId": "ba50ddfbcf94a234f9658ba29678004b45bdb22e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6c6266_d0979c42",
+        "filename": "core/fxcodec/jpeg/libjpeg_scanline_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T01:43:54Z",
+      "side": 0,
+      "message": "Not a legit use.  The only way this changed was from a crafted file.  re-loading the values was never really necessary in the legit case.   The reason we have rewind() is that for very large images, we don\u0027t keep a rasterization around, right? So if we need to redisplay them on other pages, we have to redecode them from the rewound stream.",
+      "parentUuid": "4cf7add6_7904ff5b",
+      "revId": "ba50ddfbcf94a234f9658ba29678004b45bdb22e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
