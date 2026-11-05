@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88548241_f2ff5727",
+        "filename": "xfa/fgas/crt/cfgas_decimal.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T22:43:16Z",
+      "side": 1,
+      "message": "Rebased that branch onto this branch.",
+      "parentUuid": "2794606e_1c1c862b",
+      "revId": "c9330b4c89f472ba92663c81318fa831b271b1ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb312bb_1940a483",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-11-05T22:37:58Z",
       "side": 1,
       "message": "naming",
+      "range": {
+        "startLine": 1860,
+        "startChar": 7,
+        "endLine": 1860,
+        "endChar": 15
+      },
+      "revId": "c9330b4c89f472ba92663c81318fa831b271b1ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9debab5d_36ece9e4",
+        "filename": "xfa/fgas/crt/cfgas_stringformatter.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T22:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb312bb_1940a483",
       "range": {
         "startLine": 1860,
         "startChar": 7,
