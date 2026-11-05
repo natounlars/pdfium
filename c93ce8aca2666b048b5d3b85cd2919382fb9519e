@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e586fbe7_7f875a09",
+        "filename": "xfa/fgas/crt/cfgas_decimal_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T22:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b4d2dd7_638f5813",
+      "revId": "c93ce8aca2666b048b5d3b85cd2919382fb9519e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b14c82d6_96ccb9c4",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ca4d0f_05222199",
+        "filename": "xfa/fgas/crt/cfgas_decimal_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T22:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b14c82d6_96ccb9c4",
+      "revId": "c93ce8aca2666b048b5d3b85cd2919382fb9519e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d61ba0d_a8e3ae16",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-11-05T22:02:20Z",
       "side": 1,
       "message": "Maybe use SCOPED_TRACE(i) at the top of the loop. Maybe trace locale+input and don\u0027t bother with `i`.",
+      "revId": "c93ce8aca2666b048b5d3b85cd2919382fb9519e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5437654a_124fff26",
+        "filename": "xfa/fgas/crt/cfgas_stringformatter_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T22:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d61ba0d_a8e3ae16",
       "revId": "c93ce8aca2666b048b5d3b85cd2919382fb9519e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
