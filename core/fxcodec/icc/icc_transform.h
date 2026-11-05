@@ -31,9 +31,9 @@ class IccTransform {
 
   void Translate(pdfium::span<const float> src_values,
                  pdfium::span<float, 3> dest_values);
-  void TranslateScanline(pdfium::span<uint8_t> pDest,
-                         pdfium::span<const uint8_t> pSrc,
-                         int pixels);
+  void TranslateScanline(pdfium::span<uint8_t> dest,
+                         pdfium::span<const uint8_t> src,
+                         int32_t pixels);
 
   int components() const { return src_components_; }
   bool IsNormal() const { return normal_; }
