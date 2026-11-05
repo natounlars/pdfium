@@ -1019,6 +1019,45 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFAnnot_SetURI(FPDF_ANNOTATION annot,
                                                      const char* uri);
 
 // Experimental API.
+// Add a GoTo action to |annot|, overwriting the existing action, if any.
+// The destination page is specified by |dest_page_index|.
+//
+//   document        - handle to the document.
+//   annot           - handle to a link annotation.
+//   dest_page_index - the page index of the destination page.
+//
+// Returns true if successful.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToAction(FPDF_DOCUMENT document,
+                        FPDF_ANNOTATION annot,
+                        int dest_page_index);
+
+// Experimental API.
+// Add a GoTo action to |annot|, overwriting the existing action, if any.
+// The destination page is specified by |dest_page_index|, the position by
+// |left| and |top|, and zoom is specified by |zoom|.
+//
+//   document        - handle to the document.
+//   annot           - handle to a link annotation.
+//   dest_page_index - the page index of the destination page.
+//   left            - The horizontal coordinate on the destination page
+//                     where the left edge of the viewport should align.
+//   top             - The vertical coordinate on the destination page
+//                     where the top edge of the viewport should align.
+//   zoom            - The zoom for the destination view where 1.0 is equal to
+//                     100%. A value of 0.0 indicates that the zoom level should
+//                     be unchanged.
+//
+// Returns true if successful.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToActionWithXYZ(FPDF_DOCUMENT document,
+                               FPDF_ANNOTATION annot,
+                               int dest_page_index,
+                               float left,
+                               float top,
+                               float zoom);
+
+// Experimental API.
 // Get the attachment from |annot|.
 //
 //   annot - handle to a file annotation.
