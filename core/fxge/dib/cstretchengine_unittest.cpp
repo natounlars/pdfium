@@ -47,6 +47,8 @@ class ScanlineRecorder final : public ScanlineComposerIface {
     return true;
   }
 
+  const std::map<int, std::vector<uint8_t>>& rows() const { return rows_; }
+
   bool HasRow(int line) const { return rows_.find(line) != rows_.end(); }
 
   bool RowIsAllZero(int line) const {
@@ -265,6 +267,40 @@ TEST(CStretchEngine, EmptySourceRangeInVerticalPass) {
   for (int line = 25; line < 50; ++line) {
     ASSERT_TRUE(recorder.HasRow(line)) << "line " << line;
     EXPECT_TRUE(recorder.RowIsAllZero(line)) << "line " << line;
+  }
+}
+
+TEST(CStretchEngine, SingleTapVerticalFastPath) {
+  // 1:1 vertical scale (dest_height == src_height) produces a single vertical
+  // tap with weight kFixedPointOne. Verify 8bpp, 24bpp (kBgr), and 32bpp
+  // (kBgrx) destinations preserve pixel values and kBgrx's 0xff 4th byte.
+  for (FXDIB_Format format :
+       {FXDIB_Format::k8bppRgb, FXDIB_Format::kBgr, FXDIB_Format::kBgrx}) {
+    auto source = pdfium::MakeRetain<CFX_DIBitmap>();
+    ASSERT_TRUE(source->Create(16, 4, format));
+    const size_t row_bytes = 16u * (GetBppFromFormat(format) / 8);
+    for (int row = 0; row < 4; ++row) {
+      pdfium::span<uint8_t> scan = source->GetWritableScanline(row);
+      for (size_t i = 0; i < row_bytes; ++i) {
+        scan[i] =
+            (format == FXDIB_Format::kBgrx && (i % 4 == 3))
+                ? 0xff
+                : static_cast<uint8_t>(row * 31 + i * 7 + 1);
+      }
+    }
+
+    ScanlineRecorder recorder;
+    CStretchEngine engine(&recorder, format, /*dest_width=*/16,
+                          /*dest_height=*/4, FX_RECT(0, 0, 16, 4), source,
+                          FXDIB_ResampleOptions());
+    ASSERT_TRUE(engine.StartStretchHorz());
+    EXPECT_FALSE(engine.Continue(nullptr));
+
+    for (int row = 0; row < 4; ++row) {
+      ASSERT_TRUE(recorder.HasRow(row));
+      EXPECT_EQ(pdfium::ToVector(source->GetScanline(row).first(row_bytes)),
+                recorder.rows().at(row));
+    }
   }
 }
 
