@@ -107,6 +107,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "043285d5_75abbd02",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T01:55:48Z",
+      "side": 1,
+      "message": "^",
+      "parentUuid": "db38a70b_9ecb4b6f",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "78465404_38a277f6",
