@@ -3771,3 +3771,73 @@ TEST_F(FPDFAnnotEmbedderTest, SharedFormXObjectMatrix) {
   EXPECT_FLOAT_EQ(-10.395f, matrix2.e);
   EXPECT_FLOAT_EQ(-5.42212f, matrix2.f);
 }
+
+TEST_F(FPDFAnnotEmbedderTest, SetAndVerifyGoToAction) {
+  ASSERT_TRUE(OpenDocument("annots_action_handling.pdf"));
+
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ASSERT_EQ(6, FPDFPage_GetAnnotCount(page.get()));
+
+  // Index 2 is the first /Link annotation in the Annots array.
+  ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 2));
+  ASSERT_TRUE(annot);
+
+  EXPECT_TRUE(FPDFAnnot_SetGoToAction(annot.get(), 1));
+
+  FPDF_LINK link = FPDFAnnot_GetLink(annot.get());
+  ASSERT_TRUE(link);
+  FPDF_ACTION action = FPDFLink_GetAction(link);
+  ASSERT_TRUE(action);
+  EXPECT_EQ(PDFACTION_GOTO, static_cast<int>(FPDFAction_GetType(action)));
+
+  FPDF_DEST dest = FPDFAction_GetDest(document(), action);
+  ASSERT_TRUE(dest);
+
+  EXPECT_EQ(1, FPDFDest_GetDestPageIndex(document(), dest));
+}
+
+TEST_F(FPDFAnnotEmbedderTest, SetAndVerifyGoToActionWithXYZ) {
+  ASSERT_TRUE(OpenDocument("annots_action_handling.pdf"));
+
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ASSERT_EQ(6, FPDFPage_GetAnnotCount(page.get()));
+
+  ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 2));
+  ASSERT_TRUE(annot);
+
+  EXPECT_TRUE(
+      FPDFAnnot_SetGoToActionWithXYZ(annot.get(), 1, 10.0f, 792.0f, 1.5f));
+
+  FPDF_LINK link = FPDFAnnot_GetLink(annot.get());
+  ASSERT_TRUE(link);
+  FPDF_ACTION action = FPDFLink_GetAction(link);
+  ASSERT_TRUE(action);
+  EXPECT_EQ(PDFACTION_GOTO, static_cast<int>(FPDFAction_GetType(action)));
+
+  FPDF_DEST dest = FPDFAction_GetDest(document(), action);
+  ASSERT_TRUE(dest);
+
+  EXPECT_EQ(1, FPDFDest_GetDestPageIndex(document(), dest));
+
+  FPDF_BOOL has_left = false;
+  FPDF_BOOL has_top = false;
+  FPDF_BOOL has_zoom = false;
+  float x = 0.0f;
+  float y = 0.0f;
+  float zoom = 0.0f;
+
+  EXPECT_TRUE(FPDFDest_GetLocationInPage(dest, &has_left, &has_top, &has_zoom,
+                                         &x, &y, &zoom));
+
+  EXPECT_TRUE(has_left);
+  EXPECT_TRUE(has_top);
+  EXPECT_TRUE(has_zoom);
+
+  EXPECT_FLOAT_EQ(10.0f, x);
+  EXPECT_FLOAT_EQ(792.0f, y);
+  EXPECT_FLOAT_EQ(1.5f, zoom);
+}
