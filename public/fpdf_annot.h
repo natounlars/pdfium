@@ -1019,6 +1019,30 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFAnnot_SetURI(FPDF_ANNOTATION annot,
                                                      const char* uri);
 
 // Experimental API.
+// Add a GoTo action to |annot|, overwriting the existing action, if any.
+// The destination page is specified by |dest_page_index|, the position by
+// |left| and |top|, and zoom is specified by |zoom|. Null pointers for |left|,
+// |top|, or |zoom| indicate that the corresponding value should be unchanged.
+//
+//   annot           - handle to a link annotation.
+//   dest_page_index - the page index of the destination page.
+//   left            - pointer to the horizontal coordinate on the destination
+//                     page where the left edge of the viewport should align.
+//   top             - pointer to the vertical coordinate on the destination
+//                     page where the top edge of the viewport should align.
+//   zoom            - pointer to the zoom for the destination view where 1.0
+//                     is equal to 100%. 0, negative, or nullptr values indicate
+//                     that the zoom level should be unchanged.
+//
+// Returns true if successful.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToAction(FPDF_ANNOTATION annot,
+                        int dest_page_index,
+                        const float* left,
+                        const float* top,
+                        const float* zoom);
+
+// Experimental API.
 // Get the attachment from |annot|.
 //
 //   annot - handle to a file annotation.
