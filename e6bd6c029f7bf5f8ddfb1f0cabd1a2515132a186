@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bb1fa7_8d960ef4",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T20:35:52Z",
+      "side": 1,
+      "message": "Probably don\u0027t need `count`, since `src` is the size of the remaining data.\n\nSeparately, maybe the other functions like RunBgra2Bgra() do not need it either.",
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63edf6f7_4d009cea",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T20:35:52Z",
+      "side": 1,
+      "message": "Don\u0027t need to call first() inside the loop. CompositeRowBgra2MaskSimd() already checked the spans sizes, so these won\u0027t either fail. `src.first(...).data()` and `src.data()` returns the same pointer here.",
+      "range": {
+        "startLine": 174,
+        "startChar": 57,
+        "endLine": 174,
+        "endChar": 62
+      },
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3a5577_9c6c334b",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T20:35:52Z",
+      "side": 1,
+      "message": "nit: Flip so it\u0027s `\u003c\u003d` to match CHECK_LE() on the previous line.",
+      "range": {
+        "startLine": 273,
+        "startChar": 29,
+        "endLine": 273,
+        "endChar": 64
+      },
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3386ef46_463cbd26",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T20:35:52Z",
+      "side": 1,
+      "message": "Does this do more testing than necessary? The double for-loop runs 16.7M iterations.",
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
