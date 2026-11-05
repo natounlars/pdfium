@@ -16,6 +16,154 @@
       "message": "Not so familiar with this area here, so deferring to thestig@...",
       "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b922f57f_cd883b71",
+        "filename": "core/fpdfapi/page/cpdf_colorspace.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "Is there an easy way to use reinterpret_span() on `lab` instead?",
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560c1744_5f3b8cb8",
+        "filename": "core/fxcodec/icc/icc_transform.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "Just store a size_t to start with. Update components() as well and then its callers can stop casting too.",
+      "range": {
+        "startLine": 126,
+        "startChar": 30,
+        "endLine": 126,
+        "endChar": 66
+      },
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d755af6c_db1e8243",
+        "filename": "core/fxcodec/icc/icc_transform.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "Change the 4\u0027s to a constant. Then the constant can reference IsValidIccComponents() to explain why 4 is ok.",
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77c75ff_35fbb3e5",
+        "filename": "core/fxcodec/icc/icc_transform.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "spancpy()?",
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7918fd7c_344034b1",
+        "filename": "core/fxcodec/icc/icc_transform.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "Does this ever happen? I wonder if CHECK_GT(pixels, 0) holds.",
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63808eaf_9221ff74",
+        "filename": "core/fxcodec/icc/icc_transform.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "FixedSizeDataVector\u003cT\u003e::Uninit() ?",
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b497e88e_d28df87f",
+        "filename": "core/fxcodec/icc/icc_transform_unittest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "Pre-existing / copied to here - should these be FX_BGR_STRUCT\u003cuint8_t\u003e?",
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ff26a5_1ef3385d",
+        "filename": "core/fxge/dib/fx_dib.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T23:13:41Z",
+      "side": 1,
+      "message": "Section 8.6.5.6 is \"Default Colour Spaces\". Section 8.6.5.4 is \"Lab Colour Spaces\". Either way, I don\u0027t see the formula below in the spec anywhere. But I can accept the code in that it was moved over from core/fpdfapi/page/cpdf_colorspace.cpp.",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
