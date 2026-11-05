@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfbf19c_0d23f2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T19:47:39Z",
+      "side": 1,
+      "message": "Thanks for the follow-up CL.",
+      "revId": "29f0e7f6875d3fcbede299c7daab07c920784187",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470ff3e2_f54169ca",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T19:47:39Z",
+      "side": 1,
+      "message": "This looks identical to the line 151 code. Dedup?",
+      "revId": "29f0e7f6875d3fcbede299c7daab07c920784187",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
