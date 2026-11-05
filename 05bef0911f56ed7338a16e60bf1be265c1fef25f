@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c13e8f_15ad22fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T00:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d05ad7c5_eb62e4a4",
+      "range": {
+        "startLine": 10,
+        "startChar": 65,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af600052_b925e031",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-11-04T23:55:39Z",
       "side": 1,
       "message": "Still needed here and elsewhere after removing FX_DATA_PARTITION_EXCEPTION() usage? Remove?",
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b37229_26028a13",
+        "filename": "core/fpdfapi/page/cpdf_indexedcs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T00:13:11Z",
+      "side": 1,
+      "message": "Will try.  Then will see about IWYU cascade.",
+      "parentUuid": "af600052_b925e031",
       "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dd6b69_984bed81",
+        "filename": "core/fxcrt/fx_memory_wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T00:13:11Z",
+      "side": 1,
+      "message": "Ah, remnant of earlier change. Done",
+      "parentUuid": "5aead616_321f9f08",
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3895d6af_5f027532",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-11-04T23:55:39Z",
       "side": 1,
       "message": "Redundant with TaggedType now?",
+      "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d16853_c6b27ac5",
+        "filename": "core/fxcrt/fx_memory_wrappers_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T00:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3895d6af_5f027532",
       "revId": "05bef0911f56ed7338a16e60bf1be265c1fef25f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
