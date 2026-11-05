@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4122bf9_5f9f7df8",
+        "filename": "core/fxge/dib/cfx_dibbase.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T18:25:38Z",
+      "side": 1,
+      "message": "nit: Despite duplicating arglist, I\u0027d separate calls in each arm of an if rather than indirect function calls.  Though we can pull the ? operators out of each arm.",
+      "range": {
+        "startLine": 1118,
+        "startChar": 10,
+        "endLine": 1118,
+        "endChar": 19
+      },
+      "revId": "cd548c957bb82a8cce0dae0d1cf768c6d81c30fd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
