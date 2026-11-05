@@ -239,6 +239,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f370aa_d76982bb",
+        "filename": "fpdfsdk/fpdf_flatten_embeddertest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-05T00:05:49Z",
+      "side": 1,
+      "message": "Ack, checking for 0 here is fine since `FPDFPage_Flatten()` removes the `/Annots` array.",
+      "parentUuid": "6fe464bd_4d67c981",
+      "isAi": true,
+      "revId": "2ff014bf047bb933e830817810890ede44ef80aa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f105d664_fc1dde11",
