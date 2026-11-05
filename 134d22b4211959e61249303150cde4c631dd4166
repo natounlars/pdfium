@@ -54,6 +54,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae2ef79_011d538a",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T20:23:38Z",
+      "side": 1,
+      "message": "vaguely recall something about zune-jpeg not supporting this specific case ...",
+      "parentUuid": "9fdfcff7_094ed782",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad41aba_ed066407",
@@ -121,6 +139,24 @@
       "side": 1,
       "message": "^",
       "parentUuid": "db38a70b_9ecb4b6f",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e401b747_57c24323",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-05T20:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043285d5_75abbd02",
       "revId": "134d22b4211959e61249303150cde4c631dd4166",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
