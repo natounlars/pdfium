@@ -34,6 +34,24 @@
       "parentUuid": "627882c3_1640ef92",
       "revId": "ba50ddfbcf94a234f9658ba29678004b45bdb22e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf7add6_7904ff5b",
+        "filename": "core/fxcodec/jpeg/libjpeg_scanline_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T01:29:45Z",
+      "side": 0,
+      "message": "Just to double check, this is not rejecting a legit use, right?\n\nTaking a step back, WDYT about getting rid of Rewind() altogether and force scanline decoding to only progress forward? Would that work?",
+      "parentUuid": "8fcc2e9b_2591c026",
+      "revId": "ba50ddfbcf94a234f9658ba29678004b45bdb22e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

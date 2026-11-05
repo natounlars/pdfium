@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdfcff7_094ed782",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T01:29:45Z",
+      "side": 1,
+      "message": "Should it be able to?",
+      "parentUuid": "a71e091a_c1af71ac",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad41aba_ed066407",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "cad41aba_ed066407",
+      "revId": "134d22b4211959e61249303150cde4c631dd4166",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db38a70b_9ecb4b6f",
+        "filename": "core/fxcodec/jpeg/jpegmodule_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T01:29:45Z",
+      "side": 1,
+      "message": "Needs a new patchset upload.",
+      "parentUuid": "cc38e730_eefab8e9",
       "revId": "134d22b4211959e61249303150cde4c631dd4166",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
