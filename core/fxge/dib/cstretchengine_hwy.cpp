@@ -197,11 +197,9 @@ inline void DoGroupImpl(const StretchHorzGroup& group,
                      pdfium::byte_span_from_ref(tail));
     } else {
       static_assert(kBpp == 4);
-      // Byte 3 (alpha/padding) is left untouched, matching the per-column
-      // path: the 16 bytes are written back with their current 4th bytes.
-      const auto old = hn::BitCast(d32, hn::LoadU(d8, dest.data()));
-      const auto out = hn::Or(hn::And(old, hn::Set(d32, 0xFF000000u)), bgr);
-      hn::StoreU(hn::BitCast(d8, out), d8, dest.data());
+      // Byte 3 (unused 4th byte of kBgrx) is zeroed, matching the
+      // per-column path: `bgr` already has 0 in bits 24..31 of each lane.
+      hn::StoreU(hn::BitCast(d8, bgr), d8, dest.data());
     }
   }
 }
