@@ -22,6 +22,7 @@
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_name.h"
+#include "core/fpdfapi/parser/cpdf_null.h"
 #include "core/fpdfapi/parser/cpdf_number.h"
 #include "core/fpdfapi/parser/cpdf_reference.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
@@ -375,6 +376,64 @@ std::optional<FX_COLORREF> GetWidgetFontColor(FPDF_FORMHANDLE handle,
                                               FPDF_ANNOTATION annot) {
   const CPDFSDK_Widget* widget = GetWidgetOfTypes(handle, annot, {});
   return widget ? widget->GetTextColor() : std::nullopt;
+}
+
+void AppendNull(CPDF_Array* array) {
+  DCHECK(array);
+  auto null = pdfium::MakeRetain<CPDF_Null>();
+  RetainPtr<CPDF_Object> null_obj = pdfium::MakeRetain<CPDF_Null>()->Clone();
+  array->Append(std::move(null_obj));
+}
+
+bool FPDFAnnot_SetGoToActionCommon(FPDF_ANNOTATION annot,
+                                   FPDF_DOCUMENT document,
+                                   int dest_page_index,
+                                   float* left,
+                                   float* top,
+                                   float* zoom) {
+  if (!document) {
+    return false;
+  }
+
+  if (dest_page_index < 0 || dest_page_index >= FPDF_GetPageCount(document)) {
+    return false;
+  }
+
+  if (FPDFAnnot_GetSubtype(annot) != FPDF_ANNOT_LINK) {
+    return false;
+  }
+
+  RetainPtr<CPDF_Dictionary> annot_dict =
+      GetMutableAnnotDictFromFPDFAnnotation(annot);
+  if (!annot_dict) {
+    return false;
+  }
+
+  auto action = annot_dict->SetNewFor<CPDF_Dictionary>("A");
+  action->SetNewFor<CPDF_Name>("Type", "Action");
+  action->SetNewFor<CPDF_Name>("S", "GoTo");
+
+  auto dest_array = action->SetNewFor<CPDF_Array>("D");
+  dest_array->AppendNew<CPDF_Number>(dest_page_index);
+  dest_array->AppendNew<CPDF_Name>("XYZ");
+
+  if (left) {
+    dest_array->AppendNew<CPDF_Number>(*left);
+  } else {
+    AppendNull(dest_array);
+  }
+  if (top) {
+    dest_array->AppendNew<CPDF_Number>(*top);
+  } else {
+    AppendNull(dest_array);
+  }
+  if (zoom && *zoom >= 0.0f) {
+    dest_array->AppendNew<CPDF_Number>(*zoom);
+  } else {
+    AppendNull(dest_array);
+  }
+
+  return true;
 }
 
 }  // namespace
@@ -1708,6 +1767,25 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFAnnot_SetURI(FPDF_ANNOTATION annot,
   action->SetNewFor<CPDF_Name>("S", "URI");
   action->SetNewFor<CPDF_String>("URI", uri);
   return true;
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToAction(FPDF_ANNOTATION annot,
+                        FPDF_DOCUMENT document,
+                        int dest_page_index) {
+  return FPDFAnnot_SetGoToActionCommon(annot, document, dest_page_index,
+                                       nullptr, nullptr, nullptr);
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDFAnnot_SetGoToActionWithXYZ(FPDF_ANNOTATION annot,
+                               FPDF_DOCUMENT document,
+                               int dest_page_index,
+                               float left,
+                               float top,
+                               float zoom) {
+  return FPDFAnnot_SetGoToActionCommon(annot, document, dest_page_index, &left,
+                                       &top, &zoom);
 }
 
 FPDF_EXPORT FPDF_ATTACHMENT FPDF_CALLCONV
