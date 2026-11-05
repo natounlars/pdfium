@@ -16,6 +16,24 @@
       "message": "This looks like a superset of https://pdfium-review.googlesource.com/c/163390. Should it be chained to that CL? (AKA rebased on top of that CL.)",
       "revId": "0ca7dda967303cd242c617b99e7719d0314a51c9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafcf81e_8df2b66e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5205117
+      },
+      "writtenOn": "2026-11-05T22:18:30Z",
+      "side": 1,
+      "message": "Yes, I based on the top CL since it change the same file. I didn\u0027t have to do that and could have added after the merge if you would rather me do that and do independent changes. We can hold off on this if you like and do a merge later. Which ever is best.",
+      "parentUuid": "40596088_e324ab6c",
+      "revId": "0ca7dda967303cd242c617b99e7719d0314a51c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
