@@ -96,6 +96,8 @@ int CheckPDFiumCApi() {
     CHK(FPDFAnnot_SetFocusableSubtypes);
     CHK(FPDFAnnot_SetFontColor);
     CHK(FPDFAnnot_SetFormFieldFlags);
+    CHK(FPDFAnnot_SetGoToAction);
+    CHK(FPDFAnnot_SetGoToActionWithXYZ);
     CHK(FPDFAnnot_SetRect);
     CHK(FPDFAnnot_SetStringValue);
     CHK(FPDFAnnot_SetURI);
