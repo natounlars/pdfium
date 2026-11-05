@@ -536,3 +536,137 @@ TEST_F(CXFAFMParserTest, ParseFunctionCallExtraComma) {
   ASSERT_TRUE(ast == nullptr);
   EXPECT_TRUE(parser.HasError());
 }
+
+TEST_F(CXFAFMParserTest, ParseWhileLoop) {
+  const wchar_t input[] = L"while (i < 10) do\n  i = i + 1\nendwhile";
+  CXFA_FMLexer lexer(input);
+  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMAST* ast = parser.Parse();
+  ASSERT_TRUE(ast);
+  EXPECT_FALSE(parser.HasError());
+
+  CXFA_FMToJavaScriptDepth::Reset();
+  std::optional<WideTextBuffer> buf = ast->ToJavaScript();
+  EXPECT_TRUE(buf.has_value());
+}
+
+TEST_F(CXFAFMParserTest, ParseWhileWithBreakAndContinue) {
+  const wchar_t input[] =
+      L"while (i < 10) do\n  if (i == 5) then\n    break\n  endif\n  "
+      L"continue\nendwhile";
+  CXFA_FMLexer lexer(input);
+  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMAST* ast = parser.Parse();
+  ASSERT_TRUE(ast);
+  EXPECT_FALSE(parser.HasError());
+
+  CXFA_FMToJavaScriptDepth::Reset();
+  std::optional<WideTextBuffer> buf = ast->ToJavaScript();
+  EXPECT_TRUE(buf.has_value());
+}
+
+TEST_F(CXFAFMParserTest, ParseForLoopUptoWithStep) {
+  const wchar_t input[] =
+      L"for i = 1 upto 10 step 2 do\n  sum = sum + i\nendfor";
+  CXFA_FMLexer lexer(input);
+  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMAST* ast = parser.Parse();
+  ASSERT_TRUE(ast);
+  EXPECT_FALSE(parser.HasError());
+
+  CXFA_FMToJavaScriptDepth::Reset();
+  std::optional<WideTextBuffer> buf = ast->ToJavaScript();
+  EXPECT_TRUE(buf.has_value());
+}
+
+TEST_F(CXFAFMParserTest, ParseForLoopDownto) {
+  const wchar_t input[] = L"for i = 10 downto 1 do\n  sum = sum + i\nendfor";
+  CXFA_FMLexer lexer(input);
+  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMAST* ast = parser.Parse();
+  ASSERT_TRUE(ast);
+  EXPECT_FALSE(parser.HasError());
+
+  CXFA_FMToJavaScriptDepth::Reset();
+  std::optional<WideTextBuffer> buf = ast->ToJavaScript();
+  EXPECT_TRUE(buf.has_value());
+}
+
+TEST_F(CXFAFMParserTest, ParseForeachLoop) {
+  const wchar_t input[] =
+      L"foreach item in (1, 2, 3)\n  sum = sum + item\nendfor";
+  CXFA_FMLexer lexer(input);
+  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMAST* ast = parser.Parse();
+  ASSERT_TRUE(ast);
+  EXPECT_FALSE(parser.HasError());
+
+  CXFA_FMToJavaScriptDepth::Reset();
+  std::optional<WideTextBuffer> buf = ast->ToJavaScript();
+  EXPECT_TRUE(buf.has_value());
+}
+
+TEST_F(CXFAFMParserTest, ParseDoBlock) {
+  const wchar_t input[] = L"do\n  x = 1\nend";
+  CXFA_FMLexer lexer(input);
+  CXFA_FMParser parser(heap(), &lexer);
+  CXFA_FMAST* ast = parser.Parse();
+  ASSERT_TRUE(ast);
+  EXPECT_FALSE(parser.HasError());
+
+  CXFA_FMToJavaScriptDepth::Reset();
+  std::optional<WideTextBuffer> buf = ast->ToJavaScript();
+  EXPECT_TRUE(buf.has_value());
+}
+
+TEST_F(CXFAFMParserTest, ParseWhileErrors) {
+  {
+    CXFA_FMLexer lexer(L"while do endwhile");
+    CXFA_FMParser parser(heap(), &lexer);
+    EXPECT_FALSE(parser.Parse());
+    EXPECT_TRUE(parser.HasError());
+  }
+  {
+    CXFA_FMLexer lexer(L"while (i < 10) do i = 1");
+    CXFA_FMParser parser(heap(), &lexer);
+    EXPECT_FALSE(parser.Parse());
+    EXPECT_TRUE(parser.HasError());
+  }
+}
+
+TEST_F(CXFAFMParserTest, ParseForErrors) {
+  {
+    CXFA_FMLexer lexer(L"for i = 1 to 10 do endfor");
+    CXFA_FMParser parser(heap(), &lexer);
+    EXPECT_FALSE(parser.Parse());
+    EXPECT_TRUE(parser.HasError());
+  }
+  {
+    CXFA_FMLexer lexer(L"for i = 1 upto 10 do i = 1");
+    CXFA_FMParser parser(heap(), &lexer);
+    EXPECT_FALSE(parser.Parse());
+    EXPECT_TRUE(parser.HasError());
+  }
+}
+
+TEST_F(CXFAFMParserTest, ParseForeachErrors) {
+  {
+    CXFA_FMLexer lexer(L"foreach item (1, 2) endfor");
+    CXFA_FMParser parser(heap(), &lexer);
+    EXPECT_FALSE(parser.Parse());
+    EXPECT_TRUE(parser.HasError());
+  }
+  {
+    CXFA_FMLexer lexer(L"foreach item in () endfor");
+    CXFA_FMParser parser(heap(), &lexer);
+    EXPECT_FALSE(parser.Parse());
+    EXPECT_TRUE(parser.HasError());
+  }
+}
+
+TEST_F(CXFAFMParserTest, ParseDoErrors) {
+  CXFA_FMLexer lexer(L"do x = 1");
+  CXFA_FMParser parser(heap(), &lexer);
+  EXPECT_FALSE(parser.Parse());
+  EXPECT_TRUE(parser.HasError());
+}
