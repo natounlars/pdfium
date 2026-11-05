@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40596088_e324ab6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-05T21:45:54Z",
+      "side": 1,
+      "message": "This looks like a superset of https://pdfium-review.googlesource.com/c/163390. Should it be chained to that CL? (AKA rebased on top of that CL.)",
+      "revId": "0ca7dda967303cd242c617b99e7719d0314a51c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
