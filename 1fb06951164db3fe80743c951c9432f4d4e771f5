@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1988c12b_07ab0e55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T17:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b8a39bf_9d54270f",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "1fb06951164db3fe80743c951c9432f4d4e771f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419cde87_7326c4bd",
@@ -43,6 +67,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "54a07851_7bee2b39",
+        "filename": "core/fxge/cfx_cttnametable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T17:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419cde87_7326c4bd",
+      "revId": "1fb06951164db3fe80743c951c9432f4d4e771f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c0abac7_0d9c531c",
         "filename": "core/fxge/cfx_cttnametable_unittest.cpp",
         "patchSetId": 2
@@ -54,6 +96,24 @@
       "writtenOn": "2026-11-06T02:46:48Z",
       "side": 1,
       "message": "Crashes without cfx_cttnametable.cpp change. Whoops.",
+      "revId": "1fb06951164db3fe80743c951c9432f4d4e771f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f460173_52ca273c",
+        "filename": "core/fxge/cfx_cttnametable_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T17:32:23Z",
+      "side": 1,
+      "message": "Yeah, I noticed that in my testing.",
+      "parentUuid": "0c0abac7_0d9c531c",
       "revId": "1fb06951164db3fe80743c951c9432f4d4e771f5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
