@@ -45,7 +45,7 @@ uint16_t GetUnicodeProperties(wchar_t wch) {
     // so the condition above verifies `idx` is in range.
     return UNSAFE_BUFFERS(kTextLayoutCodeProperties[idx]);
   }
-  return 0;
+  return kMirrorMax << kMirrorBitPos;
 }
 
 #ifdef PDF_ENABLE_XFA
