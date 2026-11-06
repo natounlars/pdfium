@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50fca1c_5f7646cc",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-06T12:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64bb1fa7_8d960ef4",
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63edf6f7_4d009cea",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-11-05T20:35:52Z",
       "side": 1,
       "message": "Don\u0027t need to call first() inside the loop. CompositeRowBgra2MaskSimd() already checked the spans sizes, so these won\u0027t either fail. `src.first(...).data()` and `src.data()` returns the same pointer here.",
+      "range": {
+        "startLine": 174,
+        "startChar": 57,
+        "endLine": 174,
+        "endChar": 62
+      },
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e9f28d_aafb9bac",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-06T12:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63edf6f7_4d009cea",
       "range": {
         "startLine": 174,
         "startChar": 57,
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fe9222_2f232fdf",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-06T12:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3a5577_9c6c334b",
+      "range": {
+        "startLine": 273,
+        "startChar": 29,
+        "endLine": 273,
+        "endChar": 64
+      },
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3386ef46_463cbd26",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-11-05T20:35:52Z",
       "side": 1,
       "message": "Does this do more testing than necessary? The double for-loop runs 16.7M iterations.",
+      "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b03d1fe_ab55b3f3",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-06T12:52:15Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll split this into exhaustive source-alpha/clip coverage with a zero destination, and exhaustive source-alpha/destination coverage without clipping. This should cover the rounding behavior of both arithmetic stages with about 131K combinations instead of 16.7M. The existing boundary-value and tail tests will retain coverage of clipped compositing with nonzero destinations.",
+      "parentUuid": "3386ef46_463cbd26",
       "revId": "e6bd6c029f7bf5f8ddfb1f0cabd1a2515132a186",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
