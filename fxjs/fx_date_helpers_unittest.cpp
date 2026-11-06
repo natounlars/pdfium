@@ -4,6 +4,8 @@
 
 #include "fxjs/fx_date_helpers.h"
 
+#include <math.h>
+
 #include "core/fxcrt/fake_time_test.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -185,6 +187,113 @@ TEST(FXDateHelperTest, GetDayOfWeekFromTime) {
   }
 }
 
+TEST(FXDateHelperTest, GetHourFromTime) {
+  EXPECT_EQ(0, FX_GetHourFromTime(0));
+  EXPECT_EQ(1, FX_GetHourFromTime(3'600'000));
+  EXPECT_EQ(12, FX_GetHourFromTime(12 * 3'600'000));
+  EXPECT_EQ(23, FX_GetHourFromTime(23 * 3'600'000));
+  EXPECT_EQ(0, FX_GetHourFromTime(24 * 3'600'000));
+  EXPECT_EQ(23, FX_GetHourFromTime(-1));
+  EXPECT_EQ(23, FX_GetHourFromTime(-3'600'000));
+  EXPECT_EQ(22, FX_GetHourFromTime(-3'600'001));
+}
+
+TEST(FXDateHelperTest, GetMinFromTime) {
+  EXPECT_EQ(0, FX_GetMinFromTime(0));
+  EXPECT_EQ(1, FX_GetMinFromTime(60'000));
+  EXPECT_EQ(30, FX_GetMinFromTime(30 * 60'000));
+  EXPECT_EQ(59, FX_GetMinFromTime(59 * 60'000));
+  EXPECT_EQ(0, FX_GetMinFromTime(60 * 60'000));
+  EXPECT_EQ(59, FX_GetMinFromTime(-1));
+  EXPECT_EQ(59, FX_GetMinFromTime(-60'000));
+  EXPECT_EQ(58, FX_GetMinFromTime(-60'001));
+}
+
+TEST(FXDateHelperTest, GetSecFromTime) {
+  EXPECT_EQ(0, FX_GetSecFromTime(0));
+  EXPECT_EQ(1, FX_GetSecFromTime(1'000));
+  EXPECT_EQ(45, FX_GetSecFromTime(45 * 1'000));
+  EXPECT_EQ(59, FX_GetSecFromTime(59 * 1'000));
+  EXPECT_EQ(0, FX_GetSecFromTime(60 * 1'000));
+  EXPECT_EQ(59, FX_GetSecFromTime(-1));
+  EXPECT_EQ(59, FX_GetSecFromTime(-1'000));
+  EXPECT_EQ(58, FX_GetSecFromTime(-1'001));
+}
+
+TEST(FXDateHelperTest, ValidationHelpers) {
+  EXPECT_FALSE(FX_IsValidMonth(0));
+  EXPECT_TRUE(FX_IsValidMonth(1));
+  EXPECT_TRUE(FX_IsValidMonth(12));
+  EXPECT_FALSE(FX_IsValidMonth(13));
+  EXPECT_FALSE(FX_IsValidMonth(-1));
+
+  EXPECT_FALSE(FX_IsValidDay(0));
+  EXPECT_TRUE(FX_IsValidDay(1));
+  EXPECT_TRUE(FX_IsValidDay(31));
+  EXPECT_FALSE(FX_IsValidDay(32));
+  EXPECT_FALSE(FX_IsValidDay(-1));
+
+  EXPECT_FALSE(FX_IsValid24Hour(-1));
+  EXPECT_TRUE(FX_IsValid24Hour(0));
+  EXPECT_TRUE(FX_IsValid24Hour(24));
+  EXPECT_FALSE(FX_IsValid24Hour(25));
+
+  EXPECT_FALSE(FX_IsValidMinute(-1));
+  EXPECT_TRUE(FX_IsValidMinute(0));
+  EXPECT_TRUE(FX_IsValidMinute(60));
+  EXPECT_FALSE(FX_IsValidMinute(61));
+
+  EXPECT_FALSE(FX_IsValidSecond(-1));
+  EXPECT_TRUE(FX_IsValidSecond(0));
+  EXPECT_TRUE(FX_IsValidSecond(60));
+  EXPECT_FALSE(FX_IsValidSecond(61));
+}
+
+TEST(FXDateHelperTest, MakeDay) {
+  EXPECT_DOUBLE_EQ(0.0, FX_MakeDay(1970, 0, 1));
+  EXPECT_DOUBLE_EQ(1.0, FX_MakeDay(1970, 0, 2));
+  EXPECT_DOUBLE_EQ(31.0, FX_MakeDay(1970, 1, 1));
+  EXPECT_DOUBLE_EQ(2 * 365 + 31 + 28, FX_MakeDay(1972, 1, 29));
+  EXPECT_DOUBLE_EQ(2 * 365 + 31 + 29, FX_MakeDay(1972, 2, 1));
+  EXPECT_DOUBLE_EQ(365.0, FX_MakeDay(1970, 12, 1));
+  EXPECT_DOUBLE_EQ(-31.0, FX_MakeDay(1970, -1, 1));
+}
+
+TEST(FXDateHelperTest, MakeTime) {
+  EXPECT_DOUBLE_EQ(0.0, FX_MakeTime(0, 0, 0, 0));
+  EXPECT_DOUBLE_EQ(3'723'004.0, FX_MakeTime(1, 2, 3, 4));
+}
+
+TEST(FXDateHelperTest, MakeDate) {
+  EXPECT_DOUBLE_EQ(0.0, FX_MakeDate(0, 0));
+  EXPECT_DOUBLE_EQ(86'400'500.0, FX_MakeDate(1, 500));
+  EXPECT_TRUE(isnan(FX_MakeDate(nan(""), 0)));
+  EXPECT_TRUE(isnan(FX_MakeDate(0, nan(""))));
+  EXPECT_TRUE(isnan(FX_MakeDate(INFINITY, 0)));
+  EXPECT_TRUE(isnan(FX_MakeDate(0, INFINITY)));
+}
+
+TEST(FXDateHelperTest, ParseStringInteger) {
+  size_t skip = 0;
+  EXPECT_EQ(123, FX_ParseStringInteger(L"12345", 0, &skip, 3));
+  EXPECT_EQ(3u, skip);
+
+  EXPECT_EQ(12, FX_ParseStringInteger(L"12345", 0, &skip, 2));
+  EXPECT_EQ(2u, skip);
+
+  EXPECT_EQ(12, FX_ParseStringInteger(L"12abc", 0, &skip, 4));
+  EXPECT_EQ(2u, skip);
+
+  EXPECT_EQ(0, FX_ParseStringInteger(L"abc", 0, &skip, 2));
+  EXPECT_EQ(0u, skip);
+
+  EXPECT_EQ(0, FX_ParseStringInteger(L"123", 5, &skip, 2));
+  EXPECT_EQ(0u, skip);
+
+  EXPECT_EQ(123456789, FX_ParseStringInteger(L"123456789abc", 0, &skip, 15));
+  EXPECT_EQ(9u, skip);
+}
+
 using FXDateHelperFakeTimeTest = FakeTimeTest;
 
 TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatWithEmptyParams) {
@@ -308,4 +417,190 @@ TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatFor12HourTime) {
   EXPECT_EQ(ConversionStatus::kBadFormat,
             FX_ParseDateUsingFormat(L"2020/04/23 1:30:00 x",
                                     L"yyyy/mm/dd h:MM:ss t", &result));
+}
+
+TEST_F(FXDateHelperFakeTimeTest, GetDateTime) {
+  EXPECT_DOUBLE_EQ(1'587'654'321'000.0, FX_GetDateTime());
+}
+
+TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatForFullMonthNames) {
+  double result = 0.0;
+  static constexpr struct {
+    const wchar_t* input;
+    int expected_month;  // 1-based
+  } kTests[] = {
+      {L"January 15, 2020", 1},   {L"February 15, 2020", 2},
+      {L"March 15, 2020", 3},     {L"April 15, 2020", 4},
+      {L"May 15, 2020", 5},       {L"June 15, 2020", 6},
+      {L"July 15, 2020", 7},      {L"August 15, 2020", 8},
+      {L"September 15, 2020", 9}, {L"October 15, 2020", 10},
+      {L"November 15, 2020", 11}, {L"December 15, 2020", 12},
+  };
+
+  for (const auto& test : kTests) {
+    EXPECT_EQ(ConversionStatus::kSuccess,
+              FX_ParseDateUsingFormat(test.input, L"mmmm dd, yyyy", &result))
+        << test.input;
+    const double expected =
+        FX_MakeDate(FX_MakeDay(2020, test.expected_month - 1, 15), 54'321'000);
+    EXPECT_DOUBLE_EQ(expected, result) << test.input;
+  }
+}
+
+TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatForAbbreviatedMonthNames) {
+  double result = 0.0;
+  static constexpr struct {
+    const wchar_t* input;
+    int expected_month;  // 1-based
+  } kTests[] = {
+      {L"Jan 15, 2020", 1},  {L"feb 15, 2020", 2},  {L"MAR 15, 2020", 3},
+      {L"Apr 15, 2020", 4},  {L"May 15, 2020", 5},  {L"Jun 15, 2020", 6},
+      {L"Jul 15, 2020", 7},  {L"Aug 15, 2020", 8},  {L"Sep 15, 2020", 9},
+      {L"Oct 15, 2020", 10}, {L"Nov 15, 2020", 11}, {L"Dec 15, 2020", 12},
+  };
+
+  for (const auto& test : kTests) {
+    EXPECT_EQ(ConversionStatus::kSuccess,
+              FX_ParseDateUsingFormat(test.input, L"mmm dd, yyyy", &result))
+        << test.input;
+    const double expected =
+        FX_MakeDate(FX_MakeDay(2020, test.expected_month - 1, 15), 54'321'000);
+    EXPECT_DOUBLE_EQ(expected, result) << test.input;
+  }
+}
+
+TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatNumericMonthFallback) {
+  double result = 0.0;
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"03 15, 2020", L"mmm dd, yyyy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 2, 15), 54'321'000), result);
+
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"07 15, 2020", L"mmmm dd, yyyy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 6, 15), 54'321'000), result);
+}
+
+TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatTwoDigitYear) {
+  double result = 0.0;
+  // Year < 50 maps to 2000s.
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"04/23/20", L"mm/dd/yy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"04/23/49", L"mm/dd/yy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2049, 3, 23), 54'321'000), result);
+
+  // Year >= 50 maps to 1900s.
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"04/23/50", L"mm/dd/yy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(1950, 3, 23), 54'321'000), result);
+
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"04/23/99", L"mm/dd/yy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(1999, 3, 23), 54'321'000), result);
+
+  // 1-digit year 'y' skips 1 character, retaining current year.
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"x 04/23", L"y mm/dd", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+}
+
+TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatSeparatorsAndLiterals) {
+  double result = 0.0;
+  // Dots, colons, and 24-hour 'HH'.
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"2020.04.23 18:30:45",
+                                    L"yyyy.mm.dd HH:MM:ss", &result));
+  EXPECT_DOUBLE_EQ(
+      FX_MakeDate(FX_MakeDay(2020, 3, 23), FX_MakeTime(18, 30, 45, 0)), result);
+
+  // Backslashes.
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"2020\\04\\23", L"yyyy\\mm\\dd", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+
+  // token_len == 3 with non-m/y format character skips 3 characters.
+  EXPECT_EQ(
+      ConversionStatus::kSuccess,
+      FX_ParseDateUsingFormat(L"abc/04/23/2020", L"ddd/mm/dd/yyyy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+
+  // token_len == 4 with non-m/y format character skips 4 characters.
+  EXPECT_EQ(
+      ConversionStatus::kSuccess,
+      FX_ParseDateUsingFormat(L"abcd/04/23/2020", L"dddd/mm/dd/yyyy", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+
+  // token_len > 4 matching literal characters.
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"ddddd/04/23/2020", L"ddddd/mm/dd/yyyy",
+                                    &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+
+  // Separators are interchangeable: '-' in value matches '/' in format.
+  EXPECT_EQ(ConversionStatus::kSuccess,
+            FX_ParseDateUsingFormat(L"2020-04-23", L"yyyy/mm/dd", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+
+  // Trailing format characters when value ends are ignored.
+  EXPECT_EQ(
+      ConversionStatus::kSuccess,
+      FX_ParseDateUsingFormat(L"2020/04/23", L"yyyy/mm/dd Extra", &result));
+  EXPECT_DOUBLE_EQ(FX_MakeDate(FX_MakeDay(2020, 3, 23), 54'321'000), result);
+}
+
+TEST_F(FXDateHelperFakeTimeTest, ParseDateUsingFormatErrors) {
+  double result = 0.0;
+  // Literal mismatch.
+  EXPECT_EQ(ConversionStatus::kBadFormat,
+            FX_ParseDateUsingFormat(L"2020/04/23 X 12:00:00",
+                                    L"yyyy/mm/dd T HH:MM:ss", &result));
+
+  // token_len > 4 literal mismatch.
+  EXPECT_EQ(ConversionStatus::kBadFormat,
+            FX_ParseDateUsingFormat(L"12345/04/23/2020", L"ddddd/mm/dd/yyyy",
+                                    &result));
+
+  // 'yyy' token in format does not advance value_idx, triggering bad format.
+  EXPECT_EQ(
+      ConversionStatus::kBadFormat,
+      FX_ParseDateUsingFormat(L"abc 04/23/2020", L"yyy mm/dd/yyyy", &result));
+
+  // Long non-month word exceeding kLongestFullMonthLength.
+  EXPECT_EQ(ConversionStatus::kBadFormat,
+            FX_ParseDateUsingFormat(L"Superlonginvalidmonth 15, 2020",
+                                    L"mmmm dd, yyyy", &result));
+
+  // Invalid date components (kBadDate):
+  // Month out of range (13).
+  EXPECT_EQ(ConversionStatus::kBadDate,
+            FX_ParseDateUsingFormat(L"2020/13/15", L"yyyy/mm/dd", &result));
+
+  // Month 0.
+  EXPECT_EQ(ConversionStatus::kBadDate,
+            FX_ParseDateUsingFormat(L"2020/00/15", L"yyyy/mm/dd", &result));
+
+  // Day out of range (32).
+  EXPECT_EQ(ConversionStatus::kBadDate,
+            FX_ParseDateUsingFormat(L"2020/04/32", L"yyyy/mm/dd", &result));
+
+  // Day 0.
+  EXPECT_EQ(ConversionStatus::kBadDate,
+            FX_ParseDateUsingFormat(L"2020/04/00", L"yyyy/mm/dd", &result));
+
+  // Hour out of range (25).
+  EXPECT_EQ(ConversionStatus::kBadDate,
+            FX_ParseDateUsingFormat(L"2020/04/23 25:00:00",
+                                    L"yyyy/mm/dd HH:MM:ss", &result));
+
+  // Minute out of range (61).
+  EXPECT_EQ(ConversionStatus::kBadDate,
+            FX_ParseDateUsingFormat(L"2020/04/23 12:61:00",
+                                    L"yyyy/mm/dd HH:MM:ss", &result));
+
+  // Second out of range (61).
+  EXPECT_EQ(ConversionStatus::kBadDate,
+            FX_ParseDateUsingFormat(L"2020/04/23 12:00:61",
+                                    L"yyyy/mm/dd HH:MM:ss", &result));
 }
