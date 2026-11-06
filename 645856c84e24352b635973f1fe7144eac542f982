@@ -42,6 +42,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a737bcc_5b51bca8",
+        "filename": "core/fpdfapi/page/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T02:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea074f3_3c5a4da8",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "645856c84e24352b635973f1fe7144eac542f982",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2ca926a_9d67581f",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-11-02T17:57:07Z",
       "side": 1,
       "message": "In other words, if fxcodec::ARGBToRaw() existed and wrapped this #ifdef, we\u0027d avoid new deps?",
+      "range": {
+        "startLine": 312,
+        "startChar": 12,
+        "endLine": 312,
+        "endChar": 21
+      },
+      "revId": "645856c84e24352b635973f1fe7144eac542f982",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3688469f_5f50b349",
+        "filename": "core/fpdfapi/page/cpdf_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T02:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ca926a_9d67581f",
       "range": {
         "startLine": 312,
         "startChar": 12,
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "645856c84e24352b635973f1fe7144eac542f982",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6779674e_4e8df39b",
+        "filename": "core/fpdfapi/page/cpdf_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T02:20:25Z",
+      "side": 1,
+      "message": "libyuv has many APIs that can be used either for a single row or for a whole image. I would imagine they all have similar logic for calculating what part of a N-bpp buffer to access for a given set of width/height/stride. In this case, the 2 spans have 32 and 24 bpp. Handling these bpp values is very common for libyuv, so I would be very surprised if libyuv did not handle them correctly.",
+      "parentUuid": "c35303c4_cea29743",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 49
+      },
       "revId": "645856c84e24352b635973f1fe7144eac542f982",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
