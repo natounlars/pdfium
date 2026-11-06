@@ -40,7 +40,7 @@ HWY_INLINE V AlphaMergeLanes(V back, V src, V alpha, V v255) {
       hn::Add(hn::Mul(back, hn::Sub(v255, alpha)), hn::Mul(src, alpha)));
 }
 
-// scalar tail; bit-exact with CompositeRowBgra2Bgra normal/no-clip
+// scalar per-pixel; bit-exact with CompositeRowBgra2Bgra normal/no-clip
 inline uint32_t CompositePixelBgra2Bgra(uint32_t src, uint32_t back) {
   const uint32_t back_alpha = FXARGB_A(back);
   if (back_alpha == 0) {
@@ -61,6 +61,46 @@ inline uint32_t CompositePixelBgra2Bgra(uint32_t src, uint32_t back) {
                     AlphaMerge(FXARGB_G(back), FXARGB_G(src), ratio),
                     AlphaMerge(FXARGB_B(back), FXARGB_B(src), ratio));
 }
+
+// Scalar per-pixel loops, shared by the HWY_SCALAR target and the vector tail.
+void CompositeRowBgra2BgraScalar(pdfium::span<const uint8_t> src,
+                                 pdfium::span<uint8_t> dest) {
+  size_t count = src.size() / 4;
+  for (size_t i = 0; i < count; ++i) {
+    const uint32_t s = FXARGB_GetDIB(src.first<4u>());
+    const uint32_t back = FXARGB_GetDIB(dest.first<4u>());
+    FXARGB_SetDIB(dest.first<4u>(), CompositePixelBgra2Bgra(s, back));
+    src = src.subspan(4u);
+    dest = dest.subspan(4u);
+  }
+}
+
+void CopyRowBgra2BgrxForceOpaqueScalar(pdfium::span<const uint8_t> src,
+                                       pdfium::span<uint8_t> dest) {
+  size_t count = src.size() / 4;
+  for (size_t i = 0; i < count; ++i) {
+    dest[0] = src[0];
+    dest[1] = src[1];
+    dest[2] = src[2];
+    dest[3] = 0xFF;
+    src = src.subspan(4u);
+    dest = dest.subspan(4u);
+  }
+}
+
+// HWY_SCALAR: no u8<->u32 BitCast (would promote). Scalar fallback.
+#if HWY_TARGET == HWY_SCALAR
+
+void RunBgra2Bgra(pdfium::span<const uint8_t> src, pdfium::span<uint8_t> dest) {
+  CompositeRowBgra2BgraScalar(src, dest);
+}
+
+void RunBgra2BgrxForceOpaque(pdfium::span<const uint8_t> src,
+                             pdfium::span<uint8_t> dest) {
+  CopyRowBgra2BgrxForceOpaqueScalar(src, dest);
+}
+
+#else  // HWY_TARGET == HWY_SCALAR
 
 // Porter-Duff over, packed BGRA, normal, no clip. Per pixel:
 //   dest a == 0 -> copy src     src a == 255 -> copy src
@@ -119,13 +159,7 @@ void RunBgra2Bgra(pdfium::span<const uint8_t> src, pdfium::span<uint8_t> dest) {
     dest = dest.subspan(n * 4);
     count -= n;
   }
-  for (size_t i = 0; i < count; ++i) {
-    const uint32_t s = FXARGB_GetDIB(src.first<4u>());
-    const uint32_t back = FXARGB_GetDIB(dest.first<4u>());
-    FXARGB_SetDIB(dest.first<4u>(), CompositePixelBgra2Bgra(s, back));
-    src = src.subspan(4u);
-    dest = dest.subspan(4u);
-  }
+  CompositeRowBgra2BgraScalar(src, dest);
 }
 
 // Opaque BGRA(4) -> BGRA, alpha forced 0xFF (src alpha ignored). Same byte
@@ -145,15 +179,10 @@ void RunBgra2BgrxForceOpaque(pdfium::span<const uint8_t> src,
     dest = dest.subspan(n * 4);
     count -= n;
   }
-  for (size_t i = 0; i < count; ++i) {
-    dest[0] = src[0];
-    dest[1] = src[1];
-    dest[2] = src[2];
-    dest[3] = 0xFF;
-    src = src.subspan(4u);
-    dest = dest.subspan(4u);
-  }
+  CopyRowBgra2BgrxForceOpaqueScalar(src, dest);
 }
+
+#endif  // HWY_TARGET == HWY_SCALAR
 
 }  // namespace
 }  // namespace HWY_NAMESPACE
