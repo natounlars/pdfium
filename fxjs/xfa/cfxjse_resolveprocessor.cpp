@@ -15,10 +15,12 @@
 #include "core/fxcrt/containers/to_vector.h"
 #include "core/fxcrt/fx_extension.h"
 #include "fxjs/fxv8.h"
+#include "fxjs/gc/containers.h"
 #include "fxjs/xfa/cfxjse_engine.h"
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
 #include "fxjs/xfa/cfxjse_nodehelper.h"
 #include "fxjs/xfa/cjx_object.h"
+#include "v8/include/cppgc/persistent.h"
 #include "xfa/fxfa/parser/cxfa_document.h"
 #include "xfa/fxfa/parser/cxfa_localemgr.h"
 #include "xfa/fxfa/parser/cxfa_node.h"
@@ -765,6 +767,11 @@ void CFXJSE_ResolveProcessor::DoPredicateFilter(v8::Isolate* pIsolate,
   }
 
   WideString wsExpression = wsCondition.Substr(2, wsCondition.GetLength() - 3);
+  cppgc::Persistent<GCedVector<CXFA_Object>> candidates =
+      cppgc::MakeGarbageCollected<GCedVector<CXFA_Object>>(
+          engine_->GetDocument()->GetHeap()->GetAllocationHandle());
+  candidates->storage = pRnd->result_.objects;
+
   for (size_t i = iFoundCount; i > 0; --i) {
     bool bool_val = false;
     CFXJSE_Context::ExecutionResult exec_result =
