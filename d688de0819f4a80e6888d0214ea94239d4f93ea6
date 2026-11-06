@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6819d6_5c0a1fa0",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T23:08:11Z",
+      "side": 1,
+      "message": "`SetupVersion()` always initializes `fonts_to_add` (and `enum_fonts_call_count` above is dereferenced unconditionally). Can we drop this null check?",
+      "isAi": true,
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4cee20_d300ee86",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T23:08:11Z",
+      "side": 1,
+      "message": "Same here: `SetupVersion()` always initializes `get_font_faces`, and `CFX_ExternalFontInfo::GetFont()` always passes `family.c_str()`. Can we drop this check?",
+      "isAi": true,
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be5202a_17bef756",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T23:08:11Z",
+      "side": 1,
+      "message": "`CFX_FontMapper::AddInstalledFont()` only calls `GetFont()` during `EnumFonts()` for localized names (`\u003e 0x80`), and `RenderPage()` below never reaches `GetFont()` for `\"CustomFont\"` or `\"\"` because `hello_world.pdf` only uses `Times-Roman` and `Helvetica` (and `wrapped_font_info_-\u003eMapFont()` succeeds before `CFX_FontMapper::FindSubstFace()` falls back to `GetFont()`). Should we either drop the unused `\"CustomFont\"` and `\"\"` entries, or register `\"Helvetica\"` with `MapFont` returning `nullptr` so `GetFont(\"Helvetica\")` is exercised too?",
+      "isAi": true,
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e465490_d428309c",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T23:08:11Z",
+      "side": 1,
+      "message": "Does `LoadScopedPage(0);` work here?",
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
