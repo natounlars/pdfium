@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e4ed1a_d7eda73e",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e6819d6_5c0a1fa0",
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d4cee20_d300ee86",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Same here: `SetupVersion()` always initializes `get_font_faces`, and `CFX_ExternalFontInfo::GetFont()` always passes `family.c_str()`. Can we drop this check?",
       "isAi": true,
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ad328f_e603b95a",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d4cee20_d300ee86",
       "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b2cef8_27af22a5",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:52:33Z",
+      "side": 1,
+      "message": "dropped",
+      "parentUuid": "7be5202a_17bef756",
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e465490_d428309c",
@@ -68,6 +122,24 @@
       "writtenOn": "2026-11-06T23:08:11Z",
       "side": 1,
       "message": "Does `LoadScopedPage(0);` work here?",
+      "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b6d0f1_04c5da03",
+        "filename": "fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e465490_d428309c",
       "revId": "d688de0819f4a80e6888d0214ea94239d4f93ea6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
