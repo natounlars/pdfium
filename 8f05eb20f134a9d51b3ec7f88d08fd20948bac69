@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a1ff52_491caabf",
+        "filename": "core/fxcodec/icc/icc_transform.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T00:27:44Z",
+      "side": 1,
+      "message": "Zip() Or ToVector()?",
+      "revId": "8f05eb20f134a9d51b3ec7f88d08fd20948bac69",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a80dbe_37d77edd",
+        "filename": "core/fxcodec/icc/icc_transform_unittest.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T00:27:44Z",
+      "side": 1,
+      "message": "Since these are int values, can they use EXPECT_EQ()?",
+      "revId": "8f05eb20f134a9d51b3ec7f88d08fd20948bac69",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

@@ -277,6 +277,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da076528_e3089449",
+        "filename": "core/fxcodec/icc/icc_transform_unittest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T00:27:44Z",
+      "side": 1,
+      "message": "Sure, and Translate() gets the as_bytes() span, but the caller here can have a struct.",
+      "parentUuid": "f7d4d0f7_d8320a92",
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7ff26a5_1ef3385d",
         "filename": "core/fxge/dib/fx_dib.h",
         "patchSetId": 17
@@ -312,6 +330,30 @@
       "side": 1,
       "message": "removed references, bot seem to invent these ....",
       "parentUuid": "b7ff26a5_1ef3385d",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "da3b2171c6a0a2b255d6cf715fb4cacd7a31dba4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc2df10_6fe89150",
+        "filename": "core/fxge/dib/fx_dib.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T00:27:44Z",
+      "side": 1,
+      "message": "Yes, even the bot gets tired of reading the PDF spec.",
+      "parentUuid": "56d10f96_2ba206ea",
       "range": {
         "startLine": 118,
         "startChar": 11,
