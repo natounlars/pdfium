@@ -16,6 +16,24 @@
       "message": "Now this repeats line 109 and the two need to stay in sync. WDYT of the way it\u0027s organized in https://pdfium-review.googlesource.com/c/163370 ?\n\n```\nvoid Func(...) {\n#if HWY_TARGET !\u003d HWY_SCALAR\n  // SIMD fun!\n#endif\n  // Tail/scalar code.\n}\n```",
       "revId": "db6f6ff292a4c98da8213e1ed12122bff5f52cdd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a548a2c_5adc7dcc",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-06T09:19:13Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, modified.",
+      "parentUuid": "ee3c0920_433cc6e6",
+      "revId": "db6f6ff292a4c98da8213e1ed12122bff5f52cdd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
