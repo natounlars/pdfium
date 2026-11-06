@@ -16,6 +16,24 @@
       "message": "Are we ever going to have a project to fix this?  Seems unlikely given the amount of 16-bit assumptions in the code.  Otherwise tracking via the bug should be OK?",
       "revId": "40ef5bc1000ec7fdba38fb8fa98b5ba644cf6cd9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b100955_d8d12520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T17:42:55Z",
+      "side": 1,
+      "message": "I have a small targeted fix at https://pdfium-review.googlesource.com/c/pdfium/+/163472.",
+      "parentUuid": "db0b242d_b0a600b2",
+      "revId": "40ef5bc1000ec7fdba38fb8fa98b5ba644cf6cd9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
