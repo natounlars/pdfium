@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "290fa3b9_61861107",
+        "filename": "core/fxcrt/cfx_datetime_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76e6350_8e7b15b4",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6f7911_4546cbb4",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Nit: can we check `EXPECT_EQ(CFX_DateTime(), dt)` (and `EXPECT_NE(dt, dt_copy)`) so all fields reset by `Reset()` are verified, not just `GetYear()`?",
       "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349f61d9_743447a0",
+        "filename": "core/fxcrt/cfx_datetime_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab6f7911_4546cbb4",
       "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "241107b5_577689c5",
+        "filename": "core/fxcrt/cfx_fileaccess_stream_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "would make a nice follow-up given iface changes.",
+      "parentUuid": "b64407fc_faa2f935",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fe33369_5b60a734",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Use `EXPECT_THAT(read_buf, testing::ElementsAre(\u0027b\u0027, \u0027c\u0027))`.",
       "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa297394_0fe75d33",
+        "filename": "core/fxcrt/cfx_fileaccess_stream_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe33369_5b60a734",
       "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -90,6 +162,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d6b802_fe5d5f47",
+        "filename": "core/fxcrt/cfx_memorystream_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04afe7d2_01faa381",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d16f54e_83343d80",
@@ -103,6 +193,24 @@
       "writtenOn": "2026-11-06T22:50:32Z",
       "side": 1,
       "message": "Should we use `#if BUILDFLAG(IS_WIN)` to match `fx_codepage.cpp` instead?",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c93d818_8c4fc4d4",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d16f54e_83343d80",
       "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -125,6 +233,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe1856c_6e5fd788",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85d8c01_e6d6bd2b",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db37d15d_b3c1a009",
@@ -139,6 +265,24 @@
       "side": 1,
       "message": "`FX_Charset` has underlying type `uint8_t`, so `999` truncates to `231` (same on line 143). Use an unassigned `uint8_t` value like `253`.",
       "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c296bc2_236b355c",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db37d15d_b3c1a009",
       "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -161,6 +305,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66aebfaf_ef7ad095",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37918b5e_6ec15308",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7822064_9edc6b42",
@@ -179,6 +341,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64041baf_b267d124",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7822064_9edc6b42",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eea6e5f5_277eb2f1",
@@ -193,6 +373,24 @@
       "side": 1,
       "message": "Pass `L\"Test\"` and `\"Test\"` directly as `WideStringView`/`ByteStringView` without constructing `WideString`/`ByteString`, check buffers with `testing::ElementsAre()`, and consider testing empty/undersized `buf` (callers pass `{}` first to query the required length).",
       "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18aa1394_f365112b",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eea6e5f5_277eb2f1",
       "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
