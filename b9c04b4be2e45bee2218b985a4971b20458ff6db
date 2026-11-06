@@ -1,0 +1,200 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76e6350_8e7b15b4",
+        "filename": "core/fxcrt/cfx_datetime_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Can we check `EXPECT_EQ(0, dt_bce.GetDayOfWeek())` here and `EXPECT_EQ(6, dt_bce_leap.GetDayOfWeek())` at line 60 directly instead of bounds checking?",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6f7911_4546cbb4",
+        "filename": "core/fxcrt/cfx_datetime_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Nit: can we check `EXPECT_EQ(CFX_DateTime(), dt)` (and `EXPECT_NE(dt, dt_copy)`) so all fields reset by `Reset()` are verified, not just `GetYear()`?",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64407fc_faa2f935",
+        "filename": "core/fxcrt/cfx_fileaccess_stream_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "FileAccessIface::Open() only opens files read-only [1], and all callers use `CFX_FileAccessStream` as an `IFX_SeekableReadStream`. Should `CFX_FileAccessStream` inherit from `IFX_SeekableReadStream` (dropping dead `WriteBlock()`/`Flush()`) and this test open a real file via `CreateFromFilename()` + `PathService::GetTestFilePath()` instead of `FakeFileAccess`, so the `CreateFromFilename()` success path and real `FileAccessIface` can be tested?\n\n[1] https://crsrc.org/c/third_party/pdfium/core/fxcrt/fileaccess_iface.h;l\u003d20-21;drc\u003d1c199fcf4e3ef04016b0153ac614f431d62a58b4;bpv\u003d0;bpt\u003d1",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe33369_5b60a734",
+        "filename": "core/fxcrt/cfx_fileaccess_stream_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Use `EXPECT_THAT(read_buf, testing::ElementsAre(\u0027b\u0027, \u0027c\u0027))`.",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04afe7d2_01faa381",
+        "filename": "core/fxcrt/cfx_memorystream_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Nit: could remove line 28 since they now test the same thing.",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d16f54e_83343d80",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Should we use `#if BUILDFLAG(IS_WIN)` to match `fx_codepage.cpp` instead?",
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85d8c01_e6d6bd2b",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Put `kThai` (222) before `kMSWin_EasternEuropean` (238) to match the `FX_Charset` enum order (and test `kMSDOS_Thai` -\u003e `kThai` in `GetCharsetFromCodePage` below).",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db37d15d_b3c1a009",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "`FX_Charset` has underlying type `uint8_t`, so `999` truncates to `231` (same on line 143). Use an unassigned `uint8_t` value like `253`.",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37918b5e_6ec15308",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "`FX_CodePage` has underlying type `uint16_t`, so `99999` overflows and wraps to `34463`. Use `FX_CodePage::kFailure` or an unassigned `uint16_t` value.",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7822064_9edc6b42",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Match the `FX_Charset` enum order used in the other tests (`kShiftJIS`, `kHangul`, `kChineseSimplified`, `kChineseTraditional`), and place `CharsetFlagForCharset` before `CharSetIsCJK` to match the declaration order in `fx_codepage.h`.",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea6e5f5_277eb2f1",
+        "filename": "core/fxcrt/fx_codepage_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-06T22:50:32Z",
+      "side": 1,
+      "message": "Pass `L\"Test\"` and `\"Test\"` directly as `WideStringView`/`ByteStringView` without constructing `WideString`/`ByteString`, check buffers with `testing::ElementsAre()`, and consider testing empty/undersized `buf` (callers pass `{}` first to query the required length).",
+      "isAi": true,
+      "revId": "b9c04b4be2e45bee2218b985a4971b20458ff6db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
