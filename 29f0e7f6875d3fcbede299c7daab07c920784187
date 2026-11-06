@@ -33,6 +33,24 @@
       "message": "This looks identical to the line 151 code. Dedup?",
       "revId": "29f0e7f6875d3fcbede299c7daab07c920784187",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e4be32_8cf4dd4a",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-06T07:50:22Z",
+      "side": 1,
+      "message": "Done. Also moved the code placement.",
+      "parentUuid": "470ff3e2_f54169ca",
+      "revId": "29f0e7f6875d3fcbede299c7daab07c920784187",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
