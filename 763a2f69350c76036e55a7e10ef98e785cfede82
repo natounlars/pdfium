@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a24d4ef_e09f8f35",
+        "filename": "core/fxge/fx_libyuv_wrappers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T02:54:46Z",
+      "side": 1,
+      "message": "ValidateRowWidthsAndGetSrcRowWidth()?",
+      "parentUuid": "291d43ec_58bd4c11",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "763a2f69350c76036e55a7e10ef98e785cfede82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab1d323c_0bc16528",
@@ -47,6 +71,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece94d1f_5755ddb0",
+        "filename": "core/fxge/fx_libyuv_wrappers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T02:54:46Z",
+      "side": 1,
+      "message": "Width will be 0. Then libyuv will be unhappy and fail. Then the wrapper will fail a CHECK_EQ() since it\u0027s expecting libyuv to succeed. So this just fails earlier and clearly explains what went wrong.",
+      "parentUuid": "ab1d323c_0bc16528",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "763a2f69350c76036e55a7e10ef98e785cfede82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f1b24ae_8366f37d",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-11-06T02:11:23Z",
       "side": 1,
       "message": "nit: maybe enum at top before functions?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "763a2f69350c76036e55a7e10ef98e785cfede82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab30e7f_3210fe29",
+        "filename": "core/fxge/fx_libyuv_wrappers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-06T02:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1b24ae_8366f37d",
       "range": {
         "startLine": 74,
         "startChar": 0,
