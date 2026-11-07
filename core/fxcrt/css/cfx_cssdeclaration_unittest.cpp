@@ -61,6 +61,76 @@ TEST(CFXCSSDeclarationTest, RGBEncodingParsing) {
   EXPECT_EQ(0xFF80FF30u, maybe_color.value());
 }
 
+TEST(CFXCSSDeclarationTest, NamedColorParsing) {
+  std::optional<CFX_CSSColor> maybe_color =
+      CFX_CSSDeclaration::ParseCSSColor(L"red");
+  ASSERT_TRUE(maybe_color.has_value());
+  EXPECT_EQ(0xFFFF0000u, maybe_color.value());
+
+  maybe_color = CFX_CSSDeclaration::ParseCSSColor(L"green");
+  ASSERT_TRUE(maybe_color.has_value());
+  EXPECT_EQ(0xFF008000u, maybe_color.value());
+
+  maybe_color = CFX_CSSDeclaration::ParseCSSColor(L"blue");
+  ASSERT_TRUE(maybe_color.has_value());
+  EXPECT_EQ(0xFF0000FFu, maybe_color.value());
+
+  EXPECT_FALSE(CFX_CSSDeclaration::ParseCSSColor(L"notacolor"));
+}
+
+TEST(CFXCSSDeclarationTest, ParseCSSString) {
+  EXPECT_EQ(L"Double Quoted",
+            CFX_CSSDeclaration::ParseCSSString(L"\"Double Quoted\""));
+  EXPECT_EQ(L"Single Quoted",
+            CFX_CSSDeclaration::ParseCSSString(L"'Single Quoted'"));
+  EXPECT_EQ(L"Unquoted", CFX_CSSDeclaration::ParseCSSString(L"Unquoted"));
+  EXPECT_FALSE(CFX_CSSDeclaration::ParseCSSString(L"\"\"").has_value());
+  EXPECT_FALSE(CFX_CSSDeclaration::ParseCSSString(L"").has_value());
+}
+
+TEST(CFXCSSDeclarationTest, AddProperty) {
+  CFX_CSSDeclaration decl;
+  EXPECT_TRUE(decl.empty());
+
+  decl.AddProperty(CFX_CSSData::GetPropertyByEnum(CFX_CSSProperty::Color),
+                   L"red");
+  bool bImportant = false;
+  RetainPtr<CFX_CSSValue> val =
+      decl.GetProperty(CFX_CSSProperty::Color, &bImportant);
+  EXPECT_TRUE(val);
+  EXPECT_FALSE(bImportant);
+
+  decl.AddProperty(CFX_CSSData::GetPropertyByEnum(CFX_CSSProperty::FontSize),
+                   L"16pt !important");
+  val = decl.GetProperty(CFX_CSSProperty::FontSize, &bImportant);
+  EXPECT_TRUE(val);
+  EXPECT_TRUE(bImportant);
+
+  decl.AddProperty(CFX_CSSData::GetPropertyByEnum(CFX_CSSProperty::FontStyle),
+                   L"italic");
+  EXPECT_TRUE(decl.GetProperty(CFX_CSSProperty::FontStyle, &bImportant));
+
+  decl.AddProperty(CFX_CSSData::GetPropertyByEnum(CFX_CSSProperty::FontWeight),
+                   L"bold");
+  EXPECT_TRUE(decl.GetProperty(CFX_CSSProperty::FontWeight, &bImportant));
+
+  decl.AddProperty(CFX_CSSData::GetPropertyByEnum(CFX_CSSProperty::TextAlign),
+                   L"center");
+  EXPECT_TRUE(decl.GetProperty(CFX_CSSProperty::TextAlign, &bImportant));
+
+  decl.AddProperty(CFX_CSSData::GetPropertyByEnum(CFX_CSSProperty::Border),
+                   L"1px");
+  EXPECT_TRUE(decl.GetProperty(CFX_CSSProperty::BorderLeftWidth, &bImportant));
+  EXPECT_TRUE(decl.GetProperty(CFX_CSSProperty::BorderTopWidth, &bImportant));
+  EXPECT_TRUE(decl.GetProperty(CFX_CSSProperty::BorderRightWidth, &bImportant));
+  EXPECT_TRUE(
+      decl.GetProperty(CFX_CSSProperty::BorderBottomWidth, &bImportant));
+
+  decl.AddProperty(L"--custom", L"custom_value");
+  EXPECT_FALSE(decl.empty());
+  EXPECT_EQ(1, std::distance(decl.custom_begin(), decl.custom_end()));
+}
+
 TEST(CFXCSSDeclarationTest, CustomPropertiesInInlineStyle) {
   CFX_CSSStyleSelector selector;
   RetainPtr<CFX_CSSComputedStyle> style = selector.CreateComputedStyle(nullptr);
