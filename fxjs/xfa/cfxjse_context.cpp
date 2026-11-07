@@ -22,6 +22,7 @@
 #include "v8/include/v8-function.h"
 #include "v8/include/v8-message.h"
 #include "v8/include/v8-script.h"
+#include "v8/include/v8-template.h"
 #include "xfa/fxfa/parser/cxfa_thisproxy.h"
 
 namespace {
@@ -120,6 +121,18 @@ v8::Local<v8::Object> CreateReturnValue(v8::Isolate* pIsolate,
 }
 
 }  // namespace
+
+v8::Local<v8::Object> FXJSE_CreateBoundObject(
+    v8::Isolate* pIsolate,
+    CFXJSE_HostObject* pNewBinding,
+    v8::Local<v8::FunctionTemplate> tmpl) {
+  v8::Local<v8::Object> hObject =
+      tmpl->InstanceTemplate()
+          ->NewInstance(pIsolate->GetCurrentContext())
+          .ToLocalChecked();
+  FXJSE_UpdateObjectBinding(hObject, pNewBinding);
+  return hObject;
+}
 
 void FXJSE_UpdateObjectBinding(v8::Local<v8::Object> hObject,
                                CFXJSE_HostObject* pNewBinding) {
