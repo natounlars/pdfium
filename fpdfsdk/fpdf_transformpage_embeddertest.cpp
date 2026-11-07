@@ -6,6 +6,7 @@
 
 #include "build/build_config.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "public/fpdf_edit.h"
 #include "testing/embedder_test.h"
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
@@ -329,6 +330,198 @@ TEST_F(FPDFTransformEmbedderTest, SetMediaBox) {
     CompareDisplayList(RenderSavedPageToDisplayList(saved_page.get()),
                        "rectangles_media_box");
   }
+}
+
+TEST_F(FPDFTransformEmbedderTest, SetBleedBox) {
+  {
+    ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    FS_RECTF bleedbox;
+    EXPECT_FALSE(FPDFPage_GetBleedBox(page.get(), &bleedbox.left,
+                                      &bleedbox.bottom, &bleedbox.right,
+                                      &bleedbox.top));
+
+    // Null page does not crash.
+    FPDFPage_SetBleedBox(nullptr, 15, 25, 120, 180);
+
+    FPDFPage_SetBleedBox(page.get(), 15, 25, 120, 180);
+    EXPECT_TRUE(FPDFPage_GetBleedBox(page.get(), &bleedbox.left,
+                                     &bleedbox.bottom, &bleedbox.right,
+                                     &bleedbox.top));
+    EXPECT_EQ(15, bleedbox.left);
+    EXPECT_EQ(25, bleedbox.bottom);
+    EXPECT_EQ(120, bleedbox.right);
+    EXPECT_EQ(180, bleedbox.top);
+  }
+
+  {
+    EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+    ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_document);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+
+    FS_RECTF bleedbox;
+    EXPECT_TRUE(FPDFPage_GetBleedBox(saved_page.get(), &bleedbox.left,
+                                     &bleedbox.bottom, &bleedbox.right,
+                                     &bleedbox.top));
+    EXPECT_EQ(15, bleedbox.left);
+    EXPECT_EQ(25, bleedbox.bottom);
+    EXPECT_EQ(120, bleedbox.right);
+    EXPECT_EQ(180, bleedbox.top);
+  }
+}
+
+TEST_F(FPDFTransformEmbedderTest, SetTrimBox) {
+  {
+    ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    FS_RECTF trimbox;
+    EXPECT_FALSE(FPDFPage_GetTrimBox(page.get(), &trimbox.left, &trimbox.bottom,
+                                     &trimbox.right, &trimbox.top));
+
+    // Null page does not crash.
+    FPDFPage_SetTrimBox(nullptr, 20, 30, 110, 170);
+
+    FPDFPage_SetTrimBox(page.get(), 20, 30, 110, 170);
+    EXPECT_TRUE(FPDFPage_GetTrimBox(page.get(), &trimbox.left, &trimbox.bottom,
+                                    &trimbox.right, &trimbox.top));
+    EXPECT_EQ(20, trimbox.left);
+    EXPECT_EQ(30, trimbox.bottom);
+    EXPECT_EQ(110, trimbox.right);
+    EXPECT_EQ(170, trimbox.top);
+  }
+
+  {
+    EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+    ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_document);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+
+    FS_RECTF trimbox;
+    EXPECT_TRUE(FPDFPage_GetTrimBox(saved_page.get(), &trimbox.left,
+                                    &trimbox.bottom, &trimbox.right,
+                                    &trimbox.top));
+    EXPECT_EQ(20, trimbox.left);
+    EXPECT_EQ(30, trimbox.bottom);
+    EXPECT_EQ(110, trimbox.right);
+    EXPECT_EQ(170, trimbox.top);
+  }
+}
+
+TEST_F(FPDFTransformEmbedderTest, SetArtBox) {
+  {
+    ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    FS_RECTF artbox;
+    EXPECT_FALSE(FPDFPage_GetArtBox(page.get(), &artbox.left, &artbox.bottom,
+                                    &artbox.right, &artbox.top));
+
+    // Null page does not crash.
+    FPDFPage_SetArtBox(nullptr, 25, 35, 100, 160);
+
+    FPDFPage_SetArtBox(page.get(), 25, 35, 100, 160);
+    EXPECT_TRUE(FPDFPage_GetArtBox(page.get(), &artbox.left, &artbox.bottom,
+                                   &artbox.right, &artbox.top));
+    EXPECT_EQ(25, artbox.left);
+    EXPECT_EQ(35, artbox.bottom);
+    EXPECT_EQ(100, artbox.right);
+    EXPECT_EQ(160, artbox.top);
+  }
+
+  {
+    EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+    ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_document);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+
+    FS_RECTF artbox;
+    EXPECT_TRUE(FPDFPage_GetArtBox(saved_page.get(), &artbox.left,
+                                   &artbox.bottom, &artbox.right, &artbox.top));
+    EXPECT_EQ(25, artbox.left);
+    EXPECT_EQ(35, artbox.bottom);
+    EXPECT_EQ(100, artbox.right);
+    EXPECT_EQ(160, artbox.top);
+  }
+}
+
+TEST_F(FPDFTransformEmbedderTest, TransformClipPath) {
+  ASSERT_TRUE(OpenDocument("clip_path.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ASSERT_EQ(1, FPDFPage_CountObjects(page.get()));
+  FPDF_PAGEOBJECT triangle = FPDFPage_GetObject(page.get(), 0);
+  ASSERT_TRUE(triangle);
+
+  FPDF_CLIPPATH clip_path = FPDFPageObj_GetClipPath(triangle);
+  ASSERT_TRUE(clip_path);
+  ASSERT_EQ(1, FPDFClipPath_CountPaths(clip_path));
+  ASSERT_EQ(4, FPDFClipPath_CountPathSegments(clip_path, 0));
+
+  float x;
+  float y;
+  FPDF_PATHSEGMENT segment = FPDFClipPath_GetPathSegment(clip_path, 0, 0);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(10.0f, x);
+  EXPECT_FLOAT_EQ(15.0f, y);
+
+  segment = FPDFClipPath_GetPathSegment(clip_path, 0, 1);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(40.0f, x);
+  EXPECT_FLOAT_EQ(15.0f, y);
+
+  segment = FPDFClipPath_GetPathSegment(clip_path, 0, 2);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(40.0f, x);
+  EXPECT_FLOAT_EQ(35.0f, y);
+
+  segment = FPDFClipPath_GetPathSegment(clip_path, 0, 3);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(10.0f, x);
+  EXPECT_FLOAT_EQ(35.0f, y);
+
+  // Null object does not crash.
+  FPDFPageObj_TransformClipPath(nullptr, 2.0, 0.0, 0.0, 3.0, 100.0, 200.0);
+
+  // Transform clip path: scale X by 2, scale Y by 3, translate (100, 200).
+  FPDFPageObj_TransformClipPath(triangle, 2.0, 0.0, 0.0, 3.0, 100.0, 200.0);
+
+  segment = FPDFClipPath_GetPathSegment(clip_path, 0, 0);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(120.0f, x);
+  EXPECT_FLOAT_EQ(245.0f, y);
+
+  segment = FPDFClipPath_GetPathSegment(clip_path, 0, 1);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(180.0f, x);
+  EXPECT_FLOAT_EQ(245.0f, y);
+
+  segment = FPDFClipPath_GetPathSegment(clip_path, 0, 2);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(180.0f, x);
+  EXPECT_FLOAT_EQ(305.0f, y);
+
+  segment = FPDFClipPath_GetPathSegment(clip_path, 0, 3);
+  ASSERT_TRUE(segment);
+  EXPECT_TRUE(FPDFPathSegment_GetPoint(segment, &x, &y));
+  EXPECT_FLOAT_EQ(120.0f, x);
+  EXPECT_FLOAT_EQ(305.0f, y);
 }
 
 TEST_F(FPDFTransformEmbedderTest, ClipPath) {
