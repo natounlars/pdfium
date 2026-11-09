@@ -97,4 +97,21 @@ TEST(TreeTraversalUtilTest, DisconnectedComponent) {
   EXPECT_EQ(1, counts[4]);
 }
 
+TEST(TreeTraversalUtilTest, ReviewerBypassCycleWithCrossEdge) {
+  // Page (3): /Contents 4, /Resources 10
+  // Stream (4): /Dummy 10
+  // Resources (10): /Im0 4
+  // Adjacency: 3 -> 4, 10; 4 -> 10; 10 -> 4.
+  // With simple DFS, exploring 3 -> 4 -> 10 skips 10 -> 4 as an ancestor cycle,
+  // marks 10 globally visited, and subsequent 3 -> 10 misses the path 3 -> 10
+  // -> 4, falsely keeping count(4) == 1. With dominator tree analysis, neither
+  // 4 nor 10 dominates the other, so both edges are recognized and both counts
+  // reach 2.
+  AdjacencyMap adj = {{3, {4, 10}}, {4, {10}}, {10, {4}}};
+  std::map<NodeId, int> counts = CalculateReferenceCounts({3}, adj);
+  EXPECT_EQ(1, counts[3]);
+  EXPECT_EQ(2, counts[4]);
+  EXPECT_EQ(2, counts[10]);
+}
+
 }  // namespace pdfium
