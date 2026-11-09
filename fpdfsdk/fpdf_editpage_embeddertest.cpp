@@ -9,6 +9,7 @@
 
 #include "core/fxcrt/fx_system.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "public/fpdf_progressive.h"
 #include "testing/embedder_test.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
@@ -16,6 +17,27 @@ using ::testing::Each;
 using ::testing::Eq;
 using ::testing::FloatEq;
 using ::testing::Gt;
+
+namespace {
+
+class FakePause : public IFSDK_PAUSE {
+ public:
+  explicit FakePause(bool should_pause) : should_pause_(should_pause) {
+    IFSDK_PAUSE::version = 1;
+    IFSDK_PAUSE::user = nullptr;
+    IFSDK_PAUSE::NeedToPauseNow = Pause_NeedToPauseNow;
+  }
+  ~FakePause() = default;
+
+  static FPDF_BOOL Pause_NeedToPauseNow(IFSDK_PAUSE* param) {
+    return static_cast<FakePause*>(param)->should_pause_;
+  }
+
+ private:
+  const bool should_pause_;
+};
+
+}  // namespace
 
 class FPDFEditPageEmbedderTest : public EmbedderTest {};
 
@@ -702,4 +724,23 @@ TEST_F(FPDFEditPageEmbedderTest, Bug378464305) {
                        "bug_378464305_saved");
     EXPECT_EQ(kObjectCountWithNewPath, FPDFPage_CountObjects(saved_page.get()));
   }
+}
+
+TEST_F(FPDFEditPageEmbedderTest, GenerateContentClearsRenderContext) {
+  ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+
+  ScopedFPDFBitmap bitmap(FPDFBitmap_Create(200, 300, 0));
+  ASSERT_TRUE(bitmap);
+
+  FakePause pause(/*should_pause=*/true);
+  int rv = FPDF_RenderPageBitmap_Start(bitmap.get(), page.get(), 0, 0, 200, 300,
+                                       0, 0, &pause);
+  EXPECT_EQ(rv, FPDF_RENDER_TOBECONTINUED);
+
+  EXPECT_TRUE(FPDFPage_GenerateContent(page.get()));
+
+  int cont_rv = FPDF_RenderPage_Continue(page.get(), &pause);
+  EXPECT_EQ(cont_rv, FPDF_RENDER_FAILED);
 }
