@@ -48,6 +48,15 @@ TEST(TreeTraversalUtilTest, DiamondDAGCrossEdge) {
   EXPECT_EQ(2, counts[4]);
 }
 
+TEST(TreeTraversalUtilTest, CycleIgnored) {
+  // 1 -> 2 -> 3 -> 2
+  AdjacencyMap adj = {{1, {2}}, {2, {3}}, {3, {2}}};
+  std::map<NodeId, int> counts = CalculateReferenceCounts({1}, adj);
+  EXPECT_EQ(1, counts[1]);
+  EXPECT_EQ(1, counts[2]);
+  EXPECT_EQ(1, counts[3]);
+}
+
 TEST(TreeTraversalUtilTest, SelfLoopIgnored) {
   // 1 -> 2 -> 2
   AdjacencyMap adj = {{1, {2}}, {2, {2}}};
