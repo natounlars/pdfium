@@ -8,9 +8,11 @@
 
 #include <set>
 
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_null.h"
 #include "core/fpdfapi/parser/cpdf_parser.h"
+#include "core/fpdfapi/parser/cpdf_reference.h"
 #include "testing/embedder_test.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -111,6 +113,49 @@ TEST_F(ObjectTreeTraversalUtilEmbedderTest,
   CPDF_Document* doc = GetCPDFDocument(document());
   std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
   EXPECT_TRUE(referenced_objects.empty());
+}
+
+TEST_F(ObjectTreeTraversalUtilEmbedderTest,
+       GetObjectsWithMultipleReferencesDAGCrossEdge) {
+  ScopedFPDFDocument new_doc(FPDF_CreateNewDocument());
+  CPDF_Document* doc = GetCPDFDocument(new_doc.get());
+
+  RetainPtr<CPDF_Dictionary> root = doc->GetMutableRoot();
+  ASSERT_TRUE(root);
+  RetainPtr<CPDF_Dictionary> pages = root->GetMutableDictFor("Pages");
+  ASSERT_TRUE(pages);
+
+  auto obj4 = doc->NewIndirect<CPDF_Dictionary>();
+  auto obj5 = doc->NewIndirect<CPDF_Dictionary>();
+  auto obj6 = doc->NewIndirect<CPDF_Dictionary>();
+  auto obj7 = doc->NewIndirect<CPDF_Dictionary>();
+
+  const uint32_t obj4_num = obj4->GetObjNum();
+  const uint32_t obj5_num = obj5->GetObjNum();
+  const uint32_t obj6_num = obj6->GetObjNum();
+  const uint32_t obj7_num = obj7->GetObjNum();
+
+  ASSERT_EQ(4u, obj4_num);
+  ASSERT_EQ(5u, obj5_num);
+  ASSERT_EQ(6u, obj6_num);
+  ASSERT_EQ(7u, obj7_num);
+
+  pages->SetNewFor<CPDF_Reference>("A", doc, obj4_num);
+  pages->SetNewFor<CPDF_Reference>("B", doc, obj5_num);
+  obj4->SetNewFor<CPDF_Reference>("A", doc, obj6_num);
+  obj5->SetNewFor<CPDF_Reference>("A", doc, obj7_num);
+  obj5->SetNewFor<CPDF_Reference>("B", doc, obj4_num);
+
+  // Verify the extracted reference graph before pruning.
+  PdfReferenceGraph graph = BuildPdfReferenceGraphForTesting(doc);
+  EXPECT_THAT(graph.roots, testing::Contains(1u));
+  EXPECT_THAT(graph.adj[2], testing::ElementsAre(obj4_num, obj5_num));
+  EXPECT_THAT(graph.adj[obj4_num], testing::ElementsAre(obj6_num));
+  EXPECT_THAT(graph.adj[obj5_num], testing::ElementsAre(obj7_num, obj4_num));
+
+  // Verify the subsequent cycle pruning and multi-reference calculation.
+  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
+  EXPECT_THAT(referenced_objects, UnorderedElementsAreArray({obj4_num}));
 }
 
 TEST_F(ObjectTreeTraversalUtilEmbedderTest,
