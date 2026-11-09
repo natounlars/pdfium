@@ -16,6 +16,24 @@
       "message": "Why does the scope of this object have to increase?",
       "revId": "30b2a20a51ce5049ab460dba42063b6b84573595",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40dd34b_a7e3c5d7",
+        "filename": "fxjs/xfa/cfxjse_engine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-09T21:51:37Z",
+      "side": 0,
+      "message": "Small optimization - we would always have to make a new wrapper object from the cppgc heap each pass through instead of re-using the wrapper with a cleared backing store.  Avoids some immediate garbage generation.",
+      "parentUuid": "651dbfb8_edaa4236",
+      "revId": "30b2a20a51ce5049ab460dba42063b6b84573595",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

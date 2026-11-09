@@ -16,6 +16,24 @@
       "message": "Either use `candidates` below, or maybe rename it to \"holder\" ?",
       "revId": "1fd8c0b97008792829f7221c81f7749d97e104a1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affe95db_aef39644",
+        "filename": "fxjs/xfa/cfxjse_resolveprocessor.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-09T21:51:37Z",
+      "side": 1,
+      "message": "Its a holder, yes. But we can write the code using it instead with a couple of moves.",
+      "parentUuid": "6d5896fd_76260854",
+      "revId": "1fd8c0b97008792829f7221c81f7749d97e104a1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
