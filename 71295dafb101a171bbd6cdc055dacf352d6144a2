@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf63619_eccfdf57",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-09T23:28:34Z",
+      "side": 1,
+      "message": "Presumably the latest patchset runs faster than before. Can the size threshold be lowered?",
+      "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
