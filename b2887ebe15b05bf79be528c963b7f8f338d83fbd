@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7e5201_4ce88433",
+        "filename": "core/fxcodec/jpx/jpx_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-09T20:08:57Z",
+      "side": 1,
+      "message": "Avoid new UNSAFE_TODOs?",
+      "revId": "b2887ebe15b05bf79be528c963b7f8f338d83fbd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5cde57f_8c3337dd",
+        "filename": "core/fxcodec/jpx/jpx_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-09T20:08:57Z",
+      "side": 1,
+      "message": "Can this be scoped?",
+      "revId": "b2887ebe15b05bf79be528c963b7f8f338d83fbd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
