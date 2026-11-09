@@ -136,26 +136,71 @@ class ObjectTreeTraverser {
 
   void CalculateReferenceCounts(
       const std::vector<ReferenceEntry>& reference_entries) {
-    // Tracks PDF objects that referenced other PDF objects, identified by their
-    // object numbers. Never 0.
-    std::set<uint32_t> seen_ref_objects;
-
+    std::map<uint32_t, std::vector<uint32_t>> adj;
     for (const ReferenceEntry& entry : reference_entries) {
-      // Make sure this is not a self-reference.
       if (entry.referenced_object_number == entry.ref_object_number) {
         continue;
       }
+      adj[entry.ref_object_number].push_back(entry.referenced_object_number);
+    }
 
-      // Make sure this is not a circular reference.
-      if (pdfium::Contains(seen_ref_objects, entry.ref_object_number) &&
-          pdfium::Contains(seen_ref_objects, entry.referenced_object_number)) {
-        continue;
-      }
+    struct DfsFrame {
+      uint32_t node;
+      size_t child_index;
+    };
 
-      ++referenced_objects_[entry.referenced_object_number];
-      if (entry.ref_object_number) {
-        seen_ref_objects.insert(entry.ref_object_number);
+    std::vector<DfsFrame> stack;
+    std::set<uint32_t> current_path;
+    std::set<uint32_t> visited;
+
+    auto start_dfs = [&](uint32_t root) {
+      if (pdfium::Contains(visited, root)) {
+        return;
       }
+      stack.push_back({root, 0});
+      current_path.insert(root);
+
+      while (!stack.empty()) {
+        const uint32_t current_node = stack.back().node;
+        const size_t current_child_index = stack.back().child_index;
+        auto it = adj.find(current_node);
+        if (it != adj.end() && current_child_index < it->second.size()) {
+          const uint32_t child = it->second[current_child_index];
+          stack.back().child_index++;
+
+          if (child == current_node || pdfium::Contains(current_path, child)) {
+            // Self-reference or back-edge (cycle).
+            continue;
+          }
+
+          ++referenced_objects_[child];
+
+          if (pdfium::Contains(visited, child)) {
+            // Cross-edge or forward-edge in DAG: already fully explored.
+            continue;
+          }
+
+          // Tree-edge: advance into unvisited node.
+          current_path.insert(child);
+          stack.push_back({child, 0});
+        } else {
+          current_path.erase(current_node);
+          visited.insert(current_node);
+          stack.pop_back();
+        }
+      }
+    };
+
+    const CPDF_Parser* parser = document_->GetParser();
+    start_dfs(parser ? parser->GetTrailerObjectNumber() : 0);
+
+    const CPDF_Dictionary* root = document_->GetRoot();
+    if (root) {
+      start_dfs(root->GetObjNum());
+    }
+
+    for (const auto& it : adj) {
+      start_dfs(it.first);
     }
   }
 
