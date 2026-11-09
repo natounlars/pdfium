@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc73e2bc_5c8ffab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-09T22:36:58Z",
+      "side": 1,
+      "message": "This is good to do regardless.\n\nOn the Chromium side, there\u0027s CancelPaints(). Probably should call that in more places.",
+      "revId": "dd1a3248189d047ad4e7fd5ab64f49b0e7f73239",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
