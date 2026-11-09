@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b157fc7_b7e66200",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-09T16:02:31Z",
+      "side": 1,
+      "message": "Nit: Maybe move this up to be along with the line \"according to the PDF specification\"\n\nMaybe we make it:\n\"According to the PDF specification (ISO 32000-1:2008, section 12.5.3, Table 165)\"\n\nThoughts?",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "78d62d6d12b87869a14249031be512a0b889c0c6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dde99c90_c0b40513",
@@ -14,6 +37,24 @@
       "writtenOn": "2026-11-09T06:19:03Z",
       "side": 1,
       "message": "PS20 reuses the existing expectation images as suggested, so the CL no longer adds any PNGs. Could a reviewer please trigger a CQ dry run? Thanks!",
+      "revId": "78d62d6d12b87869a14249031be512a0b889c0c6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58be32ad_c14b065e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-09T16:02:31Z",
+      "side": 1,
+      "message": "Can\u0027t trigger a dry run but ran a few bots and they all passed.",
+      "parentUuid": "dde99c90_c0b40513",
       "revId": "78d62d6d12b87869a14249031be512a0b889c0c6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
