@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde99c90_c0b40513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4596105
+      },
+      "writtenOn": "2026-11-09T06:19:03Z",
+      "side": 1,
+      "message": "PS20 reuses the existing expectation images as suggested, so the CL no longer adds any PNGs. Could a reviewer please trigger a CQ dry run? Thanks!",
+      "revId": "78d62d6d12b87869a14249031be512a0b889c0c6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
