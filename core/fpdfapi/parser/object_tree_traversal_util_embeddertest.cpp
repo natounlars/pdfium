@@ -176,3 +176,49 @@ TEST_F(ObjectTreeTraversalUtilEmbedderTest,
   std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
   EXPECT_THAT(referenced_objects, UnorderedElementsAreArray({5, 6, 7}));
 }
+
+TEST_F(ObjectTreeTraversalUtilEmbedderTest,
+       GetObjectsWithMultipleReferencesCycleWithCrossEdge) {
+  ScopedFPDFDocument new_doc(FPDF_CreateNewDocument());
+  CPDF_Document* doc = GetCPDFDocument(new_doc.get());
+
+  RetainPtr<CPDF_Dictionary> root = doc->GetMutableRoot();
+  ASSERT_TRUE(root);
+  RetainPtr<CPDF_Dictionary> pages = root->GetMutableDictFor("Pages");
+  ASSERT_TRUE(pages);
+
+  // Model the bypass scenario:
+  // Pages (2) references Page (node A).
+  // Page (node A) references Stream (node B) and Resources (node C).
+  // Stream (node B) references Resources (node C).
+  // Resources (node C) references Stream (node B).
+  auto page = doc->NewIndirect<CPDF_Dictionary>();
+  auto stream_obj = doc->NewIndirect<CPDF_Dictionary>();
+  auto resources = doc->NewIndirect<CPDF_Dictionary>();
+
+  const uint32_t page_num = page->GetObjNum();
+  const uint32_t stream_num = stream_obj->GetObjNum();
+  const uint32_t resources_num = resources->GetObjNum();
+
+  pages->SetNewFor<CPDF_Reference>("A", doc, page_num);
+  // Sort order of keys in page dictionary ensures Contents is traversed before
+  // Resources.
+  page->SetNewFor<CPDF_Reference>("Contents", doc, stream_num);
+  page->SetNewFor<CPDF_Reference>("Resources", doc, resources_num);
+
+  // Cycle with cross-edge between stream and resources:
+  stream_obj->SetNewFor<CPDF_Reference>("Dummy", doc, resources_num);
+  resources->SetNewFor<CPDF_Reference>("Im0", doc, stream_num);
+
+  PdfReferenceGraph graph = BuildPdfReferenceGraphForTesting(doc);
+  EXPECT_THAT(graph.roots, testing::Contains(1u));
+  EXPECT_THAT(graph.adj[page_num],
+              testing::ElementsAre(stream_num, resources_num));
+  EXPECT_THAT(graph.adj[stream_num], testing::ElementsAre(resources_num));
+  EXPECT_THAT(graph.adj[resources_num], testing::ElementsAre(stream_num));
+
+  // Both stream and resources must be detected as multiply-referenced.
+  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
+  EXPECT_THAT(referenced_objects,
+              UnorderedElementsAreArray({stream_num, resources_num}));
+}
