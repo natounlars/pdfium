@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "764b1f83_f0fcab8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-09T17:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d271254_ff7d9a94",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "63becf99e1ae51903228ef2d444fafa1453aa4b0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "812899b7_76ee1729",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-11-09T17:16:34Z",
       "side": 1,
       "message": "While technically `FPDFAnnot_GetSubtype()` implicitly checks for null annot, it might be worth null checking annot_dict.",
+      "revId": "63becf99e1ae51903228ef2d444fafa1453aa4b0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76116eb6_82f4641b",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-09T17:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "812899b7_76ee1729",
       "revId": "63becf99e1ae51903228ef2d444fafa1453aa4b0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68bbba8_fa4f4374",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-09T17:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5d6bdf_8963d58f",
+      "revId": "63becf99e1ae51903228ef2d444fafa1453aa4b0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a35c6f_9bb2915c",
@@ -75,6 +135,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c16712f_b5e00890",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3781,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-09T17:23:30Z",
+      "side": 1,
+      "message": "... or equal to 6. Done.",
+      "parentUuid": "86a35c6f_9bb2915c",
+      "revId": "63becf99e1ae51903228ef2d444fafa1453aa4b0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6389ef0_4d1f7138",
@@ -88,6 +166,24 @@
       "writtenOn": "2026-11-09T17:16:34Z",
       "side": 1,
       "message": "And the position and zoom are specified by |left|, |top| and |zoom|.",
+      "revId": "63becf99e1ae51903228ef2d444fafa1453aa4b0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef1eff9_11b1c7ae",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-09T17:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6389ef0_4d1f7138",
       "revId": "63becf99e1ae51903228ef2d444fafa1453aa4b0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
