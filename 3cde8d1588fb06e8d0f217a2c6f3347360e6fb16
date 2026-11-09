@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa96c6e_cd023139",
+        "filename": "fxjs/fx_date_helpers_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-09T23:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d1d883_9e916744",
+      "revId": "3cde8d1588fb06e8d0f217a2c6f3347360e6fb16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd76c5a_10d49b13",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-09T22:25:57Z",
       "side": 1,
       "message": "Just pre-calculate these expectation and hard code them. More below.",
+      "revId": "3cde8d1588fb06e8d0f217a2c6f3347360e6fb16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f363ae_da30ee1d",
+        "filename": "fxjs/fx_date_helpers_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-09T23:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd76c5a_10d49b13",
       "revId": "3cde8d1588fb06e8d0f217a2c6f3347360e6fb16",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
