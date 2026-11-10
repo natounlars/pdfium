@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3506fb_b072cdc7",
+        "filename": "core/fxcrt/fx_unicode.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-10T22:07:41Z",
+      "side": 1,
+      "message": "I didn\u0027t fully check but it is likely that this is a bug. It\u0027s probably not correct in general to say every unicode character that doesn\u0027t have a result from GetUnicodeProperties() has BidiClass Other Neutral.\n\nMost likely the the error should be forwarded up the callstack here.\n\nP.S. The API to GetUnicodeProperties() is broken because it uses wchar_t as if that can represent a single codepoint but it cannot on Windows where it is only 16 bits so this whole code path is probably completely broken for codepoints above 0xFFFF anyway on Windows.",
+      "revId": "03ad8222f16dd4a107c461d1e147c75cff60040c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
