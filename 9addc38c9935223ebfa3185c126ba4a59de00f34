@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd994c6a_9aa9df37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-10T10:06:51Z",
+      "side": 1,
+      "message": "I wouldn\u0027t say this is necessary. IIUC it turned out that in isoalte-per-document mode, the `StackSupport` value is ignored and we treat it as `kSupportsConservativeStackScan` regardless of what value is passed, right? Hence, passing `kSupportsConservativeStackScan` is simply easier.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "9addc38c9935223ebfa3185c126ba4a59de00f34",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "510f92e6_ef13b1f5",
