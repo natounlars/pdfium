@@ -37,6 +37,7 @@
 #include "core/fxge/fx_font.h"
 #include "fxjs/fxv8.h"
 #include "fxjs/gc/containers.h"
+#include "fxjs/gc/stack_vector.h"
 #include "fxjs/xfa/cfxjse_engine.h"
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
 #include "fxjs/xfa/cjx_node.h"
@@ -548,20 +549,20 @@ bool SplitDateTime(const WideString& wsDateTime,
   return true;
 }
 
-// Stack allocated. Using containers of members would be correct here
-// if advanced GC worked with STL.
+// Stack allocated.
 using NodeSet = std::set<cppgc::Member<CXFA_Node>>;
 using NodeSetPair = std::pair<NodeSet, NodeSet>;
 using NodeSetPairMap = std::map<uint32_t, NodeSetPair>;
 using NodeSetPairMapMap = std::map<CXFA_Node*, NodeSetPairMap>;
-using NodeVector = std::vector<cppgc::Member<CXFA_Node>>;
+using NodeVector = fxgc::StackVector<CXFA_Node>;
 
-NodeVector NodesSortedByDocumentIdx(const NodeSet& rgNodeSet) {
+NodeVector NodesSortedByDocumentIdx(cppgc::AllocationHandle& handle,
+                                    const NodeSet& rgNodeSet) {
   if (rgNodeSet.empty()) {
-    return NodeVector();
+    return NodeVector(handle);
   }
 
-  NodeVector rgNodeArray;
+  NodeVector rgNodeArray(handle);
   CXFA_Node* pCommonParent = (*rgNodeSet.begin())->GetParent();
   for (CXFA_Node* pNode = pCommonParent->GetFirstChild(); pNode;
        pNode = pNode->GetNextSibling()) {
@@ -607,9 +608,14 @@ void ReorderDataNodes(const NodeSet& sSet1,
     for (auto& iter2 : *pNodeSetPairMap) {
       NodeSetPair* pNodeSetPair = &iter2.second;
       if (!pNodeSetPair->first.empty() && !pNodeSetPair->second.empty()) {
-        NodeVector rgNodeArray1 = NodesSortedByDocumentIdx(pNodeSetPair->first);
+        cppgc::AllocationHandle& handle = (*pNodeSetPair->first.begin())
+                                              ->GetDocument()
+                                              ->GetHeap()
+                                              ->GetAllocationHandle();
+        NodeVector rgNodeArray1 =
+            NodesSortedByDocumentIdx(handle, pNodeSetPair->first);
         NodeVector rgNodeArray2 =
-            NodesSortedByDocumentIdx(pNodeSetPair->second);
+            NodesSortedByDocumentIdx(handle, pNodeSetPair->second);
         CXFA_Node* pParentNode = nullptr;
         CXFA_Node* pBeforeNode = nullptr;
         if (bInsertBefore) {
