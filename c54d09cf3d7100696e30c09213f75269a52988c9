@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "844ca500_e9afe279",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-10T16:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9668975_b135f9b7",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5085bad2_5165a93d",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-10T02:40:09Z",
       "side": 1,
       "message": "Would a 0 or negative zoom make sense?",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8c042e_411c5367",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-10T16:12:24Z",
+      "side": 1,
+      "message": "0 would (dont change the zoom then) as per spec\nnegative would not.\n\nEdited.",
+      "parentUuid": "5085bad2_5165a93d",
       "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -52,6 +88,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7016ef07_736793ad",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-10T16:12:24Z",
+      "side": 1,
+      "message": "Yes, but that would need to take 3 float pointers which I believe would be most often set to nullptr anyway. I would like to keep it separate for that reason (and because C doesn\u0027t support default args).\n\nIn other words, we don\u0027t want people keep having to type\n\n`nullptr, nullptr, nullptr);` if they want to just set the page, which I assume would be used more commonly - do correct me if theres an alternative solution, or if you would like me to go ahead with one API if thsi tradeoff is small compared to API churn.",
+      "parentUuid": "725cd0df_c4aad99e",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e998bf95_9ba5ea12",
@@ -65,6 +119,30 @@
       "writtenOn": "2026-11-10T02:40:09Z",
       "side": 1,
       "message": "nit: line up the dashes.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 20,
+        "endLine": 1037,
+        "endChar": 21
+      },
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e934c06_95a777d3",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-10T16:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e998bf95_9ba5ea12",
       "range": {
         "startLine": 1037,
         "startChar": 20,
@@ -98,6 +176,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921ad6bb_83ace0c4",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-10T16:12:24Z",
+      "side": 1,
+      "message": "Made the description more clear.",
+      "parentUuid": "9b306dc9_12ef9737",
+      "range": {
+        "startLine": 1039,
+        "startChar": 22,
+        "endLine": 1039,
+        "endChar": 65
+      },
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a85d61_26b8db2c",
@@ -111,6 +213,24 @@
       "writtenOn": "2026-11-10T02:40:09Z",
       "side": 1,
       "message": "To be clear, is a value of 1 equal to 100% zoom, or is 100 equal to 100% zoom?",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14ff969_3cb04b05",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-10T16:12:24Z",
+      "side": 1,
+      "message": "1 \u003d 100%. Edited.",
+      "parentUuid": "b8a85d61_26b8db2c",
       "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
