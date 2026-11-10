@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a086b3cd_01be2189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5210363
+      },
+      "writtenOn": "2026-11-10T03:30:51Z",
+      "side": 1,
+      "message": "fwiw I recently enabled msan for libyuv on x86, where it will switch to intrinsics automatically.",
+      "revId": "2697090b6b414b253807434fc85893fed4c6a265",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
