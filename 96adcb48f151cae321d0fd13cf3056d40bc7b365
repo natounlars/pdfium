@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8559ace8_30e31c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-10T22:41:39Z",
+      "side": 1,
+      "message": "LGTM if Lei wants to review now (I don\u0027t have vote permissions on PDFium still unfortunately).",
+      "revId": "96adcb48f151cae321d0fd13cf3056d40bc7b365",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

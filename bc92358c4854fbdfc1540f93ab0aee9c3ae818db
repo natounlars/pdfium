@@ -171,6 +171,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b60f5b_f643a1f1",
+        "filename": "testing/resources/actual_text_rtl_glyphs.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-10T22:41:39Z",
+      "side": 1,
+      "message": "That\u0027s fine. I\u0027ll probably end up reorganizing these tests later anyway and I can make a separate /ToUnicode specific test at that time.",
+      "parentUuid": "34226edd_ddcfbb73",
+      "revId": "bc92358c4854fbdfc1540f93ab0aee9c3ae818db",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c56c23e_2fc0effb",
