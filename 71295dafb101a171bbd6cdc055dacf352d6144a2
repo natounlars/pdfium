@@ -16,6 +16,29 @@
       "message": "Presumably the latest patchset runs faster than before. Can the size threshold be lowered?",
       "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ed9242_0fb08191",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T01:25:58Z",
+      "side": 1,
+      "message": "BTW, https://pdfium-review.googlesource.com/c/163870 gets rid of this for the other 2 existing functions. I imagine this CL can do the same.",
+      "range": {
+        "startLine": 273,
+        "startChar": 13,
+        "endLine": 273,
+        "endChar": 29
+      },
+      "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
