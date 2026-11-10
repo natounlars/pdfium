@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3e09cb1_f96a27b8",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-10T15:12:34Z",
+      "side": 1,
+      "message": "I reran the benchmarks with SSE2, SSSE3, SSE4, and AVX2 forced individually on the same Ryzen 7 9800X3D, including the smaller row sizes and the 127/128/129 boundary.\n\nFor mixed-alpha rows at 128 pixels, the speedups without/with clipping are:\n- SSE2: 1.25x / 0.72x\n- SSSE3: 1.41x / 0.76x\n- SSE4: 1.94x / 1.32x\n- AVX2: 2.41x / 1.84x\nThese results do not support lowering the threshold across all targets. The SSE2/SSSE3 clipped-path regressions also persist for longer rows, so the threshold alone does not address them.\n\nMy preference is to retain the 128-pixel threshold in this CL and address target-specific tuning in a follow-up. Would that be acceptable, or would you prefer that I address those regressions here first?",
+      "parentUuid": "8cf63619_eccfdf57",
+      "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7ed9242_0fb08191",
         "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2026-11-10T01:25:58Z",
       "side": 1,
       "message": "BTW, https://pdfium-review.googlesource.com/c/163870 gets rid of this for the other 2 existing functions. I imagine this CL can do the same.",
+      "range": {
+        "startLine": 273,
+        "startChar": 13,
+        "endLine": 273,
+        "endChar": 29
+      },
+      "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed23bd7_d8b9434e",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-10T15:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ed9242_0fb08191",
       "range": {
         "startLine": 273,
         "startChar": 13,
