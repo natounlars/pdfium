@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77388bae_f4b36618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T03:23:28Z",
+      "side": 1,
+      "message": "Thanks for taking a look. A written \"LGTM\" would be fine when unable to vote otherwise.",
+      "revId": "ec2df7e47df0648304f7985c85fc9368c51f4345",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
