@@ -228,6 +228,7 @@ if (pdf_enable_v8) {
         "gc/gced_tree_node_mixin.h",
         "gc/heap.cpp",
         "gc/heap.h",
+        "gc/stack_vector.h",
       ]
       configs += [ "../:pdfium_strict_config" ]
       deps = [
@@ -268,6 +269,7 @@ if (pdf_enable_v8) {
         "gc/gced_tree_node_unittest.cpp",
         "gc/heap_unittest.cpp",
         "gc/move_unittest.cpp",
+        "gc/stack_vector_unittest.cpp",
         "xfa/cfxjse_formcalc_context_unittest.cpp",
         "xfa/cfxjse_mapmodule_unittest.cpp",
       ]
