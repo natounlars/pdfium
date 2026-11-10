@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea25206b_9acb8067",
+        "filename": "core/fxcrt/css/cfx_cssdeclaration_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T19:22:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "781c7b4a_d68c1b9a",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "d921cc0561b413dc7255d0f0f0db013ad811db5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6edce4db_97f9c2f7",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-11-10T01:23:32Z",
       "side": 1,
       "message": "Maybe remove `val` and just wrap around the call.",
+      "revId": "d921cc0561b413dc7255d0f0f0db013ad811db5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b4cfb9_00efdb45",
+        "filename": "core/fxcrt/css/cfx_cssdeclaration_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T19:22:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6edce4db_97f9c2f7",
       "revId": "d921cc0561b413dc7255d0f0f0db013ad811db5f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680f4823_cc802215",
+        "filename": "core/fxcrt/css/cfx_cssdeclaration_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T19:22:01Z",
+      "side": 1,
+      "message": "checked a few more, but all the others don\u0027t contain !important where css -- hee hee - ! is not a negation but part of the important keyword.",
+      "parentUuid": "f7461707_139ff93e",
+      "revId": "d921cc0561b413dc7255d0f0f0db013ad811db5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "050250e1_4a1e2ac5",
@@ -75,6 +135,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d86193_3bba8d35",
+        "filename": "core/fxcrt/css/cfx_cssdeclaration_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T19:22:01Z",
+      "side": 1,
+      "message": "Acknowledged - follow-on",
+      "parentUuid": "050250e1_4a1e2ac5",
+      "revId": "d921cc0561b413dc7255d0f0f0db013ad811db5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4efeedf0_22f2f34f",
@@ -88,6 +166,24 @@
       "writtenOn": "2026-11-10T01:23:32Z",
       "side": 1,
       "message": "Is the CFX_CSSDeclaration element worth checking here?",
+      "revId": "d921cc0561b413dc7255d0f0f0db013ad811db5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577f5de0_010ef897",
+        "filename": "core/fxcrt/css/cfx_cssstyleselector_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T19:22:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4efeedf0_22f2f34f",
       "revId": "d921cc0561b413dc7255d0f0f0db013ad811db5f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
