@@ -16,6 +16,23 @@
       "message": "LGTM if Lei wants to review now (I don\u0027t have vote permissions on PDFium still unfortunately).",
       "revId": "96adcb48f151cae321d0fd13cf3056d40bc7b365",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278fbdb9_01f8816e",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T22:47:26Z",
+      "side": 1,
+      "message": "I need to double check this one. IIRC, this matches Acrobat, which is why there is no TODO here.",
+      "revId": "96adcb48f151cae321d0fd13cf3056d40bc7b365",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
