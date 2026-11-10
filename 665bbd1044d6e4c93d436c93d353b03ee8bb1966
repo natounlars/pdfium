@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b22b3da_a00ded70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T19:54:57Z",
+      "side": 1,
+      "message": "It looks like the file contents are swapped.",
+      "parentUuid": "965b11ba_23200718",
+      "revId": "665bbd1044d6e4c93d436c93d353b03ee8bb1966",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e42be4a_4d832d0b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
