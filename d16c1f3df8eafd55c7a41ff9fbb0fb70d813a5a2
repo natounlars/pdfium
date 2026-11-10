@@ -34,6 +34,24 @@
       "parentUuid": "77e6ab60_4f36d347",
       "revId": "d16c1f3df8eafd55c7a41ff9fbb0fb70d813a5a2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e650c4_2da8c918",
+        "filename": "core/fpdfdoc/cpvt_fontmap_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T19:11:18Z",
+      "side": 1,
+      "message": "Sure. I guess it\u0027s best effort since there is no continuous coverage and other developers can have different locales.",
+      "parentUuid": "e880f277_8e6dae63",
+      "revId": "d16c1f3df8eafd55c7a41ff9fbb0fb70d813a5a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
