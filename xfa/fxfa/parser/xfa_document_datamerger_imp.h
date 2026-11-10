@@ -7,10 +7,12 @@
 #ifndef XFA_FXFA_PARSER_XFA_DOCUMENT_DATAMERGER_IMP_H_
 #define XFA_FXFA_PARSER_XFA_DOCUMENT_DATAMERGER_IMP_H_
 
-#include <vector>
-
-#include "v8/include/cppgc/member.h"
 #include "xfa/fxfa/fxfa_basic.h"
+
+namespace fxgc {
+template <typename T>
+class StackVector;
+}  // namespace fxgc
 
 class CXFA_Document;
 class CXFA_Node;
@@ -22,7 +24,7 @@ CXFA_Node* XFA_NodeMerge_CloneOrMergeContainer(
     CXFA_Node* pFormParent,
     CXFA_Node* pTemplateNode,
     bool bRecursive,
-    std::vector<cppgc::Member<CXFA_Node>>* pSubformArray);
+    fxgc::StackVector<CXFA_Node>* pSubformArray);
 CXFA_Node* XFA_DataMerge_FindDataScope(CXFA_Node* pParentFormNode);
 CXFA_Node* XFA_DataMerge_FindFormDOMInstance(CXFA_Document* document,
                                              XFA_Element eType,

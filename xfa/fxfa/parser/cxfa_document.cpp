@@ -19,6 +19,7 @@
 #include "fxjs/cjs_runtime.h"
 #include "fxjs/gc/container_trace.h"
 #include "fxjs/gc/containers.h"
+#include "fxjs/gc/stack_vector.h"
 #include "fxjs/xfa/cfxjse_engine.h"
 #include "fxjs/xfa/cfxjse_resolveprocessor.h"
 #include "fxjs/xfa/cjx_object.h"
@@ -188,11 +189,10 @@ void MergeNode(CXFA_Node* pDestNode, CXFA_Node* pProtoNode) {
   }
 }
 
-CXFA_Node* CloneOrMergeInstanceManager(
-    CXFA_Document* document,
-    CXFA_Node* pFormParent,
-    CXFA_Node* pTemplateNode,
-    std::vector<cppgc::Member<CXFA_Node>>* subforms) {
+CXFA_Node* CloneOrMergeInstanceManager(CXFA_Document* document,
+                                       CXFA_Node* pFormParent,
+                                       CXFA_Node* pTemplateNode,
+                                       fxgc::StackVector<CXFA_Node>* subforms) {
   WideString wsSubformName =
       pTemplateNode->JSObject()->GetCData(XFA_Attribute::Name);
   WideString wsInstMgrNodeName = L"_" + wsSubformName;
@@ -875,17 +875,15 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
   bool bUseInstanceManager =
       pFormParentNode->GetElementType() != XFA_Element::Area;
   CXFA_Node* pInstMgrNode = nullptr;
-  cppgc::Persistent<GCedVector<CXFA_Node>> subform_array =
-      cppgc::MakeGarbageCollected<GCedVector<CXFA_Node>>(
-          document->GetHeap()->GetAllocationHandle());
-  std::vector<cppgc::Member<CXFA_Node>>* pSearchArray = nullptr;
+  fxgc::StackVector<CXFA_Node> subform_array(
+      document->GetHeap()->GetAllocationHandle());
+  fxgc::StackVector<CXFA_Node>* pSearchArray = nullptr;
   if (!bOneInstance &&
       (eType == XFA_Element::SubformSet || eType == XFA_Element::Subform)) {
-    pInstMgrNode = bUseInstanceManager
-                       ? CloneOrMergeInstanceManager(document, pFormParentNode,
-                                                     pTemplateNode,
-                                                     &subform_array->storage)
-                       : nullptr;
+    pInstMgrNode = bUseInstanceManager ? CloneOrMergeInstanceManager(
+                                             document, pFormParentNode,
+                                             pTemplateNode, &subform_array)
+                                       : nullptr;
     if (CXFA_Occur* pOccurTemplateNode =
             pTemplateNode->GetFirstChildByClass<CXFA_Occur>(
                 XFA_Element::Occur)) {
@@ -902,14 +900,13 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
     }
     if (pInstMgrNode) {
       pInstMgrNode->SetInitializedFlagAndNotify();
-      pSearchArray = &subform_array->storage;
+      pSearchArray = &subform_array;
       if (pFormParentNode->GetElementType() == XFA_Element::PageArea) {
         bOneInstance = true;
-        if (subform_array->storage.empty()) {
+        if (subform_array.empty()) {
           pSearchArray = nullptr;
         }
-      } else if (pTemplateNode->GetNameHash() == 0 &&
-                 subform_array->storage.empty()) {
+      } else if (pTemplateNode->GetNameHash() == 0 && subform_array.empty()) {
         pSearchArray = nullptr;
       }
     }
@@ -939,9 +936,8 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
       cppgc::Persistent<GCedMap<CXFA_Node, CXFA_Node>> subform_map =
           cppgc::MakeGarbageCollected<GCedMap<CXFA_Node, CXFA_Node>>(
               document->GetHeap()->GetAllocationHandle());
-      cppgc::Persistent<GCedVector<CXFA_Node>> node_array =
-          cppgc::MakeGarbageCollected<GCedVector<CXFA_Node>>(
-              document->GetHeap()->GetAllocationHandle());
+      fxgc::StackVector<CXFA_Node> node_array(
+          document->GetHeap()->GetAllocationHandle());
       for (; iMax < 0 || iCurRepeatIndex < iMax; iCurRepeatIndex++) {
         bool bSelfMatch = false;
         XFA_AttributeValue eBindMatch = XFA_AttributeValue::None;
@@ -962,10 +958,10 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
         CreateDataBinding(pSubformNode, pDataNode, true);
         DCHECK(pSubformNode);
         subform_map->storage[pSubformNode] = pDataNode;
-        node_array->storage.push_back(pSubformNode);
+        node_array.push_back(pSubformNode);
       }
 
-      for (CXFA_Node* pSubform : node_array->storage) {
+      for (CXFA_Node* pSubform : node_array) {
         CXFA_Node* pDataNode = nullptr;
         auto it = subform_map->storage.find(pSubform);
         if (it != subform_map->storage.end()) {
@@ -1010,9 +1006,8 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
         }
 
         std::vector<RecurseRecord> rgItemMatchList;
-        cppgc::Persistent<GCedVector<CXFA_Node>> item_unmatch_list =
-            cppgc::MakeGarbageCollected<GCedVector<CXFA_Node>>(
-                document->GetHeap()->GetAllocationHandle());
+        fxgc::StackVector<CXFA_Node> item_unmatch_list(
+            document->GetHeap()->GetAllocationHandle());
         for (CXFA_Node* pTemplateChild = pTemplateNode->GetFirstChild();
              pTemplateChild;
              pTemplateChild = pTemplateChild->GetNextSibling()) {
@@ -1038,10 +1033,10 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
                   rgItemMatchList.push_back(sNewRecord);
                 }
               } else {
-                item_unmatch_list->storage.push_back(pTemplateChild);
+                item_unmatch_list.push_back(pTemplateChild);
               }
             } else {
-              item_unmatch_list->storage.push_back(pTemplateChild);
+              item_unmatch_list.push_back(pTemplateChild);
             }
           }
         }
@@ -1064,7 +1059,7 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
                                                   false, true, true);
               }
             }
-            for (CXFA_Node* unmatched : item_unmatch_list->storage) {
+            for (CXFA_Node* unmatched : item_unmatch_list) {
               document->DataMerge_CopyContainer(unmatched, pSubformSetNode,
                                                 pDataScope, false, true, true);
             }
@@ -1099,7 +1094,7 @@ CXFA_Node* CopyContainer_SubformSet(CXFA_Document* document,
     if (iCurRepeatIndex == 0 && !bAccessedDataDOM) {
       int32_t iLimit = iMax;
       if (pInstMgrNode && pTemplateNode->GetNameHash() == 0) {
-        iLimit = fxcrt::CollectionSize<int32_t>(subform_array->storage);
+        iLimit = fxcrt::CollectionSize<int32_t>(subform_array);
         if (iLimit < iMin) {
           iLimit = iInit;
         }
@@ -1627,9 +1622,7 @@ void CXFA_Document::DoProtoMerge() {
   cppgc::Persistent<GCedMap<uint32_t, CXFA_Node>> id_map =
       cppgc::MakeGarbageCollected<GCedMap<uint32_t, CXFA_Node>>(
           GetHeap()->GetAllocationHandle());
-  cppgc::Persistent<GCedVector<CXFA_Node>> use_nodes =
-      cppgc::MakeGarbageCollected<GCedVector<CXFA_Node>>(
-          GetHeap()->GetAllocationHandle());
+  fxgc::StackVector<CXFA_Node> use_nodes(GetHeap()->GetAllocationHandle());
   CXFA_NodeIterator sIterator(pTemplateRoot);
   for (CXFA_Node* pNode = sIterator.GetCurrent(); pNode;
        pNode = sIterator.MoveToNext()) {
@@ -1640,16 +1633,16 @@ void CXFA_Document::DoProtoMerge() {
 
     WideString wsUseVal = pNode->JSObject()->GetCData(XFA_Attribute::Use);
     if (!wsUseVal.IsEmpty()) {
-      use_nodes->storage.push_back(pNode);
+      use_nodes.push_back(pNode);
     } else {
       wsUseVal = pNode->JSObject()->GetCData(XFA_Attribute::Usehref);
       if (!wsUseVal.IsEmpty()) {
-        use_nodes->storage.push_back(pNode);
+        use_nodes.push_back(pNode);
       }
     }
   }
 
-  for (CXFA_Node* pUseHrefNode : use_nodes->storage) {
+  for (CXFA_Node* pUseHrefNode : use_nodes) {
     // Must outlive the WideStringViews below.
     WideString wsUseVal =
         pUseHrefNode->JSObject()->GetCData(XFA_Attribute::Usehref);

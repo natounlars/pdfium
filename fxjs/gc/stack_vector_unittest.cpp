@@ -113,9 +113,8 @@ TEST_F(StackVectorUnitTest, CopyAndMove) {
 
 TEST_F(StackVectorUnitTest, BackingKeepsObjectsAlive) {
   cppgc::Persistent<StackVectorBacking<cppgc::Member<ObservableGCedObject>>>
-      backing =
-          StackVectorBacking<cppgc::Member<ObservableGCedObject>>::Create(
-              heap()->GetAllocationHandle(), 2);
+      backing = StackVectorBacking<cppgc::Member<ObservableGCedObject>>::Create(
+          heap()->GetAllocationHandle(), 2);
 
   ObservableGCedObject* obj1 = CreateObject();
   ObservableGCedObject* obj2 = CreateObject();
