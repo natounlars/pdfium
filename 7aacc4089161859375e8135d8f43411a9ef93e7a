@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a287e01c_ce7fed9e",
+        "filename": "core/fxcrt/xml/cfx_xmlparser_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T01:01:10Z",
+      "side": 1,
+      "message": "`!\u003d nullptr` not needed here. Also on line 374 and 376.",
+      "range": {
+        "startLine": 361,
+        "startChar": 18,
+        "endLine": 361,
+        "endChar": 28
+      },
+      "revId": "7aacc4089161859375e8135d8f43411a9ef93e7a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1586943c_cd137f1c",
+        "filename": "core/fxcrt/xml/cfx_xmlparser_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T01:01:10Z",
+      "side": 1,
+      "message": "constexpr kInput",
+      "range": {
+        "startLine": 372,
+        "startChar": 9,
+        "endLine": 372,
+        "endChar": 14
+      },
+      "revId": "7aacc4089161859375e8135d8f43411a9ef93e7a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
