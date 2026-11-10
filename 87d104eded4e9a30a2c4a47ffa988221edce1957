@@ -41,6 +41,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbaf000_a8d9ef0f",
+        "filename": "xfa/fxfa/formcalc/cxfa_fmparser_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T18:39:09Z",
+      "side": 1,
+      "message": "Fixed throughout.",
+      "parentUuid": "09f56b78_89f507cb",
+      "range": {
+        "startLine": 541,
+        "startChar": 2,
+        "endLine": 541,
+        "endChar": 7
+      },
+      "revId": "87d104eded4e9a30a2c4a47ffa988221edce1957",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46b6d0e6_f67093c6",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-11-10T01:59:44Z",
       "side": 1,
       "message": "Maybe kExpected",
+      "range": {
+        "startLine": 542,
+        "startChar": 16,
+        "endLine": 542,
+        "endChar": 19
+      },
+      "revId": "87d104eded4e9a30a2c4a47ffa988221edce1957",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6a7f0b_23a35314",
+        "filename": "xfa/fxfa/formcalc/cxfa_fmparser_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T18:39:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "46b6d0e6_f67093c6",
       "range": {
         "startLine": 542,
         "startChar": 16,
