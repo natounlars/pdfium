@@ -176,6 +176,30 @@
       },
       "revId": "645856c84e24352b635973f1fe7144eac542f982",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfffd70_af48157d",
+        "filename": "core/fpdfapi/page/cpdf_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-10T00:14:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6779674e_4e8df39b",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 49
+      },
+      "revId": "645856c84e24352b635973f1fe7144eac542f982",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
