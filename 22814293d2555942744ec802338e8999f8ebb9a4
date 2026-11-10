@@ -22,6 +22,30 @@
       },
       "revId": "22814293d2555942744ec802338e8999f8ebb9a4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f13c99_7e1a6cdb",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T18:46:51Z",
+      "side": 1,
+      "message": "Done. `src_alpha \u003d src.alpha` does look silly now that you mention it.",
+      "parentUuid": "c6746027_d46d2660",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "22814293d2555942744ec802338e8999f8ebb9a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
