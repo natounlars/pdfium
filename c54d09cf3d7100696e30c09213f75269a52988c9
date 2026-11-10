@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9668975_b135f9b7",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T02:40:09Z",
+      "side": 1,
+      "message": "Should the PDFium embedder be allowed to set a `dest_page_index` that is greater than or equal to the number of pages?",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5085bad2_5165a93d",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T02:40:09Z",
+      "side": 1,
+      "message": "Would a 0 or negative zoom make sense?",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725cd0df_c4aad99e",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T02:40:09Z",
+      "side": 1,
+      "message": "Would one new API suffice?",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e998bf95_9ba5ea12",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T02:40:09Z",
+      "side": 1,
+      "message": "nit: line up the dashes.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 20,
+        "endLine": 1037,
+        "endChar": 21
+      },
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b306dc9_12ef9737",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T02:40:09Z",
+      "side": 1,
+      "message": "This sounds like it is specifying a property of the page.",
+      "range": {
+        "startLine": 1039,
+        "startChar": 22,
+        "endLine": 1039,
+        "endChar": 65
+      },
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a85d61_26b8db2c",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-10T02:40:09Z",
+      "side": 1,
+      "message": "To be clear, is a value of 1 equal to 100% zoom, or is 100 equal to 100% zoom?",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
