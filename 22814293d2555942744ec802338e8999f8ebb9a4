@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6746027_d46d2660",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-10T17:45:49Z",
+      "side": 1,
+      "message": "WDYT about just inlining `back_alpha` and `src_alpha`? Avoids having to keep the `back_alpha` name.",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "22814293d2555942744ec802338e8999f8ebb9a4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
