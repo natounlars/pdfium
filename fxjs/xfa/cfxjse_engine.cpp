@@ -107,7 +107,8 @@ v8::Local<v8::Function> NewBoundFunction(v8::Isolate* pIsolate,
 
 }  // namespace
 
-CFXJSE_Engine::ResolveResult::ResolveResult() = default;
+CFXJSE_Engine::ResolveResult::ResolveResult(FXGC_Heap* heap)
+    : objects(cppgc::MakeGarbageCollected<GCedVector<CXFA_Object>>(heap->GetAllocationHandle())) {}
 
 CFXJSE_Engine::ResolveResult::ResolveResult(ResolveResult&& that) noexcept =
     default;
@@ -266,12 +267,12 @@ bool CFXJSE_Engine::QueryNodeByFlag(CXFA_Node* refNode,
 
   if (maybeResult.value().type == ResolveResult::Type::kNodes) {
     *pValue =
-        GetOrCreateJSBindingFromMap(maybeResult.value().objects.front().Get());
+        GetOrCreateJSBindingFromMap(maybeResult.value().objects->storage.front().Get());
     return true;
   }
   if (maybeResult.value().type == ResolveResult::Type::kAttribute &&
       maybeResult.value().script_attribute.callback) {
-    CJX_Object* jsObject = maybeResult.value().objects.front()->JSObject();
+    CJX_Object* jsObject = maybeResult.value().objects->storage.front()->JSObject();
     (*maybeResult.value().script_attribute.callback)(
         GetIsolate(), jsObject, pValue, false,
         maybeResult.value().script_attribute.attribute);
@@ -295,7 +296,7 @@ bool CFXJSE_Engine::UpdateNodeByFlag(CXFA_Node* refNode,
 
   if (maybeResult.value().type == ResolveResult::Type::kAttribute &&
       maybeResult.value().script_attribute.callback) {
-    CJX_Object* jsObject = maybeResult.value().objects.front()->JSObject();
+    CJX_Object* jsObject = maybeResult.value().objects->storage.front()->JSObject();
     (*maybeResult.value().script_attribute.callback)(
         GetIsolate(), jsObject, &pValue, true,
         maybeResult.value().script_attribute.attribute);
@@ -777,7 +778,7 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
     up_object_array_.push_back(refObject->AsNode());
   }
 
-  ResolveResult result;
+  ResolveResult result(GetDocument()->GetHeap());
   bool bNextCreate = false;
   if (dwStyles & XFA_ResolveFlag::kCreateNode) {
     node_helper_->SetCreateNodeType(bindNode);
@@ -786,40 +787,43 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
   node_helper_->create_parent_ = nullptr;
   node_helper_->cur_all_start_ = -1;
 
-  CFXJSE_ResolveProcessor::NodeData rndFind;
+  CFXJSE_ResolveProcessor::NodeData rndFind(GetDocument()->GetHeap());
   int32_t nStart = 0;
   int32_t nLevel = 0;
 
-  std::vector<cppgc::Member<CXFA_Object>> findObjects;
-  findObjects.emplace_back(refObject ? refObject : document_->GetRoot());
+  cppgc::Persistent<GCedVector<CXFA_Object>> findObjects(
+      cppgc::MakeGarbageCollected<GCedVector<CXFA_Object>>(
+          GetDocument()->GetHeap()->GetAllocationHandle()));
+  findObjects->storage.emplace_back(
+      refObject ? refObject : document_->GetRoot());
+
   int32_t nNodes = 0;
   CFXJSE_ScopeUtil_IsolateHandleContext scope(GetJseContext());
   while (true) {
-    nNodes = fxcrt::CollectionSize<int32_t>(findObjects);
+    nNodes = fxcrt::CollectionSize<int32_t>(findObjects->storage);
     int32_t i = 0;
     rndFind.styles_ = dwStyles;
     resolve_processor_->SetCurStart(nStart);
     nStart = resolve_processor_->GetFilter(wsExpression, nStart, rndFind);
     if (nStart < 1) {
       if ((dwStyles & XFA_ResolveFlag::kCreateNode) && !bNextCreate) {
-        CXFA_Node* pDataNode = nullptr;
         nStart = node_helper_->cur_all_start_;
         if (nStart != -1) {
-          pDataNode = document_->GetNotBindNode(findObjects);
+          CXFA_Node* pDataNode = document_->GetNotBindNode(findObjects->storage);
           if (pDataNode) {
-            findObjects.clear();
-            findObjects.emplace_back(pDataNode);
+            findObjects->storage.clear();
+            findObjects->storage.emplace_back(pDataNode);
             break;
           }
         } else {
-          pDataNode = findObjects.front()->AsNode();
-          findObjects.clear();
-          findObjects.emplace_back(pDataNode);
+          CXFA_Node* pDataNode = findObjects->storage.front()->AsNode();
+          findObjects->storage.clear();
+          findObjects->storage.emplace_back(pDataNode);
           break;
         }
         dwStyles |= XFA_ResolveFlag::kBind;
-        findObjects.clear();
-        findObjects.emplace_back(node_helper_->all_start_parent_.Get());
+        findObjects->storage.clear();
+        findObjects->storage.emplace_back(node_helper_->all_start_parent_.Get());
         continue;
       }
       break;
@@ -833,18 +837,22 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
       }
       break;
     }
-    std::vector<cppgc::Member<CXFA_Object>> retObjects;
+
+    cppgc::Persistent<GCedVector<CXFA_Object>> retObjects(
+        cppgc::MakeGarbageCollected<GCedVector<CXFA_Object>>(
+            GetDocument()->GetHeap()->GetAllocationHandle()));
+
     while (i < nNodes) {
       bool bDataBind = false;
       if (((dwStyles & XFA_ResolveFlag::kBind) ||
            (dwStyles & XFA_ResolveFlag::kCreateNode)) &&
           nNodes > 1) {
-        CFXJSE_ResolveProcessor::NodeData rndBind;
+        CFXJSE_ResolveProcessor::NodeData rndBind(GetDocument()->GetHeap());
         resolve_processor_->GetFilter(wsExpression, nStart, rndBind);
         i = resolve_processor_->IndexForDataBind(rndBind.condition_, nNodes);
         bDataBind = true;
       }
-      rndFind.cur_object_ = findObjects[i++].Get();
+      rndFind.cur_object_ = findObjects->storage[i++].Get();
       rndFind.level_ = nLevel;
       rndFind.result_.type = ResolveResult::Type::kNodes;
       if (!resolve_processor_->Resolve(GetIsolate(), rndFind)) {
@@ -855,27 +863,28 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
           rndFind.result_.script_attribute.callback &&
           nStart < pdfium::checked_cast<int32_t>(wsExpression.GetLength())) {
         v8::Local<v8::Value> pValue;
-        CJX_Object* jsObject = rndFind.result_.objects.front()->JSObject();
+        CJX_Object* jsObject = rndFind.result_.objects->storage.front()->JSObject();
         (*rndFind.result_.script_attribute.callback)(
             GetIsolate(), jsObject, &pValue, false,
             rndFind.result_.script_attribute.attribute);
         if (!pValue.IsEmpty()) {
-          rndFind.result_.objects.front() = ToObject(GetIsolate(), pValue);
+          rndFind.result_.objects->storage.front() = ToObject(GetIsolate(), pValue);
         }
       }
       if (!up_object_array_.empty()) {
         up_object_array_.pop_back();
       }
-      retObjects.insert(retObjects.end(), rndFind.result_.objects.begin(),
-                        rndFind.result_.objects.end());
-      rndFind.result_.objects.clear();
+      retObjects->storage.insert(retObjects->storage.end(),
+                                 rndFind.result_.objects->storage.begin(),
+                                 rndFind.result_.objects->storage.end());
+      rndFind.result_.objects->storage.clear();
       if (bDataBind) {
         break;
       }
     }
-    findObjects.clear();
+    findObjects->storage.clear();
 
-    nNodes = fxcrt::CollectionSize<int32_t>(retObjects);
+    nNodes = fxcrt::CollectionSize<int32_t>(retObjects->storage);
     if (nNodes < 1) {
       if (dwStyles & XFA_ResolveFlag::kCreateNode) {
         bNextCreate = true;
@@ -894,7 +903,7 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
     }
 
     findObjects = std::move(retObjects);
-    rndFind.result_.objects.clear();
+    rndFind.result_.objects->storage.clear();
     if (nLevel == 0) {
       dwStyles.Clear(XFA_ResolveFlag::kParent);
       dwStyles.Clear(XFA_ResolveFlag::kSiblings);
@@ -905,8 +914,9 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
   if (!bNextCreate) {
     result.type = rndFind.result_.type;
     if (nNodes > 0) {
-      result.objects.insert(result.objects.end(), findObjects.begin(),
-                            findObjects.end());
+      result.objects->storage.insert(result.objects->storage.end(),
+                                     findObjects->storage.begin(),
+                                     findObjects->storage.end());
     }
     if (rndFind.result_.type == ResolveResult::Type::kAttribute) {
       result.script_attribute = rndFind.result_.script_attribute;
@@ -917,7 +927,7 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
       (dwStyles & XFA_ResolveFlag::kBind) ||
       (dwStyles & XFA_ResolveFlag::kBindNew)) {
     if (node_helper_->create_parent_) {
-      result.objects.emplace_back(node_helper_->create_parent_.Get());
+      result.objects->storage.emplace_back(node_helper_->create_parent_.Get());
     } else {
       node_helper_->CreateNodeForCondition(rndFind.condition_);
     }
@@ -933,7 +943,7 @@ CFXJSE_Engine::ResolveObjectsWithBindNode(CXFA_Object* refObject,
       result.type = ResolveResult::Type::kExistNodes;
     }
 
-    if (result.objects.empty()) {
+    if (result.objects->storage.empty()) {
       return std::nullopt;
     }
 

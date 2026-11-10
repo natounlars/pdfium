@@ -65,32 +65,31 @@ bool CFXJSE_ResolveProcessor::Resolve(v8::Isolate* pIsolate, NodeData& rnd) {
   }
 
   if (rnd.hash_name_ == XFA_HASHCODE_This && rnd.level_ == 0) {
-    rnd.result_.objects.emplace_back(engine_->GetThisObject());
+    rnd.result_.objects->storage.emplace_back(engine_->GetThisObject());
     return true;
   }
   if (rnd.cur_object_->GetElementType() == XFA_Element::Xfa) {
     CXFA_Object* pObjNode =
         engine_->GetDocument()->GetXFAObject(rnd.hash_name_);
     if (pObjNode) {
-      rnd.result_.objects.emplace_back(pObjNode);
+      rnd.result_.objects->storage.emplace_back(pObjNode);
     } else if (rnd.hash_name_ == XFA_HASHCODE_Xfa) {
-      rnd.result_.objects.emplace_back(rnd.cur_object_);
+      rnd.result_.objects->storage.emplace_back(rnd.cur_object_);
     } else if ((rnd.styles_ & XFA_ResolveFlag::kAttributes) &&
                ResolveForAttributeRs(rnd.cur_object_, &rnd.result_,
                                      rnd.name_.AsStringView())) {
       return true;
     }
-    if (!rnd.result_.objects.empty()) {
+    if (!rnd.result_.objects->storage.empty()) {
       FilterCondition(pIsolate, rnd.condition_, &rnd);
     }
-
-    return !rnd.result_.objects.empty();
+    return !rnd.result_.objects->storage.empty();
   }
   if (!ResolveNormal(pIsolate, rnd) && rnd.hash_name_ == XFA_HASHCODE_Xfa) {
-    rnd.result_.objects.emplace_back(engine_->GetDocument()->GetRoot());
+    rnd.result_.objects->storage.emplace_back(engine_->GetDocument()->GetRoot());
   }
 
-  return !rnd.result_.objects.empty();
+  return !rnd.result_.objects->storage.empty();
 }
 
 bool CFXJSE_ResolveProcessor::ResolveAnyChild(v8::Isolate* pIsolate,
@@ -109,22 +108,15 @@ bool CFXJSE_ResolveProcessor::ResolveAnyChild(v8::Isolate* pIsolate,
   if (!pChild) {
     return false;
   }
-
   if (wsCondition.IsEmpty()) {
-    rnd.result_.objects.emplace_back(pChild);
+    rnd.result_.objects->storage.emplace_back(pChild);
     return true;
   }
-
-  std::vector<CXFA_Node*> nodes;
-  for (const auto& pObject : rnd.result_.objects) {
-    nodes.push_back(pObject->AsNode());
+  for (CXFA_Node* sibling : pChild->GetSiblings(bClassName)) {
+    rnd.result_.objects->storage.emplace_back(sibling);
   }
-
-  std::vector<CXFA_Node*> siblings = pChild->GetSiblings(bClassName);
-  nodes.insert(nodes.end(), siblings.begin(), siblings.end());
-  rnd.result_.objects = pdfium::ToVector<cppgc::Member<CXFA_Object>>(nodes);
   FilterCondition(pIsolate, wsCondition, &rnd);
-  return !rnd.result_.objects.empty();
+  return !rnd.result_.objects->storage.empty();
 }
 
 bool CFXJSE_ResolveProcessor::ResolveDollar(v8::Isolate* pIsolate,
@@ -133,7 +125,7 @@ bool CFXJSE_ResolveProcessor::ResolveDollar(v8::Isolate* pIsolate,
   WideString wsCondition = rnd.condition_;
   size_t nNameLen = wsName.GetLength();
   if (nNameLen == 1) {
-    rnd.result_.objects.emplace_back(rnd.cur_object_);
+    rnd.result_.objects->storage.emplace_back(rnd.cur_object_);
     return true;
   }
   if (rnd.level_ > 0) {
@@ -144,17 +136,17 @@ bool CFXJSE_ResolveProcessor::ResolveDollar(v8::Isolate* pIsolate,
   XFA_HashCode dwNameHash = static_cast<XFA_HashCode>(
       FX_HashCode_GetW(wsName.AsStringView().Last(nNameLen - 1)));
   if (dwNameHash == XFA_HASHCODE_Xfa) {
-    rnd.result_.objects.emplace_back(document->GetRoot());
+    rnd.result_.objects->storage.emplace_back(document->GetRoot());
   } else {
     CXFA_Object* pObjNode = document->GetXFAObject(dwNameHash);
     if (pObjNode) {
-      rnd.result_.objects.emplace_back(pObjNode);
+      rnd.result_.objects->storage.emplace_back(pObjNode);
     }
   }
-  if (!rnd.result_.objects.empty()) {
+  if (!rnd.result_.objects->storage.empty()) {
     FilterCondition(pIsolate, wsCondition, &rnd);
   }
-  return !rnd.result_.objects.empty();
+  return !rnd.result_.objects->storage.empty();
 }
 
 bool CFXJSE_ResolveProcessor::ResolveExcalmatory(v8::Isolate* pIsolate,
@@ -169,7 +161,7 @@ bool CFXJSE_ResolveProcessor::ResolveExcalmatory(v8::Isolate* pIsolate,
     return false;
   }
 
-  NodeData rndFind;
+  NodeData rndFind(engine_->GetDocument()->GetHeap());
   rndFind.cur_object_ = datasets;
   rndFind.name_ = rnd.name_.Last(rnd.name_.GetLength() - 1);
   rndFind.hash_name_ =
@@ -179,10 +171,10 @@ bool CFXJSE_ResolveProcessor::ResolveExcalmatory(v8::Isolate* pIsolate,
   rndFind.condition_ = rnd.condition_;
   Resolve(pIsolate, rndFind);
 
-  rnd.result_.objects.insert(rnd.result_.objects.end(),
-                             rndFind.result_.objects.begin(),
-                             rndFind.result_.objects.end());
-  return !rnd.result_.objects.empty();
+  rnd.result_.objects->storage.insert(rnd.result_.objects->storage.end(),
+                             rndFind.result_.objects->storage.begin(),
+                             rndFind.result_.objects->storage.end());
+  return !rnd.result_.objects->storage.empty();
 }
 
 bool CFXJSE_ResolveProcessor::ResolveNumberSign(v8::Isolate* pIsolate,
@@ -194,7 +186,7 @@ bool CFXJSE_ResolveProcessor::ResolveNumberSign(v8::Isolate* pIsolate,
     return true;
   }
 
-  NodeData rndFind;
+  NodeData rndFind(engine_->GetDocument()->GetHeap());
   rndFind.level_ = rnd.level_ + 1;
   rndFind.styles_ = rnd.styles_;
   rndFind.styles_ |= XFA_ResolveFlag::kTagName;
@@ -205,19 +197,19 @@ bool CFXJSE_ResolveProcessor::ResolveNumberSign(v8::Isolate* pIsolate,
   rndFind.condition_ = wsCondition;
   rndFind.cur_object_ = curNode;
   ResolveNormal(pIsolate, rndFind);
-  if (rndFind.result_.objects.empty()) {
+  if (rndFind.result_.objects->storage.empty()) {
     return false;
   }
 
   if (wsCondition.IsEmpty() &&
-      pdfium::Contains(rndFind.result_.objects, curNode)) {
-    rnd.result_.objects.emplace_back(curNode);
+      pdfium::Contains(rndFind.result_.objects->storage, curNode)) {
+    rnd.result_.objects->storage.emplace_back(curNode);
   } else {
-    rnd.result_.objects.insert(rnd.result_.objects.end(),
-                               rndFind.result_.objects.begin(),
-                               rndFind.result_.objects.end());
+    rnd.result_.objects->storage.insert(rnd.result_.objects->storage.end(),
+                               rndFind.result_.objects->storage.begin(),
+                               rndFind.result_.objects->storage.end());
   }
-  return !rnd.result_.objects.empty();
+  return !rnd.result_.objects->storage.empty();
 }
 
 bool CFXJSE_ResolveProcessor::ResolveForAttributeRs(
@@ -232,7 +224,7 @@ bool CFXJSE_ResolveProcessor::ResolveForAttributeRs(
 
   rnd->type = CFXJSE_Engine::ResolveResult::Type::kAttribute;
   rnd->script_attribute = info.value();
-  rnd->objects.emplace_back(curNode);
+  rnd->objects->storage.emplace_back(curNode);
   return true;
 }
 
@@ -243,13 +235,13 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
   }
 
   CXFA_Node* curNode = rnd.cur_object_->AsNode();
-  size_t nNum = rnd.result_.objects.size();
+  size_t nNum = rnd.result_.objects->storage.size();
   Mask<XFA_ResolveFlag> dwStyles = rnd.styles_;
   WideString& wsName = rnd.name_;
   XFA_HashCode uNameHash = rnd.hash_name_;
   WideString& wsCondition = rnd.condition_;
 
-  NodeData rndFind;
+  NodeData rndFind(engine_->GetDocument()->GetHeap());
   rndFind.name_ = rnd.name_;
   rndFind.condition_ = rnd.condition_;
   rndFind.level_ = rnd.level_ + 1;
@@ -277,21 +269,21 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
   }
   if ((dwStyles & XFA_ResolveFlag::kProperties) && pVariablesNode) {
     if (pVariablesNode->GetClassHashCode() == uNameHash) {
-      rnd.result_.objects.emplace_back(pVariablesNode);
+      rnd.result_.objects->storage.emplace_back(pVariablesNode);
     } else {
       rndFind.cur_object_ = pVariablesNode;
       SetStylesForChild(dwStyles, rndFind);
       WideString wsSaveCondition = std::move(rndFind.condition_);
       ResolveNormal(pIsolate, rndFind);
       rndFind.condition_ = std::move(wsSaveCondition);
-      rnd.result_.objects.insert(rnd.result_.objects.end(),
-                                 rndFind.result_.objects.begin(),
-                                 rndFind.result_.objects.end());
-      rndFind.result_.objects.clear();
+      rnd.result_.objects->storage.insert(rnd.result_.objects->storage.end(),
+                                 rndFind.result_.objects->storage.begin(),
+                                 rndFind.result_.objects->storage.end());
+      rndFind.result_.objects->storage.clear();
     }
-    if (rnd.result_.objects.size() > nNum) {
+    if (rnd.result_.objects->storage.size() > nNum) {
       FilterCondition(pIsolate, wsCondition, &rnd);
-      return !rnd.result_.objects.empty();
+      return !rnd.result_.objects->storage.empty();
     }
   }
 
@@ -304,10 +296,10 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
     for (CXFA_Node* child : children) {
       if (dwStyles & XFA_ResolveFlag::kTagName) {
         if (child->GetClassHashCode() == uNameHash) {
-          rnd.result_.objects.emplace_back(child);
+          rnd.result_.objects->storage.emplace_back(child);
         }
       } else if (child->GetNameHash() == uNameHash) {
-        rnd.result_.objects.emplace_back(child);
+        rnd.result_.objects->storage.emplace_back(child);
       }
 
       if (child->GetElementType() != XFA_Element::PageSet &&
@@ -321,31 +313,34 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
         WideString wsSaveCondition = std::move(rndFind.condition_);
         ResolveNormal(pIsolate, rndFind);
         rndFind.condition_ = std::move(wsSaveCondition);
-        rnd.result_.objects.insert(rnd.result_.objects.end(),
-                                   rndFind.result_.objects.begin(),
-                                   rndFind.result_.objects.end());
-        rndFind.result_.objects.clear();
+        rnd.result_.objects->storage.insert(rnd.result_.objects->storage.end(),
+                                   rndFind.result_.objects->storage.begin(),
+                                   rndFind.result_.objects->storage.end());
+        rndFind.result_.objects->storage.clear();
       }
     }
-    if (rnd.result_.objects.size() > nNum) {
+    if (rnd.result_.objects->storage.size() > nNum) {
       if (!(dwStyles & XFA_ResolveFlag::kALL)) {
         std::vector<CXFA_Node*> upArrayNodes;
         if (curNode->IsTransparent()) {
-          CXFA_Node* pCurrent = ToNode(rnd.result_.objects.front().Get());
+          CXFA_Node* pCurrent = ToNode(rnd.result_.objects->storage.front().Get());
           if (pCurrent) {
             upArrayNodes =
                 pCurrent->GetSiblings(!!(dwStyles & XFA_ResolveFlag::kTagName));
           }
         }
-        if (upArrayNodes.size() > rnd.result_.objects.size()) {
-          CXFA_Object* pSaveObject = rnd.result_.objects.front().Get();
-          rnd.result_.objects = std::vector<cppgc::Member<CXFA_Object>>(
-              upArrayNodes.begin(), upArrayNodes.end());
-          rnd.result_.objects.front() = pSaveObject;
+        if (upArrayNodes.size() > rnd.result_.objects->storage.size()) {
+          CXFA_Object* pSaveObject = rnd.result_.objects->storage.front().Get();
+          rnd.result_.objects->storage.clear();
+          rnd.result_.objects->storage.reserve(upArrayNodes.size());
+          for (CXFA_Node* node : upArrayNodes) {
+            rnd.result_.objects->storage.emplace_back(node);
+          }
+          rnd.result_.objects->storage.front() = pSaveObject;
         }
       }
       FilterCondition(pIsolate, wsCondition, &rnd);
-      return !rnd.result_.objects.empty();
+      return !rnd.result_.objects->storage.empty();
     }
   }
   if (dwStyles & XFA_ResolveFlag::kAttributes) {
@@ -357,19 +352,19 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
     for (CXFA_Node* pChildProperty : properties) {
       if (pChildProperty->IsUnnamed()) {
         if (pChildProperty->GetClassHashCode() == uNameHash) {
-          rnd.result_.objects.emplace_back(pChildProperty);
+          rnd.result_.objects->storage.emplace_back(pChildProperty);
         }
         continue;
       }
       if (pChildProperty->GetNameHash() == uNameHash &&
           pChildProperty->GetElementType() != XFA_Element::Extras &&
           pChildProperty->GetElementType() != XFA_Element::Items) {
-        rnd.result_.objects.emplace_back(pChildProperty);
+        rnd.result_.objects->storage.emplace_back(pChildProperty);
       }
     }
-    if (rnd.result_.objects.size() > nNum) {
+    if (rnd.result_.objects->storage.size() > nNum) {
       FilterCondition(pIsolate, wsCondition, &rnd);
-      return !rnd.result_.objects.empty();
+      return !rnd.result_.objects->storage.empty();
     }
 
     CXFA_Node* pProp = nullptr;
@@ -389,8 +384,8 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
       }
     }
     if (pProp) {
-      rnd.result_.objects.emplace_back(pProp);
-      return !rnd.result_.objects.empty();
+      rnd.result_.objects->storage.emplace_back(pProp);
+      return !rnd.result_.objects->storage.empty();
     }
   }
 
@@ -398,9 +393,9 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
   uint32_t uCurClassHash = curNode->GetClassHashCode();
   if (!parentNode) {
     if (uCurClassHash == uNameHash) {
-      rnd.result_.objects.emplace_back(curNode);
+      rnd.result_.objects->storage.emplace_back(curNode);
       FilterCondition(pIsolate, wsCondition, &rnd);
-      if (!rnd.result_.objects.empty()) {
+      if (!rnd.result_.objects->storage.empty()) {
         return true;
       }
     }
@@ -423,14 +418,14 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
       if (child == curNode) {
         if (dwStyles & XFA_ResolveFlag::kTagName) {
           if (uCurClassHash == uNameHash) {
-            rnd.result_.objects.emplace_back(curNode);
+            rnd.result_.objects->storage.emplace_back(curNode);
           }
         } else {
           if (child->GetNameHash() == uNameHash) {
-            rnd.result_.objects.emplace_back(curNode);
+            rnd.result_.objects->storage.emplace_back(curNode);
             if (rnd.level_ == 0 && wsCondition.IsEmpty()) {
-              rnd.result_.objects.clear();
-              rnd.result_.objects.emplace_back(curNode);
+              rnd.result_.objects->storage.clear();
+              rnd.result_.objects->storage.emplace_back(curNode);
               return true;
             }
           }
@@ -441,10 +436,10 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
 
       if (dwStyles & XFA_ResolveFlag::kTagName) {
         if (child->GetClassHashCode() == uNameHash) {
-          rnd.result_.objects.emplace_back(child);
+          rnd.result_.objects->storage.emplace_back(child);
         }
       } else if (child->GetNameHash() == uNameHash) {
-        rnd.result_.objects.emplace_back(child);
+        rnd.result_.objects->storage.emplace_back(child);
       }
 
       bool bInnerSearch = false;
@@ -464,30 +459,32 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
         ResolveNormal(pIsolate, rndFind);
         rndFind.styles_ = dwOriginStyle;
         rndFind.condition_ = std::move(wsOriginCondition);
-        rnd.result_.objects.insert(rnd.result_.objects.end(),
-                                   rndFind.result_.objects.begin(),
-                                   rndFind.result_.objects.end());
-        rndFind.result_.objects.clear();
+        rnd.result_.objects->storage.insert(rnd.result_.objects->storage.end(),
+                                   rndFind.result_.objects->storage.begin(),
+                                   rndFind.result_.objects->storage.end());
+        rndFind.result_.objects->storage.clear();
       }
       child = child->GetNextSibling();
     }
-    if (rnd.result_.objects.size() > nNum) {
+    if (rnd.result_.objects->storage.size() > nNum) {
       if (parentNode->IsTransparent()) {
         std::vector<CXFA_Node*> upArrayNodes;
-        CXFA_Node* pCurrent = ToNode(rnd.result_.objects.front().Get());
+        CXFA_Node* pCurrent = ToNode(rnd.result_.objects->storage.front().Get());
         if (pCurrent) {
           upArrayNodes =
               pCurrent->GetSiblings(!!(dwStyles & XFA_ResolveFlag::kTagName));
         }
-        if (upArrayNodes.size() > rnd.result_.objects.size()) {
-          CXFA_Object* pSaveObject = rnd.result_.objects.front().Get();
-          rnd.result_.objects = std::vector<cppgc::Member<CXFA_Object>>(
+        if (upArrayNodes.size() > rnd.result_.objects->storage.size()) {
+          CXFA_Object* pSaveObject = rnd.result_.objects->storage.front().Get();
+          rnd.result_.objects->storage.clear();
+          rnd.result_.objects->storage.insert(
+              rnd.result_.objects->storage.begin(),
               upArrayNodes.begin(), upArrayNodes.end());
-          rnd.result_.objects.front() = pSaveObject;
+          rnd.result_.objects->storage.front() = pSaveObject;
         }
       }
       FilterCondition(pIsolate, wsCondition, &rnd);
-      return !rnd.result_.objects.empty();
+      return !rnd.result_.objects->storage.empty();
     }
   }
 
@@ -506,11 +503,11 @@ bool CFXJSE_ResolveProcessor::ResolveNormal(v8::Isolate* pIsolate,
     rndFind.styles_ = dwSubStyles;
     rndFind.cur_object_ = parentNode;
     ResolveNormal(pIsolate, rndFind);
-    rnd.result_.objects.insert(rnd.result_.objects.end(),
-                               rndFind.result_.objects.begin(),
-                               rndFind.result_.objects.end());
-    rndFind.result_.objects.clear();
-    if (rnd.result_.objects.size() > nNum) {
+    rnd.result_.objects->storage.insert(rnd.result_.objects->storage.end(),
+                               rndFind.result_.objects->storage.begin(),
+                               rndFind.result_.objects->storage.end());
+    rndFind.result_.objects->storage.clear();
+    if (rnd.result_.objects->storage.size() > nNum) {
       return true;
     }
   }
@@ -521,9 +518,9 @@ bool CFXJSE_ResolveProcessor::ResolveAsterisk(NodeData& rnd) {
   CXFA_Node* curNode = ToNode(rnd.cur_object_);
   std::vector<CXFA_Node*> array = curNode->GetNodeListWithFilter(
       {XFA_NodeFilter::kChildren, XFA_NodeFilter::kProperties});
-  rnd.result_.objects.insert(rnd.result_.objects.end(), array.begin(),
+  rnd.result_.objects->storage.insert(rnd.result_.objects->storage.end(), array.begin(),
                              array.end());
-  return !rnd.result_.objects.empty();
+  return !rnd.result_.objects->storage.empty();
 }
 
 int32_t CFXJSE_ResolveProcessor::GetFilter(WideStringView wsExpression,
@@ -637,7 +634,7 @@ void CFXJSE_ResolveProcessor::ConditionArray(size_t iCurIndex,
       if (pRnd->styles_ & XFA_ResolveFlag::kBind) {
         node_helper_->create_parent_ = ToNode(pRnd->cur_object_);
         node_helper_->create_count_ = 1;
-        pRnd->result_.objects.clear();
+        pRnd->result_.objects->storage.clear();
         node_helper_->cur_all_start_ = -1;
         node_helper_->all_start_parent_ = nullptr;
       } else if (node_helper_->cur_all_start_ == -1) {
@@ -665,10 +662,10 @@ void CFXJSE_ResolveProcessor::ConditionArray(size_t iCurIndex,
       node_helper_->create_parent_ = ToNode(pRnd->cur_object_);
       node_helper_->create_count_ = index - iFoundCount + 1;
     }
-    pRnd->result_.objects.clear();
   } else {
-    pRnd->result_.objects = std::vector<cppgc::Member<CXFA_Object>>(
-        1, pRnd->result_.objects[index]);
+    auto temp = pRnd->result_.objects->storage[index];
+    pRnd->result_.objects->storage.clear();
+    pRnd->result_.objects->storage.push_back(temp);
   }
 }
 
@@ -685,7 +682,7 @@ void CFXJSE_ResolveProcessor::FilterCondition(v8::Isolate* pIsolate,
     iCurIndex = pNode->GetIndex(bIsProperty, bIsClassIndex);
   }
 
-  size_t iFoundCount = pRnd->result_.objects.size();
+  size_t iFoundCount = pRnd->result_.objects->storage.size();
   wsCondition.TrimWhitespace();
 
   const size_t nLen = wsCondition.GetLength();
@@ -702,12 +699,12 @@ void CFXJSE_ResolveProcessor::FilterCondition(v8::Isolate* pIsolate,
         node_helper_->create_parent_ = ToNode(pRnd->cur_object_);
         node_helper_->create_count_ = iCurIndex - iFoundCount + 1;
       }
-      pRnd->result_.objects.clear();
-      return;
+      pRnd->result_.objects->storage.clear();
+    } else {
+      std::swap(pRnd->result_.objects->storage[iCurIndex],
+                pRnd->result_.objects->storage.front());
+      pRnd->result_.objects->storage.resize(1);
     }
-
-    pRnd->result_.objects = std::vector<cppgc::Member<CXFA_Object>>(
-        1, pRnd->result_.objects[iCurIndex]);
     return;
   }
 
@@ -769,7 +766,7 @@ void CFXJSE_ResolveProcessor::DoPredicateFilter(v8::Isolate* pIsolate,
     bool bool_val = false;
     CFXJSE_Context::ExecutionResult exec_result =
         engine_->RunScript(eLangType, wsExpression.AsStringView(),
-                           pRnd->result_.objects[i - 1].Get());
+                           pRnd->result_.objects->storage[i - 1].Get());
     if (exec_result.status) {
       CFXJSE_ScopeUtil_IsolateHandleRootContext scope(pIsolate);
       v8::Local<v8::Value> local_val =
@@ -777,11 +774,11 @@ void CFXJSE_ResolveProcessor::DoPredicateFilter(v8::Isolate* pIsolate,
       bool_val = fxv8::ReentrantToBooleanHelper(pIsolate, local_val);
     }
     if (!bool_val) {
-      pRnd->result_.objects.erase(pRnd->result_.objects.begin() + i - 1);
+      pRnd->result_.objects->storage.erase(pRnd->result_.objects->storage.begin() + i - 1);
     }
   }
 }
 
-CFXJSE_ResolveProcessor::NodeData::NodeData() = default;
+CFXJSE_ResolveProcessor::NodeData::NodeData(FXGC_Heap* heap) : result_(heap) {}
 
 CFXJSE_ResolveProcessor::NodeData::~NodeData() = default;

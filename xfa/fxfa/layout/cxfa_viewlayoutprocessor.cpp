@@ -219,8 +219,8 @@ CXFA_Node* ResolveBreakTarget(CXFA_Node* pPageSetRoot,
                   XFA_ResolveFlag::kAttributes, XFA_ResolveFlag::kSiblings,
                   XFA_ResolveFlag::kParent});
       if (maybeResult.has_value() &&
-          maybeResult.value().objects.front()->IsNode()) {
-        return maybeResult.value().objects.front()->AsNode();
+          maybeResult.value().objects->storage.front()->IsNode()) {
+        return maybeResult.value().objects->storage.front()->AsNode();
       }
     }
     iSplitIndex = iSplitNextIndex.value();

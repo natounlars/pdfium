@@ -516,7 +516,7 @@ CXFA_FFWidget* CXFA_FFDocView::GetWidgetByName(const WideString& wsName,
   }
 
   if (maybeResult.value().type == CFXJSE_Engine::ResolveResult::Type::kNodes) {
-    CXFA_Node* pNode = maybeResult.value().objects.front()->AsNode();
+    CXFA_Node* pNode = maybeResult.value().objects->storage.front()->AsNode();
     if (pNode && pNode->IsWidgetReady()) {
       return GetWidgetForNode(pNode);
     }
@@ -728,7 +728,7 @@ void CXFA_FFDocView::RunBindItems() {
     pWidgetNode->DeleteItem(-1, false, false);
     if (!maybeRS.has_value() ||
         maybeRS.value().type != CFXJSE_Engine::ResolveResult::Type::kNodes ||
-        maybeRS.value().objects.empty()) {
+        maybeRS.value().objects->storage.empty()) {
       continue;
     }
     WideString wsValueRef = item->GetValueRef();
@@ -741,7 +741,7 @@ void CXFA_FFDocView::RunBindItems() {
     WideString wsValue;
     WideString wsLabel;
     uint32_t uValueHash = FX_HashCode_GetW(wsValueRef.AsStringView());
-    for (auto& refObject : maybeRS.value().objects) {
+    for (auto& refObject : maybeRS.value().objects->storage) {
       CXFA_Node* refNode = refObject->AsNode();
       if (!refNode) {
         continue;

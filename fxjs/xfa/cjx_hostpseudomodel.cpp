@@ -321,10 +321,10 @@ CJS_Result CJX_HostPseudoModel::openList(
             pObject, runtime->ToWideStringReentrant(params[0]).AsStringView(),
             kFlags);
     if (!maybeResult.has_value() ||
-        !maybeResult.value().objects.front()->IsNode()) {
+        !maybeResult.value().objects->storage.front()->IsNode()) {
       return CJS_Result::Success();
     }
-    pNode = maybeResult.value().objects.front()->AsNode();
+    pNode = maybeResult.value().objects->storage.front()->AsNode();
   }
   if (pNode) {
     pNotify->OpenDropDownList(pNode);
@@ -416,11 +416,11 @@ CJS_Result CJX_HostPseudoModel::resetData(
     std::optional<CFXJSE_Engine::ResolveResult> maybeResult =
         runtime->ResolveObjects(pObject, wsName.AsStringView(), kFlags);
     if (!maybeResult.has_value() ||
-        !maybeResult.value().objects.front()->IsNode()) {
+        !maybeResult.value().objects->storage.front()->IsNode()) {
       continue;
     }
 
-    pNode = maybeResult.value().objects.front()->AsNode();
+    pNode = maybeResult.value().objects->storage.front()->AsNode();
     pNotify->ResetData(pNode->IsWidgetReady() ? pNode : nullptr);
   }
   if (!pNode) {
@@ -489,10 +489,10 @@ CJS_Result CJX_HostPseudoModel::setFocus(
               pObject, runtime->ToWideStringReentrant(params[0]).AsStringView(),
               kFlags);
       if (!maybeResult.has_value() ||
-          !maybeResult.value().objects.front()->IsNode()) {
+          !maybeResult.value().objects->storage.front()->IsNode()) {
         return CJS_Result::Success();
       }
-      pNode = maybeResult.value().objects.front()->AsNode();
+      pNode = maybeResult.value().objects->storage.front()->AsNode();
     }
   }
   pNotify->SetFocusWidgetNode(pNode);

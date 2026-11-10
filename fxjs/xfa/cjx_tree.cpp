@@ -60,7 +60,7 @@ CJS_Result CJX_Tree::resolveNode(CFXJSE_Engine* runtime,
 
   if (maybeResult.value().type == CFXJSE_Engine::ResolveResult::Type::kNodes) {
     return CJS_Result::Success(runtime->GetOrCreateJSBindingFromMap(
-        maybeResult.value().objects.front().Get()));
+        maybeResult.value().objects->storage.front().Get()));
   }
 
   if (!maybeResult.value().script_attribute.callback ||
@@ -70,7 +70,7 @@ CJS_Result CJX_Tree::resolveNode(CFXJSE_Engine* runtime,
   }
 
   v8::Local<v8::Value> pValue;
-  CJX_Object* jsObject = maybeResult.value().objects.front()->JSObject();
+  CJX_Object* jsObject = maybeResult.value().objects->storage.front()->JSObject();
   (*maybeResult.value().script_attribute.callback)(
       runtime->GetIsolate(), jsObject, &pValue, false,
       maybeResult.value().script_attribute.attribute);
@@ -226,7 +226,7 @@ v8::Local<v8::Value> CJX_Tree::ResolveNodeList(v8::Isolate* pIsolate,
   if (maybeResult.has_value()) {
     if (maybeResult.value().type ==
         CFXJSE_Engine::ResolveResult::Type::kNodes) {
-      for (auto& pObject : maybeResult.value().objects) {
+      for (auto& pObject : maybeResult.value().objects->storage) {
         if (pObject->IsNode()) {
           pNodeList->Append(pObject->AsNode());
         }
@@ -235,7 +235,7 @@ v8::Local<v8::Value> CJX_Tree::ResolveNodeList(v8::Isolate* pIsolate,
       if (maybeResult.value().script_attribute.callback &&
           maybeResult.value().script_attribute.eValueType ==
               XFA_ScriptType::Object) {
-        for (auto& pObject : maybeResult.value().objects) {
+        for (auto& pObject : maybeResult.value().objects->storage) {
           v8::Local<v8::Value> innerValue;
           CJX_Object* jsObject = pObject->JSObject();
           (*maybeResult.value().script_attribute.callback)(

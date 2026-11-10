@@ -479,7 +479,7 @@ void CJX_Node::oneOfChild(v8::Isolate* pIsolate,
     return;
   }
 
-  std::vector<CXFA_Node*> properties =
+  auto properties =
       GetXFANode()->GetNodeListWithFilter(XFA_NodeFilter::kOneOfProperty);
   if (!properties.empty()) {
     *pValue = GetDocument()->GetScriptContext()->GetOrCreateJSBindingFromMap(

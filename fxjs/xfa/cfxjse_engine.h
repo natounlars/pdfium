@@ -62,7 +62,7 @@ class CFXJSE_Engine final : public CFX_IsolateWrapper {
       kExistNodes,
     };
 
-    ResolveResult();
+    ResolveResult(FXGC_Heap* heap);
     ResolveResult(ResolveResult&& that) noexcept;
     ResolveResult& operator=(ResolveResult&& that) noexcept;
 
@@ -77,7 +77,7 @@ class CFXJSE_Engine final : public CFX_IsolateWrapper {
 
     // Vector of Member would be correct for stack-based vectors, if
     // STL worked with cppgc.
-    std::vector<cppgc::Member<CXFA_Object>> objects;
+    cppgc::Persistent<GCedVector<CXFA_Object>> objects;
   };
 
   static CXFA_Object* ToObject(const v8::FunctionCallbackInfo<v8::Value>& info);

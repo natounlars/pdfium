@@ -1095,8 +1095,8 @@ void CJX_Object::ScriptAttributeString(v8::Isolate* pIsolate,
                 XFA_ResolveFlag::kProperties, XFA_ResolveFlag::kParent,
                 XFA_ResolveFlag::kSiblings});
     if (maybeResult.has_value() &&
-        maybeResult.value().objects.front()->IsNode()) {
-      pProtoNode = maybeResult.value().objects.front()->AsNode();
+        maybeResult.value().objects->storage.front()->IsNode()) {
+      pProtoNode = maybeResult.value().objects->storage.front()->AsNode();
     }
   } else if (!wsID.IsEmpty()) {
     pProtoNode = GetDocument()->GetNodeByID(pProtoRoot, wsID.AsStringView());

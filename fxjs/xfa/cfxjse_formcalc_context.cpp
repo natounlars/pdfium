@@ -1283,11 +1283,11 @@ v8::Local<v8::Value> GetObjectForName(CFXJSE_HostObject* pHostObject,
               XFA_ResolveFlag::kSiblings, XFA_ResolveFlag::kParent});
   if (!maybeResult.has_value() ||
       maybeResult.value().type != CFXJSE_Engine::ResolveResult::Type::kNodes ||
-      maybeResult.value().objects.empty()) {
+      maybeResult.value().objects->storage.empty()) {
     return v8::Local<v8::Value>();
   }
   return pScriptContext->GetOrCreateJSBindingFromMap(
-      maybeResult.value().objects.front().Get());
+      maybeResult.value().objects->storage.front().Get());
 }
 
 std::optional<CFXJSE_Engine::ResolveResult> ResolveObjects(
@@ -1359,7 +1359,7 @@ v8::LocalVector<v8::Value> ParseResolveResult(
   if (resolveNodeRS.type == CFXJSE_Engine::ResolveResult::Type::kNodes) {
     *is_attribute = false;
     CFXJSE_Engine* pScriptContext = context->GetDocument()->GetScriptContext();
-    for (auto& pObject : resolveNodeRS.objects) {
+    for (auto& pObject : resolveNodeRS.objects->storage) {
       resultValues.push_back(
           pScriptContext->GetOrCreateJSBindingFromMap(pObject.Get()));
     }
@@ -1369,7 +1369,7 @@ v8::LocalVector<v8::Value> ParseResolveResult(
   *is_attribute = true;
   if (resolveNodeRS.script_attribute.callback &&
       resolveNodeRS.script_attribute.eValueType == XFA_ScriptType::Object) {
-    for (auto& pObject : resolveNodeRS.objects) {
+    for (auto& pObject : resolveNodeRS.objects->storage) {
       v8::Local<v8::Value> pValue;
       CJX_Object* jsObject = pObject->JSObject();
       (*resolveNodeRS.script_attribute.callback)(

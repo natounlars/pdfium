@@ -379,14 +379,14 @@ CXFA_Node* FindDataRefDataNode(CXFA_Document* document,
           CFXJSE_Engine::ResolveResult::Type::kCreateNodeAll ||
       maybeResult.value().type ==
           CFXJSE_Engine::ResolveResult::Type::kCreateNodeMidAll ||
-      maybeResult.value().objects.size() > 1) {
-    return document->GetNotBindNode(maybeResult.value().objects);
+      maybeResult.value().objects->storage.size() > 1) {
+    return document->GetNotBindNode(maybeResult.value().objects->storage);
   }
 
   if (maybeResult.value().type ==
       CFXJSE_Engine::ResolveResult::Type::kCreateNodeOne) {
-    CXFA_Object* pObject = !maybeResult.value().objects.empty()
-                               ? maybeResult.value().objects.front().Get()
+    CXFA_Object* pObject = !maybeResult.value().objects->storage.empty()
+                               ? maybeResult.value().objects->storage.front().Get()
                                : nullptr;
     CXFA_Node* pNode = ToNode(pObject);
     return (bForceBind || !pNode || !pNode->HasBindItem()) ? pNode : nullptr;
@@ -1274,8 +1274,8 @@ void UpdateBindingRelations(CXFA_Document* document,
               document->GetScriptContext()->ResolveObjectsWithBindNode(
                   pDataScope, wsRef.AsStringView(), kFlags, pTemplateNode);
           CXFA_Object* pObject =
-              maybeResult.has_value() && !maybeResult.value().objects.empty()
-                  ? maybeResult.value().objects.front().Get()
+              maybeResult.has_value() && !maybeResult.value().objects->storage.empty()
+                  ? maybeResult.value().objects->storage.front().Get()
                   : nullptr;
           pDataNode = ToNode(pObject);
           if (pDataNode) {
@@ -1676,7 +1676,7 @@ void CXFA_Document::DoProtoMerge() {
                   XFA_ResolveFlag::kProperties, XFA_ResolveFlag::kParent,
                   XFA_ResolveFlag::kSiblings});
       if (maybeResult.has_value()) {
-        auto* pFirstObject = maybeResult.value().objects.front().Get();
+        auto* pFirstObject = maybeResult.value().objects->storage.front().Get();
         if (pFirstObject && pFirstObject->IsNode()) {
           pProtoNode = pFirstObject->AsNode();
         }

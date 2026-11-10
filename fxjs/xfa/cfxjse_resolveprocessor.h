@@ -24,7 +24,7 @@ class CFXJSE_ResolveProcessor {
     CPPGC_STACK_ALLOCATED();  // Allows Raw/Unowned pointers.
 
    public:
-    NodeData();
+    NodeData(FXGC_Heap* heap);
     ~NodeData();
 
     UnownedPtr<CXFA_Object> cur_object_;  // Ok, stack-only.
