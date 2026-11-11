@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34174fa6_36d61994",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T20:00:18Z",
+      "side": 1,
+      "message": "Update comment as well.",
+      "range": {
+        "startLine": 23,
+        "startChar": 70,
+        "endLine": 23,
+        "endChar": 73
+      },
+      "revId": "8ce0991fead9c369976fb8a07eecb7a522a646c1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
