@@ -54,6 +54,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a730d9f_0beac683",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-11T14:22:43Z",
+      "side": 1,
+      "message": "Thanks, agreed. I reran the benchmarks after the span changes, and the SSE2/SSSE3 clipped-path regressions are still present. I\u0027ll keep the 128-pixel threshold in this CL and address those regressions in a follow-up CL.",
+      "parentUuid": "81de3e80_afd96830",
+      "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ed9242_0fb08191",

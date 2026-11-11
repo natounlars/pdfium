@@ -16,6 +16,24 @@
       "message": "Just pass `dest_span` here ? Instead, do this as `dest \u003d dest.first(...);` (also for `clip`) in Bgra2Mask(). As-is, the compiler can\u0027t keep track of all the checks here and prove to itself that the span sizes are correct.\n\nUploaded https://pdfium-review.googlesource.com/c/164050 for the existing code. This ends up being anywhere between 1x to 1.9x speed, depending on the exact scenario benchmarked.",
       "revId": "df7fa45dcae29ae36d4c08f03a69d19f8f0a35fa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd48830_74b36499",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-11T14:22:43Z",
+      "side": 1,
+      "message": "Done in PS7. The caller now passes dest_span directly, and Bgra2Mask() trims dest and, when present, clip to src.size() before the loops.",
+      "parentUuid": "ffe77a82_5e43447b",
+      "revId": "df7fa45dcae29ae36d4c08f03a69d19f8f0a35fa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
