@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efaac122_fba40b47",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-11-11T07:07:16Z",
+      "side": 1,
+      "message": "Let us say that someone in a viewer pans their page to a different point (say x, y), then (0,0) will still cause that sudden jump. Therefore, (0, 0, 0) likely won\u0027t work. Negative values would still be an issue for x and y because left and top can both be negative. This leaves 3 options.\n\n1. Explicit pointers for each\nPros: One function\nCons: Every call leaves someone doing this unless they make a wrapper.\n```\nfloat left \u003d 1;\nfloat top \u003d 5;\nfloat zoom \u003d 0.65;\nFPDFAnnot_SetGoToActionWithXYZ(... \u0026left, \u0026top, \u0026zoom);\n\n// And if you want nothing set...\nFPDFAnnot_SetGoToActionWithXYZ(... nullptr, nullptr, nullptr);\n```\n\n2. Have a bool parameter to ignore the LTZ\nPros: One function, floats dont need to be pointers so the call is much easier\nCons: Bool parameters for a function that does 2 separate things is less intuitive I feel than 2 separate functions\n\n```\nFPDFAnnot_SetGoToActionWithXYZ(... /*ignore LTZ\u003d*/false, 1, 5, 0.65);\n\n// And if you want nothing set.\nFPDFAnnot_SetGoToActionWithXYZ(... /*ignore LTZ\u003d*/true, 1024, 2048, 4096);\n```\n\n3. Have to separate functions\nPros: Feels clearer and the helper is sorted out by PDFium itself anyway making embedder complexity lower.\nCons: Two additional functions added vs just one which adds more churn and maybe some confusion on \"Which one do i call?\"\n\n```\nFPDFAnnot_SetGoToActionWithXYZ(..., 1, 5, 0.65);\n\n// And if you want nothing set\nFPDFAnnot_SetGoToAction(...);\n```\n\nI\u0027d still be for 2 functions - yes technically one function is enough but calling that one function becomes more annoying. Point is if mostly everyone makes a wrapper for this, why not have the wrapper in PDFium?\n\nLmk if theres another approach im still misisng here.",
+      "parentUuid": "32c353c7_7125e904",
+      "revId": "c54d09cf3d7100696e30c09213f75269a52988c9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e998bf95_9ba5ea12",
         "filename": "public/fpdf_annot.h",
         "patchSetId": 7
