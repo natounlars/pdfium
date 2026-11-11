@@ -16,6 +16,80 @@
       "message": "ortuno@: could you give this a look when you get the chance? Thanks!",
       "revId": "0757ea470f48bcc447ddbd485c003d2e1c77f8cc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4164b0_2c583e51",
+        "filename": "testing/fuzzers/pdf_jpx_fuzztest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7352
+      },
+      "writtenOn": "2026-11-11T17:02:58Z",
+      "side": 1,
+      "message": "is this array the reason we can\u0027t use fuzzer_config?",
+      "revId": "0757ea470f48bcc447ddbd485c003d2e1c77f8cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783fe783_e31379dd",
+        "filename": "testing/fuzzers/pdf_jpx_fuzztest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 7352
+      },
+      "writtenOn": "2026-11-11T17:02:58Z",
+      "side": 1,
+      "message": "There is a lot of repeated code from the original fuzzer. How hard would it be to put this in its own utils file?",
+      "revId": "0757ea470f48bcc447ddbd485c003d2e1c77f8cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d65ebfa_988455fa",
+        "filename": "testing/fuzzers/pdf_jpx_fuzztest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 7352
+      },
+      "writtenOn": "2026-11-11T17:02:58Z",
+      "side": 1,
+      "message": "What happens if we do:\n```suggestion\n               pdfium::span\u003cconst uint8_t\u003e data) {\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "0757ea470f48bcc447ddbd485c003d2e1c77f8cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9ddc1a_d4e090af",
+        "filename": "testing/fuzzers/pdf_jpx_fuzztest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 7352
+      },
+      "writtenOn": "2026-11-11T17:02:58Z",
+      "side": 1,
+      "message": "Why do we use an array instead of:\n\n```suggestion\n    .WithDomains(fuzztest::ElementOf\u003cCJPX_Decoder::ColorSpaceOption\u003e({\n      CJPX_Decoder::ColorSpaceOption::kNone,\n      CJPX_Decoder::ColorSpaceOption::kNormal,\n      CJPX_Decoder::ColorSpaceOption::kIndexed,}),\n```",
+      "revId": "0757ea470f48bcc447ddbd485c003d2e1c77f8cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
