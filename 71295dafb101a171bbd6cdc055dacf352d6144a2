@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81de3e80_afd96830",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T09:53:03Z",
+      "side": 1,
+      "message": "Sure. Given SSE4 is nearly ~20 years old, most users should have it. It is slightly unfortunate that the users with the slowest CPUs are taking a performance hit in this code path.",
+      "parentUuid": "f3e09cb1_f96a27b8",
+      "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7ed9242_0fb08191",
         "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
         "patchSetId": 3
