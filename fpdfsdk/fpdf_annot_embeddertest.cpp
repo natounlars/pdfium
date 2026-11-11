@@ -112,6 +112,150 @@ void VerifyUriActionInLink(FPDF_DOCUMENT doc,
   EXPECT_EQ(expected_uri, buffer.data());
 }
 
+bool IsPdfWhitespace(char value) {
+  return value == '\0' || value == '\t' || value == '\n' || value == '\f' ||
+         value == '\r' || value == ' ';
+}
+
+size_t SkipPdfWhitespace(const std::string& data, size_t index) {
+  while (index < data.size() && IsPdfWhitespace(data[index])) {
+    ++index;
+  }
+  return index;
+}
+
+bool IsPdfNameContinuation(char value) {
+  return (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z') ||
+         (value >= '0' && value <= '9') || value == '_' || value == '-' ||
+         value == '*';
+}
+
+bool ParseIndirectReference(const std::string& data,
+                            size_t* index,
+                            int* object_number) {
+  size_t cursor = SkipPdfWhitespace(data, *index);
+  if (cursor >= data.size() || data[cursor] < '0' || data[cursor] > '9') {
+    return false;
+  }
+  int number = 0;
+  while (cursor < data.size() && data[cursor] >= '0' && data[cursor] <= '9') {
+    number = number * 10 + (data[cursor] - '0');
+    ++cursor;
+  }
+  cursor = SkipPdfWhitespace(data, cursor);
+  if (cursor >= data.size() || data[cursor] < '0' || data[cursor] > '9') {
+    return false;
+  }
+  while (cursor < data.size() && data[cursor] >= '0' && data[cursor] <= '9') {
+    ++cursor;
+  }
+  cursor = SkipPdfWhitespace(data, cursor);
+  if (cursor >= data.size() || data[cursor] != 'R' ||
+      (cursor + 1 < data.size() &&
+       IsPdfNameContinuation(data[cursor + 1]))) {
+    return false;
+  }
+  *object_number = number;
+  *index = cursor + 1;
+  return true;
+}
+
+std::string IndirectObjectBody(const std::string& data, int object_number) {
+  const std::string header = std::to_string(object_number) + " 0 obj";
+  size_t at = 0;
+  while ((at = data.find(header, at)) != std::string::npos) {
+    bool at_line = at == 0 || data[at - 1] == '\n' || data[at - 1] == '\r';
+    size_t body = at + header.size();
+    if (!at_line || (body < data.size() && !IsPdfWhitespace(data[body]) &&
+                     data[body] != '<' && data[body] != '[')) {
+      at += header.size();
+      continue;
+    }
+    body = SkipPdfWhitespace(data, body);
+    size_t end = data.find("endobj", body);
+    if (end == std::string::npos) {
+      return std::string();
+    }
+    return data.substr(body, end - body);
+  }
+  return std::string();
+}
+
+bool ParseReferenceArray(const std::string& data,
+                         size_t* index,
+                         std::vector<int>* references) {
+  *index = SkipPdfWhitespace(data, *index);
+  if (*index >= data.size() || data[*index] != '[') {
+    return false;
+  }
+  ++*index;
+  references->clear();
+  while (true) {
+    *index = SkipPdfWhitespace(data, *index);
+    if (*index >= data.size()) {
+      return false;
+    }
+    if (data[*index] == ']') {
+      ++*index;
+      return !references->empty();
+    }
+    // A direct dictionary, string, or nested array is not a reference.
+    if (data[*index] == '<' || data[*index] == '(' || data[*index] == '[') {
+      return false;
+    }
+    int object_number = 0;
+    if (!ParseIndirectReference(data, index, &object_number)) {
+      return false;
+    }
+    references->push_back(object_number);
+  }
+}
+
+bool SavedAnnotReferences(const std::string& data,
+                          std::vector<int>* references) {
+  size_t at = 0;
+  int found = 0;
+  while ((at = data.find("/Annots", at)) != std::string::npos) {
+    size_t cursor = at + 7;
+    if (cursor < data.size() && IsPdfNameContinuation(data[cursor])) {
+      at = cursor;
+      continue;
+    }
+    cursor = SkipPdfWhitespace(data, cursor);
+    std::vector<int> parsed;
+    bool parsed_array = false;
+    if (cursor < data.size() && data[cursor] == '[') {
+      parsed_array = ParseReferenceArray(data, &cursor, &parsed);
+    } else {
+      int array_object = 0;
+      if (ParseIndirectReference(data, &cursor, &array_object)) {
+        std::string body = IndirectObjectBody(data, array_object);
+        size_t body_index = 0;
+        parsed_array = ParseReferenceArray(body, &body_index, &parsed);
+      }
+    }
+    if (parsed_array) {
+      ++found;
+      *references = parsed;
+    }
+    at += 7;
+  }
+  return found == 1;
+}
+
+bool ObjectHasName(const std::string& body, const char* name) {
+  const std::string token(name);
+  size_t at = 0;
+  while ((at = body.find(token, at)) != std::string::npos) {
+    size_t next = at + token.size();
+    if (next >= body.size() || !IsPdfNameContinuation(body[next])) {
+      return true;
+    }
+    at = next;
+  }
+  return false;
+}
+
 }  // namespace
 
 class FPDFAnnotEmbedderTest : public EmbedderTest {};
@@ -814,6 +958,49 @@ TEST_F(FPDFAnnotEmbedderTest, AddAndSaveUnderlineAnnotation) {
     EXPECT_NEAR(quadpoints.y1, new_quadpoints.y1, 0.001f);
     EXPECT_NEAR(quadpoints.x4, new_quadpoints.x4, 0.001f);
     EXPECT_NEAR(quadpoints.y4, new_quadpoints.y4, 0.001f);
+  }
+}
+
+TEST_F(FPDFAnnotEmbedderTest, CreateAnnotSavesIndirectReference) {
+  // ISO 32000-1 Table 30 requires /Annots to hold indirect references. A
+  // direct dictionary has no object number, so readers that only follow
+  // references skip the annotation.
+  ASSERT_TRUE(OpenDocument("annotation_highlight_long_content.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+  EXPECT_EQ(1, FPDFPage_GetAnnotCount(page.get()));
+
+  {
+    ScopedFPDFAnnotation annot(
+        FPDFPage_CreateAnnot(page.get(), FPDF_ANNOT_HIGHLIGHT));
+    ASSERT_TRUE(annot);
+    const FS_RECTF kRect = {10.0f, 40.0f, 80.0f, 60.0f};
+    EXPECT_TRUE(FPDFAnnot_SetRect(annot.get(), &kRect));
+  }
+  EXPECT_EQ(2, FPDFPage_GetAnnotCount(page.get()));
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  std::vector<int> references;
+  ASSERT_TRUE(SavedAnnotReferences(GetString(), &references));
+  ASSERT_EQ(2u, references.size());
+  for (int object_number : references) {
+    std::string body = IndirectObjectBody(GetString(), object_number);
+    EXPECT_TRUE(ObjectHasName(body, "/Subtype/Highlight") ||
+                ObjectHasName(body, "/Subtype /Highlight"))
+        << body;
+  }
+
+  {
+    ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
+    ASSERT_TRUE(saved_doc);
+    ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+    ASSERT_TRUE(saved_page);
+    EXPECT_EQ(2, FPDFPage_GetAnnotCount(saved_page.get()));
+    for (int index = 0; index < 2; ++index) {
+      ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(saved_page.get(), index));
+      ASSERT_TRUE(annot);
+      EXPECT_EQ(FPDF_ANNOT_HIGHLIGHT, FPDFAnnot_GetSubtype(annot.get()));
+    }
   }
 }
 
