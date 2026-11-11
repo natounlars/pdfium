@@ -8,7 +8,9 @@
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fxjs/cjs_event_context.h"
 #include "fxjs/cjs_publicmethods.h"
+#include "testing/embedder_test_mock_delegate.h"
 #include "testing/external_engine_embedder_test.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "v8/include/v8-container.h"
 #include "v8/include/v8-context.h"
@@ -256,3 +258,4 @@ TEST_F(CJSPublicMethodsEmbedderTest, AFNumberKeystroke) {
   handler->SetRCForTest(nullptr);
   handler->SetStrChangeForTest(nullptr);
 }
+
