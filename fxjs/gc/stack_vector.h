@@ -100,7 +100,7 @@ class alignas(alignof(T) > alignof(void*) ? alignof(T) : alignof(void*))
 // avoiding the need for `cppgc::Persistent` handles on the stack.
 template <typename T>
 class StackVector {
-  CPPGC_STACK_ALLOCATED();
+  CPPGC_DISALLOW_NEW();
 
  public:
   static_assert(
@@ -164,6 +164,8 @@ class StackVector {
     handle_ = &handle;
   }
   cppgc::AllocationHandle* GetAllocationHandle() const { return handle_; }
+
+  void Trace(cppgc::Visitor* visitor) const { visitor->Trace(backing_); }
 
   void clear() {
     if (backing_) {
@@ -332,6 +334,71 @@ class StackVector {
   const_iterator cbegin() const { return span().cbegin(); }
   const_iterator cend() const { return span().cend(); }
 
+  iterator insert(size_t index, const ElementType& val) {
+    CHECK_LE(index, size());
+    ReserveForAppend(1);
+    const size_t current_size = size();
+    if (index == current_size) {
+      new (&backing_->capacity_span()[current_size]) ElementType(val);
+      backing_->set_size(current_size + 1);
+      return UNSAFE_BUFFERS(begin() + index);
+    }
+    new (&backing_->capacity_span()[current_size])
+        ElementType(std::move(backing_->span()[current_size - 1]));
+    for (size_t i = current_size - 1; i > index; --i) {
+      backing_->span()[i] = std::move(backing_->span()[i - 1]);
+    }
+    backing_->span()[index] = val;
+    backing_->set_size(current_size + 1);
+    return UNSAFE_BUFFERS(begin() + index);
+  }
+
+  iterator insert(size_t index, ElementType&& val) {
+    CHECK_LE(index, size());
+    ReserveForAppend(1);
+    const size_t current_size = size();
+    if (index == current_size) {
+      new (&backing_->capacity_span()[current_size])
+          ElementType(std::move(val));
+      backing_->set_size(current_size + 1);
+      return UNSAFE_BUFFERS(begin() + index);
+    }
+    new (&backing_->capacity_span()[current_size])
+        ElementType(std::move(backing_->span()[current_size - 1]));
+    for (size_t i = current_size - 1; i > index; --i) {
+      backing_->span()[i] = std::move(backing_->span()[i - 1]);
+    }
+    backing_->span()[index] = std::move(val);
+    backing_->set_size(current_size + 1);
+    return UNSAFE_BUFFERS(begin() + index);
+  }
+
+  iterator insert(const_iterator it, const ElementType& val) {
+    CHECK(it >= begin() && it <= end());
+    const size_t index = UNSAFE_BUFFERS(it - begin());
+    return insert(index, val);
+  }
+
+  iterator insert(const_iterator it, ElementType&& val) {
+    CHECK(it >= begin() && it <= end());
+    const size_t index = UNSAFE_BUFFERS(it - begin());
+    return insert(index, std::move(val));
+  }
+
+  template <typename U = T>
+    requires(!std::is_same_v<U, ElementType> &&
+             std::is_convertible_v<U*, ElementType>)
+  iterator insert(size_t index, U* ptr) {
+    return insert(index, ElementType(ptr));
+  }
+
+  template <typename U = T>
+    requires(!std::is_same_v<U, ElementType> &&
+             std::is_convertible_v<U*, ElementType>)
+  iterator insert(const_iterator it, U* ptr) {
+    return insert(it, ElementType(ptr));
+  }
+
   iterator erase(size_t index) {
     CHECK_LT(index, size());
     const size_t current_size = size();
@@ -365,7 +432,7 @@ class StackVector {
   }
 
   cppgc::AllocationHandle* handle_ = nullptr;
-  BackingType* backing_ = nullptr;
+  cppgc::Member<BackingType> backing_;
 };
 
 }  // namespace fxgc
