@@ -228,6 +228,10 @@ if (pdf_enable_v8) {
         "gc/gced_tree_node_mixin.h",
         "gc/heap.cpp",
         "gc/heap.h",
+        "gc/heap_map.h",
+        "gc/heap_set.h",
+        "gc/heap_tree.h",
+        "gc/heap_vector.h",
         "gc/stack_vector.h",
       ]
       configs += [ "../:pdfium_strict_config" ]
@@ -267,6 +271,7 @@ if (pdf_enable_v8) {
         "gc/containers_unittest.cpp",
         "gc/gced_tree_node_mixin_unittest.cpp",
         "gc/gced_tree_node_unittest.cpp",
+        "gc/heap_containers_unittest.cpp",
         "gc/heap_unittest.cpp",
         "gc/move_unittest.cpp",
         "gc/stack_vector_unittest.cpp",
