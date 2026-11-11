@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedc3ae6_ab65df57",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-11T18:51:46Z",
+      "side": 1,
+      "message": "Pushing 0 was a quick fix because inline trailers don\u0027t have an object number, so created a fake object 0 to represent it. Implementing better fix by just pushing its referees into the set.",
+      "parentUuid": "26c49fbb_a84dfd17",
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ceb9ca2_f03f9bce",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7fab87_3a85e135",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-11T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ceb9ca2_f03f9bce",
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cf0c84e_81b5d1ec",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-11-11T01:32:18Z",
       "side": 1,
       "message": "DataVector?",
+      "range": {
+        "startLine": 18,
+        "startChar": 38,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21100d9c_f5993a48",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-11T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf0c84e_81b5d1ec",
       "range": {
         "startLine": 18,
         "startChar": 38,
@@ -81,6 +141,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d4c2ef_df4dd660",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-11T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fe466f4_95893fcb",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07544c67_ba531f27",
@@ -104,6 +188,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb2184d_dc93b8b9",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-11T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07544c67_ba531f27",
+      "range": {
+        "startLine": 24,
+        "startChar": 67,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34156b9_1b41053e",
@@ -117,6 +225,24 @@
       "writtenOn": "2026-11-11T01:32:18Z",
       "side": 1,
       "message": "Avoid potentially modifying `counts` with `operator[]`.\n\n```\nEXPECT_THAT(counts, UnorderedElementsAre(\n        Pair(1, 1),\n        Pair(2, 1).\n        Pair(3, 1)\n    ));\n```",
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e0e9af_28da182c",
+        "filename": "core/fpdfapi/parser/tree_traversal_util_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-11T18:51:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d34156b9_1b41053e",
       "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
