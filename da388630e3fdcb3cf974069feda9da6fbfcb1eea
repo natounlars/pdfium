@@ -133,6 +133,24 @@
       "message": "Is it possible to just look at GetString() and do simple pattern matching to see if a particular string should or should not be there? SavedAnnotReferences() and other helps here do a lot of parsing, which is quite complex, and it would be nice to avoid that.\n\nIf some amount of parsing is required, it would be better to be like FPDFAnnotEmbedderTest.SetAP and \"cheat\" by peeking into the CPDF layer to see if some object of interest is a CPDF_Reference. That would be preferable to parsing the GetString() output.",
       "revId": "da388630e3fdcb3cf974069feda9da6fbfcb1eea",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4b01ea_d21a81e9",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 5321344
+      },
+      "writtenOn": "2026-11-11T02:10:41Z",
+      "side": 1,
+      "message": "Done! A substring check on GetString() still has to parse /Annots, because that entry can be an indirect array. The test now follows FPDFAnnotEmbedderTest.SetAP and checks that each /Annots entry is a CPDF_Reference, both before save and after reload.",
+      "parentUuid": "f0b0d91c_a37f943e",
+      "revId": "da388630e3fdcb3cf974069feda9da6fbfcb1eea",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
