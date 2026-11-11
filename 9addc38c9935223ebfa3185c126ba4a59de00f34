@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2d7ae30e_378c0da3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-11T09:40:54Z",
+      "side": 1,
+      "message": "I field crbug.com/584598008 to address this issue in V8.",
+      "parentUuid": "a152d699_2358613c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "9addc38c9935223ebfa3185c126ba4a59de00f34",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "510f92e6_ef13b1f5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
