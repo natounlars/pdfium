@@ -33,6 +33,24 @@
       "message": "I need to double check this one. IIRC, this matches Acrobat, which is why there is no TODO here.",
       "revId": "96adcb48f151cae321d0fd13cf3056d40bc7b365",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b44c03_a41e91e5",
+        "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2527,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T07:52:08Z",
+      "side": 1,
+      "message": "I checked Acrobat again and copied out `Mirrored ם](` from actual_text_rtl.pdf.",
+      "parentUuid": "278fbdb9_01f8816e",
+      "revId": "96adcb48f151cae321d0fd13cf3056d40bc7b365",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
