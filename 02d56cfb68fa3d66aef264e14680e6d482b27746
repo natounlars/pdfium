@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c49fbb_a84dfd17",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T01:32:18Z",
+      "side": 1,
+      "message": "Should this ever add 0 to `roots_` in the first place? CalculateReferenceCounts() currently checks for 0. Maybe it doesn\u0027t have to?",
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ceb9ca2_f03f9bce",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T01:32:18Z",
+      "side": 1,
+      "message": "Instead of checking this, which enqueue() also does, just make enqueue() return the insert() result and check it here.",
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf0c84e_81b5d1ec",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T01:32:18Z",
+      "side": 1,
+      "message": "DataVector?",
+      "range": {
+        "startLine": 18,
+        "startChar": 38,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe466f4_95893fcb",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T01:32:18Z",
+      "side": 1,
+      "message": "Add a using-statement for this map as well?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07544c67_ba531f27",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T01:32:18Z",
+      "side": 1,
+      "message": "Maybe expand out to \"adjacency_map\" since it doesn\u0027t take up that much more room.",
+      "range": {
+        "startLine": 24,
+        "startChar": 67,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34156b9_1b41053e",
+        "filename": "core/fpdfapi/parser/tree_traversal_util_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-11T01:32:18Z",
+      "side": 1,
+      "message": "Avoid potentially modifying `counts` with `operator[]`.\n\n```\nEXPECT_THAT(counts, UnorderedElementsAre(\n        Pair(1, 1),\n        Pair(2, 1).\n        Pair(3, 1)\n    ));\n```",
+      "revId": "02d56cfb68fa3d66aef264e14680e6d482b27746",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
