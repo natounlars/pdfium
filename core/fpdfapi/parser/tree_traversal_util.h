@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 #include <map>
-#include <vector>
 
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/span.h"
@@ -23,7 +22,7 @@ using RefcountMap = std::map<NodeId, int>;
 // counts for all reachable nodes while ignoring self-references and back-edges
 // (cycles). Also traverses any remaining disconnected components in `adj`.
 RefcountMap CalculateReferenceCounts(pdfium::span<const NodeId> roots,
-                                     const AdjacencyMap& adjacenty_map);
+                                     const AdjacencyMap& adjacency_map);
 
 }  // namespace pdfium
 
