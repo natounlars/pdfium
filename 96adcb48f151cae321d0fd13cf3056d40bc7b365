@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "085d5354_45c907cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-11T23:38:17Z",
+      "side": 1,
+      "message": "LGTM (Static-only review: external author)\n- Verified all six test lines and TODO expectations in `ActualTextOnRtlGlyphsWithNumbersAndPunctuation` against `CPDF_TextPage` (`ProcessMarkedContent()` / `CloseTempLine()` / `CFX_BidiString`) and the `/ActualText` hex strings in `actual_text_rtl_glyphs.in`.\n- Confirmed the `ActualTextRtl` mirroring TODO matches `\u003cFEFF05DD005B0029\u003e` and the resolved discussion on PS 4.\n- Checked `actual_text_rtl_glyphs.pdf` stream lengths, xref offsets, and commit message formatting; no issues found.",
+      "isAi": true,
+      "revId": "96adcb48f151cae321d0fd13cf3056d40bc7b365",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "278fbdb9_01f8816e",
         "filename": "fpdfsdk/fpdf_text_embeddertest.cpp",
         "patchSetId": 4
