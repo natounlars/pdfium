@@ -108,3 +108,27 @@ TEST_F(ContainersUnitTest, GCedMap) {
   FXGC_ForceGarbageCollection(heap());
   EXPECT_FALSE(observer);
 }
+
+TEST_F(ContainersUnitTest, GCedPair) {
+  ObservableGCedObject* obj1 = CreateObject();
+  ObservableGCedObject* obj2 = CreateObject();
+  ObservedPtr<ObservableGCedObject> observer1(obj1);
+  ObservedPtr<ObservableGCedObject> observer2(obj2);
+
+  cppgc::Persistent<GCedPair<ObservableGCedObject, ObservableGCedObject>> pair =
+      cppgc::MakeGarbageCollected<
+          GCedPair<ObservableGCedObject, ObservableGCedObject>>(
+          heap()->GetAllocationHandle(), obj1, obj2);
+
+  obj1 = nullptr;
+  obj2 = nullptr;
+
+  FXGC_ForceGarbageCollection(heap());
+  EXPECT_TRUE(observer1);
+  EXPECT_TRUE(observer2);
+
+  pair.Clear();
+  FXGC_ForceGarbageCollection(heap());
+  EXPECT_FALSE(observer1);
+  EXPECT_FALSE(observer2);
+}

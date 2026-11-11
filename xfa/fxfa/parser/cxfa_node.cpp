@@ -41,6 +41,7 @@
 #include "fxjs/xfa/cfxjse_engine.h"
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
 #include "fxjs/xfa/cjx_node.h"
+#include "v8/include/cppgc/persistent.h"
 #include "xfa/fde/cfde_textout.h"
 #include "xfa/fgas/crt/cfgas_decimal.h"
 #include "xfa/fgas/crt/locale_iface.h"
@@ -549,73 +550,90 @@ bool SplitDateTime(const WideString& wsDateTime,
   return true;
 }
 
-// Stack allocated.
-using NodeSet = std::set<cppgc::Member<CXFA_Node>>;
-using NodeSetPair = std::pair<NodeSet, NodeSet>;
-using NodeSetPairMap = std::map<uint32_t, NodeSetPair>;
-using NodeSetPairMapMap = std::map<CXFA_Node*, NodeSetPairMap>;
+using NodeSet = GCedSet<CXFA_Node>;
+using NodeSetPair = GCedPair<NodeSet, NodeSet>;
+using NodeSetPairMap = GCedMap<uint32_t, NodeSetPair>;
+using NodeSetPairMapMap = GCedMap<CXFA_Node, NodeSetPairMap>;
 using NodeVector = fxgc::StackVector<CXFA_Node>;
 
 NodeVector NodesSortedByDocumentIdx(cppgc::AllocationHandle& handle,
-                                    const NodeSet& rgNodeSet) {
-  if (rgNodeSet.empty()) {
+                                    const NodeSet* rgNodeSet) {
+  if (!rgNodeSet || rgNodeSet->storage.empty()) {
     return NodeVector(handle);
   }
 
   NodeVector rgNodeArray(handle);
-  CXFA_Node* pCommonParent = (*rgNodeSet.begin())->GetParent();
+  CXFA_Node* pCommonParent = (*rgNodeSet->storage.begin())->GetParent();
   for (CXFA_Node* pNode = pCommonParent->GetFirstChild(); pNode;
        pNode = pNode->GetNextSibling()) {
-    if (pdfium::Contains(rgNodeSet, pNode)) {
+    if (pdfium::Contains(rgNodeSet->storage, pNode)) {
       rgNodeArray.push_back(pNode);
     }
   }
   return rgNodeArray;
 }
 
-NodeSetPair* NodeSetPairForNode(CXFA_Node* pNode, NodeSetPairMapMap* map) {
+NodeSetPair* NodeSetPairForNode(cppgc::AllocationHandle& handle,
+                                CXFA_Node* pNode,
+                                NodeSetPairMapMap* map) {
   CXFA_Node* pParentNode = pNode->GetParent();
   uint32_t dwNameHash = pNode->GetNameHash();
   if (!pParentNode || !dwNameHash) {
     return nullptr;
   }
 
-  return &((*map)[pParentNode][dwNameHash]);
+  cppgc::Member<NodeSetPairMap>& inner_map = map->storage[pParentNode];
+  if (!inner_map) {
+    inner_map = cppgc::MakeGarbageCollected<NodeSetPairMap>(handle);
+  }
+  cppgc::Member<NodeSetPair>& pair = inner_map->storage[dwNameHash];
+  if (!pair) {
+    pair = cppgc::MakeGarbageCollected<NodeSetPair>(
+        handle, cppgc::MakeGarbageCollected<NodeSet>(handle),
+        cppgc::MakeGarbageCollected<NodeSet>(handle));
+  }
+  return pair.Get();
 }
 
-void ReorderDataNodes(const NodeSet& sSet1,
-                      const NodeSet& sSet2,
+void ReorderDataNodes(const NodeSet* sSet1,
+                      const NodeSet* sSet2,
                       bool bInsertBefore) {
-  NodeSetPairMapMap rgMap;
-  for (CXFA_Node* pNode : sSet1) {
-    NodeSetPair* pNodeSetPair = NodeSetPairForNode(pNode, &rgMap);
+  if (!sSet1 || !sSet2 || sSet1->storage.empty() || sSet2->storage.empty()) {
+    return;
+  }
+
+  cppgc::AllocationHandle& handle = (*sSet1->storage.begin())
+                                        ->GetDocument()
+                                        ->GetHeap()
+                                        ->GetAllocationHandle();
+  cppgc::Persistent<NodeSetPairMapMap> rgMap =
+      cppgc::MakeGarbageCollected<NodeSetPairMapMap>(handle);
+  for (CXFA_Node* pNode : sSet1->storage) {
+    NodeSetPair* pNodeSetPair = NodeSetPairForNode(handle, pNode, rgMap.Get());
     if (pNodeSetPair) {
-      pNodeSetPair->first.insert(pNode);
+      pNodeSetPair->first->storage.insert(pNode);
     }
   }
-  for (CXFA_Node* pNode : sSet2) {
-    NodeSetPair* pNodeSetPair = NodeSetPairForNode(pNode, &rgMap);
+  for (CXFA_Node* pNode : sSet2->storage) {
+    NodeSetPair* pNodeSetPair = NodeSetPairForNode(handle, pNode, rgMap.Get());
     if (pNodeSetPair) {
-      if (pdfium::Contains(pNodeSetPair->first, pNode)) {
-        pNodeSetPair->first.erase(pNode);
+      if (pdfium::Contains(pNodeSetPair->first->storage, pNode)) {
+        pNodeSetPair->first->storage.erase(pNode);
       } else {
-        pNodeSetPair->second.insert(pNode);
+        pNodeSetPair->second->storage.insert(pNode);
       }
     }
   }
-  for (auto& iter1 : rgMap) {
-    NodeSetPairMap* pNodeSetPairMap = &iter1.second;
-    for (auto& iter2 : *pNodeSetPairMap) {
-      NodeSetPair* pNodeSetPair = &iter2.second;
-      if (!pNodeSetPair->first.empty() && !pNodeSetPair->second.empty()) {
-        cppgc::AllocationHandle& handle = (*pNodeSetPair->first.begin())
-                                              ->GetDocument()
-                                              ->GetHeap()
-                                              ->GetAllocationHandle();
+  for (auto& iter1 : rgMap->storage) {
+    NodeSetPairMap* pNodeSetPairMap = iter1.second.Get();
+    for (auto& iter2 : pNodeSetPairMap->storage) {
+      NodeSetPair* pNodeSetPair = iter2.second.Get();
+      if (!pNodeSetPair->first->storage.empty() &&
+          !pNodeSetPair->second->storage.empty()) {
         NodeVector rgNodeArray1 =
-            NodesSortedByDocumentIdx(handle, pNodeSetPair->first);
+            NodesSortedByDocumentIdx(handle, pNodeSetPair->first.Get());
         NodeVector rgNodeArray2 =
-            NodesSortedByDocumentIdx(handle, pNodeSetPair->second);
+            NodesSortedByDocumentIdx(handle, pNodeSetPair->second.Get());
         CXFA_Node* pParentNode = nullptr;
         CXFA_Node* pBeforeNode = nullptr;
         if (bInsertBefore) {
@@ -632,7 +650,7 @@ void ReorderDataNodes(const NodeSet& sSet1,
         }
       }
     }
-    pNodeSetPairMap->clear();
+    pNodeSetPairMap->storage.clear();
   }
 }
 
@@ -2050,7 +2068,8 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
         iCount > 0 ? item->GetNextSibling() : GetNextSibling();
     GetParent()->InsertChildAndNotify(pNewInstance, pNextSibling);
     if (bMoveDataBindingNodes) {
-      NodeSet sNew;
+      cppgc::Persistent<NodeSet> sNew = cppgc::MakeGarbageCollected<NodeSet>(
+          GetDocument()->GetHeap()->GetAllocationHandle());
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorNew(pNewInstance);
@@ -2058,10 +2077,11 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
            pNode = sIteratorNew.MoveToNext()) {
         CXFA_Node* pDataNode = pNode->GetBindData();
         if (pDataNode) {
-          sNew.insert(pDataNode);
+          sNew->storage.insert(pDataNode);
         }
       }
-      NodeSet sAfter;
+      cppgc::Persistent<NodeSet> sAfter = cppgc::MakeGarbageCollected<NodeSet>(
+          GetDocument()->GetHeap()->GetAllocationHandle());
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorAfter(pNextSibling);
@@ -2069,10 +2089,10 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
            pNode = sIteratorAfter.MoveToNext()) {
         CXFA_Node* pDataNode = pNode->GetBindData();
         if (pDataNode) {
-          sAfter.insert(pDataNode);
+          sAfter->storage.insert(pDataNode);
         }
       }
-      ReorderDataNodes(sNew, sAfter, false);
+      ReorderDataNodes(sNew.Get(), sAfter.Get(), false);
     }
   } else {
     CXFA_Node* pBeforeInstance = GetItemIfExists(iPos);
@@ -2083,7 +2103,8 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
 
     GetParent()->InsertChildAndNotify(pNewInstance, pBeforeInstance);
     if (bMoveDataBindingNodes) {
-      NodeSet sNew;
+      cppgc::Persistent<NodeSet> sNew = cppgc::MakeGarbageCollected<NodeSet>(
+          GetDocument()->GetHeap()->GetAllocationHandle());
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorNew(pNewInstance);
@@ -2091,10 +2112,11 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
            pNode = sIteratorNew.MoveToNext()) {
         CXFA_Node* pDataNode = pNode->GetBindData();
         if (pDataNode) {
-          sNew.insert(pDataNode);
+          sNew->storage.insert(pDataNode);
         }
       }
-      NodeSet sBefore;
+      cppgc::Persistent<NodeSet> sBefore = cppgc::MakeGarbageCollected<NodeSet>(
+          GetDocument()->GetHeap()->GetAllocationHandle());
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorBefore(pBeforeInstance);
@@ -2102,10 +2124,10 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
            pNode = sIteratorBefore.MoveToNext()) {
         CXFA_Node* pDataNode = pNode->GetBindData();
         if (pDataNode) {
-          sBefore.insert(pDataNode);
+          sBefore->storage.insert(pDataNode);
         }
       }
-      ReorderDataNodes(sNew, sBefore, true);
+      ReorderDataNodes(sNew.Get(), sBefore.Get(), true);
     }
   }
 }

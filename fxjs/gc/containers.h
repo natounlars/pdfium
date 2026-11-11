@@ -86,10 +86,37 @@ class GCedMap final : public cppgc::GarbageCollected<GCedMap<Key, Value>> {
       storage;
 };
 
+template <typename T1, typename T2>
+class GCedPair final : public cppgc::GarbageCollected<GCedPair<T1, T2>> {
+ public:
+  static_assert(cppgc::IsGarbageCollectedOrMixinTypeV<T1> ||
+                    cppgc::IsGarbageCollectedOrMixinTypeV<T2>,
+                "Use std::pair instead for non-gc'd types");
+
+  GCedPair() = default;
+
+  template <typename U1, typename U2>
+  GCedPair(U1&& f, U2&& s)
+      : first(std::forward<U1>(f)), second(std::forward<U2>(s)) {}
+
+  void Trace(cppgc::Visitor* visitor) const {
+    if constexpr (cppgc::IsGarbageCollectedOrMixinTypeV<T1>) {
+      visitor->Trace(first);
+    }
+    if constexpr (cppgc::IsGarbageCollectedOrMixinTypeV<T2>) {
+      visitor->Trace(second);
+    }
+  }
+
+  internal::MemberIfNeeded<T1> first;
+  internal::MemberIfNeeded<T2> second;
+};
+
 }  // namespace fxgc
 
 using fxgc::GCedList;
 using fxgc::GCedMap;
+using fxgc::GCedPair;
 using fxgc::GCedSet;
 using fxgc::GCedVector;
 
