@@ -30,6 +30,10 @@ class StackSet {
   CPPGC_DISALLOW_NEW();
 
  public:
+  static_assert(
+      !std::is_pointer_v<Key> ||
+          !cppgc::IsGarbageCollectedOrMixinTypeV<std::remove_pointer_t<Key>>,
+      "Do not use raw pointers to garbage-collected types as Key; use T");
   using key_type = Key;
   using value_type = Key;
   using key_compare = Compare;
