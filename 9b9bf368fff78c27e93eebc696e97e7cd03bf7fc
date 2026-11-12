@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b107d253_e486502b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Wait til you see the follow-on.  I can\u0027t send it yet cause I\u0027m still trying to wrap my head around it.",
+      "parentUuid": "3a95208b_9fce1594",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8e0da9a8_0616a589",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -75,6 +93,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ef8de8_4a9f0d84",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde553ae_2359a4fe",
+      "range": {
+        "startLine": 151,
+        "startChar": 27,
+        "endLine": 151,
+        "endChar": 48
+      },
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff775533_410b56a1",
@@ -88,6 +130,30 @@
       "writtenOn": "2026-11-12T23:30:28Z",
       "side": 1,
       "message": "Maybe add more using-statements around line 20 to shorten these?",
+      "range": {
+        "startLine": 152,
+        "startChar": 28,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a293a1_f003c786",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff775533_410b56a1",
       "range": {
         "startLine": 152,
         "startChar": 28,
@@ -121,6 +187,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ecaab8_9d936b8e",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2587e83e_1f23c3e7",
+      "range": {
+        "startLine": 158,
+        "startChar": 34,
+        "endLine": 158,
+        "endChar": 59
+      },
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73d4005e_49bff731",
@@ -134,6 +224,24 @@
       "writtenOn": "2026-11-12T23:30:28Z",
       "side": 1,
       "message": "Would initializoing to 1 be clearer?",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd283a7_7663fb58",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Yes but wrong if roots_ contains duplicates, e.g. a (bad) trailer where /Root and /Info point at the same object",
+      "parentUuid": "73d4005e_49bff731",
       "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -155,6 +263,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970c4487_9c6425d0",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f8a1844_80ef0f0a",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e14defe_27e1fafa",
@@ -168,6 +294,24 @@
       "writtenOn": "2026-11-12T23:30:28Z",
       "side": 1,
       "message": "Cheap enough to CHECK()?",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c596a1e1_31b66395",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e14defe_27e1fafa",
       "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -189,6 +333,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ec86d9_5b9538c0",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde88215_6d32fa96",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef59ecb6_472e7173",
@@ -202,6 +364,24 @@
       "writtenOn": "2026-11-12T23:30:28Z",
       "side": 1,
       "message": "Negate the condition, call Pop() and continue?",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fb5fd8_5dfb5249",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-12T23:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef59ecb6_472e7173",
       "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
