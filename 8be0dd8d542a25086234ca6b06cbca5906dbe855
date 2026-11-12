@@ -16,6 +16,29 @@
       "message": "tsepez@: PTAL!",
       "revId": "8be0dd8d542a25086234ca6b06cbca5906dbe855",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795fd6da_053b9611",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 7352
+      },
+      "writtenOn": "2026-11-12T20:16:47Z",
+      "side": 1,
+      "message": "Add these two the sources, public_deps, and deps above.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 3
+      },
+      "revId": "8be0dd8d542a25086234ca6b06cbca5906dbe855",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
