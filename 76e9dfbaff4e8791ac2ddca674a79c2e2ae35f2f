@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c0ce86_ff44f4a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "Honestly, I don\u0027t see the value in adding this type.\nFor supporting GCs with stack we can currently use a Persistent to the GCedVector type you added. That solution doesn\u0027t give us incremental marking, but neither does this one.\nGetting rid of the Persistent is at most a performance optimization (and likely a negligible one), not a correctness issue. Overall, afaict this is adding a lot of complexity just to remove the Persistents. Is it really worth it?",
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e021b353_662f9eb3",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "This is misleading. A non-GCed traceable type can only be embedded into a GCed object. What this trait is doing is adding Member to pointers directly to GCed object, but keeping pointers to traceable types as raw pointers even though they point into a GCed object. Generally it\u0027s better just not hold pointers to non-GCed traceable objects, and then the trait would make more sense.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d22719d_a226c803",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "DCHECK that size is 0? To indicate that all objects have already been destructed?",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2120dac3_c717aae9",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "Why use it for anything else? I think it makes sense to static_assert that T is either a Member or a Traceable type, and all other types would use regular vectors.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f49f4c_5aa59bf5",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "If you intend for this to eventually be used with concurrent marking, you\u0027ll need to trace up to capacity. That\u0027s also what we do in Blink. Capacity is const and doesn\u0027t change. Size changes and could result in races.\nThis would also mean that you need to clear whenever you pop from the vector, otherwise you\u0027ll retain floating garbage.\n\nIf it\u0027s just to be used from stack, we could trace up to size. Size should be ok as long as we don\u0027t have incremental/concurrent marking. Could you enforce that with a CHECK?",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f0ea04_a1b29289",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "I think this assert should check that T is either a Member type or a non-GCed traceable type. Otherwise, there\u0027s no need to use this special vector.\n\n(Technically, if the scope is just for on-stack use, I suppose a raw pointer would also work, but it\u0027s better to require a Member)",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b966726_0f4b1bf2",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "These should already match. We should CHECK that they do, otherwise you\u0027re copying vectors from different heaps.\n(same below)",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9d04ea_fa77b733",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "A different allocation handle means a different heap. Vectors should not be jumping between heaps. This method should not be needed.",
+      "range": {
+        "startLine": 163,
+        "startChar": 7,
+        "endLine": 163,
+        "endChar": 26
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b222668_1a53aded",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "What happens if the compiler decides to optimize and only keep the iterator on the stack? (i.e. dropping references to the actual vector)",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 16
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b763a3_a803a1b2",
+        "filename": "fxjs/gc/stack_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-12T14:31:26Z",
+      "side": 1,
+      "message": "nit: this is only ever used with count\u003d\u003d1.",
+      "range": {
+        "startLine": 352,
+        "startChar": 31,
+        "endLine": 352,
+        "endChar": 36
+      },
+      "revId": "76e9dfbaff4e8791ac2ddca674a79c2e2ae35f2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
