@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab44d042_5f67c53b",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T21:19:06Z",
+      "side": 1,
+      "message": "Also, the other entries above typically put `configs` above `public_deps`. Please be consistent with the ordering.",
+      "revId": "8be0dd8d542a25086234ca6b06cbca5906dbe855",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795fd6da_053b9611",
         "filename": "testing/fuzzers/BUILD.gn",
         "patchSetId": 4
