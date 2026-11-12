@@ -13,7 +13,10 @@
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
-#include "third_party/brotli/include/brotli/decode.h"
+
+// Use the include directory exported by //third_party/brotli, so this does not
+// depend on where brotli keeps its headers.
+#include <brotli/decode.h>
 
 namespace {
 
