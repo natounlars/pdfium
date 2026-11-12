@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d326697_dc8d1f7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5281343
+      },
+      "writtenOn": "2026-11-12T19:55:10Z",
+      "side": 1,
+      "message": "Trimmed this CL down to the 13 blocking rules (~1k lines) in PS4 to make incremental review easier (and fixed NO_IFTTT, Bug: 568026769, and .hpp regexes). Happy to move to agents/knowledge_base/ or add a rule for Google C++ style / no new Hungarian notation if you\u0027d like — PTAL!",
+      "revId": "d77d5978bf71f783f5e2e0c62e1d289cfefe6086",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

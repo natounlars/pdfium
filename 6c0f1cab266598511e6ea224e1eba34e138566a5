@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e86f0e_751ddf2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5281343
+      },
+      "writtenOn": "2026-11-12T19:55:10Z",
+      "side": 1,
+      "message": "Used knowledge_base/ to match the standalone sub-repos (V8, Dawn, WebRTC), while chromium/src uses agents/knowledge_base/. Happy to move this to agents/knowledge_base/ in PDFium if you prefer that convention.",
+      "parentUuid": "905ac2c5_0199f21f",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85aace3d_df67cdb7",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "540b7e04_b1b632b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5281343
+      },
+      "writtenOn": "2026-11-12T19:55:10Z",
+      "side": 1,
+      "message": "Removed NO_IFTTT from the commit message in PS4.",
+      "parentUuid": "85aace3d_df67cdb7",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6618d74b_3512b8e9",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-11-12T00:11:13Z",
       "side": 1,
       "message": "No `b:` prefix needed. It\u0027s all in the same bug tracker.",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a68b9cc_7c27aa3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5281343
+      },
+      "writtenOn": "2026-11-12T19:55:10Z",
+      "side": 1,
+      "message": "Updated to Bug: 568026769 in PS4.",
+      "parentUuid": "6618d74b_3512b8e9",
       "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -100,6 +154,30 @@
       "writtenOn": "2026-11-12T00:19:34Z",
       "side": 1,
       "message": "There are no .hpp files in the codebase.",
+      "range": {
+        "startLine": 11,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "828effc9_a23019f2",
+        "filename": "knowledge_base/COMMON_METADATA",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5281343
+      },
+      "writtenOn": "2026-11-12T19:55:10Z",
+      "side": 1,
+      "message": "Removed .hpp from all COMMON_METADATA path_expression regexes in PS4.",
+      "parentUuid": "c302399e_aba63755",
       "range": {
         "startLine": 11,
         "startChar": 55,
