@@ -34,6 +34,24 @@
       "parentUuid": "76883e4d_e189275b",
       "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e278de96_258584b8",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:06:59Z",
+      "side": 1,
+      "message": "No objections to moving to FuzzTest.\n\nLooking at the bigger picture, would you be interested in taking over crbug.com/42270081 so PDFium can build FuzzTest binaries directly? Once that is possible, and all the other libfuzzer-based fuzzers move over the FuzzTest, then the current Chromium/PDFium split becomes obsolete and this build-gap issue goes away.",
+      "parentUuid": "89d8f7d8_0b3756eb",
+      "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
