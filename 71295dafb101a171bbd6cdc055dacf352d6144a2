@@ -90,6 +90,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9d299c_96e28e4a",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-12T02:30:25Z",
+      "side": 1,
+      "message": "Sorry for the confusion. I was referring to the clipped SSE2/SSSE3 paths for rows with 128 pixels or more, where the SIMD path is used. Those regressions remain after the span changes. The latest commit message omitted those results; I’ll update it to make this clear.",
+      "parentUuid": "af1d0c98_3ae90594",
+      "revId": "71295dafb101a171bbd6cdc055dacf352d6144a2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ed9242_0fb08191",
