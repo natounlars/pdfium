@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5a6eb1c_07532880",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T21:37:45Z",
+      "side": 1,
+      "message": "I have a standalone V8 checkout that is up to date. It has //agents but no //knowledge_base. So I\u0027m concerned your statement that this matches V8 is a hallucination.",
+      "parentUuid": "91e86f0e_751ddf2e",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85aace3d_df67cdb7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
