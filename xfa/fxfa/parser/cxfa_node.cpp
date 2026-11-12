@@ -37,6 +37,9 @@
 #include "core/fxge/fx_font.h"
 #include "fxjs/fxv8.h"
 #include "fxjs/gc/containers.h"
+#include "fxjs/gc/stack_map.h"
+#include "fxjs/gc/stack_pair.h"
+#include "fxjs/gc/stack_set.h"
 #include "fxjs/gc/stack_vector.h"
 #include "fxjs/xfa/cfxjse_engine.h"
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
@@ -550,10 +553,10 @@ bool SplitDateTime(const WideString& wsDateTime,
 }
 
 // Stack allocated.
-using NodeSet = std::set<cppgc::Member<CXFA_Node>>;
-using NodeSetPair = std::pair<NodeSet, NodeSet>;
-using NodeSetPairMap = std::map<uint32_t, NodeSetPair>;
-using NodeSetPairMapMap = std::map<CXFA_Node*, NodeSetPairMap>;
+using NodeSet = fxgc::StackSet<CXFA_Node>;
+using NodeSetPair = fxgc::StackPair<NodeSet, NodeSet>;
+using NodeSetPairMap = fxgc::StackMap<uint32_t, NodeSetPair>;
+using NodeSetPairMapMap = fxgc::StackMap<CXFA_Node, NodeSetPairMap>;
 using NodeVector = fxgc::StackVector<CXFA_Node>;
 
 NodeVector NodesSortedByDocumentIdx(cppgc::AllocationHandle& handle,
@@ -586,7 +589,13 @@ NodeSetPair* NodeSetPairForNode(CXFA_Node* pNode, NodeSetPairMapMap* map) {
 void ReorderDataNodes(const NodeSet& sSet1,
                       const NodeSet& sSet2,
                       bool bInsertBefore) {
-  NodeSetPairMapMap rgMap;
+  if (sSet1.empty() || sSet2.empty()) {
+    return;
+  }
+
+  cppgc::AllocationHandle& handle =
+      (*sSet1.begin())->GetDocument()->GetHeap()->GetAllocationHandle();
+  NodeSetPairMapMap rgMap(handle);
   for (CXFA_Node* pNode : sSet1) {
     NodeSetPair* pNodeSetPair = NodeSetPairForNode(pNode, &rgMap);
     if (pNodeSetPair) {
@@ -608,10 +617,6 @@ void ReorderDataNodes(const NodeSet& sSet1,
     for (auto& iter2 : *pNodeSetPairMap) {
       NodeSetPair* pNodeSetPair = &iter2.second;
       if (!pNodeSetPair->first.empty() && !pNodeSetPair->second.empty()) {
-        cppgc::AllocationHandle& handle = (*pNodeSetPair->first.begin())
-                                              ->GetDocument()
-                                              ->GetHeap()
-                                              ->GetAllocationHandle();
         NodeVector rgNodeArray1 =
             NodesSortedByDocumentIdx(handle, pNodeSetPair->first);
         NodeVector rgNodeArray2 =
@@ -2050,7 +2055,9 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
         iCount > 0 ? item->GetNextSibling() : GetNextSibling();
     GetParent()->InsertChildAndNotify(pNewInstance, pNextSibling);
     if (bMoveDataBindingNodes) {
-      NodeSet sNew;
+      cppgc::AllocationHandle& handle =
+          GetDocument()->GetHeap()->GetAllocationHandle();
+      NodeSet sNew(handle);
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorNew(pNewInstance);
@@ -2061,7 +2068,7 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
           sNew.insert(pDataNode);
         }
       }
-      NodeSet sAfter;
+      NodeSet sAfter(handle);
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorAfter(pNextSibling);
@@ -2083,7 +2090,9 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
 
     GetParent()->InsertChildAndNotify(pNewInstance, pBeforeInstance);
     if (bMoveDataBindingNodes) {
-      NodeSet sNew;
+      cppgc::AllocationHandle& handle =
+          GetDocument()->GetHeap()->GetAllocationHandle();
+      NodeSet sNew(handle);
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorNew(pNewInstance);
@@ -2094,7 +2103,7 @@ void CXFA_Node::InsertItem(CXFA_Node* pNewInstance,
           sNew.insert(pDataNode);
         }
       }
-      NodeSet sBefore;
+      NodeSet sBefore(handle);
       CXFA_NodeIteratorTemplate<CXFA_Node,
                                 CXFA_TraverseStrategy_XFAContainerNode>
           sIteratorBefore(pBeforeInstance);
