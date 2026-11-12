@@ -16,6 +16,40 @@
       "message": "ortuno@: PTAL!",
       "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852bdaf9_2ff6741c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7352
+      },
+      "writtenOn": "2026-11-12T14:41:42Z",
+      "side": 1,
+      "message": "I don\u0027t have lgtm powers in this repo but lgtm % comment",
+      "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606eb245_9e8a0b5f",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 7352
+      },
+      "writtenOn": "2026-11-12T14:41:42Z",
+      "side": 1,
+      "message": "oh! I didn\u0027t realize we already had a fuzzer_utils target. Do you think we could move this there? Maybe rename it to `pdf_jpx_fuzzer_common`?",
+      "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
