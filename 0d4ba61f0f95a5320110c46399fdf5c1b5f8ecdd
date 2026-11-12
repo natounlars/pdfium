@@ -68,6 +68,24 @@
       "parentUuid": "606eb245_9e8a0b5f",
       "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4750506_e6766109",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T21:50:48Z",
+      "side": 1,
+      "message": "This CL adds pdf_jpx_fuzzer_common.cc to fuzzer_utils. Meanwhile, pdf_cfgas_stringformatter_fuzzer, pdf_formcalc_translate_fuzzer, etc all depend on fuzzer_utils. So they need to build pdf_jpx_fuzzer_common.cc even though they don\u0027t use it. While that doesn\u0027t add too much to the build time, it seems not ideal.",
+      "parentUuid": "6bb1ca0d_68920493",
+      "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
