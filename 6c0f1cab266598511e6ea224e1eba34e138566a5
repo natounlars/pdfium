@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc954ae8_385393fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T22:12:27Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong preference, but I would like to see some consistency. It would be annoying if half of the Chromium-related standalone projects puts this info in one dir while the other half puts it in another.\n\nTaking a step back, has this project considered reaching out to all the standalone projects and getting consensus first?\n\nTaking another step back, I guess all this is for the benefit of some AI models. Is there consensus on where knowledge should go? For example, in Chromium, I see many teams putting that data in //chrome/browser/their_dir/README.md. I also see some directories like //chrome/browser/glic/gemini_enterprise/knowledge_base and //chrome/browser/context_hub/knowledge_base/. Is there a consistent way to go about this?",
+      "parentUuid": "d312c7e3_3235dd7b",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85aace3d_df67cdb7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
