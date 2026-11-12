@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbb5b2d3_583613f0",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T21:21:18Z",
+      "side": 1,
+      "message": "Basically run `gn format` and let it do its thing.",
+      "parentUuid": "7b2d39e0_c40e6d5a",
+      "range": {
+        "startLine": 604,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 55
+      },
+      "revId": "c8018991d712ed24508d83267468a1401412d937",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a262c00_45045876",
         "filename": "testing/fuzzers/pdf_jpx_fuzztest.cc",
         "patchSetId": 10
