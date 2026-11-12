@@ -16,6 +16,24 @@
       "message": "The way the fuzzer targets are set up in standalone PDFium is to at least compile them. So if something were to break, it will likely be caught in PDFium before rolling PDFium into Chromium. It is set up this way because standalone PDFium used to not compile fuzzer code in the past, and rolling PDFium into Chromium then came with surprise breakages.\n\nWith that in mind, this is effectively going back in that direction, as pdf_jpx_fuzztest.cc isn\u0027t built in standalone PDFium.",
       "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d8f7d8_0b3756eb",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-12T22:52:37Z",
+      "side": 1,
+      "message": "Since there has been only one change made to the common code for pdf_jpx_fuzzer in the past year, I think it\u0027s safe to assume that the likelihood of this fuzzer breaking is low. If breakage does happen, we can always disable the FuzzTest or stop compiling it. The fuzzing team (chrome-fuzzing-core) would be on the hook for fixing it.\n\nAs for a long term fix, would PDFium be open to using FuzzTest? The general advice in Chromium is to use FuzzTest for making new fuzzers, and move away from using libFuzzer since it\u0027s been deprecated. As part of this, we would need to pull in the re2 dependency and the protobuf dependency for it to work.",
+      "parentUuid": "76883e4d_e189275b",
+      "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
