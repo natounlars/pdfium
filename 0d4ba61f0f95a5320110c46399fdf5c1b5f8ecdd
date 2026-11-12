@@ -86,6 +86,24 @@
       "parentUuid": "6bb1ca0d_68920493",
       "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8166375_cd1e3a4c",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-12T22:15:03Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a fair concern. I suppose we could move it back into its own source set for pdf_jpx_fuzzer to use, or we could conditionally include pdf_jpx_fuzzer_common.cc based on a flag set only for pdf_jpx_fuzzer. \n\nI think moving it to its own source set is the more straightforward and simple solution though, as opposed to the conditional include approach. WDYT?",
+      "parentUuid": "f4750506_e6766109",
+      "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
