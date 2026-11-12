@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d74b02ec_d2c53906",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5281343
+      },
+      "writtenOn": "2026-11-12T21:53:16Z",
+      "side": 1,
+      "message": "Sorry for the confusion — `knowledge_base/` in V8 (https://crrev.com/c/8495349), Dawn (https://dawn-review.googlesource.com/c/dawn/+/352875), and WebRTC (https://webrtc-review.googlesource.com/c/src/+/511800) are all pending CLs (not landed at HEAD yet). In V8\u0027s CL, it originally started under `agents/knowledge_base/` and was moved to `knowledge_base/` to separate code-review rules from `agents/` (which V8 uses for coding-agent rules/skills). That said, if you\u0027d prefer `agents/knowledge_base/` in PDFium, happy to move it there!",
+      "parentUuid": "b5a6eb1c_07532880",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85aace3d_df67cdb7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
