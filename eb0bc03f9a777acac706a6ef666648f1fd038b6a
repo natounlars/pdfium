@@ -39,6 +39,30 @@
       },
       "revId": "eb0bc03f9a777acac706a6ef666648f1fd038b6a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5380aff_3b75b1fd",
+        "filename": "testing/fuzzers/pdf_jpx_fuzztest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-12T19:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b205709_d3ea92fa",
+      "range": {
+        "startLine": 40,
+        "startChar": 46,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "eb0bc03f9a777acac706a6ef666648f1fd038b6a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
