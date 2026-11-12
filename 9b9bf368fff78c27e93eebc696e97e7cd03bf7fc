@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a95208b_9fce1594",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "/me looks back to see what I got in Algorithms class.",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0da9a8_0616a589",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "I suspect fixing this may fix some other PDF generation bugs. Some of which may not have been filed as bugs, but were merely mentioned in passing on a mailing list.",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef8a480_3ab6ed0f",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "I imagine this is because object 1-3 are the catalog, pages and page 1 dictionaries. But readers may not know that and wonder why this is obj4 and not obj1. I guess line 138 will clarify that.",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde553ae_2359a4fe",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "Maybe switch to ElementsAre()?",
+      "range": {
+        "startLine": 151,
+        "startChar": 27,
+        "endLine": 151,
+        "endChar": 48
+      },
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff775533_410b56a1",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "Maybe add more using-statements around line 20 to shorten these?",
+      "range": {
+        "startLine": 152,
+        "startChar": 28,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2587e83e_1f23c3e7",
+        "filename": "core/fpdfapi/parser/object_tree_traversal_util_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "UnorderedElementsAre() is slightly more convenient to use here since there\u0027s only 1 element.",
+      "range": {
+        "startLine": 158,
+        "startChar": 34,
+        "endLine": 158,
+        "endChar": 59
+      },
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d4005e_49bff731",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "Would initializoing to 1 be clearer?",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8a1844_80ef0f0a",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "CHECK() that fast_lookup_for_stack_.insert() inserted something instead.",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e14defe_27e1fafa",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "Cheap enough to CHECK()?",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde88215_6d32fa96",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "CHECK() erase() actually erased something instead.",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef59ecb6_472e7173",
+        "filename": "core/fpdfapi/parser/tree_traversal_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T23:30:28Z",
+      "side": 1,
+      "message": "Negate the condition, call Pop() and continue?",
+      "revId": "9b9bf368fff78c27e93eebc696e97e7cd03bf7fc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
