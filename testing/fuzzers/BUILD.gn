@@ -182,11 +182,22 @@ source_set("fuzzer_utils") {
   # non-component builds.
   testonly = !is_component_build
   sources = [
+    "pdf_jpx_fuzzer_common.cc",
+    "pdf_jpx_fuzzer_common.h",
     "pdfium_fuzzer_util.cc",
     "pdfium_fuzzer_util.h",
   ]
-  public_deps = [ "../../:pdfium_public_headers" ]
-  deps = [ "../../core/fxcrt" ]
+  configs += [ ":fuzzer_config" ]
+  public_deps = [
+    "../../:pdfium_public_headers",
+    "../../core/fxcodec",
+    "../../core/fxcrt",
+  ]
+  deps = [
+    "../../core/fpdfapi/page",
+    "../../core/fxcrt",
+    "../../core/fxge",
+  ]
   include_dirs = [ "../.." ]
 }
 
@@ -568,10 +579,9 @@ pdfium_fuzzer("pdf_hint_table_fuzzer") {
 pdfium_fuzzer("pdf_jpx_fuzzer") {
   sources = [ "pdf_jpx_fuzzer.cc" ]
   deps = [
-    "../../core/fpdfapi/page",
+    ":fuzzer_utils",
     "../../core/fxcodec",
     "../../core/fxcrt",
-    "../../core/fxge",
   ]
 }
 
