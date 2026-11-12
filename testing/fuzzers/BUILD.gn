@@ -188,6 +188,21 @@ source_set("fuzzer_utils") {
   public_deps = [ "../../:pdfium_public_headers" ]
   deps = [ "../../core/fxcrt" ]
   include_dirs = [ "../.." ]
+
+  # Shared JPX decode helpers used by pdf_jpx_fuzzer.
+  configs += [ ":fuzzer_config" ]
+  sources += [
+    "pdf_jpx_fuzzer_utils.cc",
+    "pdf_jpx_fuzzer_utils.h",
+  ]
+  public_deps += [
+    "../../core/fxcodec",
+    "../../core/fxcrt",
+  ]
+  deps += [
+    "../../core/fpdfapi/page",
+    "../../core/fxge",
+  ]
 }
 
 template("pdfium_fuzzer") {
@@ -568,10 +583,9 @@ pdfium_fuzzer("pdf_hint_table_fuzzer") {
 pdfium_fuzzer("pdf_jpx_fuzzer") {
   sources = [ "pdf_jpx_fuzzer.cc" ]
   deps = [
-    "../../core/fpdfapi/page",
+    ":fuzzer_utils",
     "../../core/fxcodec",
     "../../core/fxcrt",
-    "../../core/fxge",
   ]
 }
 
