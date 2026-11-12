@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "905ac2c5_0199f21f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T00:11:13Z",
+      "side": 1,
+      "message": "Why not put it in agents/knowledge_base, like in Chromium?",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85aace3d_df67cdb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T00:11:13Z",
+      "side": 1,
+      "message": "Why is this necessary? I don\u0027t see any IFTTT usage.",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6618d74b_3512b8e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-12T00:11:13Z",
+      "side": 1,
+      "message": "No `b:` prefix needed. It\u0027s all in the same bug tracker.",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "30563ef2_faab197c",
