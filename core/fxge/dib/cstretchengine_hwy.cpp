@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "core/fxge/dib/cstretchengine_hwy.h"
-
 #include <stddef.h>
 #include <stdint.h>
 
@@ -13,6 +11,7 @@
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
+#include "core/fxge/dib/fx_highway.h"
 
 #undef HWY_TARGET_INCLUDE
 #define HWY_TARGET_INCLUDE "core/fxge/dib/cstretchengine_hwy.cpp"

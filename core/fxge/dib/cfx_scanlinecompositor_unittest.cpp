@@ -13,8 +13,8 @@
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/zip.h"
-#include "core/fxge/dib/cfx_scanlinecompositor_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
+#include "core/fxge/dib/fx_highway.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 

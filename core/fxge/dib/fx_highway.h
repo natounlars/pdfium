@@ -2,14 +2,20 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef CORE_FXGE_DIB_CSTRETCHENGINE_HWY_H_
-#define CORE_FXGE_DIB_CSTRETCHENGINE_HWY_H_
+#ifndef CORE_FXGE_DIB_FX_HIGHWAY_H_
+#define CORE_FXGE_DIB_FX_HIGHWAY_H_
 
 #include <stdint.h>
 
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/cstretchengine.h"
 #include "core/fxge/dib/fx_dib.h"
+
+// Single declaration header for the core/fxge/dib Highway (SIMD) entry points.
+// Each is bit-exact with the scalar reference it replaces; runtime target
+// selection is internal. Implementations live in the matching *_hwy.cpp files.
+
+// -- cstretchengine_hwy.cpp ------------------------------------------------
 
 // Resamples a run of groups' destination columns, 4 per group, in one call:
 // for each group, exactly the scalar arithmetic the per-column path performs
@@ -56,4 +62,16 @@ void StretchHorzRunAlphaSimd(
 // plan any groups: there would be nothing able to process them.
 bool StretchHorzSimdAvailable();
 
-#endif  // CORE_FXGE_DIB_CSTRETCHENGINE_HWY_H_
+// -- cfx_scanlinecompositor_hwy.cpp ----------------------------------------
+
+// SIMD replacement for CompositeRowBgra2Bgra(), normal blend, no clip.
+void CompositeRowBgra2BgraSimd(
+    pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src_span,
+    pdfium::span<FX_BGRA_STRUCT<uint8_t>> dest_span);
+
+// SIMD replacement for CopyRowToOpaqueBgra(), BGRA source.
+void CompositeRowBgra2BgrxForceOpaqueSimd(
+    pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src_span,
+    pdfium::span<FX_BGRA_STRUCT<uint8_t>> dest_span);
+
+#endif  // CORE_FXGE_DIB_FX_HIGHWAY_H_
