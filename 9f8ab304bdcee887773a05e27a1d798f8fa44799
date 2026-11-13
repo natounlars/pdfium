@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb446c69_8cce307f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T11:55:42Z",
+      "side": 1,
+      "message": "ptal.\nThis CL will be needed to unblock crrev.com/c/8815836.\n\nAlso, I don\u0027t have permissions to dry run the CQ in PDFium. Can you run it for me?\nThanks!",
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
