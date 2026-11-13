@@ -18,8 +18,8 @@
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
-#include "core/fxge/dib/cstretchengine_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
+#include "core/fxge/dib/fx_highway.h"
 #include "core/fxge/dib/scanlinecomposer_iface.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
