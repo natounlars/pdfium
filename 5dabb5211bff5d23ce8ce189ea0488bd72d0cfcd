@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05683e97_76d22247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T07:43:24Z",
+      "side": 1,
+      "message": "Can you try doing the following instead:\n\n1. Prep CL in PDFium to update its DEPS entry to pull brotli from the src/ sub-dir.\n2. Prep CL in Chromium to do the same, but also add a temporary third_party/brotli/include/brotli/decode.h as a shim.\n3. Land CL 1 and 2.\n4. Wait for the PDFium to Chromium DEPS roll to make CL 1 take effect in Chromium.\n5. Delete the shim in CL 3.",
+      "revId": "5dabb5211bff5d23ce8ce189ea0488bd72d0cfcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
