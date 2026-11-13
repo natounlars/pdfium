@@ -122,6 +122,24 @@
       "parentUuid": "c8166375_cd1e3a4c",
       "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7d1cca_69ed6df4",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-13T15:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6de03f_026070e1",
+      "revId": "0d4ba61f0f95a5320110c46399fdf5c1b5f8ecdd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
