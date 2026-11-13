@@ -11,7 +11,7 @@ namespace pdfium {
 CFWL_Event::CFWL_Event(CFWL_Event::Type type) : type_(type) {}
 
 CFWL_Event::CFWL_Event(Type type, CFWL_Widget* pSrcTarget)
-    : type_(type), src_target_(pSrcTarget) {}
+    : CFWL_Event(type, pSrcTarget, nullptr) {}
 
 CFWL_Event::CFWL_Event(Type type,
                        CFWL_Widget* pSrcTarget,
