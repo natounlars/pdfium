@@ -80,4 +80,19 @@ void CompositeRowBgra2MaskSimd(
     pdfium::span<const uint8_t> clip_span,
     pdfium::span<uint8_t> dest_span);
 
+// -- cfx_dibitmap_hwy.cpp --------------------------------------------------
+
+// Highway kernels for the kBgra alpha-scaling cases. Only the alpha byte
+// changes; BGR bytes are preserved.
+
+// SIMD replacement for the kBgra CFX_DIBitmap::MultiplyAlpha() inner loop:
+// alpha <- alpha * bitmap_alpha / 255, with bitmap_alpha in [0, 255].
+void MultiplyAlphaSimd(pdfium::span<FX_BGRA_STRUCT<uint8_t>> dest_span,
+                       int bitmap_alpha);
+
+// SIMD replacement for the kBgra CFX_DIBitmap::MultiplyAlphaMask() inner loop:
+// alpha <- alpha * mask / 255, one mask byte per pixel.
+void MultiplyAlphaMaskSimd(pdfium::span<FX_BGRA_STRUCT<uint8_t>> dest_span,
+                           pdfium::span<const uint8_t> mask_span);
+
 #endif  // CORE_FXGE_DIB_FX_HIGHWAY_H_
