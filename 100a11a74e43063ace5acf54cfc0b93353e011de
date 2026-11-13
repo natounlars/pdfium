@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a212c000_0f0da217",
+        "filename": "core/fpdfapi/parser/cpdf_crypto_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01efa571_b0529596",
+      "revId": "100a11a74e43063ace5acf54cfc0b93353e011de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17c66c1e_ad03beed",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90ca12f_ace2fc8e",
+        "filename": "core/fpdfapi/parser/cpdf_crypto_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c66c1e_ad03beed",
+      "revId": "100a11a74e43063ace5acf54cfc0b93353e011de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4dc279_a9d9ca7e",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-11-13T21:15:32Z",
       "side": 1,
       "message": "Flip if and else blocks.",
+      "revId": "100a11a74e43063ace5acf54cfc0b93353e011de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a8834c_dc3eba30",
+        "filename": "core/fpdfapi/parser/cpdf_crypto_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4dc279_a9d9ca7e",
       "revId": "100a11a74e43063ace5acf54cfc0b93353e011de",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
