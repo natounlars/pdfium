@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d4a357_a53a2dd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T21:09:00Z",
+      "side": 1,
+      "message": "Never mind. I misunderstood the compiler error. The problem was I marked a field as const but it wasn\u0027t const. I undid that and returned the nullptr default values.\nSorry for the confusion and the churn.",
+      "parentUuid": "3b84a62a_2ebafb64",
+      "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc4c25a0_5c481386",
@@ -76,6 +94,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40edb8d2_e64e38cb",
+        "filename": "xfa/fwl/cfwl_event.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T21:09:00Z",
+      "side": 1,
+      "message": "This is no longer needed now that the fields have a default value again.",
+      "parentUuid": "bc4c25a0_5c481386",
+      "range": {
+        "startLine": 11,
+        "startChar": 48,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80659eeb_44ff7c9c",
@@ -113,6 +155,30 @@
           ]
         }
       ],
+      "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d183f702_31997910",
+        "filename": "xfa/fxfa/parser/cxfa_localevalue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T21:09:00Z",
+      "side": 1,
+      "message": "Yeah, sorry about that. This was a mistake.",
+      "parentUuid": "80659eeb_44ff7c9c",
+      "range": {
+        "startLine": 91,
+        "startChar": 18,
+        "endLine": 91,
+        "endChar": 23
+      },
       "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
