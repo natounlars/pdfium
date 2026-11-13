@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01efa571_b0529596",
+        "filename": "core/fpdfapi/parser/cpdf_crypto_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T21:15:32Z",
+      "side": 1,
+      "message": "Add NOTREACHED() above this line. Also line 73.",
+      "revId": "100a11a74e43063ace5acf54cfc0b93353e011de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c66c1e_ad03beed",
+        "filename": "core/fpdfapi/parser/cpdf_crypto_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T21:15:32Z",
+      "side": 1,
+      "message": "Store result and reuse on line 110.",
+      "revId": "100a11a74e43063ace5acf54cfc0b93353e011de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4dc279_a9d9ca7e",
+        "filename": "core/fpdfapi/parser/cpdf_crypto_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T21:15:32Z",
+      "side": 1,
+      "message": "Flip if and else blocks.",
+      "revId": "100a11a74e43063ace5acf54cfc0b93353e011de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
