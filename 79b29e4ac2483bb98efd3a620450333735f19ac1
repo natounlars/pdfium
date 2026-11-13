@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00988d27_3717c038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-13T05:30:04Z",
+      "side": 1,
+      "message": "This CL moves the highway declarations to a single .h file as suggested in CL #161910. Please review.",
+      "revId": "79b29e4ac2483bb98efd3a620450333735f19ac1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
