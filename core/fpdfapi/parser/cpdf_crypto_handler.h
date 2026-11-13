@@ -34,6 +34,8 @@ class CPDF_CryptoHandler {
   };
 
   static bool IsSignatureDictionary(const CPDF_Dictionary* dictionary);
+  static bool IsValidKeyLength(Cipher cipher, size_t key_len);
+  static bool RequiresPerObjectKeyDerivation(Cipher cipher, size_t key_len);
 
   CPDF_CryptoHandler(Cipher cipher, pdfium::span<const uint8_t> key);
   ~CPDF_CryptoHandler();
