@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "core/fxge/dib/cfx_scanlinecompositor_hwy.h"
-
 #include <stddef.h>
 #include <stdint.h>
 
@@ -11,6 +9,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/zip.h"
+#include "core/fxge/dib/fx_highway.h"
 
 #undef HWY_TARGET_INCLUDE
 #define HWY_TARGET_INCLUDE "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp"

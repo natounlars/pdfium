@@ -27,8 +27,8 @@
 #include "core/fxge/calculate_pitch.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
-#include "core/fxge/dib/cstretchengine_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
+#include "core/fxge/dib/fx_highway.h"
 #include "core/fxge/dib/scanlinecomposer_iface.h"
 
 static_assert(

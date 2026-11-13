@@ -19,8 +19,8 @@
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/dib/blend.h"
-#include "core/fxge/dib/cfx_scanlinecompositor_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
+#include "core/fxge/dib/fx_highway.h"
 
 #if defined(PDF_USE_LIBYUV)
 #include "core/fxge/fx_libyuv_wrappers.h"
