@@ -16,6 +16,24 @@
       "message": "My vote on this CL is unfortunately -1. I think this is again a hacky patch that dosen\u0027t address the root issue. I would think the correct solution would look something like this https://pdfium-review.googlesource.com/152050 where we track where the characters came from and keep /ToUnicode destStrs together and don\u0027t reverse them. Using heuristics to accomplish that is brittle and not a good idea as it will make fixing this the right way more difficult.",
       "revId": "ff55a8891fa962306a0ddde17a318b386786f832",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9858b50_117cd4f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-13T21:31:00Z",
+      "side": 1,
+      "message": "To be honest I think this is an ambiguity in the spec and I\u0027m skeptical about what what a PDF reader\u0027s responsibility is for untagged PDF unicode text extraction.",
+      "parentUuid": "1ccd27c1_5e7010be",
+      "revId": "ff55a8891fa962306a0ddde17a318b386786f832",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
