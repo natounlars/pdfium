@@ -58,6 +58,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "832b87e6_ea71ec7e",
+        "filename": "fxjs/xfa/cfxjse_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46863474_81a871f7",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82d9e591_a5aee90f",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-11-13T18:11:40Z",
       "side": 1,
       "message": "\u003d nullptr;",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2afdfb_f0e49536",
+        "filename": "xfa/fwl/cfwl_message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d9e591_a5aee90f",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -122,6 +170,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584752ee_2e91637e",
+        "filename": "xfa/fwl/cfwl_themepart.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99315c36_d17c7dce",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a8ecb30_6325db93",
@@ -159,6 +231,30 @@
           ]
         }
       ],
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e931ba49_2b342a64",
+        "filename": "xfa/fxfa/parser/cxfa_document_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8ecb30_6325db93",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 30
+      },
       "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

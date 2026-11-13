@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02492bf6_1650478b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-13T20:20:33Z",
+      "side": 1,
+      "message": "ptal again.\n\nEarlier I thought I didn\u0027t have permissions to the dry run the CQ, but it turns out I do.",
+      "revId": "a9e588d1818f1f86f36e5c125d2ee1faf4ad0144",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
