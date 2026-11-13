@@ -22,7 +22,7 @@ class CFWL_MessageKillFocus final : public CFWL_Message {
   }
 
  private:
-  UnownedPtr<CFWL_Widget> set_focus_;  // Ok, stack-only.
+  CFWL_Widget* set_focus_ = nullptr;  // Ok, stack-only.
 };
 
 }  // namespace pdfium

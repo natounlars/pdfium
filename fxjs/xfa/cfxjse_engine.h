@@ -126,7 +126,7 @@ class CFXJSE_Engine final : public CFX_IsolateWrapper {
 
    private:
     UnownedPtr<CFXJSE_Engine> engine_;
-    UnownedPtr<CXFA_Node> prev_target_;
+    CXFA_Node* prev_target_;
     UnownedPtr<CXFA_EventParam> prev_event_param_;
   };
   friend class EventParamScope;
