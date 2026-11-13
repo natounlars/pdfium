@@ -16,6 +16,24 @@
       "message": "Can you try doing the following instead:\n\n1. Prep CL in PDFium to update its DEPS entry to pull brotli from the src/ sub-dir.\n2. Prep CL in Chromium to do the same, but also add a temporary third_party/brotli/include/brotli/decode.h as a shim.\n3. Land CL 1 and 2.\n4. Wait for the PDFium to Chromium DEPS roll to make CL 1 take effect in Chromium.\n5. Delete the shim in CL 3.",
       "revId": "5dabb5211bff5d23ce8ce189ea0488bd72d0cfcd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b27cee_dedfac23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5325928
+      },
+      "writtenOn": "2026-11-13T09:17:46Z",
+      "side": 1,
+      "message": "Thanks, that works. Plan:\n1. Chromium CL: move brotli into src/ and add a temporary third_party/brotli/include/brotli/decode.h that forwards to src/c/include/brotli/decode.h:\n   https://chromium-review.googlesource.com/c/chromium/src/+/8814220\n2. This CL: roll the brotli DEPS entry to the mirror revision that has the new layout, and include third_party/brotli/src/c/include/brotli/decode.h. Since the standalone checkout gets the new layout from the brotli mirror, I\u0027ll update this CL once the Chromium CL lands.\n3. After this rolls into Chromium, remove the shim in a Chromium CL.\n\nI verified that PDFium at Chromium\u0027s current pin builds against the Chromium CL with the shim, and that the updated version of this CL builds against the new layout.",
+      "parentUuid": "05683e97_76d22247",
+      "revId": "5dabb5211bff5d23ce8ce189ea0488bd72d0cfcd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
