@@ -16,6 +16,24 @@
       "message": "Need to resolve merge conflict.",
       "revId": "3fe951f57b1789e21bafe88d8495fd865d2f8abc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f53bff0_e44eb1fa",
+        "filename": "fxjs/cjs_publicmethods_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T18:41:03Z",
+      "side": 1,
+      "message": "Or don\u0027t merge the test.",
+      "parentUuid": "e0384b17_9dd12b91",
+      "revId": "3fe951f57b1789e21bafe88d8495fd865d2f8abc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
