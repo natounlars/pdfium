@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab95c34c_0009bcc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T19:25:21Z",
+      "side": 1,
+      "message": "Keep CL description up to date. s/pdf_jpx_fuzzer_utils/pdf_jpx_fuzzer_common/ here and below.",
+      "revId": "81f7626249c44567e63d97cea9fe4b10070674bb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
