@@ -16,6 +16,24 @@
       "message": "This CL moves the highway declarations to a single .h file as suggested in CL #161910. Please review.",
       "revId": "79b29e4ac2483bb98efd3a620450333735f19ac1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9273e3c7_06b22c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T22:26:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure if the intent of the suggestion was literally one header, or combine the .cpp files too. Tom?",
+      "parentUuid": "00988d27_3717c038",
+      "revId": "79b29e4ac2483bb98efd3a620450333735f19ac1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
