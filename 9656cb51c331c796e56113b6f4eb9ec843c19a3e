@@ -16,6 +16,105 @@
       "message": "The compiler wasn\u0027t happy with some const pointers getting a nullptr default value, so aligned all const pointers on having default value and initializing the ctor.",
       "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b61a723_f191aa15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T20:48:10Z",
+      "side": 1,
+      "message": "Yes, I had Lei flip the permission bits so you should be able to run jobs (long overdue).",
+      "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4c25a0_5c481386",
+        "filename": "xfa/fwl/cfwl_event.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T20:48:10Z",
+      "side": 1,
+      "message": "this one should delegate with type, nullptr, nullptr to fix the the build as well.",
+      "range": {
+        "startLine": 11,
+        "startChar": 48,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48f96fd6_c894426c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "xfa/fwl/cfwl_event.cpp",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "CFWL_Event::CFWL_Event(CFWL_Event::Type type)\n    : CFWL_Event(type, nullptr, nullptr) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80659eeb_44ff7c9c",
+        "filename": "xfa/fxfa/parser/cxfa_localevalue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T20:48:10Z",
+      "side": 1,
+      "message": "const seems to break build, I guess back to \u003d nullptr;",
+      "range": {
+        "startLine": 91,
+        "startChar": 18,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f37c6645_e252a2c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "xfa/fxfa/parser/cxfa_localevalue.h",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  CXFA_LocaleMgr* locale_mgr_;  // Ok, stack-only.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9656cb51c331c796e56113b6f4eb9ec843c19a3e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
