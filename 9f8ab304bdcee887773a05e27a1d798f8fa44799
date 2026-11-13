@@ -16,6 +16,151 @@
       "message": "ptal.\nThis CL will be needed to unblock crrev.com/c/8815836.\n\nAlso, I don\u0027t have permissions to dry run the CQ in PDFium. Can you run it for me?\nThanks!",
       "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8729f56e_46bb663a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T18:11:40Z",
+      "side": 1,
+      "message": "Couple of default initializers, otherwise LG.",
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46863474_81a871f7",
+        "filename": "fxjs/xfa/cfxjse_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T18:11:40Z",
+      "side": 1,
+      "message": "needs \u003d nullptr; for good measure.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d9e591_a5aee90f",
+        "filename": "xfa/fwl/cfwl_message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T18:11:40Z",
+      "side": 1,
+      "message": "\u003d nullptr;",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99315c36_d17c7dce",
+        "filename": "xfa/fwl/cfwl_themepart.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T18:11:40Z",
+      "side": 1,
+      "message": "Ok, nullptr not needed since const.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2027bb9f_ed7fe2f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "xfa/fwl/cfwl_themepart.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "  CFWL_Widget* const widget_ \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8ecb30_6325db93",
+        "filename": "xfa/fxfa/parser/cxfa_document_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-13T18:11:40Z",
+      "side": 1,
+      "message": "pre-existing: ok, set by ctor, but could this be CXFA_Document* const node_factory_;",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f94bc25c_ccb768ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "xfa/fxfa/parser/cxfa_document_builder.h",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  CXFA_Document* const node_factory_;  // OK, stack-only.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f8ab304bdcee887773a05e27a1d798f8fa44799",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
