@@ -90,7 +90,7 @@ bool IsValidKeyLengthForCipher(CPDF_CryptoHandler::Cipher cipher,
                                size_t keylen) {
   switch (cipher) {
     case CPDF_CryptoHandler::Cipher::kAES:
-      return keylen == 16 || keylen == 24 || keylen == 32;
+      return keylen == 16 || keylen == 32;
     case CPDF_CryptoHandler::Cipher::kAES2:
       return keylen == 32;
     case CPDF_CryptoHandler::Cipher::kRC4:

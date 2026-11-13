@@ -42,6 +42,19 @@ struct AESCryptContext {
   std::array<uint8_t, 16> block_;
 };
 
+bool RequiresPerObjectKeyDerivation(CPDF_CryptoHandler::Cipher cipher,
+                                    size_t key_len) {
+  switch (cipher) {
+    case CPDF_CryptoHandler::Cipher::kNone:
+    case CPDF_CryptoHandler::Cipher::kAES2:
+      return false;
+    case CPDF_CryptoHandler::Cipher::kRC4:
+      return true;
+    case CPDF_CryptoHandler::Cipher::kAES:
+      return key_len == 16;
+  }
+}
+
 }  // namespace
 
 // static
@@ -67,7 +80,7 @@ DataVector<uint8_t> CPDF_CryptoHandler::EncryptContent(
   }
   std::array<uint8_t, 16> realkey;
   size_t realkeylen = realkey.size();
-  if (cipher_ != Cipher::kAES || key_len_ != 32) {
+  if (RequiresPerObjectKeyDerivation(cipher_, key_len_)) {
     std::array<uint8_t, 32> key1;
     PopulateKey(objnum, gennum, key1);
     if (cipher_ == Cipher::kAES) {
@@ -79,7 +92,7 @@ DataVector<uint8_t> CPDF_CryptoHandler::EncryptContent(
     realkeylen = std::min(key_len_ + 5, realkeylen);
   }
   if (cipher_ == Cipher::kAES) {
-    if (key_len_ == 32) {
+    if (!RequiresPerObjectKeyDerivation(cipher_, key_len_)) {
       CRYPT_AESSetKey(aes_context_.get(), encrypt_key_);
     } else {
       CRYPT_AESSetKey(aes_context_.get(),
@@ -123,7 +136,7 @@ void* CPDF_CryptoHandler::DecryptStart(uint32_t objnum, uint32_t gennum) {
     AESCryptContext* context = FX_Alloc(AESCryptContext, 1);
     context->iv_ = true;
     context->block_offset_ = 0;
-    if (key_len_ == 32) {
+    if (!RequiresPerObjectKeyDerivation(cipher_, key_len_)) {
       CRYPT_AESSetKey(&context->context_, encrypt_key_);
       return context;
     }
@@ -329,8 +342,7 @@ bool CPDF_CryptoHandler::DecryptObjectTree(RetainPtr<CPDF_Object> object) {
 CPDF_CryptoHandler::CPDF_CryptoHandler(Cipher cipher,
                                        pdfium::span<const uint8_t> key)
     : key_len_(std::min<size_t>(key.size(), 32)), cipher_(cipher) {
-  DCHECK(cipher != Cipher::kAES || key.size() == 16 || key.size() == 24 ||
-         key.size() == 32);
+  DCHECK(cipher != Cipher::kAES || key.size() == 16 || key.size() == 32);
   DCHECK(cipher != Cipher::kAES2 || key.size() == 32);
   DCHECK(cipher != Cipher::kRC4 || (key.size() >= 5 && key.size() <= 16));
 
