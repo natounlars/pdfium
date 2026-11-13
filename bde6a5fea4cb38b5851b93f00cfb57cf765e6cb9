@@ -16,6 +16,63 @@
       "message": "Ping?",
       "revId": "bde6a5fea4cb38b5851b93f00cfb57cf765e6cb9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c067a366_849c139e",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T08:05:46Z",
+      "side": 1,
+      "message": "\"StructTree\" for consistency with other test case names.",
+      "range": {
+        "startLine": 1050,
+        "startChar": 35,
+        "endLine": 1050,
+        "endChar": 45
+      },
+      "revId": "bde6a5fea4cb38b5851b93f00cfb57cf765e6cb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346dce2c_5f77004c",
+        "filename": "fpdfsdk/fpdf_structtree_embeddertest.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T08:05:46Z",
+      "side": 1,
+      "message": "Can the test prove that it\u0027s not the other way around? 1 child could also mean object 5 was kept and object 6 got filtered out.",
+      "revId": "bde6a5fea4cb38b5851b93f00cfb57cf765e6cb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f78bf1_a388c80e",
+        "filename": "testing/resources/structtree_kid_filtering.in",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-13T08:05:46Z",
+      "side": 1,
+      "message": "At the bottom of this file in Gerrit\u0027s UI, it says \"No newline at end of right file.\" Please fix.",
+      "revId": "bde6a5fea4cb38b5851b93f00cfb57cf765e6cb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
