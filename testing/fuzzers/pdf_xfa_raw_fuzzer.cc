@@ -87,7 +87,9 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   static constexpr std::string_view kSuffix = "</xdp>";
   static constexpr std::string_view kTemplate = kSimplePdfTemplate;
 
-  std::string_view data_view(reinterpret_cast<const char*>(data), size);
+  // Safe range-based view constructors are C++23.
+  std::string_view UNSAFE_TODO(
+      data_view(reinterpret_cast<const char*>(data), size));
 
   std::string xfa_string;
   xfa_string.reserve(kPrefix.size() + data_view.size() + kSuffix.size());

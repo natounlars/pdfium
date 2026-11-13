@@ -101,8 +101,13 @@ PDFiumFuzzerHelper::RenderingOptions GetRenderingOptionsFromData(
   // Assume size_t may be 32 bits, so split `span` in 2 and hash them separately
   // to get enough bits.
   auto span_parts = span.split_at(span.size() / 2);
-  std::string_view view1(span_parts.first.begin(), span_parts.first.end());
-  std::string_view view2(span_parts.second.begin(), span_parts.second.end());
+
+  // Safe range-based view constructors are C++23.
+  std::string_view UNSAFE_TODO(
+      view1(span_parts.first.begin(), span_parts.first.end()));
+  std::string_view UNSAFE_TODO(
+      view2(span_parts.second.begin(), span_parts.second.end()));
+
   const size_t data_hash1 = std::hash<std::string_view>()(view1);
   const size_t data_hash2 = std::hash<std::string_view>()(view2);
 

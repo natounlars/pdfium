@@ -78,8 +78,11 @@ void skrifa::run(rust::Str font_path) {
   uint8_t period_name[64] = {};
   auto period_slice =
       skrifa::agl_unicode_to_name('.', rust::Slice<uint8_t>(period_name, 40));
-  assert(std::string_view(reinterpret_cast<const char*>(period_slice.data()),
-                          period_slice.size()) == "period");
+
+  // Safe range-based view constructors are C++23.
+  assert(UNSAFE_TODO(std::string_view(
+             reinterpret_cast<const char*>(period_slice.data()),
+             period_slice.size())) == "period");
 }
 
 void dump_outline(skrifa::Outline& outline) {
