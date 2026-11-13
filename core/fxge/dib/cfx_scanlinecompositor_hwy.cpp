@@ -160,9 +160,18 @@ void RunBgra2BgrxForceOpaque(pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src,
   }
 }
 
-// Keep the clip decision outside the loop. Both products passed to Div255()
-// are at most 255 * 255, so its exact, truncating division matches
-// AlphaUnion().
+#if HWY_TARGET == HWY_SSE2 || HWY_TARGET == HWY_SSSE3 || HWY_TARGET == HWY_SSE4
+// Exact floor(x / 255) for uint16_t lanes and x in [0, 65025].
+// x + 1 <= 65026, so the addition does not overflow.
+template <class V>
+HWY_INLINE V Div255U16(V x) {
+  const hn::DFromV<V> d;
+  return hn::MulHigh(hn::Add(x, hn::Set(d, 1)), hn::Set(d, 257));
+}
+#endif
+
+// Keep the clip decision outside the loop. Both products are at most
+// 255 * 255, so the exact, truncating division matches AlphaUnion().
 template <bool kHasClip>
 void Bgra2Mask(pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src,
                pdfium::span<const uint8_t> clip,
@@ -172,7 +181,37 @@ void Bgra2Mask(pdfium::span<const FX_BGRA_STRUCT<uint8_t>> src,
   if constexpr (kHasClip) {
     clip = clip.first(src.size());
   }
-#if HWY_TARGET != HWY_SCALAR
+#if HWY_TARGET == HWY_SSE2 || HWY_TARGET == HWY_SSSE3 || HWY_TARGET == HWY_SSE4
+  // Use native 16-bit products and process eight pixels per iteration on
+  // 128-bit x86 targets. This also avoids emulated 32-bit multiplication
+  // on SSE2 and SSSE3.
+  const hn::ScalableTag<uint32_t> d32;
+  const hn::ScalableTag<uint8_t> d8;
+  const hn::ScalableTag<uint16_t> d;
+  const hn::Half<decltype(d)> dh;
+  const hn::Rebind<uint8_t, decltype(d)> dn;
+  const size_t n = hn::Lanes(d);
+  while (src.size() >= n) {
+    // Each load covers n/2 BGRA pixels, together supplying n alpha values.
+    const auto lo = hn::ShiftRight<24>(hn::BitCast(
+        d32, hn::LoadU(d8, reinterpret_cast<const uint8_t*>(src.data()))));
+    const auto hi = hn::ShiftRight<24>(
+        hn::BitCast(d32, hn::LoadU(d8, reinterpret_cast<const uint8_t*>(
+                                           src.subspan(n / 2).data()))));
+    auto alpha = hn::Combine(d, hn::DemoteTo(dh, hi), hn::DemoteTo(dh, lo));
+    if constexpr (kHasClip) {
+      alpha = Div255U16(
+          hn::Mul(alpha, hn::PromoteTo(d, hn::LoadU(dn, clip.data()))));
+      clip = clip.subspan(n);
+    }
+    const auto back = hn::PromoteTo(d, hn::LoadU(dn, dest.data()));
+    const auto result =
+        hn::Sub(hn::Add(back, alpha), Div255U16(hn::Mul(back, alpha)));
+    hn::StoreU(hn::DemoteTo(dn, result), dn, dest.data());
+    src = src.subspan(n);
+    dest = dest.subspan(n);
+  }
+#elif HWY_TARGET != HWY_SCALAR
   const hn::ScalableTag<uint32_t> d;
   const hn::ScalableTag<uint8_t> d8;
   const hn::Rebind<uint8_t, decltype(d)> dn;
