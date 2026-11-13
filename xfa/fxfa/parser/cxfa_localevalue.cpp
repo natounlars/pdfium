@@ -95,14 +95,14 @@ class ScopedLocale {
   ScopedLocale& operator=(const ScopedLocale& that) = delete;
 
  private:
-  UnownedPtr<CXFA_LocaleMgr> const locale_mgr_;    // Ok, stack-only.
-  UnownedPtr<GCedLocaleIface> const new_locale_;   // Ok, stack-only.
-  UnownedPtr<GCedLocaleIface> const orig_locale_;  // Ok, stack-only.
+  CXFA_LocaleMgr* const locale_mgr_;    // Ok, stack-only.
+  GCedLocaleIface* const new_locale_;   // Ok, stack-only.
+  GCedLocaleIface* const orig_locale_;  // Ok, stack-only.
 };
 
 }  // namespace
 
-CXFA_LocaleValue::CXFA_LocaleValue() = default;
+CXFA_LocaleValue::CXFA_LocaleValue() : locale_mgr_(nullptr) {}
 
 CXFA_LocaleValue::CXFA_LocaleValue(ValueType eType, CXFA_LocaleMgr* pLocaleMgr)
     : locale_mgr_(pLocaleMgr),
