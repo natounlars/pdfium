@@ -150,6 +150,29 @@ CFX_Matrix CPDF_PageObjectHolder::GetCTMAtEndOfStream(int32_t stream) {
   return it != all_ctms_.end() ? it->second : all_ctms_.rbegin()->second;
 }
 
+void CPDF_PageObjectHolder::OnStreamPrependedWithIdentityCTM() {
+  if (all_ctms_.empty()) {
+    return;
+  }
+
+  CTMMap updated_ctms;
+  updated_ctms[0] = CFX_Matrix();
+  for (const auto& [stream, ctm] : all_ctms_) {
+    updated_ctms[stream + 1] = ctm;
+  }
+  all_ctms_ = std::move(updated_ctms);
+}
+
+void CPDF_PageObjectHolder::OnStreamAppendedWithIdentityCTM(int32_t stream) {
+  CHECK_GT(stream, 0);
+  if (all_ctms_.empty()) {
+    return;
+  }
+
+  all_ctms_[stream - 1] = all_ctms_.rbegin()->second;
+  all_ctms_[stream] = CFX_Matrix();
+}
+
 void CPDF_PageObjectHolder::LoadTransparencyInfo() {
   RetainPtr<const CPDF_Dictionary> pGroup = dict_->GetDictFor("Group");
   if (!pGroup) {
