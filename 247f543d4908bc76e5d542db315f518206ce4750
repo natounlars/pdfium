@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "036dd823_60e5097d",
+        "filename": "fxjs/xfa/cfxjse_context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-14T00:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d515afad_9e432ffd",
+      "range": {
+        "startLine": 129,
+        "startChar": 24,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "247f543d4908bc76e5d542db315f518206ce4750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "423c649e_17e13946",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-11-14T00:37:59Z",
       "side": 1,
       "message": "var style",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "247f543d4908bc76e5d542db315f518206ce4750",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e6e24c_0e843eae",
+        "filename": "fxjs/xfa/cfxjse_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-14T00:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "423c649e_17e13946",
       "range": {
         "startLine": 69,
         "startChar": 17,
