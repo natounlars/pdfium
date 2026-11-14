@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf7ad13_f26df158",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-14T05:27:37Z",
+      "side": 1,
+      "message": "Done. All SIMD mask kernels now use 16-bit arithmetic, with AVX2 processing 16 pixels per iteration. Compared with PS2, AVX2 shows a median speedup of 1.26x across 468 benchmark scenarios on the same Ryzen 7 9800X3D, with speedups ranging from 1.09x to 2.02x. Correctness checks and pixel comparisons remain bit-exact.",
+      "parentUuid": "1d60d669_caaf4289",
+      "revId": "13391817ab9daca27ab60cc74dcda9e00a4a7f06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13fcf079_5a259fb4",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-13T19:46:05Z",
       "side": 1,
       "message": "It\u0027s fine to expand the test cases for better coverage, but can that be a separate CL? It can stand on its own.",
+      "revId": "13391817ab9daca27ab60cc74dcda9e00a4a7f06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642560c1_1d0a184e",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-14T05:27:37Z",
+      "side": 1,
+      "message": "Done. Split the test coverage changes into a separate CL: https://pdfium-review.googlesource.com/c/pdfium/+/164570. The tests also pass independently against the existing implementation.",
+      "parentUuid": "13fcf079_5a259fb4",
       "revId": "13391817ab9daca27ab60cc74dcda9e00a4a7f06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
