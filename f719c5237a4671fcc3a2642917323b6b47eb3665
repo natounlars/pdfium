@@ -16,6 +16,23 @@
       "message": "Ptal :)",
       "revId": "f719c5237a4671fcc3a2642917323b6b47eb3665",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5972d0dd_51214771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-14T17:41:35Z",
+      "side": 1,
+      "message": "Some bot analysis:\n The test has zero chance of passing on a standard PDFium build, and the author clearly never compiled or ran it.\n  ──────\n  ### Why the Test Will Fail Immediately\n  \n  Look at what their test does in core/fxcodec/progressive_decoder_unittest.cpp:\n  \n      status \u003d DecodeToBitmap(decoder, bitmap);\n      EXPECT_EQ(FXCODEC_STATUS::kDecodeFinished, status);\n      EXPECT_EQ(0xFF000000u, bitmap-\u003eGetPixelForTesting(0, 0));\n    \n  1. Decoding returns kError, not kDecodeFinished:\n  During DecodeToBitmap(), the execution path enters CFX_BmpDecompressor::DecodeRGB(). In\n  core/fxcodec/bmp/cfx_bmpdecompressor.cpp:420-425:\n    case 8: {\n      for (uint32_t col \u003d 0; col \u003c width_; ++col) {\n        uint8_t index \u003d dest_buf[col];             \n        if (!ValidateColorIndex(index)) {\n          return ProgressiveDecoderContext::Status::kError;\n        }\n        out_row_buffer_[idx++] \u003d index;\n      }\n      break;\n    }       \n  CFX_BmpDecompressor::palette_ has size 2 (derived from biClrUsed \u003d 2), and the CL did not touch CFX_BmpDecompressor.\n  When dest_buf[0] (value 0xFF) is checked against ValidateColorIndex(0xFF):                                                    \n    bool CFX_BmpDecompressor::ValidateColorIndex(uint8_t val) const {       \n      return val \u003c palette_.size(); // 255 \u003c 2 is false\n    }\n  DecodeRGB() aborts immediately and returns ProgressiveDecoderContext::Status::kError. DecodeToBitmap() returns\n  FXCODEC_STATUS::kError.\n  2. The assertion fails:\n  The test asserts EXPECT_EQ(FXCODEC_STATUS::kDecodeFinished, status);. It will fail right there because status is\n  FXCODEC_STATUS::kError.                                                                                                       \n  3. ResampleScanline() is never reached:\n  Because decoding fails during row unpacking, ReadNextScanline() is never called. ProgressiveDecoder::ResampleScanline() is\n  never called, so none of the CL\u0027s runtime checks or palette lookups are ever executed for this row.                           \n  ──────\n  ### The Code Changes Are Hallucinated Slop\n  \n  The rest of CL 164530 is a comedy of errors:\n  \n  1. Self-defeating logic:\n  In BmpDetectImageTypeInBuffer, the patch assigns 256 entries to src_palette_:\n    src_palette_.assign(256, 0xFF000000);\n  Then in ResampleScanline:\n    uint8_t index \u003d src_scan[j];\n    uint32_t argb \u003d index \u003c src_palette_.size() ? src_palette_[index] : 0xFF000000;\n  Since index is uint8_t (0..255) and src_palette_.size() is 256, index \u003c src_palette_.size() is a tautology (always true).\n  2. Redundant span check:                                                                                                  \n  The added check dest_scan_span.size() \u003c static_cast\u003csize_t\u003e(src_width_) * dest_bytes_per_pixel is redundant defensive clutter;\n  ProgressiveDecoder::StartDecode() already guarantees via CHECK_EQ that the bitmap width and height match src_width_ and  \n  src_height_.\n  3. Provenance:\n  The patch and test names match the report verbatim (ProgressiveDecoderTest.Bmp8BppOutOfBoundsPaletteIndex, biClrUsed \u003d 2, 0xFF,\n  fake Bug: 585625655). An external user pasted an unverified LLM report directly into an LLM coding prompt and uploaded the raw\n  output to Gerrit without even compiling it.",
+      "revId": "f719c5237a4671fcc3a2642917323b6b47eb3665",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
