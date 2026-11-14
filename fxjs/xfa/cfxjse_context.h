@@ -65,6 +65,11 @@ class CFXJSE_Context {
   cppgc::Persistent<CXFA_ThisProxy> this_proxy_;
 };
 
+v8::Local<v8::Object> FXJSE_CreateBoundObject(
+    v8::Isolate* pIsolate,
+    CFXJSE_HostObject* pNewBinding,
+    v8::Local<v8::FunctionTemplate> tmpl);
+
 void FXJSE_UpdateObjectBinding(v8::Local<v8::Object> hObject,
                                CFXJSE_HostObject* pNewBinding);
 
