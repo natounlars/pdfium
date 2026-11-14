@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a167c0f9_a7e98dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-14T17:44:21Z",
+      "side": 1,
+      "message": "Here is why this change is completely superfluous and misguided:\n  ──────\n  ### 1. The 4-Component \"CMYK\" Path Is Unreachable Dead Code\n  \n  The author proudly claims in the commit description:\n  \n  │ \"Also cast width to size_t when building dest_span.\"\n  \n  And writes a test claiming:\n  \n  │ // Exercise 4-component (CMYK) encoding path and dest_span sizing.\n                                                                                                                                \n  Look at how nComponents is defined at the top of JpegModule::JpegEncode():                                                    \n                                                                                                                                \n    const int bytes_per_pixel \u003d pSource-\u003eGetBPP() / 8;                                                                          \n    uint32_t nComponents \u003d bytes_per_pixel \u003e\u003d 3 ? 3 : 1;\n  \n  nComponents can only ever be 1 or 3!\n  Even when passing a 32 bpp kCmyk bitmap (bytes_per_pixel \u003d\u003d 4), bytes_per_pixel \u003e\u003d 3 ? 3 : 1 evaluates to 3.\n  \n  Consequently, the branch at line 160:\n  \n    if (nComponents \u003e 1) {\n      if (nComponents \u003d\u003d 3) {\n        ...\n      } else {\n        // DEAD CODE: completely unreachable!\n        pdfium::span\u003cuint8_t\u003e dest_span \u003d UNSAFE_BUFFERS(\n            pdfium::span\u003cuint8_t\u003e(line_buf.get(), width * nComponents));\n        ...\n      }\n  \n  can never be executed. Their test passing a kCmyk bitmap takes the 3-component BGR-to-RGB reversal branch and never touches   \n  dest_span. Furthermore, width * nComponents (two uint32_t values) already implicitly converts to size_t when passed to        \n  pdfium::span(T*, size_t), so the cast was useless anyway.\n  ──────\n  ### 2. The 32-bit Overflow Is Fanciful\n  \n  The initial buffer is sized to:\n  \n    FX_SAFE_UINT32 safe_buf_len \u003d width;\n    safe_buf_len *\u003d height;\n    safe_buf_len *\u003d nComponents;\n    safe_buf_len +\u003d 1024;\n  \n  This allocates enough space for the entire uncompressed image data + 1024 bytes. Compressed JPEG output is virtually always   \n  smaller than the raw uncompressed bitmap.\n  \n  For dest_buf_length + kJpegBlockSize to wrap around 32 bits, the compressed JPEG output stream would have to exceed 4         \n  Gigabytes.\n  JpegModule::JpegEncode is only used on Windows for EMF/PostScript print spooling (core/fxge/win32/cfx_psrenderer.cpp:618).    \n  PDFium is not generating \u003e4 GB JPEG streams in memory during Windows printing.\n  ──────\n  ### 3. PDFium Allocator Policy\n  \n  The swap from FX_Realloc to FX_TryRealloc misunderstands PDFium\u0027s allocator model. FX_Realloc deliberately terminates on OOM  \n  (ReallocOrDie). Crashing on memory exhaustion when trying to grow a multi-gigabyte buffer during print rendering is the       \n  standard PartitionAlloc OOM policy, not a security vulnerability.\n  ──────\n  ### 4. The Test Tests None of the Changes\n  \n  The author\u0027s new unit test creates two tiny 32x32 bitmaps:\n  \n  • A 32x32 JPEG easily fits into the initial 4 KB buffer.\n  • compress_common.common.cinfo.next_scanline \u003d\u003d row never evaluates to true.\n  • The entire block containing new_buf_length, FX_TryRealloc, and kJpegBlockSize never executes even once during the test.     \n  ──────\n  ### Summary\n  \n  Just like 164530, this is LLM-generated busywork:\n     \n  1. Fixes an integer overflow that requires a \u003e4 GB compressed JPEG stream in a Windows-only print helper.\n  2. Touches dead code for CMYK that can never be reached due to line 89.\n  3. Adds a unit test that executes neither the buffer growth code nor the CMYK dead code it claims to exercise.",
+      "revId": "76d4a4c802bb17975f23edff9dd0349d645664e0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
