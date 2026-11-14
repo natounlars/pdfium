@@ -57,6 +57,15 @@ class CPDF_PageObjectHolder {
   // Value: The current transformation matrix at the end of the stream.
   using CTMMap = std::map<int32_t, CFX_Matrix>;
 
+  struct StreamGraphicsState {
+    bool starts_with_q = false;
+    int32_t q_delta = 0;
+  };
+
+  // Key: The stream index.
+  // Value: The graphics state save/restore info for the stream.
+  using StreamGraphicsStateMap = std::map<int32_t, StreamGraphicsState>;
+
   // Key: The dictionary key for a given removed resource.
   // Value: The removed object.
   using RemovedResourceMap = std::map<ByteString, RetainPtr<CPDF_Object>>;
@@ -142,6 +151,25 @@ class CPDF_PageObjectHolder {
   // `stream` must be non-negative.
   CFX_Matrix GetCTMAtEndOfStream(int32_t stream);
 
+  bool NeedsLeadingGraphicsStateSave() const;
+  size_t GetUnmatchedGraphicsStateSaveCount() const;
+
+  // Updates `all_ctms_` and `stream_graphics_states_` when a stream containing
+  // a single "q" operator is prepended at index 0.
+  void OnSaveStreamPrepended();
+
+  // Updates `all_ctms_` and `stream_graphics_states_` when a stream containing
+  // `q_count` "Q" operators is appended at `stream`. `stream` must be positive.
+  void OnRestoreStreamAppended(int32_t stream, size_t q_count);
+
+  // Updates `stream_graphics_states_` when `stream` is generated with a
+  // balanced "q ... Q" pair. `stream` must be non-negative.
+  void OnStreamGenerated(int32_t stream);
+
+  // Updates `stream_graphics_states_` when streams are removed and remaining
+  // streams are re-indexed according to `stream_index_mapping`.
+  void OnStreamsRemoved(const std::map<size_t, size_t>& stream_index_mapping);
+
   AllRemovedResourcesMap& all_removed_resources_map() {
     return all_removed_resources_map_;
   }
@@ -166,6 +194,7 @@ class CPDF_PageObjectHolder {
   std::deque<std::unique_ptr<CPDF_PageObject>> page_object_list_;
 
   CTMMap all_ctms_;
+  StreamGraphicsStateMap stream_graphics_states_;
 
   // The indexes of Content streams that are dirty and need to be regenerated.
   std::set<int32_t> dirty_streams_;
