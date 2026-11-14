@@ -19,6 +19,7 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/containers/unique_ptr_adapters.h"
 #include "core/fxcrt/fx_extension.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/stl_util.h"
 
 bool GraphicsData::operator<(const GraphicsData& other) const {
@@ -76,6 +77,7 @@ void CPDF_PageObjectHolder::ContinueParse(PauseIndicatorIface* pPause) {
   parse_state_ = ParseState::kParsed;
   document_->IncrementParsedPageCount();
   all_ctms_ = parser_->TakeAllCTMs();
+  stream_graphics_states_ = parser_->TakeStreamGraphicsStates();
 
   parser_.reset();
 }
@@ -148,6 +150,70 @@ CFX_Matrix CPDF_PageObjectHolder::GetCTMAtEndOfStream(int32_t stream) {
 
   const auto it = all_ctms_.lower_bound(stream);
   return it != all_ctms_.end() ? it->second : all_ctms_.rbegin()->second;
+}
+
+bool CPDF_PageObjectHolder::NeedsLeadingGraphicsStateSave() const {
+  return !stream_graphics_states_.empty() &&
+         !stream_graphics_states_.begin()->second.starts_with_q;
+}
+
+size_t CPDF_PageObjectHolder::GetUnmatchedGraphicsStateSaveCount() const {
+  int32_t q_count = 0;
+  for (const auto& [stream, state] : stream_graphics_states_) {
+    q_count = std::max(0, q_count + state.q_delta);
+  }
+  // Never fails because `q_count` starts at 0 and std::max() keeps it
+  // non-negative.
+  return pdfium::checked_cast<size_t>(q_count);
+}
+
+void CPDF_PageObjectHolder::OnSaveStreamPrepended() {
+  // Prepending a stream at index 0 shifts all existing stream indices by 1.
+  if (!all_ctms_.empty()) {
+    CTMMap updated_ctms;
+    updated_ctms[0] = CFX_Matrix();
+    for (const auto& [stream, ctm] : all_ctms_) {
+      updated_ctms[stream + 1] = ctm;
+    }
+    all_ctms_ = std::move(updated_ctms);
+  }
+
+  StreamGraphicsStateMap updated_states;
+  updated_states[0] = {.starts_with_q = true, .q_delta = 1};
+  for (const auto& [stream, state] : stream_graphics_states_) {
+    updated_states[stream + 1] = state;
+  }
+  stream_graphics_states_ = std::move(updated_states);
+}
+
+void CPDF_PageObjectHolder::OnRestoreStreamAppended(int32_t stream,
+                                                    size_t q_count) {
+  CHECK_GT(stream, 0);
+  if (!all_ctms_.empty()) {
+    all_ctms_[stream - 1] = all_ctms_.rbegin()->second;
+    all_ctms_[stream] = CFX_Matrix();
+  }
+  stream_graphics_states_[stream] = {
+      .starts_with_q = false,
+      .q_delta = -pdfium::checked_cast<int32_t>(q_count)};
+}
+
+void CPDF_PageObjectHolder::OnStreamGenerated(int32_t stream) {
+  CHECK_GE(stream, 0);
+  stream_graphics_states_[stream] = {.starts_with_q = true, .q_delta = 0};
+}
+
+void CPDF_PageObjectHolder::OnStreamsRemoved(
+    const std::map<size_t, size_t>& stream_index_mapping) {
+  StreamGraphicsStateMap updated_states;
+  for (const auto& [old_index, new_index] : stream_index_mapping) {
+    auto it =
+        stream_graphics_states_.find(pdfium::checked_cast<int32_t>(old_index));
+    if (it != stream_graphics_states_.end()) {
+      updated_states[pdfium::checked_cast<int32_t>(new_index)] = it->second;
+    }
+  }
+  stream_graphics_states_ = std::move(updated_states);
 }
 
 void CPDF_PageObjectHolder::LoadTransparencyInfo() {

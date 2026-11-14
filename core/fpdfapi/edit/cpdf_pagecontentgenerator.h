@@ -10,6 +10,7 @@
 #include <stdint.h>
 
 #include <map>
+#include <set>
 #include <vector>
 
 #include "core/fxcrt/bytestring.h"
@@ -21,6 +22,7 @@ class CPDF_Document;
 class CPDF_FormObject;
 class CPDF_ImageObject;
 class CPDF_Object;
+class CPDF_PageContentManager;
 class CPDF_PageObject;
 class CPDF_PageObjectHolder;
 class CPDF_Path;
@@ -55,17 +57,23 @@ class CPDF_PageContentGenerator {
   void FinishMarks(fxcrt::ostringstream* buf,
                    const CPDF_ContentMarks* pContentMarks);
 
-  // Returns a map from content stream index to new stream data. Unmodified
-  // streams are not touched.
-  std::map<int32_t, fxcrt::ostringstream> GenerateModifiedStreams();
+  // Returns the set of content stream indices that are dirty and need to be
+  // regenerated.
+  std::set<int32_t> GetDirtyStreams();
+
+  // Returns a map from content stream index to new stream data for each stream
+  // in `dirty_streams`. Unmodified streams are not touched.
+  std::map<int32_t, fxcrt::ostringstream> GenerateModifiedStreams(
+      const std::set<int32_t>& dirty_streams);
 
   // For each entry in `new_stream_data`, adds the string buffer to the page's
-  // content stream.
+  // content stream via `page_content_manager`.
   void UpdateContentStreams(
+      CPDF_PageContentManager& page_content_manager,
       std::map<int32_t, fxcrt::ostringstream>&& new_stream_data);
 
   // Sets the stream index of all page objects with stream index ==
-  // |CPDF_PageObject::kNoContentStream|. These are new objects that had not
+  // `CPDF_PageObject::kNoContentStream`. These are new objects that had not
   // been parsed from or written to any content stream yet.
   void UpdateStreamlessPageObjects(int new_content_stream_index);
 
