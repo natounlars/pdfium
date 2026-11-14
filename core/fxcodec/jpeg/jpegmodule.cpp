@@ -160,7 +160,8 @@ bool JpegModule::JpegEncode(const RetainPtr<const CFX_DIBBase>& pSource,
       } else {
         // SAFETY: Matches FX_Alloc2D() call above.
         pdfium::span<uint8_t> dest_span = UNSAFE_BUFFERS(
-            pdfium::span<uint8_t>(line_buf.get(), width * nComponents));
+            pdfium::span<uint8_t>(
+                line_buf.get(), static_cast<size_t>(width) * nComponents));
         for (auto [in, out] :
              fxcrt::Zip(src_scan.first(pitch), dest_span.first(pitch))) {
           out = ~in;
@@ -177,13 +178,23 @@ bool JpegModule::JpegEncode(const RetainPtr<const CFX_DIBBase>& pSource,
     }
     UNSAFE_TODO({
       if (compress_common.common.cinfo.next_scanline == row) {
-        static constexpr size_t kJpegBlockSize = 1048576;
-        local_dest.reset(FX_Realloc(uint8_t, local_dest.release(),
-                                    dest_buf_length + kJpegBlockSize));
+        static constexpr uint32_t kJpegBlockSize = 1048576;
+        FX_SAFE_UINT32 new_buf_length = dest_buf_length;
+        new_buf_length += kJpegBlockSize;
+        if (!new_buf_length.IsValid()) {
+          return false;
+        }
+        uint8_t* new_dest = FX_TryRealloc(uint8_t, local_dest.get(),
+                                          new_buf_length.ValueOrDie());
+        if (!new_dest) {
+          return false;
+        }
+        local_dest.release();
+        local_dest.reset(new_dest);
         compress_common.common.dest_mgr.next_output_byte =
             local_dest.get() + dest_buf_length -
             compress_common.common.dest_mgr.free_in_buffer;
-        dest_buf_length += kJpegBlockSize;
+        dest_buf_length = new_buf_length.ValueOrDie();
         compress_common.common.dest_mgr.free_in_buffer += kJpegBlockSize;
       }
     });

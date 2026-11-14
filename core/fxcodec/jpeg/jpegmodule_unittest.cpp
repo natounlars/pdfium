@@ -14,6 +14,9 @@
 #include "core/fxcodec/scanlinedecoder.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
+#include "build/build_config.h"
+#include "core/fxcrt/fx_memory_wrappers.h"
+#include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/file_util.h"
@@ -227,5 +230,45 @@ TEST(JpegModuleTest, CreateDecoderBgrOutput) {
     }
   }
 }
+
+#if BUILDFLAG(IS_WIN)
+TEST(JpegModuleTest, JpegEncodeRgbAndCmyk) {
+  // Exercise 3-component (BGR -> RGB) encoding.
+  auto rgb_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(rgb_bitmap->Create(32, 32, FXDIB_Format::kBgr));
+  for (int row = 0; row < 32; ++row) {
+    pdfium::span<uint8_t> scanline = rgb_bitmap->GetWritableScanline(row);
+    for (size_t i = 0; i < scanline.size(); ++i) {
+      scanline[i] = static_cast<uint8_t>((row * 37 + i * 13) & 0xff);
+    }
+  }
+
+  uint8_t* raw_rgb_buf = nullptr;
+  size_t rgb_size = 0;
+  ASSERT_TRUE(UNSAFE_TODO(
+      JpegModule::JpegEncode(rgb_bitmap, &raw_rgb_buf, &rgb_size)));
+  std::unique_ptr<uint8_t, FxFreeDeleter> rgb_buf(raw_rgb_buf);
+  ASSERT_TRUE(rgb_buf);
+  EXPECT_GT(rgb_size, 0u);
+
+  // Exercise 4-component (CMYK) encoding path and dest_span sizing.
+  auto cmyk_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(cmyk_bitmap->Create(32, 32, FXDIB_Format::kCmyk));
+  for (int row = 0; row < 32; ++row) {
+    pdfium::span<uint8_t> scanline = cmyk_bitmap->GetWritableScanline(row);
+    for (size_t i = 0; i < scanline.size(); ++i) {
+      scanline[i] = static_cast<uint8_t>((row * 53 + i * 19) & 0xff);
+    }
+  }
+
+  uint8_t* raw_cmyk_buf = nullptr;
+  size_t cmyk_size = 0;
+  ASSERT_TRUE(UNSAFE_TODO(
+      JpegModule::JpegEncode(cmyk_bitmap, &raw_cmyk_buf, &cmyk_size)));
+  std::unique_ptr<uint8_t, FxFreeDeleter> cmyk_buf(raw_cmyk_buf);
+  ASSERT_TRUE(cmyk_buf);
+  EXPECT_GT(cmyk_size, 0u);
+}
+#endif  // BUILDFLAG(IS_WIN)
 
 }  // namespace fxcodec
