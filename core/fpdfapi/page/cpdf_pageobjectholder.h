@@ -142,6 +142,14 @@ class CPDF_PageObjectHolder {
   // `stream` must be non-negative.
   CFX_Matrix GetCTMAtEndOfStream(int32_t stream);
 
+  // Updates `all_ctms_` when a stream with identity CTM is prepended at
+  // index 0.
+  void OnStreamPrependedWithIdentityCTM();
+
+  // Updates `all_ctms_` when a stream that restores the CTM to identity is
+  // appended at `stream`. `stream` must be positive.
+  void OnStreamAppendedWithIdentityCTM(int32_t stream);
+
   AllRemovedResourcesMap& all_removed_resources_map() {
     return all_removed_resources_map_;
   }

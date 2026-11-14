@@ -17,16 +17,28 @@
 #include "core/fpdfapi/page/cpdf_textobject.h"
 #include "core/fpdfapi/page/cpdf_textstate.h"
 #include "core/fpdfapi/page/test_with_page_module.h"
+#include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_name.h"
 #include "core/fpdfapi/parser/cpdf_parser.h"
 #include "core/fpdfapi/parser/cpdf_reference.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
+#include "core/fpdfapi/parser/cpdf_stream_acc.h"
 #include "core/fpdfapi/parser/cpdf_test_document.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "testing/gtest/include/gtest/gtest.h"
+
+namespace {
+
+ByteString GetStreamData(RetainPtr<const CPDF_Stream> stream) {
+  auto acc = pdfium::MakeRetain<CPDF_StreamAcc>(std::move(stream));
+  acc->LoadAllDataFiltered();
+  return ByteString(ByteStringView(acc->GetSpan()));
+}
+
+}  // namespace
 
 class CPDFPageContentGeneratorTest : public TestWithPageModule {
  protected:
@@ -515,4 +527,90 @@ TEST_F(CPDFPageContentGeneratorTest, ProcessContentMarksWithProperties) {
   ByteString content(buf);
 
   EXPECT_TRUE(content.Contains("/M1 /Property#20Name#20With#20Space BDC"));
+}
+
+TEST_F(CPDFPageContentGeneratorTest,
+       GenerateContentWrapsStreamWithoutLeadingSave) {
+  auto doc = std::make_unique<CPDF_TestDocument>();
+  doc->CreateNewDoc();
+
+  RetainPtr<CPDF_Dictionary> page_dict(doc->CreateNewPage(0));
+  static constexpr ByteStringView kOriginalContents =
+      "-100 Tz q 10 5 3 25 re f Q\n";
+  auto original_stream =
+      doc->NewIndirect<CPDF_Stream>(kOriginalContents.unsigned_span());
+  page_dict->SetNewFor<CPDF_Reference>("Contents", doc.get(),
+                                       original_stream->GetObjNum());
+
+  auto test_page = pdfium::MakeRetain<CPDF_Page>(doc.get(), page_dict);
+  test_page->ParseContent();
+  ASSERT_EQ(1u, test_page->GetPageObjectCount());
+  EXPECT_EQ(0, test_page->GetPageObjectByIndex(0)->GetContentStream());
+
+  auto path_obj = std::make_unique<CPDF_PathObject>();
+  path_obj->set_filltype(CFX_FillRenderOptions::FillType::kWinding);
+  path_obj->path().AppendRect(0, 0, 10, 10);
+  path_obj->SetDirty(true);
+  test_page->AppendPageObject(std::move(path_obj));
+
+  CPDF_PageContentGenerator generator(test_page.Get());
+  generator.GenerateContent();
+
+  RetainPtr<const CPDF_Array> contents_array =
+      page_dict->GetArrayFor("Contents");
+  ASSERT_TRUE(contents_array);
+  ASSERT_EQ(4u, contents_array->size());
+
+  EXPECT_EQ("q\n", GetStreamData(contents_array->GetStreamAt(0)));
+  EXPECT_EQ(kOriginalContents, GetStreamData(contents_array->GetStreamAt(1)));
+  EXPECT_EQ("Q\n", GetStreamData(contents_array->GetStreamAt(2)));
+  EXPECT_EQ(
+      "q\n0 0 0 RG 0 0 0 rg 1 w 0 J 0 j\n/FXE1 gs q 0 0 10 10 re f Q\nQ\n",
+      GetStreamData(contents_array->GetStreamAt(3)));
+
+  ASSERT_EQ(2u, test_page->GetPageObjectCount());
+  EXPECT_EQ(1, test_page->GetPageObjectByIndex(0)->GetContentStream());
+  EXPECT_EQ(3, test_page->GetPageObjectByIndex(1)->GetContentStream());
+}
+
+TEST_F(CPDFPageContentGeneratorTest, GenerateContentBalancesUnmatchedSaves) {
+  auto doc = std::make_unique<CPDF_TestDocument>();
+  doc->CreateNewDoc();
+
+  RetainPtr<CPDF_Dictionary> page_dict(doc->CreateNewPage(0));
+  static constexpr ByteStringView kOriginalContents =
+      "q -100 Tz q 10 5 3 25 re f Q\n";
+  auto original_stream =
+      doc->NewIndirect<CPDF_Stream>(kOriginalContents.unsigned_span());
+  page_dict->SetNewFor<CPDF_Reference>("Contents", doc.get(),
+                                       original_stream->GetObjNum());
+
+  auto test_page = pdfium::MakeRetain<CPDF_Page>(doc.get(), page_dict);
+  test_page->ParseContent();
+  ASSERT_EQ(1u, test_page->GetPageObjectCount());
+  EXPECT_EQ(0, test_page->GetPageObjectByIndex(0)->GetContentStream());
+
+  auto path_obj = std::make_unique<CPDF_PathObject>();
+  path_obj->set_filltype(CFX_FillRenderOptions::FillType::kWinding);
+  path_obj->path().AppendRect(0, 0, 10, 10);
+  path_obj->SetDirty(true);
+  test_page->AppendPageObject(std::move(path_obj));
+
+  CPDF_PageContentGenerator generator(test_page.Get());
+  generator.GenerateContent();
+
+  RetainPtr<const CPDF_Array> contents_array =
+      page_dict->GetArrayFor("Contents");
+  ASSERT_TRUE(contents_array);
+  ASSERT_EQ(3u, contents_array->size());
+
+  EXPECT_EQ(kOriginalContents, GetStreamData(contents_array->GetStreamAt(0)));
+  EXPECT_EQ("Q\n", GetStreamData(contents_array->GetStreamAt(1)));
+  EXPECT_EQ(
+      "q\n0 0 0 RG 0 0 0 rg 1 w 0 J 0 j\n/FXE1 gs q 0 0 10 10 re f Q\nQ\n",
+      GetStreamData(contents_array->GetStreamAt(2)));
+
+  ASSERT_EQ(2u, test_page->GetPageObjectCount());
+  EXPECT_EQ(0, test_page->GetPageObjectByIndex(0)->GetContentStream());
+  EXPECT_EQ(2, test_page->GetPageObjectByIndex(1)->GetContentStream());
 }
