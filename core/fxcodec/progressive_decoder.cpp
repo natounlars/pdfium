@@ -267,8 +267,8 @@ bool ProgressiveDecoder::BmpDetectImageTypeInBuffer(
   src_bits_per_component_ = 8;
   context_ = std::move(pBmcontext);
   if (!palette.empty()) {
-    src_palette_.resize(palette.size());
-    fxcrt::Copy(palette, src_palette_);
+    src_palette_.assign(256, 0xFF000000);
+    fxcrt::Copy(palette.first(std::min<size_t>(palette.size(), 256)), src_palette_);
   } else {
     src_palette_.clear();
   }
@@ -830,9 +830,18 @@ void ProgressiveDecoder::ResampleScanline(
     pdfium::span<uint8_t> src_span,
     Format src_format) {
   uint8_t* src_scan = src_span.data();
-  uint8_t* dest_scan = pDeviceBitmap->GetWritableScanline(dest_line).data();
+  pdfium::span<uint8_t> dest_scan_span =
+      pDeviceBitmap->GetWritableScanline(dest_line);
+  if (dest_scan_span.empty()) {
+    return;
+  }
+  uint8_t* dest_scan = dest_scan_span.data();
   const int src_bytes_per_pixel = GetCompsFromFormat(src_format);
   const int dest_bytes_per_pixel = pDeviceBitmap->GetBPP() / 8;
+  if (dest_scan_span.size() <
+      static_cast<size_t>(src_width_) * dest_bytes_per_pixel) {
+    return;
+  }
   for (int dest_col = 0; dest_col < src_width_; dest_col++) {
     CStretchEngine::PixelWeight* pPixelWeights =
         weight_horz_.GetPixelWeight(dest_col);
@@ -862,7 +871,9 @@ void ProgressiveDecoder::ResampleScanline(
                j++) {
             uint32_t pixel_weight =
                 pPixelWeights->weights_[j - pPixelWeights->src_start_];
-            uint32_t argb = src_palette_[src_scan[j]];
+            uint8_t index = src_scan[j];
+            uint32_t argb =
+                index < src_palette_.size() ? src_palette_[index] : 0xFF000000;
             dest_r += pixel_weight * FXARGB_R(argb);
             dest_g += pixel_weight * FXARGB_G(argb);
             dest_b += pixel_weight * FXARGB_B(argb);
@@ -884,7 +895,9 @@ void ProgressiveDecoder::ResampleScanline(
                j++) {
             uint32_t pixel_weight =
                 pPixelWeights->weights_[j - pPixelWeights->src_start_];
-            FX_ARGB argb = src_palette_[src_scan[j]];
+            uint8_t index = src_scan[j];
+            FX_ARGB argb =
+                index < src_palette_.size() ? src_palette_[index] : 0xFF000000;
             dest_a += pixel_weight * FXARGB_A(argb);
             dest_r += pixel_weight * FXARGB_R(argb);
             dest_g += pixel_weight * FXARGB_G(argb);
