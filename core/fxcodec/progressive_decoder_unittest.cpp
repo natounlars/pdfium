@@ -1134,4 +1134,55 @@ TEST_F(ProgressiveDecoderTest, TiffGrayscale2x2) {
   EXPECT_EQ(FXCODEC_STATUS::kDecodeFinished, status);
 }
 
+TEST_F(ProgressiveDecoderTest, Bmp8BppOutOfBoundsPaletteIndex) {
+  // 1x1 8-bit BMP with only 2 palette entries (biClrUsed = 2) and pixel value
+  // 0xFF, which exceeds the declared palette size.
+  static constexpr auto kInput = std::to_array<const uint8_t>({
+      // BITMAPFILEHEADER (14 bytes)
+      0x42, 0x4d,              // bfType: "BM"
+      0x42, 0x00, 0x00, 0x00,  // bfSize: 66 bytes
+      0x00, 0x00, 0x00, 0x00,  // bfReserved1, bfReserved2
+      0x3e, 0x00, 0x00, 0x00,  // bfOffBits: 62 (14 + 40 + 8)
+      // BITMAPINFOHEADER (40 bytes)
+      0x28, 0x00, 0x00, 0x00,  // biSize: 40
+      0x01, 0x00, 0x00, 0x00,  // biWidth: 1
+      0x01, 0x00, 0x00, 0x00,  // biHeight: 1
+      0x01, 0x00,              // biPlanes: 1
+      0x08, 0x00,              // biBitCount: 8
+      0x00, 0x00, 0x00, 0x00,  // biCompression: BI_RGB (0)
+      0x04, 0x00, 0x00, 0x00,  // biSizeImage: 4
+      0x00, 0x00, 0x00, 0x00,  // biXPelsPerMeter
+      0x00, 0x00, 0x00, 0x00,  // biYPelsPerMeter
+      0x02, 0x00, 0x00, 0x00,  // biClrUsed: 2
+      0x00, 0x00, 0x00, 0x00,  // biClrImportant: 0
+      // Palette: 2 BGRA entries (8 bytes)
+      0xff, 0x00, 0x00, 0x00,  // Index 0: Blue
+      0x00, 0xff, 0x00, 0x00,  // Index 1: Green
+      // Pixel data: 1 byte index (0xFF) + 3 bytes row padding to 4-byte boundary
+      0xff, 0x00, 0x00, 0x00,
+  });
+
+  ProgressiveDecoder decoder;
+  auto source = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(kInput);
+  CFX_DIBAttribute attr;
+  FXCODEC_STATUS status =
+      decoder.LoadImageInfo(std::move(source), FXCODEC_IMAGE_BMP, &attr, true);
+  ASSERT_EQ(FXCODEC_STATUS::kFrameReady, status);
+
+  EXPECT_EQ(1, decoder.GetWidth());
+  EXPECT_EQ(1, decoder.GetHeight());
+
+  size_t frames;
+  std::tie(status, frames) = decoder.GetFrames();
+  ASSERT_EQ(FXCODEC_STATUS::kDecodeReady, status);
+  EXPECT_EQ(1u, frames);
+
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(decoder.GetWidth(), decoder.GetHeight(),
+                             decoder.GetBitmapFormat()));
+  status = DecodeToBitmap(decoder, bitmap);
+  EXPECT_EQ(FXCODEC_STATUS::kDecodeFinished, status);
+  EXPECT_EQ(0xFF000000u, bitmap->GetPixelForTesting(0, 0));
+}
+
 }  // namespace fxcodec
