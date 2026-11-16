@@ -257,6 +257,15 @@ FX_RECT DisplayListDeviceDriver::GetClipBox() const {
   return clip_box_;
 }
 
+bool DisplayListDeviceDriver::GetDIBits(RetainPtr<CFX_DIBitmap> bitmap,
+                                        int left,
+                                        int top) const {
+  display_list_ += ByteString::Format(
+      "GetDIBits size=[%d,%d] src=(%d,%d)\n", bitmap ? bitmap->GetWidth() : 0,
+      bitmap ? bitmap->GetHeight() : 0, left, top);
+  return false;
+}
+
 bool DisplayListDeviceDriver::SetDIBits(RetainPtr<const CFX_DIBBase> bitmap,
                                         uint32_t color,
                                         const FX_RECT& src_rect,
