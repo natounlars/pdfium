@@ -515,5 +515,44 @@ CJS_Result CJX_LayoutPseudoModel::PageInternals(
   }
 
   int32_t iPage = pLayoutItem->GetFirst()->GetPage()->GetPageIndex();
-  return CJS_Result::Success(runtime->NewNumber(bAbsPage ? iPage : iPage + 1));
+  if (bAbsPage) {
+    return CJS_Result::Success(runtime->NewNumber(iPage));
+  }
+
+  const CXFA_ViewLayoutItem* pTargetPage = pLayoutItem->GetFirst()->GetPage();
+  CXFA_Node* pTargetMaster =
+      pTargetPage ? pTargetPage->GetMasterPage() : nullptr;
+  if (!pTargetMaster ||
+      pTargetMaster->JSObject()->GetInteger(XFA_Attribute::Numbered) == 0) {
+    return CJS_Result::Success(runtime->NewNumber(0));
+  }
+
+  int32_t current_page_number = 0;
+  const CXFA_Node* pLastMaster = nullptr;
+  for (int32_t i = 0; i <= iPage; ++i) {
+    const CXFA_ViewLayoutItem* pLayoutPage = pDocLayout->GetPage(i);
+    if (!pLayoutPage) {
+      continue;
+    }
+    CXFA_Node* pMaster = pLayoutPage->GetMasterPage();
+    if (!pMaster ||
+        pMaster->JSObject()->GetInteger(XFA_Attribute::Numbered) == 0) {
+      continue;
+    }
+    if (pMaster != pLastMaster) {
+      pLastMaster = pMaster;
+      std::optional<int32_t> initial =
+          pMaster->JSObject()->TryInteger(XFA_Attribute::InitialNumber, false);
+      if (initial.has_value() && initial.value() > 0) {
+        current_page_number = initial.value();
+      } else if (current_page_number == 0) {
+        current_page_number = 1;
+      } else {
+        current_page_number++;
+      }
+    } else {
+      current_page_number++;
+    }
+  }
+  return CJS_Result::Success(runtime->NewNumber(current_page_number));
 }
