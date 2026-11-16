@@ -34,6 +34,24 @@
       "parentUuid": "a9c1fa8d_e437fe47",
       "revId": "10f75188d579bac71c8a9e87c4b4bf172e0e4401",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846a66d0_0babce87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5281395
+      },
+      "writtenOn": "2026-11-16T15:10:49Z",
+      "side": 1,
+      "message": "It was 16 days are u working or I will make a fix for this? And that bug looks like vulnerability as per Gemini",
+      "parentUuid": "1a4b1e75_06a88041",
+      "revId": "10f75188d579bac71c8a9e87c4b4bf172e0e4401",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
