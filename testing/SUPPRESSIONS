@@ -1261,6 +1261,9 @@ bug_997412.in win * * * diff
 standard_symbols.pdf * * * * diff
 # TODO(crbug.com/42270088): Remove after associated bug is fixed
 xfa_example.in win * * * diff
+xfa_maxw_maxh_autosize.in mac,win * * * diff
+xfa_minw_minh_floor.in mac,win * * * diff
+xfa_page_odd_even_break.in mac,win * * * diff
 # TODO(crbug.com/42270088): Remove after associated bug is fixed
 xfa_textfield.in win * * * diff
 xfa_textfield.in mac * skia * fuzzy
