@@ -1775,8 +1775,10 @@ void CXFA_Document::DataMerge_UpdateBindingRelations(
   UpdateBindingRelations(this, pFormUpdateRoot, pDataScope, true, false);
 }
 
-CXFA_Node* CXFA_Document::GetNotBindNode(
-    pdfium::span<cppgc::Member<CXFA_Object>> arrayObjects) const {
+namespace {
+
+template <typename T>
+CXFA_Node* GetNotBindNodeImpl(pdfium::span<const T> arrayObjects) {
   for (auto& pObject : arrayObjects) {
     CXFA_Node* pNode = pObject->AsNode();
     if (pNode && !pNode->HasBindItem()) {
@@ -1784,6 +1786,18 @@ CXFA_Node* CXFA_Document::GetNotBindNode(
     }
   }
   return nullptr;
+}
+
+}  // namespace
+
+CXFA_Node* CXFA_Document::GetNotBindNode(
+    pdfium::span<const cppgc::Member<CXFA_Object>> arrayObjects) const {
+  return GetNotBindNodeImpl(arrayObjects);
+}
+
+CXFA_Node* CXFA_Document::GetNotBindNode(
+    pdfium::span<const cppgc::Persistent<CXFA_Object>> arrayObjects) const {
+  return GetNotBindNodeImpl(arrayObjects);
 }
 
 void CXFA_Document::DoDataMerge() {
