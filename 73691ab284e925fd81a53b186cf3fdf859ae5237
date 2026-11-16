@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2062b74_2b147251",
+        "filename": "xfa/fxfa/parser/cxfa_document.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-16T21:40:38Z",
+      "side": 1,
+      "message": "style / name does not match header.",
+      "range": {
+        "startLine": 1799,
+        "startChar": 55,
+        "endLine": 1799,
+        "endChar": 67
+      },
+      "revId": "73691ab284e925fd81a53b186cf3fdf859ae5237",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c05ed9_5dd1ce3d",
+        "filename": "xfa/fxfa/parser/cxfa_document.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-16T21:40:38Z",
+      "side": 1,
+      "message": "Is this going to be deleted in the future after converting its only remaining caller?",
+      "revId": "73691ab284e925fd81a53b186cf3fdf859ae5237",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b178fe_47134e5a",
+        "filename": "xfa/fxfa/parser/cxfa_document.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-16T21:40:38Z",
+      "side": 1,
+      "message": "style",
+      "range": {
+        "startLine": 103,
+        "startChar": 57,
+        "endLine": 103,
+        "endChar": 67
+      },
+      "revId": "73691ab284e925fd81a53b186cf3fdf859ae5237",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
