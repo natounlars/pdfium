@@ -119,21 +119,7 @@ CFX_SizeF CalculateContainerSpecifiedSize(CXFA_Node* pFormNode,
     }
   }
 
-  if (*bContainerWidthAutoSize && eType == XFA_Element::Subform) {
-    std::optional<CXFA_Measurement> maxW =
-        pFormNode->JSObject()->TryMeasure(XFA_Attribute::MaxW, false);
-    if (maxW.has_value() && maxW->GetValue() > kXFALayoutPrecision) {
-      containerSize.width = maxW->ToUnit(XFA_Unit::Pt);
-      *bContainerWidthAutoSize = false;
-    }
 
-    std::optional<CXFA_Measurement> maxH =
-        pFormNode->JSObject()->TryMeasure(XFA_Attribute::MaxH, false);
-    if (maxH.has_value() && maxH->GetValue() > kXFALayoutPrecision) {
-      containerSize.height = maxH->ToUnit(XFA_Unit::Pt);
-      *bContainerHeightAutoSize = false;
-    }
-  }
   return containerSize;
 }
 
@@ -162,6 +148,13 @@ CFX_SizeF CalculateContainerComponentSizeFromContentSize(
         componentSize.width += rightInset->ToUnit(XFA_Unit::Pt);
       }
     }
+
+    std::optional<CXFA_Measurement> maxW =
+        pFormNode->JSObject()->TryMeasure(XFA_Attribute::MaxW, false);
+    if (maxW.has_value() && maxW->GetValue() > kXFALayoutPrecision) {
+      componentSize.width =
+          std::min(componentSize.width, maxW->ToUnit(XFA_Unit::Pt));
+    }
   }
 
   if (bContainerHeightAutoSize) {
@@ -179,6 +172,13 @@ CFX_SizeF CalculateContainerComponentSizeFromContentSize(
       if (bottomInset.has_value()) {
         componentSize.height += bottomInset->ToUnit(XFA_Unit::Pt);
       }
+    }
+
+    std::optional<CXFA_Measurement> maxH =
+        pFormNode->JSObject()->TryMeasure(XFA_Attribute::MaxH, false);
+    if (maxH.has_value() && maxH->GetValue() > kXFALayoutPrecision) {
+      componentSize.height =
+          std::min(componentSize.height, maxH->ToUnit(XFA_Unit::Pt));
     }
   }
   return componentSize;
