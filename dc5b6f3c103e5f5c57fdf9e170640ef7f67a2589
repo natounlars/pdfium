@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075dd83b_4db3e895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-16T14:37:38Z",
+      "side": 1,
+      "message": "Could someone submit to CQ? It seems I don\u0027t have the powers to do so",
+      "revId": "dc5b6f3c103e5f5c57fdf9e170640ef7f67a2589",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
