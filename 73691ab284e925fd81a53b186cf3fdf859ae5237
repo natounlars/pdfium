@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "665d876d_3ed099b2",
+        "filename": "xfa/fxfa/parser/cxfa_document.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-16T22:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2062b74_2b147251",
+      "range": {
+        "startLine": 1799,
+        "startChar": 55,
+        "endLine": 1799,
+        "endChar": 67
+      },
+      "revId": "73691ab284e925fd81a53b186cf3fdf859ae5237",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33c05ed9_5dd1ce3d",
@@ -41,6 +65,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b685f034_526ec39b",
+        "filename": "xfa/fxfa/parser/cxfa_document.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-16T22:01:30Z",
+      "side": 1,
+      "message": "follow-on CL.",
+      "parentUuid": "33c05ed9_5dd1ce3d",
+      "revId": "73691ab284e925fd81a53b186cf3fdf859ae5237",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90b178fe_47134e5a",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-11-16T21:40:38Z",
       "side": 1,
       "message": "style",
+      "range": {
+        "startLine": 103,
+        "startChar": 57,
+        "endLine": 103,
+        "endChar": 67
+      },
+      "revId": "73691ab284e925fd81a53b186cf3fdf859ae5237",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8214c9f1_9733c6bd",
+        "filename": "xfa/fxfa/parser/cxfa_document.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-16T22:01:30Z",
+      "side": 1,
+      "message": "done. both methods.",
+      "parentUuid": "90b178fe_47134e5a",
       "range": {
         "startLine": 103,
         "startChar": 57,
