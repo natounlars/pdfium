@@ -111,7 +111,8 @@ void CPDF_AllStates::ProcessExtGS(const CPDF_Dictionary* pGS,
         RetainPtr<CPDF_Dictionary> pMaskDict = ToDictionary(pObject);
         mutable_general_state().SetSoftMask(pMaskDict);
         if (pMaskDict) {
-          mutable_general_state().SetSMaskMatrix(pParser->GetCurStates()->ctm_);
+          mutable_general_state().SetSMaskMatrix(
+              pParser->GetCurStates()->current_transformation_matrix());
         }
         break;
       }
@@ -179,7 +180,7 @@ void CPDF_AllStates::ResetTextPosition() {
 }
 
 CFX_PointF CPDF_AllStates::GetTransformedTextPosition() const {
-  return ctm_.Transform(text_matrix_.Transform(
+  return graphics_state_.ctm.Transform(text_matrix_.Transform(
       CFX_PointF(text_pos_.x, text_pos_.y + text_rise_)));
 }
 

@@ -15,6 +15,7 @@
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
+#include "core/fxge/cfx_graphicsstate.h"
 #include "core/fxge/cfx_strokestatedata.h"
 #include "xfa/fgas/graphics/cfgas_gecolor.h"
 
@@ -63,8 +64,7 @@ class CFGAS_GEGraphics {
     explicit TInfo(const TInfo& info);
     TInfo& operator=(const TInfo& other);
 
-    CFX_StrokeStateData strokeState;
-    CFX_Matrix CTM;
+    CFX_GraphicsState state;
     bool isActOnDash = false;
     CFGAS_GEColor strokeColor{nullptr};
     CFGAS_GEColor fillColor{nullptr};

@@ -48,6 +48,8 @@ source_set("fxge") {
     "cfx_glyphbitmap.h",
     "cfx_glyphcache.cpp",
     "cfx_glyphcache.h",
+    "cfx_graphicsstate.cpp",
+    "cfx_graphicsstate.h",
     "cfx_path.cpp",
     "cfx_path.h",
     "cfx_renderdevice.cpp",

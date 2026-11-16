@@ -9,6 +9,7 @@
 
 #include "core/fpdfapi/page/cpdf_graphicstates.h"
 #include "core/fxcrt/fx_coordinates.h"
+#include "core/fxge/cfx_graphicsstate.h"
 
 class CPDF_Array;
 class CPDF_Dictionary;
@@ -37,13 +38,18 @@ class CPDF_AllStates {
   const CFX_Matrix& text_matrix() const { return text_matrix_; }
   void set_text_matrix(const CFX_Matrix& matrix) { text_matrix_ = matrix; }
 
-  const CFX_Matrix& current_transformation_matrix() const { return ctm_; }
+  const CFX_Matrix& current_transformation_matrix() const {
+    return graphics_state_.ctm;
+  }
   void set_current_transformation_matrix(const CFX_Matrix& matrix) {
-    ctm_ = matrix;
+    graphics_state_.ctm = matrix;
   }
   void prepend_to_current_transformation_matrix(const CFX_Matrix& matrix) {
-    ctm_ = matrix * ctm_;
+    graphics_state_.ctm = matrix * graphics_state_.ctm;
   }
+
+  const CFX_GraphicsState& graphics_state() const { return graphics_state_; }
+  CFX_GraphicsState& mutable_graphics_state() { return graphics_state_; }
 
   const CFX_Matrix& parent_matrix() const { return parent_matrix_; }
   void set_parent_matrix(const CFX_Matrix& matrix) { parent_matrix_ = matrix; }
@@ -92,8 +98,8 @@ class CPDF_AllStates {
 
  private:
   CPDF_GraphicStates graphic_states_;
+  CFX_GraphicsState graphics_state_;
   CFX_Matrix text_matrix_;
-  CFX_Matrix ctm_;
   CFX_Matrix parent_matrix_;
   CFX_PointF text_pos_;
   CFX_PointF text_line_pos_;

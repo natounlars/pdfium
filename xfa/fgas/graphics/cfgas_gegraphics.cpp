@@ -136,26 +136,27 @@ void CFGAS_GEGraphics::RestoreGraphState() {
 }
 
 void CFGAS_GEGraphics::SetLineCap(CFX_StrokeStateData::LineCap lineCap) {
-  info_.strokeState.set_line_cap(lineCap);
+  info_.state.stroke_state.set_line_cap(lineCap);
 }
 
 void CFGAS_GEGraphics::SetLineDash(std::vector<float> dash_array) {
   // For `dash_array` to be empty, call SetSolidLineDash() instead.
   CHECK(!dash_array.empty());
-  const float scale = info_.isActOnDash ? info_.strokeState.line_width() : 1.0;
+  const float scale =
+      info_.isActOnDash ? info_.state.stroke_state.line_width() : 1.0;
   for (float& f : dash_array) {
     f *= scale;
   }
-  info_.strokeState.set_dash_array(std::move(dash_array));
-  info_.strokeState.set_dash_phase(0);
+  info_.state.stroke_state.set_dash_array(std::move(dash_array));
+  info_.state.stroke_state.set_dash_phase(0);
 }
 
 void CFGAS_GEGraphics::SetSolidLineDash() {
-  info_.strokeState.set_dash_array({});
+  info_.state.stroke_state.set_dash_array({});
 }
 
 void CFGAS_GEGraphics::SetLineWidth(float lineWidth) {
-  info_.strokeState.set_line_width(lineWidth);
+  info_.state.stroke_state.set_line_width(lineWidth);
 }
 
 void CFGAS_GEGraphics::EnableActOnDash() {
@@ -164,10 +165,16 @@ void CFGAS_GEGraphics::EnableActOnDash() {
 
 void CFGAS_GEGraphics::SetStrokeColor(const CFGAS_GEColor& color) {
   info_.strokeColor = color;
+  if (color.GetType() == CFGAS_GEColor::Solid) {
+    info_.state.stroke_color = color.GetArgb();
+  }
 }
 
 void CFGAS_GEGraphics::SetFillColor(const CFGAS_GEColor& color) {
   info_.fillColor = color;
+  if (color.GetType() == CFGAS_GEColor::Solid) {
+    info_.state.fill_color = color.GetArgb();
+  }
 }
 
 void CFGAS_GEGraphics::StrokePath(const CFGAS_GEPath& path,
@@ -182,11 +189,11 @@ void CFGAS_GEGraphics::FillPath(const CFGAS_GEPath& path,
 }
 
 void CFGAS_GEGraphics::ConcatMatrix(const CFX_Matrix& matrix) {
-  info_.CTM.Concat(matrix);
+  info_.state.ctm.Concat(matrix);
 }
 
 const CFX_Matrix* CFGAS_GEGraphics::GetMatrix() const {
-  return &info_.CTM;
+  return &info_.state.ctm;
 }
 
 CFX_RectF CFGAS_GEGraphics::GetClipRect() const {
@@ -210,9 +217,9 @@ void CFGAS_GEGraphics::RenderDeviceStrokePath(const CFGAS_GEPath& path,
     return;
   }
 
-  CFX_Matrix m = info_.CTM;
+  CFX_Matrix m = info_.state.ctm;
   m.Concat(matrix);
-  render_device_->DrawPath(path.GetPath(), &m, &info_.strokeState, 0x0,
+  render_device_->DrawPath(path.GetPath(), &m, &info_.state.stroke_state, 0x0,
                            info_.strokeColor.GetArgb(),
                            CFX_FillRenderOptions());
 }
@@ -221,13 +228,13 @@ void CFGAS_GEGraphics::RenderDeviceFillPath(
     const CFGAS_GEPath& path,
     CFX_FillRenderOptions::FillType fill_type,
     const CFX_Matrix& matrix) {
-  CFX_Matrix m = info_.CTM;
+  CFX_Matrix m = info_.state.ctm;
   m.Concat(matrix);
 
   const CFX_FillRenderOptions fill_options(fill_type);
   switch (info_.fillColor.GetType()) {
     case CFGAS_GEColor::Solid:
-      render_device_->DrawPath(path.GetPath(), &m, &info_.strokeState,
+      render_device_->DrawPath(path.GetPath(), &m, &info_.state.stroke_state,
                                info_.fillColor.GetArgb(), 0x0, fill_options);
       return;
     case CFGAS_GEColor::Pattern:
