@@ -18,9 +18,9 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/fx_font.h"
 #include "fpdfsdk/pwl/cpwl_caret.h"
 #include "fpdfsdk/pwl/cpwl_edit_impl.h"
@@ -164,7 +164,7 @@ void CPWL_Edit::DrawThisAppearance(CFX_RenderDevice* pDevice,
   }
 
   if (draw_border) {
-    CFX_GraphStateData gsd;
+    CFX_StrokeStateData gsd;
     gsd.set_line_width(GetBorderWidth());
     if (border_style == BorderStyle::kDash) {
       gsd.set_dash_array({static_cast<float>(GetBorderDash().nDash),

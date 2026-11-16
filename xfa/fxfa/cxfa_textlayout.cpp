@@ -22,9 +22,9 @@
 #include "core/fxcrt/xml/cfx_xmlnode.h"
 #include "core/fxcrt/xml/cfx_xmltext.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/text_char_pos.h"
 #include "fxjs/xfa/cjx_object.h"
 #include "xfa/fde/cfde_textout.h"
@@ -1359,8 +1359,8 @@ void CXFA_TextLayout::RenderPath(CFX_RenderDevice* pDevice,
     }
   }
 
-  const CFX_GraphStateData graph_state;
-  pDevice->DrawPath(path, &mtDoc2Device, &graph_state, 0, pPiece->dwColor,
+  const CFX_StrokeStateData stroke_state;
+  pDevice->DrawPath(path, &mtDoc2Device, &stroke_state, 0, pPiece->dwColor,
                     CFX_FillRenderOptions());
 }
 

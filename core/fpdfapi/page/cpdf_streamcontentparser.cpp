@@ -47,8 +47,8 @@
 #include "core/fxcrt/scoped_set_insertion.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
-#include "core/fxge/cfx_graphstate.h"
-#include "core/fxge/cfx_graphstatedata.h"
+#include "core/fxge/cfx_strokestate.h"
+#include "core/fxge/cfx_strokestatedata.h"
 
 namespace {
 
@@ -414,7 +414,7 @@ CPDF_StreamContentParser::CPDF_StreamContentParser(
     *cur_states_ = *pStates;
   } else {
     cur_states_->mutable_general_state().Emplace();
-    cur_states_->mutable_graph_state().Emplace();
+    cur_states_->mutable_stroke_state().Emplace();
     cur_states_->mutable_text_state().Emplace();
     cur_states_->mutable_color_state().Emplace();
   }
@@ -590,7 +590,7 @@ void CPDF_StreamContentParser::SetGraphicStates(CPDF_PageObject* pObj,
     pObj->mutable_color_state() = cur_states_->color_state();
   }
   if (bGraph) {
-    pObj->mutable_graph_state() = cur_states_->graph_state();
+    pObj->mutable_stroke_state() = cur_states_->stroke_state();
   }
   if (bText) {
     pObj->mutable_text_state() = cur_states_->text_state();
@@ -820,7 +820,7 @@ void CPDF_StreamContentParser::AddForm(RetainPtr<CPDF_Stream> pStream,
                                        const ByteString& name) {
   CPDF_AllStates status;
   status.mutable_general_state() = cur_states_->general_state();
-  status.mutable_graph_state() = cur_states_->graph_state();
+  status.mutable_stroke_state() = cur_states_->stroke_state();
   status.mutable_color_state() = cur_states_->color_state();
   status.mutable_text_state() = cur_states_->text_state();
   auto form = std::make_unique<CPDF_Form>(document_, page_resources_,
@@ -987,13 +987,13 @@ void CPDF_StreamContentParser::Handle_SetFlat() {
 void CPDF_StreamContentParser::Handle_BeginImageData() {}
 
 void CPDF_StreamContentParser::Handle_SetLineJoin() {
-  cur_states_->mutable_graph_state().SetLineJoin(
-      static_cast<CFX_GraphStateData::LineJoin>(GetInteger(0).value_or(0)));
+  cur_states_->mutable_stroke_state().SetLineJoin(
+      static_cast<CFX_StrokeStateData::LineJoin>(GetInteger(0).value_or(0)));
 }
 
 void CPDF_StreamContentParser::Handle_SetLineCap() {
-  cur_states_->mutable_graph_state().SetLineCap(
-      static_cast<CFX_GraphStateData::LineCap>(GetInteger(0).value_or(0)));
+  cur_states_->mutable_stroke_state().SetLineCap(
+      static_cast<CFX_StrokeStateData::LineCap>(GetInteger(0).value_or(0)));
 }
 
 void CPDF_StreamContentParser::Handle_SetCMYKColor_Fill() {
@@ -1034,7 +1034,7 @@ void CPDF_StreamContentParser::Handle_MoveTo() {
 }
 
 void CPDF_StreamContentParser::Handle_SetMiterLimit() {
-  cur_states_->mutable_graph_state().SetMiterLimit(GetNumber(0));
+  cur_states_->mutable_stroke_state().SetMiterLimit(GetNumber(0));
 }
 
 void CPDF_StreamContentParser::Handle_MarkPlace() {}
@@ -1503,7 +1503,7 @@ void CPDF_StreamContentParser::Handle_CurveTo_23() {
 }
 
 void CPDF_StreamContentParser::Handle_SetLineWidth() {
-  cur_states_->mutable_graph_state().SetLineWidth(GetNumber(0));
+  cur_states_->mutable_stroke_state().SetLineWidth(GetNumber(0));
 }
 
 void CPDF_StreamContentParser::Handle_Clip() {
@@ -1591,8 +1591,8 @@ void CPDF_StreamContentParser::AddPathObject(
 
     CFX_Path::Point& point = path_points.front();
     if (point.type_ != CFX_Path::Point::Type::kMove || !point.close_figure_ ||
-        cur_states_->graph_state().GetLineCap() !=
-            CFX_GraphStateData::LineCap::kRound) {
+        cur_states_->stroke_state().GetLineCap() !=
+            CFX_StrokeStateData::LineCap::kRound) {
       return;
     }
 

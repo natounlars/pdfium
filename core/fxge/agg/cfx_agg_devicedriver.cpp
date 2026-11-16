@@ -23,9 +23,9 @@
 #include "core/fxcrt/zip.h"
 #include "core/fxge/agg/cfx_agg_cliprgn.h"
 #include "core/fxge/agg/cfx_agg_imagerenderer.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/cfx_imagestretcher.h"
 
@@ -299,15 +299,15 @@ void RgbByteOrderTransferBitmap(RetainPtr<CFX_DIBitmap> pBitmap,
 void RasterizeStroke(agg::rasterizer_scanline_aa* rasterizer,
                      agg::path_storage* path_data,
                      const CFX_Matrix* pObject2Device,
-                     const CFX_GraphStateData* pGraphState,
+                     const CFX_StrokeStateData* pStrokeState,
                      float scale,
                      bool bTextMode) {
   agg::line_cap_e cap;
-  switch (pGraphState->line_cap()) {
-    case CFX_GraphStateData::LineCap::kRound:
+  switch (pStrokeState->line_cap()) {
+    case CFX_StrokeStateData::LineCap::kRound:
       cap = agg::round_cap;
       break;
-    case CFX_GraphStateData::LineCap::kSquare:
+    case CFX_StrokeStateData::LineCap::kSquare:
       cap = agg::square_cap;
       break;
     default:
@@ -315,25 +315,25 @@ void RasterizeStroke(agg::rasterizer_scanline_aa* rasterizer,
       break;
   }
   agg::line_join_e join;
-  switch (pGraphState->line_join()) {
-    case CFX_GraphStateData::LineJoin::kRound:
+  switch (pStrokeState->line_join()) {
+    case CFX_StrokeStateData::LineJoin::kRound:
       join = agg::round_join;
       break;
-    case CFX_GraphStateData::LineJoin::kBevel:
+    case CFX_StrokeStateData::LineJoin::kBevel:
       join = agg::bevel_join;
       break;
     default:
       join = agg::miter_join_revert;
       break;
   }
-  float width = pGraphState->line_width() * scale;
+  float width = pStrokeState->line_width() * scale;
   float unit = 1.0f;
   if (pObject2Device) {
     unit =
         1.0f / ((pObject2Device->GetXUnit() + pObject2Device->GetYUnit()) / 2);
   }
   width = std::max(width, unit);
-  const std::vector<float>& dash_array = pGraphState->dash_array();
+  const std::vector<float>& dash_array = pStrokeState->dash_array();
 
   // If the dash pattern cycle is too small (< 0.1 device pixels), render as
   // a solid line instead. This prevents performance issues in AGG while
@@ -374,12 +374,12 @@ void RasterizeStroke(agg::rasterizer_scanline_aa* rasterizer,
       }
       dash.add_dash(fabs(dash_len * scale));
     }
-    dash.dash_start(pGraphState->dash_phase() * scale);
+    dash.dash_start(pStrokeState->dash_phase() * scale);
     using DashStroke = agg::conv_stroke<DashConverter>;
     DashStroke stroke(dash);
     stroke.line_join(join);
     stroke.line_cap(cap);
-    stroke.miter_limit(pGraphState->miter_limit());
+    stroke.miter_limit(pStrokeState->miter_limit());
     stroke.width(width);
     rasterizer->add_path_transformed(stroke, pObject2Device);
     return;
@@ -387,7 +387,7 @@ void RasterizeStroke(agg::rasterizer_scanline_aa* rasterizer,
   agg::conv_stroke<agg::path_storage> stroke(*path_data);
   stroke.line_join(join);
   stroke.line_cap(cap);
-  stroke.miter_limit(pGraphState->miter_limit());
+  stroke.miter_limit(pStrokeState->miter_limit());
   stroke.width(width);
   rasterizer->add_path_transformed(stroke, pObject2Device);
 }
@@ -1140,7 +1140,7 @@ bool CFX_AggDeviceDriver::SetClip_PathFill(
 bool CFX_AggDeviceDriver::SetClip_PathStroke(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState) {
+    const CFX_StrokeStateData* pStrokeState) {
   if (!clip_rgn_) {
     clip_rgn_ =
         std::make_unique<CFX_AggClipRgn>(GetPixelWidth(), GetPixelHeight());
@@ -1149,7 +1149,7 @@ bool CFX_AggDeviceDriver::SetClip_PathStroke(
   agg::rasterizer_scanline_aa rasterizer;
   rasterizer.clip_box(0.0f, 0.0f, static_cast<float>(GetPixelWidth()),
                       static_cast<float>(GetPixelHeight()));
-  RasterizeStroke(&rasterizer, &path_data, pObject2Device, pGraphState, 1.0f,
+  RasterizeStroke(&rasterizer, &path_data, pObject2Device, pStrokeState, 1.0f,
                   false);
   rasterizer.filling_rule(agg::fill_non_zero);
   SetClipMask(rasterizer);
@@ -1188,7 +1188,7 @@ void CFX_AggDeviceDriver::RenderRasterizer(
 
 bool CFX_AggDeviceDriver::DrawPath(const CFX_Path& path,
                                    const CFX_Matrix* pObject2Device,
-                                   const CFX_GraphStateData* pGraphState,
+                                   const CFX_StrokeStateData* pStrokeState,
                                    uint32_t fill_color,
                                    uint32_t stroke_color,
                                    bool group_knockout,
@@ -1210,7 +1210,7 @@ bool CFX_AggDeviceDriver::DrawPath(const CFX_Path& path,
                      /*bGroupKnockout=*/false);
   }
   int stroke_alpha = FXARGB_A(stroke_color);
-  if (!pGraphState || !stroke_alpha) {
+  if (!pStrokeState || !stroke_alpha) {
     return true;
   }
 
@@ -1219,7 +1219,7 @@ bool CFX_AggDeviceDriver::DrawPath(const CFX_Path& path,
     agg::rasterizer_scanline_aa rasterizer;
     rasterizer.clip_box(0.0f, 0.0f, static_cast<float>(GetPixelWidth()),
                         static_cast<float>(GetPixelHeight()));
-    RasterizeStroke(&rasterizer, &path_data, nullptr, pGraphState, 1,
+    RasterizeStroke(&rasterizer, &path_data, nullptr, pStrokeState, 1,
                     fill_options.stroke_text_mode);
     RenderRasterizer(rasterizer, stroke_color, fill_options.full_cover,
                      group_knockout);
@@ -1241,7 +1241,7 @@ bool CFX_AggDeviceDriver::DrawPath(const CFX_Path& path,
   agg::rasterizer_scanline_aa rasterizer;
   rasterizer.clip_box(0.0f, 0.0f, static_cast<float>(GetPixelWidth()),
                       static_cast<float>(GetPixelHeight()));
-  RasterizeStroke(&rasterizer, &path_data, &matrix2, pGraphState, matrix1.a,
+  RasterizeStroke(&rasterizer, &path_data, &matrix2, pStrokeState, matrix1.a,
                   fill_options.stroke_text_mode);
   RenderRasterizer(rasterizer, stroke_color, fill_options.full_cover,
                    group_knockout);

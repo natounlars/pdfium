@@ -10,9 +10,9 @@
 #include <utility>
 
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 
 CPWL_Caret::CPWL_Caret(
     const CreateParams& cp,
@@ -49,7 +49,7 @@ void CPWL_Caret::DrawThisAppearance(CFX_RenderDevice* pDevice,
   path.AppendPoint(CFX_PointF(fCaretX, fCaretTop),
                    CFX_Path::Point::Type::kLine);
 
-  CFX_GraphStateData gsd;
+  CFX_StrokeStateData gsd;
   gsd.set_line_width(width_);
   pDevice->DrawPath(path, &mtUser2Device, &gsd, 0, ArgbEncode(255, 0, 0, 0),
                     CFX_FillRenderOptions::EvenOddOptions());

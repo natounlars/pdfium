@@ -32,10 +32,10 @@ void CPDF_PathObject::CalcBoundingBox() {
     return;
   }
   CFX_FloatRect rect;
-  float width = graph_state().GetLineWidth();
+  float width = stroke_state().GetLineWidth();
   if (stroke_ && width != 0) {
-    rect =
-        path_.GetBoundingBoxForStrokePath(width, graph_state().GetMiterLimit());
+    rect = path_.GetBoundingBoxForStrokePath(width,
+                                             stroke_state().GetMiterLimit());
   } else {
     rect = path_.GetBoundingBox();
   }

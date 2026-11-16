@@ -11,9 +11,9 @@
 
 #include "core/fpdfapi/font/cpdf_font.h"
 #include "core/fpdfapi/render/cpdf_renderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/cfx_textrenderoptions.h"
 #include "core/fxge/fx_font.h"
 #include "core/fxge/text_char_pos.h"
@@ -57,7 +57,7 @@ bool CPDF_TextRenderer::DrawTextPath(
     float font_size,
     const CFX_Matrix& mtText2User,
     const CFX_Matrix* pUser2Device,
-    const CFX_GraphStateData* pGraphState,
+    const CFX_StrokeStateData* pStrokeState,
     FX_ARGB fill_argb,
     FX_ARGB stroke_argb,
     CFX_Path* pClippingPath,
@@ -80,7 +80,7 @@ bool CPDF_TextRenderer::DrawTextPath(
     CFX_Font* font = GetFont(pFont, fontPosition);
     if (!pDevice->DrawTextPath(
             pdfium::span(pos).subspan(startIndex, i - startIndex), font,
-            font_size, mtText2User, pUser2Device, pGraphState, fill_argb,
+            font_size, mtText2User, pUser2Device, pStrokeState, fill_argb,
             stroke_argb, pClippingPath, fill_options)) {
       bDraw = false;
     }
@@ -89,7 +89,7 @@ bool CPDF_TextRenderer::DrawTextPath(
   }
   CFX_Font* font = GetFont(pFont, fontPosition);
   if (!pDevice->DrawTextPath(pdfium::span(pos).subspan(startIndex), font,
-                             font_size, mtText2User, pUser2Device, pGraphState,
+                             font_size, mtText2User, pUser2Device, pStrokeState,
                              fill_argb, stroke_argb, pClippingPath,
                              fill_options)) {
     bDraw = false;

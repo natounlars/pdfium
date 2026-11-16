@@ -20,7 +20,7 @@
 class CFX_DIBBase;
 class CFX_DIBitmap;
 class CFX_Font;
-class CFX_GraphStateData;
+class CFX_StrokeStateData;
 class CFX_Matrix;
 class CFX_Path;
 class CPDF_ShadingPattern;
@@ -93,10 +93,10 @@ class RenderDeviceDriverIface {
                                 const CFX_FillRenderOptions& fill_options) = 0;
   virtual bool SetClip_PathStroke(const CFX_Path& path,
                                   const CFX_Matrix* pObject2Device,
-                                  const CFX_GraphStateData* pGraphState);
+                                  const CFX_StrokeStateData* pStrokeState);
   virtual bool DrawPath(const CFX_Path& path,
                         const CFX_Matrix* pObject2Device,
-                        const CFX_GraphStateData* pGraphState,
+                        const CFX_StrokeStateData* pStrokeState,
                         uint32_t fill_color,
                         uint32_t stroke_color,
                         bool group_knockout,

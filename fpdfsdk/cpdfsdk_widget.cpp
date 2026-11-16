@@ -27,9 +27,9 @@
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "fpdfsdk/cpdfsdk_appstream.h"
 #include "fpdfsdk/cpdfsdk_formfillenvironment.h"
 #include "fpdfsdk/cpdfsdk_interactiveform.h"
@@ -961,7 +961,7 @@ void CPDFSDK_Widget::DrawAppearance(CFX_RenderDevice* pDevice,
        fieldType == FormFieldType::kRadioButton) &&
       mode == CPDF_Annot::AppearanceMode::kNormal &&
       !IsWidgetAppearanceValid(CPDF_Annot::AppearanceMode::kNormal)) {
-    CFX_GraphStateData gsd;
+    CFX_StrokeStateData gsd;
     gsd.set_line_width(0.0f);
 
     CFX_Path path;

@@ -11,7 +11,7 @@
 #include "core/fpdfapi/page/cpdf_colorstate.h"
 #include "core/fpdfapi/page/cpdf_generalstate.h"
 #include "core/fpdfapi/page/cpdf_textstate.h"
-#include "core/fxge/cfx_graphstate.h"
+#include "core/fxge/cfx_strokestate.h"
 
 class CPDF_GraphicStates {
  public:
@@ -25,8 +25,8 @@ class CPDF_GraphicStates {
   const CPDF_ClipPath& clip_path() const { return clip_path_; }
   CPDF_ClipPath& mutable_clip_path() { return clip_path_; }
 
-  const CFX_GraphState& graph_state() const { return graph_state_; }
-  CFX_GraphState& mutable_graph_state() { return graph_state_; }
+  const CFX_StrokeState& stroke_state() const { return stroke_state_; }
+  CFX_StrokeState& mutable_stroke_state() { return stroke_state_; }
 
   const CPDF_ColorState& color_state() const { return color_state_; }
   CPDF_ColorState& mutable_color_state() { return color_state_; }
@@ -39,7 +39,7 @@ class CPDF_GraphicStates {
 
  private:
   CPDF_ClipPath clip_path_;
-  CFX_GraphState graph_state_;
+  CFX_StrokeState stroke_state_;
   CPDF_ColorState color_state_;
   CPDF_TextState text_state_;
   CPDF_GeneralState general_state_;

@@ -15,7 +15,7 @@
 #include "core/fxge/dib/fx_dib.h"
 
 class CFX_RenderDevice;
-class CFX_GraphStateData;
+class CFX_StrokeStateData;
 class CFX_Path;
 class CPDF_RenderOptions;
 class CPDF_Font;
@@ -40,7 +40,7 @@ class CPDF_TextRenderer {
                            float font_size,
                            const CFX_Matrix& mtText2User,
                            const CFX_Matrix* pUser2Device,
-                           const CFX_GraphStateData* pGraphState,
+                           const CFX_StrokeStateData* pStrokeState,
                            FX_ARGB fill_argb,
                            FX_ARGB stroke_argb,
                            CFX_Path* pClippingPath,

@@ -43,9 +43,9 @@
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_font.h"
 #include "core/fxge/cfx_gemodule.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/cfx_substfont.h"
 #include "core/fxge/cfx_textrenderoptions.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
@@ -489,17 +489,17 @@ void ClipAngledGradient(pdfium::span<const SkPoint, 2> pts,
   clip->lineTo(IntersectSides(rect_pts[maxBounds], slope, startEdgePt));
 }
 
-// Converts CFX_GraphStateData+CFX_FillRenderOptions into SkPaint
+// Converts CFX_StrokeStateData+CFX_FillRenderOptions into SkPaint
 void SetupStrokePaint(SkPaint* stroke_paint,
-                      const CFX_GraphStateData* stroke_options,
+                      const CFX_StrokeStateData* stroke_options,
                       const SkMatrix& transform_matrix,
                       const CFX_FillRenderOptions& fill_options) {
   SkPaint::Cap cap;
   switch (stroke_options->line_cap()) {
-    case CFX_GraphStateData::LineCap::kRound:
+    case CFX_StrokeStateData::LineCap::kRound:
       cap = SkPaint::kRound_Cap;
       break;
-    case CFX_GraphStateData::LineCap::kSquare:
+    case CFX_StrokeStateData::LineCap::kSquare:
       cap = SkPaint::kSquare_Cap;
       break;
     default:
@@ -508,10 +508,10 @@ void SetupStrokePaint(SkPaint* stroke_paint,
   }
   SkPaint::Join join;
   switch (stroke_options->line_join()) {
-    case CFX_GraphStateData::LineJoin::kRound:
+    case CFX_StrokeStateData::LineJoin::kRound:
       join = SkPaint::kRound_Join;
       break;
-    case CFX_GraphStateData::LineJoin::kBevel:
+    case CFX_StrokeStateData::LineJoin::kBevel:
       join = SkPaint::kBevel_Join;
       break;
     default:
@@ -1121,14 +1121,15 @@ bool CFX_SkiaDeviceDriver::SetClip_PathFill(
 }
 
 bool CFX_SkiaDeviceDriver::SetClip_PathStroke(
-    const CFX_Path& path,                  // path info
-    const CFX_Matrix* pObject2Device,      // required transformation
-    const CFX_GraphStateData* pGraphState  // graphic state, for pen attributes
+    const CFX_Path& path,              // path info
+    const CFX_Matrix* pObject2Device,  // required transformation
+    const CFX_StrokeStateData*
+        pStrokeState  // graphic state, for pen attributes
 ) {
   SkPath skPath = BuildAndFinishPath(path);
   SkMatrix skMatrix = ToSkMatrix(*pObject2Device);
   SkPaint skPaint;
-  SetupStrokePaint(&skPaint, pGraphState, skMatrix, CFX_FillRenderOptions());
+  SetupStrokePaint(&skPaint, pStrokeState, skMatrix, CFX_FillRenderOptions());
   SkPathBuilder dst_path;
   skpathutils::FillPathWithPaint(skPath, skPaint, &dst_path);
   dst_path.transform(skMatrix);
@@ -1139,7 +1140,7 @@ bool CFX_SkiaDeviceDriver::SetClip_PathStroke(
 
 bool CFX_SkiaDeviceDriver::DrawPath(const CFX_Path& cfx_path,
                                     const CFX_Matrix* cfx_transform_matrix,
-                                    const CFX_GraphStateData* stroke_options,
+                                    const CFX_StrokeStateData* stroke_options,
                                     uint32_t fill_color,
                                     uint32_t stroke_color,
                                     bool group_knockout,
@@ -1160,8 +1161,8 @@ bool CFX_SkiaDeviceDriver::DrawPath(const CFX_Path& cfx_path,
   SkPaint stroke_paint = path_paint;
   int stroke_alpha = FXARGB_A(stroke_color);
   if (stroke_alpha) {
-    const CFX_GraphStateData stroke_options_copy =
-        stroke_options ? *stroke_options : CFX_GraphStateData();
+    const CFX_StrokeStateData stroke_options_copy =
+        stroke_options ? *stroke_options : CFX_StrokeStateData();
     SetupStrokePaint(&stroke_paint, &stroke_options_copy, transform_matrix,
                      fill_options);
   }

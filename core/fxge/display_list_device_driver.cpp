@@ -15,8 +15,8 @@
 #include "core/fxcrt/span.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_font.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/text_char_pos.h"
@@ -97,25 +97,25 @@ const char* FormatFillType(CFX_FillRenderOptions::FillType fill_type) {
   return "no-fill";
 }
 
-const char* FormatLineCap(CFX_GraphStateData::LineCap line_cap) {
-  if (line_cap == CFX_GraphStateData::LineCap::kRound) {
+const char* FormatLineCap(CFX_StrokeStateData::LineCap line_cap) {
+  if (line_cap == CFX_StrokeStateData::LineCap::kRound) {
     return "round";
   }
-  if (line_cap == CFX_GraphStateData::LineCap::kSquare) {
+  if (line_cap == CFX_StrokeStateData::LineCap::kSquare) {
     return "square";
   }
-  CHECK_EQ(line_cap, CFX_GraphStateData::LineCap::kButt);
+  CHECK_EQ(line_cap, CFX_StrokeStateData::LineCap::kButt);
   return "butt";
 }
 
-const char* FormatLineJoin(CFX_GraphStateData::LineJoin line_join) {
-  if (line_join == CFX_GraphStateData::LineJoin::kRound) {
+const char* FormatLineJoin(CFX_StrokeStateData::LineJoin line_join) {
+  if (line_join == CFX_StrokeStateData::LineJoin::kRound) {
     return "round";
   }
-  if (line_join == CFX_GraphStateData::LineJoin::kBevel) {
+  if (line_join == CFX_StrokeStateData::LineJoin::kBevel) {
     return "bevel";
   }
-  CHECK_EQ(line_join, CFX_GraphStateData::LineJoin::kMiter);
+  CHECK_EQ(line_join, CFX_StrokeStateData::LineJoin::kMiter);
   return "miter";
 }
 
@@ -194,7 +194,7 @@ bool DisplayListDeviceDriver::SetClip_PathFill(
 bool DisplayListDeviceDriver::SetClip_PathStroke(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState) {
+    const CFX_StrokeStateData* pStrokeState) {
   pdfium::ScopedLocale scoped_locale("C");
   ByteString mat_str =
       pObject2Device ? FormatMatrix(*pObject2Device) : ByteString("none");
@@ -207,7 +207,7 @@ bool DisplayListDeviceDriver::SetClip_PathStroke(
 bool DisplayListDeviceDriver::DrawPath(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState,
+    const CFX_StrokeStateData* pStrokeState,
     uint32_t fill_color,
     uint32_t stroke_color,
     bool group_knockout,
@@ -216,12 +216,12 @@ bool DisplayListDeviceDriver::DrawPath(
   ByteString mat_str =
       pObject2Device ? FormatMatrix(*pObject2Device) : ByteString("none");
   ByteString stroke_str;
-  if (pGraphState) {
-    const char* cap = FormatLineCap(pGraphState->line_cap());
-    const char* join = FormatLineJoin(pGraphState->line_join());
+  if (pStrokeState) {
+    const char* cap = FormatLineCap(pStrokeState->line_cap());
+    const char* join = FormatLineJoin(pStrokeState->line_join());
     stroke_str = ByteString::Format("width=%.4f cap=%s join=%s miter=%.4f",
-                                    pGraphState->line_width(), cap, join,
-                                    pGraphState->miter_limit());
+                                    pStrokeState->line_width(), cap, join,
+                                    pStrokeState->miter_limit());
   } else {
     stroke_str = "none";
   }

@@ -1162,7 +1162,7 @@ FPDFPageObj_SetStrokeWidth(FPDF_PAGEOBJECT page_object, float width) {
     return false;
   }
 
-  pPageObj->mutable_graph_state().SetLineWidth(width);
+  pPageObj->mutable_stroke_state().SetLineWidth(width);
   pPageObj->SetDirty(true);
   return true;
 }
@@ -1174,14 +1174,14 @@ FPDFPageObj_GetStrokeWidth(FPDF_PAGEOBJECT page_object, float* width) {
     return false;
   }
 
-  *width = pPageObj->graph_state().GetLineWidth();
+  *width = pPageObj->stroke_state().GetLineWidth();
   return true;
 }
 
 FPDF_EXPORT int FPDF_CALLCONV
 FPDFPageObj_GetLineJoin(FPDF_PAGEOBJECT page_object) {
   auto* pPageObj = CPDFPageObjectFromFPDFPageObject(page_object);
-  return pPageObj ? static_cast<int>(pPageObj->graph_state().GetLineJoin())
+  return pPageObj ? static_cast<int>(pPageObj->stroke_state().GetLineJoin())
                   : -1;
 }
 
@@ -1196,8 +1196,8 @@ FPDFPageObj_SetLineJoin(FPDF_PAGEOBJECT page_object, int line_join) {
     return false;
   }
 
-  pPageObj->mutable_graph_state().SetLineJoin(
-      static_cast<CFX_GraphStateData::LineJoin>(line_join));
+  pPageObj->mutable_stroke_state().SetLineJoin(
+      static_cast<CFX_StrokeStateData::LineJoin>(line_join));
   pPageObj->SetDirty(true);
   return true;
 }
@@ -1205,7 +1205,8 @@ FPDFPageObj_SetLineJoin(FPDF_PAGEOBJECT page_object, int line_join) {
 FPDF_EXPORT int FPDF_CALLCONV
 FPDFPageObj_GetLineCap(FPDF_PAGEOBJECT page_object) {
   auto* pPageObj = CPDFPageObjectFromFPDFPageObject(page_object);
-  return pPageObj ? static_cast<int>(pPageObj->graph_state().GetLineCap()) : -1;
+  return pPageObj ? static_cast<int>(pPageObj->stroke_state().GetLineCap())
+                  : -1;
 }
 
 FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
@@ -1219,8 +1220,8 @@ FPDFPageObj_SetLineCap(FPDF_PAGEOBJECT page_object, int line_cap) {
       line_cap > FPDF_LINECAP_PROJECTING_SQUARE) {
     return false;
   }
-  pPageObj->mutable_graph_state().SetLineCap(
-      static_cast<CFX_GraphStateData::LineCap>(line_cap));
+  pPageObj->mutable_stroke_state().SetLineCap(
+      static_cast<CFX_StrokeStateData::LineCap>(line_cap));
   pPageObj->SetDirty(true);
   return true;
 }
@@ -1232,7 +1233,7 @@ FPDFPageObj_GetDashPhase(FPDF_PAGEOBJECT page_object, float* phase) {
     return false;
   }
 
-  *phase = pPageObj->graph_state().GetLineDashPhase();
+  *phase = pPageObj->stroke_state().GetLineDashPhase();
   return true;
 }
 
@@ -1243,7 +1244,7 @@ FPDFPageObj_SetDashPhase(FPDF_PAGEOBJECT page_object, float phase) {
     return false;
   }
 
-  pPageObj->mutable_graph_state().SetLineDashPhase(phase);
+  pPageObj->mutable_stroke_state().SetLineDashPhase(phase);
   pPageObj->SetDirty(true);
   return true;
 }
@@ -1252,7 +1253,7 @@ FPDF_EXPORT int FPDF_CALLCONV
 FPDFPageObj_GetDashCount(FPDF_PAGEOBJECT page_object) {
   auto* pPageObj = CPDFPageObjectFromFPDFPageObject(page_object);
   return pPageObj ? pdfium::checked_cast<int>(
-                        pPageObj->graph_state().GetLineDashSize())
+                        pPageObj->stroke_state().GetLineDashSize())
                   : -1;
 }
 
@@ -1270,7 +1271,7 @@ FPDFPageObj_GetDashArray(FPDF_PAGEOBJECT page_object,
 
   // SAFETY: required from caller.
   auto result_span = UNSAFE_BUFFERS(pdfium::span(dash_array, dash_count));
-  auto dash_vector = pPageObj->graph_state().GetLineDashArray();
+  auto dash_vector = pPageObj->stroke_state().GetLineDashArray();
   return fxcrt::try_spancpy(result_span, pdfium::span(dash_vector));
 }
 
@@ -1293,7 +1294,7 @@ FPDFPageObj_SetDashArray(FPDF_PAGEOBJECT page_object,
     dashes.reserve(dash_count);
     dashes.assign(dash_array, UNSAFE_TODO(dash_array + dash_count));
   }
-  pPageObj->mutable_graph_state().SetLineDash(dashes, phase);
+  pPageObj->mutable_stroke_state().SetLineDash(dashes, phase);
   pPageObj->SetDirty(true);
   return true;
 }

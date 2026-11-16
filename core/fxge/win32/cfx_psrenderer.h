@@ -23,7 +23,7 @@
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
-#include "core/fxge/cfx_graphstatedata.h"
+#include "core/fxge/cfx_strokestatedata.h"
 
 class CFX_DIBBase;
 class CFX_Font;
@@ -62,11 +62,11 @@ class CFX_PSRenderer {
                         const CFX_FillRenderOptions& fill_options);
   void SetClip_PathStroke(const CFX_Path& path,
                           const CFX_Matrix* pObject2Device,
-                          const CFX_GraphStateData* pGraphState);
+                          const CFX_StrokeStateData* pStrokeState);
   FX_RECT GetClipBox() const { return clip_box_; }
   bool DrawPath(const CFX_Path& path,
                 const CFX_Matrix* pObject2Device,
-                const CFX_GraphStateData* pGraphState,
+                const CFX_StrokeStateData* pStrokeState,
                 uint32_t fill_color,
                 uint32_t stroke_color,
                 const CFX_FillRenderOptions& fill_options);
@@ -132,7 +132,7 @@ class CFX_PSRenderer {
   void StartRendering();
   void EndRendering();
   void OutputPath(const CFX_Path& path, const CFX_Matrix* pObject2Device);
-  void SetGraphState(const CFX_GraphStateData* pGraphState);
+  void SetStrokeState(const CFX_StrokeStateData* pStrokeState);
   void SetColor(uint32_t color);
   void FindPSFontGlyph(CFX_GlyphCache* pGlyphCache,
                        CFX_Font* font,
@@ -158,12 +158,12 @@ class CFX_PSRenderer {
   void WriteString(ByteStringView str);
 
   bool inited_ = false;
-  bool graph_state_set_ = false;
+  bool stroke_state_set_ = false;
   bool color_set_ = false;
   std::optional<RenderingLevel> level_;
   uint32_t last_color_ = 0;
   FX_RECT clip_box_;
-  CFX_GraphStateData cur_graph_state_;
+  CFX_StrokeStateData cur_stroke_state_;
   UnownedPtr<CFX_PSFontTracker> const font_tracker_;
   UnownedPtr<const EncoderIface> const encoder_iface_;
   RetainPtr<IFX_RetainableWriteStream> stream_;

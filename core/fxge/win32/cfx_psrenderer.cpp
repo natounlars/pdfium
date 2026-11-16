@@ -309,7 +309,7 @@ void CFX_PSRenderer::RestoreState(bool bKeepSaved) {
   }
 
   color_set_ = false;
-  graph_state_set_ = false;
+  stroke_state_set_ = false;
   if (clip_box_stack_.empty()) {
     return;
   }
@@ -388,11 +388,12 @@ void CFX_PSRenderer::SetClip_PathFill(
   WriteString(" n\n");
 }
 
-void CFX_PSRenderer::SetClip_PathStroke(const CFX_Path& path,
-                                        const CFX_Matrix* pObject2Device,
-                                        const CFX_GraphStateData* pGraphState) {
+void CFX_PSRenderer::SetClip_PathStroke(
+    const CFX_Path& path,
+    const CFX_Matrix* pObject2Device,
+    const CFX_StrokeStateData* pStrokeState) {
   StartRendering();
-  SetGraphState(pGraphState);
+  SetStrokeState(pStrokeState);
 
   fxcrt::ostringstream buf;
   buf << "mx Cm [" << pObject2Device->a << " " << pObject2Device->b << " "
@@ -402,7 +403,7 @@ void CFX_PSRenderer::SetClip_PathStroke(const CFX_Path& path,
 
   OutputPath(path, nullptr);
   CFX_FloatRect rect = path.GetBoundingBoxForStrokePath(
-      pGraphState->line_width(), pGraphState->miter_limit());
+      pStrokeState->line_width(), pStrokeState->miter_limit());
   clip_box_.Intersect(pObject2Device->TransformRect(rect).GetOuterRect());
 
   WriteString("strokepath W n sm\n");
@@ -410,7 +411,7 @@ void CFX_PSRenderer::SetClip_PathStroke(const CFX_Path& path,
 
 bool CFX_PSRenderer::DrawPath(const CFX_Path& path,
                               const CFX_Matrix* pObject2Device,
-                              const CFX_GraphStateData* pGraphState,
+                              const CFX_StrokeStateData* pStrokeState,
                               uint32_t fill_color,
                               uint32_t stroke_color,
                               const CFX_FillRenderOptions& fill_options) {
@@ -428,7 +429,7 @@ bool CFX_PSRenderer::DrawPath(const CFX_Path& path,
   }
 
   if (stroke_alpha) {
-    SetGraphState(pGraphState);
+    SetStrokeState(pStrokeState);
     if (pObject2Device) {
       fxcrt::ostringstream buf;
       buf << "mx Cm [" << pObject2Device->a << " " << pObject2Device->b << " "
@@ -470,34 +471,34 @@ bool CFX_PSRenderer::DrawPath(const CFX_Path& path,
   return true;
 }
 
-void CFX_PSRenderer::SetGraphState(const CFX_GraphStateData* pGraphState) {
+void CFX_PSRenderer::SetStrokeState(const CFX_StrokeStateData* pStrokeState) {
   fxcrt::ostringstream buf;
-  if (!graph_state_set_ ||
-      cur_graph_state_.line_cap() != pGraphState->line_cap()) {
-    buf << static_cast<int>(pGraphState->line_cap()) << " J\n";
+  if (!stroke_state_set_ ||
+      cur_stroke_state_.line_cap() != pStrokeState->line_cap()) {
+    buf << static_cast<int>(pStrokeState->line_cap()) << " J\n";
   }
-  if (!graph_state_set_ ||
-      cur_graph_state_.dash_array() != pGraphState->dash_array()) {
+  if (!stroke_state_set_ ||
+      cur_stroke_state_.dash_array() != pStrokeState->dash_array()) {
     buf << "[";
-    for (float dash : pGraphState->dash_array()) {
+    for (float dash : pStrokeState->dash_array()) {
       buf << dash << " ";
     }
-    buf << "]" << pGraphState->dash_phase() << " d\n";
+    buf << "]" << pStrokeState->dash_phase() << " d\n";
   }
-  if (!graph_state_set_ ||
-      cur_graph_state_.line_join() != pGraphState->line_join()) {
-    buf << static_cast<int>(pGraphState->line_join()) << " j\n";
+  if (!stroke_state_set_ ||
+      cur_stroke_state_.line_join() != pStrokeState->line_join()) {
+    buf << static_cast<int>(pStrokeState->line_join()) << " j\n";
   }
-  if (!graph_state_set_ ||
-      cur_graph_state_.line_width() != pGraphState->line_width()) {
-    buf << pGraphState->line_width() << " w\n";
+  if (!stroke_state_set_ ||
+      cur_stroke_state_.line_width() != pStrokeState->line_width()) {
+    buf << pStrokeState->line_width() << " w\n";
   }
-  if (!graph_state_set_ ||
-      cur_graph_state_.miter_limit() != pGraphState->miter_limit()) {
-    buf << pGraphState->miter_limit() << " M\n";
+  if (!stroke_state_set_ ||
+      cur_stroke_state_.miter_limit() != pStrokeState->miter_limit()) {
+    buf << pStrokeState->miter_limit() << " M\n";
   }
-  cur_graph_state_ = *pGraphState;
-  graph_state_set_ = true;
+  cur_stroke_state_ = *pStrokeState;
+  stroke_state_set_ = true;
   WriteStream(buf);
 }
 

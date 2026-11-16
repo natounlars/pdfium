@@ -135,27 +135,27 @@ void CFGAS_GEGraphics::RestoreGraphState() {
   return;
 }
 
-void CFGAS_GEGraphics::SetLineCap(CFX_GraphStateData::LineCap lineCap) {
-  info_.graphState.set_line_cap(lineCap);
+void CFGAS_GEGraphics::SetLineCap(CFX_StrokeStateData::LineCap lineCap) {
+  info_.strokeState.set_line_cap(lineCap);
 }
 
 void CFGAS_GEGraphics::SetLineDash(std::vector<float> dash_array) {
   // For `dash_array` to be empty, call SetSolidLineDash() instead.
   CHECK(!dash_array.empty());
-  const float scale = info_.isActOnDash ? info_.graphState.line_width() : 1.0;
+  const float scale = info_.isActOnDash ? info_.strokeState.line_width() : 1.0;
   for (float& f : dash_array) {
     f *= scale;
   }
-  info_.graphState.set_dash_array(std::move(dash_array));
-  info_.graphState.set_dash_phase(0);
+  info_.strokeState.set_dash_array(std::move(dash_array));
+  info_.strokeState.set_dash_phase(0);
 }
 
 void CFGAS_GEGraphics::SetSolidLineDash() {
-  info_.graphState.set_dash_array({});
+  info_.strokeState.set_dash_array({});
 }
 
 void CFGAS_GEGraphics::SetLineWidth(float lineWidth) {
-  info_.graphState.set_line_width(lineWidth);
+  info_.strokeState.set_line_width(lineWidth);
 }
 
 void CFGAS_GEGraphics::EnableActOnDash() {
@@ -212,7 +212,7 @@ void CFGAS_GEGraphics::RenderDeviceStrokePath(const CFGAS_GEPath& path,
 
   CFX_Matrix m = info_.CTM;
   m.Concat(matrix);
-  render_device_->DrawPath(path.GetPath(), &m, &info_.graphState, 0x0,
+  render_device_->DrawPath(path.GetPath(), &m, &info_.strokeState, 0x0,
                            info_.strokeColor.GetArgb(),
                            CFX_FillRenderOptions());
 }
@@ -227,7 +227,7 @@ void CFGAS_GEGraphics::RenderDeviceFillPath(
   const CFX_FillRenderOptions fill_options(fill_type);
   switch (info_.fillColor.GetType()) {
     case CFGAS_GEColor::Solid:
-      render_device_->DrawPath(path.GetPath(), &m, &info_.graphState,
+      render_device_->DrawPath(path.GetPath(), &m, &info_.strokeState,
                                info_.fillColor.GetArgb(), 0x0, fill_options);
       return;
     case CFGAS_GEColor::Pattern:

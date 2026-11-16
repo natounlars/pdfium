@@ -18,8 +18,8 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_safe_types.h"
-#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/notreached.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/ptr_util.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/zip.h"
@@ -30,8 +30,8 @@
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_glyphbitmap.h"
 #include "core/fxge/cfx_glyphcache.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/cfx_textrenderoptions.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/fx_font.h"
@@ -607,8 +607,8 @@ bool CFX_RenderDevice::SetClip_PathFill(
 bool CFX_RenderDevice::SetClip_PathStroke(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState) {
-  if (!device_driver_->SetClip_PathStroke(path, pObject2Device, pGraphState)) {
+    const CFX_StrokeStateData* pStrokeState) {
+  if (!device_driver_->SetClip_PathStroke(path, pObject2Device, pStrokeState)) {
     return false;
   }
 
@@ -634,14 +634,14 @@ void CFX_RenderDevice::UpdateClipBox() {
 
 bool CFX_RenderDevice::DrawPath(const CFX_Path& path,
                                 const CFX_Matrix* pObject2Device,
-                                const CFX_GraphStateData* pGraphState,
+                                const CFX_StrokeStateData* pStrokeState,
                                 uint32_t fill_color,
                                 uint32_t stroke_color,
                                 const CFX_FillRenderOptions& fill_options) {
   const bool fill =
       fill_options.fill_type != CFX_FillRenderOptions::FillType::kNoFill;
   uint8_t fill_alpha = fill ? FXARGB_A(fill_color) : 0;
-  uint8_t stroke_alpha = pGraphState ? FXARGB_A(stroke_color) : 0;
+  uint8_t stroke_alpha = pStrokeState ? FXARGB_A(stroke_color) : 0;
   pdfium::span<const CFX_Path::Point> points = path.GetPoints();
   if (stroke_alpha == 0 && points.size() == 2) {
     CFX_PointF pos1 = points[0].point_;
@@ -755,22 +755,23 @@ bool CFX_RenderDevice::DrawPath(const CFX_Path& path,
     if (render_cap_fillstroke_path_) {
       const bool using_skia = CFX_GEModule::IsSkiaRenderer();
       return device_driver_->DrawPath(
-          path, pObject2Device, pGraphState, fill_color, stroke_color,
+          path, pObject2Device, pStrokeState, fill_color, stroke_color,
           using_skia || group_knockout_, fill_options);
     }
 #endif  // defined(PDF_USE_SKIA)
-    return DrawFillStrokePath(path, pObject2Device, pGraphState, fill_color,
+    return DrawFillStrokePath(path, pObject2Device, pStrokeState, fill_color,
                               stroke_color, fill_options);
   }
-  return device_driver_->DrawPath(path, pObject2Device, pGraphState, fill_color,
-                                  stroke_color, group_knockout_, fill_options);
+  return device_driver_->DrawPath(path, pObject2Device, pStrokeState,
+                                  fill_color, stroke_color, group_knockout_,
+                                  fill_options);
 }
 
 // This can be removed once PDFium entirely relies on Skia
 bool CFX_RenderDevice::DrawFillStrokePath(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState,
+    const CFX_StrokeStateData* pStrokeState,
     uint32_t fill_color,
     uint32_t stroke_color,
     const CFX_FillRenderOptions& fill_options) {
@@ -778,9 +779,9 @@ bool CFX_RenderDevice::DrawFillStrokePath(
     return false;
   }
   CFX_FloatRect bbox;
-  if (pGraphState) {
-    bbox = path.GetBoundingBoxForStrokePath(pGraphState->line_width(),
-                                            pGraphState->miter_limit());
+  if (pStrokeState) {
+    bbox = path.GetBoundingBoxForStrokePath(pStrokeState->line_width(),
+                                            pStrokeState->miter_limit());
   } else {
     bbox = path.GetBoundingBox();
   }
@@ -818,7 +819,7 @@ bool CFX_RenderDevice::DrawFillStrokePath(
   }
   matrix.Translate(-rect.left, -rect.top);
   if (!bitmap_device->GetDeviceDriver()->DrawPath(
-          path, &matrix, pGraphState, fill_color, stroke_color,
+          path, &matrix, pStrokeState, fill_color, stroke_color,
           /*group_knockout=*/true, fill_options)) {
     return false;
   }
@@ -869,11 +870,11 @@ bool CFX_RenderDevice::DrawCosmeticLine(
       device_driver_->DrawCosmeticLine(ptMoveTo, ptLineTo, color)) {
     return true;
   }
-  CFX_GraphStateData graph_state;
+  CFX_StrokeStateData stroke_state;
   CFX_Path path;
   path.AppendPoint(ptMoveTo, CFX_Path::Point::Type::kMove);
   path.AppendPoint(ptLineTo, CFX_Path::Point::Type::kLine);
-  return device_driver_->DrawPath(path, nullptr, &graph_state, 0, color,
+  return device_driver_->DrawPath(path, nullptr, &stroke_state, 0, color,
                                   group_knockout_, fill_options);
 }
 
@@ -896,8 +897,8 @@ void CFX_RenderDevice::DrawZeroAreaPath(
     return;
   }
 
-  CFX_GraphStateData graph_state;
-  graph_state.set_line_width(0.0f);
+  CFX_StrokeStateData stroke_state;
+  stroke_state.set_line_width(0.0f);
 
   uint32_t stroke_color = fill_color;
   if (thin) {
@@ -913,7 +914,7 @@ void CFX_RenderDevice::DrawZeroAreaPath(
   path_options.zero_area = true;
   path_options.aliased_path = aliased_path;
 
-  device_driver_->DrawPath(new_path, new_matrix, &graph_state, 0, stroke_color,
+  device_driver_->DrawPath(new_path, new_matrix, &stroke_state, 0, stroke_color,
                            group_knockout_, path_options);
 }
 
@@ -1324,7 +1325,7 @@ bool CFX_RenderDevice::DrawTextPath(pdfium::span<const TextCharPos> pCharPos,
                                     float font_size,
                                     const CFX_Matrix& mtText2User,
                                     const CFX_Matrix* pUser2Device,
-                                    const CFX_GraphStateData* pGraphState,
+                                    const CFX_StrokeStateData* pStrokeState,
                                     uint32_t fill_color,
                                     FX_ARGB stroke_color,
                                     CFX_Path* pClippingPath,
@@ -1349,7 +1350,7 @@ bool CFX_RenderDevice::DrawTextPath(pdfium::span<const TextCharPos> pCharPos,
         options.fill_type = CFX_FillRenderOptions::FillType::kWinding;
       }
       options.text_mode = true;
-      if (!DrawPath(transformed_path, pUser2Device, pGraphState, fill_color,
+      if (!DrawPath(transformed_path, pUser2Device, pStrokeState, fill_color,
                     stroke_color, options)) {
         return false;
       }
@@ -1388,7 +1389,7 @@ void CFX_RenderDevice::DrawStrokeRect(const CFX_Matrix& mtUser2Device,
                                       const CFX_FloatRect& rect,
                                       const FX_COLORREF& color,
                                       float fWidth) {
-  CFX_GraphStateData gsd;
+  CFX_StrokeStateData gsd;
   gsd.set_line_width(fWidth);
 
   CFX_Path path;
@@ -1406,7 +1407,7 @@ void CFX_RenderDevice::DrawStrokeLine(const CFX_Matrix* pUser2Device,
   path.AppendPoint(ptMoveTo, CFX_Path::Point::Type::kMove);
   path.AppendPoint(ptLineTo, CFX_Path::Point::Type::kLine);
 
-  CFX_GraphStateData gsd;
+  CFX_StrokeStateData gsd;
   gsd.set_line_width(fWidth);
 
   DrawPath(path, pUser2Device, &gsd, 0, color,
@@ -1472,7 +1473,7 @@ void CFX_RenderDevice::DrawBorder(const CFX_Matrix* pUser2Device,
       break;
     }
     case BorderStyle::kDash: {
-      CFX_GraphStateData gsd;
+      CFX_StrokeStateData gsd;
       gsd.set_dash_array({3.0f, 3.0f});
       gsd.set_line_width(fWidth);
 
@@ -1493,7 +1494,7 @@ void CFX_RenderDevice::DrawBorder(const CFX_Matrix* pUser2Device,
     }
     case BorderStyle::kBeveled:
     case BorderStyle::kInset: {
-      CFX_GraphStateData gsd;
+      CFX_StrokeStateData gsd;
       gsd.set_line_width(fHalfWidth);
 
       CFX_Path path_left_top;
@@ -1553,7 +1554,7 @@ void CFX_RenderDevice::DrawBorder(const CFX_Matrix* pUser2Device,
       break;
     }
     case BorderStyle::kUnderline: {
-      CFX_GraphStateData gsd;
+      CFX_StrokeStateData gsd;
       gsd.set_line_width(fWidth);
 
       CFX_Path path;

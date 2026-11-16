@@ -16,14 +16,14 @@
 
 namespace {
 
-CFX_GraphStateData::LineCap LineCapToFXGE(XFA_AttributeValue iLineCap) {
+CFX_StrokeStateData::LineCap LineCapToFXGE(XFA_AttributeValue iLineCap) {
   switch (iLineCap) {
     case XFA_AttributeValue::Round:
-      return CFX_GraphStateData::LineCap::kRound;
+      return CFX_StrokeStateData::LineCap::kRound;
     case XFA_AttributeValue::Butt:
-      return CFX_GraphStateData::LineCap::kButt;
+      return CFX_StrokeStateData::LineCap::kButt;
     default:
-      return CFX_GraphStateData::LineCap::kSquare;
+      return CFX_StrokeStateData::LineCap::kSquare;
   }
 }
 

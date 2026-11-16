@@ -351,7 +351,7 @@ float CPDF_TextObject::CalcPositionDataInternal(
   if (TextRenderingModeIsStrokeMode(text_state().GetTextMode())) {
     // TODO(crbug.com/42270854): Does the original rect need a similar
     // adjustment?
-    const float half_width = graph_state().GetLineWidth() / 2;
+    const float half_width = stroke_state().GetLineWidth() / 2;
     rect.Inflate(half_width, half_width);
   }
   SetRect(rect);

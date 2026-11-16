@@ -14,9 +14,9 @@
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_font.h"
 #include "core/fxge/cfx_gemodule.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/cfx_textrenderoptions.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/text_char_pos.h"
@@ -82,7 +82,7 @@ void CommonTest(CFX_SkiaDeviceDriver* driver, const State& state) {
   CFX_Matrix matrix;
   CFX_Matrix matrix2;
   matrix2.Translate(1, 0);
-  CFX_GraphStateData graphState;
+  CFX_StrokeStateData strokeState;
   // Turn off anti-aliasing so that pixels with transitional colors can be
   // avoided.
   static constexpr CFX_TextRenderOptions kTextOptions(
@@ -94,7 +94,7 @@ void CommonTest(CFX_SkiaDeviceDriver* driver, const State& state) {
     driver->SetClip_PathFill(clipPath, &clipMatrix, CFX_FillRenderOptions());
   }
   if (state.graphic_ == State::Graphic::kPath) {
-    driver->DrawPath(path1, &matrix, &graphState, 0xFF112233, 0,
+    driver->DrawPath(path1, &matrix, &strokeState, 0xFF112233, 0,
                      /*group_knockout=*/false,
                      CFX_FillRenderOptions::WindingOptions());
   } else if (state.graphic_ == State::Graphic::kText) {
@@ -108,7 +108,7 @@ void CommonTest(CFX_SkiaDeviceDriver* driver, const State& state) {
   path2.AppendRect(0, 0, 2, 2);
   if (state.change_ == State::Change::kYes) {
     if (state.graphic_ == State::Graphic::kPath) {
-      graphState.set_line_cap(CFX_GraphStateData::LineCap::kRound);
+      strokeState.set_line_cap(CFX_StrokeStateData::LineCap::kRound);
     } else if (state.graphic_ == State::Graphic::kText) {
       fontSize = 2;
     }
@@ -121,7 +121,7 @@ void CommonTest(CFX_SkiaDeviceDriver* driver, const State& state) {
     driver->SetClip_PathFill(clipPath, &clipMatrix2, CFX_FillRenderOptions());
   }
   if (state.graphic_ == State::Graphic::kPath) {
-    driver->DrawPath(path2, &matrix2, &graphState, 0xFF112233, 0,
+    driver->DrawPath(path2, &matrix2, &strokeState, 0xFF112233, 0,
                      /*group_knockout=*/false,
                      CFX_FillRenderOptions::WindingOptions());
   } else if (state.graphic_ == State::Graphic::kText) {

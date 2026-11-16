@@ -15,7 +15,7 @@
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "xfa/fgas/graphics/cfgas_gecolor.h"
 
 class CFGAS_GEPath;
@@ -42,7 +42,7 @@ class CFGAS_GEGraphics {
   const CFX_Matrix* GetMatrix() const;
   CFX_RenderDevice* GetRenderDevice();
 
-  void SetLineCap(CFX_GraphStateData::LineCap lineCap);
+  void SetLineCap(CFX_StrokeStateData::LineCap lineCap);
   // Dash phase is always set to 0.
   void SetLineDash(std::vector<float> dash_array);
   void SetSolidLineDash();
@@ -63,7 +63,7 @@ class CFGAS_GEGraphics {
     explicit TInfo(const TInfo& info);
     TInfo& operator=(const TInfo& other);
 
-    CFX_GraphStateData graphState;
+    CFX_StrokeStateData strokeState;
     CFX_Matrix CTM;
     bool isActOnDash = false;
     CFGAS_GEColor strokeColor{nullptr};

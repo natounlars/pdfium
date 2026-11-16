@@ -449,7 +449,7 @@ bool CPDF_RenderStatus::ProcessPath(CPDF_PathObject* path_obj,
 
   return device_->DrawPath(
       *path_obj->path().GetObject(), &path_matrix,
-      path_obj->graph_state().GetObject(), fill_argb, stroke_argb,
+      path_obj->stroke_state().GetObject(), fill_argb, stroke_argb,
       GetFillOptionsForDrawPathWithBlend(options, path_obj, fill_type, stroke,
                                          type3_char_));
 }
@@ -613,7 +613,7 @@ bool CPDF_RenderStatus::SelectClipPath(const CPDF_PathObject* path_obj,
   if (stroke) {
     return device_->SetClip_PathStroke(*path_obj->path().GetObject(),
                                        &path_matrix,
-                                       path_obj->graph_state().GetObject());
+                                       path_obj->stroke_state().GetObject());
   }
   CFX_FillRenderOptions fill_options(path_obj->filltype());
   if (options_.GetOptions().bNoPathSmooth) {
@@ -712,7 +712,7 @@ bool CPDF_RenderStatus::ProcessTransparency(CPDF_PageObject* pPageObj,
           text_device.get(), textobj->GetCharCodes(),
           textobj->GetCharPositions(), textobj->text_state().GetFont().Get(),
           textobj->text_state().GetFontSize(), textobj->GetTextMatrix(),
-          &new_matrix, textobj->graph_state().GetObject(), 0xffffffff, 0,
+          &new_matrix, textobj->stroke_state().GetObject(), 0xffffffff, 0,
           nullptr, CFX_FillRenderOptions());
     }
   }
@@ -918,7 +918,7 @@ bool CPDF_RenderStatus::ProcessText(CPDF_TextObject* textobj,
     return CPDF_TextRenderer::DrawTextPath(
         device_, textobj->GetCharCodes(), textobj->GetCharPositions(),
         pFont.Get(), font_size, text_matrix, pDeviceMatrix,
-        textobj->graph_state().GetObject(), fill_argb, stroke_argb,
+        textobj->stroke_state().GetObject(), fill_argb, stroke_argb,
         clipping_path,
         GetFillOptionsForDrawTextPath(options_.GetOptions(), textobj, is_stroke,
                                       is_fill));
@@ -1167,7 +1167,7 @@ void CPDF_RenderStatus::DrawTextPathWithPattern(const CPDF_TextObject* textobj,
     }
 
     CPDF_PathObject path;
-    path.mutable_graph_state() = textobj->graph_state();
+    path.mutable_stroke_state() = textobj->stroke_state();
     path.mutable_color_state() = textobj->color_state();
 
     CFX_Matrix matrix = charpos.GetEffectiveMatrix(CFX_Matrix(

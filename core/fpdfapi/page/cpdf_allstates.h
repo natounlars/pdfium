@@ -60,11 +60,11 @@ class CPDF_AllStates {
     return graphic_states_.mutable_clip_path();
   }
 
-  const CFX_GraphState& graph_state() const {
-    return graphic_states_.graph_state();
+  const CFX_StrokeState& stroke_state() const {
+    return graphic_states_.stroke_state();
   }
-  CFX_GraphState& mutable_graph_state() {
-    return graphic_states_.mutable_graph_state();
+  CFX_StrokeState& mutable_stroke_state() {
+    return graphic_states_.mutable_stroke_state();
   }
 
   const CPDF_ColorState& color_state() const {

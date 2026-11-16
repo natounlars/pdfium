@@ -16,7 +16,7 @@
 #include "core/fxcrt/span.h"
 
 class CFX_DIBBase;
-class CFX_GraphStateData;
+class CFX_StrokeStateData;
 class CFX_Matrix;
 class CFX_Path;
 struct CFX_FillRenderOptions;
@@ -37,7 +37,7 @@ class CGdiplusExt {
   bool DrawPath(HDC hDC,
                 const CFX_Path& path,
                 const CFX_Matrix* pObject2Device,
-                const CFX_GraphStateData* pGraphState,
+                const CFX_StrokeStateData* pStrokeState,
                 uint32_t fill_argb,
                 uint32_t stroke_argb,
                 const CFX_FillRenderOptions& fill_options);

@@ -13,7 +13,7 @@
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/mask.h"
 #include "core/fxcrt/retain_ptr.h"
-#include "core/fxge/cfx_graphstatedata.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "fxjs/gc/heap.h"
 #include "v8/include/cppgc/garbage-collected.h"
 #include "v8/include/cppgc/visitor.h"

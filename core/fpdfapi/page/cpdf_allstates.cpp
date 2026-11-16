@@ -17,7 +17,7 @@
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
 #include "core/fxcrt/bytestring.h"
-#include "core/fxge/cfx_graphstatedata.h"
+#include "core/fxge/cfx_strokestatedata.h"
 
 CPDF_AllStates::CPDF_AllStates() = default;
 
@@ -33,7 +33,7 @@ void CPDF_AllStates::SetDefaultStates() {
 
 void CPDF_AllStates::SetLineDash(const CPDF_Array* pArray, float phase) {
   std::vector<float> dashes = ReadArrayElementsToVector(pArray, pArray->size());
-  mutable_graph_state().SetLineDash(std::move(dashes), phase);
+  mutable_stroke_state().SetLineDash(std::move(dashes), phase);
 }
 
 void CPDF_AllStates::ProcessExtGS(const CPDF_Dictionary* pGS,
@@ -48,18 +48,18 @@ void CPDF_AllStates::ProcessExtGS(const CPDF_Dictionary* pGS,
     uint32_t key = it.first.GetID();
     switch (key) {
       case FXBSTR_ID('L', 'W', 0, 0):
-        mutable_graph_state().SetLineWidth(pObject->GetNumber());
+        mutable_stroke_state().SetLineWidth(pObject->GetNumber());
         break;
       case FXBSTR_ID('L', 'C', 0, 0):
-        mutable_graph_state().SetLineCap(
-            static_cast<CFX_GraphStateData::LineCap>(pObject->GetInteger()));
+        mutable_stroke_state().SetLineCap(
+            static_cast<CFX_StrokeStateData::LineCap>(pObject->GetInteger()));
         break;
       case FXBSTR_ID('L', 'J', 0, 0):
-        mutable_graph_state().SetLineJoin(
-            static_cast<CFX_GraphStateData::LineJoin>(pObject->GetInteger()));
+        mutable_stroke_state().SetLineJoin(
+            static_cast<CFX_StrokeStateData::LineJoin>(pObject->GetInteger()));
         break;
       case FXBSTR_ID('M', 'L', 0, 0):
-        mutable_graph_state().SetMiterLimit(pObject->GetNumber());
+        mutable_stroke_state().SetMiterLimit(pObject->GetNumber());
         break;
       case FXBSTR_ID('D', 0, 0, 0): {
         const CPDF_Array* pDash = pObject->AsArray();

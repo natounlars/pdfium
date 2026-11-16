@@ -823,19 +823,20 @@ void CPDF_PageContentGenerator::ProcessGraphics(fxcrt::ostringstream* buf,
   if (WriteColorToStream(*buf, pPageObj->color_state().GetStrokeColor())) {
     *buf << " RG ";
   }
-  float line_width = pPageObj->graph_state().GetLineWidth();
+  float line_width = pPageObj->stroke_state().GetLineWidth();
   if (line_width != 1.0f) {
     WriteFloat(*buf, line_width) << " w ";
   }
-  CFX_GraphStateData::LineCap lineCap = pPageObj->graph_state().GetLineCap();
-  if (lineCap != CFX_GraphStateData::LineCap::kButt) {
+  CFX_StrokeStateData::LineCap lineCap = pPageObj->stroke_state().GetLineCap();
+  if (lineCap != CFX_StrokeStateData::LineCap::kButt) {
     *buf << static_cast<int>(lineCap) << " J ";
   }
-  CFX_GraphStateData::LineJoin lineJoin = pPageObj->graph_state().GetLineJoin();
-  if (lineJoin != CFX_GraphStateData::LineJoin::kMiter) {
+  CFX_StrokeStateData::LineJoin lineJoin =
+      pPageObj->stroke_state().GetLineJoin();
+  if (lineJoin != CFX_StrokeStateData::LineJoin::kMiter) {
     *buf << static_cast<int>(lineJoin) << " j ";
   }
-  std::vector<float> dash_array = pPageObj->graph_state().GetLineDashArray();
+  std::vector<float> dash_array = pPageObj->stroke_state().GetLineDashArray();
   if (dash_array.size()) {
     *buf << "[";
     for (size_t i = 0; i < dash_array.size(); ++i) {
@@ -845,7 +846,7 @@ void CPDF_PageContentGenerator::ProcessGraphics(fxcrt::ostringstream* buf,
       WriteFloat(*buf, dash_array[i]);
     }
     *buf << "] ";
-    WriteFloat(*buf, pPageObj->graph_state().GetLineDashPhase()) << " d ";
+    WriteFloat(*buf, pPageObj->stroke_state().GetLineDashPhase()) << " d ";
   }
 
   const CPDF_ClipPath& clip_path = pPageObj->clip_path();
@@ -908,8 +909,8 @@ void CPDF_PageContentGenerator::ProcessGraphics(fxcrt::ostringstream* buf,
 void CPDF_PageContentGenerator::ProcessDefaultGraphics(
     fxcrt::ostringstream* buf) {
   *buf << "0 0 0 RG 0 0 0 rg 1 w "
-       << static_cast<int>(CFX_GraphStateData::LineCap::kButt) << " J "
-       << static_cast<int>(CFX_GraphStateData::LineJoin::kMiter) << " j\n";
+       << static_cast<int>(CFX_StrokeStateData::LineCap::kButt) << " J "
+       << static_cast<int>(CFX_StrokeStateData::LineJoin::kMiter) << " j\n";
   default_graphics_name_ = GetOrCreateDefaultGraphics();
   *buf << "/" << PDF_NameEncode(default_graphics_name_) << " gs ";
 }

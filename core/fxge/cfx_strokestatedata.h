@@ -4,8 +4,8 @@
 
 // Original code copyright 2014 Foxit Software Inc. http://www.foxitsoftware.com
 
-#ifndef CORE_FXGE_CFX_GRAPHSTATEDATA_H_
-#define CORE_FXGE_CFX_GRAPHSTATEDATA_H_
+#ifndef CORE_FXGE_CFX_STROKESTATEDATA_H_
+#define CORE_FXGE_CFX_STROKESTATEDATA_H_
 
 #include <stdint.h>
 
@@ -13,19 +13,19 @@
 
 #include "core/fxcrt/retain_ptr.h"
 
-class CFX_GraphStateData {
+class CFX_StrokeStateData {
  public:
   enum class LineCap : uint8_t { kButt = 0, kRound = 1, kSquare = 2 };
 
   enum class LineJoin : uint8_t { kMiter = 0, kRound = 1, kBevel = 2 };
 
-  CFX_GraphStateData();
-  CFX_GraphStateData(const CFX_GraphStateData& src);
-  CFX_GraphStateData(CFX_GraphStateData&& src) noexcept;
-  ~CFX_GraphStateData();
+  CFX_StrokeStateData();
+  CFX_StrokeStateData(const CFX_StrokeStateData& src);
+  CFX_StrokeStateData(CFX_StrokeStateData&& src) noexcept;
+  ~CFX_StrokeStateData();
 
-  CFX_GraphStateData& operator=(const CFX_GraphStateData& that);
-  CFX_GraphStateData& operator=(CFX_GraphStateData&& that) noexcept;
+  CFX_StrokeStateData& operator=(const CFX_StrokeStateData& that);
+  CFX_StrokeStateData& operator=(CFX_StrokeStateData&& that) noexcept;
 
   LineCap line_cap() const { return line_cap_; }
   void set_line_cap(LineCap line_cap) { line_cap_ = line_cap; }
@@ -55,17 +55,17 @@ class CFX_GraphStateData {
   std::vector<float> dash_array_;
 };
 
-class CFX_RetainableGraphStateData final : public Retainable,
-                                           public CFX_GraphStateData {
+class CFX_RetainableStrokeStateData final : public Retainable,
+                                            public CFX_StrokeStateData {
  public:
   CONSTRUCT_VIA_MAKE_RETAIN;
 
-  RetainPtr<CFX_RetainableGraphStateData> Clone() const;
+  RetainPtr<CFX_RetainableStrokeStateData> Clone() const;
 
  private:
-  CFX_RetainableGraphStateData();
-  CFX_RetainableGraphStateData(const CFX_RetainableGraphStateData& src);
-  ~CFX_RetainableGraphStateData() override;
+  CFX_RetainableStrokeStateData();
+  CFX_RetainableStrokeStateData(const CFX_RetainableStrokeStateData& src);
+  ~CFX_RetainableStrokeStateData() override;
 };
 
-#endif  // CORE_FXGE_CFX_GRAPHSTATEDATA_H_
+#endif  // CORE_FXGE_CFX_STROKESTATEDATA_H_

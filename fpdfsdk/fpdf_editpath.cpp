@@ -15,25 +15,25 @@
 #include "fpdfsdk/cpdfsdk_helpers.h"
 
 // These checks are here because core/ and public/ cannot depend on each other.
-static_assert(static_cast<int>(CFX_GraphStateData::LineCap::kButt) ==
+static_assert(static_cast<int>(CFX_StrokeStateData::LineCap::kButt) ==
                   FPDF_LINECAP_BUTT,
-              "CFX_GraphStateData::LineCap::kButt value mismatch");
-static_assert(static_cast<int>(CFX_GraphStateData::LineCap::kRound) ==
+              "CFX_StrokeStateData::LineCap::kButt value mismatch");
+static_assert(static_cast<int>(CFX_StrokeStateData::LineCap::kRound) ==
                   FPDF_LINECAP_ROUND,
-              "CFX_GraphStateData::LineCap::kRound value mismatch");
-static_assert(static_cast<int>(CFX_GraphStateData::LineCap::kSquare) ==
+              "CFX_StrokeStateData::LineCap::kRound value mismatch");
+static_assert(static_cast<int>(CFX_StrokeStateData::LineCap::kSquare) ==
                   FPDF_LINECAP_PROJECTING_SQUARE,
-              "CFX_GraphStateData::LineCap::kSquare value mismatch");
+              "CFX_StrokeStateData::LineCap::kSquare value mismatch");
 
-static_assert(static_cast<int>(CFX_GraphStateData::LineJoin::kMiter) ==
+static_assert(static_cast<int>(CFX_StrokeStateData::LineJoin::kMiter) ==
                   FPDF_LINEJOIN_MITER,
-              "CFX_GraphStateData::LineJoin::kMiter value mismatch");
-static_assert(static_cast<int>(CFX_GraphStateData::LineJoin::kRound) ==
+              "CFX_StrokeStateData::LineJoin::kMiter value mismatch");
+static_assert(static_cast<int>(CFX_StrokeStateData::LineJoin::kRound) ==
                   FPDF_LINEJOIN_ROUND,
-              "CFX_GraphStateData::LineJoin::kRound value mismatch");
-static_assert(static_cast<int>(CFX_GraphStateData::LineJoin::kBevel) ==
+              "CFX_StrokeStateData::LineJoin::kRound value mismatch");
+static_assert(static_cast<int>(CFX_StrokeStateData::LineJoin::kBevel) ==
                   FPDF_LINEJOIN_BEVEL,
-              "CFX_GraphStateData::LineJoin::kBevel value mismatch");
+              "CFX_StrokeStateData::LineJoin::kBevel value mismatch");
 
 static_assert(static_cast<int>(CFX_Path::Point::Type::kLine) ==
                   FPDF_SEGMENT_LINETO,

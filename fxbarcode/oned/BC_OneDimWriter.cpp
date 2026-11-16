@@ -32,9 +32,9 @@
 #include "core/fxge/cfx_charmap_resolver.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_font.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/text_char_pos.h"
 #include "fxbarcode/BC_Writer.h"
 
@@ -229,7 +229,7 @@ bool CBC_OneDimWriter::RenderDeviceResult(CFX_RenderDevice* device,
     return false;
   }
 
-  CFX_GraphStateData stateData;
+  CFX_StrokeStateData stateData;
   CFX_Path path;
   path.AppendRect(0, 0, static_cast<float>(width_),
                   static_cast<float>(height_));
@@ -239,7 +239,7 @@ bool CBC_OneDimWriter::RenderDeviceResult(CFX_RenderDevice* device,
                           0.0, 0.0);
   scaledMatrix.Concat(matrix);
   for (const auto& rect : output_) {
-    CFX_GraphStateData data;
+    CFX_StrokeStateData data;
     device->DrawPath(rect, &scaledMatrix, &data, kBarColor, 0,
                      CFX_FillRenderOptions::WindingOptions());
   }

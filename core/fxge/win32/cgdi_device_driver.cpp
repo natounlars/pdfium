@@ -23,8 +23,8 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_gemodule.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/win32/cgdi_display_driver.h"
@@ -51,41 +51,41 @@ static_assert(
     FillTypeToGdiFillType(CFX_FillRenderOptions::FillType::kWinding) == WINDING,
     "CFX_FillRenderOptions::FillType::kWinding value mismatch");
 
-HPEN CreateExtPen(const CFX_GraphStateData* pGraphState,
+HPEN CreateExtPen(const CFX_StrokeStateData* pStrokeState,
                   const CFX_Matrix* pMatrix,
                   uint32_t argb) {
-  DCHECK(pGraphState);
+  DCHECK(pStrokeState);
 
   float scale = 1.0f;
   if (pMatrix) {
     scale = fabs(pMatrix->a) > fabs(pMatrix->b) ? fabs(pMatrix->a)
                                                 : fabs(pMatrix->b);
   }
-  float width = std::max(scale * pGraphState->line_width(), 1.0f);
+  float width = std::max(scale * pStrokeState->line_width(), 1.0f);
 
   uint32_t pen_style = PS_GEOMETRIC;
-  const std::vector<float>& dash_array = pGraphState->dash_array();
+  const std::vector<float>& dash_array = pStrokeState->dash_array();
   pen_style |= dash_array.empty() ? PS_SOLID : PS_USERSTYLE;
 
-  switch (pGraphState->line_cap()) {
-    case CFX_GraphStateData::LineCap::kButt:
+  switch (pStrokeState->line_cap()) {
+    case CFX_StrokeStateData::LineCap::kButt:
       pen_style |= PS_ENDCAP_FLAT;
       break;
-    case CFX_GraphStateData::LineCap::kRound:
+    case CFX_StrokeStateData::LineCap::kRound:
       pen_style |= PS_ENDCAP_ROUND;
       break;
-    case CFX_GraphStateData::LineCap::kSquare:
+    case CFX_StrokeStateData::LineCap::kSquare:
       pen_style |= PS_ENDCAP_SQUARE;
       break;
   }
-  switch (pGraphState->line_join()) {
-    case CFX_GraphStateData::LineJoin::kMiter:
+  switch (pStrokeState->line_join()) {
+    case CFX_StrokeStateData::LineJoin::kMiter:
       pen_style |= PS_JOIN_MITER;
       break;
-    case CFX_GraphStateData::LineJoin::kRound:
+    case CFX_StrokeStateData::LineJoin::kRound:
       pen_style |= PS_JOIN_ROUND;
       break;
-    case CFX_GraphStateData::LineJoin::kBevel:
+    case CFX_StrokeStateData::LineJoin::kBevel:
       pen_style |= PS_JOIN_BEVEL;
       break;
   }
@@ -653,14 +653,14 @@ void CGdiDeviceDriver::DrawLine(float x1, float y1, float x2, float y2) {
 
 bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
                                 const CFX_Matrix* pMatrix,
-                                const CFX_GraphStateData* pGraphState,
+                                const CFX_StrokeStateData* pStrokeState,
                                 uint32_t fill_color,
                                 uint32_t stroke_color,
                                 bool group_knockout,
                                 const CFX_FillRenderOptions& fill_options) {
   auto* pPlatform =
       static_cast<CWin32Platform*>(CFX_GEModule::Get()->GetPlatform());
-  if (!(pGraphState || stroke_color == 0) &&
+  if (!(pStrokeState || stroke_color == 0) &&
       !pPlatform->gdiplus_ext_.IsAvailable()) {
     CFX_FloatRect bbox_f = path.GetBoundingBox();
     if (pMatrix) {
@@ -681,7 +681,7 @@ bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
   int fill_alpha = FXARGB_A(fill_color);
   int stroke_alpha = FXARGB_A(stroke_color);
   bool bDrawAlpha = (fill_alpha > 0 && fill_alpha < 255) ||
-                    (stroke_alpha > 0 && stroke_alpha < 255 && pGraphState);
+                    (stroke_alpha > 0 && stroke_alpha < 255 && pStrokeState);
   if (!pPlatform->gdiplus_ext_.IsAvailable() && bDrawAlpha) {
     return false;
   }
@@ -689,11 +689,11 @@ bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
   if (pPlatform->gdiplus_ext_.IsAvailable()) {
     if (bDrawAlpha ||
         ((device_type_ != DeviceType::kPrinter && !fill_options.full_cover) ||
-         (pGraphState && !pGraphState->dash_array().empty()))) {
-      if (!((!pMatrix || !pMatrix->WillScale()) && pGraphState &&
-            pGraphState->line_width() == 1.0f && path.IsRect())) {
+         (pStrokeState && !pStrokeState->dash_array().empty()))) {
+      if (!((!pMatrix || !pMatrix->WillScale()) && pStrokeState &&
+            pStrokeState->line_width() == 1.0f && path.IsRect())) {
         if (pPlatform->gdiplus_ext_.DrawPath(dc_handle_, path, pMatrix,
-                                             pGraphState, fill_color,
+                                             pStrokeState, fill_color,
                                              stroke_color, fill_options)) {
           return true;
         }
@@ -704,9 +704,9 @@ bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
       fill_options.fill_type != CFX_FillRenderOptions::FillType::kNoFill;
   HPEN hPen = nullptr;
   HBRUSH hBrush = nullptr;
-  if (pGraphState && stroke_alpha) {
-    SetMiterLimit(dc_handle_, pGraphState->miter_limit(), nullptr);
-    hPen = CreateExtPen(pGraphState, pMatrix, stroke_color);
+  if (pStrokeState && stroke_alpha) {
+    SetMiterLimit(dc_handle_, pStrokeState->miter_limit(), nullptr);
+    hPen = CreateExtPen(pStrokeState, pMatrix, stroke_color);
     hPen = (HPEN)SelectObject(dc_handle_, hPen);
   }
   if (fill && fill_alpha) {
@@ -714,8 +714,8 @@ bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
     hBrush = CreateBrush(fill_color);
     hBrush = (HBRUSH)SelectObject(dc_handle_, hBrush);
   }
-  if (path.GetPoints().size() == 2 && pGraphState &&
-      !pGraphState->dash_array().empty()) {
+  if (path.GetPoints().size() == 2 && pStrokeState &&
+      !pStrokeState->dash_array().empty()) {
     CFX_PointF pos1 = path.GetPoint(0);
     CFX_PointF pos2 = path.GetPoint(1);
     if (pMatrix) {
@@ -725,7 +725,7 @@ bool CGdiDeviceDriver::DrawPath(const CFX_Path& path,
     DrawLine(pos1.x, pos1.y, pos2.x, pos2.y);
   } else {
     SetPathToDC(dc_handle_, path, pMatrix);
-    if (pGraphState && stroke_alpha) {
+    if (pStrokeState && stroke_alpha) {
       if (fill && fill_alpha) {
         if (fill_options.text_mode) {
           StrokeAndFillPath(dc_handle_);
@@ -797,8 +797,8 @@ bool CGdiDeviceDriver::SetClip_PathFill(
 bool CGdiDeviceDriver::SetClip_PathStroke(
     const CFX_Path& path,
     const CFX_Matrix* pMatrix,
-    const CFX_GraphStateData* pGraphState) {
-  HPEN hPen = CreateExtPen(pGraphState, pMatrix, 0xff000000);
+    const CFX_StrokeStateData* pStrokeState) {
+  HPEN hPen = CreateExtPen(pStrokeState, pMatrix, 0xff000000);
   hPen = (HPEN)SelectObject(dc_handle_, hPen);
   SetPathToDC(dc_handle_, path, pMatrix);
   WidenPath(dc_handle_);

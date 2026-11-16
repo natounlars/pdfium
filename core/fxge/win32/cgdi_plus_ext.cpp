@@ -24,8 +24,8 @@
 #include "core/fxcrt/span.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_gemodule.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/dib/cfx_dibbase.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/win32/cwin32_platform.h"
@@ -215,12 +215,12 @@ void OutputImage(Gdiplus::GpGraphics* graphics,
   CALLFUNC(gdi_plus_ext, GdipDisposeImage, bitmap);
 }
 
-Gdiplus::GpPen* GdipCreatePenImpl(const CFX_GraphStateData* pGraphState,
+Gdiplus::GpPen* GdipCreatePenImpl(const CFX_StrokeStateData* pStrokeState,
                                   const CFX_Matrix* pMatrix,
                                   DWORD argb,
                                   bool bTextMode) {
   const CGdiplusExt& gdi_plus_ext = GetGdiplusExt();
-  float width = pGraphState->line_width();
+  float width = pStrokeState->line_width();
   if (!bTextMode) {
     float unit = pMatrix
                      ? 1.0f / ((pMatrix->GetXUnit() + pMatrix->GetYUnit()) / 2)
@@ -233,16 +233,16 @@ Gdiplus::GpPen* GdipCreatePenImpl(const CFX_GraphStateData* pGraphState,
   Gdiplus::LineCap lineCap = Gdiplus::LineCapFlat;
   Gdiplus::DashCap dashCap = Gdiplus::DashCapFlat;
   bool bDashExtend = false;
-  switch (pGraphState->line_cap()) {
-    case CFX_GraphStateData::LineCap::kButt:
+  switch (pStrokeState->line_cap()) {
+    case CFX_StrokeStateData::LineCap::kButt:
       lineCap = Gdiplus::LineCapFlat;
       break;
-    case CFX_GraphStateData::LineCap::kRound:
+    case CFX_StrokeStateData::LineCap::kRound:
       lineCap = Gdiplus::LineCapRound;
       dashCap = Gdiplus::DashCapRound;
       bDashExtend = true;
       break;
-    case CFX_GraphStateData::LineCap::kSquare:
+    case CFX_StrokeStateData::LineCap::kSquare:
       lineCap = Gdiplus::LineCapSquare;
       bDashExtend = true;
       break;
@@ -250,19 +250,19 @@ Gdiplus::GpPen* GdipCreatePenImpl(const CFX_GraphStateData* pGraphState,
   CALLFUNC(gdi_plus_ext, GdipSetPenLineCap197819, pPen, lineCap, lineCap,
            dashCap);
   Gdiplus::LineJoin lineJoin = Gdiplus::LineJoinMiterClipped;
-  switch (pGraphState->line_join()) {
-    case CFX_GraphStateData::LineJoin::kMiter:
+  switch (pStrokeState->line_join()) {
+    case CFX_StrokeStateData::LineJoin::kMiter:
       lineJoin = Gdiplus::LineJoinMiterClipped;
       break;
-    case CFX_GraphStateData::LineJoin::kRound:
+    case CFX_StrokeStateData::LineJoin::kRound:
       lineJoin = Gdiplus::LineJoinRound;
       break;
-    case CFX_GraphStateData::LineJoin::kBevel:
+    case CFX_StrokeStateData::LineJoin::kBevel:
       lineJoin = Gdiplus::LineJoinBevel;
       break;
   }
   CALLFUNC(gdi_plus_ext, GdipSetPenLineJoin, pPen, lineJoin);
-  const std::vector<float>& dash_array = pGraphState->dash_array();
+  const std::vector<float>& dash_array = pStrokeState->dash_array();
   if (!dash_array.empty()) {
     float* gdi_dash_array =
         FX_Alloc(float, FxAlignToBoundary<2>(dash_array.size()));
@@ -307,7 +307,7 @@ Gdiplus::GpPen* GdipCreatePenImpl(const CFX_GraphStateData* pGraphState,
       }
     }
     CALLFUNC(gdi_plus_ext, GdipSetPenDashArray, pPen, gdi_dash_array, nCount);
-    float phase = pGraphState->dash_phase();
+    float phase = pStrokeState->dash_phase();
     if (bDashExtend) {
       if (phase < 0.5f) {
         phase = 0;
@@ -320,7 +320,7 @@ Gdiplus::GpPen* GdipCreatePenImpl(const CFX_GraphStateData* pGraphState,
     gdi_dash_array = nullptr;
   }
   CALLFUNC(gdi_plus_ext, GdipSetPenMiterLimit, pPen,
-           pGraphState->miter_limit());
+           pStrokeState->miter_limit());
   return pPen;
 }
 
@@ -411,7 +411,7 @@ bool CGdiplusExt::StretchDIBits(HDC hDC,
 bool CGdiplusExt::DrawPath(HDC hDC,
                            const CFX_Path& path,
                            const CFX_Matrix* pObject2Device,
-                           const CFX_GraphStateData* pGraphState,
+                           const CFX_StrokeStateData* pStrokeState,
                            uint32_t fill_argb,
                            uint32_t stroke_argb,
                            const CFX_FillRenderOptions& fill_options) {
@@ -511,12 +511,12 @@ bool CGdiplusExt::DrawPath(HDC hDC,
       bSmooth = true;
     }
 
-    if (bSmooth || (pGraphState && pGraphState->line_width() > 2)) {
+    if (bSmooth || (pStrokeState && pStrokeState->line_width() > 2)) {
       CALLFUNC(gdi_plus_ext, GdipSetSmoothingMode, pGraphics,
                Gdiplus::SmoothingModeAntiAlias);
     }
   }
-  if (points.size() == 4 && !pGraphState) {
+  if (points.size() == 4 && !pStrokeState) {
     auto indices = IsSmallTriangle(gp_points, pObject2Device);
     if (indices.has_value()) {
       auto [v1, v2] = indices.value();
@@ -549,9 +549,9 @@ bool CGdiplusExt::DrawPath(HDC hDC,
     CALLFUNC(gdi_plus_ext, GdipFillPath, pGraphics, pBrush, pGpPath);
     CALLFUNC(gdi_plus_ext, GdipDeleteBrush, pBrush);
   }
-  if (pGraphState && stroke_argb) {
+  if (pStrokeState && stroke_argb) {
     Gdiplus::GpPen* pPen =
-        GdipCreatePenImpl(pGraphState, pObject2Device, stroke_argb,
+        GdipCreatePenImpl(pStrokeState, pObject2Device, stroke_argb,
                           fill_options.stroke_text_mode);
     if (nSubPathes == 1) {
       CALLFUNC(gdi_plus_ext, GdipDrawPath, pGraphics, pPen, pGpPath);

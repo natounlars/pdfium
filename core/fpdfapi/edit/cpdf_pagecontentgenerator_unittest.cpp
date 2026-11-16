@@ -136,7 +136,7 @@ TEST_F(CPDFPageContentGeneratorTest, Bug937) {
 
     pPathObj->mutable_color_state().SetFillColor(pCS, rgb);
     pPathObj->mutable_color_state().SetStrokeColor(pCS, rgb);
-    pPathObj->mutable_graph_state().SetLineWidth(200000000000000000001.0);
+    pPathObj->mutable_stroke_state().SetLineWidth(200000000000000000001.0);
     pPathObj->Transform(CFX_Matrix(1, 0, 0, 1, 0.000000000000000000001,
                                    200000000000000.000002));
 
@@ -159,7 +159,7 @@ TEST_F(CPDFPageContentGeneratorTest, Bug937) {
     auto pPathObj = std::make_unique<CPDF_PathObject>();
     pPathObj->mutable_color_state().SetFillColor(pCS, rgb);
     pPathObj->mutable_color_state().SetStrokeColor(pCS, rgb);
-    pPathObj->mutable_graph_state().SetLineWidth(2.000000000000000000001);
+    pPathObj->mutable_stroke_state().SetLineWidth(2.000000000000000000001);
     pPathObj->Transform(CFX_Matrix(1, 0, 0, 1, 432, 500000000000000.000002));
 
     pPathObj->set_filltype(CFX_FillRenderOptions::FillType::kWinding);
@@ -278,7 +278,7 @@ TEST_F(CPDFPageContentGeneratorTest, ProcessGraphics) {
   EXPECT_EQ(0.8f, external_gs->GetFloatFor("CA"));
 
   // Same path, now with a stroke.
-  pPathObj->mutable_graph_state().SetLineWidth(10.5f);
+  pPathObj->mutable_stroke_state().SetLineWidth(10.5f);
   buf.str("");
   TestProcessPath(&generator, &buf, pPathObj.get());
   const ByteStringView kExpectedStringStart2 =

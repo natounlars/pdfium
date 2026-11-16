@@ -22,7 +22,7 @@
 
 class CFX_DIBBase;
 class CFX_Font;
-class CFX_GraphStateData;
+class CFX_StrokeStateData;
 class PauseIndicatorIface;
 struct CFX_Color;
 struct CFX_FillRenderOptions;
@@ -101,11 +101,11 @@ class CFX_RenderDevice final {
                         const CFX_FillRenderOptions& fill_options);
   bool SetClip_PathStroke(const CFX_Path& path,
                           const CFX_Matrix* pObject2Device,
-                          const CFX_GraphStateData* pGraphState);
+                          const CFX_StrokeStateData* pStrokeState);
   bool SetClip_Rect(const FX_RECT& pRect);
   bool DrawPath(const CFX_Path& path,
                 const CFX_Matrix* pObject2Device,
-                const CFX_GraphStateData* pGraphState,
+                const CFX_StrokeStateData* pStrokeState,
                 uint32_t fill_color,
                 uint32_t stroke_color,
                 const CFX_FillRenderOptions& fill_options);
@@ -174,7 +174,7 @@ class CFX_RenderDevice final {
                     float font_size,
                     const CFX_Matrix& mtText2User,
                     const CFX_Matrix* pUser2Device,
-                    const CFX_GraphStateData* pGraphState,
+                    const CFX_StrokeStateData* pStrokeState,
                     uint32_t fill_color,
                     uint32_t stroke_color,
                     CFX_Path* pClippingPath,
@@ -249,7 +249,7 @@ class CFX_RenderDevice final {
   void UpdateClipBox();
   bool DrawFillStrokePath(const CFX_Path& path,
                           const CFX_Matrix* pObject2Device,
-                          const CFX_GraphStateData* pGraphState,
+                          const CFX_StrokeStateData* pStrokeState,
                           uint32_t fill_color,
                           uint32_t stroke_color,
                           const CFX_FillRenderOptions& fill_options);

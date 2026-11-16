@@ -8,9 +8,9 @@
 
 #include "core/fxcrt/check.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 
 // static
 void CFX_DrawUtils::DrawFocusRect(CFX_RenderDevice* render_device,
@@ -30,10 +30,10 @@ void CFX_DrawUtils::DrawFocusRect(CFX_RenderDevice* render_device,
   path.AppendPoint(CFX_PointF(view_bounding_box.left, view_bounding_box.top),
                    CFX_Path::Point::Type::kLine);
 
-  CFX_GraphStateData graph_state_data;
-  graph_state_data.set_dash_array({1.0f});
+  CFX_StrokeStateData stroke_state_data;
+  stroke_state_data.set_dash_array({1.0f});
 
-  render_device->DrawPath(path, &user_to_device, &graph_state_data, 0,
+  render_device->DrawPath(path, &user_to_device, &stroke_state_data, 0,
                           ArgbEncode(255, 0, 0, 0),
                           CFX_FillRenderOptions::EvenOddOptions());
 }

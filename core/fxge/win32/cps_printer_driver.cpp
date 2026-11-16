@@ -139,19 +139,19 @@ bool CPSPrinterDriver::SetClip_PathFill(
 bool CPSPrinterDriver::SetClip_PathStroke(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState) {
-  psrenderer_.SetClip_PathStroke(path, pObject2Device, pGraphState);
+    const CFX_StrokeStateData* pStrokeState) {
+  psrenderer_.SetClip_PathStroke(path, pObject2Device, pStrokeState);
   return true;
 }
 
 bool CPSPrinterDriver::DrawPath(const CFX_Path& path,
                                 const CFX_Matrix* pObject2Device,
-                                const CFX_GraphStateData* pGraphState,
+                                const CFX_StrokeStateData* pStrokeState,
                                 FX_ARGB fill_color,
                                 FX_ARGB stroke_color,
                                 bool group_knockout,
                                 const CFX_FillRenderOptions& fill_options) {
-  return psrenderer_.DrawPath(path, pObject2Device, pGraphState, fill_color,
+  return psrenderer_.DrawPath(path, pObject2Device, pStrokeState, fill_color,
                               stroke_color, fill_options);
 }
 

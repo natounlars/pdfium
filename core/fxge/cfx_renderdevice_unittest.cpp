@@ -11,9 +11,9 @@
 #include "core/fxcrt/fx_coordinates_test_support.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "core/fxge/display_list_device_driver.h"
@@ -86,7 +86,7 @@ TEST(CFXRenderDeviceTest, GetClipBoxPathStroke) {
   const CFX_Matrix object_to_device(0, 1, 1, 0, 1, -1);
 
   // Default line width is 1.
-  const CFX_GraphStateData graphics_state;
+  const CFX_StrokeStateData graphics_state;
 
   std::unique_ptr<CFX_RenderDevice> device = CreateDeviceForBitmap(16, 16);
   ASSERT_TRUE(device);

@@ -66,14 +66,14 @@ bool CTextOnlyPrinterDriver::SetClip_PathFill(
 bool CTextOnlyPrinterDriver::SetClip_PathStroke(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState) {
+    const CFX_StrokeStateData* pStrokeState) {
   return false;
 }
 
 bool CTextOnlyPrinterDriver::DrawPath(
     const CFX_Path& path,
     const CFX_Matrix* pObject2Device,
-    const CFX_GraphStateData* pGraphState,
+    const CFX_StrokeStateData* pStrokeState,
     uint32_t fill_color,
     uint32_t stroke_color,
     bool group_knockout,

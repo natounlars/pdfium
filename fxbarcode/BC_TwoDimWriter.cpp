@@ -12,9 +12,9 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
-#include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "core/fxge/cfx_renderdevice.h"
+#include "core/fxge/cfx_strokestatedata.h"
 #include "fxbarcode/BC_Writer.h"
 #include "fxbarcode/common/BC_CommonBitMatrix.h"
 
@@ -84,7 +84,7 @@ void CBC_TwoDimWriter::RenderDeviceResult(CFX_RenderDevice* device,
                                           const CFX_Matrix& matrix) {
   DCHECK(output_);
 
-  CFX_GraphStateData stateData;
+  CFX_StrokeStateData stateData;
   CFX_Path path;
   path.AppendRect(0, 0, width_, height_);
   device->DrawPath(path, &matrix, &stateData, kBackgroundColor,
@@ -101,7 +101,7 @@ void CBC_TwoDimWriter::RenderDeviceResult(CFX_RenderDevice* device,
     matri = matriScale;
   }
 
-  CFX_GraphStateData data;
+  CFX_StrokeStateData data;
   for (int32_t x = 0; x < input_width_; x++) {
     for (int32_t y = 0; y < input_height_; y++) {
       if (output_->Get(x, y)) {

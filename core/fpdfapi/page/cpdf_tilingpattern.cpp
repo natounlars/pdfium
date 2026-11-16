@@ -50,7 +50,7 @@ std::unique_ptr<CPDF_Form> CPDF_TilingPattern::Load(CPDF_PageObject* pPageObj) {
 
   CPDF_AllStates all_states;
   all_states.mutable_color_state().Emplace();
-  all_states.mutable_graph_state().Emplace();
+  all_states.mutable_stroke_state().Emplace();
   all_states.mutable_text_state().Emplace();
   all_states.mutable_general_state() = pPageObj->general_state();
   form->ParseContent(&all_states, &matrix, nullptr);
