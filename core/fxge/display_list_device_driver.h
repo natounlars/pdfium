@@ -69,6 +69,9 @@ class DisplayListDeviceDriver final : public RenderDeviceDriverIface {
                         uint32_t color) override;
 
   FX_RECT GetClipBox() const override;
+  bool GetDIBits(RetainPtr<CFX_DIBitmap> bitmap,
+                 int left,
+                 int top) const override;
   bool SetDIBits(RetainPtr<const CFX_DIBBase> bitmap,
                  uint32_t color,
                  const FX_RECT& src_rect,
@@ -104,7 +107,7 @@ class DisplayListDeviceDriver final : public RenderDeviceDriverIface {
   const int height_;
   FX_RECT clip_box_;
   std::vector<FX_RECT> clip_stack_;
-  ByteString display_list_;
+  mutable ByteString display_list_;
 };
 
 #endif  // CORE_FXGE_DISPLAY_LIST_DEVICE_DRIVER_H_
