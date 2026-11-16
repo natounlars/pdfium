@@ -52,6 +52,24 @@
       "parentUuid": "89d8f7d8_0b3756eb",
       "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b35b286_7cbffee5",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-16T16:02:52Z",
+      "side": 1,
+      "message": "We\u0027re currently evaluating the benefits of FuzzTests compared to llvm-style fuzzers. If we move forward with the FuzzTest migration, we could look into adding FuzzTest support directly to the pdfium repo. That won\u0027t happen until at least Q1 of next year though. Would that work for y\u0027all?",
+      "parentUuid": "e278de96_258584b8",
+      "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
