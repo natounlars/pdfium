@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this makes anything clearer, and it breaks the 1:1 pairing of .cpp and .h files. It also causes the scanlinecompistors to see, for example, the stretch engine header which they really don\u0027t need.",
       "revId": "8a5e1c696ba829776f8f4a1873fe34db6f95720e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b547113e_ec52c726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-16T06:36:42Z",
+      "side": 1,
+      "message": "OK, got it. I will abandon the CL",
+      "parentUuid": "c484e9c5_43d4bfd4",
+      "revId": "8a5e1c696ba829776f8f4a1873fe34db6f95720e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
