@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff15dc7_e3acd5af",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T02:54:49Z",
+      "side": 1,
+      "message": "nit: sort the list.",
+      "revId": "d8ceff0b398139845dd0ed1dd9a6eafd5f58ef74",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192a7fea_9643eecd",
+        "filename": "testing/resources/drawing/hello_world.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T02:54:49Z",
+      "side": 1,
+      "message": "Maybe this copy can put in {{streamlen}}.",
+      "revId": "d8ceff0b398139845dd0ed1dd9a6eafd5f58ef74",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105b2f4e_f9b30704",
+        "filename": "testing/resources/drawing/xfa_specific/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T02:54:49Z",
+      "side": 1,
+      "message": "But not used yet? Or is some script going to be unhappy if this is not here?",
+      "revId": "d8ceff0b398139845dd0ed1dd9a6eafd5f58ef74",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad14bcb2_43e28d1f",
+        "filename": "testing/tools/test_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T02:54:49Z",
+      "side": 1,
+      "message": "sort",
+      "revId": "d8ceff0b398139845dd0ed1dd9a6eafd5f58ef74",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68997cdc_95da6f3d",
+        "filename": "testing/tools/test_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T02:54:49Z",
+      "side": 1,
+      "message": "Or make `TEXT_TESTS` a map?",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 39
+      },
+      "revId": "d8ceff0b398139845dd0ed1dd9a6eafd5f58ef74",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08536cfd_0d4fc654",
+        "filename": "testing/tools/test_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T02:54:49Z",
+      "side": 1,
+      "message": "Can probably put this and --send-events in a shared constant and reused.",
+      "revId": "d8ceff0b398139845dd0ed1dd9a6eafd5f58ef74",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
