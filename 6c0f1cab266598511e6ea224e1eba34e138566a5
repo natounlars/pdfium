@@ -213,6 +213,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa4ccc9_35b8339d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5281343
+      },
+      "writtenOn": "2026-11-17T21:27:39Z",
+      "side": 1,
+      "message": "We have posted the discussion thread on `g/chromium-dev-internal` to align on the directory convention (`\u003cdir\u003e/knowledge_base/` vs `agents/knowledge_base/`) and rollout model across Chromium and standalone repositories: https://groups.google.com/a/google.com/g/chromium-dev-internal/c/N-SWgr29YPQ\n\nIn PS5, we also cleaned up the code examples across the 13 rules to use Google C++ style naming (removing Hungarian notation) and current `pdfium::span` / `ScopedPage` APIs.",
+      "parentUuid": "905ac2c5_0199f21f",
+      "revId": "6c0f1cab266598511e6ea224e1eba34e138566a5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c302399e_aba63755",
