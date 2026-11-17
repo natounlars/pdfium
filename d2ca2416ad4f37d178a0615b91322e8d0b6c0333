@@ -88,6 +88,24 @@
       "parentUuid": "2b35b286_7cbffee5",
       "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba55e307_34477da1",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-17T15:08:11Z",
+      "side": 1,
+      "message": "Awesome, thanks! \n\nI also just fixed the merge conflict caused by the pdf_jpx_fuzzer_common CL landing. Let me know if there are any other concerns!",
+      "parentUuid": "8a525390_b643f749",
+      "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
