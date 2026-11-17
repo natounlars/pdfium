@@ -16,6 +16,24 @@
       "message": "nit: newline above",
       "revId": "33bed62d8443ab2d7cc0b502f7a2e0c44ee59a3f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccbc4e2_e6516be8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-17T23:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ba589a_ad8f3424",
+      "revId": "33bed62d8443ab2d7cc0b502f7a2e0c44ee59a3f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
