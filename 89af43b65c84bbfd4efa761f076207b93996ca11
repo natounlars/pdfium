@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64717cd7_25d87837",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T23:12:45Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34280ef_b08c057b",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T23:12:45Z",
+      "side": 1,
+      "message": "//core doesn\u0027t make sense in Chromium.",
+      "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93ac969_eb4c940a",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T23:12:45Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc8fc1a_08ec2b72",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T23:12:45Z",
+      "side": 1,
+      "message": "Guessing this would be out/Debug/gen/third_party/pdfium/core/... instead of out/Debug/gen/core/...",
+      "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
