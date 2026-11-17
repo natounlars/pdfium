@@ -87,6 +87,24 @@
       "parentUuid": "642560c1_1d0a184e",
       "revId": "13391817ab9daca27ab60cc74dcda9e00a4a7f06",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2cb3dc_2d86c566",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-17T12:03:34Z",
+      "side": 1,
+      "message": "Sounds good, thanks! I\u0027ve updated the test CL with Andy\u0027s feedback. Let\u0027s get that landed first.",
+      "parentUuid": "80ccfbb7_d94533c3",
+      "revId": "13391817ab9daca27ab60cc74dcda9e00a4a7f06",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
