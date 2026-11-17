@@ -6,8 +6,11 @@
 
 #include <stdint.h>
 
+#include <vector>
+
 #include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/span.h"
+#include "core/fxge/dib/cfx_dibitmap_hwy.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -15,6 +18,52 @@
 namespace {
 
 using ::testing::ElementsAre;
+
+// Boundary widths spanning the SSE4/AVX2/AVX-512 lane counts (4/8/16) plus
+// their one-off neighbours, the empty row, and a long run.
+constexpr size_t kSimdWidths[] = {0,  1,  2,  3,  4,  5,  6,  7,  8,   9,  15,
+                                  16, 17, 31, 32, 33, 63, 64, 65, 100, 257};
+
+void ExpectBgraEq(const FX_BGRA_STRUCT<uint8_t>& want,
+                  const FX_BGRA_STRUCT<uint8_t>& got,
+                  size_t width,
+                  size_t i) {
+  EXPECT_EQ(want.blue, got.blue) << "width " << width << " pixel " << i;
+  EXPECT_EQ(want.green, got.green) << "width " << width << " pixel " << i;
+  EXPECT_EQ(want.red, got.red) << "width " << width << " pixel " << i;
+  EXPECT_EQ(want.alpha, got.alpha) << "width " << width << " pixel " << i;
+}
+
+std::vector<FX_BGRA_STRUCT<uint8_t>> MakeBgraRow(size_t width) {
+  std::vector<FX_BGRA_STRUCT<uint8_t>> row(width);
+  for (size_t i = 0; i < width; ++i) {
+    row[i] = {.blue = static_cast<uint8_t>(i * 7 + 1),
+              .green = static_cast<uint8_t>(i * 13 + 2),
+              .red = static_cast<uint8_t>(i * 29 + 3),
+              .alpha = static_cast<uint8_t>(i)};  // cycles all 256 alphas
+  }
+  return row;
+}
+
+// 64 + 3: several vector iterations and a 3-pixel tail on every target.
+constexpr int kApiWidth = 67;
+constexpr int kApiHeight = 2;
+
+std::vector<FX_BGRA_STRUCT<uint8_t>> MakeApiRow(int row) {
+  std::vector<FX_BGRA_STRUCT<uint8_t>> pixels(kApiWidth);
+  for (int i = 0; i < kApiWidth; ++i) {
+    pixels[i] = {.blue = static_cast<uint8_t>(10 + i + row),
+                 .green = static_cast<uint8_t>(40 + i + row),
+                 .red = static_cast<uint8_t>(70 + i + row),
+                 .alpha = static_cast<uint8_t>(255 - 15 * i - 5 * row)};
+  }
+  return pixels;
+}
+
+// Includes 0 and 255.
+uint8_t MakeApiMask(int row, int i) {
+  return static_cast<uint8_t>(17 * i + 3 * row);
+}
 
 }  // namespace
 
@@ -227,4 +276,107 @@ TEST(CFXDIBitmapTest, MultiplyAlphaMaskFromBgrx) {
   EXPECT_EQ(50u, out_row[1].green);
   EXPECT_EQ(60u, out_row[1].red);
   EXPECT_EQ(0x34u, out_row[1].alpha);
+}
+
+// Vector body + sub-vector tail: SIMD matches the scalar alpha * f / 255
+// across lane-count boundaries and every constant alpha factor.
+TEST(CFXDIBitmapTest, MultiplyAlphaSimdMatchesScalar) {
+  for (size_t width : kSimdWidths) {
+    const std::vector<FX_BGRA_STRUCT<uint8_t>> src = MakeBgraRow(width);
+    for (int factor = 0; factor <= 255; ++factor) {
+      std::vector<FX_BGRA_STRUCT<uint8_t>> work = src;
+      MultiplyAlphaSimd(work, static_cast<uint8_t>(factor));
+      for (size_t i = 0; i < width; ++i) {
+        FX_BGRA_STRUCT<uint8_t> want = src[i];
+        want.alpha = static_cast<uint8_t>(src[i].alpha * factor / 255);
+        ExpectBgraEq(want, work[i], width, i);
+      }
+    }
+  }
+}
+
+// Same, for the per-pixel mask variant alpha * mask / 255. Mask bytes vary
+// across pixels, and the shift sweeps every mask value over each alpha.
+TEST(CFXDIBitmapTest, MultiplyAlphaMaskSimdMatchesScalar) {
+  for (size_t width : kSimdWidths) {
+    const std::vector<FX_BGRA_STRUCT<uint8_t>> src = MakeBgraRow(width);
+    std::vector<uint8_t> mask(width);
+    for (size_t shift = 0; shift < 256; ++shift) {
+      for (size_t i = 0; i < width; ++i) {
+        mask[i] = static_cast<uint8_t>(i * 37 + 11 + shift);
+      }
+      std::vector<FX_BGRA_STRUCT<uint8_t>> work = src;
+      MultiplyAlphaMaskSimd(work, mask);
+      for (size_t i = 0; i < width; ++i) {
+        FX_BGRA_STRUCT<uint8_t> want = src[i];
+        want.alpha = static_cast<uint8_t>(src[i].alpha * mask[i] / 255);
+        ExpectBgraEq(want, work[i], width, i);
+      }
+    }
+  }
+}
+
+// End-to-end through the public API: MultiplyAlpha(float) on a multi-row kBgra
+// bitmap drives the SIMD per-row path, incl. the float -> int(alpha * 255)
+// conversion and BGR preservation. The direct-kernel tests above cover a single
+// 1-D row; MultiplyAlphaMaskFromBgrx covers only the kBgrx (alpha = mask)
+// branch, not this one.
+TEST(CFXDIBitmapTest, MultiplyAlphaOnBgra) {
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(kApiWidth, kApiHeight, FXDIB_Format::kBgra));
+  for (int row = 0; row < kApiHeight; ++row) {
+    const auto src = MakeApiRow(row);
+    auto dest = bitmap->GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row);
+    for (int i = 0; i < kApiWidth; ++i) {
+      dest[i] = src[i];
+    }
+  }
+
+  constexpr uint8_t kBitmapAlpha = 127;  // int(0.5f * 255.0f)
+  ASSERT_TRUE(bitmap->MultiplyAlpha(0.5f));
+
+  EXPECT_EQ(FXDIB_Format::kBgra, bitmap->GetFormat());
+  for (int row = 0; row < kApiHeight; ++row) {
+    const auto src = MakeApiRow(row);
+    auto got = bitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row);
+    for (int i = 0; i < kApiWidth; ++i) {
+      FX_BGRA_STRUCT<uint8_t> want = src[i];
+      want.alpha = static_cast<uint8_t>(src[i].alpha * kBitmapAlpha / 255);
+      ExpectBgraEq(want, got[i], kApiWidth, i);
+    }
+  }
+}
+
+// End-to-end through the public API: MultiplyAlphaMask on a multi-row kBgra
+// bitmap drives the SIMD per-row path (alpha <- alpha * mask / 255). Original
+// alpha matters here (unlike the kBgrx branch, which replaces alpha with mask),
+// so this pins the actual multiply, not the fast-path copy.
+TEST(CFXDIBitmapTest, MultiplyAlphaMaskOnBgra) {
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(kApiWidth, kApiHeight, FXDIB_Format::kBgra));
+  auto mask = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(mask->Create(kApiWidth, kApiHeight, FXDIB_Format::k8bppMask));
+  for (int row = 0; row < kApiHeight; ++row) {
+    const auto src = MakeApiRow(row);
+    auto dest = bitmap->GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row);
+    auto mask_row = mask->GetWritableScanline(row);
+    for (int i = 0; i < kApiWidth; ++i) {
+      dest[i] = src[i];
+      mask_row[i] = MakeApiMask(row, i);
+    }
+  }
+
+  ASSERT_TRUE(bitmap->MultiplyAlphaMask(mask));
+
+  EXPECT_EQ(FXDIB_Format::kBgra, bitmap->GetFormat());
+  for (int row = 0; row < kApiHeight; ++row) {
+    const auto src = MakeApiRow(row);
+    auto got = bitmap->GetScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row);
+    for (int i = 0; i < kApiWidth; ++i) {
+      FX_BGRA_STRUCT<uint8_t> want = src[i];
+      want.alpha =
+          static_cast<uint8_t>(src[i].alpha * MakeApiMask(row, i) / 255);
+      ExpectBgraEq(want, got[i], kApiWidth, i);
+    }
+  }
 }
