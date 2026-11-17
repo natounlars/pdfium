@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93cfc783_dc15c9e5",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-17T11:59:58Z",
+      "side": 1,
+      "message": "Done, moved both vectors right before they\u0027re used.",
+      "parentUuid": "605ef5f6_a1df42e6",
+      "range": {
+        "startLine": 1066,
+        "startChar": 0,
+        "endLine": 1067,
+        "endChar": 40
+      },
+      "revId": "664ff4bbac2b66d637736628e9be5a1800978764",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76aab797_e2326092",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-11-16T21:55:11Z",
       "side": 1,
       "message": "Optionally could use `fxcrt::Zip()` here.",
+      "revId": "664ff4bbac2b66d637736628e9be5a1800978764",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1063ff0_bf60b062",
+        "filename": "core/fxge/dib/cfx_scanlinecompositor_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 4140855
+      },
+      "writtenOn": "2026-11-17T11:59:58Z",
+      "side": 1,
+      "message": "Done, switched to fxcrt::Zip(). Thanks!",
+      "parentUuid": "76aab797_e2326092",
       "revId": "664ff4bbac2b66d637736628e9be5a1800978764",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
