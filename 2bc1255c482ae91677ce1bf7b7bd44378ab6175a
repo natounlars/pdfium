@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3679238_e47c2c05",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T23:22:21Z",
+      "side": 0,
+      "message": "Also transfer comments into .in files for all 3 test cases here?",
+      "revId": "2bc1255c482ae91677ce1bf7b7bd44378ab6175a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e405d1_e438e7ba",
+        "filename": "core/fpdfapi/render/fpdf_render_pattern_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T23:22:21Z",
+      "side": 0,
+      "message": "ditto",
+      "revId": "2bc1255c482ae91677ce1bf7b7bd44378ab6175a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f229367_950525f7",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-17T23:22:21Z",
+      "side": 0,
+      "message": "Ditto. Transfer comment into testing/resources/drawing/annotation_highlight_rollover_ap.in ?",
+      "revId": "2bc1255c482ae91677ce1bf7b7bd44378ab6175a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
