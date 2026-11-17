@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "461a81cc_bb3e10c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-17T12:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8613440e_befc9b63",
+      "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28b38312_630c532f",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Nit: wrap commit message body lines at 72 columns.",
       "isAi": true,
+      "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5c2bc4_ae92d7a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-17T12:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b38312_630c532f",
       "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "911a9b43_f72816e9",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-17T12:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c4c280_10acf16f",
+      "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf53194_210347da",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Should `bitmap_alpha` be `uint8_t` instead of `int`? That enforces `[0, 255]` in the type system and lets us drop the `DCHECK`s in `MultiplyAlphaSimd()`.",
       "isAi": true,
+      "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b0c59f_d6b12adb",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-17T12:32:35Z",
+      "side": 1,
+      "message": "Yes, that is simpler. Done.",
+      "parentUuid": "cbf53194_210347da",
       "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -91,6 +163,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5792be1_759a23b3",
+        "filename": "core/fxge/dib/cfx_dibitmap_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-17T12:32:35Z",
+      "side": 1,
+      "message": "Yes, it seems redundant with MatchesScalar covering all the range. Removed AllValues test. Similar change done for MultiplyAlphaMask variant as well.",
+      "parentUuid": "2551e0f4_ab54a4ba",
+      "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbbf82b0_8bb80ef6",
@@ -109,6 +199,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9476ca_868365ef",
+        "filename": "core/fxge/dib/cfx_dibitmap_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-17T12:32:35Z",
+      "side": 1,
+      "message": "Modified to cover both vector body and scalar tail.",
+      "parentUuid": "bbbf82b0_8bb80ef6",
+      "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a98a9b_557542ab",
@@ -123,6 +231,24 @@
       "side": 1,
       "message": "Same here.",
       "isAi": true,
+      "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5ff7ca_d302def4",
+        "filename": "core/fxge/dib/cfx_dibitmap_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-17T12:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a98a9b_557542ab",
       "revId": "8b52e26f2bd2be057e51b7e57ee8dfd7f95b0bd1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
