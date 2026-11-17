@@ -20,6 +20,59 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "72b8dd2f_4ad599bf",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-17T23:55:52Z",
+      "side": 1,
+      "message": "../../third_party/pdfium/core/fxge/skrifa/src/outlines.cpp:7:10: fatal error: \u0027core/fxge/skrifa/src/outlines.h\u0027 file not\n    found                                                                                                                        \n        7 | #include \"core/fxge/skrifa/src/outlines.h\"\n       \nFix this by adding a pdfium_something_config to skrifa_cxx_cpp is a better solution.",
+      "fixSuggestions": [
+        {
+          "fixId": "07226107_7c8abfea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/fxge/BUILD.gn",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      \"../../:pdfium_root_config\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9c8c7d_5b14d666",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-17T23:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64717cd7_25d87837",
+      "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f34280ef_b08c057b",
         "filename": "core/fxge/BUILD.gn",
         "patchSetId": 4
@@ -48,6 +101,24 @@
       "writtenOn": "2026-11-17T23:12:45Z",
       "side": 1,
       "message": "What\u0027s this for?",
+      "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc65812_ca646343",
+        "filename": "core/fxge/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-17T23:55:52Z",
+      "side": 1,
+      "message": "pdfium\u0027s first generated header whose path is different on chrome.  Again, fixed by updating pdfium_common_config to include generated file location.  Having done so, we can just use pdfium_common_config in place of this config.",
+      "parentUuid": "a93ac969_eb4c940a",
       "revId": "89af43b65c84bbfd4efa761f076207b93996ca11",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
