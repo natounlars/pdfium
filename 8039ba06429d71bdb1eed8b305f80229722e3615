@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117f264f_7b0db292",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-17T00:43:05Z",
+      "side": 1,
+      "message": "Nit: can we drop references to patchset 2 (here and below) and frame the comparisons against the current 32-bit SIMD implementation instead, so the commit message stands on its own in git log?",
+      "isAi": true,
+      "revId": "8039ba06429d71bdb1eed8b305f80229722e3615",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
