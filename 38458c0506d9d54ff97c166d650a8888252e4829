@@ -1,0 +1,295 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8c353e_e42bd377",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "What is the purpose of this condition? A comment might help. 0 being a special value for when there\u0027s no array is confusing since I\u0027m not super familiar with this code. Is there a guarantee that page_content_manager doesn\u0027t contain an array here? Does this code work with both arrays and not? Is this just making sure the page isn\u0027t empty?",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ea5a8a_a13e81ec",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Are you sure this always returns non-empty if dirty_streams is not empty? Previously the condition was to check that this result is not empty and the new code changes that. There\u0027s a CHECK in UpdateContentStreams for this.\n\nIt\u0027s not obvious to me looking at GenerateModifiedStreams() and I don\u0027t know if we have test coverage for that hypothetical case.\n\nI can see that we don\u0027t hit the CHECK in our tests but I don\u0027t know for sure we will not hit the CHECK in prod.",
+      "range": {
+        "startLine": 368,
+        "startChar": 25,
+        "endLine": 368,
+        "endChar": 48
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85da84a4_c953ecc1",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Is it possible to just add the q to the existing object stream instead of making a new object just for a single q? Is there a reason to prefer a separate object?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e35e8ea_817bb5ea",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Looks like this is std::unique_ptr\u003cCPDF_PageObject\u003e, write out the type please",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 17
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb8665a_52d7cca7",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Looks like this is std::unique_ptr\u003cCPDF_PageObject\u003e",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 17
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4a5cfc_017e8069",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "stream_index+1 doesn\u0027t seem safe in general because the doc comments on GetContentStream() say it\u0027s the stream it was parsed from so index+1 might be some other valid stream when I think you need a completely new stream_id here. In the case where it \"was spread among more than one content stream\" then this is safe because it will be the last stream index.\n\nMaybe I\u0027m just not following what\u0027s going on here because I\u0027m not super familiar with this content generator code.",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35321fc_0b5fc4cf",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "PrependStream() is a generic function that can take any buffer, but this callback only works if the prepended stream is exactly \"q\\n\". So I think this call should go in BalanceGraphicsStates() like the other callback",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd8207b_7bc7367a",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Seems unsafe to make this function public because of this DCHECK. Maybe this should be turned into a CHECK at least? Should we just exit early with no CHECK if there are dirty streams?",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0814836a_b9195f4d",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Is this to make it safe to call this function multiple times? I\u0027m surprised it wasn\u0027t needed to clear this list before and that it\u0027s safe to do it now.",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5a2233_ef2d5e82",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "It would be nice to have a comment to explain why this is skipped now. Is it because the kNoContentStream objects are separately in GenerateContent() now?",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a36ba4_8f1eaa76",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Might be nice to comment that the max is because extra Q operations don\u0027t do anything",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d1fc70_71a0bb31",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "How is it guaranteed that the stream-1 is the one the one that needs to get set to the previous last matrix.\n\nIn fact is it even necessary to have this line at all? Since all_ctms_ is a map you should be able to set all_ctms_[stream] \u003d CFX_Matrix() and the stream-1 will keep whatever matrix it had before.",
+      "range": {
+        "startLine": 193,
+        "startChar": 14,
+        "endLine": 193,
+        "endChar": 24
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519e1331_9a3d6a1c",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "I\u0027m confused, this seems to be a generic callback for any stream getting generated but you\u0027re assuming it\u0027s not the first stream and assuming it has balanced qQ and starts with q. How do we know any of that?",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 1
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3c6ec7_b13f7f93",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Should we just unconditionally set the starts_with_q even if the stream_graphics_states_ item is already there? Seems like a way to get state out of sync as is.\n\nWhen does stream_graphics_states_ get cleared? Why would the stream index already have a graphics state object if this is the first time we are parsing it?",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab7eb24f_26f994e1",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-17T23:34:29Z",
+      "side": 1,
+      "message": "Should we document that this invalidates the StreamGraphicsState internally? I think probably nobody should call this unless they\u0027re about to discard the StreamContentParser. I wonder if there\u0027s a way to enforce that in the API.",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
