@@ -106,6 +106,24 @@
       "parentUuid": "8a525390_b643f749",
       "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7654e723_33e434c1",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T01:59:47Z",
+      "side": 1,
+      "message": "Maybe I misunderstood your previous message. To clarify, it sounds like you want to land this CL as-is, let PDFium deal with potential (but hopefully rare) JPX fuzzer breakages for 2-4 months, and then add FuzzTest support to standalone PDFium. Did I get this right?\n\nI thought you meant you\u0027ll hold off on this CL until next quarter.",
+      "parentUuid": "ba55e307_34477da1",
+      "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
