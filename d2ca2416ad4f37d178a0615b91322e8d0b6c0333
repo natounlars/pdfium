@@ -124,6 +124,24 @@
       "parentUuid": "ba55e307_34477da1",
       "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2081f3df_59264061",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-18T15:28:58Z",
+      "side": 1,
+      "message": "We\u0027d like to land this CL as is, so that we can begin looking at the benefits of FuzzTests vs LLVM-style fuzzers as soon as possible. Any breakages related to FuzzTest will be our (Chrome Fuzzing\u0027s) responsibility to handle and fix. Those fixes will take higher priority over other work. In the event of any breakages, we can also just disable the FuzzTest. WDYT?",
+      "parentUuid": "7654e723_33e434c1",
+      "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
