@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9085f535_5e3eb9bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T19:22:39Z",
+      "side": 1,
+      "message": "This is still one long line. Please wrap at 72 columns.",
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c26e82_f079a1e2",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T19:22:39Z",
+      "side": 1,
+      "message": "Is this doing a 32-bit multiply when both inputs are in the range [0, 255]? i.e. The result fits in a 16-bit integer.",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d242191_ce2a0288",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T19:22:39Z",
+      "side": 1,
+      "message": "Why does `uint8_t bitmap_alpha` in the only caller become `uint32_t factor`?",
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b937bb9_7cd323b9",
+        "filename": "core/fxge/dib/cfx_dibitmap_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T19:22:39Z",
+      "side": 1,
+      "message": "Even in tests, try to follow best practices. Such as not allocating vectors in the innermost loop. Just declare the vector one level up and (re-)initialize on every iteration.",
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
