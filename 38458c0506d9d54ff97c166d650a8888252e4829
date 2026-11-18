@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d09457b_223928e9",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Yes, it is to make sure the page has a stream. In the sole caller, it first calls UpdateContentStreams(). UpdateContentStreams() can schedule stream removals and then it calls CPDF_PageContentManager::ExecuteScheduledRemovals(). That can result in a corner case where there are no streams left. So this has to check to see if there is a stream. If not, there is nothing to balance.\n\nHasStreamAtIndex(0) works for stream and arrays.\n\nI added a comment.",
+      "parentUuid": "cb8c353e_e42bd377",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ea5a8a_a13e81ec",
@@ -41,6 +59,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1030495_5c3e118b",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Yes, the check should hold. Line 366 checks `dirty_streams` is non-empty, just like the pre-existing line 336. The new GenerateModifiedStreams() in this CL loops through `dirty_streams` and unconditionally populates the returned map. PTAL at GenerateModifiedStreams() again. It should be obvious, considering there is only 1 return path at the end, so it\u0027s not that tricky.",
+      "parentUuid": "24ea5a8a_a13e81ec",
+      "range": {
+        "startLine": 368,
+        "startChar": 25,
+        "endLine": 368,
+        "endChar": 48
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85da84a4_c953ecc1",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-11-17T23:34:29Z",
       "side": 1,
       "message": "Is it possible to just add the q to the existing object stream instead of making a new object just for a single q? Is there a reason to prefer a separate object?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a90747_2da0f73f",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Wrapping with 2 separate objects is a common technique used by other PDF generators. I\u0027ve seen it in the wild many times when dissecting PDFs.\n\nIt is possible to do what you suggested, but that comes with more work, so I would prefer to keep it this way.\n\n- If the existing content stream is shared, then doing such an edit will apply it to all references. One would have to detect that and clone the stream before editing to avoid that.\n- Since content streams are oftentimes compressed, one would need to uncompressed, edit and re-compress.",
+      "parentUuid": "85da84a4_c953ecc1",
       "range": {
         "startLine": 137,
         "startChar": 0,
@@ -100,6 +166,54 @@
       "writtenOn": "2026-11-17T23:34:29Z",
       "side": 1,
       "message": "Looks like this is std::unique_ptr\u003cCPDF_PageObject\u003e",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 17
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b610cf6_be498901",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0fb8665a_52d7cca7",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 17
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b1085e_5587bdd3",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e35e8ea_817bb5ea",
       "range": {
         "startLine": 158,
         "startChar": 13,
@@ -161,6 +275,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd822e9d_4802ca50",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Upgraded to a CHECK. As the comment above says, CPDF_PageContentManager is only ever used within CPDF_PageContentGenerator, so even when this becomes public, that doesn\u0027t change.",
+      "parentUuid": "9fd8207b_7bc7367a",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0814836a_b9195f4d",
@@ -174,6 +306,24 @@
       "writtenOn": "2026-11-17T23:34:29Z",
       "side": 1,
       "message": "Is this to make it safe to call this function multiple times? I\u0027m surprised it wasn\u0027t needed to clear this list before and that it\u0027s safe to do it now.",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64463134_9f1bb72c",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Yes, to support getting called multiple times. In the pre-existing code, ExecuteScheduledRemovals() only ran in the dtor, so there\u0027s no need to explicitly clear it. Now ExecuteScheduledRemovals() gets called twice.",
+      "parentUuid": "0814836a_b9195f4d",
       "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -208,6 +358,24 @@
       "writtenOn": "2026-11-17T23:34:29Z",
       "side": 1,
       "message": "Might be nice to comment that the max is because extra Q operations don\u0027t do anything",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff755db_e9643e5b",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a36ba4_8f1eaa76",
       "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -277,6 +445,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9268739e_155bac4e",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "\u003e Should we just unconditionally set the starts_with_q even if the stream_graphics_states_ item is already there? Seems like a way to get state out of sync as is.\n\nNo? Then it wouldn\u0027t be \"starts with q\" anymore and becomes \"has q\".\n\n\u003e When does stream_graphics_states_ get cleared? Why would the stream index already have a graphics state object if this is the first time we are parsing it?\n\nIt doesn\u0027t get cleared. It keeps accumulating entries until the caller takes the map. I think you missed this is in a `while (true)` block on line 1676. As parsing continues, the return value of GetCurrentStreamIndex() will increment.",
+      "parentUuid": "dd3c6ec7_b13f7f93",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab7eb24f_26f994e1",
         "filename": "core/fpdfapi/page/cpdf_streamcontentparser.h",
         "patchSetId": 4
@@ -288,6 +474,24 @@
       "writtenOn": "2026-11-17T23:34:29Z",
       "side": 1,
       "message": "Should we document that this invalidates the StreamGraphicsState internally? I think probably nobody should call this unless they\u0027re about to discard the StreamContentParser. I wonder if there\u0027s a way to enforce that in the API.",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a9c569_e8277e6b",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T03:24:42Z",
+      "side": 1,
+      "message": "Sure. This applies to pre-existing TakeAllCTMs() as well.",
+      "parentUuid": "ab7eb24f_26f994e1",
       "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
