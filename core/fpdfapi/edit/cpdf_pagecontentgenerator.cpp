@@ -315,6 +315,32 @@ void CloneResourcesDictEntries(CPDF_Document* doc,
   }
 }
 
+void BalanceGraphicsStates(CPDF_PageContentManager& page_content_manager,
+                           CPDF_PageObjectHolder* obj_holder) {
+  // Do nothing if there are no streams left. e.g. If processing the dirty
+  // streams results in all streams getting deleted.
+  if (!page_content_manager.HasStreamAtIndex(0)) {
+    return;
+  }
+
+  if (obj_holder->NeedsLeadingGraphicsStateSave()) {
+    fxcrt::ostringstream buf;
+    buf << "q\n";
+    page_content_manager.PrependStream(&buf);
+  }
+
+  size_t q_count = obj_holder->GetUnmatchedGraphicsStateSaveCount();
+  if (q_count > 0) {
+    fxcrt::ostringstream buf;
+    for (size_t i = 0; i < q_count; ++i) {
+      buf << "Q\n";
+    }
+    size_t balance_stream_index = page_content_manager.AddStream(&buf);
+    obj_holder->OnRestoreStreamAppended(
+        pdfium::checked_cast<int32_t>(balance_stream_index), q_count);
+  }
+}
+
 }  // namespace
 
 CPDF_PageContentGenerator::CPDF_PageContentGenerator(
@@ -330,20 +356,32 @@ CPDF_PageContentGenerator::CPDF_PageContentGenerator(
 CPDF_PageContentGenerator::~CPDF_PageContentGenerator() = default;
 
 void CPDF_PageContentGenerator::GenerateContent() {
-  std::map<int32_t, fxcrt::ostringstream> new_stream_data =
-      GenerateModifiedStreams();
-  // If no streams were regenerated or removed, nothing to do here.
-  if (new_stream_data.empty()) {
+  std::set<int32_t> dirty_streams = GetDirtyStreams();
+  if (dirty_streams.empty()) {
     return;
   }
 
-  UpdateContentStreams(std::move(new_stream_data));
+  const bool has_new_stream =
+      dirty_streams.erase(CPDF_PageObject::kNoContentStream) > 0;
+
+  CPDF_PageContentManager page_content_manager(obj_holder_, document_);
+  if (!dirty_streams.empty()) {
+    UpdateContentStreams(page_content_manager,
+                         GenerateModifiedStreams(dirty_streams));
+  }
+
+  BalanceGraphicsStates(page_content_manager, obj_holder_);
+
+  if (has_new_stream) {
+    UpdateContentStreams(
+        page_content_manager,
+        GenerateModifiedStreams({CPDF_PageObject::kNoContentStream}));
+  }
+
   UpdateResourcesDict();
 }
 
-std::map<int32_t, fxcrt::ostringstream>
-CPDF_PageContentGenerator::GenerateModifiedStreams() {
-  // Figure out which streams are dirty.
+std::set<int32_t> CPDF_PageContentGenerator::GetDirtyStreams() {
   std::set<int32_t> all_dirty_streams;
   for (auto& pPageObj : page_objects_) {
     // Must include dirty page objects even if they are marked as inactive.
@@ -356,7 +394,12 @@ CPDF_PageContentGenerator::GenerateModifiedStreams() {
   std::set<int32_t> marked_dirty_streams = obj_holder_->TakeDirtyStreams();
   all_dirty_streams.insert(marked_dirty_streams.begin(),
                            marked_dirty_streams.end());
+  return all_dirty_streams;
+}
 
+std::map<int32_t, fxcrt::ostringstream>
+CPDF_PageContentGenerator::GenerateModifiedStreams(
+    const std::set<int32_t>& dirty_streams) {
   // Start regenerating dirty streams.
   std::map<int32_t, fxcrt::ostringstream> streams;
   std::set<int32_t> empty_streams;
@@ -364,7 +407,7 @@ CPDF_PageContentGenerator::GenerateModifiedStreams() {
       std::make_unique<CPDF_ContentMarks>();
   std::map<int32_t, const CPDF_ContentMarks*> current_content_marks;
 
-  for (int32_t dirty_stream : all_dirty_streams) {
+  for (int32_t dirty_stream : dirty_streams) {
     fxcrt::ostringstream buf;
 
     // Set the default graphic state values. Update CTM to be the identity
@@ -401,7 +444,7 @@ CPDF_PageContentGenerator::GenerateModifiedStreams() {
   }
 
   // Finish dirty streams.
-  for (int32_t dirty_stream : all_dirty_streams) {
+  for (int32_t dirty_stream : dirty_streams) {
     CFX_Matrix prev_ctm;
     CFX_Matrix ctm;
     bool affects_ctm;
@@ -449,13 +492,13 @@ CPDF_PageContentGenerator::GenerateModifiedStreams() {
 }
 
 void CPDF_PageContentGenerator::UpdateContentStreams(
+    CPDF_PageContentManager& page_content_manager,
     std::map<int32_t, fxcrt::ostringstream>&& new_stream_data) {
   CHECK(!new_stream_data.empty());
 
   // Make sure default graphics are created.
   default_graphics_name_ = GetOrCreateDefaultGraphics();
 
-  CPDF_PageContentManager page_content_manager(obj_holder_, document_);
   for (auto& pair : new_stream_data) {
     int32_t stream_index = pair.first;
     fxcrt::ostringstream* buf = &pair.second;
@@ -463,6 +506,7 @@ void CPDF_PageContentGenerator::UpdateContentStreams(
     if (stream_index == CPDF_PageObject::kNoContentStream) {
       int new_stream_index =
           pdfium::checked_cast<int>(page_content_manager.AddStream(buf));
+      obj_holder_->OnStreamGenerated(new_stream_index);
       UpdateStreamlessPageObjects(new_stream_index);
       continue;
     }
@@ -470,9 +514,12 @@ void CPDF_PageContentGenerator::UpdateContentStreams(
     if (page_content_manager.HasStreamAtIndex(stream_index)) {
       page_content_manager.UpdateStream(stream_index, buf);
     } else {
-      page_content_manager.AddStream(buf);
+      size_t added_index = page_content_manager.AddStream(buf);
+      obj_holder_->OnStreamGenerated(
+          pdfium::checked_cast<int32_t>(added_index));
     }
   }
+  page_content_manager.ExecuteScheduledRemovals();
 }
 
 void CPDF_PageContentGenerator::UpdateResourcesDict() {

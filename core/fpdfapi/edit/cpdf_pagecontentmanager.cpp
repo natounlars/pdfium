@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include <map>
+#include <memory>
 #include <numeric>
 #include <sstream>
 #include <utility>
@@ -133,6 +134,37 @@ size_t CPDF_PageContentManager::AddStream(fxcrt::ostringstream* buf) {
   return 0;
 }
 
+void CPDF_PageContentManager::PrependStream(fxcrt::ostringstream* buf) {
+  auto new_stream = document_->NewIndirect<CPDF_Stream>(buf);
+
+  RetainPtr<CPDF_Stream> contents_stream = GetContentsStream();
+  if (contents_stream) {
+    auto new_contents_array = document_->NewIndirect<CPDF_Array>();
+    new_contents_array->AppendNew<CPDF_Reference>(document_,
+                                                  new_stream->GetObjNum());
+    new_contents_array->AppendNew<CPDF_Reference>(document_,
+                                                  contents_stream->GetObjNum());
+
+    RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
+    page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
+                                         new_contents_array->GetObjNum());
+    contents_ = std::move(new_contents_array);
+  } else {
+    RetainPtr<CPDF_Array> contents_array = GetContentsArray();
+    CHECK(contents_array);
+    contents_array->InsertNewAt<CPDF_Reference>(0, document_,
+                                                new_stream->GetObjNum());
+  }
+
+  for (const std::unique_ptr<CPDF_PageObject>& obj : *page_obj_holder_) {
+    int32_t stream_index = obj->GetContentStream();
+    if (stream_index != CPDF_PageObject::kNoContentStream) {
+      obj->SetContentStream(stream_index + 1);
+    }
+  }
+  page_obj_holder_->OnSaveStreamPrepended();
+}
+
 void CPDF_PageContentManager::UpdateStream(size_t stream_index,
                                            fxcrt::ostringstream* buf) {
   // If `buf` is now empty, remove the stream instead of setting the data.
@@ -140,6 +172,9 @@ void CPDF_PageContentManager::UpdateStream(size_t stream_index,
     ScheduleRemoveStreamByIndex(stream_index);
     return;
   }
+
+  page_obj_holder_->OnStreamGenerated(
+      pdfium::checked_cast<int32_t>(stream_index));
 
   RetainPtr<CPDF_Stream> existing_stream = GetStreamByIndex(stream_index);
   CHECK(existing_stream);
@@ -154,6 +189,8 @@ void CPDF_PageContentManager::UpdateStream(size_t stream_index,
     RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
     page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
                                          new_stream->GetObjNum());
+    contents_ = std::move(new_stream);
+    return;
   }
 
   RetainPtr<CPDF_Array> contents_array = GetContentsArray();
@@ -185,7 +222,7 @@ void CPDF_PageContentManager::ExecuteScheduledRemovals() {
   // This method does not bother to inspect IsActive() for page objects; it will
   // remove any object that has been scheduled for removal, regardless of active
   // status.
-  DCHECK(!page_obj_holder_->HasDirtyStreams());
+  CHECK(!page_obj_holder_->HasDirtyStreams());
 
   if (streams_to_remove_.empty()) {
     return;
@@ -197,7 +234,10 @@ void CPDF_PageContentManager::ExecuteScheduledRemovals() {
     if (streams_to_remove_.find(0) != streams_to_remove_.end()) {
       RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
       page_dict->RemoveFor("Contents");
+      contents_ = RetainPtr<CPDF_Stream>();
+      page_obj_holder_->OnStreamsRemoved({});
     }
+    streams_to_remove_.clear();
     return;
   }
 
@@ -228,10 +268,16 @@ void CPDF_PageContentManager::ExecuteScheduledRemovals() {
   // Update the page objects' content stream indexes.
   for (const auto& obj : *page_obj_holder_) {
     int32_t old_stream_index = obj->GetContentStream();
+    if (old_stream_index == CPDF_PageObject::kNoContentStream) {
+      continue;
+    }
     int32_t new_stream_index =
         pdfium::checked_cast<int32_t>(stream_index_mapping[old_stream_index]);
     obj->SetContentStream(new_stream_index);
   }
+
+  page_obj_holder_->OnStreamsRemoved(stream_index_mapping);
+  streams_to_remove_.clear();
 
   // Even if there is a single content stream now, keep the array with a single
   // element. It's valid, a second stream might be added in the near future, and
