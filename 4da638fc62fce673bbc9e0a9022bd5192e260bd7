@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22333286_19b4a951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-18T22:12:54Z",
+      "side": 1,
+      "message": "Check drawing command for bars of a barcode instead of pixels.",
+      "revId": "4da638fc62fce673bbc9e0a9022bd5192e260bd7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
