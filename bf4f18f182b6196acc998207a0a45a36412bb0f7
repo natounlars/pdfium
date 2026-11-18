@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9bcb324_41a4ab98",
+        "filename": "xfa/fde/cfde_textout_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-18T21:43:00Z",
+      "side": 1,
+      "message": "For later, I wonder if this can be enabled on Windows as well.",
+      "revId": "bf4f18f182b6196acc998207a0a45a36412bb0f7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
