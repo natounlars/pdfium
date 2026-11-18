@@ -34,6 +34,24 @@
       "parentUuid": "1ccd27c1_5e7010be",
       "revId": "ff55a8891fa962306a0ddde17a318b386786f832",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca65b7a_34063df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-11-18T09:46:31Z",
+      "side": 1,
+      "message": "@ask@chromium.org maybe we should check what other PDF readers/libraries do and align with those if the spec if unclear about it.",
+      "parentUuid": "e9858b50_117cd4f7",
+      "revId": "ff55a8891fa962306a0ddde17a318b386786f832",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
