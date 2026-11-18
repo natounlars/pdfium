@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27e74595_13296389",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5101493
+      },
+      "writtenOn": "2026-11-18T09:43:40Z",
+      "side": 1,
+      "message": "@ask@chromium.org I agree that fixing the underlying issue would be better, but such proposals are probably best to be done by the PDFium team.",
+      "parentUuid": "77e0b123_1536cd3e",
+      "revId": "57a5f35cca38e316eee8949e22343a362b2d09ad",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2e38f48_3bdcee6f",
         "filename": "core/fpdftext/cpdf_textpage.cpp",
         "patchSetId": 5
