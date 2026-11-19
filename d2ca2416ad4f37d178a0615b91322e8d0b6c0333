@@ -142,6 +142,24 @@
       "parentUuid": "7654e723_33e434c1",
       "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586ea46e_b4b38e94",
+        "filename": "testing/fuzzers/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-19T02:03:13Z",
+      "side": 1,
+      "message": "Sounds good. I really don\u0027t expect the breakages to be common or hard to fix, just annoying.",
+      "parentUuid": "2081f3df_59264061",
+      "revId": "d2ca2416ad4f37d178a0615b91322e8d0b6c0333",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
