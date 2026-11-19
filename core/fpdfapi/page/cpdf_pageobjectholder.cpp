@@ -13,13 +13,54 @@
 #include "core/fpdfapi/page/cpdf_allstates.h"
 #include "core/fpdfapi/page/cpdf_contentparser.h"
 #include "core/fpdfapi/page/cpdf_pageobject.h"
+#include "core/fpdfapi/page/cpdf_streamparser.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/containers/unique_ptr_adapters.h"
 #include "core/fxcrt/fx_extension.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/stl_util.h"
+
+namespace {
+
+std::optional<CPDF_PageObjectHolder::StreamGraphicsState>
+ParseStreamGraphicsState(pdfium::span<const uint8_t> data, size_t q_count) {
+  bool seen_first_element = false;
+  CPDF_PageObjectHolder::StreamGraphicsState state;
+  CPDF_StreamParser parser(data);
+  while (true) {
+    CPDF_StreamParser::ElementType type = parser.ParseNextElement();
+    if (type == CPDF_StreamParser::ElementType::kEndOfData) {
+      break;
+    }
+
+    if (!seen_first_element) {
+      seen_first_element = true;
+      state.starts_with_q = type == CPDF_StreamParser::ElementType::kKeyword &&
+                            parser.GetWord() == "q";
+    }
+
+    if (type == CPDF_StreamParser::ElementType::kKeyword) {
+      ByteStringView word = parser.GetWord();
+      if (word == "q") {
+        ++q_count;
+        ++state.q_delta;
+      } else if (word == "Q" && q_count > 0) {
+        --q_count;
+        --state.q_delta;
+      }
+    }
+  }
+
+  if (!seen_first_element) {
+    return std::nullopt;
+  }
+  return state;
+}
+
+}  // namespace
 
 bool GraphicsData::operator<(const GraphicsData& other) const {
   if (!FXSYS_SafeEQ(fillAlpha, other.fillAlpha)) {
@@ -76,6 +117,7 @@ void CPDF_PageObjectHolder::ContinueParse(PauseIndicatorIface* pPause) {
   parse_state_ = ParseState::kParsed;
   document_->IncrementParsedPageCount();
   all_ctms_ = parser_->TakeAllCTMs();
+  stream_graphics_states_ = parser_->TakeStreamGraphicsStates();
 
   parser_.reset();
 }
@@ -148,6 +190,82 @@ CFX_Matrix CPDF_PageObjectHolder::GetCTMAtEndOfStream(int32_t stream) {
 
   const auto it = all_ctms_.lower_bound(stream);
   return it != all_ctms_.end() ? it->second : all_ctms_.rbegin()->second;
+}
+
+bool CPDF_PageObjectHolder::NeedsLeadingGraphicsStateSave() const {
+  return !stream_graphics_states_.empty() &&
+         !stream_graphics_states_.begin()->second.starts_with_q;
+}
+
+size_t CPDF_PageObjectHolder::GetUnmatchedGraphicsStateSaveCount(
+    std::optional<int32_t> before_stream) const {
+  int32_t q_count = 0;
+  for (const auto& [stream, state] : stream_graphics_states_) {
+    if (before_stream.has_value() && stream >= before_stream.value()) {
+      break;
+    }
+    // Clamp at 0 to ignore excess "Q" operators, which can happen if an earlier
+    // stream with an unmatched "q" was later regenerated or removed.
+    q_count = std::max(0, q_count + state.q_delta);
+  }
+  // Never fails because `q_count` starts at 0 and std::max() keeps it
+  // non-negative.
+  return pdfium::checked_cast<size_t>(q_count);
+}
+
+void CPDF_PageObjectHolder::OnGraphicsStateSaveStreamPrepended() {
+  // Prepending a stream at index 0 shifts all existing stream indices by 1.
+  if (!all_ctms_.empty()) {
+    CTMMap updated_ctms;
+    updated_ctms[0] = CFX_Matrix();
+    for (const auto& [stream, ctm] : all_ctms_) {
+      updated_ctms[stream + 1] = ctm;
+    }
+    all_ctms_ = std::move(updated_ctms);
+  }
+
+  StreamGraphicsStateMap updated_states;
+  updated_states[0] = {.starts_with_q = true, .q_delta = 1};
+  for (const auto& [stream, state] : stream_graphics_states_) {
+    updated_states[stream + 1] = state;
+  }
+  stream_graphics_states_ = std::move(updated_states);
+}
+
+void CPDF_PageObjectHolder::OnGraphicsStateRestoreStreamAppended(
+    int32_t stream) {
+  CHECK_GT(stream, 0);
+  if (!all_ctms_.empty()) {
+    all_ctms_[stream - 1] = all_ctms_.rbegin()->second;
+    all_ctms_[stream] = CFX_Matrix();
+  }
+}
+
+void CPDF_PageObjectHolder::OnStreamGenerated(
+    int32_t stream,
+    pdfium::span<const uint8_t> data) {
+  CHECK_GE(stream, 0);
+
+  std::optional<StreamGraphicsState> state = ParseStreamGraphicsState(
+      data, GetUnmatchedGraphicsStateSaveCount(stream));
+  if (state.has_value()) {
+    stream_graphics_states_[stream] = state.value();
+  } else {
+    stream_graphics_states_.erase(stream);
+  }
+}
+
+void CPDF_PageObjectHolder::OnStreamsRemoved(
+    const std::map<size_t, size_t>& stream_index_mapping) {
+  StreamGraphicsStateMap updated_states;
+  for (const auto& [old_index, new_index] : stream_index_mapping) {
+    auto it =
+        stream_graphics_states_.find(pdfium::checked_cast<int32_t>(old_index));
+    if (it != stream_graphics_states_.end()) {
+      updated_states[pdfium::checked_cast<int32_t>(new_index)] = it->second;
+    }
+  }
+  stream_graphics_states_ = std::move(updated_states);
 }
 
 void CPDF_PageObjectHolder::LoadTransparencyInfo() {
