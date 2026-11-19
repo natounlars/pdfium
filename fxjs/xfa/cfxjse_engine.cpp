@@ -130,7 +130,8 @@ CXFA_Object* CFXJSE_Engine::ToObject(v8::Isolate* pIsolate,
     return nullptr;
   }
 
-  return ToObject(FXJSE_RetrieveObjectBinding(value.As<v8::Object>()));
+  return ToObject(
+      FXJSE_RetrieveObjectBinding(pIsolate, value.As<v8::Object>()));
 }
 
 
@@ -170,6 +171,7 @@ CFXJSE_Engine::~CFXJSE_Engine() {
   // no longer retains that binding since it will outlive that object.
   CFXJSE_ScopeUtil_IsolateHandleContext scope(GetJseContext());
   for (const auto& pair : map_object_to_object_) {
+    pair.first->SetRuntimeData(nullptr);
     const v8::Global<v8::Object>& binding = pair.second;
     FXJSE_ClearObjectBinding(v8::Local<v8::Object>::New(GetIsolate(), binding));
   }
@@ -986,7 +988,7 @@ CXFA_Object* CFXJSE_Engine::ToXFAObject(v8::Local<v8::Value> obj) {
     return nullptr;
   }
   CFXJSE_HostObject* host_obj =
-      FXJSE_RetrieveObjectBinding(obj.As<v8::Object>());
+      FXJSE_RetrieveObjectBinding(GetIsolate(), obj.As<v8::Object>());
   if (!host_obj) {
     return nullptr;
   }

@@ -129,14 +129,18 @@ v8::Local<v8::Object> FXJSE_CreateBoundObject(
   v8::Local<v8::Object> object = function_template->InstanceTemplate()
                                      ->NewInstance(isolate->GetCurrentContext())
                                      .ToLocalChecked();
-  FXJSE_UpdateObjectBinding(object, new_binding);
+  FXJSE_UpdateObjectBinding(isolate, object, new_binding);
   return object;
 }
 
-void FXJSE_UpdateObjectBinding(v8::Local<v8::Object> hObject,
+void FXJSE_UpdateObjectBinding(v8::Isolate* isolate,
+                               v8::Local<v8::Object> hObject,
                                CFXJSE_HostObject* pNewBinding) {
   DCHECK(!hObject.IsEmpty());
   DCHECK_EQ(hObject->InternalFieldCount(), 2);
+  if (pNewBinding) {
+    pNewBinding->SetRuntimeData(CFXJSE_RuntimeData::Get(isolate));
+  }
   hObject->SetAlignedPointerInInternalField(
       0, const_cast<wchar_t*>(kFXJSEHostObjectTag), fxv8::kPDFiumSentinelTag);
   hObject->SetAlignedPointerInInternalField(1, pNewBinding,
@@ -152,7 +156,8 @@ void FXJSE_ClearObjectBinding(v8::Local<v8::Object> hObject) {
                                             fxv8::kFXJSEHostObjectDataTag);
 }
 
-CFXJSE_HostObject* FXJSE_RetrieveObjectBinding(v8::Local<v8::Value> hValue) {
+CFXJSE_HostObject* FXJSE_RetrieveObjectBinding(v8::Isolate* isolate,
+                                               v8::Local<v8::Value> hValue) {
   if (!fxv8::IsObject(hValue)) {
     return nullptr;
   }
@@ -164,9 +169,15 @@ CFXJSE_HostObject* FXJSE_RetrieveObjectBinding(v8::Local<v8::Value> hValue) {
     return nullptr;
   }
 
-  return static_cast<CFXJSE_HostObject*>(
+  auto* host_object = static_cast<CFXJSE_HostObject*>(
       hObject->GetAlignedPointerFromInternalField(
           1, fxv8::kFXJSEHostObjectDataTag));
+  if (!host_object) {
+    return nullptr;
+  }
+
+  auto* runtime_data = CFXJSE_RuntimeData::Get(isolate);
+  return runtime_data->HasHostObject(host_object) ? host_object : nullptr;
 }
 
 // static
@@ -195,7 +206,7 @@ std::unique_ptr<CFXJSE_Context> CFXJSE_Context::Create(
   v8::Local<v8::Context> hNewContext =
       v8::Context::New(pIsolate, nullptr, hObjectTemplate);
   v8::Local<v8::Object> pThis = hNewContext->Global();
-  FXJSE_UpdateObjectBinding(pThis, pGlobalObject);
+  FXJSE_UpdateObjectBinding(pIsolate, pThis, pGlobalObject);
 
   v8::Local<v8::Context> hRootContext =
       CFXJSE_RuntimeData::Get(pIsolate)->GetRootContext(pIsolate);
