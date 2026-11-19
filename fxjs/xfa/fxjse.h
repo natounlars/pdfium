@@ -10,6 +10,7 @@
 #include <stdint.h>
 
 #include "core/fxcrt/fx_string.h"
+#include "core/fxcrt/observed_ptr.h"
 #include "core/fxcrt/span.h"
 #include "v8/include/v8-forward.h"
 
@@ -25,6 +26,7 @@ extern const char kClassTag[];
 }  // namespace pdfium
 
 class CFXJSE_FormCalcContext;
+class CFXJSE_RuntimeData;
 class CJS_Result;
 class CJX_Object;
 
@@ -37,15 +39,23 @@ enum class FXJSE_ClassPropType {
 // C++ object which is retrieved from v8 object's slot.
 class CFXJSE_HostObject {
  public:
-  static CFXJSE_HostObject* FromV8(v8::Local<v8::Value> arg);
+  static CFXJSE_HostObject* FromV8(v8::Isolate* isolate,
+                                   v8::Local<v8::Value> arg);
   virtual ~CFXJSE_HostObject();
 
   // Two subclasses.
   virtual CFXJSE_FormCalcContext* AsFormCalcContext();
   virtual CJX_Object* AsCJXObject();
 
+  void SetRuntimeData(CFXJSE_RuntimeData* runtime_data);
+  uintptr_t host_object_id() const { return host_object_id_; }
+
  protected:
   CFXJSE_HostObject();
+
+ private:
+  fxcrt::ObservedPtr<CFXJSE_RuntimeData> runtime_data_;
+  uintptr_t host_object_id_ = 0;
 };
 
 using FXJSE_MethodCallback =

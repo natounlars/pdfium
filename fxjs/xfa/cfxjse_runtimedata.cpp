@@ -58,3 +58,21 @@ v8::Local<v8::Context> CFXJSE_RuntimeData::GetRootContext(
     v8::Isolate* pIsolate) {
   return v8::Local<v8::Context>::New(pIsolate, root_context_);
 }
+
+uintptr_t CFXJSE_RuntimeData::AddHostObject(CFXJSE_HostObject* host_object) {
+  uintptr_t id;
+  do {
+    id = ++next_host_object_id_ << 1;
+  } while (id == 0 || host_objects_.contains(id));
+  host_objects_[id] = host_object;
+  return id;
+}
+
+void CFXJSE_RuntimeData::RemoveHostObject(uintptr_t id) {
+  host_objects_.erase(id);
+}
+
+CFXJSE_HostObject* CFXJSE_RuntimeData::GetHostObject(uintptr_t id) const {
+  auto it = host_objects_.find(id);
+  return it != host_objects_.end() ? it->second : nullptr;
+}

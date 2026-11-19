@@ -9,6 +9,7 @@
 #include "fxjs/fxv8.h"
 #include "fxjs/xfa/cfxjse_context.h"
 #include "fxjs/xfa/cfxjse_isolatetracker.h"
+#include "fxjs/xfa/cfxjse_runtimedata.h"
 #include "v8/include/v8-isolate.h"
 #include "v8/include/v8-object.h"
 
@@ -20,17 +21,39 @@ const char kClassTag[] = "class descriptor tag";
 }  // namespace pdfium::fxjse
 
 // static
-CFXJSE_HostObject* CFXJSE_HostObject::FromV8(v8::Local<v8::Value> arg) {
+CFXJSE_HostObject* CFXJSE_HostObject::FromV8(v8::Isolate* isolate,
+                                             v8::Local<v8::Value> arg) {
   if (!fxv8::IsObject(arg)) {
     return nullptr;
   }
 
-  return FXJSE_RetrieveObjectBinding(arg.As<v8::Object>());
+  return FXJSE_RetrieveObjectBinding(isolate, arg.As<v8::Object>());
 }
 
 CFXJSE_HostObject::CFXJSE_HostObject() = default;
 
-CFXJSE_HostObject::~CFXJSE_HostObject() = default;
+CFXJSE_HostObject::~CFXJSE_HostObject() {
+  if (runtime_data_ && host_object_id_ != 0) {
+    runtime_data_->RemoveHostObject(host_object_id_);
+  }
+}
+
+void CFXJSE_HostObject::SetRuntimeData(CFXJSE_RuntimeData* runtime_data) {
+  if (runtime_data_.Get() == runtime_data) {
+    if (runtime_data_ && host_object_id_ == 0) {
+      host_object_id_ = runtime_data_->AddHostObject(this);
+    }
+    return;
+  }
+  if (runtime_data_ && host_object_id_ != 0) {
+    runtime_data_->RemoveHostObject(host_object_id_);
+  }
+  host_object_id_ = 0;
+  runtime_data_.Reset(runtime_data);
+  if (runtime_data_) {
+    host_object_id_ = runtime_data_->AddHostObject(this);
+  }
+}
 
 CFXJSE_FormCalcContext* CFXJSE_HostObject::AsFormCalcContext() {
   return nullptr;

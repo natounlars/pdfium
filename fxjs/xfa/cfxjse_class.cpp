@@ -54,7 +54,8 @@ void V8FunctionCallback_Wrapper(
 
   // Reject receivers whose binding has been cleared instead of handing a null
   // host object to the callback.
-  CFXJSE_HostObject* host_object = CFXJSE_HostObject::FromV8(info.This());
+  CFXJSE_HostObject* host_object =
+      CFXJSE_HostObject::FromV8(info.GetIsolate(), info.This());
   if (!host_object) {
     FXJSE_ThrowMessage(info.GetIsolate(), "Invalid receiver.");
     return;

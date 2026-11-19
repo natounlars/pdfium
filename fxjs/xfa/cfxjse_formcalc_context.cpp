@@ -4595,8 +4595,8 @@ bool CFXJSE_FormCalcContext::fm_ref_equal(
     return false;
   }
 
-  return FXJSE_RetrieveObjectBinding(firstValue) ==
-         FXJSE_RetrieveObjectBinding(secondValue);
+  return FXJSE_RetrieveObjectBinding(info.GetIsolate(), firstValue) ==
+         FXJSE_RetrieveObjectBinding(info.GetIsolate(), secondValue);
 }
 
 // static

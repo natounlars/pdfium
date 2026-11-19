@@ -70,10 +70,12 @@ v8::Local<v8::Object> FXJSE_CreateBoundObject(
     CFXJSE_HostObject* new_binding,
     v8::Local<v8::FunctionTemplate> function_template);
 
-void FXJSE_UpdateObjectBinding(v8::Local<v8::Object> hObject,
+void FXJSE_UpdateObjectBinding(v8::Isolate* isolate,
+                               v8::Local<v8::Object> hObject,
                                CFXJSE_HostObject* pNewBinding);
 
 void FXJSE_ClearObjectBinding(v8::Local<v8::Object> hJSObject);
-CFXJSE_HostObject* FXJSE_RetrieveObjectBinding(v8::Local<v8::Value> hValue);
+CFXJSE_HostObject* FXJSE_RetrieveObjectBinding(v8::Isolate* isolate,
+                                               v8::Local<v8::Value> hValue);
 
 #endif  // FXJS_XFA_CFXJSE_CONTEXT_H_
