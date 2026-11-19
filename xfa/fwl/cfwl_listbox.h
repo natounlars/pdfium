@@ -10,7 +10,6 @@
 #include <memory>
 #include <vector>
 
-#include "core/fxcrt/unowned_ptr.h"
 #include "xfa/fwl/cfwl_edit.h"
 #include "xfa/fwl/cfwl_event.h"
 #include "xfa/fwl/cfwl_listbox.h"
@@ -139,8 +138,8 @@ class CFWL_ListBox : public CFWL_Widget {
   bool lbutton_down_ = false;
   float item_height_ = 0.0f;
   float scorll_bar_width_ = 0.0f;
-  std::vector<std::unique_ptr<Item>> item_array_;  // Must outlive `h_anchor_`.
-  UnownedPtr<Item> h_anchor_;
+  std::vector<std::unique_ptr<Item>> item_array_;
+  int32_t anchor_index_ = -1;
 };
 
 }  // namespace pdfium

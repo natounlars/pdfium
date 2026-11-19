@@ -739,16 +739,17 @@ void CFWL_ListBox::OnLButtonDown(CFWL_MessageMouse* pMsg) {
   if (IsMultiSelection()) {
     if (pMsg->flags_ & XFA_FWL_KeyFlag::kCtrl) {
       pItem->SetSelected(!pItem->IsSelected());
-      h_anchor_ = pItem;
+      anchor_index_ = GetItemIndex(this, pItem);
     } else if (pMsg->flags_ & XFA_FWL_KeyFlag::kShift) {
-      if (h_anchor_) {
-        SetSelection(h_anchor_, pItem, true);
+      Item* anchor = GetItem(this, anchor_index_);
+      if (anchor) {
+        SetSelection(anchor, pItem, true);
       } else {
         pItem->SetSelected(true);
       }
     } else {
       SetSelection(pItem, pItem, true);
-      h_anchor_ = pItem;
+      anchor_index_ = GetItemIndex(this, pItem);
     }
   } else {
     SetSelection(pItem, pItem, true);
@@ -803,14 +804,15 @@ void CFWL_ListBox::OnVK(Item* pItem, bool bShift, bool bCtrl) {
     if (bCtrl) {
       // Do nothing.
     } else if (bShift) {
-      if (h_anchor_) {
-        SetSelection(h_anchor_, pItem, true);
+      Item* anchor = GetItem(this, anchor_index_);
+      if (anchor) {
+        SetSelection(anchor, pItem, true);
       } else {
         pItem->SetSelected(true);
       }
     } else {
       SetSelection(pItem, pItem, true);
-      h_anchor_ = pItem;
+      anchor_index_ = GetItemIndex(this, pItem);
     }
   } else {
     SetSelection(pItem, pItem, true);
@@ -909,6 +911,7 @@ void CFWL_ListBox::RemoveAt(int32_t index) {
   if (index < 0 || static_cast<size_t>(index) >= item_array_.size()) {
     return;
   }
+  anchor_index_ = -1;
   item_array_.erase(item_array_.begin() + index);
 }
 
@@ -928,10 +931,12 @@ void CFWL_ListBox::DeleteString(Item* pItem) {
       item->SetSelected(true);
     }
   }
+  anchor_index_ = -1;
   item_array_.erase(item_array_.begin() + nIndex);
 }
 
 void CFWL_ListBox::DeleteAll() {
+  anchor_index_ = -1;
   item_array_.clear();
 }
 
