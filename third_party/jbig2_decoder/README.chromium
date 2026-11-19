@@ -1,0 +1,14 @@
+Name: jbig2-decoder
+URL: https://github.com/microsoft/jbig2_rs
+Version: 0.2.1
+Revision: 4d737bd26183b26f3358477301df71b90e48e997
+License: MIT
+License File: upstream/LICENSE
+Security Critical: yes
+Shipped: no
+
+Description:
+An experimental Rust decoder for JBIG2 image streams.
+
+Local Modifications:
+None.

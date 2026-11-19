@@ -58,6 +58,9 @@ vars = {
   # }
   'checkout_rust': False,
 
+  # Enable alongside checkout_rust for the experimental Rust JBIG2 backend.
+  'checkout_jbig2_decoder': False,
+
   'checkout_skia': 'checkout_configuration != "minimal"',
 
   'checkout_testing_corpus': 'checkout_configuration != "small" and checkout_configuration != "minimal"',
@@ -279,6 +282,7 @@ vars = {
 # If you need to add a new host, and the new host is not in Chromium's DEPS
 # file's allowed_hosts list, contact Chrome infrastructure team.
 allowed_hosts = [
+  'github.com',
   'chromium.googlesource.com',
   'pdfium.googlesource.com',
   'skia.googlesource.com',
@@ -288,6 +292,12 @@ allowed_hosts = [
 ]
 
 deps = {
+  'third_party/jbig2_decoder/upstream': {
+    # Pin the source revision from release/0.2.
+    'url': 'https://github.com/microsoft/jbig2_rs.git@4d737bd26183b26f3358477301df71b90e48e997',
+    'condition': 'checkout_rust and checkout_jbig2_decoder',
+  },
+
   'base/allocator/partition_allocator':
     Var('chromium_git') +
         '/chromium/src/base/allocator/partition_allocator.git@' +

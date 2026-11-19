@@ -50,6 +50,10 @@ config("pdfium_common_config") {
     defines += [ "PDF_ENABLE_RUST_JPEG" ]
   }
 
+  if (pdf_enable_rust_jbig2) {
+    defines += [ "PDF_ENABLE_RUST_JBIG2" ]
+  }
+
   if (pdf_enable_rust_png) {
     defines += [ "PDF_ENABLE_RUST_PNG" ]
   }
