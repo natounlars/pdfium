@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5367914f_3417b808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-19T13:53:13Z",
+      "side": 1,
+      "message": "Changed the code as per the review comments. Also shortened some of the comments and renamed some variables.",
+      "revId": "bbadaa32d57682cbd25bb0c08e1f087f66b39d8f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

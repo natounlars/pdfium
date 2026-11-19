@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a67264_fe56dee2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-19T13:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9085f535_5e3eb9bc",
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c26e82_f079a1e2",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-11-18T19:22:39Z",
       "side": 1,
       "message": "Is this doing a 32-bit multiply when both inputs are in the range [0, 255]? i.e. The result fits in a 16-bit integer.",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1abb1cd_2030ec15",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-19T13:53:13Z",
+      "side": 1,
+      "message": "Yes, it was. It now modified to do 16-bit multiplies. No change in performance was seen with the change.",
+      "parentUuid": "c8c26e82_f079a1e2",
       "range": {
         "startLine": 51,
         "startChar": 27,
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c0b7a4_05374d49",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-19T13:53:13Z",
+      "side": 1,
+      "message": "It was for the widened multiply earlier. It is now changed to take as u8 and widened inside to 16-bit.",
+      "parentUuid": "5d242191_ce2a0288",
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b937bb9_7cd323b9",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-11-18T19:22:39Z",
       "side": 1,
       "message": "Even in tests, try to follow best practices. Such as not allocating vectors in the innermost loop. Just declare the vector one level up and (re-)initialize on every iteration.",
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7452ea0_57db04b2",
+        "filename": "core/fxge/dib/cfx_dibitmap_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-19T13:53:13Z",
+      "side": 1,
+      "message": "Ack. Hoisted this out of the loop, and the tests now use a per-pixel MakeApiPixel(row,i).",
+      "parentUuid": "0b937bb9_7cd323b9",
       "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
