@@ -66,6 +66,9 @@ declare_args() {
   # PDFium doesn't depend on `libjpeg`.
   pdf_enable_rust_jpeg = pdf_enable_rust_jpeg_override
 
+  # Select the experimental Rust JBIG2 decoder instead of the C++ backend.
+  pdf_enable_rust_jbig2 = false
+
   # Build PDFium with Rust-based PNG decoder and encoder.
   # If enabled, it ensures that PDFium doesn't depend on `libpng`.
   pdf_enable_rust_png = pdf_enable_rust_png_override
@@ -123,6 +126,10 @@ assert(
 assert(
     !pdf_enable_rust_jpeg || (enable_rust && enable_rust_cxx),
     "pdf_enable_rust_jpeg=true requires enable_rust=true and enable_rust_cxx=true")
+
+assert(
+    !pdf_enable_rust_jbig2 || (enable_rust && enable_rust_cxx),
+    "pdf_enable_rust_jbig2=true requires enable_rust=true and enable_rust_cxx=true")
 
 assert(
     !pdf_enable_rust_png || (enable_rust && enable_rust_cxx),

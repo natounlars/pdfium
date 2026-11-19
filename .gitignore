@@ -77,3 +77,4 @@
 *.xcodeproj
 *~
 
+/third_party/jbig2_decoder/upstream/
