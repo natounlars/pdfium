@@ -16,6 +16,29 @@
       "message": "Band-aid patch suggested during Gemini-assisted analysis. Resonable?",
       "revId": "f81c93f7345b93798a36809f270e3d6d51e3b23d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2247e8_4909d736",
+        "filename": "fxjs/xfa/cfxjse_runtimedata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-19T20:40:48Z",
+      "side": 1,
+      "message": "Global scoreboard across all documents tracking what is alive.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "f81c93f7345b93798a36809f270e3d6d51e3b23d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
