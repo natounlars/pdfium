@@ -241,6 +241,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc734c5_44d4b577",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-19T07:20:32Z",
+      "side": 1,
+      "message": "The for-loop is shifting all streams. 1 becomes 2, 2 becomes 3, etc. So using the index for the next stream when the next stream exists is fine. It doesn\u0027t overwrite the next stream and the duplicate indices only exists temporarily in this loop.",
+      "parentUuid": "ba4a5cfc_017e8069",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e35321fc_0b5fc4cf",
@@ -254,6 +272,24 @@
       "writtenOn": "2026-11-17T23:34:29Z",
       "side": 1,
       "message": "PrependStream() is a generic function that can take any buffer, but this callback only works if the prepended stream is exactly \"q\\n\". So I think this call should go in BalanceGraphicsStates() like the other callback",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4215af5f_3d49325f",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-19T07:20:32Z",
+      "side": 1,
+      "message": "I made PrependStream() less generic and gave it.a more descriptive name.",
+      "parentUuid": "e35321fc_0b5fc4cf",
       "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -345,6 +381,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66070ac_308dac53",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-19T07:20:32Z",
+      "side": 1,
+      "message": "Ths couldn\u0027t happen before because CPDF_PageContentGenerator::UpdateContentStreams() took care of this stream with UpdateStreamlessPageObjects() before CPDF_PageContentManager destruction, which calls this method. Now the CPDF_PageContentManager lifetime relative to UpdateContentStreams() has changed. Added a test case for this also.",
+      "parentUuid": "0d5a2233_ef2d5e82",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09a36ba4_8f1eaa76",
@@ -403,6 +457,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7b6cec_e0c40756",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-19T07:20:32Z",
+      "side": 1,
+      "message": "Because `stream - 1` was the last stream before the caller appended a new stream at index `stream` with the Q operators to restore balance.\n\n`all_ctms_` is sparse, so there may not have been an entry at position `stream - 1`. Skipping this assignment can make GetCTMAtEndOfStream() return the wrong result. Added test case for this.",
+      "parentUuid": "f3d1fc70_71a0bb31",
+      "range": {
+        "startLine": 193,
+        "startChar": 14,
+        "endLine": 193,
+        "endChar": 24
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "519e1331_9a3d6a1c",
@@ -416,6 +494,30 @@
       "writtenOn": "2026-11-17T23:34:29Z",
       "side": 1,
       "message": "I\u0027m confused, this seems to be a generic callback for any stream getting generated but you\u0027re assuming it\u0027s not the first stream and assuming it has balanced qQ and starts with q. How do we know any of that?",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 1
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff027df2_0e761faa",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-19T07:20:32Z",
+      "side": 1,
+      "message": "This was counting on CPDF_PageContentGenerator feeding in good stream data, but there\u0027s an existing bug where it doesn\u0027t. As such, reworked this to actually calculate the StreamGraphicsState.",
+      "parentUuid": "519e1331_9a3d6a1c",
       "range": {
         "startLine": 200,
         "startChar": 0,
