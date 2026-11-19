@@ -105,6 +105,24 @@
       "parentUuid": "16c129bc_3c0c2a10",
       "revId": "8bd8ce60ebcf21986ecc767227ebbe244205a073",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229192eb_5d02f221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5219737
+      },
+      "writtenOn": "2026-11-19T20:18:30Z",
+      "side": 1,
+      "message": "I see you have started the chain https://pdfium-review.googlesource.com/c/pdfium/+/165071, let me know if I can help. The boringssl change should be self-contained dep when building V8 outside chromium or node.js, what issue is it causing ?",
+      "parentUuid": "8c2d9739_f82bf911",
+      "revId": "8bd8ce60ebcf21986ecc767227ebbe244205a073",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
