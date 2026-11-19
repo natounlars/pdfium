@@ -1,0 +1,14 @@
+Name: jpeg2000-decoder
+URL: https://github.com/microsoft/jpeg2000_rs
+Version: 0.2.0
+Revision: 89a85673266d204937025399ee921286dbce9c12
+License: MIT
+License File: upstream/LICENSE
+Security Critical: yes
+Shipped: no
+
+Description:
+Experimental Rust JPEG 2000 decoder for PDFium's JPXDecode filter.
+
+Local Modifications:
+None.

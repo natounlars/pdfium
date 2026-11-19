@@ -77,3 +77,4 @@
 *.xcodeproj
 *~
 
+/third_party/jpeg2000_decoder/upstream/

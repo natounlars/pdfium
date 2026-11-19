@@ -26,7 +26,7 @@ config("pdfium_common_config") {
   inputs = [ "unsafe_buffers_paths.txt" ]
   defines = []
 
-  if (!use_system_libopenjpeg2) {
+  if (!pdf_enable_rust_jpeg2000 && !use_system_libopenjpeg2) {
     defines += [ "OPJ_STATIC" ]
   }
 
@@ -48,6 +48,10 @@ config("pdfium_common_config") {
 
   if (pdf_enable_rust_jpeg) {
     defines += [ "PDF_ENABLE_RUST_JPEG" ]
+  }
+
+  if (pdf_enable_rust_jpeg2000) {
+    defines += [ "PDF_ENABLE_RUST_JPEG2000" ]
   }
 
   if (pdf_enable_rust_png) {
