@@ -52,6 +52,24 @@
       "parentUuid": "e9858b50_117cd4f7",
       "revId": "ff55a8891fa962306a0ddde17a318b386786f832",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c4f8c2_170cace6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-19T19:29:49Z",
+      "side": 1,
+      "message": "In the attached bug you can see that most other readers have the exact same \"bug\" pdf.js and poppler do the same thing PDFium currently does, which leads to bad text extraction. The reason all the readers have this problem is the spec doesn\u0027t say what should happen here.",
+      "parentUuid": "7ca65b7a_34063df7",
+      "revId": "ff55a8891fa962306a0ddde17a318b386786f832",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
