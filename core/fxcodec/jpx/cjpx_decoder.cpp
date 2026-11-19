@@ -574,9 +574,29 @@ bool CJPX_Decoder::StartDecode() {
 
 CJPX_Decoder::JpxImageInfo CJPX_Decoder::GetInfo() const {
   const auto components = components_span(image_.get());
+  ColorSpace colorspace = ColorSpace::kUnknown;
+  switch (image_->color_space) {
+    case OPJ_CLRSPC_GRAY:
+      colorspace = ColorSpace::kGray;
+      break;
+    case OPJ_CLRSPC_SRGB:
+      colorspace = ColorSpace::kRgb;
+      break;
+    case OPJ_CLRSPC_SYCC:
+      colorspace = ColorSpace::kSycc;
+      break;
+    case OPJ_CLRSPC_EYCC:
+      colorspace = ColorSpace::kEycc;
+      break;
+    case OPJ_CLRSPC_CMYK:
+      colorspace = ColorSpace::kCmyk;
+      break;
+    case OPJ_CLRSPC_UNKNOWN:
+    case OPJ_CLRSPC_UNSPECIFIED:
+      break;
+  }
   return {components[0].w, components[0].h,
-          pdfium::checked_cast<uint32_t>(components.size()),
-          image_->color_space};
+          pdfium::checked_cast<uint32_t>(components.size()), colorspace};
 }
 
 bool CJPX_Decoder::Decode(pdfium::span<uint8_t> dest_buf,

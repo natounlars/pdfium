@@ -57,6 +57,7 @@ vars = {
   #   "checkout_rust": True,
   # }
   'checkout_rust': False,
+  'checkout_jpeg2000_decoder': False,
 
   'checkout_skia': 'checkout_configuration != "minimal"',
 
@@ -279,6 +280,7 @@ vars = {
 # If you need to add a new host, and the new host is not in Chromium's DEPS
 # file's allowed_hosts list, contact Chrome infrastructure team.
 allowed_hosts = [
+  'github.com',
   'chromium.googlesource.com',
   'pdfium.googlesource.com',
   'skia.googlesource.com',
@@ -288,6 +290,11 @@ allowed_hosts = [
 ]
 
 deps = {
+  'third_party/jpeg2000_decoder/upstream': {
+    'url': 'https://github.com/microsoft/jpeg2000_rs.git@89a85673266d204937025399ee921286dbce9c12',
+    'condition': 'checkout_rust and checkout_jpeg2000_decoder',
+  },
+
   'base/allocator/partition_allocator':
     Var('chromium_git') +
         '/chromium/src/base/allocator/partition_allocator.git@' +
