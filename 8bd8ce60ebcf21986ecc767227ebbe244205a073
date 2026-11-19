@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "8bd8ce60ebcf21986ecc767227ebbe244205a073",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a3d0ef_61a6282a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-19T17:38:25Z",
+      "side": 1,
+      "message": "V8 doesn\u0027t have Data() right now. Can\u0027t tell if this is an AI hallucination or a CL from the future.",
+      "revId": "8bd8ce60ebcf21986ecc767227ebbe244205a073",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
