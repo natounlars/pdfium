@@ -139,12 +139,20 @@ CPDFXFA_Context::CPDFXFA_Context(CPDF_Document* pPDFDoc)
 
 CPDFXFA_Context::~CPDFXFA_Context() {
   load_status_ = LoadStatus::kClosing;
+  cppgc::WeakPersistent<CXFA_FFDoc> weak_doc(xfadoc_.Get());
+  cppgc::WeakPersistent<CXFA_FFApp> weak_app(xfaapp_.Get());
   if (xfadoc_ && xfadoc_->GetXFADoc()) {
     xfadoc_->GetXFADoc()->ClearLayoutData();
     xfadoc_view_.Clear();
     xfadoc_.Clear();
     xfaapp_.Clear();
     FXGC_ForceGarbageCollection(gc_heap_.get());
+  }
+  if (weak_doc) {
+    weak_doc->ClearDocEnvironment();
+  }
+  if (weak_app) {
+    weak_app->ClearProvider();
   }
   if (form_fill_env_) {
     form_fill_env_->OnDetachFromDocument();

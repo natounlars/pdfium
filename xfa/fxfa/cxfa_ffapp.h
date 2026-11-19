@@ -144,13 +144,14 @@ class CXFA_FFApp final : public cppgc::GarbageCollected<CXFA_FFApp>,
   bool LoadFWLTheme(CXFA_FFDoc* doc);
   CFWL_WidgetMgr* GetFWLWidgetMgr() const { return fwlapp_->GetWidgetMgr(); }
   CallbackIface* GetAppProvider() const { return provider_; }
+  void ClearProvider() { provider_ = nullptr; }
   CFWL_App* GetFWLApp() const { return fwlapp_; }
   CXFA_FontMgr* GetXFAFontMgr() const { return xfafont_mgr_; }
 
  private:
   explicit CXFA_FFApp(CallbackIface* pProvider);
 
-  UnownedPtr<CallbackIface> const provider_;
+  UnownedPtr<CallbackIface> provider_;
   cppgc::Member<CXFA_FontMgr> xfafont_mgr_;
   cppgc::Member<CXFA_FWLAdapterWidgetMgr> adapter_widget_mgr_;
   cppgc::Member<pdfium::CXFA_FWLTheme> fwltheme_;
