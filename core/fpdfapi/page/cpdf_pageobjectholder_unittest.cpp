@@ -11,7 +11,10 @@
 #include <limits>
 #include <vector>
 
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
+#include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/fx_extension.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 bool SafeCompare(const float& x, const float& y) {
@@ -83,4 +86,47 @@ TEST(CPDFPageObjectHolder, GraphicsDataAsKey) {
     }
   }
   EXPECT_EQ(0u, graphics_map.size());
+}
+
+TEST(CPDFPageObjectHolder, OnStreamGenerated) {
+  auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+  CPDF_PageObjectHolder holder(nullptr, dict, nullptr, nullptr);
+
+  EXPECT_FALSE(holder.NeedsLeadingGraphicsStateSave());
+  EXPECT_EQ(0u, holder.GetUnmatchedGraphicsStateSaveCount());
+
+  // Balanced stream starting with "q".
+  holder.OnStreamGenerated(
+      0, ByteStringView("q 10 5 3 25 re f Q\n").unsigned_span());
+  EXPECT_FALSE(holder.NeedsLeadingGraphicsStateSave());
+  EXPECT_EQ(0u, holder.GetUnmatchedGraphicsStateSaveCount());
+
+  // Stream with unmatched "q" operators.
+  holder.OnStreamGenerated(
+      0, ByteStringView("q 10 5 3 25 re f q\n").unsigned_span());
+  EXPECT_FALSE(holder.NeedsLeadingGraphicsStateSave());
+  EXPECT_EQ(2u, holder.GetUnmatchedGraphicsStateSaveCount());
+
+  // Appended restore stream balances the unmatched "q" operators.
+  holder.OnStreamGenerated(1, ByteStringView("Q\nQ\n").unsigned_span());
+  EXPECT_FALSE(holder.NeedsLeadingGraphicsStateSave());
+  EXPECT_EQ(0u, holder.GetUnmatchedGraphicsStateSaveCount());
+
+  // Excess "Q" when stack is empty is ignored, so the trailing "q" stays
+  // unmatched.
+  holder.OnStreamGenerated(0, ByteStringView("q Q Q q\n").unsigned_span());
+  holder.OnStreamGenerated(1, {});
+  EXPECT_FALSE(holder.NeedsLeadingGraphicsStateSave());
+  EXPECT_EQ(1u, holder.GetUnmatchedGraphicsStateSaveCount());
+
+  // Non-keyword "q"/"Q" tokens (strings, names, comments) are ignored.
+  holder.OnStreamGenerated(
+      0, ByteStringView("(q) /Q % q\n-100 Tz\n").unsigned_span());
+  EXPECT_TRUE(holder.NeedsLeadingGraphicsStateSave());
+  EXPECT_EQ(0u, holder.GetUnmatchedGraphicsStateSaveCount());
+
+  // Replacing stream 0 with an empty stream erases its entry.
+  holder.OnStreamGenerated(0, {});
+  EXPECT_FALSE(holder.NeedsLeadingGraphicsStateSave());
+  EXPECT_EQ(0u, holder.GetUnmatchedGraphicsStateSaveCount());
 }
