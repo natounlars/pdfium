@@ -63,8 +63,8 @@ class CFX_BilinearMatrix {
     CFX_PointF val = TransformInternal(CFX_PointF(x, y));
     *x1 = pdfium::saturated_cast<int>(val.x / kBase);
     *y1 = pdfium::saturated_cast<int>(val.y / kBase);
-    *res_x = static_cast<int>(val.x) % kBase;
-    *res_y = static_cast<int>(val.y) % kBase;
+    *res_x = pdfium::saturated_cast<int>(val.x) % kBase;
+    *res_y = pdfium::saturated_cast<int>(val.y) % kBase;
     if (*res_x < 0 && *res_x > -kBase) {
       *res_x = kBase + *res_x;
     }
@@ -170,10 +170,16 @@ CFX_ImageTransformer::CFX_ImageTransformer(RetainPtr<const CFX_DIBBase> source,
     return;
   }
   if (fabs(matrix_.b) < kFix16 && fabs(matrix_.c) < kFix16) {
-    int dest_width =
-        static_cast<int>(matrix_.a > 0 ? ceil(matrix_.a) : floor(matrix_.a));
-    int dest_height =
-        static_cast<int>(matrix_.d > 0 ? -ceil(matrix_.d) : -floor(matrix_.d));
+    const float dest_width_f =
+        matrix_.a > 0 ? ceilf(matrix_.a) : floorf(matrix_.a);
+    const float dest_height_f =
+        matrix_.d > 0 ? -ceilf(matrix_.d) : -floorf(matrix_.d);
+    if (!pdfium::IsValueInRangeForNumericType<int>(dest_width_f) ||
+        !pdfium::IsValueInRangeForNumericType<int>(dest_height_f)) {
+      return;
+    }
+    int dest_width = static_cast<int>(dest_width_f);
+    int dest_height = static_cast<int>(dest_height_f);
     result_clip.Offset(-result_rect.left, -result_rect.top);
     stretcher_ = std::make_unique<CFX_ImageStretcher>(
         &storer_, src_, dest_width, dest_height, result_clip,
@@ -183,12 +189,20 @@ CFX_ImageTransformer::CFX_ImageTransformer(RetainPtr<const CFX_DIBBase> source,
     return;
   }
 
-  int stretch_width = static_cast<int>(ceil(hypotf(matrix_.a, matrix_.b)));
+  const float stretch_width_f = ceilf(hypotf(matrix_.a, matrix_.b));
+  if (!pdfium::IsValueInRangeForNumericType<int>(stretch_width_f)) {
+    return;
+  }
+  int stretch_width = static_cast<int>(stretch_width_f);
   if (stretch_width == 0) {
     return;
   }
 
-  int stretch_height = static_cast<int>(ceil(hypotf(matrix_.c, matrix_.d)));
+  const float stretch_height_f = ceilf(hypotf(matrix_.c, matrix_.d));
+  if (!pdfium::IsValueInRangeForNumericType<int>(stretch_height_f)) {
+    return;
+  }
+  int stretch_height = static_cast<int>(stretch_height_f);
   if (stretch_height == 0) {
     return;
   }
