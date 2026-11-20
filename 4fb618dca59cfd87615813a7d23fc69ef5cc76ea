@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5043b1_9f5bb322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-20T17:40:57Z",
+      "side": 1,
+      "message": "Intent is to trigger a roll into chromium between the two CLs in this chain.",
+      "revId": "4fb618dca59cfd87615813a7d23fc69ef5cc76ea",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
