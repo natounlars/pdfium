@@ -46,6 +46,12 @@ class CPDF_Document : public Observable,
     virtual ~LinkListIface() = default;
   };
 
+  class DestructionObserverIface {
+   public:
+    virtual ~DestructionObserverIface() = default;
+    virtual void OnObservableDestroyed() = 0;
+  };
+
   class PageDataIface {
    public:
     PageDataIface();
@@ -93,6 +99,9 @@ class CPDF_Document : public Observable,
   void SetExtension(std::unique_ptr<Extension> pExt) {
     extension_ = std::move(pExt);
   }
+
+  void AddDestructionObserver(DestructionObserverIface* observer);
+  void RemoveDestructionObserver(DestructionObserverIface* observer);
 
   CPDF_Parser* GetParser() const { return parser_.get(); }
   const CPDF_Dictionary* GetRoot() const { return root_dict_.Get(); }
@@ -244,6 +253,8 @@ class CPDF_Document : public Observable,
 
   // Must be last. Destroy the extension before any non-extension teardown.
   std::unique_ptr<Extension> extension_;
+
+  std::set<DestructionObserverIface*> destruction_observers_;
 };
 
 #endif  // CORE_FPDFAPI_PARSER_CPDF_DOCUMENT_H_

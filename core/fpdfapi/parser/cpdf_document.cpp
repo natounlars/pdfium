@@ -188,6 +188,21 @@ CPDF_Document::~CPDF_Document() {
   // seems to already do this for us, but the C++ standards seem to
   // indicate the opposite.
   extension_.reset();
+  for (auto* observer : destruction_observers_) {
+    observer->OnObservableDestroyed();
+  }
+  destruction_observers_.clear();
+}
+
+void CPDF_Document::AddDestructionObserver(DestructionObserverIface* observer) {
+  DCHECK(!pdfium::Contains(destruction_observers_, observer));
+  destruction_observers_.insert(observer);
+}
+
+void CPDF_Document::RemoveDestructionObserver(
+    DestructionObserverIface* observer) {
+  DCHECK(pdfium::Contains(destruction_observers_, observer));
+  destruction_observers_.erase(observer);
 }
 
 // static
