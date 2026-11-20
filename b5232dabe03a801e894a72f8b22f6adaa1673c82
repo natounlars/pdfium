@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b53a6f_a4ff86a7",
+        "filename": "fpdfsdk/fpdf_ppo_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-20T19:39:05Z",
+      "side": 0,
+      "message": "The lifetime of `xobject` changed slightly, but it looks like that does not really matter here.",
+      "revId": "b5232dabe03a801e894a72f8b22f6adaa1673c82",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
