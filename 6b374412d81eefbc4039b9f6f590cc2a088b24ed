@@ -16,6 +16,77 @@
       "message": "Modified as suggested",
       "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21914e73_340ba28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T23:19:25Z",
+      "side": 1,
+      "message": "Not a Highway expert yet, but reviewing what I can.",
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e17235_3caf5368",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T23:19:25Z",
+      "side": 1,
+      "message": "Can we use explicit `hn::Vec\u003cD16\u003e` / `hn::Vec\u003cD32\u003e` types instead of `auto` here and in the loops below so the 16-bit vs. 32-bit lane widths stay clear?",
+      "isAi": true,
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bd2e63_90a7819f",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T23:19:25Z",
+      "side": 1,
+      "message": "Can we use `pdfium::as_writable_bytes(dest).data()` instead of `reinterpret_cast\u003cuint8_t*\u003e(dest.data())` here and on lines 64, 87, and 92?",
+      "isAi": true,
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ff8b75_ae022e69",
+        "filename": "core/fxge/dib/cfx_dibitmap_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T23:19:25Z",
+      "side": 1,
+      "message": "Can we use `std::to_array\u003csize_t\u003e({...})` instead of a C-style array?",
+      "isAi": true,
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
