@@ -131,6 +131,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a82a4f_e4f7a18c",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-20T23:40:02Z",
+      "side": 1,
+      "message": "It\u0027ll be helpful to benchmark the differnet kernels. On Zen5, it\u0027s still possible to test SSE2 and see how that performs. While CPUs without SSE4 are mostly over a decade old at this point, it would be nice to still support them. I personally have such a machine at home and it works decently for web browsing. Machines with older CPUs are likely already the slower ones at any given task, so it would be nice to not regress their performance.",
+      "parentUuid": "95b2b633_6b0366c1",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "3571bedafe166aafb451f5ba01f5d29f16f6de67",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d242191_ce2a0288",

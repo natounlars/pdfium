@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccf4f890_1f09980a",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-20T23:40:02Z",
+      "side": 1,
+      "message": "i.e. Would writing out `hn::Foo` instead of `auto` throughout this file help with readability?",
+      "parentUuid": "35e17235_3caf5368",
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12bd2e63_90a7819f",
         "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
         "patchSetId": 7
