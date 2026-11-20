@@ -25,7 +25,30 @@ class CPDF_StreamAcc;
 class IFX_SeekableReadStream;
 class JBig2_DocumentContext;
 
+class CPDF_DocumentDestructionNotifier {
+ public:
+  class DestructionObserverIface {
+   public:
+    virtual ~DestructionObserverIface() = default;
+    virtual void OnDocumentDestroyed() = 0;
+  };
+
+  CPDF_DocumentDestructionNotifier();
+  CPDF_DocumentDestructionNotifier(const CPDF_DocumentDestructionNotifier&) =
+      delete;
+  CPDF_DocumentDestructionNotifier& operator=(
+      const CPDF_DocumentDestructionNotifier&) = delete;
+  ~CPDF_DocumentDestructionNotifier();
+
+  void AddDestructionObserver(DestructionObserverIface* observer);
+  void RemoveDestructionObserver(DestructionObserverIface* observer);
+
+ private:
+  std::set<DestructionObserverIface*> observers_;
+};
+
 class CPDF_Document : public Observable,
+                      public CPDF_DocumentDestructionNotifier,
                       public CPDF_Parser::ParsedObjectsHolder {
  public:
   // Type from which the XFA extension can subclass itself.

@@ -766,6 +766,24 @@ void CPDF_Document::ResizePageListForTesting(size_t size) {
   page_list_.resize(size);
 }
 
+CPDF_DocumentDestructionNotifier::CPDF_DocumentDestructionNotifier() = default;
+
+CPDF_DocumentDestructionNotifier::~CPDF_DocumentDestructionNotifier() {
+  for (auto* observer : observers_) {
+    observer->OnDocumentDestroyed();
+  }
+}
+
+void CPDF_DocumentDestructionNotifier::AddDestructionObserver(
+    DestructionObserverIface* observer) {
+  CHECK(observers_.insert(observer).second);
+}
+
+void CPDF_DocumentDestructionNotifier::RemoveDestructionObserver(
+    DestructionObserverIface* observer) {
+  CHECK_EQ(observers_.erase(observer), 1u);
+}
+
 CPDF_Document::StockFontClearer::StockFontClearer(
     CPDF_Document::PageDataIface* pPageData)
     : page_data_(pPageData) {}
