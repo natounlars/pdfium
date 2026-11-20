@@ -9,6 +9,10 @@
 #include "core/fxcrt/check.h"
 #include "core/fxge/cfx_folderfontinfo.h"
 
+#if defined(PDF_USE_SKIA)
+#include "third_party/skia/include/core/SkGraphics.h"  // nogncheck
+#endif
+
 namespace {
 
 CFX_GEModule* g_GEModule = nullptr;
@@ -37,6 +41,11 @@ void CFX_GEModule::Create(
     RendererType renderer_type,
     CFX_FontMgr::FontBackend font_backend) {
   DCHECK(!g_GEModule);
+#if defined(PDF_USE_SKIA)
+  if (renderer_type == RendererType::kSkia) {
+    SkGraphics::Init();
+  }
+#endif
   g_GEModule = new CFX_GEModule(user_font_paths, renderer_type, font_backend);
   g_GEModule->platform_->Init();
   g_GEModule->font_mgr_->GetBuiltinMapper()->SetSystemFontInfo(
