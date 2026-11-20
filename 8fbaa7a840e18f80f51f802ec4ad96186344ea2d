@@ -1,0 +1,57 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edb9752_35984c4a",
+        "filename": "core/fpdfapi/parser/cpdf_document.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T21:09:00Z",
+      "side": 1,
+      "message": "Can we use `CHECK(destruction_observers_.insert(observer).second)` here and `CHECK_EQ(destruction_observers_.erase(observer), 1u)` below to enforce these in release builds and avoid the double lookup?",
+      "isAi": true,
+      "revId": "8fbaa7a840e18f80f51f802ec4ad96186344ea2d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9116e0_85eb34d4",
+        "filename": "core/fpdfapi/parser/cpdf_document.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T21:09:00Z",
+      "side": 1,
+      "message": "Should we rename this to `OnDocumentDestroyed()` now that this interface is split from `Observable`?",
+      "isAi": true,
+      "revId": "8fbaa7a840e18f80f51f802ec4ad96186344ea2d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837afd56_24373ba5",
+        "filename": "core/fpdfapi/parser/cpdf_document.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T21:09:00Z",
+      "side": 1,
+      "message": "The comments for the fields above mention that they must be second to last/must be last.",
+      "revId": "8fbaa7a840e18f80f51f802ec4ad96186344ea2d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
