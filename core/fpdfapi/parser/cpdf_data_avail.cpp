@@ -84,7 +84,7 @@ CPDF_DataAvail::CPDF_DataAvail(FileAvail* pFileAvail,
 CPDF_DataAvail::~CPDF_DataAvail() {
   hint_tables_.reset();
   if (document_) {
-    document_->RemoveObserver(this);
+    document_->RemoveDestructionObserver(this);
   }
 }
 
@@ -1096,7 +1096,7 @@ CPDF_DataAvail::ParseDocument(
   }
   auto document = std::make_unique<CPDF_Document>(std::move(pRenderData),
                                                   std::move(pPageData));
-  document->AddObserver(this);
+  document->AddDestructionObserver(this);
 
   CPDF_ReadValidator::ScopedSession read_session(GetValidator());
   CPDF_Parser::Error error =
