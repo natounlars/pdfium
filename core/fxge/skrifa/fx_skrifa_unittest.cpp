@@ -3,8 +3,10 @@
 // found in the LICENSE file.
 
 #include <algorithm>
+#include <array>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "core/fxcrt/cfx_read_only_span_stream.h"
@@ -18,14 +20,47 @@
 #include "core/fxge/fx_font.h"
 #include "core/fxge/fx_fontencoding.h"
 #include "core/fxge/skrifa/src/main.rs.h"
-#include "core/fxge/skrifa/src/outlines.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/file_util.h"
 #include "testing/utils/path_service.h"
 
 TEST(FxSkrifaTest, TestFoxitFixedCff) {
   std::string font_path = PathService::GetTestFilePath("fonts/foxit_fixed.cff");
-  skrifa::run(rust::Str(font_path));
+  std::vector<uint8_t> bytes = GetFileContents(font_path.c_str());
+
+  auto font = skrifa::new_font(rust::Slice<const uint8_t>(bytes), 0);
+  ASSERT_TRUE(font->is_ok());
+
+  EXPECT_EQ(std::string(font->postscript_name()), "ChromFixedOTF");
+  EXPECT_EQ(std::string(font->family_name()), "Chrom Fixed OTF");
+  EXPECT_EQ(font->num_glyphs(), 244u);
+  EXPECT_EQ(font->encoding(), skrifa::PsEncodingKind::Standard);
+
+  uint32_t gid_from_code = font->code_to_gid(120);
+  uint32_t gid = font->unicode_to_gid('x');
+  EXPECT_EQ(gid_from_code, gid);
+
+  skrifa::Outline outline;
+  font->unscaled_outline(gid, outline);
+  EXPECT_FALSE(outline.verbs.empty());
+  EXPECT_FALSE(outline.points.empty());
+  EXPECT_FLOAT_EQ(outline.advance_width, 600.0f);
+
+  font->scaled_outline(gid, 16.0f, outline);
+  EXPECT_FALSE(outline.verbs.empty());
+  EXPECT_FALSE(outline.points.empty());
+  EXPECT_FLOAT_EQ(outline.advance_width, 9.59375f);
+
+  uint32_t period_unicode = 0;
+  EXPECT_TRUE(skrifa::agl_name_to_unicode("period", period_unicode));
+  EXPECT_EQ(period_unicode, static_cast<uint32_t>('.'));
+
+  std::array<uint8_t, 64> period_name = {};
+  auto period_slice =
+      skrifa::agl_unicode_to_name('.', rust::Slice<uint8_t>(period_name));
+  EXPECT_EQ(std::string_view(reinterpret_cast<const char*>(period_slice.data()),
+                             period_slice.size()),
+            "period");
 }
 
 TEST(FxSkrifaTest, TestGetOs2CodePageRange) {
