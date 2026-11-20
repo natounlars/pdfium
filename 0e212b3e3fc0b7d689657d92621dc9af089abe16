@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df81c939_bac116e1",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-20T23:39:55Z",
+      "side": 1,
+      "message": "Unused now that `HashBitmap()` is gone.",
+      "isAi": true,
+      "revId": "0e212b3e3fc0b7d689657d92621dc9af089abe16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
