@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "434f6fb1_3ae227ef",
+        "filename": "core/fxcrt/observed_ptr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-20T22:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26dd958a_88691563",
+      "revId": "69e8cdfbbf16dca246cae647274f41243cb4949e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27fc3f2_6029e901",
@@ -50,6 +68,24 @@
       "side": 1,
       "message": "Should we delete the copy constructor and copy assignment operator on `ObservedPtrBase` (like `Observable` below) to prevent slicing `observable_` without updating `observers_`?",
       "isAi": true,
+      "revId": "69e8cdfbbf16dca246cae647274f41243cb4949e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dbad32_2d2b2226",
+        "filename": "core/fxcrt/observed_ptr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-20T22:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27fc3f2_6029e901",
       "revId": "69e8cdfbbf16dca246cae647274f41243cb4949e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
