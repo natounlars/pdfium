@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "0e212b3e3fc0b7d689657d92621dc9af089abe16",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bded1d_bb536e19",
+        "filename": "testing/embedder_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-20T23:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df81c939_bac116e1",
+      "revId": "0e212b3e3fc0b7d689657d92621dc9af089abe16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
