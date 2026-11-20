@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1000cc47_05fdd892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-20T18:01:02Z",
+      "side": 1,
+      "message": "For review, but want PDFium roll into chrome between the two CLs in this chain.",
+      "revId": "4738f882a9b270fa7bfb5f6b517b7b357c57c32d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
