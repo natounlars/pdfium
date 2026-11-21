@@ -1,0 +1,93 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364094f3_d5bce81f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T02:25:23Z",
+      "side": 1,
+      "message": "Is there a relavent `Bug: NNN` entry that can be added here?",
+      "revId": "1ca99bf85909ca62702df667eb69deddeb97713a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf32c08_1f23c196",
+        "filename": "third_party/agg23/agg_rasterizer_scanline_aa.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T02:25:23Z",
+      "side": 1,
+      "message": "Nit: Once `dx` and `-dx` are validated (guaranteed to be in `[1, INT_MAX]`), consider unpacking `int positive_dx \u003d dx.ValueOrDie();` (similar to how `safe_dx` is unpacked into `int dx` in `render_line()`). That avoids `CheckedNumeric` checks on every `/`, `%`, `+`, and `-` inside the `while (ex1 !\u003d ex2)` loop.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "1ca99bf85909ca62702df667eb69deddeb97713a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27db1e61_794fe4b9",
+        "filename": "third_party/agg23/agg_rasterizer_scanline_aa.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T02:25:23Z",
+      "side": 1,
+      "message": "Nit: Same as in `render_hline()` — after validating `dy` and `-dy`, `dy` is guaranteed to be in `[1, INT_MAX]` (and `mod`/`rem` remain in `(-dy, dy)`). Unpacking `safe_dy` into a plain `int` after the negation check matches `safe_dx` -\u003e `int dx` above and avoids checked-math overhead inside the `while (ey1 !\u003d ey2)` loop.",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "1ca99bf85909ca62702df667eb69deddeb97713a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd40cb5_dab0fcd5",
+        "filename": "third_party/agg23/agg_rasterizer_scanline_aa.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T02:25:23Z",
+      "side": 1,
+      "message": "Optional nit: `add_path()` here also leaves `x` and `y` uninitialized before calling `vs.vertex(\u0026x, \u0026y)` and passing them to `add_vertex(x, y, cmd)`. Initializing `x \u003d 0.0f; y \u003d 0.0f;` for consistency with `add_path_transformed()` avoids passing uninitialized floats if a `VertexSource` emits a non-vertex command without writing `*x`/`*y`.",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "1ca99bf85909ca62702df667eb69deddeb97713a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
