@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9a0f67_d53d7752",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-11-21T20:10:28Z",
+      "side": 0,
+      "message": "Not quite sure why template 2 had this and the others didn\u0027t. Something to clean up in a follow-up, probably :)",
+      "revId": "66ed17ef8fa00526ba3e2633361b6cc312321dc9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
