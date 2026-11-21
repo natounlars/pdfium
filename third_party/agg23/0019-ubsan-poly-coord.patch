@@ -1,0 +1,57 @@
+diff --git a/third_party/agg23/agg_rasterizer_scanline_aa.h b/third_party/agg23/agg_rasterizer_scanline_aa.h
+index dd0d000..347e43e 100644
+--- a/third_party/agg23/agg_rasterizer_scanline_aa.h
++++ b/third_party/agg23/agg_rasterizer_scanline_aa.h
+@@ -30,6 +30,9 @@
+ #ifndef AGG_RASTERIZER_SCANLINE_AA_INCLUDED
+ #define AGG_RASTERIZER_SCANLINE_AA_INCLUDED
+ 
++#include <algorithm>
++#include <cmath>
++
+ #include "agg_array.h"
+ #include "agg_basics.h"
+ #include "agg_clip_liang_barsky.h"
+@@ -49,7 +52,15 @@ enum poly_base_scale_e {
+ };
+ inline int poly_coord(float c)
+ {
+-    return int(c * float{poly_base_size});
++    if (std::isnan(c)) {
++        return 0;
++    }
++    // Clamp to [-2^21, 2^21] so scaling by poly_base_size (256) stays within
++    // [-2^29, 2^29], preventing float-cast-overflow and 32-bit signed integer
++    // overflow in subsequent clipping and rasterization arithmetic.
++    constexpr float kMaxPolyCoord = 2097152.0f;
++    return static_cast<int>(
++        std::clamp(c, -kMaxPolyCoord, kMaxPolyCoord) * float{poly_base_size});
+ }
+ struct cell_aa  {
+     int x;
+@@ -405,17 +416,17 @@ public:
+     template<class VertexSource>
+     void add_path_transformed(VertexSource& vs, const CFX_Matrix* pMatrix, unsigned path_id = 0)
+     {
+-        float x;
+-        float y;
++        float x = 0.0f;
++        float y = 0.0f;
+         unsigned cmd;
+         vs.rewind(path_id);
+         while(!is_stop(cmd = vs.vertex(&x, &y))) {
+-          if (pMatrix) {
+-            CFX_PointF ret = pMatrix->Transform(CFX_PointF(x, y));
+-            x = ret.x;
+-            y = ret.y;
+-          }
+-          add_vertex(x, y, cmd);
++            if (pMatrix && is_vertex(cmd)) {
++                CFX_PointF ret = pMatrix->Transform(CFX_PointF(x, y));
++                x = ret.x;
++                y = ret.y;
++            }
++            add_vertex(x, y, cmd);
+         }
+     }
+ private:
