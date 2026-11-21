@@ -1,0 +1,57 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2851891_9f479d3e",
+        "filename": "core/fxge/dib/cfx_dibbase_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T01:40:18Z",
+      "side": 1,
+      "message": "Nit: consider also covering `dest_width_f` overflow (`a \u003d 2147483648.0f`) and the `INT_MIN` sign-flipped twins (`a \u003d -2147483648.0f` and `d \u003d 2147483648.0f`, once guarded) to exercise all four normal-stretch boundaries.",
+      "isAi": true,
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7664df5_94c5a3b0",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T01:40:18Z",
+      "side": 1,
+      "message": "Consider validating against `CStretchEngine::IsValidDestinationDimension()` (which bounds dimensions to `[-1048576, 1048576]` and rejects `INT_MIN`, `NaN`, and `±Inf`, avoiding wasted blank allocations too).\n\nAs-is:\n\n`pdfium::IsValueInRangeForNumericType\u003cint\u003e(float)` accepts `-2147483648.0f` (`INT_MIN`) while rejecting `+2147483648.0f`.\n\nFor the sign-flipped twin of the first test matrix — `CFX_Matrix(10.0f, 0.0f, 0.0f, 2147483648.0f, 0.0f, -1000000000.0f)` (or symmetrically `a \u003d -2147483648.0f, e \u003d 1000000000.0f`) — `dest_height_f` is `-2147483648.0f` and passes this check, while `MatchFloatRange()` produces `result_rect \u003d (0, -1000000000, 10, 1147483648)` (`result_rect.Valid()` is false):\n\n1. If `pClip` intersects the upper end (e.g. `FX_RECT(0, 1147483638, 10, 1147483648)`), `result_clip.Offset(-result_rect.left, -result_rect.top)` on line 183 overflows `result_clip.bottom` to `INT_MIN` (UBSan `signed-integer-overflow`) and trips `DCHECK(clip_rect_.Valid())` in `CFX_ImageStretcher` (`cfx_imagestretcher.cpp:82`).\n2. If `result_rect.top \u003d\u003d INT_MIN` (e.g. `f \u003d -2147483648.0f`), `-result_rect.top` itself overflows `-INT_MIN`.\n3. Even with `FX_RECT(0, 0, 10, 10)`, `stretcher_-\u003eStart()` allocates a zeroed 10x10 bitmap in `storer_` before `CStretchEngine` silently bails on `!IsValidDestinationDimension(INT_MIN)`, returning a blank bitmap instead of `nullptr` (asymmetrically from `d \u003d -2147483648.0f`).",
+      "isAi": true,
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673dc9d7_54c46391",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T01:40:18Z",
+      "side": 1,
+      "message": "Same here. These values feed into CFX_ImageStretcher so use its validation and reject out of range values earlier.",
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
