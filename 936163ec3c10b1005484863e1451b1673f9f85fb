@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "270553b3_58add1b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T01:42:03Z",
+      "side": 1,
+      "message": "Oh, what would be somewhat helpful is to add `Bug: XXX,YYY` here. Even if the bugs are not public, at least those with access can click through and see the context.",
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2851891_9f479d3e",
         "filename": "core/fxge/dib/cfx_dibbase_unittest.cpp",
         "patchSetId": 2
