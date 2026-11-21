@@ -18,6 +18,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02967155_6411f8cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5199219
+      },
+      "writtenOn": "2026-11-21T03:27:26Z",
+      "side": 1,
+      "message": "Done — restored `Bug: 586620622, 587383085`.",
+      "parentUuid": "270553b3_58add1b0",
+      "isAi": true,
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2851891_9f479d3e",
@@ -31,6 +50,25 @@
       "writtenOn": "2026-11-21T01:40:18Z",
       "side": 1,
       "message": "Nit: consider also covering `dest_width_f` overflow (`a \u003d 2147483648.0f`) and the `INT_MIN` sign-flipped twins (`a \u003d -2147483648.0f` and `d \u003d 2147483648.0f`, once guarded) to exercise all four normal-stretch boundaries.",
+      "isAi": true,
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c77c0cf_dbbc87aa",
+        "filename": "core/fxge/dib/cfx_dibbase_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5199219
+      },
+      "writtenOn": "2026-11-21T03:27:26Z",
+      "side": 1,
+      "message": "Done — added `dest_width_f` overflow and both `INT_MIN` sign-flipped twins to cover all four normal-stretch boundaries.",
+      "parentUuid": "f2851891_9f479d3e",
       "isAi": true,
       "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -54,6 +92,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb8a17a_d0b5acc5",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5199219
+      },
+      "writtenOn": "2026-11-21T03:27:26Z",
+      "side": 1,
+      "message": "Done — switched to `CStretchEngine::IsValidDestinationDimension()`.",
+      "parentUuid": "d7664df5_94c5a3b0",
+      "isAi": true,
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "673dc9d7_54c46391",
@@ -67,6 +124,25 @@
       "writtenOn": "2026-11-21T01:40:18Z",
       "side": 1,
       "message": "Same here. These values feed into CFX_ImageStretcher so use its validation and reject out of range values earlier.",
+      "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7e12f5_d195d77f",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5199219
+      },
+      "writtenOn": "2026-11-21T03:27:26Z",
+      "side": 1,
+      "message": "Done — switched both `stretch_width_f` and `stretch_height_f` to `CStretchEngine::IsValidDestinationDimension()`.",
+      "parentUuid": "673dc9d7_54c46391",
+      "isAi": true,
       "revId": "936163ec3c10b1005484863e1451b1673f9f85fb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
