@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35708d63_b137744f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-21T00:19:39Z",
+      "side": 1,
+      "message": "This says \"GetFilePath() const\" but I see GetFilePath() losing its const. Out of date description?",
+      "revId": "d0d39844272a60516c600f5196e2d16ee8e4c0c3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
