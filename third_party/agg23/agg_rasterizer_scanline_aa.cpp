@@ -182,12 +182,21 @@ AGG_INLINE void outline_aa::render_hline(int ey, int x1, int y1, int x2, int y2)
     p     = (poly_base_size - fx1) * (y2 - y1);
     first = poly_base_size;
     incr  = 1;
-    dx = x2 - x1;
+    pdfium::CheckedNumeric<int> safe_dx = x2;
+    safe_dx -= x1;
+    if (!safe_dx.IsValid()) {
+        return;
+    }
+    dx = safe_dx.ValueOrDie();
     if(dx < 0) {
         p     = fx1 * (y2 - y1);
         first = 0;
         incr  = -1;
-        dx    = -dx;
+        safe_dx = -safe_dx;
+        if (!safe_dx.IsValid()) {
+            return;
+        }
+        dx = safe_dx.ValueOrDie();
     }
     delta = p / dx;
     mod   = p % dx;
@@ -251,7 +260,12 @@ void outline_aa::render_line(int x1, int y1, int x2, int y2)
         render_line(x1, y1, cx, cy);
         render_line(cx, cy, x2, y2);
     }
-    int dy = y2 - y1;
+    pdfium::CheckedNumeric<int> safe_dy = y2;
+    safe_dy -= y1;
+    if (!safe_dy.IsValid())
+        return;
+
+    int dy = safe_dy.ValueOrDie();
     int ey1 = y1 >> poly_base_shift;
     int ey2 = y2 >> poly_base_shift;
     int fy1 = y1 & poly_base_mask;
@@ -300,7 +314,10 @@ void outline_aa::render_line(int x1, int y1, int x2, int y2)
         return;
       first = 0;
       incr = -1;
-      dy = -dy;
+      safe_dy = -safe_dy;
+      if (!safe_dy.IsValid())
+        return;
+      dy = safe_dy.ValueOrDie();
     }
     delta = (safeP / dy).ValueOrDie();
     mod = (safeP % dy).ValueOrDie();
