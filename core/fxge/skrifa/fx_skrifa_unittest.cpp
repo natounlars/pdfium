@@ -119,7 +119,7 @@ TEST(FxSkrifaTest, TestGetCharCodesAndIndices) {
   auto font = skrifa::new_font(rust::Slice<const uint8_t>(bytes), 0);
   ASSERT_TRUE(font->is_ok());
 
-  auto results = font->get_char_codes_and_indices(0xFFFF);
+  auto results = font->get_char_codes_and_indices(-1, 0xFFFF);
   ASSERT_EQ(278u, results.size());
   EXPECT_EQ(skrifa::CharCodeAndIndex(32, 3), results[0]);
   EXPECT_EQ(skrifa::CharCodeAndIndex(33, 4), results[1]);
@@ -329,13 +329,17 @@ TEST(FxSkrifaTest, TestBareCffFace) {
             kAppleUnicodeEncodingUnicode2_0);
   EXPECT_EQ(face->GetCharMapEncodingByIndex(0), fxge::FontEncoding::kUnicode);
   EXPECT_EQ(face->GetCharMapPlatformIdByIndex(1), kPlatformAdobe);
-  EXPECT_EQ(face->GetCharMapIdPairByIndex(1).encoding_id, kAdobeEncodingCustom);
+  EXPECT_EQ(face->GetCharMapIdPairByIndex(1).encoding_id,
+            kAdobeEncodingStandard);
   EXPECT_EQ(face->GetCharMapEncodingByIndex(1),
-            fxge::FontEncoding::kAdobeCustom);
+            fxge::FontEncoding::kAdobeStandard);
 
-  EXPECT_TRUE(face->SelectCharMap(fxge::FontEncoding::kAdobeCustom));
+  EXPECT_TRUE(face->SelectCharMap(fxge::FontEncoding::kAdobeStandard));
   int gid_x = face->GetCharIndex(120);
   EXPECT_EQ(gid_x, 222);
+
+  auto codes = face->GetCharCodesAndIndices(255);
+  EXPECT_FALSE(codes.empty());
 
   EXPECT_TRUE(face->SelectCharMap(fxge::FontEncoding::kUnicode));
   EXPECT_EQ(face->GetCharIndex(L'x'), gid_x);
