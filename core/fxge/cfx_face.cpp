@@ -177,6 +177,27 @@ CFX_PointF ToCFXPointF(const skrifa::Point& pt) {
   return CFX_PointF(pt.x, pt.y);
 }
 
+std::optional<FX_RECT> ComputeOutlineBBox(const skrifa::Outline& outline,
+                                          float scale) {
+  if (outline.points.empty()) {
+    return std::nullopt;
+  }
+  float x_min = std::numeric_limits<float>::max();
+  float y_min = std::numeric_limits<float>::max();
+  float x_max = std::numeric_limits<float>::lowest();
+  float y_max = std::numeric_limits<float>::lowest();
+  for (const auto& pt : outline.points) {
+    x_min = std::min(x_min, pt.x);
+    y_min = std::min(y_min, pt.y);
+    x_max = std::max(x_max, pt.x);
+    y_max = std::max(y_max, pt.y);
+  }
+  return FX_RECT(static_cast<int32_t>(std::floor(x_min * scale)),
+                 static_cast<int32_t>(std::ceil(y_max * scale)),
+                 static_cast<int32_t>(std::ceil(x_max * scale)),
+                 static_cast<int32_t>(std::floor(y_min * scale)));
+}
+
 std::unique_ptr<CFX_Path> ConvertOutline(const skrifa::Outline& outline) {
   if (outline.verbs.empty() || outline.points.empty()) {
     return nullptr;
@@ -1291,14 +1312,22 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
   if (CFX_GEModule::IsFontations()) {
     if (skrifa_font_ && skrifa_font_->font->is_ok()) {
       skrifa::Outline outline;
-      if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+      const bool is_hinted =
+          IsTtOt() && IsTricky() &&
+          skrifa_font_->font->hinted_outline(glyph_index, kFixedPpem,
+                                             /*is_pedantic=*/false, outline);
+      if (is_hinted ||
+          skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
         int upem = skrifa_font_->font->units_per_em();
         if (upem > 0) {
-          float scale = 1.0f / static_cast<float>(upem);
+          float scale = is_hinted ? (1.0f / kFixedPpem)
+                                  : (1.0f / static_cast<float>(upem));
+          float unscaled_advance =
+              is_hinted ? (outline.advance_width * upem / kFixedPpem)
+                        : outline.advance_width;
           CFX_Matrix matrix(scale, 0, 0, scale, 0, 0);
-          AdjustSubstFontTransform(subst_font, dest_width,
-                                   outline.advance_width, /*is_cid_font=*/false,
-                                   is_vertical, &matrix);
+          AdjustSubstFontTransform(subst_font, dest_width, unscaled_advance,
+                                   /*is_cid_font=*/false, is_vertical, &matrix);
           auto path = ConvertOutline(outline);
           if (path) {
             path->Transform(matrix);
@@ -1568,6 +1597,18 @@ std::optional<FX_RECT> CFX_Face::GetFontGlyphBBox(uint32_t glyph_index) {
     if (!skrifa_font_->font->has_outline(glyph_index)) {
       return std::nullopt;
     }
+    if (IsTtOt() && IsTricky()) {
+      skrifa::Outline outline;
+      if (skrifa_font_->font->hinted_outline(glyph_index, 1000.0f,
+                                             /*is_pedantic=*/false, outline)) {
+        if (std::optional<FX_RECT> bbox = ComputeOutlineBBox(outline, 1.0f)) {
+          bbox->top = std::min(bbox->top, static_cast<int>(GetAscender()));
+          bbox->bottom =
+              std::max(bbox->bottom, static_cast<int>(GetDescender()));
+          return bbox;
+        }
+      }
+    }
     skrifa::BoundingBox bbox = skrifa_font_->font->glyph_bounds(glyph_index);
     const uint16_t upem = GetUnitsPerEm();
     return FX_RECT(NormalizeFontMetric(bbox.x_min, upem),
@@ -1623,7 +1664,23 @@ FX_RECT CFX_Face::GetCharBBox(uint32_t code, int glyph_index) {
   FX_RECT rect;
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
-    if (glyph_index < 0 || LoadGlyph(glyph_index, /*scale=*/false) != 0) {
+    if (glyph_index < 0) {
+      return rect;
+    }
+    if (IsTtOt() && IsTricky()) {
+      skrifa::Outline outline;
+      if (skrifa_font_->font->hinted_outline(glyph_index, kFixedPpem,
+                                             /*is_pedantic=*/false, outline)) {
+        if (std::optional<FX_RECT> bbox =
+                ComputeOutlineBBox(outline, 1000.0f / kFixedPpem)) {
+          rect = *bbox;
+          rect.top = std::min(rect.top, static_cast<int>(GetAscender()));
+          rect.bottom = std::max(rect.bottom, static_cast<int>(GetDescender()));
+          return rect;
+        }
+      }
+    }
+    if (LoadGlyph(glyph_index, /*scale=*/false) != 0) {
       return rect;
     }
     rect = GetGlyphBBox(glyph_index);
