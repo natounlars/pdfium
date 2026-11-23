@@ -458,7 +458,6 @@ class _PerProcessConfig:
   enforce_expected_images: bool = False
   options: dict = None
   features: set = None
-  default_renderer: str = None
   rendering_option: str = None
 
   @property
@@ -478,10 +477,9 @@ class _PerProcessConfig:
     self.features = set(output.decode('utf-8').strip().split(','))
 
     if 'SKIA' in self.features:
-      self.default_renderer = 'skia'
+      self.rendering_option = 'skia'
     else:
-      self.default_renderer = 'agg'
-    self.rendering_option = self.default_renderer
+      self.rendering_option = 'agg'
 
     if self.options.use_renderer == 'agg':
       self.rendering_option = 'agg'
@@ -522,8 +520,7 @@ class _PerProcessState:
         self.options.disable_xfa, config.rendering_option, config.font_engine)
     self.image_differ = pngdiffer.PNGDiffer(finder,
                                             self.options.reverse_byte_order,
-                                            config.rendering_option,
-                                            config.default_renderer)
+                                            self.test_suppressor)
 
     self.process_name = multiprocessing.current_process().name
     self.skia_tester = None
