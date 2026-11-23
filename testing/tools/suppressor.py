@@ -101,7 +101,7 @@ class Suppressor:
     with open(os.path.join(finder.TestingDir(), 'SUPPRESSIONS')) as f:
       os_name = common.os_name()
       mac_platform = common.mac_platform() if os_name == 'mac' else None
-      fuzzy_specificity = {}
+      result_actions = {}
       for item in self._ExtractSuppressions(f):
         if len(item) != 6:
           raise ValueError(f'Unexpected column count in suppressions: {item}')
@@ -112,17 +112,20 @@ class Suppressor:
                                       self.font_engine):
           continue
         filename = item[0]
+        if keyword == 'skip':
+          self.execution_suppression_set.add(filename)
+        else:
+          specificity = _SuppressionSpecificity(item)
+          if specificity >= result_actions.get(filename, (-1,))[0]:
+            result_actions[filename] = (specificity, keyword, flags)
+
+      for filename, (_, keyword, flags) in result_actions.items():
         if keyword == 'diff':
           self.suppression_set.add(filename)
-        elif keyword == 'skip':
-          self.execution_suppression_set.add(filename)
         elif keyword == 'blank':
           self.image_suppression_set.add(filename)
         elif keyword == 'fuzzy':
-          specificity = _SuppressionSpecificity(item)
-          if specificity >= fuzzy_specificity.get(filename, -1):
-            fuzzy_specificity[filename] = specificity
-            self.exact_matching_suppression_dict[filename] = flags
+          self.exact_matching_suppression_dict[filename] = flags
         else:
           raise AssertionError(f'Unhandled action: {keyword}')
 
