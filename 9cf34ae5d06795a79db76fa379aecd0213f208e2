@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047dc9ef_2063b385",
+        "filename": "core/fxcrt/xml/cfx_xmlnode.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-23T19:38:03Z",
+      "side": 1,
+      "message": "Nit: drop `fxcrt::` to match `TreeNode` and the rest of the codebase.",
+      "isAi": true,
+      "revId": "9cf34ae5d06795a79db76fa379aecd0213f208e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee09861_58da5682",
+        "filename": "fpdfsdk/fpdfxfa/cpdfxfa_context.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-23T19:38:03Z",
+      "side": 1,
+      "message": "In the standard teardown order (`FPDFDOC_ExitFormFillEnvironment()` before `FPDF_CloseDocument()`), `SetFormFillEnv(nullptr)` already clears `xfadoc_` and `xfaapp_` before `~CPDFXFA_Context()` runs (and `LoadXFADoc()` clears `xfadoc_` on failure), so `weak_doc` and `weak_app` will be null if either survived an earlier GC. Could `CXFA_FFDoc::CallbackIface` and `CXFA_FFApp::CallbackIface` inherit from `Observable` (like `CFX_Timer::HandlerIface`) and use `ObservedPtr` instead?",
+      "isAi": true,
+      "revId": "9cf34ae5d06795a79db76fa379aecd0213f208e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda2fafd_ffe6799d",
+        "filename": "xfa/fxfa/cxfa_ffdoc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-23T19:38:03Z",
+      "side": 1,
+      "message": "Nit: same here.",
+      "isAi": true,
+      "revId": "9cf34ae5d06795a79db76fa379aecd0213f208e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d024ffc7_6704ef12",
+        "filename": "xfa/fxfa/cxfa_ffdoc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-23T19:38:03Z",
+      "side": 1,
+      "message": "`pdffont_mgr_` also holds `UnownedPtr\u003cconst CPDF_Document\u003e doc_`, which would still dangle if `CXFA_FFDoc` outlives `CPDF_Document`. Should we pass `GetPDFDoc()` into `CFGAS_PDFFontMgr::GetFont()` or convert `doc_` to `ObservedPtr`?",
+      "isAi": true,
+      "revId": "9cf34ae5d06795a79db76fa379aecd0213f208e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f0695a_ceaadc10",
+        "filename": "xfa/fxfa/parser/cxfa_node.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-23T19:38:03Z",
+      "side": 1,
+      "message": "Nit: same here.",
+      "isAi": true,
+      "revId": "9cf34ae5d06795a79db76fa379aecd0213f208e2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
