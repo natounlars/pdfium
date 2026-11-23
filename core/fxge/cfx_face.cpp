@@ -1047,7 +1047,7 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
     bool is_scaled =
         !use_mm && IsTtOt() &&
         skrifa_font_->font->hinted_outline(glyph_index, kFixedPpem,
-                                           /*is_pedantic=*/false, outline);
+                                           /*is_pedantic=*/true, outline);
     if (!is_scaled &&
         !(use_mm
               ? skrifa_font_->font->mm_unscaled_outline(
