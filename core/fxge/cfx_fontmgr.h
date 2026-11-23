@@ -49,7 +49,6 @@ class CFX_FontMgr {
 
 #if defined(PDF_ENABLE_FREETYPE)
   FXFT_LibraryRec* GetFTLibrary() const { return ft_library_.get(); }
-
   bool FTLibrarySupportsHinting() const { return ft_library_supports_hinting_; }
 #endif
 
@@ -63,7 +62,6 @@ class CFX_FontMgr {
   ScopedFXFTLibraryRec const ft_library_;
 #endif
 #if defined(PDF_USE_SKIA)
-  const FontBackend font_backend_;
   sk_sp<SkFontMgr> skia_fontmgr_;
   sk_sp<SkFontMgr> skia_fontmgr_fallback_;
 #endif
