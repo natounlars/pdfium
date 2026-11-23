@@ -142,6 +142,16 @@ mod skrifa_ffi {
         fn has_glyph_names(&self) -> bool;
         fn glyph_name(&self, gid: u32) -> String;
         fn advance_width(&self, gid: u32, width: &mut f32) -> bool;
+        fn has_multiple_master(&self) -> bool;
+        fn mm_advance_width(&self, gid: u32, dest_width: i32, weight: i32, width: &mut f32)
+            -> bool;
+        fn mm_unscaled_outline(
+            &self,
+            gid: u32,
+            dest_width: i32,
+            weight: i32,
+            outline: &mut Outline,
+        ) -> bool;
         fn scaled_outline(&self, gid: u32, ppem: f32, outline: &mut Outline) -> bool;
         fn unscaled_outline(&self, gid: u32, outline: &mut Outline) -> bool;
         fn hinted_outline(
@@ -505,6 +515,92 @@ impl SkrifaFont<'_> {
         } else {
             false
         }
+    }
+
+    fn has_multiple_master(&self) -> bool {
+        matches!(self, Self::Type1(type1) if type1.multiple_master().is_some())
+    }
+
+    fn type1_mm_weights(
+        &self,
+        type1: &Type1Font,
+        gid: u32,
+        dest_width: i32,
+        weight: i32,
+    ) -> Option<Vec<Fixed>> {
+        let mm = type1.multiple_master()?;
+        let axes = mm.axes();
+        if axes.len() < 2 {
+            return None;
+        }
+        let mut default_blend = vec![Fixed::ZERO; axes.len()];
+        mm.default_blend(&mut default_blend);
+
+        let coord0 = if weight == 0 { axes[0].blend_to_design(default_blend[0]) } else { weight };
+        let coord1 = if dest_width == 0 {
+            axes[1].blend_to_design(default_blend[1])
+        } else {
+            let upem = type1.upem();
+            if upem <= 0 {
+                return None;
+            }
+            let min_param = axes[1].min_design();
+            let max_param = axes[1].max_design();
+            let mut blend = vec![Fixed::ZERO; axes.len()];
+            let mut weights = vec![Fixed::ZERO; mm.num_masters()];
+
+            mm.design_to_blend(&[Fixed::from_i32(coord0), Fixed::from_i32(min_param)], &mut blend);
+            mm.blend_to_weights(&blend, &mut weights);
+            let min_adv = type1.instance(&weights).advance(gid.into(), None).ok()??;
+            let min_width = (min_adv * 1000.0 / upem as f32) as i32;
+
+            mm.design_to_blend(&[Fixed::from_i32(coord0), Fixed::from_i32(max_param)], &mut blend);
+            mm.blend_to_weights(&blend, &mut weights);
+            let max_adv = type1.instance(&weights).advance(gid.into(), None).ok()??;
+            let max_width = (max_adv * 1000.0 / upem as f32) as i32;
+
+            if max_width == min_width {
+                return None;
+            }
+            min_param + (max_param - min_param) * (dest_width - min_width) / (max_width - min_width)
+        };
+
+        let mut blend = vec![Fixed::ZERO; axes.len()];
+        let mut weights = vec![Fixed::ZERO; mm.num_masters()];
+        mm.design_to_blend(&[Fixed::from_i32(coord0), Fixed::from_i32(coord1)], &mut blend);
+        mm.blend_to_weights(&blend, &mut weights);
+        Some(weights)
+    }
+
+    fn mm_advance_width(&self, gid: u32, dest_width: i32, weight: i32, width: &mut f32) -> bool {
+        if let Self::Type1(type1) = self {
+            if let Some(weights) = self.type1_mm_weights(type1, gid, dest_width, weight) {
+                if let Ok(Some(adv)) = type1.instance(&weights).advance(gid.into(), None) {
+                    *width = adv;
+                    return true;
+                }
+            }
+        }
+        self.advance_width(gid, width)
+    }
+
+    fn mm_unscaled_outline(
+        &self,
+        gid: u32,
+        dest_width: i32,
+        weight: i32,
+        outline: &mut Outline,
+    ) -> bool {
+        if let Self::Type1(type1) = self {
+            if let Some(weights) = self.type1_mm_weights(type1, gid, dest_width, weight) {
+                outline.clear();
+                if let Ok(maybe_width) = type1.instance(&weights).draw(gid.into(), None, outline) {
+                    outline.advance_width = maybe_width.unwrap_or_default();
+                    return true;
+                }
+            }
+        }
+        self.unscaled_outline(gid, outline)
     }
 
     fn scaled_outline(&self, gid: u32, ppem: f32, outline: &mut Outline) -> bool {

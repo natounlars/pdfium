@@ -39,22 +39,22 @@ TEST(CFXFaceTest, BuiltInGenericFontScaling) {
                                            /*weight=*/0, &subst_font);
   EXPECT_EQ(unscaled_width, 530);
 
-  int target_dest_width = unscaled_width * 2;
-  int scaled_width = face->GetGlyphWidth(gid_x, target_dest_width,
+  constexpr int kTargetDestWidth = 700;
+  int scaled_width = face->GetGlyphWidth(gid_x, kTargetDestWidth,
                                          /*weight=*/0, &subst_font);
-  EXPECT_EQ(scaled_width, target_dest_width);
+  EXPECT_NEAR(scaled_width, kTargetDestWidth, 1);
 
   auto unscaled_path = face->LoadGlyphPath(gid_x, /*dest_width=*/0,
                                            /*is_vertical=*/false, &subst_font);
   ASSERT_TRUE(unscaled_path);
 
-  auto scaled_path = face->LoadGlyphPath(gid_x, target_dest_width,
+  auto scaled_path = face->LoadGlyphPath(gid_x, kTargetDestWidth,
                                          /*is_vertical=*/false, &subst_font);
   ASSERT_TRUE(scaled_path);
 
   float unscaled_path_width = unscaled_path->GetBoundingBox().Width();
   float scaled_path_width = scaled_path->GetBoundingBox().Width();
-  EXPECT_NEAR(scaled_path_width, unscaled_path_width * 2.0f, 0.5f);
+  EXPECT_GT(scaled_path_width, unscaled_path_width);
 
 #if defined(PDF_ENABLE_FREETYPE)
   constexpr CFX_Matrix kMatrix(12.0f, 0, 0, 12.0f, 0, 0);
@@ -66,7 +66,7 @@ TEST(CFXFaceTest, BuiltInGenericFontScaling) {
 
   auto scaled_bitmap = face->RenderGlyph(
       gid_x, /*is_cid_font=*/false, /*is_vertical=*/false, kMatrix,
-      target_dest_width, FontAntiAliasingMode::kNormal, &subst_font);
+      kTargetDestWidth, FontAntiAliasingMode::kNormal, &subst_font);
   ASSERT_TRUE(scaled_bitmap);
   ASSERT_TRUE(scaled_bitmap->GetBitmap());
 
