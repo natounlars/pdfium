@@ -83,6 +83,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a97bcb_a5bec04e",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-23T22:21:26Z",
+      "side": 1,
+      "message": "I suppose I agree now taking a look again. I just saw a long function with multiple loops with continues and pointer manipulation and I didn\u0027t take the time to fully trace everything to make sure elments don\u0027t get added and then deleted again or something like that.\n\nIt was just a complex condition to maintain so I decided to comment to make sure it is maintained without doing all of the work myself.",
+      "parentUuid": "c1030495_5c3e118b",
+      "range": {
+        "startLine": 368,
+        "startChar": 25,
+        "endLine": 368,
+        "endChar": 48
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85da84a4_c953ecc1",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "Wrapping with 2 separate objects is a common technique used by other PDF generators. I\u0027ve seen it in the wild many times when dissecting PDFs.\n\nIt is possible to do what you suggested, but that comes with more work, so I would prefer to keep it this way.\n\n- If the existing content stream is shared, then doing such an edit will apply it to all references. One would have to detect that and clone the stream before editing to avoid that.\n- Since content streams are oftentimes compressed, one would need to uncompressed, edit and re-compress.",
       "parentUuid": "85da84a4_c953ecc1",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 74
+      },
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d65f92_2f6959a8",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-23T22:21:26Z",
+      "side": 1,
+      "message": "After we talked in person I agree this way is better. It\u0027s nicer to make new stream objects and not have to modify existing ones so that it\u0027s possible to keep the original PDF unchanged.",
+      "parentUuid": "17a90747_2da0f73f",
       "range": {
         "startLine": 137,
         "startChar": 0,
@@ -559,6 +607,24 @@
       "side": 1,
       "message": "\u003e Should we just unconditionally set the starts_with_q even if the stream_graphics_states_ item is already there? Seems like a way to get state out of sync as is.\n\nNo? Then it wouldn\u0027t be \"starts with q\" anymore and becomes \"has q\".\n\n\u003e When does stream_graphics_states_ get cleared? Why would the stream index already have a graphics state object if this is the first time we are parsing it?\n\nIt doesn\u0027t get cleared. It keeps accumulating entries until the caller takes the map. I think you missed this is in a `while (true)` block on line 1676. As parsing continues, the return value of GetCurrentStreamIndex() will increment.",
       "parentUuid": "dd3c6ec7_b13f7f93",
+      "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0aab7f_ee48a2ec",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-23T22:21:26Z",
+      "side": 1,
+      "message": "I was confused and I thought this loop did one entire object stream per iteration but it does one stream operator at a time. So it seemed to me that inserted should never be false unless the internal state is broken because GetCurrentStreamIndex() would increment every iteration of this loop.\n\nLooking again I can see this only does one operator at a time and the stream index may not change for multiple iterations.",
+      "parentUuid": "9268739e_155bac4e",
       "revId": "38458c0506d9d54ff97c166d650a8888252e4829",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },

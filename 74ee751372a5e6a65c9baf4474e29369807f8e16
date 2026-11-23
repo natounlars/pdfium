@@ -16,6 +16,23 @@
       "message": "CL started getting a bit too big, so I prepended a CL to add tests first.",
       "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de1eb54_931a00f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-23T22:21:26Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
