@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aaec2839_e956e66d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-23T19:56:23Z",
+      "side": 1,
+      "message": "Nit though, will resolve to avoid another roundtrip.",
+      "parentUuid": "f1b0675c_eebbd2fc",
+      "revId": "9a77197477ffa8a13d80de807b66025d916e65cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "35fc236a_691c6f87",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
