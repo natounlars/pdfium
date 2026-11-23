@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced1f975_75cbe47d",
+        "filename": ".gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:02:28Z",
+      "side": 1,
+      "message": "nit: please keep this list sorted, this belongs near line 26.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f703f2a2_ef7c2252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:02:28Z",
+      "side": 1,
+      "message": "Lucasz - thoughts about working around pulling deps directly from github, instead of getting this crate through something like gnrt?",
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d50ff64_1d79f767",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:02:28Z",
+      "side": 1,
+      "message": "nope.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 15
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45b08f4_1cec265f",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:02:28Z",
+      "side": 1,
+      "message": "this may need to be a rooted path to build against chrome\u0027s copy when this rolls into Chrome.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c15145_4bab0499",
+        "filename": "core/fxcodec/jbig2/jbig2_decoder_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:02:28Z",
+      "side": 1,
+      "message": "nit: are the lower bits truly random?  Otherwise test the actual values.",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dd5279_6d46792a",
+        "filename": "core/fxcodec/jbig2/jbig2_decoder_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:02:28Z",
+      "side": 1,
+      "message": "gmock\u0027s EXPECT_THAT(dest, Elements are(0, ...)) is preferred.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
