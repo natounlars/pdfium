@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d7b59a_aad3c6a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:18:21Z",
+      "side": 1,
+      "message": "These are some suggestions for correctness from Gemini - do they seem reasonable?",
+      "revId": "a15d3557f69e5a76fd0f9b094a247356c74a1ebb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
