@@ -16,6 +16,24 @@
       "message": "Repeat of line 32.",
       "revId": "9e6305772da515ab9e8d21793d3cffbb58e65baa",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743fc26b_5a515034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5100227
+      },
+      "writtenOn": "2026-11-23T04:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e444f110_f2d29e36",
+      "revId": "9e6305772da515ab9e8d21793d3cffbb58e65baa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
