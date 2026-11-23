@@ -141,6 +141,7 @@ mod skrifa_ffi {
         fn code_to_gid(&self, code: u8) -> u32;
         fn has_glyph_names(&self) -> bool;
         fn glyph_name(&self, gid: u32) -> String;
+        fn advance_width(&self, gid: u32, width: &mut f32) -> bool;
         fn scaled_outline(&self, gid: u32, ppem: f32, outline: &mut Outline) -> bool;
         fn unscaled_outline(&self, gid: u32, outline: &mut Outline) -> bool;
         fn hinted_outline(
@@ -310,9 +311,11 @@ impl SkrifaFont<'_> {
     fn font_type(&self) -> FaceFormat {
         match self {
             Self::Sfnt(sfnt) => match sfnt.outlines.format() {
-                Some(OutlineGlyphFormat::Glyf) => FaceFormat::TrueType,
                 Some(OutlineGlyphFormat::Cff) | Some(OutlineGlyphFormat::Cff2) => FaceFormat::Cff,
-                _ => FaceFormat::Unknown,
+                // Treat bitmap-only (None) and VARC (added in skrifa v0.50) as TrueType.
+                Some(OutlineGlyphFormat::Glyf) | Some(OutlineGlyphFormat::Varc) | None => {
+                    FaceFormat::TrueType
+                }
             },
             Self::Type1(_) => FaceFormat::Type1,
             Self::Cff(_) => FaceFormat::Cff,
@@ -357,7 +360,12 @@ impl SkrifaFont<'_> {
 
     fn ascent(&self) -> f32 {
         let bbox = match self {
-            Self::Sfnt(sfnt) => return sfnt.metrics.ascent,
+            Self::Sfnt(sfnt) => {
+                if let Ok(hhea) = sfnt.font.hhea() {
+                    return hhea.ascender().to_i16() as f32;
+                }
+                return sfnt.metrics.ascent;
+            }
             Self::Type1(type1) => type1.bbox(),
             Self::Cff(cff) => cff.meta.as_ref().map(|meta| meta.bbox()).unwrap_or_default(),
             Self::Error => return 0.0,
@@ -367,7 +375,12 @@ impl SkrifaFont<'_> {
 
     fn descent(&self) -> f32 {
         let bbox = match self {
-            Self::Sfnt(sfnt) => return sfnt.metrics.descent,
+            Self::Sfnt(sfnt) => {
+                if let Ok(hhea) = sfnt.font.hhea() {
+                    return hhea.descender().to_i16() as f32;
+                }
+                return sfnt.metrics.descent;
+            }
             Self::Type1(type1) => type1.bbox(),
             Self::Cff(cff) => cff.meta.as_ref().map(|meta| meta.bbox()).unwrap_or_default(),
             Self::Error => return 0.0,
@@ -449,6 +462,41 @@ impl SkrifaFont<'_> {
                 .unwrap_or_default()
                 .to_u32(),
             _ => 0,
+        }
+    }
+
+    fn advance_width(&self, gid: u32, width: &mut f32) -> bool {
+        let maybe_width = match self {
+            Self::Sfnt(sfnt) => sfnt
+                .font
+                .glyph_metrics(Size::unscaled(), LocationRef::default())
+                .advance_width(GlyphId::new(gid)),
+            Self::Type1(type1) => {
+                let mut pen = BoundsPen::new();
+                type1.draw(gid.into(), None, &mut pen).ok().flatten()
+            }
+            Self::Cff(cff) => {
+                let Some(mapped_gid) = self.map_gid(gid) else {
+                    return false;
+                };
+                let gid = GlyphId::new(mapped_gid);
+                let Some(subfont_idx) = cff.font.subfont_index(gid) else {
+                    return false;
+                };
+                let Some(subfont) = cff.subfonts.get(subfont_idx as usize).and_then(|s| s.as_ref())
+                else {
+                    return false;
+                };
+                let mut pen = BoundsPen::new();
+                cff.font.draw(subfont, gid, &[], None, &mut pen).ok().flatten()
+            }
+            Self::Error => None,
+        };
+        if let Some(w) = maybe_width {
+            *width = w;
+            true
+        } else {
+            false
         }
     }
 
@@ -706,7 +754,11 @@ impl SkrifaFont<'_> {
     }
 
     fn is_scalable(&self) -> bool {
-        self.font_type() != FaceFormat::Unknown
+        match self {
+            Self::Sfnt(sfnt) => sfnt.outlines.format().is_some(),
+            Self::Type1(_) | Self::Cff(_) => true,
+            Self::Error => false,
+        }
     }
 
     fn is_sfnt(&self) -> bool {
@@ -1059,7 +1111,10 @@ fn get_num_faces(data: &[u8]) -> u32 {
     if let Ok(collection) = read_fonts::CollectionRef::new(data) {
         return collection.len();
     }
-    if read_fonts::FontRef::new(data).is_ok() {
+    if read_fonts::FontRef::new(data).is_ok()
+        || CffFontRef::new(data, 0, None).is_ok()
+        || Type1Font::new(data).is_ok()
+    {
         return 1;
     }
     0

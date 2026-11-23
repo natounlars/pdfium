@@ -399,3 +399,22 @@ TEST(FxSkrifaTest, TestCharmaps) {
   EXPECT_FALSE(font->get_charmap_info(count, dummy_info));
   EXPECT_EQ(0u, font->cmap_char_to_gid(count, 32));
 }
+
+TEST(FxSkrifaTest, TestAdvanceWidthAndNumFaces) {
+  std::string cff_path = PathService::GetTestFilePath("fonts/foxit_fixed.cff");
+  std::vector<uint8_t> cff_bytes = GetFileContents(cff_path.c_str());
+  EXPECT_EQ(skrifa::get_num_faces(rust::Slice<const uint8_t>(cff_bytes)), 1u);
+
+  auto cff_font = skrifa::new_font(rust::Slice<const uint8_t>(cff_bytes), 0);
+  ASSERT_TRUE(cff_font->is_ok());
+  float width = 0.0f;
+  EXPECT_TRUE(cff_font->advance_width(cff_font->unicode_to_gid('x'), width));
+  EXPECT_FLOAT_EQ(width, 600.0f);
+
+  std::string ttf_path = PathService::GetTestFilePath("fonts/ahem/Ahem.ttf");
+  std::vector<uint8_t> ttf_bytes = GetFileContents(ttf_path.c_str());
+  auto ttf_font = skrifa::new_font(rust::Slice<const uint8_t>(ttf_bytes), 0);
+  ASSERT_TRUE(ttf_font->is_ok());
+  EXPECT_TRUE(ttf_font->advance_width(3, width));
+  EXPECT_FLOAT_EQ(width, 1000.0f);
+}
