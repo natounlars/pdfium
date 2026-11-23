@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705b63ec_6b3d3385",
+        "filename": "core/fpdfapi/page/jpx_decode_conversion.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-23T22:09:57Z",
+      "side": 0,
+      "message": "can the old decoder still return this?",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "c9a1ea6d054f1b7fb0b845631eebc28d8e2fd8f0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
