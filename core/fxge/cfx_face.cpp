@@ -1060,12 +1060,8 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
     ft_outline.flags = FT_OUTLINE_SMART_DROPOUTS;
 
     if (subst_font) {
-      int32_t ft_matrix_xx = static_cast<int32_t>(matrix.a * 1024.0f);
-      int32_t ft_matrix_xy = static_cast<int32_t>(matrix.c * 1024.0f);
-      int skew = subst_font->GetEffectiveSkew(is_cid_font);
-      if (skew && !is_vertical) {
-        ft_matrix_xy -= ft_matrix_xx * skew / 100;
-      }
+      int32_t ft_matrix_xx = static_cast<int32_t>(effective_matrix.a * 1024.0f);
+      int32_t ft_matrix_xy = static_cast<int32_t>(effective_matrix.c * 1024.0f);
       int level = subst_font->GetEmboldenLevelForRender(
           is_cid_font, ft_matrix_xx, ft_matrix_xy);
       if (level < 0) {
@@ -1339,6 +1335,50 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
           CFX_Matrix matrix(scale, 0, 0, scale, 0, 0);
           AdjustSubstFontTransform(subst_font, dest_width, unscaled_advance,
                                    /*is_cid_font=*/false, is_vertical, &matrix);
+#if defined(PDF_ENABLE_FREETYPE)
+          int embolden_level =
+              subst_font ? subst_font->GetEmboldenLevelForLoad() : 0;
+          if (embolden_level > 0) {
+            CFX_Matrix ft_matrix = matrix;
+            ft_matrix.Scale(kCoordUnit, kCoordUnit);
+            ConvertedFTOutline converted =
+                ConvertToFTOutline(outline, ft_matrix, 1.0f, 1.0f);
+            if (converted.points.empty() || converted.contours.empty()) {
+              return nullptr;
+            }
+            FT_Outline ft_outline;
+            ft_outline.n_points = static_cast<short>(converted.points.size());
+            ft_outline.n_contours =
+                static_cast<short>(converted.contours.size());
+            ft_outline.points = converted.points.data();
+            ft_outline.tags = converted.tags.data();
+            ft_outline.contours = converted.contours.data();
+            ft_outline.flags = 0;
+            FT_Outline_Embolden(&ft_outline, embolden_level);
+
+            FT_Outline_Funcs funcs;
+            funcs.move_to = Outline_MoveTo;
+            funcs.line_to = Outline_LineTo;
+            funcs.conic_to = Outline_ConicTo;
+            funcs.cubic_to = Outline_CubicTo;
+            funcs.shift = 0;
+            funcs.delta = 0;
+
+            auto path = std::make_unique<CFX_Path>();
+            OUTLINE_PARAMS params = {
+                .path_ = path.get(),
+                .cur_x_ = 0,
+                .cur_y_ = 0,
+            };
+            FT_Outline_Decompose(&ft_outline, &funcs, &params);
+            if (path->GetPoints().empty()) {
+              return nullptr;
+            }
+            Outline_CheckEmptyContour(&params);
+            path->ClosePath();
+            return path;
+          }
+#endif  // defined(PDF_ENABLE_FREETYPE)
           auto path = ConvertOutline(outline);
           if (path) {
             path->Transform(matrix);
