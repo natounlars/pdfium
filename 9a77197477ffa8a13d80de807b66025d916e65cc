@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b0675c_eebbd2fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-23T19:42:03Z",
+      "side": 1,
+      "message": "Nit: add a verb to the subject, e.g.:\n\n```\nHighway: Add MultiplyAlphaSimd()/MultiplyAlphaMaskSimd()\n```",
+      "revId": "9a77197477ffa8a13d80de807b66025d916e65cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35fc236a_691c6f87",
