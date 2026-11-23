@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257744b2_5aa441cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-11-23T20:05:52Z",
+      "side": 0,
+      "message": "Is there a bug that can be attached to this? In what context did you find this problem?\n\nI can see that CPDF_PageContentGenerator returns early on type 3 fonts but I don\u0027t understand why it doesn\u0027t support them or what that means for the rest of PDFium.",
+      "revId": "2bc1255c482ae91677ce1bf7b7bd44378ab6175a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
