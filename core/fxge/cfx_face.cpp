@@ -1375,10 +1375,10 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
 int CFX_Face::GetGlyphTTWidth(uint32_t glyph_index) const {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
-    skrifa::Outline outline;
-    if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
-      return NormalizeFontMetric(
-          static_cast<int64_t>(outline.advance_width + 0.5), GetUnitsPerEm());
+    float advance_width = 0.0f;
+    if (skrifa_font_->font->advance_width(glyph_index, advance_width)) {
+      return NormalizeFontMetric(static_cast<int64_t>(advance_width + 0.5),
+                                 GetUnitsPerEm());
     }
     return 0;
   }
@@ -1400,9 +1400,9 @@ int CFX_Face::GetGlyphWidth(uint32_t glyph_index,
     if (subst_font && subst_font->IsBuiltInGenericFont() && dest_width > 0) {
       return dest_width;
     }
-    skrifa::Outline outline;
-    if (skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
-      return EmAdjust(static_cast<int>(outline.advance_width));
+    float advance_width = 0.0f;
+    if (skrifa_font_->font->advance_width(glyph_index, advance_width)) {
+      return EmAdjust(static_cast<int>(std::lround(advance_width)));
     }
     return 0;
   }
