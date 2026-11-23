@@ -67,14 +67,13 @@ sk_sp<SkFontMgr> CreateSkiaFontManager(CFX_FontMgr::FontBackend backend) {
 #endif  // defined(PDF_USE_SKIA)
 }  // namespace
 
-CFX_FontMgr::CFX_FontMgr([[maybe_unused]] FontBackend backend)
+CFX_FontMgr::CFX_FontMgr([[maybe_unused]] CFX_FontMgr::FontBackend backend)
     :
 #if defined(PDF_ENABLE_FREETYPE)
       ft_library_(InitializeFreeType()),
 #endif
 #if defined(PDF_USE_SKIA)
-      font_backend_(backend),
-      skia_fontmgr_(CreateSkiaFontManager(font_backend_)),
+      skia_fontmgr_(CreateSkiaFontManager(backend)),
 #endif
       builtin_mapper_(std::make_unique<CFX_FontMapper>())
 #if defined(PDF_ENABLE_FREETYPE)
