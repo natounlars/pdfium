@@ -48,8 +48,36 @@ _VALID_COLUMN_VALUES = {
     4: {'*', 'freetype', 'fontations'},
 }
 
+# Non-wildcard tokens per column, longest first so e.g. `gdi_skia` matches
+# before `gdi` and `mac_arm` matches before `mac`.
+_COLUMN_TOKENS = {
+    col: sorted(vals - {'*'}, key=len, reverse=True)
+    for col, vals in _VALID_COLUMN_VALUES.items()
+}
+
 # Legal keywords for the action in column 5.
 _VALID_ACTIONS = {'diff', 'blank', 'fuzzy', 'skip'}
+
+
+# Expected image suffixes follow (engine, renderer, font_engine, platform).
+_SUFFIX_COLUMN_ORDER = (2, 3, 4, 1)
+
+
+def _ParseExpectedSuffix(input_filename, suffix):
+  """Parses an `_expected<suffix>` string into a 5-element predicate list."""
+  item = [input_filename, '*', '*', '*', '*']
+  rem = suffix
+  for col in _SUFFIX_COLUMN_ORDER:
+    for token in _COLUMN_TOKENS[col]:
+      prefix = f'_{token}'
+      if rem == prefix or rem.startswith(f'{prefix}_'):
+        item[col] = token
+        rem = rem[len(prefix):]
+        break
+  if rem:
+    raise ValueError(f'Invalid or out-of-order expected suffix "{suffix}" for '
+                     f'{input_filename}')
+  return item
 
 
 def _ValidatePredicates(item):
@@ -80,11 +108,19 @@ class Suppressor:
                rendering_option, font_engine):
     self.has_v8 = not js_disabled and 'V8' in features
     self.has_xfa = not js_disabled and not xfa_disabled and 'XFA' in features
+    if not self.has_v8:
+      self.engine = 'nov8'
+    elif not self.has_xfa:
+      self.engine = 'v8'
+    else:
+      self.engine = 'xfa'
     if rendering_option == 'gdi':
       self.rendering_option = 'gdi_skia' if 'SKIA' in features else 'gdi_agg'
     else:
       self.rendering_option = rendering_option
     self.font_engine = font_engine
+    self.os_name = common.os_name()
+    self.mac_platform = common.mac_platform() if self.os_name == 'mac' else None
     self.suppression_set = set()
     self.execution_suppression_set = set()
     self.image_suppression_set = set()
@@ -92,37 +128,30 @@ class Suppressor:
     self._LoadSuppressions(finder)
 
   def _LoadSuppressions(self, finder):
-    if not self.has_v8:
-      engine_option = 'nov8'
-    elif not self.has_xfa:
-      engine_option = 'v8'
-    else:
-      engine_option = 'xfa'
     with open(os.path.join(finder.TestingDir(), 'SUPPRESSIONS')) as f:
-      os_name = common.os_name()
-      mac_platform = common.mac_platform() if os_name == 'mac' else None
-      fuzzy_specificity = {}
+      result_actions = {}
       for item in self._ExtractSuppressions(f):
         if len(item) != 6:
           raise ValueError(f'Unexpected column count in suppressions: {item}')
         _ValidatePredicates(item)
         keyword, flags = _ParseAction(item[5])
-        if not self._MatchSuppression(item, os_name, mac_platform,
-                                      engine_option, self.rendering_option,
-                                      self.font_engine):
+        if not self._MatchSuppression(item):
           continue
         filename = item[0]
+        if keyword == 'skip':
+          self.execution_suppression_set.add(filename)
+        else:
+          specificity = _SuppressionSpecificity(item)
+          if specificity >= result_actions.get(filename, (-1,))[0]:
+            result_actions[filename] = (specificity, keyword, flags)
+
+      for filename, (_, keyword, flags) in result_actions.items():
         if keyword == 'diff':
           self.suppression_set.add(filename)
-        elif keyword == 'skip':
-          self.execution_suppression_set.add(filename)
         elif keyword == 'blank':
           self.image_suppression_set.add(filename)
         elif keyword == 'fuzzy':
-          specificity = _SuppressionSpecificity(item)
-          if specificity >= fuzzy_specificity.get(filename, -1):
-            fuzzy_specificity[filename] = specificity
-            self.exact_matching_suppression_dict[filename] = flags
+          self.exact_matching_suppression_dict[filename] = flags
         else:
           raise AssertionError(f'Unhandled action: {keyword}')
 
@@ -149,17 +178,28 @@ class Suppressor:
       return 'gdi' in rendering_option_column
     return False
 
-  def _MatchSuppression(self, item, os_name, mac_platform, engine,
-                        rendering_option, font_engine):
+  def _MatchSuppression(self, item):
     os_column = item[1].split(",")
     engine_column = item[2].split(",")
     rendering_option_column = item[3].split(",")
     font_engine_column = item[4].split(",")
-    return (Suppressor._MatchOs(os_name, mac_platform, os_column) and
-            ('*' in engine_column or engine in engine_column) and
-            Suppressor._MatchRenderer(rendering_option,
+    return (Suppressor._MatchOs(self.os_name, self.mac_platform, os_column) and
+            ('*' in engine_column or self.engine in engine_column) and
+            Suppressor._MatchRenderer(self.rendering_option,
                                       rendering_option_column) and
-            ('*' in font_engine_column or font_engine in font_engine_column))
+            ('*' in font_engine_column or
+             self.font_engine in font_engine_column))
+
+  def MatchAndScoreExpectedSuffix(self, input_filename, suffix):
+    """Returns a specificity sort key if `suffix` matches, or `None`."""
+    item = _ParseExpectedSuffix(input_filename, suffix)
+    if not self._MatchSuppression(item):
+      return None
+    return (
+        _SuppressionSpecificity(item),
+        item[3] == self.rendering_option,
+        item[1] != 'mac',
+    )
 
   def IsResultSuppressed(self, input_filename):
     if input_filename in self.suppression_set:
