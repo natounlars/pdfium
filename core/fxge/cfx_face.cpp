@@ -1018,11 +1018,17 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
       return nullptr;
     }
     skrifa::Outline outline;
-    bool is_scaled = IsTtOt() && skrifa_font_->font->hinted_outline(
-                                     glyph_index, kFixedPpem,
-                                     /*is_pedantic=*/false, outline);
+    const bool use_mm = subst_font && subst_font->IsBuiltInGenericFont() &&
+                        skrifa_font_->font->has_multiple_master();
+    bool is_scaled =
+        !use_mm && IsTtOt() &&
+        skrifa_font_->font->hinted_outline(glyph_index, kFixedPpem,
+                                           /*is_pedantic=*/false, outline);
     if (!is_scaled &&
-        !skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+        !(use_mm
+              ? skrifa_font_->font->mm_unscaled_outline(
+                    glyph_index, dest_width, subst_font->GetWeight(), outline)
+              : skrifa_font_->font->unscaled_outline(glyph_index, outline))) {
       return nullptr;
     }
     const int upem = GetUnitsPerEm();
@@ -1312,12 +1318,17 @@ std::unique_ptr<CFX_Path> CFX_Face::LoadGlyphPath(
   if (CFX_GEModule::IsFontations()) {
     if (skrifa_font_ && skrifa_font_->font->is_ok()) {
       skrifa::Outline outline;
+      const bool use_mm = subst_font && subst_font->IsBuiltInGenericFont() &&
+                          skrifa_font_->font->has_multiple_master();
       const bool is_hinted =
-          IsTtOt() && IsTricky() &&
+          !use_mm && IsTtOt() && IsTricky() &&
           skrifa_font_->font->hinted_outline(glyph_index, kFixedPpem,
                                              /*is_pedantic=*/false, outline);
       if (is_hinted ||
-          skrifa_font_->font->unscaled_outline(glyph_index, outline)) {
+          (use_mm
+               ? skrifa_font_->font->mm_unscaled_outline(
+                     glyph_index, dest_width, subst_font->GetWeight(), outline)
+               : skrifa_font_->font->unscaled_outline(glyph_index, outline))) {
         int upem = skrifa_font_->font->units_per_em();
         if (upem > 0) {
           float scale = is_hinted ? (1.0f / kFixedPpem)
@@ -1428,11 +1439,13 @@ int CFX_Face::GetGlyphWidth(uint32_t glyph_index,
                             const CFX_SubstFont* subst_font) {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
-    if (subst_font && subst_font->IsBuiltInGenericFont() && dest_width > 0) {
-      return dest_width;
-    }
     float width = 0.0f;
-    if (!skrifa_font_->font->advance_width(glyph_index, width)) {
+    const bool ok = (subst_font && subst_font->IsBuiltInGenericFont() &&
+                     skrifa_font_->font->has_multiple_master())
+                        ? skrifa_font_->font->mm_advance_width(
+                              glyph_index, dest_width, weight, width)
+                        : skrifa_font_->font->advance_width(glyph_index, width);
+    if (!ok) {
       return 0;
     }
     return EmAdjust(static_cast<int>(std::lround(width)));
@@ -2158,7 +2171,8 @@ void CFX_Face::AdjustSubstFontTransform(const CFX_SubstFont* subst_font,
   if (!subst_font) {
     return;
   }
-  if (subst_font->IsBuiltInGenericFont() && dest_width > 0 &&
+  if (subst_font->IsBuiltInGenericFont() &&
+      !skrifa_font_->font->has_multiple_master() && dest_width > 0 &&
       advance_width > 0) {
     int glyph_width = EmAdjust(static_cast<int>(advance_width));
     if (glyph_width > 0) {
