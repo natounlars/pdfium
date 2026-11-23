@@ -551,9 +551,11 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
       // keeping a face that only FreeType can read.
       return nullptr;
     }
-    return pdfium::WrapRetain(
+    auto face = pdfium::WrapRetain(
         new CFX_Face(std::move(cache_entry), std::move(font_stream), nullptr,
                      new SkrifaFontHolder(std::move(raw_font))));
+    face->SelectCharMap(fxge::FontEncoding::kUnicode);
+    return face;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 
@@ -1459,10 +1461,10 @@ int CFX_Face::GetCharIndex(uint32_t code) {
         selected_encoding_ == fxge::FontEncoding::kUnicode ||
         selected_encoding_ == fxge::FontEncoding::kNone;
     if (IsPostScriptFont()) {
-      if (unicode_or_none) {
+      if (selected_encoding_ == fxge::FontEncoding::kUnicode) {
         return static_cast<int>(skrifa_font_->font->unicode_to_gid(code));
       }
-      if (code <= 0xFF) {
+      if (selected_encoding_ != fxge::FontEncoding::kNone && code <= 0xFF) {
         return static_cast<int>(
             skrifa_font_->font->code_to_gid(static_cast<uint8_t>(code)));
       }
@@ -1715,8 +1717,12 @@ std::vector<CharCodeAndIndex> CFX_Face::GetCharCodesAndIndices(
     char32_t max_char) {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
+    int charmap_index =
+        selected_charmap_index_.has_value()
+            ? pdfium::checked_cast<int>(selected_charmap_index_.value())
+            : -1;
     auto skrifa_result =
-        skrifa_font_->font->get_char_codes_and_indices(max_char);
+        skrifa_font_->font->get_char_codes_and_indices(charmap_index, max_char);
     std::vector<CharCodeAndIndex> results;
     results.reserve(skrifa_result.size());
     for (const auto& item : skrifa_result) {
@@ -1771,7 +1777,7 @@ std::optional<fxge::FontEncoding> CFX_Face::GetCurrentCharMapEncoding() const {
     if (selected_charmap_index_.has_value()) {
       return GetCharMapEncodingByIndex(selected_charmap_index_.value());
     }
-    return fxge::FontEncoding::kUnicode;
+    return std::nullopt;
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 #if defined(PDF_ENABLE_FREETYPE)
@@ -1816,8 +1822,20 @@ uint16_t CFX_Face::GetCharMapEncodingIdByIndex(size_t index) const {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
     if (IsPostScriptFont()) {
-      return index == 0 ? kAppleUnicodeEncodingUnicode2_0
-                        : kAdobeEncodingCustom;
+      if (index == 0) {
+        return kAppleUnicodeEncodingUnicode2_0;
+      }
+      switch (skrifa_font_->font->encoding()) {
+        case skrifa::PsEncodingKind::Standard:
+          return kAdobeEncodingStandard;
+        case skrifa::PsEncodingKind::Expert:
+          return kAdobeEncodingExpert;
+        case skrifa::PsEncodingKind::IsoLatin1:
+          return kAdobeEncodingLatin1;
+        case skrifa::PsEncodingKind::Custom:
+        case skrifa::PsEncodingKind::None:
+          return kAdobeEncodingCustom;
+      }
     }
     skrifa::CharMapInfo info;
     if (skrifa_font_->font->get_charmap_info(index, info)) {
@@ -1920,19 +1938,6 @@ void CFX_Face::SetCharMapByIndex(size_t index) {
 bool CFX_Face::SelectCharMap(fxge::FontEncoding encoding) {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
-    if (IsPostScriptFont()) {
-      if (encoding == fxge::FontEncoding::kUnicode) {
-        selected_encoding_ = encoding;
-        selected_charmap_index_ = 0;
-        return true;
-      }
-      if (skrifa_font_->font->encoding() != skrifa::PsEncodingKind::None) {
-        selected_encoding_ = encoding;
-        selected_charmap_index_ = 1;
-        return true;
-      }
-      return false;
-    }
     for (size_t i = 0; i < GetCharMapCount(); ++i) {
       if (GetCharMapEncodingByIndex(i) == encoding) {
         selected_encoding_ = encoding;

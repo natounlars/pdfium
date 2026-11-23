@@ -157,7 +157,11 @@ mod skrifa_ffi {
         fn get_os2_unicode_range(&self, range: &mut UnicodeRange) -> bool;
         fn get_os2_panose(&self, panose: &mut Os2Panose) -> bool;
         fn get_os2_fs_type(&self, fs_type: &mut u16) -> bool;
-        fn get_char_codes_and_indices(&self, max_char: u32) -> Vec<CharCodeAndIndex>;
+        fn get_char_codes_and_indices(
+            &self,
+            charmap_index: i32,
+            max_char: u32,
+        ) -> Vec<CharCodeAndIndex>;
         fn name_index(&self, name: &str) -> u32;
         fn glyph_bounds(&self, glyph_index: u32) -> BoundingBox;
         fn get_font_bbox(&self, bbox: &mut BoundingBox) -> bool;
@@ -254,12 +258,15 @@ pub fn new_font<'a>(data: &'a [u8], index: u32) -> Box<SkrifaFont<'a>> {
         let charset = cff.charset();
         let encoding = cff.encoding();
         let subfonts = (0..cff.num_subfonts()).map(|i| cff.subfont(i, &[]).ok()).collect();
-        let unicode_cmap =
+        let unicode_cmap = if !cff.is_cid() {
             charset.as_ref().map(|charset| {
                 PsCharmap::from_glyph_names(charset.iter().filter_map(|(gid, sid)| {
                     Some((gid, core::str::from_utf8(cff.string(sid)?).ok()?))
                 }))
-            });
+            })
+        } else {
+            None
+        };
         let cid_count = if cff.is_cid() {
             charset.as_ref().and_then(|cs| {
                 cs.iter()
@@ -425,7 +432,7 @@ impl SkrifaFont<'_> {
         };
         match predefined {
             Some(PredefinedEncoding::Standard) => PsEncodingKind::Standard,
-            Some(PredefinedEncoding::Expert) => PsEncodingKind::Custom,
+            Some(PredefinedEncoding::Expert) => PsEncodingKind::Expert,
             Some(PredefinedEncoding::IsoLatin1) => PsEncodingKind::IsoLatin1,
             None => PsEncodingKind::Custom,
         }
@@ -1040,11 +1047,52 @@ impl SkrifaFont<'_> {
         false
     }
 
-    fn get_char_codes_and_indices(&self, max_char: u32) -> Vec<CharCodeAndIndex> {
+    fn get_char_codes_and_indices(
+        &self,
+        charmap_index: i32,
+        max_char: u32,
+    ) -> Vec<CharCodeAndIndex> {
         let mut results = Vec::new();
+        match self {
+            Self::Type1(_) | Self::Cff(_) => {
+                if charmap_index == 1 && self.encoding() != PsEncodingKind::None {
+                    for code in 0u8..=255u8 {
+                        let char_code = code as u32;
+                        if char_code > max_char {
+                            break;
+                        }
+                        let gid = self.code_to_gid(code);
+                        if gid != 0 {
+                            results.push(CharCodeAndIndex { char_code, glyph_index: gid });
+                        }
+                    }
+                }
+                return results;
+            }
+            Self::Error => return results,
+            Self::Sfnt(_) => {}
+        }
         let Self::Sfnt(sfnt) = self else {
             return results;
         };
+        if charmap_index >= 0 {
+            if let Some(cmap) = &sfnt.cmap {
+                if let Some(record) = cmap.encoding_records().get(charmap_index as usize) {
+                    if let Ok(subtable) = record.subtable(cmap.offset_data()) {
+                        for (char_code, glyph_id) in subtable.iter() {
+                            if char_code <= max_char && glyph_id.to_u32() != 0 {
+                                results.push(CharCodeAndIndex {
+                                    char_code,
+                                    glyph_index: glyph_id.to_u32(),
+                                });
+                            }
+                        }
+                        results.sort_by_key(|r| r.char_code);
+                        return results;
+                    }
+                }
+            }
+        }
         let charmap = sfnt.font.charmap();
         if charmap.has_map() {
             let mut has_any = false;
