@@ -71,6 +71,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17238fd_c242f009",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-23T15:06:44Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "ccf4f890_1f09980a",
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12bd2e63_90a7819f",
@@ -89,6 +107,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9264b074_c65f6de8",
+        "filename": "core/fxge/dib/cfx_dibitmap_hwy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-23T15:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12bd2e63_90a7819f",
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ff8b75_ae022e69",
@@ -103,6 +139,24 @@
       "side": 1,
       "message": "Can we use `std::to_array\u003csize_t\u003e({...})` instead of a C-style array?",
       "isAi": true,
+      "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefc7746_66c62093",
+        "filename": "core/fxge/dib/cfx_dibitmap_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-11-23T15:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ff8b75_ae022e69",
       "revId": "6b374412d81eefbc4039b9f6f590cc2a088b24ed",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
