@@ -1,0 +1,57 @@
+{{header}}
+{{include ../../xfa_catalog_1_0.fragment}}
+{{include ../../xfa_object_2_0.fragment}}
+{{include ../../xfa_preamble_3_0.fragment}}
+{{include ../../xfa_config_4_0.fragment}}
+{{object 5 0}} <<
+  {{streamlen}}
+>>
+stream
+<template xmlns="http://www.xfa.org/schema/xfa-template/3.3/">
+  <subform layout="tb" name="doc_root">
+    <pageSet id="page" relation="orderedOccurrence">
+      <pageArea id="CoverPage" name="CoverPage" numbered="0">
+        <contentArea h="100mm" w="200mm" x="0.25in" y="0.25in"/>
+      </pageArea>
+      <pageArea id="BodyPage1" name="BodyPage1" numbered="1" initialNumber="1">
+        <contentArea h="100mm" w="200mm" x="0.25in" y="0.25in"/>
+      </pageArea>
+      <pageArea id="BodyPage2" name="BodyPage2" numbered="1">
+        <contentArea h="100mm" w="200mm" x="0.25in" y="0.25in"/>
+      </pageArea>
+    </pageSet>
+    <subform name="cover_subform" h="50mm" w="100mm"/>
+    <subform name="body1_subform" h="50mm" w="100mm">
+      <breakBefore targetType="pageArea" target="BodyPage1"/>
+    </subform>
+    <subform name="body2_subform" h="50mm" w="100mm">
+      <breakBefore targetType="pageArea" target="BodyPage2"/>
+    </subform>
+    <event activity="docReady" ref="$host">
+      <script contentType="application/x-javascript">
+        {{include ../expect.js}}
+
+        expect("xfa.layout.absPageCount()", 3);
+        expect("xfa.layout.pageCount()", 2);
+
+        expect("xfa.layout.absPage(cover_subform)", 0);
+        expect("xfa.layout.page(cover_subform)", 0);
+
+        expect("xfa.layout.absPage(body1_subform)", 1);
+        expect("xfa.layout.page(body1_subform)", 1);
+
+        expect("xfa.layout.absPage(body2_subform)", 2);
+        expect("xfa.layout.page(body2_subform)", 2);
+      </script>
+    </event>
+  </subform>
+</template>
+endstream
+endobj
+{{include ../../xfa_locale_6_0.fragment}}
+{{include ../../xfa_postamble_7_0.fragment}}
+{{include ../../xfa_pages_8_0.fragment}}
+{{xref}}
+{{trailer}}
+{{startxref}}
+%%EOF

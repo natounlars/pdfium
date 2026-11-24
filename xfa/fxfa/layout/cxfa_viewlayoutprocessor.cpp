@@ -820,14 +820,15 @@ bool CXFA_ViewLayoutProcessor::RunBreak(XFA_Element eBreakType,
       if (pTarget && pTarget->GetElementType() != XFA_Element::PageArea) {
         pTarget = nullptr;
       }
-      CXFA_Node* pPageArea = GetNextAvailPageArea(
-          pTarget, nullptr, /*bNewPage=*/true, /*bQuery=*/false);
       const int32_t expected_parity =
           (eTargetType == XFA_AttributeValue::PageOdd) ? 1 : 0;
-      if (pPageArea && (GetPageCount() % 2 != expected_parity)) {
-        pPageArea = GetNextAvailPageArea(pTarget, nullptr, /*bNewPage=*/true,
-                                         /*bQuery=*/false);
+      if ((GetPageCount() + 1) % 2 != expected_parity) {
+        GetNextAvailPageArea(pTarget, nullptr, /*bNewPage=*/true,
+                             /*bQuery=*/false, /*bBlankPage=*/true);
       }
+      CXFA_Node* pPageArea = GetNextAvailPageArea(
+          pTarget, nullptr, /*bNewPage=*/true, /*bQuery=*/false,
+          /*bBlankPage=*/false);
       bRet = !!pPageArea;
       break;
     }
@@ -1174,7 +1175,8 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet(
     CXFA_Node* pTargetPageArea,
     CXFA_Node* pTargetContentArea,
     bool bNewPage,
-    bool bQuery) {
+    bool bQuery,
+    bool bBlankPage) {
   if (!pPageSet && !pStartChild) {
     return false;
   }
@@ -1182,14 +1184,14 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet(
   if (IsPageSetRootOrderedOccurrence()) {
     return FindPageAreaFromPageSet_Ordered(pPageSet, pStartChild,
                                            pTargetPageArea, pTargetContentArea,
-                                           bNewPage, bQuery);
+                                           bNewPage, bQuery, bBlankPage);
   }
   XFA_AttributeValue ePreferredPosition = HasCurrentViewRecord()
                                               ? XFA_AttributeValue::Rest
                                               : XFA_AttributeValue::First;
   return FindPageAreaFromPageSet_SimplexDuplex(
       pPageSet, pStartChild, pTargetPageArea, pTargetContentArea, bNewPage,
-      bQuery, ePreferredPosition);
+      bQuery, ePreferredPosition, bBlankPage);
 }
 
 bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet_Ordered(
@@ -1198,7 +1200,8 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet_Ordered(
     CXFA_Node* pTargetPageArea,
     CXFA_Node* pTargetContentArea,
     bool bNewPage,
-    bool bQuery) {
+    bool bQuery,
+    bool bBlankPage) {
   int32_t iPageSetCount = 0;
   if (!pStartChild && !bQuery) {
     auto it = page_set_map_.find(pPageSet);
@@ -1226,6 +1229,9 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet_Ordered(
   for (; pCurrentNode; pCurrentNode = pCurrentNode->GetNextSibling()) {
     if (pCurrentNode->GetElementType() == XFA_Element::PageArea) {
       if ((pTargetPageArea == pCurrentNode || !pTargetPageArea)) {
+        if (!MatchPageAreaBlankOrNotBlank(pCurrentNode, bBlankPage)) {
+          continue;
+        }
         if (!pCurrentNode->GetFirstChildByClass<CXFA_ContentArea>(
                 XFA_Element::ContentArea)) {
           if (pTargetPageArea == pCurrentNode) {
@@ -1256,7 +1262,7 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet_Ordered(
     } else if (pCurrentNode->GetElementType() == XFA_Element::PageSet) {
       if (FindPageAreaFromPageSet_Ordered(pCurrentNode, nullptr,
                                           pTargetPageArea, pTargetContentArea,
-                                          bNewPage, bQuery)) {
+                                          bNewPage, bQuery, bBlankPage)) {
         bRes = true;
         break;
       }
@@ -1278,7 +1284,8 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet_SimplexDuplex(
     CXFA_Node* pTargetContentArea,
     bool bNewPage,
     bool bQuery,
-    XFA_AttributeValue ePreferredPosition) {
+    XFA_AttributeValue ePreferredPosition,
+    bool bBlankPage) {
   const XFA_AttributeValue eFallbackPosition = XFA_AttributeValue::Any;
   CXFA_Node* pPreferredPageArea = nullptr;
   CXFA_Node* pFallbackPageArea = nullptr;
@@ -1291,7 +1298,8 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet_SimplexDuplex(
 
   for (; pCurrentNode; pCurrentNode = pCurrentNode->GetNextSibling()) {
     if (pCurrentNode->GetElementType() == XFA_Element::PageArea) {
-      if (!MatchPageAreaOddOrEven(pCurrentNode)) {
+      if (!MatchPageAreaOddOrEven(pCurrentNode) ||
+          !MatchPageAreaBlankOrNotBlank(pCurrentNode, bBlankPage)) {
         continue;
       }
 
@@ -1355,7 +1363,7 @@ bool CXFA_ViewLayoutProcessor::FindPageAreaFromPageSet_SimplexDuplex(
     } else if (pCurrentNode->GetElementType() == XFA_Element::PageSet) {
       if (FindPageAreaFromPageSet_SimplexDuplex(
               pCurrentNode, nullptr, pTargetPageArea, pTargetContentArea,
-              bNewPage, bQuery, ePreferredPosition)) {
+              bNewPage, bQuery, ePreferredPosition, bBlankPage)) {
         break;
       }
     }
@@ -1400,14 +1408,27 @@ bool CXFA_ViewLayoutProcessor::MatchPageAreaOddOrEven(CXFA_Node* pPageArea) {
   return ret == XFA_AttributeValue::Odd ? iPageLast == 0 : iPageLast == 1;
 }
 
+bool CXFA_ViewLayoutProcessor::MatchPageAreaBlankOrNotBlank(
+    CXFA_Node* pPageArea,
+    bool bBlankPage) const {
+  std::optional<XFA_AttributeValue> ret =
+      pPageArea->JSObject()->TryEnum(XFA_Attribute::BlankOrNotBlank, true);
+  if (!ret.has_value() || ret.value() == XFA_AttributeValue::Any) {
+    return true;
+  }
+  return bBlankPage ? (ret.value() == XFA_AttributeValue::Blank)
+                    : (ret.value() == XFA_AttributeValue::NonBlank);
+}
+
 CXFA_Node* CXFA_ViewLayoutProcessor::GetNextAvailPageArea(
     CXFA_Node* pTargetPageArea,
     CXFA_Node* pTargetContentArea,
     bool bNewPage,
-    bool bQuery) {
+    bool bQuery,
+    bool bBlankPage) {
   if (!cur_page_area_) {
     FindPageAreaFromPageSet(page_set_node_, nullptr, pTargetPageArea,
-                            pTargetContentArea, bNewPage, bQuery);
+                            pTargetContentArea, bNewPage, bQuery, bBlankPage);
     return cur_page_area_;
   }
 
@@ -1428,18 +1449,21 @@ CXFA_Node* CXFA_ViewLayoutProcessor::GetNextAvailPageArea(
         }
       }
       if ((iMax < 0 || cur_page_count_ < iMax)) {
-        if (!bQuery) {
-          CXFA_ViewRecord* pNewRecord = CreateViewRecord(cur_page_area_, false);
-          AddPageAreaLayoutItem(pNewRecord, cur_page_area_);
-          if (!pTargetContentArea) {
-            pTargetContentArea =
-                cur_page_area_->GetFirstChildByClass<CXFA_ContentArea>(
-                    XFA_Element::ContentArea);
+        if (MatchPageAreaBlankOrNotBlank(cur_page_area_, bBlankPage)) {
+          if (!bQuery) {
+            CXFA_ViewRecord* pNewRecord =
+                CreateViewRecord(cur_page_area_, false);
+            AddPageAreaLayoutItem(pNewRecord, cur_page_area_);
+            if (!pTargetContentArea) {
+              pTargetContentArea =
+                  cur_page_area_->GetFirstChildByClass<CXFA_ContentArea>(
+                      XFA_Element::ContentArea);
+            }
+            AddContentAreaLayoutItem(pNewRecord, pTargetContentArea);
           }
-          AddContentAreaLayoutItem(pNewRecord, pTargetContentArea);
+          cur_page_count_++;
+          return cur_page_area_;
         }
-        cur_page_count_++;
-        return cur_page_area_;
       }
     }
   }
@@ -1449,21 +1473,23 @@ CXFA_Node* CXFA_ViewLayoutProcessor::GetNextAvailPageArea(
   }
   if (FindPageAreaFromPageSet(cur_page_area_->GetParent(), cur_page_area_,
                               pTargetPageArea, pTargetContentArea, bNewPage,
-                              bQuery)) {
+                              bQuery, bBlankPage)) {
     return cur_page_area_;
   }
 
   CXFA_Node* pPageSet = cur_page_area_->GetParent();
   while (pPageSet) {
     if (FindPageAreaFromPageSet(pPageSet, nullptr, pTargetPageArea,
-                                pTargetContentArea, bNewPage, bQuery)) {
+                                pTargetContentArea, bNewPage, bQuery,
+                                bBlankPage)) {
       return cur_page_area_;
     }
     if (!bQuery && IsPageSetRootOrderedOccurrence()) {
       CreateMinPageSetRecord(pPageSet, false);
     }
     if (FindPageAreaFromPageSet(nullptr, pPageSet, pTargetPageArea,
-                                pTargetContentArea, bNewPage, bQuery)) {
+                                pTargetContentArea, bNewPage, bQuery,
+                                bBlankPage)) {
       return cur_page_area_;
     }
     if (pPageSet == page_set_node_) {

@@ -1,0 +1,8 @@
+Alert: PASS: xfa.layout.absPageCount() = 3
+Alert: PASS: xfa.layout.pageCount() = 2
+Alert: PASS: xfa.layout.absPage(cover_subform) = 0
+Alert: PASS: xfa.layout.page(cover_subform) = 0
+Alert: PASS: xfa.layout.absPage(body1_subform) = 1
+Alert: PASS: xfa.layout.page(body1_subform) = 1
+Alert: PASS: xfa.layout.absPage(body2_subform) = 2
+Alert: PASS: xfa.layout.page(body2_subform) = 2

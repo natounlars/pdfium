@@ -149,13 +149,15 @@ class CXFA_ViewLayoutProcessor
                                CXFA_Node* pTargetPageArea,
                                CXFA_Node* pTargetContentArea,
                                bool bNewPage,
-                               bool bQuery);
+                               bool bQuery,
+                               bool bBlankPage = false);
   bool FindPageAreaFromPageSet_Ordered(CXFA_Node* pPageSet,
                                        CXFA_Node* pStartChild,
                                        CXFA_Node* pTargetPageArea,
                                        CXFA_Node* pTargetContentArea,
                                        bool bNewPage,
-                                       bool bQuery);
+                                       bool bQuery,
+                                       bool bBlankPage = false);
   bool FindPageAreaFromPageSet_SimplexDuplex(
       CXFA_Node* pPageSet,
       CXFA_Node* pStartChild,
@@ -163,12 +165,16 @@ class CXFA_ViewLayoutProcessor
       CXFA_Node* pTargetContentArea,
       bool bNewPage,
       bool bQuery,
-      XFA_AttributeValue ePreferredPosition);
+      XFA_AttributeValue ePreferredPosition,
+      bool bBlankPage = false);
   bool MatchPageAreaOddOrEven(CXFA_Node* pPageArea);
+  bool MatchPageAreaBlankOrNotBlank(CXFA_Node* pPageArea,
+                                    bool bBlankPage) const;
   CXFA_Node* GetNextAvailPageArea(CXFA_Node* pTargetPageArea,
                                   CXFA_Node* pTargetContentArea,
                                   bool bNewPage,
-                                  bool bQuery);
+                                  bool bQuery,
+                                  bool bBlankPage = false);
   bool GetNextContentArea(CXFA_Node* pTargetContentArea);
   void InitPageSetMap();
   void ProcessLastPageSet();
