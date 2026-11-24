@@ -19,9 +19,7 @@ CXFA_ImageRenderer::CXFA_ImageRenderer(CFX_RenderDevice* device,
     : image_matrix_(image_to_device),
       device_(device),
       bitmap_(std::move(bitmap)) {
-  // Assume this always draws into CFX_RenderDevice.
   CHECK(device_);
-  CHECK(device_->RenderCapGetBits());
   CHECK(bitmap_);
 }
 
@@ -38,15 +36,11 @@ bool CXFA_ImageRenderer::Start() {
 
   CHECK_EQ(result.result, RenderDeviceDriverIface::Result::kSuccess);
   continuation_ = std::move(result.continuation);
-  if (!continuation_) {
-    return false;
-  }
-
   state_ = State::kStarted;
   return true;
 }
 
 bool CXFA_ImageRenderer::Continue() {
   CHECK_EQ(state_, State::kStarted);
-  return device_->ContinueDIBits(continuation_.get(), nullptr);
+  return continuation_ && device_->ContinueDIBits(continuation_.get(), nullptr);
 }
