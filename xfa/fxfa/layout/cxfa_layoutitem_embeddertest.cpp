@@ -27,12 +27,12 @@ TEST_F(CXFALayoutItemEmbedderTest, Bug1301) {
 
 TEST_F(CXFALayoutItemEmbedderTest, Bug306123) {
   ASSERT_TRUE(OpenDocument("bug_306123.pdf"));
-  ScopedPage page0 = LoadScopedPage(0);
-  ScopedPage page1 = LoadScopedPage(1);
-  ScopedPage page2 = LoadScopedPage(2);
-  EXPECT_TRUE(page0.get());
-  EXPECT_TRUE(page1.get());
-  EXPECT_FALSE(page2.get());
+  for (size_t i = 0; i < 7; ++i) {
+    ScopedPage page = LoadScopedPage(i);
+    EXPECT_TRUE(page.get());
+  }
+  ScopedPage page7 = LoadScopedPage(7);
+  EXPECT_FALSE(page7.get());
 }
 
 TEST_F(CXFALayoutItemEmbedderTest, BreakBeforeAfter) {

@@ -816,15 +816,21 @@ bool CXFA_ViewLayoutProcessor::RunBreak(XFA_Element eBreakType,
       }
       break;
     case XFA_AttributeValue::PageOdd:
+    case XFA_AttributeValue::PageEven: {
       if (pTarget && pTarget->GetElementType() != XFA_Element::PageArea) {
         pTarget = nullptr;
       }
-      break;
-    case XFA_AttributeValue::PageEven:
-      if (pTarget && pTarget->GetElementType() != XFA_Element::PageArea) {
-        pTarget = nullptr;
+      CXFA_Node* pPageArea = GetNextAvailPageArea(
+          pTarget, nullptr, /*bNewPage=*/true, /*bQuery=*/false);
+      const int32_t expected_parity =
+          (eTargetType == XFA_AttributeValue::PageOdd) ? 1 : 0;
+      if (pPageArea && (GetPageCount() % 2 != expected_parity)) {
+        pPageArea = GetNextAvailPageArea(pTarget, nullptr, /*bNewPage=*/true,
+                                         /*bQuery=*/false);
       }
+      bRet = !!pPageArea;
       break;
+    }
     case XFA_AttributeValue::Auto:
     default:
       break;
