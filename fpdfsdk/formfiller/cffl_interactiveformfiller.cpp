@@ -303,22 +303,29 @@ bool CFFL_InteractiveFormFiller::IsIndexSelected(
 }
 
 void CFFL_InteractiveFormFiller::UpdateFormFieldTextDirection(
-    CPDFSDK_Widget* widget,
+    CPDFSDK_Widget* raw_widget,
     CFX_BidiResolver::ParagraphDirection direction) {
+  ObservedPtr<CPDFSDK_Widget> widget(raw_widget);
   widget->SetTextDirection(direction);
 
-  CFFL_FormField* cffl_form_field = GetFormField(widget);
+  CFFL_FormField* cffl_form_field = GetFormField(widget.Get());
   if (cffl_form_field) {
     cffl_form_field->UpdatePWLWindowTextDirection();
   }
 
-  CPDFSDK_PageView* page_view = widget->GetPageView();
-  if (page_view) {
-    // Force a redraw by updating appearance and invalidating
-    widget->UpdateField();
-    // Invalidate the region occupied by the widget to cause a repaint.
-    page_view->UpdateRects({widget->GetRect()});
+  if (!widget->GetPageView()) {
+    return;
   }
+
+  // `UpdateField()` may invoke `FFI_GetPage()` for other controls on the
+  // field, allowing the embedder to close `widget`'s page.
+  widget->UpdateField();
+  if (!widget) {
+    return;
+  }
+
+  // Invalidate the region occupied by the widget to cause a repaint.
+  widget->GetPageView()->UpdateRects({widget->GetRect()});
 }
 
 bool CFFL_InteractiveFormFiller::OnLButtonDblClk(
