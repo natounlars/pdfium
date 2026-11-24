@@ -37,6 +37,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b275480_38a199d5",
+        "filename": "fpdfsdk/display_list_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-24T21:37:19Z",
+      "side": 1,
+      "message": "Ooops - try https://pdfium-review.googlesource.com/164651",
+      "parentUuid": "4e22f6b6_ad7efb7c",
+      "revId": "05996c273d57ba0e8aa20881a0f6d20bf52e856b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06b7607_2dc945f0",
