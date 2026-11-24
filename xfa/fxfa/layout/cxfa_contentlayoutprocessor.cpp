@@ -149,6 +149,13 @@ CFX_SizeF CalculateContainerComponentSizeFromContentSize(
       }
     }
 
+    std::optional<CXFA_Measurement> minW =
+        pFormNode->JSObject()->TryMeasure(XFA_Attribute::MinW, false);
+    if (minW.has_value() && minW->GetValue() > kXFALayoutPrecision) {
+      componentSize.width =
+          std::max(componentSize.width, minW->ToUnit(XFA_Unit::Pt));
+    }
+
     std::optional<CXFA_Measurement> maxW =
         pFormNode->JSObject()->TryMeasure(XFA_Attribute::MaxW, false);
     if (maxW.has_value() && maxW->GetValue() > kXFALayoutPrecision) {
@@ -172,6 +179,13 @@ CFX_SizeF CalculateContainerComponentSizeFromContentSize(
       if (bottomInset.has_value()) {
         componentSize.height += bottomInset->ToUnit(XFA_Unit::Pt);
       }
+    }
+
+    std::optional<CXFA_Measurement> minH =
+        pFormNode->JSObject()->TryMeasure(XFA_Attribute::MinH, false);
+    if (minH.has_value() && minH->GetValue() > kXFALayoutPrecision) {
+      componentSize.height =
+          std::max(componentSize.height, minH->ToUnit(XFA_Unit::Pt));
     }
 
     std::optional<CXFA_Measurement> maxH =
