@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1780c900_6d3b2762",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-24T08:56:06Z",
+      "side": 1,
+      "message": "I don\u0027t understand what problem this is actually solving. Can you clarify? (and maybe add a regression test that this CL fixes?)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767c8c2e_76fe19b4",
+        "filename": "fxjs/xfa/cfxjse_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-24T08:56:06Z",
+      "side": 1,
+      "message": "Why are you using Set/Get**AlignPointer**InInternalField for a `uintptr_t`? It\u0027s just an index and not actually a pointer.",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e34a4b_dd0b7da4",
+        "filename": "fxjs/xfa/fxjse.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-24T08:56:06Z",
+      "side": 1,
+      "message": "Is this possible? I don\u0027t see the path that would set runtime_data_ without setting host_object_id_.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
