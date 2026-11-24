@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83362843_f6628189",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-24T17:27:23Z",
+      "side": 1,
+      "message": "This is a workaround until we get the isolate-per-document mode.  It ensures that by having an isolate-wide table that we don\u0027t chase dead pointers as hit in the linked bug.",
+      "parentUuid": "1780c900_6d3b2762",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767c8c2e_76fe19b4",
@@ -47,6 +71,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44860ec6_e42925c0",
+        "filename": "fxjs/xfa/cfxjse_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-24T17:27:23Z",
+      "side": 1,
+      "message": "right, but other objects store pointers in this same internal field. Reading with GetAlignedPointerFromInternalField a value that created with SetInternalField is undefined, right?",
+      "parentUuid": "767c8c2e_76fe19b4",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9e34a4b_dd0b7da4",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-11-24T08:56:06Z",
       "side": 1,
       "message": "Is this possible? I don\u0027t see the path that would set runtime_data_ without setting host_object_id_.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f5715c_bf27ed99",
+        "filename": "fxjs/xfa/fxjse.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-24T17:27:23Z",
+      "side": 1,
+      "message": "Overezealous check against someone passing runtime_data argument as nullptr.",
+      "parentUuid": "a9e34a4b_dd0b7da4",
       "range": {
         "startLine": 43,
         "startChar": 8,
