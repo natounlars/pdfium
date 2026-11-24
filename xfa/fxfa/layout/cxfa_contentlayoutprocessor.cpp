@@ -241,10 +241,17 @@ void RelocateTableRowCells(CXFA_ContentLayoutItem* pLayoutRow,
   size_t nCurrentColIdx = 0;
   bool bMetWholeRowCell = false;
 
-  for (CXFA_LayoutItem* pIter = pLayoutRow->GetFirstChild(); pIter;
-       pIter = pIter->GetNextSibling()) {
+  for (CXFA_LayoutItem* pIter = pLayoutRow->GetFirstChild(); pIter;) {
     CXFA_ContentLayoutItem* pLayoutChild = pIter->AsContentLayoutItem();
+    CXFA_LayoutItem* pNext = pIter->GetNextSibling();
     if (!pLayoutChild) {
+      pIter = pNext;
+      continue;
+    }
+
+    if (bMetWholeRowCell) {
+      pLayoutChild->RemoveSelfIfParented();
+      pIter = pNext;
       continue;
     }
 
@@ -258,6 +265,7 @@ void RelocateTableRowCells(CXFA_ContentLayoutItem* pLayoutRow,
     } else if (nOriginalColSpan == -1) {
       nColSpan = rgSpecifiedColumnWidths.size();
     } else {
+      pIter = pNext;
       continue;
     }
 
@@ -272,9 +280,7 @@ void RelocateTableRowCells(CXFA_ContentLayoutItem* pLayoutRow,
 
     if (nOriginalColSpan == -1 ||
         nColSpan != static_cast<size_t>(nOriginalColSpan)) {
-      fColSpanWidth = bMetWholeRowCell ? 0
-                                       : std::max(fColSpanWidth,
-                                                  pLayoutChild->s_size_.height);
+      fColSpanWidth = std::max(fColSpanWidth, pLayoutChild->s_size_.width);
     }
     if (nOriginalColSpan == -1) {
       bMetWholeRowCell = true;
@@ -283,6 +289,7 @@ void RelocateTableRowCells(CXFA_ContentLayoutItem* pLayoutRow,
     pLayoutChild->s_pos_ = CFX_PointF(fCurrentColX, 0);
     pLayoutChild->s_size_.width = fColSpanWidth;
     if (!pLayoutChild->GetFormNode()->PresenceRequiresSpace()) {
+      pIter = pNext;
       continue;
     }
 
@@ -295,6 +302,7 @@ void RelocateTableRowCells(CXFA_ContentLayoutItem* pLayoutRow,
       fContentCalculatedHeight =
           std::max(fContentCalculatedHeight, pLayoutChild->s_size_.height);
     }
+    pIter = pNext;
   }
 
   if (bContainerHeightAutoSize) {
