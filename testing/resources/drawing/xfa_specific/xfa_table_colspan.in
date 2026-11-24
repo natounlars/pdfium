@@ -1,0 +1,90 @@
+{{header}}
+{{include ../../xfa_catalog_1_0.fragment}}
+{{include ../../xfa_object_2_0.fragment}}
+{{include ../../xfa_preamble_3_0.fragment}}
+{{include ../../xfa_config_4_0.fragment}}
+{{object 5 0}} <<
+  {{streamlen}}
+>>
+stream
+<template xmlns="http://www.xfa.org/schema/xfa-template/3.3/">
+  <subform name="form1" layout="tb" locale="en_US" restoreState="auto">
+    <pageSet>
+      <pageArea name="Page1" id="Page1">
+        <contentArea x="18pt" y="18pt" w="576pt" h="756pt"/>
+        <medium stock="default" short="612pt" long="792pt"/>
+      </pageArea>
+    </pageSet>
+    <!-- Table with 3 columns, 100pt each. -->
+    <subform name="table1" layout="table" columnWidths="100pt 100pt 100pt">
+      <border>
+        <edge stroke="solid" thickness="1pt">
+          <color value="0,0,0"/>
+        </edge>
+      </border>
+      <!-- Row 1:
+           Cell 1: colSpan="1" (width 100pt)
+           Cell 2: colSpan="-1" (spans columns 2 and 3 -> width 200pt)
+           Cell 3: colSpan="1" defined after colSpan="-1".
+           Per XFA spec, any cell after colSpan="-1" must be ignored and not displayed.
+           Currently in PDFium, Cell 3 is incorrectly rendered. -->
+      <subform name="row1" layout="row">
+        <draw name="cell1_1" colSpan="1" h="50pt">
+          <value>
+            <rectangle>
+              <edge stroke="solid" thickness="2pt"><color value="0,0,255"/></edge>
+              <fill><color value="200,200,255"/></fill>
+            </rectangle>
+          </value>
+        </draw>
+        <draw name="cell1_2" colSpan="-1" h="50pt">
+          <value>
+            <rectangle>
+              <edge stroke="solid" thickness="2pt"><color value="0,150,0"/></edge>
+              <fill><color value="200,255,200"/></fill>
+            </rectangle>
+          </value>
+        </draw>
+        <draw name="cell1_3" colSpan="1" h="50pt">
+          <value>
+            <rectangle>
+              <edge stroke="solid" thickness="2pt"><color value="255,0,0"/></edge>
+              <fill><color value="255,200,200"/></fill>
+            </rectangle>
+          </value>
+        </draw>
+      </subform>
+      <!-- Row 2:
+           Cell 1: colSpan="2" (width 200pt)
+           Cell 2: colSpan="2", but only 1 column remains (clamped to 100pt).
+           Height is 80pt (> 50pt). Tests column width clamping without height leakage. -->
+      <subform name="row2" layout="row">
+        <draw name="cell2_1" colSpan="2" h="60pt">
+          <value>
+            <rectangle>
+              <edge stroke="solid" thickness="2pt"><color value="150,150,0"/></edge>
+              <fill><color value="255,255,200"/></fill>
+            </rectangle>
+          </value>
+        </draw>
+        <draw name="cell2_2" colSpan="2" h="80pt">
+          <value>
+            <rectangle>
+              <edge stroke="solid" thickness="2pt"><color value="150,0,150"/></edge>
+              <fill><color value="255,200,255"/></fill>
+            </rectangle>
+          </value>
+        </draw>
+      </subform>
+    </subform>
+  </subform>
+</template>
+endstream
+endobj
+{{include ../../xfa_locale_6_0.fragment}}
+{{include ../../xfa_postamble_7_0.fragment}}
+{{include ../../xfa_pages_8_0.fragment}}
+{{xref}}
+{{trailer}}
+{{startxref}}
+%%EOF
