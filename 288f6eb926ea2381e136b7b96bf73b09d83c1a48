@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f976fb95_279e2496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-11-24T00:37:51Z",
+      "side": 1,
+      "message": "There are two independent series. This is the start of the first. There will be three more CLs after this one:\n- another similar code deletion / unification change\n- a pretty sizable speedup for large jbig2 bitmap images\n- a smaller follow-on speedup for the same\n\nAnd I might make a similar CL to this one for the unoptimized case that hopefully also deletes a bunch of code.\n\nAt the end, this file will be both significantly smaller and contain a much faster decoder for generic regions.\n\nI hope to send out the first CL of the second series later tonight. The 2nd strand has one huge speedup for certain PDFs with a global dict, and then two follow-up CLs to delete code that\u0027s no longer needed after the first CL in that series.\n\n(Once both series are in, there are two more minor speedups -- just double-digit percentages faster, instead of integer-multiple faster 😊)",
+      "revId": "288f6eb926ea2381e136b7b96bf73b09d83c1a48",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb8a22d1_88a800d2",
         "filename": "core/fxcodec/jbig2/jbig2_grd_proc.h",
         "patchSetId": 2
