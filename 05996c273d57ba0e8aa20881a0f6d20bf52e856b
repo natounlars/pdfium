@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf4ed30_6c0db33d",
+        "filename": "fpdfsdk/display_list_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-24T20:53:11Z",
+      "side": 1,
+      "message": "Consider adding a test covering dynamic XFA rendering (e.g., `RenderLoadedPageToDisplayList()` on `simple_xfa.pdf` or a test under `testing/resources/drawing/xfa_specific/`).",
+      "isAi": true,
+      "revId": "05996c273d57ba0e8aa20881a0f6d20bf52e856b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06b7607_2dc945f0",
+        "filename": "fpdfsdk/display_list_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-24T20:53:11Z",
+      "side": 1,
+      "message": "Now that `Start()` accepts dynamic XFA pages and lets `Finish()` reach `PageView_OnDraw()` -\u003e `CPDFXFA_Page::DrawFocusAnnot()`, dynamic XFA pages with images or pattern/shading fills crash because `DisplayListRenderer` uses `CreateWithDriver()` with `DisplayListDeviceDriver` (which has no backing bitmap and leaves `RenderCapGetBits()` false):\n\n- Images (e.g., `xfa_image_edit.pdf`): `CXFA_ImageRenderer` hits `CHECK(device_-\u003eRenderCapGetBits())`, even though it only calls `StartDIBits()` / `ContinueDIBits()` (which `DisplayListDeviceDriver` already implements).\n- Pattern/shading fills (e.g., `resolve_nodes_0.pdf`, `dynamic_password_field_background_fill.pdf`): `CFGAS_GEGraphics::FillPathWithPattern()` and `FillPathWithShading()` unconditionally dereference `render_device_-\u003eGetBitmap()` (a pre-existing issue for non-bitmap devices like `--skp`).",
+      "isAi": true,
+      "revId": "05996c273d57ba0e8aa20881a0f6d20bf52e856b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
