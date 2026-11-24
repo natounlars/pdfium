@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d8eb60_cc94d9e8",
+        "filename": "core/fxge/cfx_gemodule.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-24T20:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19364cd5_f30bc55b",
+      "revId": "2b64b70e7ee1c2613482516bdb04fd0d8be511af",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f500fc1c_4b27cdd0",
@@ -32,6 +50,24 @@
       "side": 1,
       "message": "Can we remove these `static_assert`s now that `FPDF_InitLibraryWithConfig()` no longer `static_cast`s from `FPDF_RENDERERTYPE_*`?",
       "isAi": true,
+      "revId": "2b64b70e7ee1c2613482516bdb04fd0d8be511af",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00960544_98df2962",
+        "filename": "fpdfsdk/fpdf_view.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-24T20:37:58Z",
+      "side": 1,
+      "message": "yes, but even so, I\u0027d prefer they not drift.",
+      "parentUuid": "f500fc1c_4b27cdd0",
       "revId": "2b64b70e7ee1c2613482516bdb04fd0d8be511af",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
