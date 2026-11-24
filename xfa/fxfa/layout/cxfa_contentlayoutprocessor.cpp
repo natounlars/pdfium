@@ -317,16 +317,24 @@ void RelocateTableRowCells(CXFA_ContentLayoutItem* pLayoutRow,
                        &fContentCalculatedHeight);
       float fOldChildHeight = pLayoutChild->s_size_.height;
       pLayoutChild->s_size_.height = fContentCalculatedHeight;
-      CXFA_Para* pParaNode =
-          pLayoutChild->GetFormNode()->GetFirstChildByClass<CXFA_Para>(
-              XFA_Element::Para);
-      if (!pParaNode || !pLayoutChild->GetFirstChild()) {
+      if (!pLayoutChild->GetFirstChild()) {
         continue;
       }
 
+      std::optional<XFA_AttributeValue> vAlign =
+          pLayoutChild->GetFormNode()->JSObject()->TryEnum(
+              XFA_Attribute::VAlign, false);
+      if (!vAlign.has_value()) {
+        CXFA_Para* pParaNode =
+            pLayoutChild->GetFormNode()->GetFirstChildByClass<CXFA_Para>(
+                XFA_Element::Para);
+        if (pParaNode) {
+          vAlign = pParaNode->JSObject()->TryEnum(XFA_Attribute::VAlign, false);
+        }
+      }
+
       float fOffHeight = fContentCalculatedHeight - fOldChildHeight;
-      XFA_AttributeValue eVType =
-          pParaNode->JSObject()->GetEnum(XFA_Attribute::VAlign);
+      XFA_AttributeValue eVType = vAlign.value_or(XFA_AttributeValue::Top);
       switch (eVType) {
         case XFA_AttributeValue::Middle:
           fOffHeight = fOffHeight / 2;
