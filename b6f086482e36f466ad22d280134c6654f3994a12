@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df911e8a_ab7585b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-25T22:49:34Z",
+      "side": 1,
+      "message": "Needs re-stamp due to changed expectation following removal of the short-circuit you identified.",
+      "revId": "b6f086482e36f466ad22d280134c6654f3994a12",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
