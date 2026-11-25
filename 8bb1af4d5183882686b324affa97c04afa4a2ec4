@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07086033_9d1aaf9d",
+        "filename": "core/fxge/display_list_device_driver.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-25T20:28:40Z",
+      "side": 1,
+      "message": "`DisplayListDeviceDriver` inherits `RenderCapGetBits()` returning false, so `CFX_RenderDevice::GetDIBits()` (and the other `CFX_RenderDevice` callers) short-circuit on `render_cap_get_bits_` and never reach this override.",
+      "revId": "8bb1af4d5183882686b324affa97c04afa4a2ec4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f969bfc5_6bf6726c",
+        "filename": "xfa/fgas/graphics/cfgas_gegraphics.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-25T20:28:40Z",
+      "side": 1,
+      "message": "Both `FillPathWithPattern()` and `FillPathWithShading()` pass a `kBgra` bitmap to `SetDIBits()`, which `CFX_RenderDevice::SetDIBitsWithBlend()` drops on `DisplayListDeviceDriver` because `RenderCapAlphaImage()` is false (emitting only `SetClip_PathFill` with no `SetDIBits`).",
+      "revId": "8bb1af4d5183882686b324affa97c04afa4a2ec4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
