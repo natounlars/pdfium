@@ -16,6 +16,29 @@
       "message": "Hey guys, made a small change to replace one of the embeddertests with a pixel test. Thanks!",
       "revId": "26d8a37111e1869fe8a2a6869222226b32a2b719",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f7faa2_e0497002",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-25T17:30:42Z",
+      "side": 1,
+      "message": "you may need to write this as `sources \u003d []` and then `sources +\u003d ...` in the conditional.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 30
+      },
+      "revId": "26d8a37111e1869fe8a2a6869222226b32a2b719",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
