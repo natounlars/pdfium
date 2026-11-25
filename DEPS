@@ -94,7 +94,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling build
   # and whatever else without interference from each other.
-  'build_revision': '0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6',
+  'build_revision': '25b83e4e27227b1121cf83fd1cd89a7c81a59afd',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling buildtools
   # and whatever else without interference from each other.
@@ -110,7 +110,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling clang
   # and whatever else without interference from each other.
-  'clang_revision': '7ea1bdeeaf498a513c77b66667e56f6f41f9f0b3',
+  'clang_revision': '1692d7278beb9a529be6e860f5f029cc37d0ca83',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling code_coverage
   # and whatever else without interference from each other.
@@ -260,7 +260,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling tools_rust
   # and whatever else without interference from each other.
-  'tools_rust_revision': 'b7b03f53fe7d9e6b781bd1837d92275279ce5794',
+  'tools_rust_revision': '49993f7c20c21400fd1d390cbf72994d7b63df17',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling tools_win_revision
   # and whatever else without interference from each other.
