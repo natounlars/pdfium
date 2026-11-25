@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8c7fc0_fd266395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-11-25T20:12:33Z",
+      "side": 1,
+      "message": "Now out of date, `drawing`. Suppression is also out of date.",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "046bc9524b88a9575c0ac41ce2134f37240e6cd8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
