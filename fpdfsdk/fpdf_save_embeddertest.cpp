@@ -111,6 +111,22 @@ TEST_F(FPDFSaveEmbedderTest, SaveCopiedDoc) {
   EXPECT_TRUE(FPDF_SaveAsCopy(output_doc.get(), this, 0));
 }
 
+TEST_F(FPDFSaveEmbedderTest, SaveFilteredMetadata) {
+  ASSERT_TRUE(OpenDocument("metadata_filtered.pdf"));
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_NO_INCREMENTAL));
+
+  // XMP metadata whose filters can be undone is written decoded, without
+  // /Filter and /DecodeParms.
+  EXPECT_THAT(GetString(), HasSubstr("<dc:title>Compressed XMP</dc:title>"));
+  EXPECT_THAT(GetString(), Not(HasSubstr("/ASCIIHexDecode")));
+  EXPECT_THAT(GetString(), Not(HasSubstr("/FlateDecode")));
+  EXPECT_THAT(GetString(), Not(HasSubstr("/DecodeParms")));
+
+  // XMP metadata whose filters cannot be undone is written as is.
+  EXPECT_THAT(GetString(), HasSubstr("/DCTDecode"));
+  EXPECT_THAT(GetString(), HasSubstr("not really DCT data"));
+}
+
 TEST_F(FPDFSaveEmbedderTest, Bug42271133) {
   ASSERT_TRUE(OpenDocument("bug_42271133.pdf"));
   ScopedPage page = LoadScopedPage(0);
