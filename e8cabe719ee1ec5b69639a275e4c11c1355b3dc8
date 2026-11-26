@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200a6e44_d8b240cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5219737
+      },
+      "writtenOn": "2026-11-26T03:36:05Z",
+      "side": 1,
+      "message": "gn changes were done for\n\nhttps://chromium.googlesource.com/v8/v8.git/+/1f1d37efee52b8977f079f7cff995c3653bff6f0\nhttps://chromium.googlesource.com/v8/v8.git/+/933f52dbcaf1e984e1e3a1cd814ce0bb60c27ec4\n\nPTAL, thanks!",
+      "revId": "e8cabe719ee1ec5b69639a275e4c11c1355b3dc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
