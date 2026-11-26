@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0a2bcb_2c169f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-11-26T11:49:43Z",
+      "side": 1,
+      "message": "One trade-off to note for incremental saves (`FPDF_INCREMENTAL`):\ncopy-on-write leaves replaced objects loaded in `CPDF_Document`, so modifying or removing existing content writes both the untouched original object and the new copy into the incremental update (larger than in-place mutation on single-page or already fully loaded PDFs). On multi-page PDFs this is still a large win over the previous behavior, where `GetObjectsWithMultipleReferences()` loaded every object in the document and caused incremental saves to rewrite all untouched pages too. I will do a follow-up CL will restrict incremental saves to modified objects to eliminate this duplication.",
+      "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
