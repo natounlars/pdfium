@@ -79,13 +79,26 @@ TEST(fxnumber, FromStringUnsigned) {
   };
   test_func(kNormalCases);
 
-  static constexpr TestCase kOverflowCases[] = {
-      {"4223423494965252", 0},
-      {"4294967296", 0},
-      {"4294967297", 0},
-      {"5000000000", 0},
+  // Values exceeding uint32_t overflow to float.
+  struct FloatOverflowTestCase {
+    const char* input;
+    float expected_float;
   };
-  test_func(kOverflowCases);
+  static constexpr FloatOverflowTestCase kOverflowCases[] = {
+      {"4294967296", 4294967296.0f},
+      {"4294967297", 4294967297.0f},
+      {"5000000000", 5000000000.0f},
+      {"5000000000e5", 5000000000.0f},
+      {"4223423494965252", 4223423494965252.0f},
+      {"9223372036854775807", 9223372036854775808.0f},
+  };
+  for (const auto& test : kOverflowCases) {
+    FX_Number number(test.input);
+    EXPECT_FALSE(number.IsInteger());
+    EXPECT_TRUE(number.IsSigned());
+    EXPECT_EQ(std::numeric_limits<int32_t>::max(), number.GetSigned());
+    EXPECT_FLOAT_EQ(test.expected_float, number.GetFloat());
+  }
 
   // No explicit sign will allow the number to go negative if retrieved as a
   // signed value. This is needed for things like the encryption permissions
@@ -135,14 +148,36 @@ TEST(fxnumber, FromStringSigned) {
     EXPECT_EQ(std::numeric_limits<int32_t>::max(), number.GetSigned());
   }
   {
-    // Value underflows.
+    // Value underflows signed int32_t and becomes float.
     FX_Number number("-2147483649");
-    EXPECT_EQ(0, number.GetSigned());
+    EXPECT_FALSE(number.IsInteger());
+    EXPECT_TRUE(number.IsSigned());
+    EXPECT_EQ(std::numeric_limits<int32_t>::min(), number.GetSigned());
+    EXPECT_FLOAT_EQ(-2147483648.0f, number.GetFloat());
   }
   {
-    // Value overflows.
+    // Value overflows signed int32_t and becomes float.
     FX_Number number("+2147483648");
-    EXPECT_EQ(0, number.GetSigned());
+    EXPECT_FALSE(number.IsInteger());
+    EXPECT_TRUE(number.IsSigned());
+    EXPECT_EQ(std::numeric_limits<int32_t>::max(), number.GetSigned());
+    EXPECT_FLOAT_EQ(2147483648.0f, number.GetFloat());
+  }
+  {
+    // Value underflows uint32_t magnitude and becomes float.
+    FX_Number number("-9223372036854775808");
+    EXPECT_FALSE(number.IsInteger());
+    EXPECT_TRUE(number.IsSigned());
+    EXPECT_EQ(std::numeric_limits<int32_t>::min(), number.GetSigned());
+    EXPECT_FLOAT_EQ(-9223372036854775808.0f, number.GetFloat());
+  }
+  {
+    // Value overflows uint32_t magnitude and becomes float.
+    FX_Number number("+9223372036854775807");
+    EXPECT_FALSE(number.IsInteger());
+    EXPECT_TRUE(number.IsSigned());
+    EXPECT_EQ(std::numeric_limits<int32_t>::max(), number.GetSigned());
+    EXPECT_FLOAT_EQ(9223372036854775808.0f, number.GetFloat());
   }
 }
 
