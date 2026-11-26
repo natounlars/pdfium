@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f79c7a1_8335feb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-26T10:57:30Z",
+      "side": 1,
+      "message": "If stack scanning is the only remaining blocker for the isolate-per-document mode, then I\u0027d expect that to be resolved within the next few days. Should we wait for that instead of landing the workaround?",
+      "parentUuid": "83362843_f6628189",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "767c8c2e_76fe19b4",
         "filename": "fxjs/xfa/cfxjse_context.cpp",
         "patchSetId": 2
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14d783b3_45b153f3",
+        "filename": "fxjs/xfa/cfxjse_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-26T10:57:30Z",
+      "side": 1,
+      "message": "If you suspect there could be confusion between objects such that you get another object and try to read a pointer with GetInternalValue, or you write a value with SetInternalValue and someone else tries to read it, I\u0027m worried that would be a bigger problem. If you read a pointer and assume it\u0027s a binding id, that would be wrong, and if someone else reads a binding id and assume it\u0027s a pointer, that would also be wrong. No?\nI suppose the problem is that GetInternalField and SetInternalField don\u0027t support tags, so you can\u0027t verify you\u0027re getting the right data if you\u0027re using them. Right?",
+      "parentUuid": "44860ec6_e42925c0",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9e34a4b_dd0b7da4",
         "filename": "fxjs/xfa/fxjse.cpp",
         "patchSetId": 2
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "Overezealous check against someone passing runtime_data argument as nullptr.",
       "parentUuid": "a9e34a4b_dd0b7da4",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "1cc3cf64fdc03049604caff0278ecb4d75aa61d9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8313f080_06b1de1a",
+        "filename": "fxjs/xfa/fxjse.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 8571
+      },
+      "writtenOn": "2026-11-26T10:57:30Z",
+      "side": 1,
+      "message": "Since `runtime_data_ \u0026\u0026 host_object_id_ \u003d\u003d 0` shouldn\u0027t be possible, can you rewrite it as:\n```\nif(runtime_data_) {\n  CHECK(host_object_id_ !\u003d 0);\n  return;\n}\n```\n?",
+      "parentUuid": "86f5715c_bf27ed99",
       "range": {
         "startLine": 43,
         "startChar": 8,
