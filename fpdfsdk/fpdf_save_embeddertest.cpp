@@ -146,6 +146,24 @@ TEST_F(FPDFSaveEmbedderTest, Bug42271133) {
   EXPECT_EQ(180u, b);
 }
 
+// Regression test for crbug.com/502030568.
+TEST_F(FPDFSaveEmbedderTest, SaveFormWithLargeMatrix) {
+  ASSERT_TRUE(OpenDocument("form_large_matrix.pdf"));
+  EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+
+  constexpr char kExpectedMatrix[] =
+      "/Matrix[ 9223372000000000000 0 0 9223372000000000000 0 0]";
+  EXPECT_THAT(GetString(), Not(HasSubstr("/Matrix[ 0 0 0 0 0 0]")));
+  EXPECT_THAT(GetString(), HasSubstr(kExpectedMatrix));
+
+  // Verify saving the reloaded document stays stable.
+  ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_doc);
+  ClearString();
+  EXPECT_TRUE(FPDF_SaveAsCopy(saved_doc.get(), this, 0));
+  EXPECT_THAT(GetString(), HasSubstr(kExpectedMatrix));
+}
+
 TEST_F(FPDFSaveEmbedderTest, SaveLinearizedDoc) {
   const int kPageCount = 3;
   std::array<ScopedFPDFBitmap, kPageCount> original_bitmaps;
