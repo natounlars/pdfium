@@ -152,6 +152,15 @@ class CPDF_Document : public Observable,
   // Returns whether CreateModifiedAPStream() created `stream`.
   bool IsModifiedAPStream(const CPDF_Stream* stream) const;
 
+  // Marks `objnum` as exclusively owned by the current editing session (not
+  // shared across multiple references in the document), so future edits can
+  // safely mutate it in place without a document-wide reference scan.
+  void MarkObjectAsUnshared(uint32_t objnum);
+
+  // Returns whether `obj` is an indirect object previously marked via
+  // MarkObjectAsUnshared().
+  bool IsUnsharedObject(const CPDF_Object* obj) const;
+
   // CPDF_Parser::ParsedObjectsHolder:
   bool TryInit() override;
   RetainPtr<CPDF_Object> ParseIndirectObject(uint32_t objnum) override;
@@ -263,6 +272,7 @@ class CPDF_Document : public Observable,
   std::unique_ptr<JBig2_DocumentContext> codec_context_;
   std::unique_ptr<LinkListIface> links_context_;
   std::set<uint32_t> modified_apstream_ids_;
+  std::set<uint32_t> unshared_object_ids_;
   std::vector<uint32_t> page_list_;  // Page number to page's dict objnum.
 
   // Must be second to last.
