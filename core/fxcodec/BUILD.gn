@@ -5,11 +5,10 @@
 import("../../pdfium.gni")
 import("../../testing/test.gni")
 
-if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png) {
+if (pdf_enable_rust_bmp || pdf_enable_rust_jbig2 || pdf_enable_rust_jpeg ||
+    pdf_enable_rust_png) {
   import("//build/rust/rust_static_library.gni")
-}
 
-if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png) {
   config("pdfium_rust_ffi_config") {
     include_dirs = [ "$target_gen_dir/../.." ]
   }
@@ -26,6 +25,21 @@ if (pdf_enable_rust_bmp) {
     deps = [
       "//build/rust:cxx_cppdeps",
       "//third_party/rust/image/v0_25:lib",
+    ]
+  }
+}
+
+if (pdf_enable_rust_jbig2) {
+  rust_static_library("rust_jbig2_ffi") {
+    crate_name = "rust_jbig2_ffi"
+    allow_unsafe = true
+    crate_root = "jbig2/rust_jbig2_ffi.rs"
+    sources = [ crate_root ]
+    cxx_bindings = [ crate_root ]
+    public_configs = [ ":pdfium_rust_ffi_config" ]
+    deps = [
+      "//build/rust:cxx_cppdeps",
+      "//third_party/rust/jbig2_decoder/v0_3:lib",
     ]
   }
 }
@@ -138,6 +152,12 @@ source_set("fxcodec") {
     "../../third_party:zlib",
     "../fxge",
   ]
+  if (pdf_enable_rust_jbig2) {
+    deps += [
+      ":rust_jbig2_ffi",
+      "//build/rust:cxx_cppdeps",
+    ]
+  }
   if (pdf_enable_brotli) {
     sources += [
       "brotli/brotli_decoder.cpp",
@@ -262,6 +282,7 @@ pdfium_unittest_source_set("unittests") {
     "icc/icc_transform_unittest.cpp",
     "image_predictors_unittest.cpp",
     "jbig2/jbig2_bit_stream_unittest.cpp",
+    "jbig2/jbig2_decoder_unittest.cpp",
     "jbig2/jbig2_image_unittest.cpp",
     "jpeg/jpegmodule_unittest.cpp",
     "jpx/jpx_unittest.cpp",

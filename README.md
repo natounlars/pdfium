@@ -106,6 +106,17 @@ like `pdfium_test` are not built by default. To build these, add the argument
 
 By default, the entire project builds with C++20.
 
+The experimental Rust JBIG2 decoder is disabled by default and uses the
+`jbig2-decoder` crate vendored by Chromium. For standalone builds, set
+`"custom_vars": {"checkout_rust": True}` in your `.gclient` solution and run
+`gclient sync` to fetch Chromium's Rust dependencies. Set `enable_rust = true`,
+`enable_rust_cxx = true`, and `pdf_enable_rust_jbig2 = true` in the GN args.
+The experimental backend decodes each JBIG2 image synchronously and does not
+fall back to the C++ decoder.
+The adapter clips the decoded bitmap to the PDF image dimensions and fills
+uncovered pixels with white bitmap samples before PDF color or mask processing.
+It is intended for testing, not production use.
+
 By default, PDFium expects to build with a clang compiler that provides
 additional chrome plugins. To build against a vanilla one lacking these,
 one must set
