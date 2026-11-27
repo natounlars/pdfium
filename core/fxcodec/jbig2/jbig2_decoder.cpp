@@ -14,8 +14,13 @@
 #include "core/fxcrt/fx_2d_size.h"
 #include "core/fxcrt/span_util.h"
 
+#if defined(PDF_ENABLE_RUST_JBIG2)
+#include "core/fxcodec/jbig2/rust_jbig2_ffi.rs.h"
+#endif
+
 namespace fxcodec {
 
+#if !defined(PDF_ENABLE_RUST_JBIG2)
 namespace {
 
 FXCODEC_STATUS Decode(Jbig2Context* pJbig2Context, bool decode_success) {
@@ -37,6 +42,7 @@ FXCODEC_STATUS Decode(Jbig2Context* pJbig2Context, bool decode_success) {
 }
 
 }  // namespace
+#endif
 
 Jbig2Context::Jbig2Context() = default;
 
@@ -56,6 +62,18 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
     uint32_t dest_pitch,
     PauseIndicatorIface* pPause,
     bool reject_large_regions_when_fuzzing) {
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  // The Rust decoder decodes an entire embedded stream in one call.
+  auto out = dest_buf.first(Fx2DSizeOrDie(height, dest_pitch));
+  return rust_jbig2::decode(
+             rust::Slice<const uint8_t>(src_span.data(), src_span.size()),
+             rust::Slice<const uint8_t>(global_span.data(), global_span.size()),
+             width, height, dest_pitch,
+             rust::Slice<uint8_t>(out.data(), out.size()),
+             reject_large_regions_when_fuzzing)
+             ? FXCODEC_STATUS::kDecodeFinished
+             : FXCODEC_STATUS::kError;
+#else
   pJbig2Context->width_ = width;
   pJbig2Context->height_ = height;
   pJbig2Context->src_span_ = src_span;
@@ -76,13 +94,19 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
   bool succeeded = pJbig2Context->context_->GetFirstPage(
       dest_buf, width, height, dest_pitch, pPause);
   return Decode(pJbig2Context, succeeded);
+#endif
 }
 
 // static
 FXCODEC_STATUS Jbig2Decoder::ContinueDecode(Jbig2Context* pJbig2Context,
                                             PauseIndicatorIface* pPause) {
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  // StartDecode never returns kDecodeToBeContinued with this backend.
+  return FXCODEC_STATUS::kError;
+#else
   bool succeeded = pJbig2Context->context_->Continue(pPause);
   return Decode(pJbig2Context, succeeded);
+#endif
 }
 
 }  // namespace fxcodec

@@ -62,6 +62,9 @@ declare_args() {
   # `pdf_enable_rust_bmp` requires Skia and Rust support.
   pdf_enable_rust_bmp = pdf_enable_rust_bmp_override
 
+  # Select the experimental Rust JBIG2 decoder instead of the C++ backend.
+  pdf_enable_rust_jbig2 = false
+
   # Build PDFium with Rust-based JPEG decoder. If enabled, it ensures that
   # PDFium doesn't depend on `libjpeg`.
   pdf_enable_rust_jpeg = pdf_enable_rust_jpeg_override
@@ -119,6 +122,10 @@ assert(
 assert(
     !pdf_enable_rust_bmp || (enable_rust && enable_rust_cxx),
     "pdf_enable_rust_bmp=true requires enable_rust=true and enable_rust_cxx=true")
+
+assert(
+    !pdf_enable_rust_jbig2 || (enable_rust && enable_rust_cxx),
+    "pdf_enable_rust_jbig2=true requires enable_rust=true and enable_rust_cxx=true")
 
 assert(
     !pdf_enable_rust_jpeg || (enable_rust && enable_rust_cxx),
