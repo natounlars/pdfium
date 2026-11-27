@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83075a8f_a27186c9",
+        "filename": ".gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5333726
+      },
+      "writtenOn": "2026-11-27T14:29:51Z",
+      "side": 1,
+      "message": "The entry is no longer required afer importing dependency to chromium\u0027s third_party/rust",
+      "parentUuid": "ced1f975_75cbe47d",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f703f2a2_ef7c2252",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2026-11-23T22:02:28Z",
       "side": 1,
       "message": "Lucasz - thoughts about working around pulling deps directly from github, instead of getting this crate through something like gnrt?",
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b8d656_e6f5a5fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5333726
+      },
+      "writtenOn": "2026-11-27T14:29:51Z",
+      "side": 1,
+      "message": "It was imported grom github source code on pdfium CL just to be able to provide a self-contained CL as PoC. I have updated it use it from Chromium\u0027s third_part/rust, after this chromium CL lands:\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/8868232",
+      "parentUuid": "f703f2a2_ef7c2252",
       "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2026-11-23T22:02:28Z",
       "side": 1,
       "message": "nope.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 15
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a3c1f9_76e35ac4",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5333726
+      },
+      "writtenOn": "2026-11-27T14:29:51Z",
+      "side": 1,
+      "message": "No longer required",
+      "parentUuid": "8d50ff64_1d79f767",
       "range": {
         "startLine": 285,
         "startChar": 0,
@@ -87,6 +153,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fba5e5_6992b2c2",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5333726
+      },
+      "writtenOn": "2026-11-27T14:29:51Z",
+      "side": 1,
+      "message": "Switched to `//third_party/rust/jbig2_decoder/v0_3:lib`, so a Chromium build uses Chromium’s copy and a standalone PDFium build uses the same label from the Rust mirror.",
+      "parentUuid": "b45b08f4_1cec265f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40c15145_4bab0499",
@@ -110,6 +200,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d3cf1b_be93e265",
+        "filename": "core/fxcodec/jbig2/jbig2_decoder_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5333726
+      },
+      "writtenOn": "2026-11-27T14:29:51Z",
+      "side": 1,
+      "message": "They’re deterministic but differ by backend: Rust leaves unused bits and row padding white; C++ fills the pitched row with the page’s default black pixel. The tests now check the exact bytes for each backend.”",
+      "parentUuid": "40c15145_4bab0499",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19dd5279_6d46792a",
@@ -123,6 +237,30 @@
       "writtenOn": "2026-11-23T22:02:28Z",
       "side": 1,
       "message": "gmock\u0027s EXPECT_THAT(dest, Elements are(0, ...)) is preferred.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "9e826faa474e86a5830dab6aadb87edab23edeb4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301459e0_13d907b0",
+        "filename": "core/fxcodec/jbig2/jbig2_decoder_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5333726
+      },
+      "writtenOn": "2026-11-27T14:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19dd5279_6d46792a",
       "range": {
         "startLine": 33,
         "startChar": 2,
