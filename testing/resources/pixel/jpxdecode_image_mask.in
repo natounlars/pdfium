@@ -1,0 +1,89 @@
+{{header}}
+{{object 1 0}} <<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+{{object 2 0}} <<
+  /Type /Pages
+  /Count 1
+  /Kids [3 0 R]
+>>
+endobj
+{{object 3 0}} <<
+  /Type /Page
+  /Parent 2 0 R
+  /Contents 4 0 R
+  /MediaBox [0 0 88 48]
+  /Resources <<
+    /XObject <<
+      /ImGray 5 0 R
+      /ImGrayMask 6 0 R
+    >>
+  >>
+>>
+endobj
+{{object 4 0}} <<
+  {{streamlen}}
+>>
+stream
+
+% 50% gray background rectangle
+q
+  0.5 0.5 0.5 rg
+  0 0 88 48 re
+  f
+Q
+
+% grayscale image
+q
+  32 0 0 32 8 8 cm
+  /ImGray Do
+Q
+
+% grayscale image used as an image mask, which is not supported for JPX
+% images. It is not drawn.
+q
+  0 0 1 rg
+  32 0 0 32 48 8 cm
+  /ImGrayMask Do
+Q
+
+endstream
+endobj
+
+% grayscale image
+{{object 5 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /BitsPerComponent 8
+  /ColorSpace /DeviceGray
+  /Filter /JPXDecode
+  /Height 4
+  /Width 4
+  {{streamlen}}
+>>
+stream
+{{include ../gray.jp2}}
+endstream
+endobj
+
+% grayscale image as an image mask
+{{object 6 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /ImageMask true
+  /Filter /JPXDecode
+  /Height 4
+  /Width 4
+  {{streamlen}}
+>>
+stream
+{{include ../gray.jp2}}
+endstream
+endobj
+
+{{xref}}
+{{trailer}}
+{{startxref}}
+%%EOF

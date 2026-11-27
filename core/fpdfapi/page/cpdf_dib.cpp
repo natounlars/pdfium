@@ -664,6 +664,13 @@ bool CPDF_DIB::CreateDCTDecoder(pdfium::span<const uint8_t> src_span,
 
 RetainPtr<CFX_DIBitmap> CPDF_DIB::LoadJpxBitmap(
     uint8_t resolution_levels_to_skip) {
+  // JPX image masks are not supported. LoadColorInfo() sets up no component
+  // data for an image mask, so a gray JPX image would leave `color_space_` set
+  // and `comp_data_` empty for LoadPalette().
+  if (image_mask_) {
+    return nullptr;
+  }
+
   std::unique_ptr<CJPX_Decoder> decoder =
       CJPX_Decoder::Create(stream_acc_->GetSpan(),
                            ColorSpaceOptionFromColorSpace(color_space_.Get()),
