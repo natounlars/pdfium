@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f82cbe_642b6987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5325928
+      },
+      "writtenOn": "2026-11-30T13:05:30Z",
+      "side": 1,
+      "message": "thestig@: PTAL. Reworked as you suggested: Chromium landed the move with a temporary forwarding header at the old path (crrev.com/c/8814220), and the brotli mirror now has it (ee1fadd). This CL rolls brotli to that revision and includes the header from src/c/include. Once it rolls into Chromium, I\u0027ll remove the forwarding header there.",
+      "revId": "d885b0b615f01db391832083d145e6534d552106",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
