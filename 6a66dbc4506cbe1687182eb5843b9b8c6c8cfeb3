@@ -50,6 +50,23 @@
       "message": "• Only JBig2EmbedderTest.Bug631912 (the one moving to pixel/) is the actual regression test for bug 631912. FPDFEditEmbedderTest.\n  GetBitmapForJBigImage was added later (in 0ac7b4ef4a6, \"Add experimental FPDFImageObj_GetRenderedBitmap() API.\") and just reused bug_631912.pdf \n  as a convenient PDF containing a JBIG2 image.\n  • Keep testing/resources/pixel/bug_631912.pdf (and its _expected_*.pdf.0.png files) named bug_631912 for the pixel test.\n  • Rename the remaining embedder-test fixture (instead of sharing from pixel/), e.g.:\n      • testing/resources/bug_631912.pdf → testing/resources/jbig2_image.pdf\n      • testing/resources/embedder_tests/bug_631912.png → testing/resources/embedder_tests/jbig2_image.png\n      • Update FPDFEditEmbedderTest.GetBitmapForJBigImage in fpdfsdk/fpdf_edit_embeddertest.cpp:4724-4738 to OpenDocument(\"jbig2_image.pdf\") and\n      CompareBitmap(bitmap.get(), \"jbig2_image\").\n      • Delete the now-unused testing/resources/embedder_tests/bug_631912_agg.png and testing/resources/embedder_tests/bug_631912_skia.png.\n  \n  \n  There are currently no testing/resources/*jbig* files, so jbig2_image.pdf / jbig2_image.png are free and accurately describe what              \n  GetBitmapForJBigImage actually uses them for.",
       "revId": "6a66dbc4506cbe1687182eb5843b9b8c6c8cfeb3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b9525e_2f9d7462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-30T18:19:47Z",
+      "side": 1,
+      "message": "Yes, thanks, this is the right place for this test to go. I can approve after a little clean-up.",
+      "revId": "6a66dbc4506cbe1687182eb5843b9b8c6c8cfeb3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
