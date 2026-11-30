@@ -7,6 +7,7 @@
 #include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_null.h"
+#include "core/fpdfapi/parser/cpdf_number.h"
 #include "core/fxcrt/check.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -89,4 +90,35 @@ TEST(IndirectObjectHolderTest, TemplateNewMethods) {
   // No longer UAF since NewIndirect<> returns retained objects.
   EXPECT_TRUE(dict->IsDictionary());
   EXPECT_TRUE(pArray->IsArray());
+}
+
+TEST(IndirectObjectHolderTest, ParsedObjectHasNoModifications) {
+  MockIndirectObjectHolder mock_holder;
+  EXPECT_CALL(mock_holder, ParseIndirectObject(::testing::_))
+      .WillOnce(
+          ::testing::WithArg<0>([](uint32_t objnum) -> RetainPtr<CPDF_Object> {
+            auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+            dict->SetNewFor<CPDF_Array>("Array")->AppendNew<CPDF_Number>(1);
+            return dict;
+          }));
+
+  RetainPtr<CPDF_Dictionary> dict =
+      ToDictionary(mock_holder.GetOrParseIndirectObject(1000));
+  ASSERT_TRUE(dict);
+  EXPECT_FALSE(dict->HasModifications());
+
+  dict->GetMutableArrayFor("Array")->AppendNew<CPDF_Number>(2);
+  EXPECT_TRUE(dict->HasModifications());
+}
+
+TEST(IndirectObjectHolderTest, AddedObjectHasModifications) {
+  MockIndirectObjectHolder mock_holder;
+  EXPECT_CALL(mock_holder, ParseIndirectObject(::testing::_)).Times(0);
+
+  EXPECT_TRUE(mock_holder.NewIndirect<CPDF_Dictionary>()->HasModifications());
+
+  auto replacement = pdfium::MakeRetain<CPDF_Null>();
+  ASSERT_TRUE(
+      mock_holder.ReplaceIndirectObjectIfHigherGeneration(1000, replacement));
+  EXPECT_TRUE(mock_holder.GetIndirectObject(1000)->HasModifications());
 }

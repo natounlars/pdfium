@@ -333,6 +333,36 @@ TEST(ParserTest, LoadCrossRefTable) {
   }
 }
 
+TEST(ParserTest, HasNonZeroGenerationNumber) {
+  {
+    static const unsigned char kXrefTable[] =
+        "xref \n"
+        "0 4 \n"
+        "0000000003 65535 f \n"
+        "0000000017 00000 n \n"
+        "0000000081 00000 n \n"
+        "0000000000 00007 f \n"
+        "trail";  // Needed to end cross ref table reading.
+    CPDF_TestParser parser;
+    ASSERT_TRUE(parser.InitTestFromBuffer(kXrefTable));
+    ASSERT_TRUE(parser.LoadCrossRefTable(/*pos=*/0, /*skip=*/false));
+    EXPECT_FALSE(parser.HasNonZeroGenerationNumber());
+  }
+  {
+    static const unsigned char kXrefTable[] =
+        "xref \n"
+        "0 3 \n"
+        "0000000000 65535 f \n"
+        "0000000017 00000 n \n"
+        "0000000081 00002 n \n"
+        "trail";  // Needed to end cross ref table reading.
+    CPDF_TestParser parser;
+    ASSERT_TRUE(parser.InitTestFromBuffer(kXrefTable));
+    ASSERT_TRUE(parser.LoadCrossRefTable(/*pos=*/0, /*skip=*/false));
+    EXPECT_TRUE(parser.HasNonZeroGenerationNumber());
+  }
+}
+
 TEST(ParserTest, ParseStartXRef) {
   CPDF_TestParser parser;
   std::string test_file =

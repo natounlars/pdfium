@@ -33,6 +33,7 @@ ByteString CPDF_Name::GetString() const {
 
 void CPDF_Name::SetString(const ByteString& str) {
   name_ = str;
+  SetModified();
 }
 
 CPDF_Name* CPDF_Name::AsMutableName() {
