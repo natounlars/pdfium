@@ -1394,8 +1394,14 @@ CXFA_Node* CXFA_Node::GetBindData() {
   return GetBindingNode();
 }
 
-std::vector<CXFA_Node*> CXFA_Node::GetBindItemsCopy() const {
-  return pdfium::ToVector<CXFA_Node*>(binding_nodes_);
+cppgc::Persistent<GCedVector<CXFA_Node>> CXFA_Node::GetBindItemsCopy() const {
+  cppgc::Persistent<GCedVector<CXFA_Node>> nodes =
+      cppgc::MakeGarbageCollected<GCedVector<CXFA_Node>>(
+          document_->GetHeap()->GetAllocationHandle());
+  for (auto& node : binding_nodes_) {
+    nodes->storage.push_back(node);
+  }
+  return nodes;
 }
 
 void CXFA_Node::AddBindItem(CXFA_Node* pFormNode) {
@@ -1479,7 +1485,9 @@ CXFA_Node* CXFA_Node::GetContainerNode() {
     }
 
     CXFA_Node* pFieldNode = nullptr;
-    for (auto* pFormNode : pDataNode->GetBindItemsCopy()) {
+    cppgc::Persistent<GCedVector<CXFA_Node>> items_copy =
+        pDataNode->GetBindItemsCopy();
+    for (auto& pFormNode : items_copy->storage) {
       if (!pFormNode || pFormNode->HasRemovedChildren()) {
         continue;
       }
