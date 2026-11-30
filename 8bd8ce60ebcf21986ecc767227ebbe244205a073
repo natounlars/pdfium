@@ -141,6 +141,24 @@
       "parentUuid": "229192eb_5d02f221",
       "revId": "8bd8ce60ebcf21986ecc767227ebbe244205a073",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2744eadb_51c371a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-30T22:25:09Z",
+      "side": 1,
+      "message": "Thanks for working through this issue in V8.",
+      "parentUuid": "f77334f0_57015bcf",
+      "revId": "8bd8ce60ebcf21986ecc767227ebbe244205a073",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
