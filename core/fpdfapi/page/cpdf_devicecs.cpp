@@ -71,6 +71,19 @@ std::optional<FX_RGB_STRUCT<float>> CPDF_DeviceCS::GetRGB(
   }
 }
 
+void CPDF_DeviceCS::GetDefaultValue(int iComponent,
+                                    float* value,
+                                    float* min,
+                                    float* max) const {
+  CPDF_ColorSpace::GetDefaultValue(iComponent, value, min, max);
+  // ISO 32000-1:2008 section 8.6.8 says the initial color has all components
+  // equal to 0.0 in DeviceGray and DeviceRGB, but is [0.0 0.0 0.0 1.0] in
+  // DeviceCMYK. That is black in all three color spaces.
+  if (GetFamily() == Family::kDeviceCMYK && iComponent == 3) {
+    *value = 1.0f;
+  }
+}
+
 void CPDF_DeviceCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
                                        pdfium::span<const uint8_t> src_span,
                                        int pixels,

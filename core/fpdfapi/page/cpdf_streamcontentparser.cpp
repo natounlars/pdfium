@@ -740,8 +740,7 @@ void CPDF_StreamContentParser::Handle_SetColorSpace_Fill() {
     return;
   }
 
-  cur_states_->mutable_color_state().GetMutableFillColor()->SetColorSpace(
-      std::move(pCS));
+  cur_states_->mutable_color_state().SetFillColorSpace(std::move(pCS));
 }
 
 void CPDF_StreamContentParser::Handle_SetColorSpace_Stroke() {
@@ -750,8 +749,7 @@ void CPDF_StreamContentParser::Handle_SetColorSpace_Stroke() {
     return;
   }
 
-  cur_states_->mutable_color_state().GetMutableStrokeColor()->SetColorSpace(
-      std::move(pCS));
+  cur_states_->mutable_color_state().SetStrokeColorSpace(std::move(pCS));
 }
 
 void CPDF_StreamContentParser::Handle_SetDash() {

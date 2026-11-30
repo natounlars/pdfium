@@ -735,3 +735,122 @@ TEST_F(FPDFEditPageEmbedderTest, GenerateContentClearsRenderContext) {
   int cont_rv = FPDF_RenderPage_Continue(page.get(), &pause);
   EXPECT_EQ(cont_rv, FPDF_RENDER_FAILED);
 }
+
+TEST_F(FPDFEditPageEmbedderTest, Bug572287932) {
+  // The page has a background, a row of filled boxes, a row of stroked lines
+  // and a row of image masks. Apart from the background, every object first
+  // sets red with `rg` / `RG`. All but the first object in the path rows then
+  // select a color space with `cs` / `CS` and paint without setting a color,
+  // so they must paint with the initial color of that color space.
+  struct Color {
+    unsigned int r;
+    unsigned int g;
+    unsigned int b;
+  };
+  static constexpr std::array<Color, 8> kExpectedColors = {{
+      {255, 0, 0},     // No `cs` / `CS`.
+      {0, 0, 0},       // DeviceRGB
+      {0, 0, 0},       // DeviceGray
+      {35, 31, 32},    // DeviceCMYK
+      {0, 0, 0},       // Lab
+      {0, 0, 255},     // Indexed
+      {0, 128, 128},   // Separation
+      {230, 128, 26},  // DeviceN
+  }};
+  static constexpr int kFirstFilledPathIndex = 1;
+  static constexpr int kFirstStrokedPathIndex = 9;
+  static constexpr int kExpectedObjectCount = 20;
+
+  ASSERT_TRUE(OpenDocument("bug_572287932.pdf"));
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+  ASSERT_EQ(kExpectedObjectCount, FPDFPage_CountObjects(page.get()));
+
+  // Of the image masks, only the DeviceRGB one is visible. The other two use
+  // Pattern color spaces, where the initial color paints nothing.
+  ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+  CompareBitmap(bitmap.get(), "bug_572287932");
+
+  int column = 0;
+  for (const Color& expected : kExpectedColors) {
+    SCOPED_TRACE(column);
+    unsigned int r;
+    unsigned int g;
+    unsigned int b;
+    unsigned int a;
+
+    FPDF_PAGEOBJECT filled =
+        FPDFPage_GetObject(page.get(), kFirstFilledPathIndex + column);
+    ASSERT_TRUE(FPDFPageObj_GetFillColor(filled, &r, &g, &b, &a));
+    EXPECT_EQ(expected.r, r);
+    EXPECT_EQ(expected.g, g);
+    EXPECT_EQ(expected.b, b);
+    EXPECT_EQ(255u, a);
+
+    FPDF_PAGEOBJECT stroked =
+        FPDFPage_GetObject(page.get(), kFirstStrokedPathIndex + column);
+    ASSERT_TRUE(FPDFPageObj_GetStrokeColor(stroked, &r, &g, &b, &a));
+    EXPECT_EQ(expected.r, r);
+    EXPECT_EQ(expected.g, g);
+    EXPECT_EQ(expected.b, b);
+    EXPECT_EQ(255u, a);
+
+    ++column;
+  }
+}
+
+TEST_F(FPDFEditPageEmbedderTest, Bug572287932SaveKeepsColor) {
+  // Regenerating the content stream must not change the color of an object
+  // that got its color from `cs` rather than from a color operator.
+  static constexpr int kDeviceRgbBoxIndex = 2;
+  static constexpr int kDeviceGrayBoxIndex = 3;
+
+  unsigned int rgb_box_r;
+  unsigned int rgb_box_g;
+  unsigned int rgb_box_b;
+  unsigned int gray_box_r;
+  unsigned int gray_box_g;
+  unsigned int gray_box_b;
+  unsigned int a;
+  {
+    ASSERT_TRUE(OpenDocument("bug_572287932.pdf"));
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+
+    FPDF_PAGEOBJECT rgb_box =
+        FPDFPage_GetObject(page.get(), kDeviceRgbBoxIndex);
+    ASSERT_TRUE(FPDFPageObj_GetFillColor(rgb_box, &rgb_box_r, &rgb_box_g,
+                                         &rgb_box_b, &a));
+    FPDF_PAGEOBJECT gray_box =
+        FPDFPage_GetObject(page.get(), kDeviceGrayBoxIndex);
+    ASSERT_TRUE(FPDFPageObj_GetFillColor(gray_box, &gray_box_r, &gray_box_g,
+                                         &gray_box_b, &a));
+
+    // An identity transform is enough to mark the content stream as dirty.
+    FPDFPageObj_Transform(rgb_box, 1, 0, 0, 1, 0, 0);
+    ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+    ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  }
+
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+
+  unsigned int r;
+  unsigned int g;
+  unsigned int b;
+  FPDF_PAGEOBJECT rgb_box =
+      FPDFPage_GetObject(saved_page.get(), kDeviceRgbBoxIndex);
+  ASSERT_TRUE(FPDFPageObj_GetFillColor(rgb_box, &r, &g, &b, &a));
+  EXPECT_EQ(rgb_box_r, r);
+  EXPECT_EQ(rgb_box_g, g);
+  EXPECT_EQ(rgb_box_b, b);
+
+  FPDF_PAGEOBJECT gray_box =
+      FPDFPage_GetObject(saved_page.get(), kDeviceGrayBoxIndex);
+  ASSERT_TRUE(FPDFPageObj_GetFillColor(gray_box, &r, &g, &b, &a));
+  EXPECT_EQ(gray_box_r, r);
+  EXPECT_EQ(gray_box_g, g);
+  EXPECT_EQ(gray_box_b, b);
+}

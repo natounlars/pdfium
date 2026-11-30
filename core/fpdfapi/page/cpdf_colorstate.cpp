@@ -76,6 +76,19 @@ bool CPDF_ColorState::HasStrokeColor() const {
   return pColor && !pColor->IsNull();
 }
 
+void CPDF_ColorState::SetFillColorSpace(RetainPtr<CPDF_ColorSpace> colorspace) {
+  ColorData* data = ref_.GetPrivateCopy();
+  data->fill_color_ref_ =
+      SetColorSpace(std::move(colorspace), data->fill_color_);
+}
+
+void CPDF_ColorState::SetStrokeColorSpace(
+    RetainPtr<CPDF_ColorSpace> colorspace) {
+  ColorData* data = ref_.GetPrivateCopy();
+  data->stroke_color_ref_ =
+      SetColorSpace(std::move(colorspace), data->stroke_color_);
+}
+
 void CPDF_ColorState::SetFillColor(RetainPtr<CPDF_ColorSpace> colorspace,
                                    std::vector<float> values) {
   ColorData* data = ref_.GetPrivateCopy();
@@ -108,6 +121,20 @@ void CPDF_ColorState::SetStrokePattern(RetainPtr<CPDF_Pattern> pattern,
   ColorData* data = ref_.GetPrivateCopy();
   data->stroke_color_ref_ =
       SetPattern(std::move(pattern), values, data->stroke_color_);
+}
+
+FX_COLORREF CPDF_ColorState::SetColorSpace(
+    RetainPtr<CPDF_ColorSpace> colorspace,
+    CPDF_Color& color) {
+  // CPDF_Color::SetColorSpace() also resets the color value to the initial
+  // value of `colorspace`. Keep the cached color ref in sync with it.
+  color.SetColorSpace(std::move(colorspace));
+  if (color.IsPattern()) {
+    // The initial color of a Pattern color space is a pattern that paints
+    // nothing. 0xFFFFFFFF is the unusable color, see FX_COLORREF.
+    return 0xFFFFFFFF;
+  }
+  return color.GetColorRef().value_or(0xFFFFFFFF);
 }
 
 std::optional<FX_COLORREF> CPDF_ColorState::SetColor(

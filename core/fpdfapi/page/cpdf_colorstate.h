@@ -42,6 +42,12 @@ class CPDF_ColorState {
   CPDF_Color* GetMutableStrokeColor();
   bool HasStrokeColor() const;
 
+  // Selects `colorspace` and resets the current color to the initial color of
+  // that color space, as the `cs` and `CS` operators require. See ISO
+  // 32000-1:2008 section 8.6.8.
+  void SetFillColorSpace(RetainPtr<CPDF_ColorSpace> colorspace);
+  void SetStrokeColorSpace(RetainPtr<CPDF_ColorSpace> colorspace);
+
   void SetFillColor(RetainPtr<CPDF_ColorSpace> colorspace,
                     std::vector<float> values);
   void SetStrokeColor(RetainPtr<CPDF_ColorSpace> colorspace,
@@ -73,6 +79,8 @@ class CPDF_ColorState {
     ~ColorData() override;
   };
 
+  FX_COLORREF SetColorSpace(RetainPtr<CPDF_ColorSpace> colorspace,
+                            CPDF_Color& color);
   std::optional<FX_COLORREF> SetColor(RetainPtr<CPDF_ColorSpace> colorspace,
                                       std::vector<float> values,
                                       CPDF_Color& color);
