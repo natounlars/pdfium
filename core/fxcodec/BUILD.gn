@@ -91,44 +91,9 @@ source_set("fxcodec") {
     "icc/icc_transform.h",
     "image_predictors.cpp",
     "image_predictors.h",
-    "jbig2/jbig2_arith_decoder.cpp",
-    "jbig2/jbig2_arith_decoder.h",
-    "jbig2/jbig2_arith_int_decoder.cpp",
-    "jbig2/jbig2_arith_int_decoder.h",
-    "jbig2/jbig2_bit_stream.cpp",
-    "jbig2/jbig2_bit_stream.h",
-    "jbig2/jbig2_context.cpp",
-    "jbig2/jbig2_context.h",
     "jbig2/jbig2_decoder.cpp",
     "jbig2/jbig2_decoder.h",
-    "jbig2/jbig2_define.h",
-    "jbig2/jbig2_document_context.cpp",
     "jbig2/jbig2_document_context.h",
-    "jbig2/jbig2_grd_proc.cpp",
-    "jbig2/jbig2_grd_proc.h",
-    "jbig2/jbig2_grrd_proc.cpp",
-    "jbig2/jbig2_grrd_proc.h",
-    "jbig2/jbig2_htrd_proc.cpp",
-    "jbig2/jbig2_htrd_proc.h",
-    "jbig2/jbig2_huffman_decoder.cpp",
-    "jbig2/jbig2_huffman_decoder.h",
-    "jbig2/jbig2_huffman_table.cpp",
-    "jbig2/jbig2_huffman_table.h",
-    "jbig2/jbig2_image.cpp",
-    "jbig2/jbig2_image.h",
-    "jbig2/jbig2_page.h",
-    "jbig2/jbig2_pattern_dict.cpp",
-    "jbig2/jbig2_pattern_dict.h",
-    "jbig2/jbig2_pdd_proc.cpp",
-    "jbig2/jbig2_pdd_proc.h",
-    "jbig2/jbig2_sdd_proc.cpp",
-    "jbig2/jbig2_sdd_proc.h",
-    "jbig2/jbig2_segment.cpp",
-    "jbig2/jbig2_segment.h",
-    "jbig2/jbig2_symbol_dict.cpp",
-    "jbig2/jbig2_symbol_dict.h",
-    "jbig2/jbig2_trd_proc.cpp",
-    "jbig2/jbig2_trd_proc.h",
     "jpeg/jpegmodule.cpp",
     "jpeg/jpegmodule.h",
     "jpx/cjpx_decoder.cpp",
@@ -156,6 +121,44 @@ source_set("fxcodec") {
     deps += [
       ":rust_jbig2_ffi",
       "//build/rust:cxx_cppdeps",
+    ]
+  } else {
+    sources += [
+      "jbig2/jbig2_arith_decoder.cpp",
+      "jbig2/jbig2_arith_decoder.h",
+      "jbig2/jbig2_arith_int_decoder.cpp",
+      "jbig2/jbig2_arith_int_decoder.h",
+      "jbig2/jbig2_bit_stream.cpp",
+      "jbig2/jbig2_bit_stream.h",
+      "jbig2/jbig2_context.cpp",
+      "jbig2/jbig2_context.h",
+      "jbig2/jbig2_define.h",
+      "jbig2/jbig2_document_context.cpp",
+      "jbig2/jbig2_grd_proc.cpp",
+      "jbig2/jbig2_grd_proc.h",
+      "jbig2/jbig2_grrd_proc.cpp",
+      "jbig2/jbig2_grrd_proc.h",
+      "jbig2/jbig2_htrd_proc.cpp",
+      "jbig2/jbig2_htrd_proc.h",
+      "jbig2/jbig2_huffman_decoder.cpp",
+      "jbig2/jbig2_huffman_decoder.h",
+      "jbig2/jbig2_huffman_table.cpp",
+      "jbig2/jbig2_huffman_table.h",
+      "jbig2/jbig2_image.cpp",
+      "jbig2/jbig2_image.h",
+      "jbig2/jbig2_page.h",
+      "jbig2/jbig2_pattern_dict.cpp",
+      "jbig2/jbig2_pattern_dict.h",
+      "jbig2/jbig2_pdd_proc.cpp",
+      "jbig2/jbig2_pdd_proc.h",
+      "jbig2/jbig2_sdd_proc.cpp",
+      "jbig2/jbig2_sdd_proc.h",
+      "jbig2/jbig2_segment.cpp",
+      "jbig2/jbig2_segment.h",
+      "jbig2/jbig2_symbol_dict.cpp",
+      "jbig2/jbig2_symbol_dict.h",
+      "jbig2/jbig2_trd_proc.cpp",
+      "jbig2/jbig2_trd_proc.h",
     ]
   }
   if (pdf_enable_brotli) {
@@ -281,9 +284,7 @@ pdfium_unittest_source_set("unittests") {
     "flate/flatemodule_unittest.cpp",
     "icc/icc_transform_unittest.cpp",
     "image_predictors_unittest.cpp",
-    "jbig2/jbig2_bit_stream_unittest.cpp",
     "jbig2/jbig2_decoder_unittest.cpp",
-    "jbig2/jbig2_image_unittest.cpp",
     "jpeg/jpegmodule_unittest.cpp",
     "jpx/jpx_unittest.cpp",
   ]
@@ -296,6 +297,13 @@ pdfium_unittest_source_set("unittests") {
     "../fxge",
   ]
   pdfium_root_dir = "../../"
+
+  if (!pdf_enable_rust_jbig2) {
+    sources += [
+      "jbig2/jbig2_bit_stream_unittest.cpp",
+      "jbig2/jbig2_image_unittest.cpp",
+    ]
+  }
 
   if (pdf_enable_xfa) {
     sources += [

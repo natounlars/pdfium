@@ -26,6 +26,7 @@ class Jbig2Context {
   Jbig2Context();
   ~Jbig2Context();
 
+#if !defined(PDF_ENABLE_RUST_JBIG2)
   uint32_t width_ = 0;
   uint32_t height_ = 0;
   uint64_t global_key_ = 0;
@@ -35,6 +36,7 @@ class Jbig2Context {
   pdfium::raw_span<uint8_t> dest_buf_;
   uint32_t dest_pitch_ = 0;
   std::unique_ptr<CJBig2_Context> context_;
+#endif
 };
 
 class Jbig2Decoder {

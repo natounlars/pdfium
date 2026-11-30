@@ -7,6 +7,9 @@
 #ifndef CORE_FXCODEC_JBIG2_JBIG2_DOCUMENT_CONTEXT_H_
 #define CORE_FXCODEC_JBIG2_JBIG2_DOCUMENT_CONTEXT_H_
 
+#if defined(PDF_ENABLE_RUST_JBIG2)
+class JBig2_DocumentContext {};
+#else
 #include <stdint.h>
 
 #include <list>
@@ -33,5 +36,6 @@ class JBig2_DocumentContext {
  private:
   std::list<CJBig2_CachePair> symbol_dict_cache_;
 };
+#endif  // defined(PDF_ENABLE_RUST_JBIG2)
 
 #endif  // CORE_FXCODEC_JBIG2_JBIG2_DOCUMENT_CONTEXT_H_

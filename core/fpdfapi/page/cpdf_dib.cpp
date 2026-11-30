@@ -266,8 +266,15 @@ CPDF_DIB::LoadState CPDF_DIB::ContinueLoadDIBBase(PauseIndicatorIface* pPause) {
   }
 
   FXCODEC_STATUS iDecodeStatus;
-  if (!jbig_2context_) {
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  const bool start_decode = true;
+#else
+  const bool start_decode = !jbig_2context_;
+#endif
+  if (start_decode) {
+#if !defined(PDF_ENABLE_RUST_JBIG2)
     jbig_2context_ = std::make_unique<Jbig2Context>();
+#endif
     if (stream_acc_->GetImageParam()) {
       RetainPtr<const CPDF_Stream> pGlobals =
           stream_acc_->GetImageParam()->GetStreamFor("JBIG2Globals");
@@ -276,24 +283,23 @@ CPDF_DIB::LoadState CPDF_DIB::ContinueLoadDIBBase(PauseIndicatorIface* pPause) {
         global_acc_->LoadAllDataFiltered();
       }
     }
-    uint64_t nSrcKey = 0;
-    pdfium::span<const uint8_t> pSrcSpan;
-    if (stream_acc_) {
-      pSrcSpan = stream_acc_->GetSpan();
-      nSrcKey = stream_acc_->KeyForCache();
-    }
-    uint64_t nGlobalKey = 0;
-    pdfium::span<const uint8_t> pGlobalSpan;
-    if (global_acc_) {
-      pGlobalSpan = global_acc_->GetSpan();
-      nGlobalKey = global_acc_->KeyForCache();
-    }
+    const auto src = stream_acc_->GetSpan();
+    const auto globals =
+        global_acc_ ? global_acc_->GetSpan() : pdfium::span<const uint8_t>();
     const bool reject_large_regions_when_fuzzing = false;
+#if defined(PDF_ENABLE_RUST_JBIG2)
+    iDecodeStatus = Jbig2Decoder::StartDecode(
+        nullptr, nullptr, GetWidth(), GetHeight(), src, 0, globals, 0,
+        cached_bitmap_->GetWritableBuffer(), cached_bitmap_->GetPitch(),
+        nullptr, reject_large_regions_when_fuzzing);
+#else
     iDecodeStatus = Jbig2Decoder::StartDecode(
         jbig_2context_.get(), document_->GetOrCreateCodecContext(), GetWidth(),
-        GetHeight(), pSrcSpan, nSrcKey, pGlobalSpan, nGlobalKey,
+        GetHeight(), src, stream_acc_->KeyForCache(), globals,
+        global_acc_ ? global_acc_->KeyForCache() : 0,
         cached_bitmap_->GetWritableBuffer(), cached_bitmap_->GetPitch(), pPause,
         reject_large_regions_when_fuzzing);
+#endif
   } else {
     iDecodeStatus = Jbig2Decoder::ContinueDecode(jbig_2context_.get(), pPause);
   }

@@ -9,13 +9,14 @@
 #include <algorithm>
 #include <utility>
 
-#include "core/fxcodec/jbig2/jbig2_context.h"
-#include "core/fxcodec/jbig2/jbig2_document_context.h"
 #include "core/fxcrt/fx_2d_size.h"
-#include "core/fxcrt/span_util.h"
 
 #if defined(PDF_ENABLE_RUST_JBIG2)
 #include "core/fxcodec/jbig2/rust_jbig2_ffi.rs.h"
+#else
+#include "core/fxcodec/jbig2/jbig2_context.h"
+#include "core/fxcodec/jbig2/jbig2_document_context.h"
+#include "core/fxcrt/span_util.h"
 #endif
 
 namespace fxcodec {
