@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9e7e378_a122d233",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-30T22:36:00Z",
+      "side": 1,
+      "message": "e.g. https://chromium.googlesource.com/chromium/deps/nasm.git/+log/525a09a81..54b1dcf79",
+      "parentUuid": "70b73812_4da30ab5",
+      "revId": "0681feca61fab6b01a2f5c23387896ad42a55e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8d749dd_ce100479",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
