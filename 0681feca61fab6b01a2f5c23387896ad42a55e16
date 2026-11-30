@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3e5b91_c203f872",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-30T22:29:51Z",
+      "side": 1,
+      "message": "No commit log links here and below?",
+      "revId": "0681feca61fab6b01a2f5c23387896ad42a55e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d749dd_ce100479",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-11-30T22:29:51Z",
+      "side": 1,
+      "message": "Should be the same as line 27?",
+      "revId": "0681feca61fab6b01a2f5c23387896ad42a55e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
