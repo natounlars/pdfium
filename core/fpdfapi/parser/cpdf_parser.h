@@ -105,6 +105,10 @@ class CPDF_Parser {
   }
   bool IsObjectFree(uint32_t objnum) const;
 
+  // Returns whether an object in the file has a generation number other than
+  // 0.
+  bool HasNonZeroGenerationNumber() const;
+
   int GetFileVersion() const { return file_version_; }
   bool IsXRefStream() const { return xref_stream_; }
 
