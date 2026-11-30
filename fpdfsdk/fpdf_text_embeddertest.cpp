@@ -2594,21 +2594,27 @@ TEST_F(FPDFTextEmbedderTest, ActualTextOnRtlGlyphsWithNumbersAndPunctuation) {
   static constexpr auto kExpectedText = std::to_array<unsigned short>(
       {// בין (literal text):
        0x05d1, 0x05d9, 0x05df, '\r', '\n',
-       // TODO(crbug.com/525087036): Should be {0x05d1, 0x05d9, 0x05df}.
-       0x05df, 0x05d9, 0x05d1, '\r', '\n',
+       // בין (/ActualText in logical order):
+       0x05d1, 0x05d9, 0x05df, '\r', '\n',
+       // ב'ין. (/ActualText with neutral punctuation, in logical order):
+       0x05d1, '\'', 0x05d9, 0x05df, '.', '\r', '\n',
        // TODO(crbug.com/525087036): Should be
-       // {0x05d1, '\'', 0x05d9, 0x05df, '.'}.
-       0x05d1, '\'', 0x05df, 0x05d9, '.', '\r', '\n',
-       // TODO(crbug.com/525087036): Should be
-       // {0x05d1, 0x05d9, 0x05df, '1', '2', '3'}.
-       0x05df, 0x05d9, 0x05d1, '3', '2', '1', '\r', '\n',
+       // {0x05d1, 0x05d9, 0x05df, '1', '2', '3'}. The Hebrew characters are
+       // now in logical order, but the digits still get reversed by the RTL
+       // segment handling in CloseTempLine().
+       0x05d1, 0x05d9, 0x05df, '3', '2', '1', '\r', '\n',
        // TODO(crbug.com/525087036): Should be {'H', 'e', 'l', 'l', 'o', ' ',
-       // 'w', 'o', 'r', 'l', 'd', ' ', 0x05d1, 0x05d9, 0x05df, '.'}.
-       'H', 'e', 'l', 'l', 'o', ' ', 'w', 'o', 'r', 'l', 'd', ' ', '.', 0x05df,
-       0x05d9, 0x05d1, '\r', '\n',
+       // 'w', 'o', 'r', 'l', 'd', ' ', 0x05d1, 0x05d9, 0x05df, '.'}. The
+       // Hebrew characters are now in logical order, but the trailing '.'
+       // still gets reordered ahead of them by the RTL segment handling in
+       // CloseTempLine().
+       'H', 'e', 'l', 'l', 'o', ' ', 'w', 'o', 'r', 'l', 'd', ' ', '.', 0x05d1,
+       0x05d9, 0x05df, '\r', '\n',
        // TODO(crbug.com/525087036): Should be
-       // {'1', '-', ' ', 0x05d1, 0x05d9, 0x05df}.
-       '-', '1', ' ', 0x05df, 0x05d9, 0x05d1, '\0'});
+       // {'1', '-', ' ', 0x05d1, 0x05d9, 0x05df}. The Hebrew characters are
+       // now in logical order, but the leading "1-" still gets reordered
+       // after the space by the RTL segment handling in CloseTempLine().
+       '-', '1', ' ', 0x05d1, 0x05d9, 0x05df, '\0'});
   static constexpr int kExpectedTextSize = std::size(kExpectedText);
 
   unsigned short buffer[128] = {};

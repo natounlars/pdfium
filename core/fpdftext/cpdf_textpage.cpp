@@ -1138,9 +1138,15 @@ void CPDF_TextPage::ProcessTransformedTextObjects() {
     const size_t orig_buf_index = temp_text_buf_.GetLength();
     if (ePreMKC == MarkedContentState::kDelay) {
       if (ProcessMarkedContent(obj)) {
-        // TODO(thestig): It would be nicer if there was a way to avoid doing
-        // this second reversal.
         ReverseTempTextBufs(orig_char_list_index, orig_buf_index);
+        // After pre-reversal the characters are no longer in logical order,
+        // so CloseTempLine() must apply its normal RTL segment reversal to
+        // restore it. Retag them as kPiece so they do not trigger the
+        // "ActualText is already in logical order" shortcut there, which
+        // would otherwise leave the pre-reversed order in the output.
+        for (size_t i = orig_char_list_index; i < temp_char_list_.size(); ++i) {
+          temp_char_list_[i].set_char_type(CharType::kPiece);
+        }
       }
       prev_text_obj_ = text_obj;
       prev_matrix_ = form_matrix;
