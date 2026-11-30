@@ -11,6 +11,7 @@
 #include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
+#include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
 #include "public/fpdf_doc.h"
 #include "public/fpdfview.h"
@@ -168,7 +169,45 @@ class TestAsyncLoader final : public FX_DOWNLOADHINTS, FX_FILEAVAIL {
 
 }  // namespace
 
-class FPDFDataAvailEmbedderTest : public EmbedderTest {};
+class FPDFDataAvailEmbedderTest : public EmbedderTest {
+ protected:
+  // Checks the pages of linearized_page_widths.pdf in the given order, making
+  // only the data each check asks for available, and loads each page once it
+  // is available. Then loads all of them again. Every page of that file is
+  // 100 + 10 * page index points wide, so the width tells which page loaded.
+  void LoadPagesInOrder(pdfium::span<const int> page_indices) {
+    TestAsyncLoader loader("linearized_page_widths.pdf");
+    loader.set_is_new_data_available(false);
+    CreateAvail(loader.file_avail(), loader.file_access());
+    while (PDF_DATA_AVAIL != FPDFAvail_IsDocAvail(avail(), loader.hints())) {
+      loader.FlushRequestedData();
+    }
+    SetDocumentFromAvail();
+    ASSERT_TRUE(document());
+    ASSERT_EQ(PDF_LINEARIZED, FPDFAvail_IsLinearized(avail()));
+
+    for (int page_index : page_indices) {
+      loader.ClearRequestedSegments();
+      int status = PDF_DATA_NOTAVAIL;
+      while (status == PDF_DATA_NOTAVAIL) {
+        loader.FlushRequestedData();
+        status = FPDFAvail_IsPageAvail(avail(), page_index, loader.hints());
+      }
+      ASSERT_EQ(PDF_DATA_AVAIL, status);
+      ScopedFPDFPage page(FPDF_LoadPage(document(), page_index));
+      ASSERT_TRUE(page);
+      EXPECT_FLOAT_EQ(100 + 10 * page_index, FPDF_GetPageWidthF(page.get()))
+          << "page index " << page_index;
+    }
+
+    for (int page_index : page_indices) {
+      ScopedFPDFPage page(FPDF_LoadPage(document(), page_index));
+      ASSERT_TRUE(page);
+      EXPECT_FLOAT_EQ(100 + 10 * page_index, FPDF_GetPageWidthF(page.get()))
+          << "page index " << page_index << ", loaded again";
+    }
+  }
+};
 
 TEST_F(FPDFDataAvailEmbedderTest, TrailerUnterminated) {
   // Document must load without crashing but is too malformed to be available.
@@ -282,6 +321,25 @@ TEST_F(FPDFDataAvailEmbedderTest, LoadSecondPageIfLinearizedWithHints) {
   loader.set_is_new_data_available(false);
   ScopedFPDFPage page(FPDF_LoadPage(document(), kSecondPageNum));
   EXPECT_TRUE(page);
+}
+
+TEST_F(FPDFDataAvailEmbedderTest, LoadPagesInOrderIfLinearizedWithHints) {
+  static constexpr int kPageIndices[] = {0, 1, 2, 3, 4, 5};
+  LoadPagesInOrder(kPageIndices);
+}
+
+TEST_F(FPDFDataAvailEmbedderTest, LoadEarlierPagesIfLinearizedWithHints) {
+  // Checking page 8 walks the page tree past pages 1 to 7 before their data is
+  // available.
+  static constexpr int kPageIndices[] = {0, 8, 1, 2, 3};
+  LoadPagesInOrder(kPageIndices);
+}
+
+TEST_F(FPDFDataAvailEmbedderTest, LoadPageAgainIfLinearizedWithHints) {
+  // Page 4 loads correctly at first. Checking page 2 and then page 6 must not
+  // change which page loads for page 4.
+  static constexpr int kPageIndices[] = {0, 4, 2, 6};
+  LoadPagesInOrder(kPageIndices);
 }
 
 TEST_F(FPDFDataAvailEmbedderTest, LoadInfoAfterReceivingWholeDocument) {

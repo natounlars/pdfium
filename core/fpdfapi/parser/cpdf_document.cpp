@@ -392,7 +392,12 @@ RetainPtr<const CPDF_Dictionary> CPDF_Document::GetPageDictionary(int iPage) {
     return nullptr;
   }
 
-  if (tree_traversal_.empty()) {
+  // A page before `next_page_to_traverse_` is not in `page_list_` when the
+  // traversal skipped it, e.g. because its data was not available yet. The
+  // traversal cannot go back, so start over from the root. Otherwise, moving
+  // `next_page_to_traverse_` back would make the traversal assign the pages it
+  // visits next to the wrong indices.
+  if (tree_traversal_.empty() || iPage < next_page_to_traverse_) {
     ResetTraversal();
     tree_traversal_.emplace_back(std::move(pPages));
   }
