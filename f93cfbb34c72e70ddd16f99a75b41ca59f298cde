@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38415868_de9dcdc4",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-11-30T18:23:22Z",
+      "side": 1,
+      "message": "nit: move to line 124, and add a heading ### Image decoders\n\nIdeally there would be descriptions of the 3 (4?) other pdf_enable_ flags, but that\u0027s a job for someone else...",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
