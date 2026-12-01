@@ -13,6 +13,7 @@
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
+#include "core/fxcrt/stl_util.h"
 #include "third_party/brotli/include/brotli/decode.h"
 
 namespace {
@@ -74,7 +75,7 @@ DataAndBytesConsumed BrotliDecoder::Decode(pdfium::span<const uint8_t> src_span,
       return fxcodec::ApplyPredictor(
           std::move(decoded_buffer), predictor_value, colors,
           bits_per_component, columns,
-          static_cast<uint32_t>(src_span.subspan(available_in).size()));
+          fxcrt::CollectionSize<uint32_t>(src_span.subspan(available_in)));
     }
     return {DataVector<uint8_t>(), FX_INVALID_OFFSET};
   }
