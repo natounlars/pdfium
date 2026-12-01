@@ -37,6 +37,7 @@
 #include "core/fxcrt/fx_string.h"
 #include "core/fxcrt/scoped_set_insertion.h"
 #include "core/fxcrt/span.h"
+#include "core/fxcrt/try_cast.h"
 
 using ObjectType = CPDF_CrossRefTable::ObjectType;
 using ObjectInfo = CPDF_CrossRefTable::ObjectInfo;
@@ -968,20 +969,21 @@ void CPDF_Parser::ProcessCrossRefStreamEntry(
   }
 
   if (type == ObjectType::kFree) {
-    const uint32_t gen_num = GetThirdXRefStreamEntry(entry_span, field_widths);
-    if (pdfium::IsValueInRangeForNumericType<uint16_t>(gen_num)) {
-      cross_ref_table_->SetFree(obj_num, gen_num);
+    if (std::optional<uint16_t> gen_num = pdfium::try_cast<uint16_t>(
+            GetThirdXRefStreamEntry(entry_span, field_widths))) {
+      cross_ref_table_->SetFree(obj_num, *gen_num);
     }
     return;
   }
 
   if (type == ObjectType::kNormal) {
-    const uint32_t offset = GetSecondXRefStreamEntry(entry_span, field_widths);
-    const uint32_t gen_num = GetThirdXRefStreamEntry(entry_span, field_widths);
-    if (pdfium::IsValueInRangeForNumericType<FX_FILESIZE>(offset) &&
-        pdfium::IsValueInRangeForNumericType<uint16_t>(gen_num)) {
-      cross_ref_table_->AddNormal(obj_num, gen_num, /*is_object_stream=*/false,
-                                  offset);
+    std::optional<FX_FILESIZE> offset = pdfium::try_cast<FX_FILESIZE>(
+        GetSecondXRefStreamEntry(entry_span, field_widths));
+    std::optional<uint16_t> gen_num = pdfium::try_cast<uint16_t>(
+        GetThirdXRefStreamEntry(entry_span, field_widths));
+    if (offset && gen_num) {
+      cross_ref_table_->AddNormal(obj_num, *gen_num, /*is_object_stream=*/false,
+                                  *offset);
     }
     return;
   }

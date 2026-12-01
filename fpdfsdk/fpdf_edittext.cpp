@@ -36,6 +36,7 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
+#include "core/fxcrt/try_cast.h"
 #include "core/fxcrt/utf16.h"
 #include "core/fxge/cfx_fontmgr.h"
 #include "core/fxge/cfx_renderdevice.h"
@@ -840,11 +841,12 @@ FPDFFont_GetGlyphPath(FPDF_FONT font, uint32_t glyph, float font_size) {
     return nullptr;
   }
 
-  if (!pdfium::IsValueInRangeForNumericType<wchar_t>(glyph)) {
+  std::optional<wchar_t> maybe_glyph = pdfium::try_cast<wchar_t>(glyph);
+  if (!maybe_glyph) {
     return nullptr;
   }
 
-  uint32_t charcode = pFont->CharCodeFromUnicode(static_cast<wchar_t>(glyph));
+  uint32_t charcode = pFont->CharCodeFromUnicode(*maybe_glyph);
   static constexpr float kCharCodePosition = 0;
   std::vector<TextCharPos> pos = pFont->GetCharPosList(
       pdfium::span_from_ref(charcode), pdfium::span_from_ref(kCharCodePosition),
