@@ -21,6 +21,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_safe_types.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/to_underlying.h"
 #include "core/fxcrt/zip.h"
@@ -114,7 +115,7 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
     out = ArgbEncode(0xff, in.r, in.g, in.b);
   }
   int32_t pal_index = bc_index_;
-  if (trans_index_ >= static_cast<int>(argb_pal.size())) {
+  if (trans_index_ >= pdfium::checked_cast<int>(argb_pal.size())) {
     trans_index_ = -1;
   }
   if (trans_index_ != -1) {
@@ -123,7 +124,7 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
       pal_index = trans_index_;
     }
   }
-  if (pal_index >= static_cast<int>(argb_pal.size())) {
+  if (pal_index >= pdfium::checked_cast<int>(argb_pal.size())) {
     return false;
   }
   if (!delegate_->PrepareScanlineResampling(
