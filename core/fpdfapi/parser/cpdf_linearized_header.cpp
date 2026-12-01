@@ -18,6 +18,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/ptr_util.h"
+#include "core/fxcrt/try_cast.h"
 
 namespace {
 
@@ -36,11 +37,8 @@ bool IsValidNumericDictionaryValue(const CPDF_Dictionary* dict,
   if (!pNum || !pNum->IsInteger()) {
     return false;
   }
-  const int raw_value = pNum->GetInteger();
-  if (!pdfium::IsValueInRangeForNumericType<T>(raw_value)) {
-    return false;
-  }
-  return static_cast<T>(raw_value) >= min_value;
+  std::optional<T> val = pdfium::try_cast<T>(pNum->GetInteger());
+  return val.has_value() && *val >= min_value;
 }
 
 bool IsLinearizedHeaderValid(const CPDF_LinearizedHeader* header,

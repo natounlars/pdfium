@@ -47,6 +47,7 @@
 #include "core/fxcrt/scoped_set_insertion.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
+#include "core/fxcrt/try_cast.h"
 #include "core/fxge/cfx_graphstate.h"
 #include "core/fxge/cfx_graphstatedata.h"
 
@@ -563,11 +564,7 @@ std::vector<float> CPDF_StreamContentParser::GetNumbers(size_t count) const {
 }
 
 std::optional<int> CPDF_StreamContentParser::GetInteger(uint32_t index) const {
-  float num = GetNumber(index);
-  if (!pdfium::IsValueInRangeForNumericType<int>(num)) {
-    return std::nullopt;
-  }
-  return static_cast<int>(num);
+  return pdfium::try_cast<int>(GetNumber(index));
 }
 
 CFX_PointF CPDF_StreamContentParser::GetPoint(uint32_t index) const {
