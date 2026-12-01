@@ -34,6 +34,24 @@
       "parentUuid": "5807344c_8704f731",
       "revId": "0b5d0c277d478ccdd0af7e11ee9c846ad2462c9e",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397fd708_16317362",
+        "filename": "core/fxge/cfx_face.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-01T17:30:19Z",
+      "side": 1,
+      "message": "Ok, will put back into anon namespace and have the fortesting method just call it from within the .cpp file.",
+      "parentUuid": "864f536d_199cc4ca",
+      "revId": "0b5d0c277d478ccdd0af7e11ee9c846ad2462c9e",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
