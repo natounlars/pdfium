@@ -10,8 +10,10 @@
 
 #include <algorithm>
 #include <array>
+#include <functional>
 #include <iterator>
 
+#include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_system.h"
 
@@ -367,6 +369,16 @@ void CFX_Path::AppendPoint(const CFX_PointF& point, Point::Type type) {
 
 void CFX_Path::AppendPointAndClose(const CFX_PointF& point, Point::Type type) {
   points_.emplace_back(point, type, /*close=*/true);
+}
+
+void CFX_Path::AppendPoints(pdfium::span<const Point> points) {
+  if (points.empty()) {
+    return;
+  }
+  pdfium::span<const Point> existing(points_);
+  DCHECK(std::less_equal{}(existing.end(), points.begin()) ||
+         std::greater_equal{}(existing.begin(), points.end()));
+  points_.insert(points_.end(), points.begin(), points.end());
 }
 
 void CFX_Path::AppendLine(const CFX_PointF& pt1, const CFX_PointF& pt2) {
