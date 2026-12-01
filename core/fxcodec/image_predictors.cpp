@@ -252,7 +252,7 @@ const DataAndBytesConsumed ApplyPredictor(DataVector<uint8_t> decoded_buf,
                                           int colors,
                                           int bits_per_component,
                                           int columns,
-                                          uint32_t bytes_consumed) {
+                                          size_t bytes_consumed) {
   PredictorType predictor_type = GetPredictor(predictor);
   switch (predictor_type) {
     case PredictorType::kNone: {

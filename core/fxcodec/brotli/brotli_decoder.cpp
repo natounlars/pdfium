@@ -71,11 +71,9 @@ DataAndBytesConsumed BrotliDecoder::Decode(pdfium::span<const uint8_t> src_span,
     }
     if (result == BROTLI_DECODER_RESULT_SUCCESS) {
       decoded_buffer.resize(total_out);
-      return fxcodec::ApplyPredictor(
-          std::move(decoded_buffer), predictor_value, colors,
-          bits_per_component, columns,
-          pdfium::checked_cast<uint32_t>(
-              src_span.subspan(available_in).size()));
+      return fxcodec::ApplyPredictor(std::move(decoded_buffer), predictor_value,
+                                     colors, bits_per_component, columns,
+                                     src_span.subspan(available_in).size());
     }
     return {DataVector<uint8_t>(), FX_INVALID_OFFSET};
   }

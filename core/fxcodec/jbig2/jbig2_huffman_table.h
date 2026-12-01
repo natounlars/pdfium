@@ -55,7 +55,7 @@ class CJBig2_HuffmanTable {
   ~CJBig2_HuffmanTable();
 
   bool IsHTOOB() const { return HTOOB; }
-  uint32_t Size() const { return NTEMP; }
+  size_t Size() const { return NTEMP; }
   const std::vector<JBig2HuffmanCode>& GetCODES() const { return CODES; }
   const std::vector<int>& GetRANGELEN() const { return RANGELEN; }
   const std::vector<int>& GetRANGELOW() const { return RANGELOW; }
@@ -77,7 +77,7 @@ class CJBig2_HuffmanTable {
 
   bool ok_ = false;
   bool HTOOB = false;
-  uint32_t NTEMP = 0;
+  size_t NTEMP = 0;
   std::vector<JBig2HuffmanCode> CODES;
   std::vector<int> RANGELEN;
   std::vector<int> RANGELOW;

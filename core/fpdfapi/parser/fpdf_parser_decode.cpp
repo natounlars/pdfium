@@ -326,8 +326,7 @@ DataAndBytesConsumed RunLengthDecode(pdfium::span<const uint8_t> src_span) {
       i += 2;
     }
   }
-  return {std::move(dest_buf),
-          pdfium::checked_cast<uint32_t>(std::min(i + 1, src_span.size()))};
+  return {std::move(dest_buf), std::min(i + 1, src_span.size())};
 }
 
 std::unique_ptr<ScanlineDecoder> CreateFaxDecoder(
@@ -475,7 +474,7 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
     RetainPtr<const CPDF_Dictionary> pParam =
         ToDictionary(decoder_array[i].second);
     DataVector<uint8_t> new_buf;
-    uint32_t bytes_consumed = FX_INVALID_OFFSET;
+    size_t bytes_consumed = FX_INVALID_OFFSET;
     if (decoder == "Crypt") {
       continue;
     }
@@ -511,25 +510,28 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
       DataAndBytesConsumed decode_result = RunLengthDecode(last_span);
       new_buf = std::move(decode_result.data);
       bytes_consumed = decode_result.bytes_consumed;
-    }
+    } else {
+      bool handled_brotli = false;
 #if defined(PDF_ENABLE_BROTLI)
-    else if (decoder == "BrotliDecode" && BrotliDecoder::GetBrotliEnabled()) {
-      DataAndBytesConsumed decode_result =
-          BrotliDecode(last_span, pParam, estimated_size);
-      new_buf = std::move(decode_result.data);
-      bytes_consumed = decode_result.bytes_consumed;
-    }
-#endif
-    else {
-      // If we get here, assume it's an image decoder.
-      if (decoder == "DCT") {
-        decoder = "DCTDecode";
-      } else if (decoder == "CCF") {
-        decoder = "CCITTFaxDecode";
+      if (decoder == "BrotliDecode" && BrotliDecoder::GetBrotliEnabled()) {
+        DataAndBytesConsumed decode_result =
+            BrotliDecode(last_span, pParam, estimated_size);
+        new_buf = std::move(decode_result.data);
+        bytes_consumed = decode_result.bytes_consumed;
+        handled_brotli = true;
       }
-      result.image_encoding = std::move(decoder);
-      result.image_params = std::move(pParam);
-      return result;
+#endif
+      if (!handled_brotli) {
+        // If we get here, assume it's an image decoder.
+        if (decoder == "DCT") {
+          decoder = "DCTDecode";
+        } else if (decoder == "CCF") {
+          decoder = "CCITTFaxDecode";
+        }
+        result.image_encoding = std::move(decoder);
+        result.image_params = std::move(pParam);
+        return result;
+      }
     }
     if (bytes_consumed == FX_INVALID_OFFSET) {
       return std::nullopt;

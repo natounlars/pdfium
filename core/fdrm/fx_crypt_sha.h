@@ -16,7 +16,7 @@
 
 struct CryptSha1Context {
   uint64_t total_bytes;
-  uint32_t blkused;  // Constrained to [0, 64).
+  size_t blkused;  // Constrained to [0, 64).
   std::array<uint32_t, 5> h;
   std::array<uint8_t, 64> block;
 };
