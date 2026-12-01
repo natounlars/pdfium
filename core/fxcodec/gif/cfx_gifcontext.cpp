@@ -114,7 +114,7 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
     out = ArgbEncode(0xff, in.r, in.g, in.b);
   }
   int32_t pal_index = bc_index_;
-  if (trans_index_ >= static_cast<int>(argb_pal.size())) {
+  if (trans_index_ >= fxcrt::CollectionSize<int>(argb_pal)) {
     trans_index_ = -1;
   }
   if (trans_index_ != -1) {
@@ -123,7 +123,7 @@ bool CFX_GifContext::GetRecordPosition(uint32_t cur_pos,
       pal_index = trans_index_;
     }
   }
-  if (pal_index >= static_cast<int>(argb_pal.size())) {
+  if (pal_index >= fxcrt::CollectionSize<int>(argb_pal)) {
     return false;
   }
   if (!delegate_->PrepareScanlineResampling(
