@@ -21,19 +21,9 @@
 #include "core/fpdfapi/render/cpdf_renderstatus.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/span_util.h"
+#include "core/fxcrt/try_cast.h"
 #include "core/fxge/cfx_renderdevice.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
-
-namespace {
-
-std::optional<int> CheckedFloatToInt(float value) {
-  if (!pdfium::IsValueInRangeForNumericType<int>(value)) {
-    return std::nullopt;
-  }
-  return static_cast<int>(value);
-}
-
-}  // namespace
 
 // static
 RetainPtr<CFX_DIBitmap> CPDF_RenderTiling::DrawPatternBitmap(
@@ -123,13 +113,13 @@ RetainPtr<CFX_DIBitmap> CPDF_RenderTiling::Draw(
 
   CFX_FloatRect clip_box_p =
       mtPattern2Device.GetInverse().TransformRect(CFX_FloatRect(clip_box));
-  std::optional<int> maybe_min_col = CheckedFloatToInt(
+  std::optional<int> maybe_min_col = pdfium::try_cast<int>(
       std::ceil((clip_box_p.left - pPattern->bbox().right) / x_step));
-  std::optional<int> maybe_max_col = CheckedFloatToInt(
+  std::optional<int> maybe_max_col = pdfium::try_cast<int>(
       std::floor((clip_box_p.right - pPattern->bbox().left) / x_step));
-  std::optional<int> maybe_min_row = CheckedFloatToInt(
+  std::optional<int> maybe_min_row = pdfium::try_cast<int>(
       std::ceil((clip_box_p.bottom - pPattern->bbox().top) / y_step));
-  std::optional<int> maybe_max_row = CheckedFloatToInt(
+  std::optional<int> maybe_max_row = pdfium::try_cast<int>(
       std::floor((clip_box_p.top - pPattern->bbox().bottom) / y_step));
   if (!maybe_min_col.has_value() || !maybe_max_col.has_value() ||
       !maybe_min_row.has_value() || !maybe_max_row.has_value()) {

@@ -24,6 +24,7 @@
 #include "core/fxcrt/numerics/safe_math.h"
 #include "core/fxcrt/stl_util.h"
 #include "core/fxcrt/to_underlying.h"
+#include "core/fxcrt/try_cast.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxge/cfx_cttgsubtable.h"
 #include "core/fxge/cfx_fontmapper.h"
@@ -245,13 +246,12 @@ bool CloseContours(pdfium::span<const FT_Vector> points,
   if (points.empty()) {
     return true;
   }
-  pdfium::CheckedNumeric<uint16_t> last = points.size() - 1;
-  if (!last.IsValid()) {
+  std::optional<uint16_t> last = pdfium::try_cast<uint16_t>(points.size() - 1);
+  if (!last) {
     return false;
   }
-  uint16_t last_val = last.ValueOrDie();
-  if (contours.empty() || contours.back() != last_val) {
-    contours.push_back(last_val);
+  if (contours.empty() || contours.back() != *last) {
+    contours.push_back(*last);
   }
   return true;
 }
@@ -1042,16 +1042,17 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
       return nullptr;
     }
 
-    pdfium::CheckedNumeric<unsigned short> n_points = converted.points.size();
-    pdfium::CheckedNumeric<unsigned short> n_contours =
-        converted.contours.size();
-    if (!n_points.IsValid() || !n_contours.IsValid()) {
+    std::optional<unsigned short> n_points =
+        pdfium::try_cast<unsigned short>(converted.points.size());
+    std::optional<unsigned short> n_contours =
+        pdfium::try_cast<unsigned short>(converted.contours.size());
+    if (!n_points || !n_contours) {
       return nullptr;
     }
 
     FT_Outline ft_outline;
-    ft_outline.n_points = n_points.ValueOrDie();
-    ft_outline.n_contours = n_contours.ValueOrDie();
+    ft_outline.n_points = *n_points;
+    ft_outline.n_contours = *n_contours;
     ft_outline.points = converted.points.data();
     ft_outline.tags = converted.tags.data();
     ft_outline.contours = converted.contours.data();
