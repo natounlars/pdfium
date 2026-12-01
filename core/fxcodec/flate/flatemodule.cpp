@@ -620,7 +620,7 @@ DataAndBytesConsumed FlateModule::FlateOrLZWDecode(
     int Columns,
     uint32_t estimated_size) {
   DataVector<uint8_t> dest_buf;
-  uint32_t bytes_consumed = FX_INVALID_OFFSET;
+  size_t bytes_consumed = FX_INVALID_OFFSET;
 
   if (bLZW) {
     auto decoder = std::make_unique<CLZWDecoder>(src_span, bEarlyChange);

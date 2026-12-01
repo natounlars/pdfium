@@ -9,7 +9,7 @@
 namespace fxcodec {
 
 DataAndBytesConsumed::DataAndBytesConsumed(DataVector<uint8_t> data,
-                                           uint32_t bytes_consumed)
+                                           size_t bytes_consumed)
     : data(std::move(data)), bytes_consumed(bytes_consumed) {}
 
 DataAndBytesConsumed::DataAndBytesConsumed(DataAndBytesConsumed&&) noexcept =

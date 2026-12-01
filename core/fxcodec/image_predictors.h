@@ -24,7 +24,7 @@ const DataAndBytesConsumed ApplyPredictor(DataVector<uint8_t> decoded_buf,
                                           int colors,
                                           int bits_per_component,
                                           int columns,
-                                          uint32_t bytes_consumed);
+                                          size_t bytes_consumed);
 
 void PngPredictLine(pdfium::span<uint8_t> dest_span,
                     pdfium::span<const uint8_t> src_span,
