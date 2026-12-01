@@ -36,6 +36,7 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
+#include "core/fxcrt/try_cast.h"
 #include "core/fxcrt/zip.h"
 
 namespace {
@@ -654,18 +655,17 @@ bool CPDF_TextPage::GetRect(int rectIndex, CFX_FloatRect* pRect) const {
 
 CPDF_TextPage::TextOrientation CPDF_TextPage::FindTextlineFlowOrientation()
     const {
-  const float page_width = page_->GetPageWidth();
-  const float page_height = page_->GetPageHeight();
-  if (!pdfium::IsValueInRangeForNumericType<int32_t>(page_width) ||
-      !pdfium::IsValueInRangeForNumericType<int32_t>(page_height)) {
+  std::optional<int32_t> maybe_width =
+      pdfium::try_cast<int32_t>(page_->GetPageWidth());
+  std::optional<int32_t> maybe_height =
+      pdfium::try_cast<int32_t>(page_->GetPageHeight());
+  if (!maybe_width || !maybe_height || *maybe_width <= 0 ||
+      *maybe_height <= 0) {
     return TextOrientation::kUnknown;
   }
 
-  const int32_t nPageWidth = static_cast<int32_t>(page_width);
-  const int32_t nPageHeight = static_cast<int32_t>(page_height);
-  if (nPageWidth <= 0 || nPageHeight <= 0) {
-    return TextOrientation::kUnknown;
-  }
+  const int32_t nPageWidth = *maybe_width;
+  const int32_t nPageHeight = *maybe_height;
 
   std::vector<bool> nHorizontalMask(nPageWidth);
   std::vector<bool> nVerticalMask(nPageHeight);

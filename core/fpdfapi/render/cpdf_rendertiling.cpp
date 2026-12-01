@@ -6,6 +6,7 @@
 
 #include "core/fpdfapi/render/cpdf_rendertiling.h"
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <memory>
@@ -89,20 +90,14 @@ RetainPtr<CFX_DIBitmap> CPDF_RenderTiling::Draw(
   float ceil_height = std::ceil(cell_bbox.Height());
   float ceil_width = std::ceil(cell_bbox.Width());
 
-  // Validate the float will fit into the int when the conversion is done.
-  if (!pdfium::IsValueInRangeForNumericType<int>(ceil_height) ||
-      !pdfium::IsValueInRangeForNumericType<int>(ceil_width)) {
+  std::optional<int> maybe_width = pdfium::try_cast<int>(ceil_width);
+  std::optional<int> maybe_height = pdfium::try_cast<int>(ceil_height);
+  if (!maybe_width || !maybe_height) {
     return nullptr;
   }
 
-  int width = static_cast<int>(ceil_width);
-  int height = static_cast<int>(ceil_height);
-  if (width <= 0) {
-    width = 1;
-  }
-  if (height <= 0) {
-    height = 1;
-  }
+  int width = std::max(*maybe_width, 1);
+  int height = std::max(*maybe_height, 1);
 
   const float x_step = pPattern->x_step();
   const float y_step = pPattern->y_step();
