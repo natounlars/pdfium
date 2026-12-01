@@ -96,6 +96,29 @@
       "message": "Maybe adding new unit tests can be its own CL, without the Rust expectations.",
       "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ffbfa2_80bca0ae",
+        "filename": "pdfium.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-01T02:55:58Z",
+      "side": 1,
+      "message": "Probably should set to pdf_enable_rust_jbig2_override and then define pdf_enable_rust_jbig2_override \u003d false. Then PDFium embedders control this bit and not PDFium tiself.",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
