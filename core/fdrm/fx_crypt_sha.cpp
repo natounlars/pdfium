@@ -395,7 +395,7 @@ void CryptSha1Update(CryptSha1Context* context,
     context->blkused = 0;
   }
   fxcrt::Copy(data, block_span);
-  context->blkused = static_cast<uint32_t>(data.size());
+  context->blkused = fxcrt::CollectionSize<uint32_t>(data);
 }
 
 void CryptSha1Finish(CryptSha1Context* context,
