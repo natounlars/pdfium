@@ -186,7 +186,9 @@ bool CPDF_DIB::ContinueInternal() {
   }
 
   line_buf_ = DataVector<uint8_t>(pitch.value());
-  LoadPalette();
+  if (!image_mask_) {
+    LoadPalette();
+  }
   if (color_key_) {
     // TODO(crbug.com/355676038): Consider adding support for
     // `FXDIB_Format::kBgraPremul`
@@ -685,6 +687,29 @@ RetainPtr<CFX_DIBitmap> CPDF_DIB::LoadJpxBitmap(
     return nullptr;
   }
 
+  if (image_mask_) {
+    DCHECK(!color_space_);
+    DCHECK_EQ(1u, bpc_);
+    DCHECK_EQ(1u, components_);
+    // Per ISO 32000-1:2008, section 7.4.9, when ImageMask is true, the
+    // JPEG2000 data shall provide a single color channel with 1-bit samples.
+    if (image_info.channels != 1 || image_info.bits_per_component != 1) {
+      return nullptr;
+    }
+
+    auto result_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+    if (!result_bitmap->Create(image_info.width, image_info.height,
+                               FXDIB_Format::k1bppMask)) {
+      return nullptr;
+    }
+
+    if (!decoder->Decode1bpp(result_bitmap->GetWritableBuffer(),
+                             result_bitmap->GetPitch())) {
+      return nullptr;
+    }
+    return result_bitmap;
+  }
+
   auto maybe_conversion =
       JpxDecodeConversion::Create(image_info, color_space_.Get());
   if (!maybe_conversion.has_value()) {
@@ -921,11 +946,12 @@ CPDF_DIB::LoadState CPDF_DIB::StartLoadMaskDIB(
 }
 
 void CPDF_DIB::LoadPalette() {
+  DCHECK(!image_mask_);
   if (!color_space_) {
     return;
   }
 
-  if (bpc_ == 0) {
+  if (bpc_ == 0 || comp_data_.size() < components_) {
     return;
   }
 

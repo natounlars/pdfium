@@ -8,12 +8,16 @@
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <memory>
 #include <type_traits>
+#include <vector>
 
 #include "core/fxcodec/jpx/cjpx_decoder.h"
 #include "core/fxcodec/jpx/jpx_decode_utils.h"
 #include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/fx_memory.h"
+#include "core/fxge/calculate_pitch.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/libopenjpeg/src/opj_malloc.h"
 
@@ -30,6 +34,136 @@ constexpr auto kStreamData = std::to_array<const uint8_t>({
     0x84, 0x85, 0x86, 0x87,  // Include some hi-bytes, too.
     // clang-format on
 });
+
+struct MemoryWriteStream {
+  std::vector<uint8_t> data;
+  size_t pos = 0;
+};
+
+void IgnoreOpjMessage(const char* msg, void* client_data) {}
+
+OPJ_SIZE_T OpjWriteToMemory(void* p_buffer,
+                            OPJ_SIZE_T p_nb_bytes,
+                            void* p_user_data) {
+  auto* stream = static_cast<MemoryWriteStream*>(p_user_data);
+  if (p_nb_bytes > std::numeric_limits<size_t>::max() - stream->pos) {
+    return static_cast<OPJ_SIZE_T>(-1);
+  }
+  if (stream->pos + p_nb_bytes > stream->data.size()) {
+    stream->data.resize(stream->pos + p_nb_bytes);
+  }
+  UNSAFE_TODO(
+      FXSYS_memcpy(stream->data.data() + stream->pos, p_buffer, p_nb_bytes));
+  stream->pos += p_nb_bytes;
+  return p_nb_bytes;
+}
+
+OPJ_OFF_T OpjSkipWriteMemory(OPJ_OFF_T p_nb_bytes, void* p_user_data) {
+  auto* stream = static_cast<MemoryWriteStream*>(p_user_data);
+  if (p_nb_bytes < 0 || static_cast<size_t>(p_nb_bytes) >
+                            std::numeric_limits<size_t>::max() - stream->pos) {
+    return -1;
+  }
+  stream->pos += static_cast<size_t>(p_nb_bytes);
+  if (stream->pos > stream->data.size()) {
+    stream->data.resize(stream->pos);
+  }
+  return p_nb_bytes;
+}
+
+OPJ_BOOL OpjSeekWriteMemory(OPJ_OFF_T p_nb_bytes, void* p_user_data) {
+  auto* stream = static_cast<MemoryWriteStream*>(p_user_data);
+  if (p_nb_bytes < 0) {
+    return OPJ_FALSE;
+  }
+  stream->pos = static_cast<size_t>(p_nb_bytes);
+  if (stream->pos > stream->data.size()) {
+    stream->data.resize(stream->pos);
+  }
+  return OPJ_TRUE;
+}
+
+std::vector<uint8_t> EncodeJpxForTesting(
+    uint32_t width,
+    uint32_t height,
+    uint32_t num_comps,
+    uint32_t prec,
+    bool sgnd,
+    pdfium::span<const OPJ_INT32> interleaved_samples,
+    OPJ_CODEC_FORMAT format = OPJ_CODEC_J2K) {
+  std::vector<opj_image_cmptparm_t> comp_params(num_comps);
+  for (auto& param : comp_params) {
+    param.dx = 1;
+    param.dy = 1;
+    param.w = width;
+    param.h = height;
+    param.x0 = 0;
+    param.y0 = 0;
+    param.prec = prec;
+    param.sgnd = sgnd ? 1 : 0;
+  }
+
+  const OPJ_COLOR_SPACE color_space =
+      num_comps == 1 ? OPJ_CLRSPC_GRAY : OPJ_CLRSPC_SRGB;
+  std::unique_ptr<opj_image_t, decltype(&opj_image_destroy)> image(
+      opj_image_create(num_comps, comp_params.data(), color_space),
+      &opj_image_destroy);
+  if (!image) {
+    return {};
+  }
+  image->x0 = 0;
+  image->y0 = 0;
+  image->x1 = width;
+  image->y1 = height;
+
+  const size_t num_pixels = static_cast<size_t>(width) * height;
+  for (uint32_t c = 0; c < num_comps; ++c) {
+    for (size_t i = 0; i < num_pixels; ++i) {
+      UNSAFE_TODO(image->comps[c].data[i]) =
+          interleaved_samples[i * num_comps + c];
+    }
+  }
+
+  std::unique_ptr<opj_codec_t, decltype(&opj_destroy_codec)> codec(
+      opj_create_compress(format), &opj_destroy_codec);
+  if (!codec) {
+    return {};
+  }
+
+  opj_set_info_handler(codec.get(), IgnoreOpjMessage, nullptr);
+  opj_set_warning_handler(codec.get(), IgnoreOpjMessage, nullptr);
+  opj_set_error_handler(codec.get(), IgnoreOpjMessage, nullptr);
+
+  opj_cparameters_t params;
+  opj_set_default_encoder_parameters(&params);
+  params.numresolution = 1;
+  params.irreversible = 0;
+  params.tcp_numlayers = 1;
+  params.tcp_rates[0] = 0;
+  params.cp_disto_alloc = 1;
+  if (!opj_setup_encoder(codec.get(), &params, image.get())) {
+    return {};
+  }
+
+  MemoryWriteStream mem_stream;
+  std::unique_ptr<opj_stream_t, decltype(&opj_stream_destroy)> stream(
+      opj_stream_create(OPJ_J2K_STREAM_CHUNK_SIZE, /*p_is_input=*/OPJ_FALSE),
+      &opj_stream_destroy);
+  if (!stream) {
+    return {};
+  }
+  opj_stream_set_user_data(stream.get(), &mem_stream, nullptr);
+  opj_stream_set_write_function(stream.get(), OpjWriteToMemory);
+  opj_stream_set_skip_function(stream.get(), OpjSkipWriteMemory);
+  opj_stream_set_seek_function(stream.get(), OpjSeekWriteMemory);
+
+  if (!opj_start_compress(codec.get(), image.get(), stream.get()) ||
+      !opj_encode(codec.get(), stream.get()) ||
+      !opj_end_compress(codec.get(), stream.get())) {
+    return {};
+  }
+  return mem_stream.data;
+}
 
 }  // namespace
 
@@ -644,6 +778,122 @@ TEST(fxcodec, ColorSyccToRGB) {
     opj_image_data_free(img.comps[2].data);
   });
   FX_Free(img.comps);
+}
+
+TEST(fxcodec, Decode1bppUnsignedAndJp2) {
+  // 10x2 pattern (non-byte-aligned width):
+  // Row 0: 10101100 10 -> 0xAC, 0x80
+  // Row 1: 01010011 01 -> 0x53, 0x40
+  constexpr std::array<OPJ_INT32, 20> kSamples = {
+      1, 0, 1, 0, 1, 1, 0, 0, 1, 0,  //
+      0, 1, 0, 1, 0, 0, 1, 1, 0, 1,  //
+  };
+
+  for (OPJ_CODEC_FORMAT format : {OPJ_CODEC_J2K, OPJ_CODEC_JP2}) {
+    std::vector<uint8_t> encoded = EncodeJpxForTesting(
+        /*width=*/10, /*height=*/2, /*num_comps=*/1, /*prec=*/1, /*sgnd=*/false,
+        kSamples, format);
+    ASSERT_FALSE(encoded.empty());
+
+    auto decoder =
+        CJPX_Decoder::Create(encoded, CJPX_Decoder::ColorSpaceOption::kNone,
+                             /*resolution_levels_to_skip=*/0,
+                             /*strict_mode=*/true);
+    ASSERT_TRUE(decoder);
+
+    // Calling Decode1bpp() before StartDecode() must fail safely.
+    const uint32_t pitch = fxge::CalculatePitch32(1, 10).value();
+    ASSERT_EQ(4u, pitch);
+    std::vector<uint8_t> dest(pitch * 2, 0xFF);
+    EXPECT_FALSE(decoder->Decode1bpp(dest, pitch));
+
+    ASSERT_TRUE(decoder->StartDecode());
+    const CJPX_Decoder::JpxImageInfo info = decoder->GetInfo();
+    EXPECT_EQ(10u, info.width);
+    EXPECT_EQ(2u, info.height);
+    EXPECT_EQ(1u, info.channels);
+    EXPECT_EQ(1u, info.bits_per_component);
+
+    // Pitch or destination buffer too small must fail.
+    EXPECT_FALSE(decoder->Decode1bpp(dest, pitch - 1));
+    EXPECT_FALSE(decoder->Decode1bpp(pdfium::span(dest).first(pitch), pitch));
+
+    // Successful decode clears padding bytes/bits and packs MSB-first.
+    ASSERT_TRUE(decoder->Decode1bpp(dest, pitch));
+    EXPECT_THAT(dest, testing::ElementsAre(0xAC, 0x80, 0x00, 0x00, 0x53, 0x40,
+                                           0x00, 0x00));
+  }
+}
+
+TEST(fxcodec, Decode1bppSigned) {
+  // Signed 1-bit samples take values -1 (maps to 0) and 0 (maps to 1).
+  // Row 0: -1, 0, 0, -1, 0, -1, 0, 0 -> 01101011 -> 0x6B
+  // Row 1: 0, -1, -1, 0, -1, 0, -1, -1 -> 10010100 -> 0x94
+  constexpr std::array<OPJ_INT32, 16> kSamples = {
+      -1, 0,  0,  -1, 0,  -1, 0,  0,   //
+      0,  -1, -1, 0,  -1, 0,  -1, -1,  //
+  };
+  std::vector<uint8_t> encoded = EncodeJpxForTesting(
+      /*width=*/8, /*height=*/2, /*num_comps=*/1, /*prec=*/1, /*sgnd=*/true,
+      kSamples);
+  ASSERT_FALSE(encoded.empty());
+
+  auto decoder =
+      CJPX_Decoder::Create(encoded, CJPX_Decoder::ColorSpaceOption::kNone,
+                           /*resolution_levels_to_skip=*/0,
+                           /*strict_mode=*/true);
+  ASSERT_TRUE(decoder);
+  ASSERT_TRUE(decoder->StartDecode());
+
+  const CJPX_Decoder::JpxImageInfo info = decoder->GetInfo();
+  EXPECT_EQ(1u, info.channels);
+  EXPECT_EQ(1u, info.bits_per_component);
+
+  const uint32_t pitch = fxge::CalculatePitch32(1, 8).value();
+  std::vector<uint8_t> dest(pitch * 2, 0xFF);
+  ASSERT_TRUE(decoder->Decode1bpp(dest, pitch));
+  EXPECT_THAT(dest, testing::ElementsAre(0x6B, 0x00, 0x00, 0x00, 0x94, 0x00,
+                                         0x00, 0x00));
+}
+
+TEST(fxcodec, Decode1bppRejectsNon1BitOrMultiChannel) {
+  // 8-bit single-channel image.
+  constexpr std::array<OPJ_INT32, 4> kGray8 = {0, 128, 255, 64};
+  std::vector<uint8_t> encoded_8bit = EncodeJpxForTesting(
+      /*width=*/2, /*height=*/2, /*num_comps=*/1, /*prec=*/8, /*sgnd=*/false,
+      kGray8);
+  ASSERT_FALSE(encoded_8bit.empty());
+
+  auto decoder_8bit =
+      CJPX_Decoder::Create(encoded_8bit, CJPX_Decoder::ColorSpaceOption::kNone,
+                           /*resolution_levels_to_skip=*/0,
+                           /*strict_mode=*/true);
+  ASSERT_TRUE(decoder_8bit);
+  ASSERT_TRUE(decoder_8bit->StartDecode());
+  EXPECT_EQ(1u, decoder_8bit->GetInfo().channels);
+  EXPECT_EQ(8u, decoder_8bit->GetInfo().bits_per_component);
+
+  std::vector<uint8_t> dest(8);
+  EXPECT_FALSE(decoder_8bit->Decode1bpp(dest, 4));
+
+  // 1-bit 3-channel image.
+  constexpr std::array<OPJ_INT32, 12> kRgb1 = {
+      1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1,
+  };
+  std::vector<uint8_t> encoded_3ch = EncodeJpxForTesting(
+      /*width=*/2, /*height=*/2, /*num_comps=*/3, /*prec=*/1, /*sgnd=*/false,
+      kRgb1);
+  ASSERT_FALSE(encoded_3ch.empty());
+
+  auto decoder_3ch =
+      CJPX_Decoder::Create(encoded_3ch, CJPX_Decoder::ColorSpaceOption::kNone,
+                           /*resolution_levels_to_skip=*/0,
+                           /*strict_mode=*/true);
+  ASSERT_TRUE(decoder_3ch);
+  ASSERT_TRUE(decoder_3ch->StartDecode());
+  EXPECT_EQ(3u, decoder_3ch->GetInfo().channels);
+  EXPECT_EQ(1u, decoder_3ch->GetInfo().bits_per_component);
+  EXPECT_FALSE(decoder_3ch->Decode1bpp(dest, 4));
 }
 
 }  // namespace fxcodec
