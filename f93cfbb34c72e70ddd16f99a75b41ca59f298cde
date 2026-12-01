@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9793da08_cb57069b",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-01T02:17:29Z",
+      "side": 1,
+      "message": "How about generalizing this for anything that requires Rust?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 39
+      },
+      "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d43294_a83bfcca",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-01T02:17:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this is about. What adapter is this referring to?",
+      "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38415868_de9dcdc4",
         "filename": "README.md",
         "patchSetId": 4
@@ -20,6 +60,40 @@
         "endLine": 119,
         "endChar": 0
       },
+      "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e0d8de_2932c4e5",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-01T02:17:29Z",
+      "side": 1,
+      "message": "nit: Move closer to pdf_enable_rust_jpeg on line 247.",
+      "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a59375_ee266c59",
+        "filename": "core/fxcodec/jbig2/jbig2_decoder_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-01T02:17:29Z",
+      "side": 1,
+      "message": "Maybe adding new unit tests can be its own CL, without the Rust expectations.",
       "revId": "f93cfbb34c72e70ddd16f99a75b41ca59f298cde",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
