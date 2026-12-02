@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0e875a_3e8ca358",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T02:45:03Z",
+      "side": 1,
+      "message": "There\u0027s room on the previous line.",
+      "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e60f6515_21b57ca5",
@@ -14,6 +31,40 @@
       "writtenOn": "2026-12-02T00:37:48Z",
       "side": 1,
       "message": "Ping?",
+      "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc759fb_3ab7a615",
+        "filename": "fpdfsdk/formfiller/cffl_interactiveformfiller.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T02:45:03Z",
+      "side": 1,
+      "message": "Need a comment to explain not to store a local CPDFSDK_PageView*, as that may dangle. Or maybe use ObservedPtr\u003cCPDFSDK_PageView\u003e?",
+      "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f512b992_ad10434b",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T02:45:03Z",
+      "side": 1,
+      "message": "Why can\u0027t UpdateFormFieldTextDirection() create the ObservedPtr internally?",
       "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
