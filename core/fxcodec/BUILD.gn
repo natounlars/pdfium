@@ -5,11 +5,10 @@
 import("../../pdfium.gni")
 import("../../testing/test.gni")
 
-if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png) {
+if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_jpeg2000 ||
+    pdf_enable_rust_png) {
   import("//build/rust/rust_static_library.gni")
-}
 
-if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png) {
   config("pdfium_rust_ffi_config") {
     include_dirs = [ "$target_gen_dir/../.." ]
   }
@@ -41,6 +40,21 @@ if (pdf_enable_rust_jpeg) {
     deps = [
       "//build/rust:cxx_cppdeps",
       "//third_party/rust/zune_jpeg/v0_5:lib",
+    ]
+  }
+}
+
+if (pdf_enable_rust_jpeg2000) {
+  rust_static_library("rust_jpx_ffi") {
+    crate_name = "rust_jpx_ffi"
+    allow_unsafe = true
+    crate_root = "jpx/rust_jpx_ffi.rs"
+    sources = [ crate_root ]
+    cxx_bindings = [ crate_root ]
+    public_configs = [ ":pdfium_rust_ffi_config" ]
+    deps = [
+      "../../third_party/jpeg2000_decoder:lib",
+      "//build/rust:cxx_cppdeps",
     ]
   }
 }
@@ -117,10 +131,7 @@ source_set("fxcodec") {
     "jbig2/jbig2_trd_proc.h",
     "jpeg/jpegmodule.cpp",
     "jpeg/jpegmodule.h",
-    "jpx/cjpx_decoder.cpp",
     "jpx/cjpx_decoder.h",
-    "jpx/jpx_decode_utils.cpp",
-    "jpx/jpx_decode_utils.h",
     "scanlinedecoder.cpp",
     "scanlinedecoder.h",
   ]
@@ -130,7 +141,6 @@ source_set("fxcodec") {
   ]
   public_deps = [
     "../../third_party:fx_lcms2",
-    "../../third_party:libopenjpeg2",
     "../fxcrt",
   ]
   deps = [
@@ -139,6 +149,23 @@ source_set("fxcodec") {
     "../fxge",
   ]
   defines = []
+  if (pdf_enable_rust_jpeg2000) {
+    sources += [ "jpx/rust_jpx_decoder.cpp" ]
+    if (pdf_enable_rust_jpeg2000_pdf_recovery) {
+      defines += [ "PDF_ENABLE_RUST_JPEG2000_PDF_RECOVERY" ]
+    }
+    deps += [
+      ":rust_jpx_ffi",
+      "//build/rust:cxx_cppdeps",
+    ]
+  } else {
+    sources += [
+      "jpx/cjpx_decoder.cpp",
+      "jpx/jpx_decode_utils.cpp",
+      "jpx/jpx_decode_utils.h",
+    ]
+    public_deps += [ "../../third_party:libopenjpeg2" ]
+  }
   if (pdf_enable_brotli) {
     sources += [
       "brotli/brotli_decoder.cpp",
@@ -265,17 +292,26 @@ pdfium_unittest_source_set("unittests") {
     "jbig2/jbig2_bit_stream_unittest.cpp",
     "jbig2/jbig2_image_unittest.cpp",
     "jpeg/jpegmodule_unittest.cpp",
-    "jpx/jpx_unittest.cpp",
+    "jpx/jpx_decoder_unittest.cpp",
+  ]
+  data = [
+    "../../testing/resources/RGB.jp2",
+    "../../testing/resources/jpx_sycc420.jp2",
+    "../../testing/resources/jpx_sycc422.jp2",
+    "../../testing/resources/jpx_sycc444.jp2",
   ]
   deps = [
     ":fxcodec",
     "../../testing:path_service",
     "../../testing:test_support",
-    "../../third_party:libopenjpeg2",
     "../fpdfapi/parser",
     "../fxge",
   ]
   pdfium_root_dir = "../../"
+  if (!pdf_enable_rust_jpeg2000) {
+    sources += [ "jpx/jpx_unittest.cpp" ]
+    deps += [ "../../third_party:libopenjpeg2" ]
+  }
 
   if (pdf_enable_xfa) {
     sources += [
