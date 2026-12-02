@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6ba90b_92cb3163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T22:47:52Z",
+      "side": 1,
+      "message": "Got red bots.",
+      "revId": "0125a6c3967552f4fc38fb0ca85c131647f227bc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf4e873_8e42bf20",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T22:47:52Z",
+      "side": 1,
+      "message": "Document how NULL values are being handled. Also for instance, is passing in [null, top, null] valid?",
+      "revId": "0125a6c3967552f4fc38fb0ca85c131647f227bc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
