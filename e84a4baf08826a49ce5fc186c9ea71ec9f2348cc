@@ -51,6 +51,64 @@
       "parentUuid": "34f73b72_59bb6e32",
       "revId": "e84a4baf08826a49ce5fc186c9ea71ec9f2348cc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31655550_f7d81c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T08:19:07Z",
+      "side": 1,
+      "message": "I\u0027ve been trying to clear 100+ CLs out of my review queue, so it\u0027s taking some time.",
+      "parentUuid": "cb32b2e3_a4d13e1f",
+      "revId": "e84a4baf08826a49ce5fc186c9ea71ec9f2348cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c13c26_8f641eeb",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T08:19:07Z",
+      "side": 1,
+      "message": "I guess DecodeArithOpt3() always tracking `row_prev2` is a slight extra overhead in this case, but probably not a big deal.",
+      "revId": "e84a4baf08826a49ce5fc186c9ea71ec9f2348cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c74b75_8fc10d7d",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T08:19:07Z",
+      "side": 1,
+      "message": "nit: Omit, unless you really like to row row row your boat.",
+      "range": {
+        "startLine": 109,
+        "startChar": 10,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "e84a4baf08826a49ce5fc186c9ea71ec9f2348cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

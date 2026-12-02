@@ -16,6 +16,23 @@
       "message": "Not quite sure why template 2 had this and the others didn\u0027t. Something to clean up in a follow-up, probably :)",
       "revId": "66ed17ef8fa00526ba3e2633361b6cc312321dc9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c698bc71_3dc60cf4",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T08:19:07Z",
+      "side": 0,
+      "message": "Well, I tried to consolidate some code...",
+      "revId": "66ed17ef8fa00526ba3e2633361b6cc312321dc9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
