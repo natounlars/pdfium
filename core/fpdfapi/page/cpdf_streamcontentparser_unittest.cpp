@@ -173,7 +173,7 @@ TEST_F(CPDFStreamContentParserPathTest, PathPointsCapacity) {
   ASSERT_TRUE(path_obj);
   const std::vector<CFX_Path::Point>& points = path_obj->path().GetPoints();
   ASSERT_EQ(5u, points.size());
-  // TODO(crbug.com/590912232): Should have no unused capacity. The path is
-  // built one point at a time, instead of copying all of its points at once.
-  EXPECT_GT(points.capacity(), points.size());
+  // The points are copied into the path all at once, so there is no unused
+  // capacity.
+  EXPECT_EQ(points.size(), points.capacity());
 }
