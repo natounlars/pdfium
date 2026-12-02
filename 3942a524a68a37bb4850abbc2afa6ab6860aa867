@@ -105,6 +105,24 @@
       "parentUuid": "46eb5389_39a31e75",
       "revId": "3942a524a68a37bb4850abbc2afa6ab6860aa867",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5fce0a_dd9ea30f",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-02T21:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20fb5573_3b45fc6d",
+      "revId": "3942a524a68a37bb4850abbc2afa6ab6860aa867",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
