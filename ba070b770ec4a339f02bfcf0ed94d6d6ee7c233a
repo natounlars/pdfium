@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d452d8c4_1539d077",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T19:50:51Z",
+      "side": 1,
+      "message": "I liked having them right in front of ProgressiveDecodeArithUnopt(), their only uses, but sure, done.",
+      "parentUuid": "dc5685dc_4c238c4c",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46fe4512_9ad0e17d",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36600f92_6fdd8b16",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T19:50:51Z",
+      "side": 1,
+      "message": "I like it as-is since it has less duplicated state. I take your comment that you\u0027d prefer to just set it though, so done. It\u0027s not like this state is ever changing 😊",
+      "parentUuid": "46fe4512_9ad0e17d",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3af47db3_47edaa49",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-12-02T19:38:43Z",
       "side": 1,
       "message": "May be good to have a comment like line 83.",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e886bb_a06461d6",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T19:50:51Z",
+      "side": 1,
+      "message": "Added one.",
+      "parentUuid": "3af47db3_47edaa49",
       "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
