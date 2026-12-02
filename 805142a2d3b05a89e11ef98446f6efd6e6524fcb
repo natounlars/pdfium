@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f5b4bb_40c68ecb",
+        "filename": "core/fxcodec/jbig2/jbig2_arith_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T20:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92877d71_5103be85",
+      "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6eb9428_83375617",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-12-02T20:46:13Z",
       "side": 1,
       "message": "nit: Can this be flipped to `a \u003c\u003d ...`?",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe8d60f_7485b4c4",
+        "filename": "core/fxcodec/jbig2/jbig2_arith_decoder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T20:58:22Z",
+      "side": 1,
+      "message": "Done (the previous order mirrored `(c_ \u003e\u003e 16) \u003c a_` in Decode())",
+      "parentUuid": "d6eb9428_83375617",
       "range": {
         "startLine": 97,
         "startChar": 28,
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c68685d_385a3a2b",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T20:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979ee54a_98919812",
+      "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf4b865_0cc5ee59",
@@ -75,6 +135,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5b3719_54e8d659",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T20:58:22Z",
+      "side": 1,
+      "message": "The next change will make this function sometimes write 4 bytes at once. I updated the CL description with this. Apologies for not doing that in the first place.",
+      "parentUuid": "0cf4b865_0cc5ee59",
+      "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb61318_d0a22235",
@@ -88,6 +166,24 @@
       "writtenOn": "2026-12-02T20:46:13Z",
       "side": 1,
       "message": "DecodeUniformBytes() only returns 0 or 1, so this is really `++cc`. Just keep it on line 202 like before?",
+      "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ea2906_3cf6ca22",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T20:58:22Z",
+      "side": 1,
+      "message": "(See above.)",
+      "parentUuid": "5eb61318_d0a22235",
       "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
