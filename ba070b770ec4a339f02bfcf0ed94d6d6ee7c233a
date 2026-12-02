@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d40c4f_76c566a0",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T20:20:41Z",
+      "side": 1,
+      "message": "Now UnoptTemplateTraits can hang out with TemplateTraits.",
+      "parentUuid": "d452d8c4_1539d077",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46fe4512_9ad0e17d",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I like it as-is since it has less duplicated state. I take your comment that you\u0027d prefer to just set it though, so done. It\u0027s not like this state is ever changing 😊",
       "parentUuid": "46fe4512_9ad0e17d",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471de0cc_46a7e6be",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T20:20:41Z",
+      "side": 1,
+      "message": "I\u0027m fine either way.",
+      "parentUuid": "36600f92_6fdd8b16",
       "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
