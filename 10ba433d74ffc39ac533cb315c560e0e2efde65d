@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd1c1963_2f3fa6c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5363308
+      },
+      "writtenOn": "2026-12-02T04:40:03Z",
+      "side": 1,
+      "message": "Done. It is crbug.com/570744888. The check also covers the ICCBased path in that bug (/ICCBased with /N 4 over the same 2-component image): it no longer crashes, and the page matches this test\u0027s expected image.",
+      "parentUuid": "984b7e27_bfbfd4b9",
+      "revId": "10ba433d74ffc39ac533cb315c560e0e2efde65d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "69a29f91_8f987285",
         "filename": "AUTHORS",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-02T03:39:34Z",
       "side": 1,
       "message": "The convention is to generally use one\u0027s real name, but it\u0027s not required.",
+      "revId": "10ba433d74ffc39ac533cb315c560e0e2efde65d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f017d994_fe191cb0",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5363308
+      },
+      "writtenOn": "2026-12-02T04:40:03Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll keep it as is.",
+      "parentUuid": "69a29f91_8f987285",
       "revId": "10ba433d74ffc39ac533cb315c560e0e2efde65d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
