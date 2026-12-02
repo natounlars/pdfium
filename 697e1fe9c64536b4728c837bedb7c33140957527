@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f6a195_d92be502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T00:32:57Z",
+      "side": 1,
+      "message": "Deferring to andyphan@.\n\nWhen a CL get a bit big, one common way to split it up is to have:\n- CL1: Add test case(s) with TODOs to point out where the test expectations are incorrect.\n- CL2: Chained to CL1 to fix the bug and update the test expectations.",
+      "revId": "697e1fe9c64536b4728c837bedb7c33140957527",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce14f874_ba57266c",
