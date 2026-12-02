@@ -189,6 +189,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0d26a3_81764165",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T21:23:32Z",
+      "side": 1,
+      "message": "Sure. We can always refactor after the dust settles where it makes sense.",
+      "parentUuid": "97971e58_4d70fcac",
+      "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb61318_d0a22235",
