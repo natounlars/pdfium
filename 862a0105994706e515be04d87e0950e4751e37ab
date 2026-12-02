@@ -39,6 +39,30 @@
       },
       "revId": "862a0105994706e515be04d87e0950e4751e37ab",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf870fc_e1393308",
+        "filename": "fpdfsdk/fpdf_editpage_embeddertest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-02T22:39:06Z",
+      "side": 1,
+      "message": "Added the assertions in\nhttps://pdfium-review.git.corp.google.com/c/pdfium/+/166110",
+      "parentUuid": "51303156_ad4eefe5",
+      "range": {
+        "startLine": 758,
+        "startChar": 50,
+        "endLine": 759,
+        "endChar": 55
+      },
+      "revId": "862a0105994706e515be04d87e0950e4751e37ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
