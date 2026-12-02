@@ -16,6 +16,24 @@
       "message": "(this was dead, symbols can never use tpgdon)",
       "revId": "4a550bd23f14c82877c9b0e9218b657ad3e91aff",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0d18a7_0d1a5f27",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T19:07:54Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "22fc4af5_50182806",
+      "revId": "4a550bd23f14c82877c9b0e9218b657ad3e91aff",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
