@@ -69,6 +69,24 @@
       "parentUuid": "e239af93_1e80c65a",
       "revId": "3942a524a68a37bb4850abbc2afa6ab6860aa867",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46eb5389_39a31e75",
+        "filename": "core/fxcodec/gif/cfx_gifcontext.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-02T21:42:24Z",
+      "side": 1,
+      "message": "And made the other pixel value used as an index into uint8_t as well",
+      "parentUuid": "510585e4_19b5b81f",
+      "revId": "3942a524a68a37bb4850abbc2afa6ab6860aa867",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
