@@ -71,6 +71,17 @@ std::optional<FX_RGB_STRUCT<float>> CPDF_DeviceCS::GetRGB(
   }
 }
 
+void CPDF_DeviceCS::GetDefaultValue(int iComponent,
+                                    float* value,
+                                    float* min,
+                                    float* max) const {
+  CPDF_ColorSpace::GetDefaultValue(iComponent, value, min, max);
+  // The initial DeviceCMYK color is "0 0 0 1", per ISO 32000-1:2008 8.6.8.
+  if (GetFamily() == Family::kDeviceCMYK && iComponent == 3) {
+    *value = 1.0f;
+  }
+}
+
 void CPDF_DeviceCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
                                        pdfium::span<const uint8_t> src_span,
                                        int pixels,
