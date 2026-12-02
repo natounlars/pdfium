@@ -34,6 +34,24 @@
       "parentUuid": "586c8301_960db418",
       "revId": "b46baff6c568cabeda429b8616be74875f102a70",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9639f23a_242108ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T00:22:07Z",
+      "side": 1,
+      "message": "https://pdfium-review.googlesource.com/c/165950 explicitly adds the reference.",
+      "parentUuid": "67774a6d_8107a6ee",
+      "revId": "b46baff6c568cabeda429b8616be74875f102a70",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
