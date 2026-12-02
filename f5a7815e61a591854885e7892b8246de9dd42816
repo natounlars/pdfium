@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4095ae18_732bc826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T20:06:11Z",
+      "side": 1,
+      "message": "This is the big payoff for the current series. (There\u0027s a smaller similar payoff after it, so this isn\u0027t even all.)",
+      "revId": "f5a7815e61a591854885e7892b8246de9dd42816",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
