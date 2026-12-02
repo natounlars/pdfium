@@ -13,6 +13,7 @@
 
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/raw_span.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 
 class CJBig2_Context;
@@ -34,7 +35,7 @@ class Jbig2Context {
   pdfium::raw_span<const uint8_t> src_span_;
   pdfium::raw_span<uint8_t> dest_buf_;
   uint32_t dest_pitch_ = 0;
-  std::unique_ptr<CJBig2_Context> context_;
+  RetainPtr<CJBig2_Context> context_;
 };
 
 class Jbig2Decoder {
@@ -46,6 +47,9 @@ class Jbig2Decoder {
       uint32_t height,
       pdfium::span<const uint8_t> src_span,
       uint64_t src_key,
+      // `global_span` may be empty when `pJbig2DocumentContext` already has
+      // the parsed globals for `global_key`, see
+      // JBig2_DocumentContext::HasGlobalContext().
       pdfium::span<const uint8_t> global_span,
       uint64_t global_key,
       pdfium::span<uint8_t> dest_buf,
