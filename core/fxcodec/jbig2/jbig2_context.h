@@ -10,7 +10,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <list>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -39,15 +38,13 @@ class CJBig2_Context final : public Retainable {
   // shared by all the page contexts that use the same globals.
   static RetainPtr<CJBig2_Context> CreateGlobal(
       pdfium::span<const uint8_t> pGlobalSpan,
-      uint64_t global_key,
-      std::list<CJBig2_CachePair>* pSymbolDictCache);
+      uint64_t global_key);
 
   // `global_context`, if any, must have been created by CreateGlobal().
   static RetainPtr<CJBig2_Context> Create(
       RetainPtr<CJBig2_Context> global_context,
       pdfium::span<const uint8_t> pSrcSpan,
-      uint64_t src_key,
-      std::list<CJBig2_CachePair>* pSymbolDictCache);
+      uint64_t src_key);
 
   bool GetFirstPage(pdfium::span<uint8_t> pBuf,
                     int32_t width,
@@ -63,10 +60,7 @@ class CJBig2_Context final : public Retainable {
   }
 
  private:
-  CJBig2_Context(pdfium::span<const uint8_t> pSrcSpan,
-                 uint64_t src_key,
-                 std::list<CJBig2_CachePair>* pSymbolDictCache,
-                 bool bIsGlobal);
+  CJBig2_Context(pdfium::span<const uint8_t> pSrcSpan, uint64_t src_key);
   ~CJBig2_Context() override;
 
   JBig2_Result DecodeSequential(PauseIndicatorIface* pPause);
@@ -101,7 +95,6 @@ class CJBig2_Context final : public Retainable {
   std::vector<std::unique_ptr<JBig2PageInfo>> page_info_list_;
   std::unique_ptr<CJBig2_Image> page_;
   std::vector<std::unique_ptr<CJBig2_HuffmanTable>> huffman_tables_;
-  const bool is_global_;
   bool in_page_ = false;
   bool buf_specified_ = false;
   int32_t pause_step_ = 10;
@@ -112,7 +105,6 @@ class CJBig2_Context final : public Retainable {
   std::unique_ptr<CJBig2_Segment> segment_;
   uint32_t offset_ = 0;
   JBig2RegionInfo ri_ = {};
-  UnownedPtr<std::list<CJBig2_CachePair>> const symbol_dict_cache_;
   bool reject_large_regions_when_fuzzing_ = false;
 };
 

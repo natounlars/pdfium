@@ -71,8 +71,7 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
     global_context = pJBig2DocumentContext->GetGlobalContext(global_key);
   }
   if (!global_context && !global_span.empty()) {
-    global_context = CJBig2_Context::CreateGlobal(
-        global_span, global_key, pJBig2DocumentContext->GetSymbolDictCache());
+    global_context = CJBig2_Context::CreateGlobal(global_span, global_key);
     if (!global_context) {
       return FXCODEC_STATUS::kError;
     }
@@ -81,8 +80,7 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
     }
   }
   pJbig2Context->context_ =
-      CJBig2_Context::Create(std::move(global_context), src_span, src_key,
-                             pJBig2DocumentContext->GetSymbolDictCache());
+      CJBig2_Context::Create(std::move(global_context), src_span, src_key);
 
   if (reject_large_regions_when_fuzzing) {
     pJbig2Context->context_->RejectLargeRegionsWhenFuzzing();

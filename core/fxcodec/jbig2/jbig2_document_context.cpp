@@ -7,8 +7,6 @@
 #include "core/fxcodec/jbig2/jbig2_document_context.h"
 
 #include "core/fxcodec/jbig2/jbig2_context.h"
-#include "core/fxcodec/jbig2/jbig2_image.h"
-#include "core/fxcodec/jbig2/jbig2_symbol_dict.h"
 
 JBig2_DocumentContext::JBig2_DocumentContext() = default;
 
@@ -39,7 +37,7 @@ void JBig2_DocumentContext::AddGlobalContext(
     uint64_t key,
     RetainPtr<CJBig2_Context> context) {
   // A parsed global stream retains its symbol dictionaries, which can be
-  // large, so keep only a few, like the symbol dictionary cache does.
+  // large, so keep only a few.
   static constexpr size_t kMaxGlobalContexts = 2;
   while (global_contexts_.size() >= kMaxGlobalContexts) {
     global_contexts_.pop_back();

@@ -20,8 +20,6 @@ class CJBig2_SymbolDict {
   CJBig2_SymbolDict();
   ~CJBig2_SymbolDict();
 
-  std::unique_ptr<CJBig2_SymbolDict> DeepCopy() const;
-
   void AddImage(std::unique_ptr<CJBig2_Image> image);
 
   size_t NumImages() const { return sdexsyms_.size(); }

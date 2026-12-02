@@ -9,7 +9,6 @@
 #include <algorithm>
 #include <array>
 #include <limits>
-#include <list>
 #include <utility>
 #include <vector>
 
@@ -52,24 +51,11 @@ JBig2ComposeOp GetComposeOp(uint8_t flags) {
 
 }  // namespace
 
-// Implement a very small least recently used (LRU) cache. It is very
-// common for a JBIG2 dictionary to span multiple pages in a PDF file,
-// and we do not want to decode the same dictionary over and over
-// again. We key off of the memory location of the dictionary. The
-// list keeps track of the freshness of entries, with freshest ones
-// at the front. Even a tiny cache size like 2 makes a dramatic
-// difference for typical JBIG2 documents.
-static const size_t kSymbolDictCacheMaxSize = 2;
-static_assert(kSymbolDictCacheMaxSize > 0,
-              "Symbol Dictionary Cache must have non-zero size");
-
 // static
 RetainPtr<CJBig2_Context> CJBig2_Context::CreateGlobal(
     pdfium::span<const uint8_t> pGlobalSpan,
-    uint64_t global_key,
-    std::list<CJBig2_CachePair>* pSymbolDictCache) {
-  auto result = pdfium::MakeRetain<CJBig2_Context>(pGlobalSpan, global_key,
-                                                   pSymbolDictCache, true);
+    uint64_t global_key) {
+  auto result = pdfium::MakeRetain<CJBig2_Context>(pGlobalSpan, global_key);
   // Global streams hold dictionaries and tables, which cannot be decoded
   // incrementally, so there is no point in pausing.
   if (result->DecodeSequential(/*pPause=*/nullptr) != JBig2_Result::kSuccess) {
@@ -86,22 +72,16 @@ RetainPtr<CJBig2_Context> CJBig2_Context::CreateGlobal(
 RetainPtr<CJBig2_Context> CJBig2_Context::Create(
     RetainPtr<CJBig2_Context> global_context,
     pdfium::span<const uint8_t> pSrcSpan,
-    uint64_t src_key,
-    std::list<CJBig2_CachePair>* pSymbolDictCache) {
-  auto result = pdfium::MakeRetain<CJBig2_Context>(pSrcSpan, src_key,
-                                                   pSymbolDictCache, false);
+    uint64_t src_key) {
+  auto result = pdfium::MakeRetain<CJBig2_Context>(pSrcSpan, src_key);
   result->global_context_ = std::move(global_context);
   return result;
 }
 
 CJBig2_Context::CJBig2_Context(pdfium::span<const uint8_t> pSrcSpan,
-                               uint64_t src_key,
-                               std::list<CJBig2_CachePair>* pSymbolDictCache,
-                               bool bIsGlobal)
+                               uint64_t src_key)
     : stream_(std::make_unique<CJBig2_BitStream>(pSrcSpan, src_key)),
-      huffman_tables_(CJBig2_HuffmanTable::kNumHuffmanTables),
-      is_global_(bIsGlobal),
-      symbol_dict_cache_(pSymbolDictCache) {}
+      huffman_tables_(CJBig2_HuffmanTable::kNumHuffmanTables) {}
 
 CJBig2_Context::~CJBig2_Context() = default;
 
@@ -307,7 +287,6 @@ JBig2_Result CJBig2_Context::ParseSegmentHeader(CJBig2_Segment* pSegment) {
     return JBig2_Result::kFailure;
   }
 
-  pSegment->key_ = stream_->getKey();
   pSegment->data_offset_ = stream_->getOffset();
   pSegment->state_ = JBIG2_SEGMENT_DATA_UNPARSED;
   return JBig2_Result::kSuccess;
@@ -576,50 +555,24 @@ JBig2_Result CJBig2_Context::ParseSymbolDict(CJBig2_Segment* pSegment) {
     }
   }
 
-  CJBig2_CompoundKey key(pSegment->key_, pSegment->data_offset_);
-  bool cache_hit = false;
   pSegment->result_type_ = JBIG2_SYMBOL_DICT_POINTER;
-  if (is_global_ && key.first != 0) {
-    for (auto it = symbol_dict_cache_->begin(); it != symbol_dict_cache_->end();
-         ++it) {
-      if (it->first == key) {
-        pSegment->symbol_dict_ = it->second->DeepCopy();
-        symbol_dict_cache_->emplace_front(key, std::move(it->second));
-        symbol_dict_cache_->erase(it);
-        cache_hit = true;
-        break;
-      }
+  if (bUseGbContext) {
+    auto pArithDecoder = std::make_unique<CJBig2_ArithDecoder>(stream_.get());
+    pSegment->symbol_dict_ = pSymbolDictDecoder->DecodeArith(
+        pArithDecoder.get(), gbContexts, grContexts);
+    if (!pSegment->symbol_dict_) {
+      return JBig2_Result::kFailure;
     }
-  }
-  if (!cache_hit) {
-    if (bUseGbContext) {
-      auto pArithDecoder = std::make_unique<CJBig2_ArithDecoder>(stream_.get());
-      pSegment->symbol_dict_ = pSymbolDictDecoder->DecodeArith(
-          pArithDecoder.get(), gbContexts, grContexts);
-      if (!pSegment->symbol_dict_) {
-        return JBig2_Result::kFailure;
-      }
 
-      stream_->alignByte();
-      stream_->addOffset(2);
-    } else {
-      pSegment->symbol_dict_ = pSymbolDictDecoder->DecodeHuffman(
-          stream_.get(), gbContexts, grContexts);
-      if (!pSegment->symbol_dict_) {
-        return JBig2_Result::kFailure;
-      }
-      stream_->alignByte();
+    stream_->alignByte();
+    stream_->addOffset(2);
+  } else {
+    pSegment->symbol_dict_ = pSymbolDictDecoder->DecodeHuffman(
+        stream_.get(), gbContexts, grContexts);
+    if (!pSegment->symbol_dict_) {
+      return JBig2_Result::kFailure;
     }
-    if (is_global_) {
-      std::unique_ptr<CJBig2_SymbolDict> value =
-          pSegment->symbol_dict_->DeepCopy();
-      size_t size = symbol_dict_cache_->size();
-      while (size >= kSymbolDictCacheMaxSize) {
-        symbol_dict_cache_->pop_back();
-        --size;
-      }
-      symbol_dict_cache_->emplace_front(key, std::move(value));
-    }
+    stream_->alignByte();
   }
   if (wFlags & 0x0200) {
     if (bUseGbContext) {
