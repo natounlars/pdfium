@@ -1,0 +1,33 @@
+// Copyright 2026 The PDFium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "core/fpdfapi/page/cpdf_path.h"
+
+#include "core/fxcrt/fx_coordinates.h"
+#include "core/fxge/cfx_path.h"
+#include "testing/gtest/include/gtest/gtest.h"
+
+TEST(CPDFPath, AppendingDoesNotChangeCopies) {
+  CPDF_Path path;
+  path.AppendPoint({1, 2}, CFX_Path::Point::Type::kMove);
+
+  {
+    CPDF_Path copy = path;
+    copy.AppendPoint({3, 4}, CFX_Path::Point::Type::kLine);
+    EXPECT_EQ(2u, copy.GetPoints().size());
+    EXPECT_EQ(1u, path.GetPoints().size());
+  }
+  {
+    CPDF_Path copy = path;
+    copy.AppendPointAndClose({3, 4}, CFX_Path::Point::Type::kLine);
+    EXPECT_EQ(2u, copy.GetPoints().size());
+    EXPECT_EQ(1u, path.GetPoints().size());
+  }
+
+  // The original can still be appended to after the copies are gone.
+  path.AppendPoint({5, 6}, CFX_Path::Point::Type::kLine);
+  ASSERT_EQ(2u, path.GetPoints().size());
+  EXPECT_EQ(CFX_PointF(1, 2), path.GetPoints()[0].point_);
+  EXPECT_EQ(CFX_PointF(5, 6), path.GetPoints()[1].point_);
+}
