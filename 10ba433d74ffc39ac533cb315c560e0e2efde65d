@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984b7e27_bfbfd4b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T03:39:34Z",
+      "side": 1,
+      "message": "Is this for crbug.com/570744888 ? It looks like it, so please add `Bug: 570744888` here.",
+      "revId": "10ba433d74ffc39ac533cb315c560e0e2efde65d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a29f91_8f987285",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T03:39:34Z",
+      "side": 1,
+      "message": "The convention is to generally use one\u0027s real name, but it\u0027s not required.",
+      "revId": "10ba433d74ffc39ac533cb315c560e0e2efde65d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
