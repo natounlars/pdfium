@@ -171,6 +171,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97971e58_4d70fcac",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T21:21:22Z",
+      "side": 1,
+      "message": "It\u0027s pretty ugly. I uploaded it as dependent CL here: https://pdfium-review.googlesource.com/c/pdfium/+/166093/\n\nI think this CL here is fine though 😬",
+      "parentUuid": "63c677b6_88d22c76",
+      "revId": "805142a2d3b05a89e11ef98446f6efd6e6524fcb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb61318_d0a22235",
