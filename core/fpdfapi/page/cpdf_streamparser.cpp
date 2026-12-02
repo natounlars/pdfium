@@ -79,12 +79,12 @@ uint32_t DecodeAllScanlines(std::unique_ptr<ScanlineDecoder> pDecoder) {
   return pDecoder->GetSrcOffset();
 }
 
-uint32_t DecodeInlineStream(pdfium::span<const uint8_t> src_span,
-                            int width,
-                            int height,
-                            const ByteString& decoder,
-                            RetainPtr<const CPDF_Dictionary> pParam,
-                            uint32_t orig_size) {
+size_t DecodeInlineStream(pdfium::span<const uint8_t> src_span,
+                          int width,
+                          int height,
+                          const ByteString& decoder,
+                          RetainPtr<const CPDF_Dictionary> pParam,
+                          uint32_t orig_size) {
   // |decoder| should not be an abbreviation.
   DCHECK_NE(decoder, "A85");
   DCHECK_NE(decoder, "AHx");
@@ -211,7 +211,7 @@ RetainPtr<CPDF_Stream> CPDF_StreamParser::ReadInlineStream(
 
   uint32_t original_size = size.ValueOrDie();
   DataVector<uint8_t> data;
-  uint32_t actual_stream_size;
+  size_t actual_stream_size;
   if (decoder.IsEmpty()) {
     original_size = std::min<uint32_t>(original_size, stream_span.size());
     data = ToDataVector(stream_span.first(original_size));
@@ -227,7 +227,7 @@ RetainPtr<CPDF_Stream> CPDF_StreamParser::ReadInlineStream(
 
     {
       AutoRestorer<uint32_t> saved_position(&pos_);
-      pos_ += actual_stream_size;
+      pos_ += pdfium::checked_cast<uint32_t>(actual_stream_size);
       while (true) {
         uint32_t saved_iteration_position = pos_;
         ElementType type = ParseNextElement();
@@ -243,9 +243,10 @@ RetainPtr<CPDF_Stream> CPDF_StreamParser::ReadInlineStream(
       }
     }
     data = ToDataVector(stream_span.first(actual_stream_size));
-    pos_ += actual_stream_size;
+    pos_ += pdfium::checked_cast<uint32_t>(actual_stream_size);
   }
-  dict->SetNewFor<CPDF_Number>("Length", static_cast<int>(actual_stream_size));
+  dict->SetNewFor<CPDF_Number>("Length",
+                               pdfium::checked_cast<int>(actual_stream_size));
   return pdfium::MakeRetain<CPDF_Stream>(std::move(data), std::move(dict));
 }
 

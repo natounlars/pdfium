@@ -19,14 +19,13 @@
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/fx_string_wrappers.h"
-#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/utf16.h"
 
 namespace {
 
-constexpr uint32_t kMaxBfCharBfRangeEntries = 100;
+constexpr size_t kMaxBfCharBfRangeEntries = 100;
 
 const char kToUnicodeStart[] =
     "/CIDInit /ProcSet findresource begin\n"
@@ -193,14 +192,13 @@ RetainPtr<CPDF_Stream> LoadUnicode(
 
   {
     // Add `char_to_unicode_map` to `buffer`.
-    uint32_t to_process =
-        pdfium::checked_cast<uint32_t>(char_to_unicode_map.size());
+    size_t to_process = char_to_unicode_map.size();
     auto it = char_to_unicode_map.begin();
     while (to_process) {
-      const uint32_t to_process_this_iteration =
+      const size_t to_process_this_iteration =
           std::min(to_process, kMaxBfCharBfRangeEntries);
       buffer << to_process_this_iteration << " beginbfchar\n";
-      for (uint32_t i = 0; i < to_process_this_iteration; ++i) {
+      for (size_t i = 0; i < to_process_this_iteration; ++i) {
         CHECK(it != char_to_unicode_map.end());
         AddCharcode(buffer, it->first);
         buffer << " ";
@@ -215,14 +213,13 @@ RetainPtr<CPDF_Stream> LoadUnicode(
 
   {
     // Add `char_range_to_unicodes_map` to `buffer`.
-    uint32_t to_process =
-        pdfium::checked_cast<uint32_t>(char_range_to_unicodes_map.size());
+    size_t to_process = char_range_to_unicodes_map.size();
     auto it = char_range_to_unicodes_map.begin();
     while (to_process) {
-      const uint32_t to_process_this_iteration =
+      const size_t to_process_this_iteration =
           std::min(to_process, kMaxBfCharBfRangeEntries);
       buffer << to_process_this_iteration << " beginbfrange\n";
-      for (uint32_t i = 0; i < to_process_this_iteration; ++i) {
+      for (size_t i = 0; i < to_process_this_iteration; ++i) {
         CHECK(it != char_range_to_unicodes_map.end());
         const std::pair<uint32_t, uint32_t>& charcode_range = it->first;
         AddCharcode(buffer, charcode_range.first);
@@ -245,14 +242,13 @@ RetainPtr<CPDF_Stream> LoadUnicode(
 
   {
     // Add `char_range_to_consecutive_unicodes_map` to `buffer`.
-    uint32_t to_process = pdfium::checked_cast<uint32_t>(
-        char_range_to_consecutive_unicodes_map.size());
+    size_t to_process = char_range_to_consecutive_unicodes_map.size();
     auto it = char_range_to_consecutive_unicodes_map.begin();
     while (to_process) {
-      const uint32_t to_process_this_iteration =
+      const size_t to_process_this_iteration =
           std::min(to_process, kMaxBfCharBfRangeEntries);
       buffer << to_process_this_iteration << " beginbfrange\n";
-      for (uint32_t i = 0; i < to_process_this_iteration; ++i) {
+      for (size_t i = 0; i < to_process_this_iteration; ++i) {
         CHECK(it != char_range_to_consecutive_unicodes_map.end());
         const std::pair<uint32_t, uint32_t>& charcode_range = it->first;
         AddCharcode(buffer, charcode_range.first);

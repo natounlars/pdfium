@@ -15,7 +15,6 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fx_safe_types.h"
-#include "core/fxcrt/numerics/safe_conversions.h"
 
 namespace {
 
@@ -166,7 +165,7 @@ std::optional<uint32_t> CJBig2_HuffmanTable::FindLine(unsigned codelen,
 
 bool CJBig2_HuffmanTable::ParseFromTable(const HuffmanTable& table) {
   HTOOB = table.HTOOB;
-  NTEMP = pdfium::checked_cast<uint32_t>(table.lines.size());
+  NTEMP = table.lines.size();
   pdfium::span<const JBig2TableLine> lines = table.lines;
   CODES.resize(lines.size());
   RANGELEN.resize(lines.size());
