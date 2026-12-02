@@ -73,6 +73,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5a3e2573_c15b9c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T12:37:16Z",
+      "side": 1,
+      "message": "For one weeks away? Wow, that\u0027s a lot, even by the increased review traffic that we all have. Condolences.\n\nApologies for solutioning, feel free to ignore: Do you know if review load distribution in areas you own is roughly equal among owners? If yes, need more owners, if not, load balancing might help. Also, fewer CLs help, and fewer rounds per CL. I\u0027d appreciate a 2-line email about if you feel the CLs you get are good (in \"are they useful\", and in \"do they need to many rounds\"). (No need to be polite about mine either.) (Completely optional ofc, feel free to skip.)",
+      "parentUuid": "31655550_f7d81c67",
+      "revId": "e84a4baf08826a49ce5fc186c9ea71ec9f2348cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a093f91e_b67bf6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T12:37:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "e84a4baf08826a49ce5fc186c9ea71ec9f2348cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "11c13c26_8f641eeb",
         "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
         "patchSetId": 3
@@ -101,6 +136,30 @@
       "writtenOn": "2026-12-02T08:19:07Z",
       "side": 1,
       "message": "nit: Omit, unless you really like to row row row your boat.",
+      "range": {
+        "startLine": 109,
+        "startChar": 10,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "e84a4baf08826a49ce5fc186c9ea71ec9f2348cc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec89caa_309b0604",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T12:37:16Z",
+      "side": 1,
+      "message": "Thanks! Will do in the next one, to not invalidate CQ results.",
+      "parentUuid": "b0c74b75_8fc10d7d",
       "range": {
         "startLine": 109,
         "startChar": 10,
