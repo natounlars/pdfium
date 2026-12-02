@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001eb995_c5f1e4af",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T22:32:38Z",
+      "side": 0,
+      "message": "Can this CL also delete testing/resources/embedder_tests/annotation_markup_multiline_no_ap*.png, or are those files still in use?",
+      "revId": "6a66dbc4506cbe1687182eb5843b9b8c6c8cfeb3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
