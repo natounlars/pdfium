@@ -16,6 +16,23 @@
       "message": "Thanks!\n\n(I need a re-stamp for re-uploads.)",
       "revId": "97ffb23f63a83c54a5ad826b21b6ecc2eb1a454d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d64df1_10554d42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T20:22:42Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "97ffb23f63a83c54a5ad826b21b6ecc2eb1a454d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
