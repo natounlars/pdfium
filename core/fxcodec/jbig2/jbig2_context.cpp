@@ -64,18 +64,33 @@ static_assert(kSymbolDictCacheMaxSize > 0,
               "Symbol Dictionary Cache must have non-zero size");
 
 // static
-std::unique_ptr<CJBig2_Context> CJBig2_Context::Create(
+RetainPtr<CJBig2_Context> CJBig2_Context::CreateGlobal(
     pdfium::span<const uint8_t> pGlobalSpan,
     uint64_t global_key,
+    std::list<CJBig2_CachePair>* pSymbolDictCache) {
+  auto result = pdfium::MakeRetain<CJBig2_Context>(pGlobalSpan, global_key,
+                                                   pSymbolDictCache, true);
+  // Global streams hold dictionaries and tables, which cannot be decoded
+  // incrementally, so there is no point in pausing.
+  if (result->DecodeSequential(/*pPause=*/nullptr) != JBig2_Result::kSuccess) {
+    return nullptr;
+  }
+  // Everything that later page contexts look up lives in the parsed segments
+  // now. Stop referring to the input data so this context can outlive it.
+  result->stream_ = std::make_unique<CJBig2_BitStream>(
+      pdfium::span<const uint8_t>(), global_key);
+  return result;
+}
+
+// static
+RetainPtr<CJBig2_Context> CJBig2_Context::Create(
+    RetainPtr<CJBig2_Context> global_context,
     pdfium::span<const uint8_t> pSrcSpan,
     uint64_t src_key,
     std::list<CJBig2_CachePair>* pSymbolDictCache) {
-  auto result = pdfium::WrapUnique(
-      new CJBig2_Context(pSrcSpan, src_key, pSymbolDictCache, false));
-  if (!pGlobalSpan.empty()) {
-    result->global_context_ = pdfium::WrapUnique(
-        new CJBig2_Context(pGlobalSpan, global_key, pSymbolDictCache, true));
-  }
+  auto result = pdfium::MakeRetain<CJBig2_Context>(pSrcSpan, src_key,
+                                                   pSymbolDictCache, false);
+  result->global_context_ = std::move(global_context);
   return result;
 }
 
@@ -146,13 +161,6 @@ bool CJBig2_Context::GetFirstPage(pdfium::span<uint8_t> pBuf,
                                   int32_t height,
                                   int32_t stride,
                                   PauseIndicatorIface* pPause) {
-  if (global_context_) {
-    JBig2_Result nRet = global_context_->DecodeSequential(pPause);
-    if (nRet != JBig2_Result::kSuccess) {
-      processing_status_ = FXCODEC_STATUS::kError;
-      return nRet == JBig2_Result::kSuccess;
-    }
-  }
   pause_step_ = 0;
   page_ = std::make_unique<CJBig2_Image>(width, height, stride, pBuf);
   buf_specified_ = true;
