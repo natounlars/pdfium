@@ -89,6 +89,18 @@ int CJBig2_ArithDecoder::Decode(JBig2ArithCtx* pCX) {
   return D;
 }
 
+bool CJBig2_ArithDecoder::DecodeMpsRun(const JBig2ArithCtx& cx,
+                                       uint32_t count) {
+  CHECK_LT(cx.I(), std::size(kQeTable));
+  const int64_t a = static_cast<int64_t>(a_) -
+                    static_cast<int64_t>(count) * kQeTable[cx.I()].Qe;
+  if (a < kDefaultAValue || (c_ >> 16) >= a) {
+    return false;
+  }
+  a_ = static_cast<unsigned int>(a);
+  return true;
+}
+
 void CJBig2_ArithDecoder::BYTEIN() {
   if (b_ == 0xff) {
     unsigned char B1 = stream_->getNextByte_arith();
