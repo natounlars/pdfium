@@ -21,7 +21,9 @@
 #include "core/fpdfapi/page/cpdf_pageobject.h"
 #include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
+#include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_number.h"
+#include "core/fpdfapi/parser/cpdf_reference.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fpdfapi/parser/cpdf_stream_acc.h"
 #include "core/fxcrt/check.h"
@@ -5771,4 +5773,237 @@ TEST_F(FPDFEditEmbedderTest, Bug461845674) {
   // TODO(crbug.com/461845674): The saved doc should have the same display list
   // as before saving.
   VerifySavedDocumentWithDisplayList("bug_461845674_saved");
+}
+
+TEST_F(FPDFEditEmbedderTest, GenerateContentDoesNotParseUnrelatedPages) {
+  // rectangles_multi_pages.pdf has 5 pages:
+  // page 0 -> objs 3, 4; pages 1..4 -> objs 5..12.
+  ASSERT_TRUE(OpenDocument("rectangles_multi_pages.pdf"));
+  ASSERT_EQ(5, GetPageCount());
+
+  CPDF_Document* cpdf_doc = CPDFDocumentFromFPDFDocument(document());
+  ASSERT_TRUE(cpdf_doc);
+
+  auto expect_other_pages_unparsed = [cpdf_doc]() {
+    for (int i = 1; i < 5; ++i) {
+      EXPECT_FALSE(cpdf_doc->IsPageLoaded(i)) << "page " << i;
+    }
+    for (uint32_t objnum = 5; objnum <= 12; ++objnum) {
+      EXPECT_FALSE(cpdf_doc->GetIndirectObject(objnum)) << "obj " << objnum;
+    }
+  };
+  // TODO(crbug.com/571984145): GenerateContent() should not parse the other
+  // pages. Remove this and use `expect_other_pages_unparsed` instead.
+  auto expect_other_pages_parsed = [cpdf_doc]() {
+    for (int i = 1; i < 5; ++i) {
+      EXPECT_TRUE(cpdf_doc->IsPageLoaded(i)) << "page " << i;
+    }
+    for (uint32_t objnum = 5; objnum <= 12; ++objnum) {
+      EXPECT_TRUE(cpdf_doc->GetIndirectObject(objnum)) << "obj " << objnum;
+    }
+  };
+
+  ScopedPage page = LoadScopedPage(0);
+  ASSERT_TRUE(page);
+  expect_other_pages_unparsed();
+
+  // First append turns single /Contents stream into an indirect array.
+  {
+    ScopedFPDFPageObject text_object(
+        FPDFPageObj_NewTextObj(document(), "Helvetica", 12.0f));
+    ASSERT_TRUE(text_object);
+    ScopedFPDFWideString text = GetFPDFWideString(L"First append");
+    ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
+    ASSERT_TRUE(FPDFPage_InsertObject(page.get(), text_object.release()));
+    ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+    expect_other_pages_parsed();
+  }
+
+  // Second append modifies the existing indirect /Contents array.
+  {
+    ScopedFPDFPageObject text_object(
+        FPDFPageObj_NewTextObj(document(), "Helvetica", 12.0f));
+    ASSERT_TRUE(text_object);
+    ScopedFPDFWideString text = GetFPDFWideString(L"Second append");
+    ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
+    ASSERT_TRUE(FPDFPage_InsertObject(page.get(), text_object.release()));
+    ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+    expect_other_pages_parsed();
+  }
+
+  // Modifying an existing object triggers stream update without scanning the
+  // document.
+  FPDF_PAGEOBJECT existing_obj = FPDFPage_GetObject(page.get(), 0);
+  ASSERT_TRUE(existing_obj);
+  FPDFPageObj_Transform(existing_obj, 1, 0, 0, 1, 10, 0);
+  ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+  expect_other_pages_parsed();
+
+  // Repeated edits on the same now-owned stream must reuse it in place without
+  // allocating more indirect objects or parsing other pages.
+  const uint32_t last_obj_num = cpdf_doc->GetLastObjNum();
+  FPDFPageObj_Transform(existing_obj, 1, 0, 0, 1, 5, 0);
+  ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+  EXPECT_EQ(last_obj_num, cpdf_doc->GetLastObjNum());
+  expect_other_pages_parsed();
+
+  // Removing an object exercises UpdateResourcesDict() without scanning the
+  // document.
+  {
+    ScopedFPDFPageObject removed_obj(FPDFPage_GetObject(page.get(), 0));
+    ASSERT_TRUE(removed_obj);
+    ASSERT_TRUE(FPDFPage_RemoveObject(page.get(), removed_obj.get()));
+  }
+  ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+  expect_other_pages_parsed();
+}
+
+TEST_F(FPDFEditEmbedderTest,
+       GenerateContentWithIndirectContentsArrayDoesNotParseOtherPages) {
+  // hello_world_2_pages_split_streams.pdf has page 0 -> obj 3 (with indirect
+  // /Contents array obj 7) and page 1 -> obj 4 (sharing obj 7).
+  ASSERT_TRUE(OpenDocument("hello_world_2_pages_split_streams.pdf"));
+  ASSERT_EQ(2, GetPageCount());
+
+  CPDF_Document* cpdf_doc = CPDFDocumentFromFPDFDocument(document());
+  ASSERT_TRUE(cpdf_doc);
+
+  ScopedPage page1 = LoadScopedPage(0);
+  ASSERT_TRUE(page1);
+  EXPECT_FALSE(cpdf_doc->IsPageLoaded(1));
+  EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
+
+  // Append a new text object when /Contents is already a shared indirect array.
+  {
+    ScopedFPDFPageObject text_object(
+        FPDFPageObj_NewTextObj(document(), "Helvetica", 12.0f));
+    ASSERT_TRUE(text_object);
+    ScopedFPDFWideString text = GetFPDFWideString(L"Appended");
+    ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
+    ASSERT_TRUE(FPDFPage_InsertObject(page1.get(), text_object.release()));
+    ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+    // TODO(crbug.com/571984145): GenerateContent() should not parse page 2.
+    EXPECT_TRUE(cpdf_doc->IsPageLoaded(1));
+    EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+  }
+
+  // Remove the first original text object so UpdateResourcesDict() removes /F1.
+  {
+    ScopedFPDFPageObject removed_obj(FPDFPage_GetObject(page1.get(), 0));
+    ASSERT_TRUE(removed_obj);
+    ASSERT_TRUE(FPDFPage_RemoveObject(page1.get(), removed_obj.get()));
+  }
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+  // TODO(crbug.com/571984145): GenerateContent() should not parse page 2.
+  EXPECT_TRUE(cpdf_doc->IsPageLoaded(1));
+  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+
+  // Page 2 must still render identically after saving and reloading.
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page2 = LoadScopedSavedPage(1);
+  ASSERT_TRUE(saved_page2);
+  VerifySavedRenderingWithDisplayList(saved_page2.get(), "hello_world");
+}
+
+TEST_F(FPDFEditEmbedderTest,
+       ModifyTextObjectWithTwoPagesSharingContentArrayAndResources) {
+  ASSERT_TRUE(OpenDocument("hello_world_2_pages_split_streams.pdf"));
+  ScopedPage page1 = LoadScopedPage(0);
+  ASSERT_TRUE(page1);
+  ScopedPage page2 = LoadScopedPage(1);
+  ASSERT_TRUE(page2);
+
+  CompareDisplayList(RenderPageToDisplayList(page1.get()), "hello_world");
+  CompareDisplayList(RenderPageToDisplayList(page2.get()), "hello_world");
+
+  // Modify the first text object on page 1 so stream 0 is rewritten with
+  // non-empty content instead of removed.
+  FPDF_PAGEOBJECT page_object = FPDFPage_GetObject(page1.get(), 0);
+  ASSERT_TRUE(page_object);
+  ASSERT_EQ(FPDF_PAGEOBJ_TEXT, FPDFPageObj_GetType(page_object));
+  FPDFPageObj_Transform(page_object, 1, 0, 0, 1, 50, 0);
+
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+  const std::string page1_display_list = RenderPageToDisplayList(page1.get());
+  const std::string page2_display_list = RenderPageToDisplayList(page2.get());
+  EXPECT_NE(page1_display_list, page2_display_list);
+  CompareDisplayList(page2_display_list, "hello_world");
+
+  // Save and reload to verify page 2's shared content stream was not modified.
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page1 = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page1);
+  EXPECT_EQ(page1_display_list, RenderPageToDisplayList(saved_page1.get()));
+  ScopedSavedPage saved_page2 = LoadScopedSavedPage(1);
+  ASSERT_TRUE(saved_page2);
+  // TODO(crbug.com/571984145): Should be the same as `page2_display_list`.
+  // Page 2 uses the content stream that got rewritten for page 1.
+  EXPECT_NE(page2_display_list, RenderPageToDisplayList(saved_page2.get()));
+}
+
+TEST_F(FPDFEditEmbedderTest,
+       RemoveTextObjectWithTwoPagesSharingIndirectFontSubDict) {
+  // Start from hello_world_2_pages_shared_resources_dict.pdf and promote its
+  // shared /Resources' /Font sub-dictionary to an indirect object, then save
+  // and reopen so all objects come from a freshly parsed document.
+  ASSERT_TRUE(OpenDocument("hello_world_2_pages_shared_resources_dict.pdf"));
+  {
+    CPDF_Document* orig_doc = CPDFDocumentFromFPDFDocument(document());
+    ASSERT_TRUE(orig_doc);
+    RetainPtr<CPDF_Dictionary> resources =
+        ToDictionary(orig_doc->GetOrParseIndirectObject(5));
+    ASSERT_TRUE(resources);
+    RetainPtr<const CPDF_Dictionary> inline_fonts =
+        resources->GetDictFor("Font");
+    ASSERT_TRUE(inline_fonts);
+    const uint32_t indirect_fonts_objnum =
+        orig_doc->AddIndirectObject(inline_fonts->Clone());
+    resources->SetNewFor<CPDF_Reference>("Font", orig_doc,
+                                         indirect_fonts_objnum);
+  }
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  const std::string pdf_with_indirect_fonts = GetString();
+  ClearString();
+
+  ScopedFPDFDocument doc(FPDF_LoadMemDocument(
+      pdf_with_indirect_fonts.data(), pdf_with_indirect_fonts.size(), nullptr));
+  ASSERT_TRUE(doc);
+
+  ScopedFPDFPage page1(FPDF_LoadPage(doc.get(), 0));
+  ASSERT_TRUE(page1);
+  ScopedFPDFPage page2(FPDF_LoadPage(doc.get(), 1));
+  ASSERT_TRUE(page2);
+
+  CompareDisplayList(RenderPageToDisplayList(page1.get()), "hello_world");
+  CompareDisplayList(RenderPageToDisplayList(page2.get()), "hello_world");
+
+  // Remove the "Hello, world!" (/F1) text object from page 1.
+  ASSERT_EQ(2, FPDFPage_CountObjects(page1.get()));
+  {
+    ScopedFPDFPageObject page_object(FPDFPage_GetObject(page1.get(), 0));
+    ASSERT_TRUE(page_object);
+    ASSERT_EQ(FPDF_PAGEOBJ_TEXT, FPDFPageObj_GetType(page_object.get()));
+    ASSERT_TRUE(FPDFPage_RemoveObject(page1.get(), page_object.get()));
+  }
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+
+  CompareDisplayList(RenderPageToDisplayList(page1.get()),
+                     "hello_world_removed_hello_world");
+  CompareDisplayList(RenderPageToDisplayList(page2.get()), "hello_world");
+
+  // Save and reload to verify page 2's indirect /Font sub-dict was not mutated.
+  ASSERT_TRUE(FPDF_SaveAsCopy(doc.get(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page1 = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page1);
+  VerifySavedRenderingWithDisplayList(saved_page1.get(),
+                                      "hello_world_removed_hello_world");
+  ScopedSavedPage saved_page2 = LoadScopedSavedPage(1);
+  ASSERT_TRUE(saved_page2);
+  VerifySavedRenderingWithDisplayList(saved_page2.get(), "hello_world");
 }
