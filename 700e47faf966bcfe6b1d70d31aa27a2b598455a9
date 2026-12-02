@@ -87,6 +87,23 @@
       "message": "The text_diff.py deletion CL can delete the text_diff.py entry from this list. Then another follow-up CL can delete the entries that are not needed for swarming.",
       "revId": "700e47faf966bcfe6b1d70d31aa27a2b598455a9",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ec74db_a6c42019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T00:27:54Z",
+      "side": 1,
+      "message": "Whoops, the paths are wrong.",
+      "revId": "700e47faf966bcfe6b1d70d31aa27a2b598455a9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
