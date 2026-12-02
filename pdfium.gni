@@ -66,6 +66,12 @@ declare_args() {
   # PDFium doesn't depend on `libjpeg`.
   pdf_enable_rust_jpeg = pdf_enable_rust_jpeg_override
 
+  # Select the experimental Rust JPEG 2000 backend for JPXDecode.
+  pdf_enable_rust_jpeg2000 = false
+
+  # Allow the Rust backend to retry rejected PDF streams with bounded recovery.
+  pdf_enable_rust_jpeg2000_pdf_recovery = false
+
   # Build PDFium with Rust-based PNG decoder and encoder.
   # If enabled, it ensures that PDFium doesn't depend on `libpng`.
   pdf_enable_rust_png = pdf_enable_rust_png_override
@@ -123,6 +129,16 @@ assert(
 assert(
     !pdf_enable_rust_jpeg || (enable_rust && enable_rust_cxx),
     "pdf_enable_rust_jpeg=true requires enable_rust=true and enable_rust_cxx=true")
+
+assert(
+    !pdf_enable_rust_jpeg2000 || (enable_rust && enable_rust_cxx),
+    "pdf_enable_rust_jpeg2000=true requires enable_rust=true and enable_rust_cxx=true")
+
+assert(!pdf_enable_rust_jpeg2000 || !use_system_libopenjpeg2,
+       "pdf_enable_rust_jpeg2000 replaces OpenJPEG")
+
+assert(!pdf_enable_rust_jpeg2000_pdf_recovery || pdf_enable_rust_jpeg2000,
+       "PDF recovery requires the Rust JPEG 2000 backend")
 
 assert(
     !pdf_enable_rust_png || (enable_rust && enable_rust_cxx),

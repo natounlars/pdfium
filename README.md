@@ -106,6 +106,17 @@ like `pdfium_test` are not built by default. To build these, add the argument
 
 By default, the entire project builds with C++20.
 
+The experimental Rust JPEG 2000 backend is disabled by default. To try it in
+a standalone checkout, set `"custom_vars": {"checkout_rust": True,
+"checkout_jpeg2000_decoder": True}` in your `.gclient` solution and run
+`gclient sync`. Set `enable_rust = true`, `enable_rust_cxx = true`, and
+`pdf_enable_rust_jpeg2000 = true` in GN. This replaces OpenJPEG for `JPXDecode`
+without fallback. Keep the flag off for production until compatibility is
+validated.
+To test the crate's bounded PDF recovery after strict inspection rejects a
+non-indexed image, also set `pdf_enable_rust_jpeg2000_pdf_recovery = true`.
+This does not fall back to OpenJPEG.
+
 By default, PDFium expects to build with a clang compiler that provides
 additional chrome plugins. To build against a vanilla one lacking these,
 one must set

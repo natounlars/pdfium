@@ -14,10 +14,12 @@
 #include "core/fxcrt/raw_span.h"
 #include "core/fxcrt/span.h"
 
+#if !defined(PDF_ENABLE_RUST_JPEG2000)
 #if defined(USE_SYSTEM_LIBOPENJPEG2)
 #include <openjpeg.h>
 #else
 #include "third_party/libopenjpeg/src/openjpeg.h"
+#endif
 #endif
 
 namespace fxcodec {
@@ -36,11 +38,13 @@ class CJPX_Decoder {
     kIndexed,
   };
 
+  enum class ColorSpace { kUnknown, kGray, kRgb, kSycc, kEycc, kCmyk };
+
   struct JpxImageInfo {
     uint32_t width;
     uint32_t height;
     uint32_t channels;
-    COLOR_SPACE colorspace;
+    ColorSpace colorspace;
   };
 
   static std::unique_ptr<CJPX_Decoder> Create(
@@ -49,10 +53,12 @@ class CJPX_Decoder {
       uint8_t resolution_levels_to_skip,
       bool strict_mode);
 
+#if !defined(PDF_ENABLE_RUST_JPEG2000)
   static void Sycc420ToRgbForTesting(opj_image_t* img);
   static void Sycc422ToRgbForTesting(opj_image_t* img);
   static void Sycc444ToRgbForTesting(opj_image_t* img);
   static void ColorSyccToRgbForTesting(opj_image_t* img);
+#endif
 
   ~CJPX_Decoder();
 
@@ -66,7 +72,7 @@ class CJPX_Decoder {
   // component information. Therefore the `JpxImageInfo::channels` must be no
   // less than the component count.
   //
-  // Example: If a JPX image's color space type is OPJ_CLRSPC_SRGB, the
+  // Example: If a JPX image's color space type is ColorSpace::kRgb, the
   // component count for this color space is 3, and the channel count of its
   // JpxImageInfo can be 4. This is because the extra channel might contain
   // extra information, such as the transparency level of the image.
@@ -76,6 +82,11 @@ class CJPX_Decoder {
               uint32_t component_count);
 
  private:
+#if defined(PDF_ENABLE_RUST_JPEG2000)
+  struct RustState;
+  explicit CJPX_Decoder(std::unique_ptr<RustState> state);
+  std::unique_ptr<RustState> rust_state_;
+#else
   struct CodecDeleter {
     inline void operator()(opj_codec_t* ptr) const { opj_destroy_codec(ptr); }
   };
@@ -104,6 +115,7 @@ class CJPX_Decoder {
   std::unique_ptr<opj_stream_t, StreamDeleter> stream_;
   std::unique_ptr<opj_image_t, ImageDeleter> image_;
   opj_dparameters_t parameters_ = {};
+#endif
 };
 
 }  // namespace fxcodec
