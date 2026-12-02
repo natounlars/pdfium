@@ -448,7 +448,7 @@ JBig2_Result CJBig2_Context::ParseSymbolDict(CJBig2_Segment* pSegment) {
   }
   pSymbolDictDecoder->SDNUMINSYMS = dwNumSyms.ValueOrDie();
 
-  std::vector<UnownedPtr<CJBig2_Image>> SDINSYMS(
+  std::vector<RetainPtr<CJBig2_Symbol>> SDINSYMS(
       pSymbolDictDecoder->SDNUMINSYMS);
   if (!SDINSYMS.empty()) {
     dwNumSyms = 0;
@@ -459,7 +459,7 @@ JBig2_Result CJBig2_Context::ParseSymbolDict(CJBig2_Segment* pSegment) {
         const CJBig2_SymbolDict& dict = *pSeg->symbol_dict_;
         for (uint32_t j = 0; j < dict.NumImages(); ++j) {
           uint32_t dwTemp = (dwNumSyms + j).ValueOrDie();
-          SDINSYMS[dwTemp] = dict.GetImage(j);
+          SDINSYMS[dwTemp] = dict.GetSymbol(j);
         }
         dwNumSyms += dict.NumImages();
       }
