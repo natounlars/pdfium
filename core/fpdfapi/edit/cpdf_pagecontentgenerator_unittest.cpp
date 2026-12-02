@@ -814,6 +814,7 @@ TEST_F(CPDFPageContentGeneratorTest,
       page1_dict->GetDictFor("Resources");
   ASSERT_TRUE(page1_resources);
   EXPECT_NE(shared_resources.Get(), page1_resources.Get());
+  EXPECT_TRUE(doc->IsUnsharedObject(page1_resources.Get()));
 
   // Page 1's /Font entry must be detached from `shared_font_dict`, have /F1
   // removed, and map the regenerated text object's font (/FXF1) to `font2`.
@@ -892,24 +893,17 @@ TEST_F(CPDFPageContentGeneratorTest,
   EXPECT_NE(shared_contents.Get(), page1_contents.Get());
   EXPECT_TRUE(page1_contents->IsInline());
   ASSERT_EQ(2u, page1_contents->size());
-  // TODO(crbug.com/571984145): Page 1 should get its own copy of stream 0, as
-  // page 2 also uses `stream0`.
-  EXPECT_EQ(stream0.Get(), page1_contents->GetStreamAt(0).Get());
+  EXPECT_NE(stream0.Get(), page1_contents->GetStreamAt(0).Get());
   EXPECT_EQ(stream1.Get(), page1_contents->GetStreamAt(1).Get());
 
   // Page 2's shared /Contents array and original stream 0 must be untouched.
   EXPECT_EQ(shared_contents.Get(), page2_dict->GetArrayFor("Contents").Get());
   EXPECT_EQ(stream0.Get(), shared_contents->GetStreamAt(0).Get());
-  // TODO(crbug.com/571984145): Should be `kStream0`.
-  EXPECT_EQ(
-      "q\n0 0 0 RG 0 0 0 rg 1 w 0 J 0 j\n/FXE1 gs "
-      "q 0 0 0 rg 0 0 0 RG 40 40 20 20 re f Q\nQ\n",
-      GetStreamData(stream0));
+  EXPECT_EQ(kStream0, GetStreamData(stream0));
 
   auto page2 = pdfium::MakeRetain<CPDF_Page>(doc.get(), page2_dict);
   page2->ParseContent();
-  // TODO(crbug.com/571984145): Should be 3.
-  EXPECT_EQ(2u, page2->GetPageObjectCount());
+  EXPECT_EQ(3u, page2->GetPageObjectCount());
 
   // Updating page 1's now-owned stream 0 again must mutate in place without
   // creating additional indirect objects.
@@ -919,9 +913,7 @@ TEST_F(CPDFPageContentGeneratorTest,
     CPDF_PageContentGenerator generator(page1.Get());
     generator.GenerateContent();
   }
-  // TODO(crbug.com/571984145): Should be `last_obj_num`. Page 1 only gets its
-  // own copy of stream 0 at this point.
-  EXPECT_EQ(last_obj_num + 1, doc->GetLastObjNum());
+  EXPECT_EQ(last_obj_num, doc->GetLastObjNum());
 }
 
 TEST_F(CPDFPageContentGeneratorTest,
@@ -1005,6 +997,7 @@ TEST_F(CPDFPageContentGeneratorTest,
   RetainPtr<CPDF_Dictionary> font2 =
       CreateType1FontDict(doc.get(), "Helvetica");
   auto page_resources = doc->NewIndirect<CPDF_Dictionary>();
+  doc->MarkObjectAsUnshared(page_resources->GetObjNum());
   RetainPtr<CPDF_Dictionary> page_fonts =
       page_resources->SetNewFor<CPDF_Dictionary>("Font");
   page_fonts->SetNewFor<CPDF_Reference>("F1", doc.get(), font1->GetObjNum());
@@ -1038,17 +1031,23 @@ TEST_F(CPDFPageContentGeneratorTest,
 
   // The form must clone its own /Resources instead of mutating the parent
   // page's owned /Resources dictionary.
-  // TODO(crbug.com/571984145): The form should have its own /Resources with
-  // /FXF1 as its only font, and `page_fonts` should still have /F1 and /F2.
-  EXPECT_FALSE(form_stream->GetDict()->KeyExist("Resources"));
-  EXPECT_FALSE(page_fonts->KeyExist("F1"));
-  EXPECT_FALSE(page_fonts->KeyExist("F2"));
-  EXPECT_EQ(font2.Get(), page_fonts->GetDictFor("FXF1").Get());
+  RetainPtr<const CPDF_Dictionary> form_resources =
+      form_stream->GetDict()->GetDictFor("Resources");
+  ASSERT_TRUE(form_resources);
+  EXPECT_NE(page_resources.Get(), form_resources.Get());
+  RetainPtr<const CPDF_Dictionary> form_fonts =
+      form_resources->GetDictFor("Font");
+  ASSERT_TRUE(form_fonts);
+  EXPECT_FALSE(form_fonts->KeyExist("F1"));
+  EXPECT_FALSE(form_fonts->KeyExist("F2"));
+  EXPECT_EQ(font2.Get(), form_fonts->GetDictFor("FXF1").Get());
+
+  EXPECT_TRUE(page_fonts->KeyExist("F1"));
+  EXPECT_TRUE(page_fonts->KeyExist("F2"));
 }
 
-// TODO(crbug.com/571984145): Fix crash and enable.
 TEST_F(CPDFPageContentGeneratorTest,
-       DISABLED_GenerateContentRestoresRemovedResourceWhenSubDictMissing) {
+       GenerateContentRestoresRemovedResourceWhenSubDictMissing) {
   auto doc = std::make_unique<CPDF_TestDocument>();
   doc->CreateNewDoc();
 
