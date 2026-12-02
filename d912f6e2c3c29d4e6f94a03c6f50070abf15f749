@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8c92d1_86ffad00",
+        "filename": "fpdfsdk/fpdf_editpage_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T22:40:14Z",
+      "side": 1,
+      "message": "Maybe also check this value, or rename it to `unused_a`.",
+      "revId": "d912f6e2c3c29d4e6f94a03c6f50070abf15f749",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
