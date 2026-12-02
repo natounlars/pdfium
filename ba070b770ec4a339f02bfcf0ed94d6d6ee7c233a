@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5685dc_4c238c4c",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T19:38:43Z",
+      "side": 1,
+      "message": "Just use the anonymous namespace at the top of the file.",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46fe4512_9ad0e17d",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T19:38:43Z",
+      "side": 1,
+      "message": "Thoughts on this vs. just setting them to true/false directly?",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af47db3_47edaa49",
+        "filename": "core/fxcodec/jbig2/jbig2_grd_proc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T19:38:43Z",
+      "side": 1,
+      "message": "May be good to have a comment like line 83.",
+      "revId": "ba070b770ec4a339f02bfcf0ed94d6d6ee7c233a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
