@@ -19,6 +19,7 @@
 #include "core/fxcodec/jbig2/jbig2_document_context.h"
 #include "core/fxcodec/jbig2/jbig2_page.h"
 #include "core/fxcodec/jbig2/jbig2_segment.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
 
@@ -28,16 +29,25 @@ class PauseIndicatorIface;
 
 enum class JBig2_Result { kSuccess, kFailure, kEndReached };
 
-class CJBig2_Context {
+class CJBig2_Context final : public Retainable {
  public:
-  static std::unique_ptr<CJBig2_Context> Create(
+  CONSTRUCT_VIA_MAKE_RETAIN;
+
+  // Creates a context for a global segment stream and parses all of its
+  // segments. Returns nullptr if parsing fails. The returned context does not
+  // refer to `pGlobalSpan` afterwards, so it can outlive that data and be
+  // shared by all the page contexts that use the same globals.
+  static RetainPtr<CJBig2_Context> CreateGlobal(
       pdfium::span<const uint8_t> pGlobalSpan,
       uint64_t global_key,
+      std::list<CJBig2_CachePair>* pSymbolDictCache);
+
+  // `global_context`, if any, must have been created by CreateGlobal().
+  static RetainPtr<CJBig2_Context> Create(
+      RetainPtr<CJBig2_Context> global_context,
       pdfium::span<const uint8_t> pSrcSpan,
       uint64_t src_key,
       std::list<CJBig2_CachePair>* pSymbolDictCache);
-
-  ~CJBig2_Context();
 
   bool GetFirstPage(pdfium::span<uint8_t> pBuf,
                     int32_t width,
@@ -57,6 +67,7 @@ class CJBig2_Context {
                  uint64_t src_key,
                  std::list<CJBig2_CachePair>* pSymbolDictCache,
                  bool bIsGlobal);
+  ~CJBig2_Context() override;
 
   JBig2_Result DecodeSequential(PauseIndicatorIface* pPause);
 
@@ -84,7 +95,7 @@ class CJBig2_Context {
   CJBig2_HuffmanTable DecodeSymbolIDHuffmanTable(uint32_t SBNUMSYMS);
   const CJBig2_HuffmanTable* GetHuffmanTable(size_t idx);
 
-  std::unique_ptr<CJBig2_Context> global_context_;
+  RetainPtr<CJBig2_Context> global_context_;
   std::unique_ptr<CJBig2_BitStream> stream_;
   std::vector<std::unique_ptr<CJBig2_Segment>> segment_list_;
   std::vector<std::unique_ptr<JBig2PageInfo>> page_info_list_;

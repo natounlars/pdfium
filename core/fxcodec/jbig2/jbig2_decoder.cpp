@@ -23,7 +23,7 @@ FXCODEC_STATUS Decode(Jbig2Context* pJbig2Context, bool decode_success) {
   if (status != FXCODEC_STATUS::kDecodeFinished) {
     return status;
   }
-  pJbig2Context->context_.reset();
+  pJbig2Context->context_.Reset();
   if (!decode_success) {
     return FXCODEC_STATUS::kError;
   }
@@ -65,8 +65,23 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
   pJbig2Context->dest_buf_ = dest_buf;
   pJbig2Context->dest_pitch_ = dest_pitch;
   std::ranges::fill(dest_buf.first(Fx2DSizeOrDie(height, dest_pitch)), 0);
+
+  RetainPtr<CJBig2_Context> global_context;
+  if (global_key != 0) {
+    global_context = pJBig2DocumentContext->GetGlobalContext(global_key);
+  }
+  if (!global_context && !global_span.empty()) {
+    global_context = CJBig2_Context::CreateGlobal(
+        global_span, global_key, pJBig2DocumentContext->GetSymbolDictCache());
+    if (!global_context) {
+      return FXCODEC_STATUS::kError;
+    }
+    if (global_key != 0) {
+      pJBig2DocumentContext->AddGlobalContext(global_key, global_context);
+    }
+  }
   pJbig2Context->context_ =
-      CJBig2_Context::Create(global_span, global_key, src_span, src_key,
+      CJBig2_Context::Create(std::move(global_context), src_span, src_key,
                              pJBig2DocumentContext->GetSymbolDictCache());
 
   if (reject_large_regions_when_fuzzing) {
