@@ -46,6 +46,7 @@ ByteString CPDF_String::GetString() const {
 
 void CPDF_String::SetString(const ByteString& str) {
   data_ = str;
+  SetModified();
 }
 
 CPDF_String* CPDF_String::AsMutableString() {
