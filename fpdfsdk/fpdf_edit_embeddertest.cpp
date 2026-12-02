@@ -5792,16 +5792,6 @@ TEST_F(FPDFEditEmbedderTest, GenerateContentDoesNotParseUnrelatedPages) {
       EXPECT_FALSE(cpdf_doc->GetIndirectObject(objnum)) << "obj " << objnum;
     }
   };
-  // TODO(crbug.com/571984145): GenerateContent() should not parse the other
-  // pages. Remove this and use `expect_other_pages_unparsed` instead.
-  auto expect_other_pages_parsed = [cpdf_doc]() {
-    for (int i = 1; i < 5; ++i) {
-      EXPECT_TRUE(cpdf_doc->IsPageLoaded(i)) << "page " << i;
-    }
-    for (uint32_t objnum = 5; objnum <= 12; ++objnum) {
-      EXPECT_TRUE(cpdf_doc->GetIndirectObject(objnum)) << "obj " << objnum;
-    }
-  };
 
   ScopedPage page = LoadScopedPage(0);
   ASSERT_TRUE(page);
@@ -5816,7 +5806,7 @@ TEST_F(FPDFEditEmbedderTest, GenerateContentDoesNotParseUnrelatedPages) {
     ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
     ASSERT_TRUE(FPDFPage_InsertObject(page.get(), text_object.release()));
     ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
-    expect_other_pages_parsed();
+    expect_other_pages_unparsed();
   }
 
   // Second append modifies the existing indirect /Contents array.
@@ -5828,7 +5818,7 @@ TEST_F(FPDFEditEmbedderTest, GenerateContentDoesNotParseUnrelatedPages) {
     ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
     ASSERT_TRUE(FPDFPage_InsertObject(page.get(), text_object.release()));
     ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
-    expect_other_pages_parsed();
+    expect_other_pages_unparsed();
   }
 
   // Modifying an existing object triggers stream update without scanning the
@@ -5837,7 +5827,7 @@ TEST_F(FPDFEditEmbedderTest, GenerateContentDoesNotParseUnrelatedPages) {
   ASSERT_TRUE(existing_obj);
   FPDFPageObj_Transform(existing_obj, 1, 0, 0, 1, 10, 0);
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
-  expect_other_pages_parsed();
+  expect_other_pages_unparsed();
 
   // Repeated edits on the same now-owned stream must reuse it in place without
   // allocating more indirect objects or parsing other pages.
@@ -5845,7 +5835,7 @@ TEST_F(FPDFEditEmbedderTest, GenerateContentDoesNotParseUnrelatedPages) {
   FPDFPageObj_Transform(existing_obj, 1, 0, 0, 1, 5, 0);
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
   EXPECT_EQ(last_obj_num, cpdf_doc->GetLastObjNum());
-  expect_other_pages_parsed();
+  expect_other_pages_unparsed();
 
   // Removing an object exercises UpdateResourcesDict() without scanning the
   // document.
@@ -5855,7 +5845,7 @@ TEST_F(FPDFEditEmbedderTest, GenerateContentDoesNotParseUnrelatedPages) {
     ASSERT_TRUE(FPDFPage_RemoveObject(page.get(), removed_obj.get()));
   }
   ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
-  expect_other_pages_parsed();
+  expect_other_pages_unparsed();
 }
 
 TEST_F(FPDFEditEmbedderTest,
@@ -5882,9 +5872,8 @@ TEST_F(FPDFEditEmbedderTest,
     ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
     ASSERT_TRUE(FPDFPage_InsertObject(page1.get(), text_object.release()));
     ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
-    // TODO(crbug.com/571984145): GenerateContent() should not parse page 2.
-    EXPECT_TRUE(cpdf_doc->IsPageLoaded(1));
-    EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+    EXPECT_FALSE(cpdf_doc->IsPageLoaded(1));
+    EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
   }
 
   // Remove the first original text object so UpdateResourcesDict() removes /F1.
@@ -5894,9 +5883,8 @@ TEST_F(FPDFEditEmbedderTest,
     ASSERT_TRUE(FPDFPage_RemoveObject(page1.get(), removed_obj.get()));
   }
   ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
-  // TODO(crbug.com/571984145): GenerateContent() should not parse page 2.
-  EXPECT_TRUE(cpdf_doc->IsPageLoaded(1));
-  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+  EXPECT_FALSE(cpdf_doc->IsPageLoaded(1));
+  EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
 
   // Page 2 must still render identically after saving and reloading.
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
@@ -5940,9 +5928,7 @@ TEST_F(FPDFEditEmbedderTest,
   EXPECT_EQ(page1_display_list, RenderPageToDisplayList(saved_page1.get()));
   ScopedSavedPage saved_page2 = LoadScopedSavedPage(1);
   ASSERT_TRUE(saved_page2);
-  // TODO(crbug.com/571984145): Should be the same as `page2_display_list`.
-  // Page 2 uses the content stream that got rewritten for page 1.
-  EXPECT_NE(page2_display_list, RenderPageToDisplayList(saved_page2.get()));
+  VerifySavedRenderingWithDisplayList(saved_page2.get(), "hello_world");
 }
 
 TEST_F(FPDFEditEmbedderTest,
