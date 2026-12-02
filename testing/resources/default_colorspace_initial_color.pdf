@@ -1,0 +1,85 @@
+%PDF-1.7
+% ò¤ô
+1 0 obj <<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+2 0 obj <<
+  /Type /Pages
+  /Count 1
+  /Kids [3 0 R]
+>>
+endobj
+3 0 obj <<
+  /Type /Page
+  /Parent 2 0 R
+  /MediaBox [0 0 160 110]
+  /Resources <<
+    /ColorSpace <<
+      /DefaultGray [/Separation /Ink /DeviceRGB 5 0 R]
+      /DefaultRGB [/DeviceN [/InkA /InkB /InkC] /DeviceRGB 6 0 R]
+      /DefaultCMYK [/DeviceN [/InkA /InkB /InkC /InkD] /DeviceRGB 7 0 R]
+    >>
+  >>
+  /Contents 4 0 R
+>>
+endobj
+4 0 obj <<
+  /Length 279
+>>
+stream
+q 1 0 0 rg /DeviceGray cs 10 60 40 40 re f Q
+q 1 0 0 rg /DeviceRGB cs 60 60 40 40 re f Q
+q 1 0 0 rg /DeviceCMYK cs 110 60 40 40 re f Q
+20 w
+q 1 0 0 RG /DeviceGray CS 10 30 m 50 30 l S Q
+q 1 0 0 RG /DeviceRGB CS 60 30 m 100 30 l S Q
+q 1 0 0 RG /DeviceCMYK CS 110 30 m 150 30 l S Q
+endstream
+endobj
+5 0 obj <<
+  /FunctionType 2
+  /Domain [0 1]
+  /C0 [0 0 1]
+  /C1 [1 1 0]
+  /N 1
+>>
+endobj
+6 0 obj <<
+  /FunctionType 4
+  /Domain [0 1 0 1 0 1]
+  /Range [0 1 0 1 0 1]
+  /Length 17
+>>
+stream
+{ pop pop 0.5 0 }
+endstream
+endobj
+7 0 obj <<
+  /FunctionType 4
+  /Domain [0 1 0 1 0 1 0 1]
+  /Range [0 1 0 1 0 1]
+  /Length 27
+>>
+stream
+{ 4 1 roll pop pop exch 0 }
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000068 00000 n 
+0000000131 00000 n 
+0000000467 00000 n 
+0000000799 00000 n 
+0000000889 00000 n 
+0000001023 00000 n 
+trailer <<
+  /Root 1 0 R
+  /Size 8
+>>
+startxref
+1171
+%%EOF
