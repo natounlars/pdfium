@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5702f95a_c0789142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T22:04:56Z",
+      "side": 1,
+      "message": "Just some minor touchups.",
+      "revId": "862a0105994706e515be04d87e0950e4751e37ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51303156_ad4eefe5",
+        "filename": "fpdfsdk/fpdf_editpage_embeddertest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T22:04:56Z",
+      "side": 1,
+      "message": "It\u0027ll be better to make sure these out-parameters got the correct values. Same for line 762. To help make sure lines 782 and below are not comparing wrong values to wrong values.",
+      "range": {
+        "startLine": 758,
+        "startChar": 50,
+        "endLine": 759,
+        "endChar": 55
+      },
+      "revId": "862a0105994706e515be04d87e0950e4751e37ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

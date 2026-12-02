@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "843f8d24_bd2ca9e6",
+        "filename": "core/fpdfapi/page/cpdf_devicecs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-02T22:04:56Z",
+      "side": 1,
+      "message": "It wasn\u0027t obvious to me either that falling through to CPDF_ColorSpace::GetDefaultValue() sets `value` to 0 for the CMY channels in the patchset that landed. Expanding the comment slightly would be helpful.",
+      "parentUuid": "ce36471f_cf308791",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 18
+      },
+      "revId": "697e1fe9c64536b4728c837bedb7c33140957527",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e464f278_b35b3a68",
         "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
         "patchSetId": 5
