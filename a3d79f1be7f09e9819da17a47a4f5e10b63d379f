@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e220222_b3e873a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-02T19:26:01Z",
+      "side": 1,
+      "message": "That\u0027s the last one for deleting code. This file is a lot shorter than it used to be 😊",
+      "revId": "a3d79f1be7f09e9819da17a47a4f5e10b63d379f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
