@@ -11,6 +11,7 @@
 #include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fxcrt/fx_codepage.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxge/cfx_face.h"
 #include "core/fxge/fx_font.h"
 
@@ -25,19 +26,21 @@ CPDF_FaceBasedSimpleFont::CPDF_FaceBasedSimpleFont(
 
 CPDF_FaceBasedSimpleFont::~CPDF_FaceBasedSimpleFont() = default;
 
-int CPDF_FaceBasedSimpleFont::GlyphFromCharCode(uint32_t charcode,
-                                                bool* pVertGlyph) {
+std::optional<uint32_t> CPDF_FaceBasedSimpleFont::GlyphFromCharCode(
+    uint32_t charcode,
+    bool* pVertGlyph) {
   if (pVertGlyph) {
     *pVertGlyph = false;
   }
 
-  if (charcode > 0xff) {
-    return -1;
+  auto maybe_char = pdfium::try_cast<uint8_t>(charcode);
+  if (!maybe_char.has_value()) {
+    return std::nullopt;
   }
 
-  int index = glyph_index_[charcode];
+  uint32_t index = glyph_index_[maybe_char.value()];
   if (index == 0xffff) {
-    return -1;
+    return std::nullopt;
   }
 
   return index;

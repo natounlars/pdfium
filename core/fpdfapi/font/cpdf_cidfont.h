@@ -11,6 +11,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "core/fpdfapi/font/cpdf_font.h"
@@ -55,7 +56,8 @@ class CPDF_CIDFont final : public CPDF_Font {
 
   // CPDF_Font:
   CPDF_CIDFont* AsCIDFont() override;
-  int GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) override;
+  std::optional<uint32_t> GlyphFromCharCode(uint32_t charcode,
+                                            bool* pVertGlyph) override;
   int GetCharWidth(uint32_t charcode) override;
   FX_RECT GetCharBBox(uint32_t charcode) override;
   uint32_t GetNextChar(ByteStringView pString, size_t* pOffset) const override;

@@ -15,6 +15,7 @@
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_system.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_standardfont.h"
@@ -121,13 +122,18 @@ bool CPDF_Type1Font::Load() {
 }
 
 #if BUILDFLAG(IS_APPLE)
-int CPDF_Type1Font::GlyphFromCharCodeExt(uint32_t charcode) {
-  if (charcode > 0xff) {
-    return -1;
+std::optional<uint32_t> CPDF_Type1Font::GlyphFromCharCodeExt(
+    uint32_t charcode) {
+  auto maybe_char = pdfium::try_cast<uint8_t>(charcode);
+  if (!maybe_char.has_value()) {
+    return std::nullopt;
   }
 
-  int index = ext_gid_[static_cast<uint8_t>(charcode)];
-  return index != 0xffff ? index : -1;
+  uint32_t index = ext_gid_[maybe_char.value()];
+  if (index == 0xffff) {
+    return std::nullopt;
+  }
+  return index;
 }
 #endif
 
