@@ -245,6 +245,20 @@ constexpr Dst strict_cast(Src value) {
   return static_cast<Dst>(static_cast<SrcType>(value));
 }
 
+// truncated_cast<> explicitly discards high-order bits when narrowing to an
+// unsigned integral type (e.g., byte extraction, hashing, or bitmask
+// inversion). Use this only when truncation is genuinely desired, not merely
+// to silence compiler narrowing warnings; prefer checked_cast<>, try_cast<>,
+// or strict_cast<> when the value is expected to fit.
+template <typename Dst, typename Src, typename SrcType = UnderlyingType<Src>>
+  requires(IsNumeric<Src> && std::is_integral_v<SrcType> &&
+           !std::is_same_v<SrcType, bool> && std::is_integral_v<Dst> &&
+           std::is_unsigned_v<Dst> && !std::is_same_v<Dst, bool> &&
+           sizeof(Dst) <= sizeof(SrcType))
+constexpr Dst truncated_cast(Src value) {
+  return static_cast<Dst>(static_cast<SrcType>(value));
+}
+
 // Some wrappers to statically check that a type is in range.
 template <typename Dst, typename Src>
 inline constexpr bool kIsNumericRangeContained = false;
@@ -351,6 +365,7 @@ using internal::SafeUnsignedAbs;
 using internal::saturated_cast;
 using internal::strict_cast;
 using internal::StrictNumeric;
+using internal::truncated_cast;
 using internal::try_cast;
 
 // Explicitly make a shorter size_t alias for convenience.
