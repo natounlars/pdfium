@@ -365,6 +365,24 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary();
 FPDF_EXPORT void FPDF_CALLCONV FPDF_SetSandBoxPolicy(FPDF_DWORD policy,
                                                      FPDF_BOOL enable);
 
+// Experimental API.
+// Function: FPDF_SetUseRustJbig2Decoder
+//          Select which of PDFium's two JBIG2 decoders decodes JBIG2 images
+//          from now on: the one written in C++, or the port of it to Rust.
+// Parameters:
+//          use_rust -   True to use the Rust decoder, false to use the C++
+//                       decoder.
+// Return value:
+//          True on success. False if |use_rust| is true and PDFium was built
+//          without the Rust decoder.
+// Comments:
+//          Builds that have the Rust decoder use it by default. Call this
+//          after FPDF_InitLibrary() and before loading documents: images that
+//          are being decoded when this is called finish with the decoder they
+//          started with.
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDF_SetUseRustJbig2Decoder(FPDF_BOOL use_rust);
+
 #if defined(_WIN32)
 // Experimental API.
 // Function: FPDF_SetPrintMode

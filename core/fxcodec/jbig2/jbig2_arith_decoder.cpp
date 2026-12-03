@@ -6,38 +6,11 @@
 
 #include "core/fxcodec/jbig2/jbig2_arith_decoder.h"
 
-#include <array>
+#include <bit>
 #include <iterator>
 
 #include "core/fxcodec/jbig2/jbig2_bit_stream.h"
 #include "core/fxcrt/check_op.h"
-
-namespace {
-
-constexpr auto kQeTable = std::to_array<const JBig2ArithCtx::JBig2ArithQe>(
-    {// Stupid hack to keep clang-format from reformatting this badly.
-     {0x5601, 1, 1, true},    {0x3401, 2, 6, false},   {0x1801, 3, 9, false},
-     {0x0AC1, 4, 12, false},  {0x0521, 5, 29, false},  {0x0221, 38, 33, false},
-     {0x5601, 7, 6, true},    {0x5401, 8, 14, false},  {0x4801, 9, 14, false},
-     {0x3801, 10, 14, false}, {0x3001, 11, 17, false}, {0x2401, 12, 18, false},
-     {0x1C01, 13, 20, false}, {0x1601, 29, 21, false}, {0x5601, 15, 14, true},
-     {0x5401, 16, 14, false}, {0x5101, 17, 15, false}, {0x4801, 18, 16, false},
-     {0x3801, 19, 17, false}, {0x3401, 20, 18, false}, {0x3001, 21, 19, false},
-     {0x2801, 22, 19, false}, {0x2401, 23, 20, false}, {0x2201, 24, 21, false},
-     {0x1C01, 25, 22, false}, {0x1801, 26, 23, false}, {0x1601, 27, 24, false},
-     {0x1401, 28, 25, false}, {0x1201, 29, 26, false}, {0x1101, 30, 27, false},
-     {0x0AC1, 31, 28, false}, {0x09C1, 32, 29, false}, {0x08A1, 33, 30, false},
-     {0x0521, 34, 31, false}, {0x0441, 35, 32, false}, {0x02A1, 36, 33, false},
-     {0x0221, 37, 34, false}, {0x0141, 38, 35, false}, {0x0111, 39, 36, false},
-     {0x0085, 40, 37, false}, {0x0049, 41, 38, false}, {0x0025, 42, 39, false},
-     {0x0015, 43, 40, false}, {0x0009, 44, 41, false}, {0x0005, 45, 42, false},
-     {0x0001, 45, 43, false}, {0x5601, 46, 46, false}});
-
-const unsigned int kDefaultAValue = 0x8000;
-
-}  // namespace
-
-JBig2ArithCtx::JBig2ArithCtx() = default;
 
 int JBig2ArithCtx::DecodeNLPS(const JBig2ArithQe& qe) {
   bool D = !mps_;
@@ -67,14 +40,10 @@ CJBig2_ArithDecoder::CJBig2_ArithDecoder(CJBig2_BitStream* pStream)
 
 CJBig2_ArithDecoder::~CJBig2_ArithDecoder() = default;
 
-int CJBig2_ArithDecoder::Decode(JBig2ArithCtx* pCX) {
+int CJBig2_ArithDecoder::DecodeSlow(JBig2ArithCtx* pCX) {
   const JBig2ArithCtx::JBig2ArithQe& qe = kQeTable[pCX->I()];
   a_ -= qe.Qe;
   if ((c_ >> 16) < a_) {
-    if (a_ & kDefaultAValue) {
-      return pCX->MPS();
-    }
-
     const int D = a_ < qe.Qe ? pCX->DecodeNLPS(qe) : pCX->DecodeNMPS(qe);
     ReadValueA();
     return D;
@@ -85,17 +54,6 @@ int CJBig2_ArithDecoder::Decode(JBig2ArithCtx* pCX) {
   a_ = qe.Qe;
   ReadValueA();
   return D;
-}
-
-bool CJBig2_ArithDecoder::DecodeMpsRun(const JBig2ArithCtx& cx,
-                                       uint32_t count) {
-  const int64_t a = static_cast<int64_t>(a_) -
-                    static_cast<int64_t>(count) * kQeTable[cx.I()].Qe;
-  if (a < kDefaultAValue || a <= (c_ >> 16)) {
-    return false;
-  }
-  a_ = static_cast<unsigned int>(a);
-  return true;
 }
 
 void CJBig2_ArithDecoder::BYTEIN() {
@@ -122,12 +80,19 @@ void CJBig2_ArithDecoder::BYTEIN() {
 }
 
 void CJBig2_ArithDecoder::ReadValueA() {
-  do {
-    if (ct_ == 0) {
-      BYTEIN();
-    }
-    a_ <<= 1;
-    c_ <<= 1;
-    --ct_;
-  } while ((a_ & kDefaultAValue) == 0);
+  // The spec's RENORMD shifts A and C one bit at a time until A >= 0x8000,
+  // reading a byte in whenever CT has reached 0. The number of shifts is known
+  // from A up front (A is nonzero and below 0x8000 here), so shift in as few
+  // steps as the byte reads allow, in the same order.
+  unsigned int shifts = std::countl_zero(a_) - 16;
+  while (shifts > ct_) {
+    a_ <<= ct_;
+    c_ <<= ct_;
+    shifts -= ct_;
+    ct_ = 0;
+    BYTEIN();
+  }
+  a_ <<= shifts;
+  c_ <<= shifts;
+  ct_ -= shifts;
 }

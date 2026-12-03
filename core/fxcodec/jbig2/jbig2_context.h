@@ -10,7 +10,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <list>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -19,6 +18,7 @@
 #include "core/fxcodec/jbig2/jbig2_document_context.h"
 #include "core/fxcodec/jbig2/jbig2_page.h"
 #include "core/fxcodec/jbig2/jbig2_segment.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
 
@@ -28,16 +28,23 @@ class PauseIndicatorIface;
 
 enum class JBig2_Result { kSuccess, kFailure, kEndReached };
 
-class CJBig2_Context {
+class CJBig2_Context final : public Retainable {
  public:
-  static std::unique_ptr<CJBig2_Context> Create(
-      pdfium::span<const uint8_t> pGlobalSpan,
-      uint64_t global_key,
-      pdfium::span<const uint8_t> pSrcSpan,
-      uint64_t src_key,
-      std::list<CJBig2_CachePair>* pSymbolDictCache);
+  CONSTRUCT_VIA_MAKE_RETAIN;
 
-  ~CJBig2_Context();
+  // Creates a context for a global segment stream and parses all of its
+  // segments. Returns nullptr if parsing fails. The returned context does not
+  // refer to `pGlobalSpan` afterwards, so it can outlive that data and be
+  // shared by all the page contexts that use the same globals.
+  static RetainPtr<CJBig2_Context> CreateGlobal(
+      pdfium::span<const uint8_t> pGlobalSpan,
+      uint64_t global_key);
+
+  // `global_context`, if any, must have been created by CreateGlobal().
+  static RetainPtr<CJBig2_Context> Create(
+      RetainPtr<CJBig2_Context> global_context,
+      pdfium::span<const uint8_t> pSrcSpan,
+      uint64_t src_key);
 
   bool GetFirstPage(pdfium::span<uint8_t> pBuf,
                     int32_t width,
@@ -53,10 +60,8 @@ class CJBig2_Context {
   }
 
  private:
-  CJBig2_Context(pdfium::span<const uint8_t> pSrcSpan,
-                 uint64_t src_key,
-                 std::list<CJBig2_CachePair>* pSymbolDictCache,
-                 bool bIsGlobal);
+  CJBig2_Context(pdfium::span<const uint8_t> pSrcSpan, uint64_t src_key);
+  ~CJBig2_Context() override;
 
   JBig2_Result DecodeSequential(PauseIndicatorIface* pPause);
 
@@ -84,13 +89,12 @@ class CJBig2_Context {
   CJBig2_HuffmanTable DecodeSymbolIDHuffmanTable(uint32_t SBNUMSYMS);
   const CJBig2_HuffmanTable* GetHuffmanTable(size_t idx);
 
-  std::unique_ptr<CJBig2_Context> global_context_;
+  RetainPtr<CJBig2_Context> global_context_;
   std::unique_ptr<CJBig2_BitStream> stream_;
   std::vector<std::unique_ptr<CJBig2_Segment>> segment_list_;
   std::vector<std::unique_ptr<JBig2PageInfo>> page_info_list_;
   std::unique_ptr<CJBig2_Image> page_;
   std::vector<std::unique_ptr<CJBig2_HuffmanTable>> huffman_tables_;
-  const bool is_global_;
   bool in_page_ = false;
   bool buf_specified_ = false;
   int32_t pause_step_ = 10;
@@ -101,7 +105,6 @@ class CJBig2_Context {
   std::unique_ptr<CJBig2_Segment> segment_;
   uint32_t offset_ = 0;
   JBig2RegionInfo ri_ = {};
-  UnownedPtr<std::list<CJBig2_CachePair>> const symbol_dict_cache_;
   bool reject_large_regions_when_fuzzing_ = false;
 };
 

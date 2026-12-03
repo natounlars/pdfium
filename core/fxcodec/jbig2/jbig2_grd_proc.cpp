@@ -6,7 +6,9 @@
 
 #include "core/fxcodec/jbig2/jbig2_grd_proc.h"
 
+#include <algorithm>
 #include <array>
+#include <bit>
 #include <memory>
 #include <utility>
 
@@ -14,6 +16,7 @@
 #include "core/fxcodec/jbig2/jbig2_arith_decoder.h"
 #include "core/fxcodec/jbig2/jbig2_bit_stream.h"
 #include "core/fxcodec/jbig2/jbig2_image.h"
+#include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/pauseindicator_iface.h"
 #include "core/fxcrt/span.h"
@@ -145,23 +148,30 @@ struct LineLayout {
   uint32_t last_byte_bits;
 };
 
-// Tries to decode the output byte at `cc` in one step. Where the current
-// context is all white and the eight bits the rows above bring into the
-// context next are too, the context stays the same for all eight pixels as
-// long as they come out white. If white is that context's more probable
-// symbol and the decoder can tell that eight of those decodes take its common
-// path, all 8 pixels used the same context and only its internal state needs
-// updating. All black works the same way.
+// Tries to decode output bytes in one step, starting with the byte at `cc`.
+// Where the current context is all white and the eight bits the rows above
+// bring into the context next are too, the context stays the same for all
+// eight pixels as long as they come out white. If white is that context's
+// more probable symbol and the decoder can tell that eight of those decodes
+// take its common path, all 8 pixels used the same context and only its
+// internal state needs updating. All black works the same way.
+//
+// After such a byte the context is still all white (or all black), so this
+// goes on 32 pixels at a time for as long as the rows above bring in only
+// that color and the decoder stays on its common path.
 //
 // `val_prev2` and `val_prev1` are the caller's shift registers of the rows
 // above, already holding the byte after `cc`.
-// Returns the number of bytes written to `out`, 0 if none.
+// Returns the number of bytes written to `out`, 0 if none, and advances the
+// shift registers past them.
 template <typename Traits>
 uint32_t DecodeUniformBytes(CJBig2_ArithDecoder* decoder,
                             pdfium::span<const JBig2ArithCtx> contexts,
                             uint32_t context,
-                            uint32_t val_prev2,
-                            uint32_t val_prev1,
+                            pdfium::span<const uint8_t> prev2,
+                            pdfium::span<const uint8_t> prev1,
+                            uint32_t& val_prev2,
+                            uint32_t& val_prev1,
                             pdfium::span<uint8_t> out,
                             uint32_t cc) {
   // The bits the rows above load into the context over the next 8 pixels.
@@ -191,7 +201,38 @@ uint32_t DecodeUniformBytes(CJBig2_ArithDecoder* decoder,
     return 0;
   }
   out[cc] = value;
-  return 1;
+  uint32_t count = 1;
+  // Shifting four more bytes into a shift register at once: `next` below is
+  // what four steps of `val = (val << 8) | (byte << shift)` leave, above the
+  // 32 bits they keep. A byte's mask is 8 consecutive bits, so the four
+  // bytes' masks are the 32 consecutive bits starting at the mask's lowest.
+  const uint32_t expect32 = value ? 0xffffffff : 0;
+  while (cc + count + 4 <= out.size()) {
+    const size_t next_byte = cc + count + 1;
+    uint64_t next2 = 0;
+    if constexpr (Traits::kHasRow2) {
+      next2 = (uint64_t{val_prev2} << 32) |
+              (uint64_t{fxcrt::GetUInt32MSBFirst(
+                   prev2.subspan(next_byte).first<4u>())}
+               << Traits::kRow2Shift);
+      if (static_cast<uint32_t>(next2 >> std::countr_zero(kMask2)) !=
+          expect32) {
+        break;
+      }
+    }
+    const uint64_t next1 =
+        (uint64_t{val_prev1} << 32) |
+        fxcrt::GetUInt32MSBFirst(prev1.subspan(next_byte).first<4u>());
+    if (static_cast<uint32_t>(next1 >> std::countr_zero(kMask1)) != expect32 ||
+        !decoder->DecodeMpsRun(cx, 32)) {
+      break;
+    }
+    val_prev2 = static_cast<uint32_t>(next2);
+    val_prev1 = static_cast<uint32_t>(next1);
+    std::ranges::fill(out.subspan(cc + count, 4u), value);
+    count += 4;
+  }
+  return count;
 }
 
 // `prev1` and `prev2` are the two rows above `row`.
@@ -256,7 +297,8 @@ bool DecodeOpt3Row(CJBig2_ArithDecoder* decoder,
     }
     val_prev1 = (val_prev1 << 8) | prev1[cc + 1];
     if (uint32_t uniform = DecodeUniformBytes<Traits>(
-            decoder, contexts, context, val_prev2, val_prev1, line, cc)) {
+            decoder, contexts, context, prev2, prev1, val_prev2, val_prev1,
+            line.first(layout.full_bytes), cc)) {
       cc += uniform;
       continue;
     }
