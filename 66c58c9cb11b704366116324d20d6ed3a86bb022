@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8f9853_caf5d7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-03T19:27:04Z",
+      "side": 1,
+      "message": "Requesting review. This change uses saturated_cast for the bilinear residues in CFX_BilinearMatrix::Transform so out-of-range float values saturate instead of hitting undefined behavior in the float to int conversion. Happy to adjust if you prefer a different approach. Thank you.",
+      "revId": "66c58c9cb11b704366116324d20d6ed3a86bb022",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
