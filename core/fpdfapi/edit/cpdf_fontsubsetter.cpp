@@ -307,9 +307,10 @@ void CPDF_FontSubsetter::AddUsedText(const CPDF_TextObject* text,
   const std::vector<uint32_t>& char_codes = text->GetCharCodes();
   std::set<uint32_t>& used_gids = candidate.used_gids;
   for (uint32_t char_code : char_codes) {
-    int gid = font->GlyphFromCharCode(char_code, /*pVertGlyph=*/nullptr);
-    if (gid != -1) {
-      used_gids.insert(static_cast<uint32_t>(gid));
+    std::optional<uint32_t> gid =
+        font->GlyphFromCharCode(char_code, /*pVertGlyph=*/nullptr);
+    if (gid.has_value()) {
+      used_gids.insert(gid.value());
     }
 
     if (subset_widths) {

@@ -10,6 +10,7 @@
 #include <stdint.h>
 
 #include <array>
+#include <optional>
 
 #include "build/build_config.h"
 #include "core/fpdfapi/font/cpdf_facebasedsimplefont.h"
@@ -24,7 +25,7 @@ class CPDF_Type1Font final : public CPDF_FaceBasedSimpleFont {
   // CPDF_Font:
   CPDF_Type1Font* AsType1Font() override;
 #if BUILDFLAG(IS_APPLE)
-  int GlyphFromCharCodeExt(uint32_t charcode) override;
+  std::optional<uint32_t> GlyphFromCharCodeExt(uint32_t charcode) override;
 #endif
 
   bool IsBase14Font() const { return base14_font_.has_value(); }

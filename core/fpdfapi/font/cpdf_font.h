@@ -101,15 +101,17 @@ class CPDF_Font : public Retainable, public Observable {
   virtual uint32_t GetNextChar(ByteStringView pString, size_t* pOffset) const;
   virtual size_t CountChar(ByteStringView pString) const;
   virtual void AppendChar(ByteString* buf, uint32_t charcode) const;
-  virtual int GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) = 0;
+  virtual std::optional<uint32_t> GlyphFromCharCode(uint32_t charcode,
+                                                    bool* pVertGlyph) = 0;
 #if BUILDFLAG(IS_APPLE)
-  virtual int GlyphFromCharCodeExt(uint32_t charcode);
+  virtual std::optional<uint32_t> GlyphFromCharCodeExt(uint32_t charcode);
 #endif
   virtual WideString UnicodeFromCharCode(uint32_t charcode) const;
   virtual uint32_t CharCodeFromUnicode(wchar_t Unicode) const;
   virtual bool HasFontWidths() const;
 
-  bool ShouldUseFont(uint32_t glyph_id, bool has_to_unicode) const;
+  bool ShouldUseFont(std::optional<uint32_t> glyph_id,
+                     bool has_to_unicode) const;
   std::vector<TextCharPos> GetCharPosList(
       pdfium::span<const uint32_t> char_codes,
       pdfium::span<const float> char_pos,

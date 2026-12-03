@@ -81,7 +81,7 @@ size_t CPDF_Font::CountChar(ByteStringView pString) const {
 }
 
 #if BUILDFLAG(IS_APPLE)
-int CPDF_Font::GlyphFromCharCodeExt(uint32_t charcode) {
+std::optional<uint32_t> CPDF_Font::GlyphFromCharCodeExt(uint32_t charcode) {
   return GlyphFromCharCode(charcode, nullptr);
 }
 #endif
@@ -365,9 +365,9 @@ bool CPDF_Font::IsStandardFont() const {
   return AsType1Font()->IsBase14Font();
 }
 
-bool CPDF_Font::ShouldUseFont(uint32_t glyph_id, bool has_to_unicode) const {
-  // Check for invalid glyph ID.
-  if (glyph_id == static_cast<uint32_t>(-1)) {
+bool CPDF_Font::ShouldUseFont(std::optional<uint32_t> glyph_id,
+                              bool has_to_unicode) const {
+  if (!glyph_id.has_value()) {
     return false;
   }
   if (IsEmbedded()) {
@@ -386,7 +386,7 @@ bool CPDF_Font::ShouldUseFont(uint32_t glyph_id, bool has_to_unicode) const {
   // https://www.adobe.com/content/dam/acom/en/devnet/acrobat/pdfs/5411.ToUnicode.pdf
   // and
   // https://www.freetype.org/freetype2/docs/tutorial/step1.html#section-6)
-  return glyph_id != 0 || has_to_unicode;
+  return glyph_id.value() != 0 || has_to_unicode;
 }
 
 std::vector<TextCharPos> CPDF_Font::GetCharPosList(
@@ -413,14 +413,15 @@ std::vector<TextCharPos> CPDF_Font::GetCharPosList(
     }
     WideString unicode = UnicodeFromCharCode(char_code);
     text_char_pos.unicode_ = !unicode.IsEmpty() ? unicode.Front() : char_code;
-    text_char_pos.glyph_index_ =
+    std::optional<uint32_t> glyph_id =
         GlyphFromCharCode(char_code, &is_vertical_glyph);
-    uint32_t glyph_id = text_char_pos.glyph_index_;
+    text_char_pos.glyph_index_ = glyph_id.value_or(0);
 #if BUILDFLAG(IS_APPLE)
-    text_char_pos.ext_gid_ = GlyphFromCharCodeExt(char_code);
-    glyph_id = text_char_pos.ext_gid_ != static_cast<uint32_t>(-1)
-                   ? text_char_pos.ext_gid_
-                   : text_char_pos.glyph_index_;
+    std::optional<uint32_t> ext_gid = GlyphFromCharCodeExt(char_code);
+    text_char_pos.ext_gid_ = ext_gid.value_or(static_cast<uint32_t>(-1));
+    if (ext_gid.has_value()) {
+      glyph_id = ext_gid;
+    }
 #endif
     CFX_Font* current_font;
     if (ShouldUseFont(glyph_id, has_to_unicode)) {

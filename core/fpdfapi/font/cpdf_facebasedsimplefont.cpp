@@ -25,19 +25,20 @@ CPDF_FaceBasedSimpleFont::CPDF_FaceBasedSimpleFont(
 
 CPDF_FaceBasedSimpleFont::~CPDF_FaceBasedSimpleFont() = default;
 
-int CPDF_FaceBasedSimpleFont::GlyphFromCharCode(uint32_t charcode,
-                                                bool* pVertGlyph) {
+std::optional<uint32_t> CPDF_FaceBasedSimpleFont::GlyphFromCharCode(
+    uint32_t charcode,
+    bool* pVertGlyph) {
   if (pVertGlyph) {
     *pVertGlyph = false;
   }
 
   if (charcode > 0xff) {
-    return -1;
+    return std::nullopt;
   }
 
-  int index = glyph_index_[charcode];
+  uint32_t index = glyph_index_[charcode];
   if (index == 0xffff) {
-    return -1;
+    return std::nullopt;
   }
 
   return index;

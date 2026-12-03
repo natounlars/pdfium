@@ -545,11 +545,14 @@ FX_RECT CPDF_CIDFont::GetCharBBox(uint32_t charcode) {
     return char_bbox_[charcode];
   }
   bool bVert = false;
-  int glyph_index = GlyphFromCharCode(charcode, &bVert);
+  std::optional<uint32_t> glyph_index = GlyphFromCharCode(charcode, &bVert);
   FX_RECT rect;
-  std::optional<FX_RECT> maybe_rect = font_.GetCharBBox(charcode, glyph_index);
-  if (maybe_rect.has_value()) {
-    rect = maybe_rect.value();
+  if (glyph_index.has_value()) {
+    std::optional<FX_RECT> maybe_rect =
+        font_.GetCharBBox(charcode, glyph_index.value());
+    if (maybe_rect.has_value()) {
+      rect = maybe_rect.value();
+    }
   }
   if (!font_file_ && charset_ == CIDSet::kJapan1) {
     uint16_t cid = CIDFromCharCode(charcode);
@@ -654,7 +657,8 @@ int CPDF_CIDFont::GetVerticalGlyph(int index, bool* pVertGlyph) {
   return index;
 }
 
-int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
+std::optional<uint32_t> CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode,
+                                                        bool* pVertGlyph) {
   if (pVertGlyph) {
     *pVertGlyph = false;
   }
@@ -693,7 +697,7 @@ int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
     }
     if (unicode == 0) {
       if (!adobe_courier_std_) {
-        return charcode ? static_cast<int>(charcode) : -1;
+        return charcode ? std::make_optional(charcode) : std::nullopt;
       }
 
       charcode += 31;
@@ -710,13 +714,13 @@ int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
       const char* name =
           GetAdobeCharName(base_encoding, std::vector<ByteString>(), charcode);
       if (!name) {
-        return charcode ? static_cast<int>(charcode) : -1;
+        return charcode ? std::make_optional(charcode) : std::nullopt;
       }
 
       int index = 0;
       uint16_t name_unicode = UnicodeFromAdobeName(name);
       if (!name_unicode) {
-        return charcode ? static_cast<int>(charcode) : -1;
+        return charcode ? std::make_optional(charcode) : std::nullopt;
       }
 
       if (base_encoding == FontEncoding::kStandard) {
@@ -733,7 +737,7 @@ int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
             maccode ? font_.GetCharIndex(maccode) : font_.GetNameIndex(name);
       }
       if (index == 0 || index == 0xffff) {
-        return charcode ? static_cast<int>(charcode) : -1;
+        return charcode ? std::make_optional(charcode) : std::nullopt;
       }
       return index;
     }
@@ -772,14 +776,17 @@ int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
     }
     if (num_charmaps) {
       int index = GetGlyphIndex(unicode, pVertGlyph);
-      return index != 0 ? index : -1;
+      if (index == 0) {
+        return std::nullopt;
+      }
+      return index;
     }
     return unicode;
   }
 
   RetainPtr<CFX_Face> face = font_.GetFace();
   if (!face) {
-    return -1;
+    return std::nullopt;
   }
 
   uint16_t cid = CIDFromCharCode(charcode);
@@ -803,7 +810,7 @@ int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
     if (charmap.value() == fxge::FontEncoding::kUnicode) {
       WideString unicode_str = UnicodeFromCharCode(charcode);
       if (unicode_str.IsEmpty()) {
-        return -1;
+        return std::nullopt;
       }
       charcode = unicode_str.Front();
     }
@@ -811,7 +818,7 @@ int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
   }
   uint32_t byte_pos = cid * 2;
   if (byte_pos + 2 > stream_acc_->GetSize()) {
-    return -1;
+    return std::nullopt;
   }
 
   pdfium::span<const uint8_t> span = stream_acc_->GetSpan().subspan(byte_pos);

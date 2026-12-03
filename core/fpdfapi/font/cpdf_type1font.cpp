@@ -121,13 +121,17 @@ bool CPDF_Type1Font::Load() {
 }
 
 #if BUILDFLAG(IS_APPLE)
-int CPDF_Type1Font::GlyphFromCharCodeExt(uint32_t charcode) {
+std::optional<uint32_t> CPDF_Type1Font::GlyphFromCharCodeExt(
+    uint32_t charcode) {
   if (charcode > 0xff) {
-    return -1;
+    return std::nullopt;
   }
 
-  int index = ext_gid_[static_cast<uint8_t>(charcode)];
-  return index != 0xffff ? index : -1;
+  uint32_t index = ext_gid_[static_cast<uint8_t>(charcode)];
+  if (index == 0xffff) {
+    return std::nullopt;
+  }
+  return index;
 }
 #endif
 

@@ -9,6 +9,7 @@
 
 #include <stdint.h>
 
+#include <optional>
 #include <vector>
 
 #include "core/fpdfapi/font/cpdf_font.h"
@@ -23,7 +24,8 @@ class CPDF_SimpleFont : public CPDF_Font {
 
   // CPDF_Font
   bool IsUnicodeCompatible() const override;
-  int GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) override;
+  std::optional<uint32_t> GlyphFromCharCode(uint32_t charcode,
+                                            bool* pVertGlyph) override;
   WideString UnicodeFromCharCode(uint32_t charcode) const override;
   uint32_t CharCodeFromUnicode(wchar_t Unicode) const override;
 
