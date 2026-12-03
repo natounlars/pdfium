@@ -40,6 +40,7 @@ class CJPX_Decoder {
     uint32_t width;
     uint32_t height;
     uint32_t channels;
+    uint32_t bits_per_component;
     COLOR_SPACE colorspace;
   };
 
@@ -74,6 +75,11 @@ class CJPX_Decoder {
               uint32_t pitch,
               bool swap_rgb,
               uint32_t component_count);
+
+  // Decodes a single-channel, 1-bit-per-component image into 1bpp MSB-first
+  // packed scanlines. Returns false if the decoded image is not 1-channel 1-bit
+  // or if `dest_buf` or `pitch` is too small.
+  bool Decode1bpp(pdfium::span<uint8_t> dest_buf, uint32_t pitch);
 
  private:
   struct CodecDeleter {
