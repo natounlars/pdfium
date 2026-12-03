@@ -153,16 +153,20 @@ bool CPDF_CrossRefAvail::CheckCrossRefTableTrailer() {
   }
 
   const int32_t xrefpos = trailer->GetDirectIntegerFor(kPrevCrossRefFieldKey);
-  if (xrefpos > 0 &&
-      pdfium::IsValueInRangeForNumericType<FX_FILESIZE>(xrefpos)) {
-    AddCrossRefForCheck(static_cast<FX_FILESIZE>(xrefpos));
+  if (xrefpos > 0) {
+    auto maybe_pos = pdfium::try_cast<FX_FILESIZE>(xrefpos);
+    if (maybe_pos.has_value()) {
+      AddCrossRefForCheck(maybe_pos.value());
+    }
   }
 
   const int32_t stream_xref_offset =
       trailer->GetDirectIntegerFor(kPrevCrossRefStreamOffsetFieldKey);
-  if (stream_xref_offset > 0 &&
-      pdfium::IsValueInRangeForNumericType<FX_FILESIZE>(stream_xref_offset)) {
-    AddCrossRefForCheck(static_cast<FX_FILESIZE>(stream_xref_offset));
+  if (stream_xref_offset > 0) {
+    auto maybe_offset = pdfium::try_cast<FX_FILESIZE>(stream_xref_offset);
+    if (maybe_offset.has_value()) {
+      AddCrossRefForCheck(maybe_offset.value());
+    }
   }
 
   // Goto check next crossref
@@ -191,11 +195,14 @@ bool CPDF_CrossRefAvail::CheckCrossRefStream() {
 
   if (trailer->GetNameFor(kTypeFieldKey) == kXRefKeyword) {
     const int32_t xrefpos = trailer->GetIntegerFor(kPrevCrossRefFieldKey);
-    if (xrefpos > 0 &&
-        pdfium::IsValueInRangeForNumericType<FX_FILESIZE>(xrefpos)) {
-      AddCrossRefForCheck(static_cast<FX_FILESIZE>(xrefpos));
+    if (xrefpos > 0) {
+      auto maybe_pos = pdfium::try_cast<FX_FILESIZE>(xrefpos);
+      if (maybe_pos.has_value()) {
+        AddCrossRefForCheck(maybe_pos.value());
+      }
     }
   }
+
   // Goto check next crossref
   state_ = State::kCrossRefCheck;
   return true;

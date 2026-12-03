@@ -124,9 +124,8 @@ pdfium::span<const uint8_t> CFX_DIBitmap::GetScanline(int line) const {
 size_t CFX_DIBitmap::GetEstimatedImageMemoryBurden() const {
   size_t result = CFX_DIBBase::GetEstimatedImageMemoryBurden();
   if (!GetBuffer().empty()) {
-    int height = GetHeight();
-    CHECK(pdfium::IsValueInRangeForNumericType<size_t>(height));
-    result += static_cast<size_t>(height) * GetPitch();
+    auto maybe_height = pdfium::try_cast<size_t>(GetHeight());
+    result += maybe_height.value() * GetPitch();  // CHECKs when no value.
   }
   return result;
 }
