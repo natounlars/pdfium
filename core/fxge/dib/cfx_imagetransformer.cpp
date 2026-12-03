@@ -183,12 +183,14 @@ CFX_ImageTransformer::CFX_ImageTransformer(RetainPtr<const CFX_DIBBase> source,
     return;
   }
 
-  int stretch_width = static_cast<int>(ceil(hypotf(matrix_.a, matrix_.b)));
+  int stretch_width =
+      pdfium::saturated_cast<int>(ceil(hypotf(matrix_.a, matrix_.b)));
   if (stretch_width == 0) {
     return;
   }
 
-  int stretch_height = static_cast<int>(ceil(hypotf(matrix_.c, matrix_.d)));
+  int stretch_height =
+      pdfium::saturated_cast<int>(ceil(hypotf(matrix_.c, matrix_.d)));
   if (stretch_height == 0) {
     return;
   }
