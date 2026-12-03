@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01859d0c_040b4f8a",
+        "filename": "fpdfsdk/fpdf_dataavail_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T05:33:04Z",
+      "side": 1,
+      "message": "How about \"LoadPagesWithOrder\" or \"LoadPagesInGivenOrder\"? I parsed \"LoadPagesInOrder\" as \"load pages in-order\" and then had to do a double take.",
+      "range": {
+        "startLine": 178,
+        "startChar": 7,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "eac010de5bc876c65e4fb263c19ceb769df4efb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0452de_5302f209",
+        "filename": "fpdfsdk/fpdf_dataavail_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T05:33:04Z",
+      "side": 1,
+      "message": "Can this method return the page widths and have the callers check? The method name as-is doesn\u0027t tell readers that it is going to do this.",
+      "revId": "eac010de5bc876c65e4fb263c19ceb769df4efb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468e275c_4adc7b42",
+        "filename": "testing/resources/linearized_page_widths.pdf",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T05:33:04Z",
+      "side": 1,
+      "message": "Is it possible to have a smaller test file?",
+      "revId": "eac010de5bc876c65e4fb263c19ceb769df4efb9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
