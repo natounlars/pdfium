@@ -248,6 +248,38 @@ std::unique_ptr<CFX_Path> ConvertOutline(const skrifa::Outline& outline) {
   return skrifa_path;
 }
 
+<<<<<<< HEAD   (8b21800ddb53d8fb88c604bf3c3299be408b8c3f [M156] Avoid const_cast when repairing malformed JPEG input )
+||||||| BASE   (3d0fa6231b4636239196afb065d59745c6045218 Record Rewind() failure in LibjpegScanlineDecoder)
+#if defined(PDF_ENABLE_FREETYPE)
+void CloseContours(pdfium::span<FT_Vector> points,
+                   std::vector<uint16_t>& contours) {
+  if (!points.empty()) {
+    uint16_t last = static_cast<uint16_t>(points.size() - 1);
+    if (contours.empty() || contours.back() != last) {
+      contours.push_back(last);
+    }
+  }
+}
+
+=======
+#if defined(PDF_ENABLE_FREETYPE)
+bool CloseContours(pdfium::span<const FT_Vector> points,
+                   std::vector<uint16_t>& contours) {
+  if (points.empty()) {
+    return true;
+  }
+  pdfium::CheckedNumeric<uint16_t> last = points.size() - 1;
+  if (!last.IsValid()) {
+    return false;
+  }
+  uint16_t last_val = last.ValueOrDie();
+  if (contours.empty() || contours.back() != last_val) {
+    contours.push_back(last_val);
+  }
+  return true;
+}
+
+>>>>>>> CHANGE (2a42d28da20eafbe9d80f36a5eef12446d2e4630 Check FT_Outline point and contour limits in CFX_Face::Rende)
 struct ConvertedFTOutline {
   std::vector<FT_Vector> points;
   std::vector<unsigned char> tags;
@@ -276,7 +308,9 @@ ConvertedFTOutline ConvertToFTOutline(const skrifa::Outline& outline,
         if (point_idx >= outline.points.size()) {
           break;
         }
-        CloseContours(result.points, result.contours);
+        if (!CloseContours(result.points, result.contours)) {
+          return {};
+        }
         result.points.push_back(
             ToFTVector(outline.points[point_idx++], scaled_matrix));
         result.tags.push_back(FT_CURVE_TAG_ON);
@@ -322,11 +356,15 @@ ConvertedFTOutline ConvertToFTOutline(const skrifa::Outline& outline,
         break;
       }
       case skrifa::PathVerb::Close:
-        CloseContours(result.points, result.contours);
+        if (!CloseContours(result.points, result.contours)) {
+          return {};
+        }
         break;
     }
   }
-  CloseContours(result.points, result.contours);
+  if (!CloseContours(result.points, result.contours)) {
+    return {};
+  }
   return result;
 }
 
@@ -621,6 +659,14 @@ wchar_t CFX_Face::UnicodeFromAdobeName(const char* name) {
 #endif  // defined(PDF_ENABLE_FONTATIONS)
   return static_cast<wchar_t>(FXFT_unicode_from_adobe_name(name) & 0x7FFFFFFF);
 }
+
+#if defined(PDF_ENABLE_FONTATIONS) && defined(PDF_ENABLE_FREETYPE)
+// static
+bool CFX_Face::CloseContoursForTesting(pdfium::span<const FT_Vector> points,
+                                       std::vector<uint16_t>& contours) {
+  return CloseContours(points, contours);
+}
+#endif  // defined(PDF_ENABLE_FONTATIONS) && defined(PDF_ENABLE_FREETYPE)
 
 // static
 ByteString CFX_Face::AdobeNameFromUnicode(wchar_t unicode) {
@@ -942,9 +988,16 @@ std::unique_ptr<CFX_GlyphBitmap> CFX_Face::RenderGlyph(
       return nullptr;
     }
 
+    pdfium::CheckedNumeric<unsigned short> n_points = converted.points.size();
+    pdfium::CheckedNumeric<unsigned short> n_contours =
+        converted.contours.size();
+    if (!n_points.IsValid() || !n_contours.IsValid()) {
+      return nullptr;
+    }
+
     FT_Outline ft_outline;
-    ft_outline.n_points = static_cast<short>(converted.points.size());
-    ft_outline.n_contours = static_cast<short>(converted.contours.size());
+    ft_outline.n_points = n_points.ValueOrDie();
+    ft_outline.n_contours = n_contours.ValueOrDie();
     ft_outline.points = converted.points.data();
     ft_outline.tags = converted.tags.data();
     ft_outline.contours = converted.contours.data();
