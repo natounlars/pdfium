@@ -33,6 +33,29 @@
       "message": "can you add a unit-test showing before/after behaviour?",
       "revId": "66c58c9cb11b704366116324d20d6ed3a86bb022",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f65060_5c6a3f84",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-03T19:32:17Z",
+      "side": 1,
+      "message": "wouldn\u0027t this need to be `saturated_cast\u003cint\u003e(val.x) / kBase` so that the residual part agrees with the integer division, not the imprecise floating point division?",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "66c58c9cb11b704366116324d20d6ed3a86bb022",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
