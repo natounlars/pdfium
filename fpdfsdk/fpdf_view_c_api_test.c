@@ -567,6 +567,7 @@ int CheckPDFiumCApi() {
     CHK(FPDF_SetPrintMode);
 #endif
     CHK(FPDF_SetSandBoxPolicy);
+    CHK(FPDF_SetUseRustJbig2Decoder);
     CHK(FPDF_VIEWERREF_GetDuplex);
     CHK(FPDF_VIEWERREF_GetName);
     CHK(FPDF_VIEWERREF_GetNumCopies);

@@ -116,10 +116,8 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeArith(
           pDecoder->SBSTRIPS = 1;
           pDecoder->SBNUMSYMS = SDNUMINSYMS + NSYMSDECODED;
           std::vector<UnownedPtr<CJBig2_Image>> SBSYMS(pDecoder->SBNUMSYMS);
-          fxcrt::Copy(pdfium::span(SDINSYMS).first(SDNUMINSYMS),
-                      pdfium::span(SBSYMS));
-          for (size_t i = 0; i < NSYMSDECODED; ++i) {
-            SBSYMS[i + SDNUMINSYMS] = SDNEWSYMS[i].get();
+          for (uint32_t i = 0; i < pDecoder->SBNUMSYMS; ++i) {
+            SBSYMS[i] = GetImage(i, SDNEWSYMS);
           }
           pDecoder->SBSYMS = std::move(SBSYMS);
           pDecoder->SBDEFPIXEL = false;
@@ -218,8 +216,7 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeArith(
       continue;
     }
     if (i < SDNUMINSYMS) {
-      dict->AddImage(SDINSYMS[i] ? std::make_unique<CJBig2_Image>(*SDINSYMS[i])
-                                 : nullptr);
+      dict->AddSymbol(SDINSYMS[i]);
     } else {
       dict->AddImage(std::move(SDNEWSYMS[i - SDNUMINSYMS]));
     }
@@ -310,10 +307,8 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeHuffman(
           pDecoder->SBSYMCODES = CJBig2_HuffmanTable(SBSYMCODES);
           DCHECK(pDecoder->SBSYMCODES.IsOK());
           std::vector<UnownedPtr<CJBig2_Image>> SBSYMS(pDecoder->SBNUMSYMS);
-          fxcrt::Copy(pdfium::span(SDINSYMS).first(SDNUMINSYMS),
-                      pdfium::span(SBSYMS));
-          for (size_t i = 0; i < NSYMSDECODED; ++i) {
-            SBSYMS[i + SDNUMINSYMS] = SDNEWSYMS[i].get();
+          for (uint32_t i = 0; i < pDecoder->SBNUMSYMS; ++i) {
+            SBSYMS[i] = GetImage(i, SDNEWSYMS);
           }
           pDecoder->SBSYMS = std::move(SBSYMS);
           pDecoder->SBDEFPIXEL = false;
@@ -484,8 +479,7 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeHuffman(
       continue;
     }
     if (i < SDNUMINSYMS) {
-      dict->AddImage(SDINSYMS[i] ? std::make_unique<CJBig2_Image>(*SDINSYMS[i])
-                                 : nullptr);
+      dict->AddSymbol(SDINSYMS[i]);
     } else {
       dict->AddImage(std::move(SDNEWSYMS[i - SDNUMINSYMS]));
     }
@@ -497,5 +491,8 @@ std::unique_ptr<CJBig2_SymbolDict> CJBig2_SDDProc::DecodeHuffman(
 CJBig2_Image* CJBig2_SDDProc::GetImage(
     uint32_t i,
     pdfium::span<const std::unique_ptr<CJBig2_Image>> new_syms) const {
-  return i < SDNUMINSYMS ? SDINSYMS[i].get() : new_syms[i - SDNUMINSYMS].get();
+  if (i >= SDNUMINSYMS) {
+    return new_syms[i - SDNUMINSYMS].get();
+  }
+  return SDINSYMS[i] ? SDINSYMS[i]->image() : nullptr;
 }

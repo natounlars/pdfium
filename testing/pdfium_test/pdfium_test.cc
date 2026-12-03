@@ -136,6 +136,12 @@ enum class RendererType {
 #endif  // defined(PDF_USE_SKIA)
 };
 
+enum class Jbig2DecoderType {
+  kDefault,
+  kCpp,
+  kRust,
+};
+
 enum class FontLibraryType {
   kDefault,
 #if defined(PDF_ENABLE_FREETYPE)
@@ -198,6 +204,7 @@ struct Options {
   bool save_thumbnails_decoded = false;
   bool save_thumbnails_raw = false;
   RendererType use_renderer_type = RendererType::kDefault;
+  Jbig2DecoderType jbig2_decoder_type = Jbig2DecoderType::kDefault;
   FontLibraryType use_font_library_type = FontLibraryType::kDefault;
 #ifdef PDF_ENABLE_V8
   bool disable_javascript = false;
@@ -598,6 +605,19 @@ bool ParseCommandLine(const std::vector<std::string>& args,
 #endif  // defined(PDF_USE_SKIA)
       if (options->use_renderer_type == RendererType::kDefault) {
         fprintf(stderr, "Invalid --use-renderer argument\n");
+        return false;
+      }
+    } else if (ParseSwitchKeyValue(cur_arg, "--jbig2-decoder=", &value)) {
+      if (options->jbig2_decoder_type != Jbig2DecoderType::kDefault) {
+        fprintf(stderr, "Duplicate --jbig2-decoder argument\n");
+        return false;
+      }
+      if (value == "cpp") {
+        options->jbig2_decoder_type = Jbig2DecoderType::kCpp;
+      } else if (value == "rust") {
+        options->jbig2_decoder_type = Jbig2DecoderType::kRust;
+      } else {
+        fprintf(stderr, "Invalid --jbig2-decoder argument\n");
         return false;
       }
 #if defined(PDF_USE_SKIA)
@@ -2000,6 +2020,7 @@ constexpr char kUsageString[] =
     "  --use-renderer         - renderer to use, one of [agg]\n"
 #endif  // _WIN32
 #endif  // defined(PDF_USE_SKIA)
+    "  --jbig2-decoder        - JBIG2 decoder to use, one of [cpp | rust]\n"
 #if defined(PDF_ENABLE_FONTATIONS)
     "  --fontations           - Use fontations back-end library\n"
 #endif
@@ -2222,6 +2243,14 @@ int main(int argc, const char* argv[]) {
   }
 
   FPDF_InitLibraryWithConfig(&config);
+
+  if (options.jbig2_decoder_type != Jbig2DecoderType::kDefault &&
+      !FPDF_SetUseRustJbig2Decoder(options.jbig2_decoder_type ==
+                                   Jbig2DecoderType::kRust)) {
+    fprintf(stderr, "This build does not have the Rust JBIG2 decoder\n");
+    FPDF_DestroyLibrary();
+    return 1;
+  }
 
   {
     std::unique_ptr<FontRenamer> font_renamer;

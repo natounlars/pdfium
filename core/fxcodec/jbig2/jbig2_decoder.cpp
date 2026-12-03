@@ -14,27 +14,66 @@
 #include "core/fxcrt/fx_2d_size.h"
 #include "core/fxcrt/span_util.h"
 
+#if defined(PDF_ENABLE_RUST_JBIG2)
+#include "core/fxcodec/jbig2_rs/jbig2_decoder.rs.h"
+#include "core/fxcodec/jbig2_rs/jbig2_decoder_shim.h"
+#endif
+
 namespace fxcodec {
+
+#if defined(PDF_ENABLE_RUST_JBIG2)
+struct Jbig2Context::RustContext {
+  rust::Box<jbig2_rs::Jbig2Context> context = jbig2_rs::CreateContext();
+};
+#endif
 
 namespace {
 
-FXCODEC_STATUS Decode(Jbig2Context* pJbig2Context, bool decode_success) {
-  FXCODEC_STATUS status = pJbig2Context->context_->GetProcessingStatus();
-  if (status != FXCODEC_STATUS::kDecodeFinished) {
-    return status;
-  }
-  pJbig2Context->context_.reset();
-  if (!decode_success) {
-    return FXCODEC_STATUS::kError;
-  }
+#if defined(PDF_ENABLE_RUST_JBIG2)
+bool g_use_rust_decoder = true;
+#endif
+
+void InvertDestBuf(Jbig2Context* pJbig2Context) {
   uint32_t byte_size = pJbig2Context->height_ * pJbig2Context->dest_pitch_;
   pdfium::span<uint8_t> nonraw_span(pJbig2Context->dest_buf_.first(byte_size));
   auto dword_span = fxcrt::reinterpret_span<uint32_t>(nonraw_span);
   for (auto& pix : dword_span) {
     pix = ~pix;
   }
+}
+
+FXCODEC_STATUS Decode(Jbig2Context* pJbig2Context, bool decode_success) {
+  FXCODEC_STATUS status = pJbig2Context->context_->GetProcessingStatus();
+  if (status != FXCODEC_STATUS::kDecodeFinished) {
+    return status;
+  }
+  pJbig2Context->context_.Reset();
+  if (!decode_success) {
+    return FXCODEC_STATUS::kError;
+  }
+  InvertDestBuf(pJbig2Context);
   return FXCODEC_STATUS::kDecodeFinished;
 }
+
+#if defined(PDF_ENABLE_RUST_JBIG2)
+// `status` is what the Rust decoder's StartDecode() or ContinueDecode()
+// returned. That is what Decode() above returns for the C++ decoder, except
+// that the Rust decoder leaves inverting the destination buffer to its caller.
+FXCODEC_STATUS RustDecode(Jbig2Context* pJbig2Context, int32_t status) {
+  auto result = static_cast<FXCODEC_STATUS>(status);
+  if (result == FXCODEC_STATUS::kDecodeToBeContinued) {
+    return result;
+  }
+  // The Rust context refers to the source data and to the destination buffer.
+  // It is done with both.
+  pJbig2Context->rust_context_.reset();
+  if (result != FXCODEC_STATUS::kDecodeFinished) {
+    return result;
+  }
+  InvertDestBuf(pJbig2Context);
+  return FXCODEC_STATUS::kDecodeFinished;
+}
+#endif
 
 }  // namespace
 
@@ -64,10 +103,42 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
   pJbig2Context->global_key_ = global_key;
   pJbig2Context->dest_buf_ = dest_buf;
   pJbig2Context->dest_pitch_ = dest_pitch;
+
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  pJbig2Context->rust_context_.reset();
+  if (g_use_rust_decoder) {
+    pJbig2Context->context_.Reset();
+    pJbig2Context->rust_context_ =
+        std::make_unique<Jbig2Context::RustContext>();
+    const jbig2_rs::PauseIndicator pause(pPause);
+    return RustDecode(pJbig2Context,
+                      jbig2_rs::StartDecode(
+                          *pJbig2Context->rust_context_->context,
+                          pJBig2DocumentContext->GetRustContext(), width,
+                          height, rust::Slice<const uint8_t>(src_span), src_key,
+                          rust::Slice<const uint8_t>(global_span), global_key,
+                          rust::Slice<uint8_t>(dest_buf), dest_pitch, pause,
+                          reject_large_regions_when_fuzzing));
+  }
+#endif
+
   std::ranges::fill(dest_buf.first(Fx2DSizeOrDie(height, dest_pitch)), 0);
+
+  RetainPtr<CJBig2_Context> global_context;
+  if (global_key != 0) {
+    global_context = pJBig2DocumentContext->GetGlobalContext(global_key);
+  }
+  if (!global_context && !global_span.empty()) {
+    global_context = CJBig2_Context::CreateGlobal(global_span, global_key);
+    if (!global_context) {
+      return FXCODEC_STATUS::kError;
+    }
+    if (global_key != 0) {
+      pJBig2DocumentContext->AddGlobalContext(global_key, global_context);
+    }
+  }
   pJbig2Context->context_ =
-      CJBig2_Context::Create(global_span, global_key, src_span, src_key,
-                             pJBig2DocumentContext->GetSymbolDictCache());
+      CJBig2_Context::Create(std::move(global_context), src_span, src_key);
 
   if (reject_large_regions_when_fuzzing) {
     pJbig2Context->context_->RejectLargeRegionsWhenFuzzing();
@@ -81,8 +152,36 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
 // static
 FXCODEC_STATUS Jbig2Decoder::ContinueDecode(Jbig2Context* pJbig2Context,
                                             PauseIndicatorIface* pPause) {
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  if (pJbig2Context->rust_context_) {
+    const jbig2_rs::PauseIndicator pause(pPause);
+    return RustDecode(pJbig2Context,
+                      jbig2_rs::ContinueDecode(
+                          *pJbig2Context->rust_context_->context, pause));
+  }
+#endif
+
   bool succeeded = pJbig2Context->context_->Continue(pPause);
   return Decode(pJbig2Context, succeeded);
+}
+
+// static
+bool Jbig2Decoder::SetUseRustDecoder(bool use_rust_decoder) {
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  g_use_rust_decoder = use_rust_decoder;
+  return true;
+#else
+  return !use_rust_decoder;
+#endif
+}
+
+// static
+bool Jbig2Decoder::UseRustDecoder() {
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  return g_use_rust_decoder;
+#else
+  return false;
+#endif
 }
 
 }  // namespace fxcodec

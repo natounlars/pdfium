@@ -6,7 +6,9 @@
 
 #include "core/fxcodec/jbig2/jbig2_grd_proc.h"
 
+#include <algorithm>
 #include <array>
+#include <bit>
 #include <memory>
 #include <utility>
 
@@ -14,6 +16,7 @@
 #include "core/fxcodec/jbig2/jbig2_arith_decoder.h"
 #include "core/fxcodec/jbig2/jbig2_bit_stream.h"
 #include "core/fxcodec/jbig2/jbig2_image.h"
+#include "core/fxcrt/byteorder.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/pauseindicator_iface.h"
 #include "core/fxcrt/span.h"
@@ -145,6 +148,105 @@ struct LineLayout {
   uint32_t last_byte_bits;
 };
 
+// The context of a pixel whose neighbors are all black, for an optimized
+// template whose context advances as
+// ((context & context_mask) << 1) | pixel | bit_mask2 | bit_mask1.
+constexpr uint32_t AllBlackContext(uint32_t context_mask,
+                                   uint32_t bit_mask2,
+                                   uint32_t bit_mask1) {
+  uint32_t context = 0;
+  for (int i = 0; i < 32; ++i) {
+    context = ((context & context_mask) << 1) | 1 | bit_mask2 | bit_mask1;
+  }
+  return context;
+}
+
+// Tries to decode output bytes in one step, starting with the byte at `cc`.
+// Where the current context is all white and the eight bits the rows above
+// bring into the context next are too, the context stays the same for all
+// eight pixels as long as they come out white. If white is that context's
+// more probable symbol and the decoder can tell that eight of those decodes
+// take its common path, that is the whole byte. All black works the same
+// way. Scans are mostly white paper, and a trained white context has a tiny
+// Qe, so this covers most of a scan.
+//
+// After such a byte the context is still all white (or all black), so this
+// goes on 32 pixels at a time for as long as the rows above bring in only
+// that color and the decoder stays on its common path.
+//
+// `val_prev2` and `val_prev1` are the caller's shift registers of the rows
+// above, already holding the byte after `cc`. Returns the number of bytes
+// written to `out`, 0 if none, and advances the shift registers past them.
+template <typename Traits>
+uint32_t DecodeUniformBytes(CJBig2_ArithDecoder* decoder,
+                            pdfium::span<const JBig2ArithCtx> contexts,
+                            uint32_t context,
+                            pdfium::span<const uint8_t> prev2,
+                            pdfium::span<const uint8_t> prev1,
+                            pdfium::span<uint8_t> out,
+                            uint32_t cc,
+                            uint32_t full_bytes,
+                            uint32_t& val_prev2,
+                            uint32_t& val_prev1) {
+  // The bits the rows above bring into the context over a byte's 8 pixels.
+  static constexpr uint32_t kMask2 = Traits::kRow2BitMask * 0xff;
+  static constexpr uint32_t kMask1 =
+      (Traits::kRow1BitMask << Traits::kRow1Shift) * 0xff;
+  static constexpr uint32_t kAllBlack = AllBlackContext(
+      Traits::kContextMask, Traits::kRow2BitMask, Traits::kRow1BitMask);
+  if (decoder->IsComplete()) {
+    return 0;
+  }
+  uint8_t value;
+  if (context == 0) {
+    value = 0;
+  } else if (context == kAllBlack) {
+    value = 0xff;
+  } else {
+    return 0;
+  }
+  const uint32_t expect2 = value ? kMask2 : 0;
+  const uint32_t expect1 = value ? kMask1 : 0;
+  const JBig2ArithCtx& cx = contexts[context];
+  if ((val_prev2 & kMask2) != expect2 || (val_prev1 & kMask1) != expect1 ||
+      cx.MPS() != (value & 1) || !decoder->DecodeMpsRun(cx, 8)) {
+    return 0;
+  }
+  out[cc] = value;
+  uint32_t count = 1;
+  // Shifting four more bytes into a shift register at once: `next` below is
+  // what four steps of `val = (val << 8) | (byte << shift)` leave, above the
+  // 32 bits they keep. A byte's mask is 8 consecutive bits, so the four
+  // bytes' masks are the 32 consecutive bits starting at the mask's lowest.
+  const uint32_t expect32 = value ? 0xffffffff : 0;
+  while (cc + count + 4 <= full_bytes) {
+    const size_t next_byte = cc + count + 1;
+    uint64_t next2 = 0;
+    if constexpr (Traits::kHasRow2) {
+      next2 = (uint64_t{val_prev2} << 32) |
+              (uint64_t{fxcrt::GetUInt32MSBFirst(
+                   prev2.subspan(next_byte).first<4u>())}
+               << Traits::kRow2Shift);
+      if (static_cast<uint32_t>(next2 >> std::countr_zero(kMask2)) !=
+          expect32) {
+        break;
+      }
+    }
+    const uint64_t next1 =
+        (uint64_t{val_prev1} << 32) |
+        fxcrt::GetUInt32MSBFirst(prev1.subspan(next_byte).first<4u>());
+    if (static_cast<uint32_t>(next1 >> std::countr_zero(kMask1)) != expect32 ||
+        !decoder->DecodeMpsRun(cx, 32)) {
+      break;
+    }
+    val_prev2 = static_cast<uint32_t>(next2);
+    val_prev1 = static_cast<uint32_t>(next1);
+    std::ranges::fill(out.subspan(cc + count, 4u), value);
+    count += 4;
+  }
+  return count;
+}
+
 // `prev1` and `prev2` are the two rows above `row`.
 // Returns false if data runs out.
 template <typename Traits>
@@ -201,11 +303,17 @@ bool DecodeOpt3Row(CJBig2_ArithDecoder* decoder,
   }
   uint32_t val_prev1 = prev1[0];
   context |= (val_prev1 >> Traits::kRow1Shift) & Traits::kRow1ContextMask;
-  for (uint32_t cc = 0; cc < layout.full_bytes; ++cc) {
+  for (uint32_t cc = 0; cc < layout.full_bytes;) {
     if constexpr (Traits::kHasRow2) {
       val_prev2 = (val_prev2 << 8) | (prev2[cc + 1] << Traits::kRow2Shift);
     }
     val_prev1 = (val_prev1 << 8) | prev1[cc + 1];
+    if (uint32_t uniform = DecodeUniformBytes<Traits>(
+            decoder, contexts, context, prev2, prev1, line, cc,
+            layout.full_bytes, val_prev2, val_prev1)) {
+      cc += uniform;
+      continue;
+    }
     uint8_t byte = 0;
     for (int32_t k = 7; k >= 0; --k) {
       if (decoder->IsComplete()) {
@@ -219,6 +327,7 @@ bool DecodeOpt3Row(CJBig2_ArithDecoder* decoder,
           ((val_prev1 >> (k + Traits::kRow1Shift)) & Traits::kRow1BitMask);
     }
     line[cc] = byte;
+    ++cc;
   }
   val_prev2 <<= 8;
   val_prev1 <<= 8;

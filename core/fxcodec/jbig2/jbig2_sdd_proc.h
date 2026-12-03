@@ -14,12 +14,14 @@
 #include <vector>
 
 #include "core/fxcodec/jbig2/jbig2_arith_decoder.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
 
 class CJBig2_BitStream;
 class CJBig2_HuffmanTable;
 class CJBig2_Image;
+class CJBig2_Symbol;
 class CJBig2_SymbolDict;
 
 class CJBig2_SDDProc {
@@ -44,7 +46,9 @@ class CJBig2_SDDProc {
   uint32_t SDNUMINSYMS;
   uint32_t SDNUMNEWSYMS;
   uint32_t SDNUMEXSYMS;
-  std::vector<UnownedPtr<CJBig2_Image>> SDINSYMS;
+  // The symbols of the dictionaries this one refers to. It shares the ones it
+  // exports with those dictionaries.
+  std::vector<RetainPtr<CJBig2_Symbol>> SDINSYMS;
   UnownedPtr<const CJBig2_HuffmanTable> SDHUFFDH;
   UnownedPtr<const CJBig2_HuffmanTable> SDHUFFDW;
   UnownedPtr<const CJBig2_HuffmanTable> SDHUFFBMSIZE;
