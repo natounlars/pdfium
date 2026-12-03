@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e31f8f_bfcab8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-03T19:38:07Z",
+      "side": 1,
+      "message": "Force submitted as all failures are related to out-of-repository recipes being too new for older branches.",
+      "revId": "0e1e2a6f7b72d979f6771d922c61c3c52323632a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
