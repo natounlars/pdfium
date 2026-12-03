@@ -844,15 +844,14 @@ TEST_F(CPDFPageContentGeneratorTest,
       page1_dict->GetDictFor("Resources");
   ASSERT_TRUE(page1_resources);
   EXPECT_NE(shared_resources.Get(), page1_resources.Get());
+  EXPECT_TRUE(doc->IsUnsharedObject(page1_resources.Get()));
 
   // Page 1's /Font entry must be detached from `shared_font_dict`, have /F1
   // removed, and map the regenerated text object's font (/FXF1) to `font2`.
   RetainPtr<const CPDF_Object> page1_font_entry =
       page1_resources->GetObjectFor("Font");
   ASSERT_TRUE(page1_font_entry);
-  // TODO(crbug.com/571984145): Should be an inline copy of `shared_font_dict`
-  // rather than a reference to an indirect copy.
-  EXPECT_TRUE(page1_font_entry->IsReference());
+  EXPECT_TRUE(page1_font_entry->IsDictionary());
   RetainPtr<const CPDF_Dictionary> page1_fonts =
       page1_resources->GetDictFor("Font");
   ASSERT_TRUE(page1_fonts);
@@ -963,6 +962,7 @@ TEST_F(CPDFPageContentGeneratorTest,
   RetainPtr<CPDF_Dictionary> font2 =
       CreateType1FontDict(doc.get(), "Helvetica");
   auto page_resources = doc->NewIndirect<CPDF_Dictionary>();
+  doc->MarkObjectAsUnshared(page_resources->GetObjNum());
   RetainPtr<CPDF_Dictionary> page_fonts =
       page_resources->SetNewFor<CPDF_Dictionary>("Font");
   page_fonts->SetNewFor<CPDF_Reference>("F1", doc.get(), font1->GetObjNum());
@@ -996,17 +996,23 @@ TEST_F(CPDFPageContentGeneratorTest,
 
   // The form must clone its own /Resources instead of mutating the parent
   // page's owned /Resources dictionary.
-  // TODO(crbug.com/571984145): The form should have its own /Resources with
-  // /FXF1 as its only font, and `page_fonts` should still have /F1 and /F2.
-  EXPECT_FALSE(form_stream->GetDict()->KeyExist("Resources"));
-  EXPECT_FALSE(page_fonts->KeyExist("F1"));
-  EXPECT_FALSE(page_fonts->KeyExist("F2"));
-  EXPECT_EQ(font2.Get(), page_fonts->GetDictFor("FXF1").Get());
+  RetainPtr<const CPDF_Dictionary> form_resources =
+      form_stream->GetDict()->GetDictFor("Resources");
+  ASSERT_TRUE(form_resources);
+  EXPECT_NE(page_resources.Get(), form_resources.Get());
+  RetainPtr<const CPDF_Dictionary> form_fonts =
+      form_resources->GetDictFor("Font");
+  ASSERT_TRUE(form_fonts);
+  EXPECT_FALSE(form_fonts->KeyExist("F1"));
+  EXPECT_FALSE(form_fonts->KeyExist("F2"));
+  EXPECT_EQ(font2.Get(), form_fonts->GetDictFor("FXF1").Get());
+
+  EXPECT_TRUE(page_fonts->KeyExist("F1"));
+  EXPECT_TRUE(page_fonts->KeyExist("F2"));
 }
 
-// TODO(crbug.com/571984145): Fix crash and enable.
 TEST_F(CPDFPageContentGeneratorTest,
-       DISABLED_GenerateContentRestoresRemovedResourceWhenSubDictMissing) {
+       GenerateContentRestoresRemovedResourceWhenSubDictMissing) {
   auto doc = std::make_unique<CPDF_TestDocument>();
   doc->CreateNewDoc();
 
