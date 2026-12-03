@@ -20,18 +20,14 @@
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_reference.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
-#include "core/fpdfapi/parser/object_tree_traversal_util.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/containers/adapters.h"
-#include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 
 CPDF_PageContentManager::CPDF_PageContentManager(
     CPDF_PageObjectHolder* page_obj_holder,
     CPDF_Document* document)
-    : page_obj_holder_(page_obj_holder),
-      document_(document),
-      objects_with_multi_refs_(GetObjectsWithMultipleReferences(document_)) {
+    : page_obj_holder_(page_obj_holder), document_(document) {
   RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
   RetainPtr<CPDF_Object> contents_obj =
       page_dict->GetMutableObjectFor("Contents");
@@ -52,15 +48,7 @@ CPDF_PageContentManager::CPDF_PageContentManager(
 
     contents_array.Reset(indirect_obj->AsMutableArray());
     if (contents_array) {
-      if (pdfium::Contains(objects_with_multi_refs_,
-                           contents_array->GetObjNum())) {
-        RetainPtr<CPDF_Array> cloned_contents_array =
-            pdfium::WrapRetain(contents_array->Clone()->AsMutableArray());
-        page_dict->SetFor("Contents", cloned_contents_array);
-        contents_ = std::move(cloned_contents_array);
-      } else {
-        contents_ = std::move(contents_array);
-      }
+      contents_ = std::move(contents_array);
     } else if (indirect_obj->IsStream()) {
       contents_ = pdfium::WrapRetain(indirect_obj->AsMutableStream());
     }
@@ -98,12 +86,14 @@ RetainPtr<CPDF_Stream> CPDF_PageContentManager::GetStreamByIndex(
 
 size_t CPDF_PageContentManager::AddStream(fxcrt::ostringstream* buf) {
   auto new_stream = document_->NewIndirect<CPDF_Stream>(buf);
+  document_->MarkObjectAsUnshared(new_stream->GetObjNum());
 
   // If there is one Content stream (not in an array), now there will be two, so
   // create an array with the old and the new one. The new one's index is 1.
   RetainPtr<CPDF_Stream> contents_stream = GetContentsStream();
   if (contents_stream) {
     auto new_contents_array = document_->NewIndirect<CPDF_Array>();
+    document_->MarkObjectAsUnshared(new_contents_array->GetObjNum());
     new_contents_array->AppendNew<CPDF_Reference>(document_,
                                                   contents_stream->GetObjNum());
     new_contents_array->AppendNew<CPDF_Reference>(document_,
@@ -117,7 +107,7 @@ size_t CPDF_PageContentManager::AddStream(fxcrt::ostringstream* buf) {
   }
 
   // If there is an array, just add the new stream to it, at the last position.
-  RetainPtr<CPDF_Array> contents_array = GetContentsArray();
+  RetainPtr<CPDF_Array> contents_array = EnsureMutableContentsArray();
   if (contents_array) {
     contents_array->AppendNew<CPDF_Reference>(document_,
                                               new_stream->GetObjNum());
@@ -143,20 +133,22 @@ void CPDF_PageContentManager::UpdateStream(size_t stream_index,
 
   RetainPtr<CPDF_Stream> existing_stream = GetStreamByIndex(stream_index);
   CHECK(existing_stream);
-  if (!pdfium::Contains(objects_with_multi_refs_,
-                        existing_stream->GetObjNum())) {
+  if (document_->IsUnsharedObject(existing_stream.Get())) {
     existing_stream->SetDataFromStringstreamAndRemoveFilter(buf);
     return;
   }
 
   if (GetContentsStream()) {
     auto new_stream = document_->NewIndirect<CPDF_Stream>(buf);
+    document_->MarkObjectAsUnshared(new_stream->GetObjNum());
     RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
     page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
                                          new_stream->GetObjNum());
+    contents_ = std::move(new_stream);
+    return;
   }
 
-  RetainPtr<CPDF_Array> contents_array = GetContentsArray();
+  RetainPtr<CPDF_Array> contents_array = EnsureMutableContentsArray();
   if (!contents_array) {
     return;
   }
@@ -168,6 +160,7 @@ void CPDF_PageContentManager::UpdateStream(size_t stream_index,
   }
 
   auto new_stream = document_->NewIndirect<CPDF_Stream>(buf);
+  document_->MarkObjectAsUnshared(new_stream->GetObjNum());
   stream_reference->SetRef(document_, new_stream->GetObjNum());
 }
 
@@ -201,7 +194,7 @@ void CPDF_PageContentManager::ExecuteScheduledRemovals() {
     return;
   }
 
-  RetainPtr<CPDF_Array> contents_array = GetContentsArray();
+  RetainPtr<CPDF_Array> contents_array = EnsureMutableContentsArray();
   if (!contents_array) {
     return;
   }
@@ -250,4 +243,22 @@ RetainPtr<CPDF_Array> CPDF_PageContentManager::GetContentsArray() {
     return std::get<RetainPtr<CPDF_Array>>(contents_);
   }
   return nullptr;
+}
+
+RetainPtr<CPDF_Array> CPDF_PageContentManager::EnsureMutableContentsArray() {
+  RetainPtr<CPDF_Array> contents_array = GetContentsArray();
+  if (!contents_array) {
+    return nullptr;
+  }
+  if (contents_array->IsInline() ||
+      document_->IsUnsharedObject(contents_array.Get())) {
+    return contents_array;
+  }
+
+  RetainPtr<CPDF_Array> cloned_contents_array =
+      pdfium::WrapRetain(contents_array->Clone()->AsMutableArray());
+  RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
+  page_dict->SetFor("Contents", cloned_contents_array);
+  contents_ = cloned_contents_array;
+  return cloned_contents_array;
 }
