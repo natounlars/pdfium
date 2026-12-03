@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf9b93f_cc49e15c",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T19:37:29Z",
+      "side": 1,
+      "message": "Forwarding question from https://pdfium-review.googlesource.com/c/166190:\n\nwouldn\u0027t this need to be `saturated_cast\u003cint\u003e(val.x) / kBase` so that the residual part agrees with the integer division, not the imprecise floating point division?",
+      "revId": "156a51907fcd9d1e0233186adddedece100c5880",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
