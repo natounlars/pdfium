@@ -16,6 +16,23 @@
       "message": "Requesting review. This change uses saturated_cast at three float to int conversion sites (cfx_renderdevice.cpp, cfx_imagetransformer.cpp, cpdf_rendershading.cpp) so out-of-range float values saturate instead of hitting undefined behavior. Happy to adjust if you prefer a different approach. Thank you.",
       "revId": "b9fc9247d326125670ed7813e3eeb8d2745b34de",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d7037a_27880a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-03T19:35:48Z",
+      "side": 1,
+      "message": "Seems reasonable, can you also add unit-tests ?",
+      "revId": "b9fc9247d326125670ed7813e3eeb8d2745b34de",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
