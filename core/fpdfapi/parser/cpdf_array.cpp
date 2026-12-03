@@ -42,6 +42,25 @@ CPDF_Array* CPDF_Array::AsMutableArray() {
   return this;
 }
 
+bool CPDF_Array::HasModifications() const {
+  if (CPDF_Object::HasModifications()) {
+    return true;
+  }
+  for (const auto& object : objects_) {
+    if (object->HasModifications()) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void CPDF_Array::ClearModifications() {
+  CPDF_Object::ClearModifications();
+  for (auto& object : objects_) {
+    object->ClearModifications();
+  }
+}
+
 RetainPtr<CPDF_Object> CPDF_Array::Clone() const {
   return CloneObjectNonCyclic(false);
 }
@@ -204,13 +223,17 @@ RetainPtr<const CPDF_String> CPDF_Array::GetStringAt(size_t index) const {
 
 void CPDF_Array::Clear() {
   CHECK(!IsLocked());
-  objects_.clear();
+  if (!objects_.empty()) {
+    objects_.clear();
+    SetModified();
+  }
 }
 
 void CPDF_Array::RemoveAt(size_t index) {
   CHECK(!IsLocked());
   if (index < objects_.size()) {
     objects_.erase(objects_.begin() + index);
+    SetModified();
   }
 }
 
@@ -227,6 +250,7 @@ void CPDF_Array::ConvertToIndirectObjectAt(size_t index,
 
   pHolder->AddIndirectObject(objects_[index]);
   objects_[index] = objects_[index]->MakeReference(pHolder);
+  SetModified();
 }
 
 void CPDF_Array::SetAt(size_t index, RetainPtr<CPDF_Object> object) {
@@ -253,6 +277,7 @@ CPDF_Object* CPDF_Array::SetAtInternal(size_t index,
 
   CPDF_Object* pRet = pObj.Get();
   objects_[index] = std::move(pObj);
+  SetModified();
   return pRet;
 }
 
@@ -268,6 +293,7 @@ CPDF_Object* CPDF_Array::InsertAtInternal(size_t index,
 
   CPDF_Object* pRet = pObj.Get();
   objects_.insert(objects_.begin() + index, std::move(pObj));
+  SetModified();
   return pRet;
 }
 
@@ -278,6 +304,7 @@ CPDF_Object* CPDF_Array::AppendInternal(RetainPtr<CPDF_Object> pObj) {
   CHECK(!pObj->IsStream());
   CPDF_Object* pRet = pObj.Get();
   objects_.push_back(std::move(pObj));
+  SetModified();
   return pRet;
 }
 
