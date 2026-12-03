@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347e944b_bad4b55d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-03T00:25:51Z",
+      "side": 1,
+      "message": "LGTM. Have any CL that you plan on using this in?",
+      "revId": "751afc03de1c7924cf9f8b358adc2abdc422733b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd30f5c_dd7e09b0",
+        "filename": "core/fxcrt/numerics/safe_conversions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-03T00:25:51Z",
+      "side": 1,
+      "message": "Missing `using internal::try_cast;` to expose `pdfium::try_cast` (as in https://crrev.com/c/8890696).",
+      "isAi": true,
+      "revId": "751afc03de1c7924cf9f8b358adc2abdc422733b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
