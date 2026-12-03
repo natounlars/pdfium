@@ -303,6 +303,25 @@ bool CStretchEngine::Continue(PauseIndicatorIface* pPause) {
   return false;
 }
 
+namespace {
+
+// Returns the sum of `weights[i] * pixels[i]`. The fixed number of taps lets
+// the compiler turn this into a handful of vector instructions, with no loop
+// and no per tap bounds checks. 8-bit pixels times 16-bit weights fit 24
+// bits, and kPaddedTaps of those 28 bits. Unsigned addition wraps the same
+// way in any order, so this matches the per tap loop bit for bit.
+uint32_t PaddedWeightedSum(
+    pdfium::span<const uint8_t, CStretchEngine::kPaddedTaps> pixels,
+    pdfium::span<const uint16_t, CStretchEngine::kPaddedTaps> weights) {
+  uint32_t sum = 0;
+  for (size_t i = 0; i < CStretchEngine::kPaddedTaps; ++i) {
+    sum += uint32_t{weights[i]} * pixels[i];
+  }
+  return sum;
+}
+
+}  // namespace
+
 bool CStretchEngine::StartStretchHorz() {
   if (dest_width_ == 0 || inter_pitch_ == 0 || dest_scanline_.empty()) {
     return false;
@@ -336,6 +355,8 @@ bool CStretchEngine::StartStretchHorz() {
     }
   }
   PlanHorzGroups();
+  PadHorzWeights();
+  ones_row_ = FixedSizeDataVector<uint8_t>();
   cur_row_ = src_clip_.top;
   state_ = State::kHorizontal;
   return true;
@@ -535,6 +556,51 @@ pdfium::span<const StretchHorzGroup> CStretchEngine::HorzRunGroups(
   return pdfium::span(horz_groups_).subspan(run.first_group, run.group_count);
 }
 
+void CStretchEngine::PadHorzWeights() {
+  padded_weights_ = FixedSizeDataVector<uint16_t>();
+  padded_src_starts_ = FixedSizeDataVector<uint32_t>();
+  if (trans_method_ != TransformMethod::k1BppTo8Bpp &&
+      trans_method_ != TransformMethod::k8BppTo8Bpp) {
+    return;
+  }
+  size_t max_taps = 0;
+  for (int col = dest_clip_.left; col < dest_clip_.right; ++col) {
+    max_taps = std::max(max_taps,
+                        weight_table_.GetPixelWeight(col)->GetWeights().size());
+  }
+  // With fewer taps than kMinPaddedTaps the per tap code is cheaper.
+  if (max_taps < kMinPaddedTaps || max_taps > kPaddedTaps) {
+    return;
+  }
+  const size_t cols = dest_clip_.Width();
+  FX_SAFE_SIZE_T padded_size = cols;
+  padded_size *= kPaddedTaps;
+  auto padded_weights =
+      FixedSizeDataVector<uint16_t>::TryZeroed(padded_size.ValueOrDie());
+  auto padded_src_starts = FixedSizeDataVector<uint32_t>::TryUninit(cols);
+  if (padded_weights.empty() || padded_src_starts.empty()) {
+    return;
+  }
+  pdfium::span<uint16_t> padded = padded_weights.span();
+  pdfium::span<uint32_t> starts = padded_src_starts.span();
+  for (size_t c = 0; c < cols; ++c) {
+    const PixelWeight* pixel_weight =
+        weight_table_.GetPixelWeight(dest_clip_.left + static_cast<int>(c));
+    pdfium::span<const uint32_t> weights = pixel_weight->GetWeights();
+    starts[c] = pdfium::checked_cast<uint32_t>(pixel_weight->GetSrcStart());
+    for (auto [weight, padded_weight] :
+         fxcrt::Zip(weights, padded.subspan(c * kPaddedTaps, weights.size()))) {
+      if (weight > 0xffff) {
+        starts[c] = kNoPaddedColumn;
+        break;
+      }
+      padded_weight = static_cast<uint16_t>(weight);
+    }
+  }
+  padded_weights_ = std::move(padded_weights);
+  padded_src_starts_ = std::move(padded_src_starts);
+}
+
 bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
   if (!dest_width_) {
     return false;
@@ -558,57 +624,25 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
     pdfium::span<const uint8_t> src_row_span = source_->GetScanline(cur_row_);
     pdfium::span<uint8_t> dest_span = inter_buf_.subspan(
         (cur_row_ - src_clip_.top) * inter_pitch_, inter_pitch_);
-    size_t dest_span_index = 0;
     // TODO(crbug.com/567627774): reduce duplicated code here
     switch (trans_method_) {
       case TransformMethod::k1BppTo8Bpp:
-        src_row_span = Expand1BppRow(src_row_span);
-        [[fallthrough]];
-      case TransformMethod::k8BppTo8Bpp: {
-        pdfium::span<const StretchHorzRun> runs(horz_runs_);
-        for (int col = dest_clip_.left; col < dest_clip_.right;) {
-          if (!runs.empty() && runs.front().dest_col == col) {
-            // A run of the 4-column groups PlanHorzGroups() found: one
-            // gather, one multiply-accumulate per tap, covering 4 columns at
-            // once. The index plan and weights come from the weight table,
-            // copied verbatim, and the terms are summed in tap order, so the
-            // output matches the per-column path below bit for bit.
-            const StretchHorzRun& run = runs.front();
-            StretchHorzRunSimd(HorzRunGroups(run), src_row_span,
-                               dest_span.subspan(dest_span_index));
-            dest_span_index += 4 * run.group_count;
-            col += 4 * run.group_count;
-            runs = runs.subspan<1u>();
-            continue;
-          }
-          const PixelWeight* pWeights = weight_table_.GetPixelWeight(col);
-          pdfium::span<const uint32_t> weights = pWeights->GetWeights();
-          // One validated view of exactly the source bytes this column taps.
-          auto src_window =
-              src_row_span.subspan(pWeights->GetSrcStart(), weights.size());
-          uint32_t dest_a = 0;
-          // See the matching unrolls in the kManyBpptoManyBpp case below:
-          // one and two taps are the common trip counts and the loop is all
-          // overhead there. Tap order is unchanged.
-          switch (weights.size()) {
-            case 1:
-              dest_a = weights[0] * src_window[0];
-              break;
-            case 2:
-              dest_a = weights[0] * src_window[0] + weights[1] * src_window[1];
-              break;
-            default:
-              for (auto [pixel_weight, src_byte] :
-                   fxcrt::Zip(weights, src_window)) {
-                dest_a += pixel_weight * src_byte;
-              }
-              break;
-          }
-          dest_span[dest_span_index++] = PixelFromFixed(dest_a);
-          ++col;
+        switch (Classify1BppRow(src_row_span)) {
+          case UniformRow::kZeros:
+            // Every term of every column's weighted sum is 0.
+            std::ranges::fill(dest_span, 0);
+            break;
+          case UniformRow::kOnes:
+            fxcrt::spancpy(dest_span, OnesRow());
+            break;
+          case UniformRow::kNo:
+            StretchGrayRow(Expand1BppRow(src_row_span), dest_span);
+            break;
         }
         break;
-      }
+      case TransformMethod::k8BppTo8Bpp:
+        StretchGrayRow(src_row_span, dest_span);
+        break;
       case TransformMethod::k1BppToManyBpp:
         src_row_span = Expand1BppRow(src_row_span);
         [[fallthrough]];
@@ -813,6 +847,125 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
     rows_to_go--;
   }
   return false;
+}
+
+uint32_t CStretchEngine::WeightedSumForColumn(
+    pdfium::span<const uint8_t> src_row,
+    int col) const {
+  const PixelWeight* pWeights = weight_table_.GetPixelWeight(col);
+  pdfium::span<const uint32_t> weights = pWeights->GetWeights();
+  // One validated view of exactly the source bytes this column taps.
+  auto src_window = src_row.subspan(pWeights->GetSrcStart(), weights.size());
+  // See the matching unrolls in the kManyBpptoManyBpp case: one and two taps
+  // are the common trip counts and the loop is all overhead there. Tap order
+  // is unchanged.
+  switch (weights.size()) {
+    case 1:
+      return weights[0] * src_window[0];
+    case 2:
+      return weights[0] * src_window[0] + weights[1] * src_window[1];
+    default: {
+      uint32_t dest_a = 0;
+      for (auto [pixel_weight, src_byte] : fxcrt::Zip(weights, src_window)) {
+        dest_a += pixel_weight * src_byte;
+      }
+      return dest_a;
+    }
+  }
+}
+
+void CStretchEngine::StretchGrayRow(pdfium::span<const uint8_t> src_row,
+                                    pdfium::span<uint8_t> dest_row) {
+  if (!padded_weights_.empty()) {
+    StretchGrayRowWithPaddedWeights(src_row, dest_row);
+    return;
+  }
+  size_t dest_index = 0;
+  pdfium::span<const StretchHorzRun> runs(horz_runs_);
+  for (int col = dest_clip_.left; col < dest_clip_.right;) {
+    if (!runs.empty() && runs.front().dest_col == col) {
+      // A run of the 4-column groups PlanHorzGroups() found: one gather, one
+      // multiply-accumulate per tap, covering 4 columns at once. The index
+      // plan and weights come from the weight table, copied verbatim, and the
+      // terms are summed in tap order, so the output matches the per-column
+      // path below bit for bit.
+      const StretchHorzRun& run = runs.front();
+      StretchHorzRunSimd(HorzRunGroups(run), src_row,
+                         dest_row.subspan(dest_index));
+      dest_index += 4 * run.group_count;
+      col += 4 * run.group_count;
+      runs = runs.subspan<1u>();
+      continue;
+    }
+    dest_row[dest_index++] = PixelFromFixed(WeightedSumForColumn(src_row, col));
+    ++col;
+  }
+}
+
+void CStretchEngine::StretchGrayRowWithPaddedWeights(
+    pdfium::span<const uint8_t> src_row,
+    pdfium::span<uint8_t> dest_row) {
+  pdfium::span<const uint32_t> starts = padded_src_starts_.span();
+  pdfium::span<const uint16_t> weights = padded_weights_.span();
+  // The padding weights are zero, so the source bytes beyond a column's taps
+  // do not contribute; they only need to be in bounds. The last few columns,
+  // whose kPaddedTaps-byte window would run past the row, take the per tap
+  // path.
+  const size_t padded_limit =
+      src_row.size() >= kPaddedTaps ? src_row.size() - kPaddedTaps : 0;
+  for (size_t c = 0; c < starts.size(); ++c) {
+    // A kNoPaddedColumn start fails this test too.
+    const size_t start = starts[c];
+    uint32_t dest_a;
+    if (start <= padded_limit) {
+      dest_a = PaddedWeightedSum(
+          src_row.subspan(start).first<kPaddedTaps>(),
+          weights.subspan(c * kPaddedTaps).first<kPaddedTaps>());
+    } else {
+      dest_a =
+          WeightedSumForColumn(src_row, dest_clip_.left + static_cast<int>(c));
+    }
+    dest_row[c] = PixelFromFixed(dest_a);
+  }
+}
+
+CStretchEngine::UniformRow CStretchEngine::Classify1BppRow(
+    pdfium::span<const uint8_t> src_row) const {
+  if (src_width_ <= 0) {
+    return UniformRow::kNo;
+  }
+  // Without an early exit, so that the compiler can vectorize this; a row
+  // that is not uniform costs far more to stretch than to look at.
+  const size_t full_bytes = static_cast<size_t>(src_width_) / 8;
+  uint8_t all_or = 0;
+  uint8_t all_and = 0xff;
+  for (uint8_t byte : src_row.first(full_bytes)) {
+    all_or |= byte;
+    all_and &= byte;
+  }
+  if (const int tail_bits = src_width_ % 8) {
+    // Bits past the row's last pixel are not pixels and may be anything.
+    const uint8_t tail_mask = static_cast<uint8_t>(0xff << (8 - tail_bits));
+    all_or |= src_row[full_bytes] & tail_mask;
+    all_and &= src_row[full_bytes] | static_cast<uint8_t>(~tail_mask);
+  }
+  if (all_or == 0) {
+    return UniformRow::kZeros;
+  }
+  return all_and == 0xff ? UniformRow::kOnes : UniformRow::kNo;
+}
+
+pdfium::span<const uint8_t> CStretchEngine::OnesRow() {
+  if (ones_row_.empty()) {
+    // The same computation as for any other row, on a source row of all 1
+    // pixels, so that the result matches bit for bit.
+    auto expanded = FixedSizeDataVector<uint8_t>::Zeroed(expanded_row_.size());
+    std::ranges::fill(expanded.span().first(static_cast<size_t>(src_width_)),
+                      255);
+    ones_row_ = FixedSizeDataVector<uint8_t>::Zeroed(inter_pitch_);
+    StretchGrayRow(expanded.span(), ones_row_.span());
+  }
+  return ones_row_.span();
 }
 
 void CStretchEngine::StretchVert() {

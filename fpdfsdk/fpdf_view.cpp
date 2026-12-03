@@ -33,6 +33,7 @@
 #include "core/fpdfdoc/cpdf_nametree.h"
 #include "core/fpdfdoc/cpdf_viewerpreferences.h"
 #include "core/fxcodec/fx_codec.h"
+#include "core/fxcodec/jbig2/jbig2_decoder.h"
 #include "core/fxcrt/cfx_fileaccess_stream.h"
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/cfx_timer.h"
@@ -313,6 +314,11 @@ FPDF_EXPORT void FPDF_CALLCONV FPDF_DestroyLibrary() {
 FPDF_EXPORT void FPDF_CALLCONV FPDF_SetSandBoxPolicy(FPDF_DWORD policy,
                                                      FPDF_BOOL enable) {
   return SetPDFSandboxPolicy(policy, enable);
+}
+
+FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV
+FPDF_SetUseRustJbig2Decoder(FPDF_BOOL use_rust) {
+  return Jbig2Decoder::SetUseRustDecoder(!!use_rust);
 }
 
 #if BUILDFLAG(IS_WIN)

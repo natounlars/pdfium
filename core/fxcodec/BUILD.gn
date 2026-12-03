@@ -5,11 +5,13 @@
 import("../../pdfium.gni")
 import("../../testing/test.gni")
 
-if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png) {
+if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png ||
+    pdf_enable_rust_jbig2) {
   import("//build/rust/rust_static_library.gni")
 }
 
-if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png) {
+if (pdf_enable_rust_bmp || pdf_enable_rust_jpeg || pdf_enable_rust_png ||
+    pdf_enable_rust_jbig2) {
   config("pdfium_rust_ffi_config") {
     include_dirs = [ "$target_gen_dir/../.." ]
   }
@@ -57,6 +59,65 @@ if (pdf_enable_rust_png) {
       "//build/rust:cxx_cppdeps",
       "//third_party/rust/png/v0_18:lib",
     ]
+  }
+}
+
+if (pdf_enable_rust_jbig2) {
+  # The C++ code that the Rust JBIG2 decoder calls. Only has the header: what
+  # it declares is defined in :fxcodec, which depends on the decoder.
+  source_set("jbig2_rs_shim") {
+    sources = [ "jbig2_rs/jbig2_decoder_shim.h" ]
+    public_deps = [ "//build/rust:cxx_cppdeps" ]
+    visibility = [ ":*" ]
+  }
+
+  # A Rust port of the C++ JBIG2 decoder in jbig2/.
+  rust_static_library("jbig2_rs") {
+    crate_name = "pdfium_jbig2_rs"
+
+    # For what the cxx bridge in jbig2_decoder.rs expands to. lib.rs denies
+    # unsafe code everywhere else.
+    allow_unsafe = true
+    crate_root = "jbig2_rs/lib.rs"
+    sources = [
+      "jbig2_rs/fxcrt.rs",
+      "jbig2_rs/jbig2_arith_decoder.rs",
+      "jbig2_rs/jbig2_arith_int_decoder.rs",
+      "jbig2_rs/jbig2_bit_stream.rs",
+      "jbig2_rs/jbig2_bit_stream_unittest.rs",
+      "jbig2_rs/jbig2_context.rs",
+      "jbig2_rs/jbig2_decoder.rs",
+      "jbig2_rs/jbig2_define.rs",
+      "jbig2_rs/jbig2_document_context.rs",
+      "jbig2_rs/jbig2_grd_proc.rs",
+      "jbig2_rs/jbig2_grrd_proc.rs",
+      "jbig2_rs/jbig2_htrd_proc.rs",
+      "jbig2_rs/jbig2_huffman_decoder.rs",
+      "jbig2_rs/jbig2_huffman_table.rs",
+      "jbig2_rs/jbig2_image.rs",
+      "jbig2_rs/jbig2_image_unittest.rs",
+      "jbig2_rs/jbig2_page.rs",
+      "jbig2_rs/jbig2_pattern_dict.rs",
+      "jbig2_rs/jbig2_pdd_proc.rs",
+      "jbig2_rs/jbig2_sdd_proc.rs",
+      "jbig2_rs/jbig2_segment.rs",
+      "jbig2_rs/jbig2_symbol_dict.rs",
+      "jbig2_rs/jbig2_trd_proc.rs",
+      crate_root,
+    ]
+    cxx_bindings = [ "jbig2_rs/jbig2_decoder.rs" ]
+    cxx_deps = [ ":jbig2_rs_shim" ]
+
+    # The build compiles a crate as several codegen units and without LTO, so
+    # by default a function is only inlined into callers that happen to be in
+    # its codegen unit. The decoder's inner loops need their helpers inlined.
+    rustflags = [ "-Ccodegen-units=1" ]
+
+    # :fxcodec defines what :jbig2_rs_shim declares.
+    build_native_rust_unit_tests = true
+    test_deps = [ ":fxcodec" ]
+    public_configs = [ ":pdfium_rust_ffi_config" ]
+    deps = [ "//build/rust:cxx_cppdeps" ]
   }
 }
 
@@ -237,6 +298,15 @@ source_set("fxcodec") {
     sources += [
       "jpeg/libjpeg_scanline_decoder.cpp",
       "jpeg/libjpeg_scanline_decoder.h",
+    ]
+  }
+
+  if (pdf_enable_rust_jbig2) {
+    sources += [ "jbig2_rs/jbig2_decoder_shim.cpp" ]
+    deps += [
+      ":jbig2_rs",
+      ":jbig2_rs_shim",
+      "//build/rust:cxx_cppdeps",
     ]
   }
 
