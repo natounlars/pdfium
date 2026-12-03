@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b368b02_655445fa",
+        "filename": "core/fpdfapi/parser/cpdf_cross_ref_avail.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-03T20:16:06Z",
+      "side": 1,
+      "message": "Since `FX_FILESIZE` is `int64_t` on Windows and `off_t` (\u003e\u003d 32-bit signed) elsewhere, `int32_t` always fits in `FX_FILESIZE`. Could we use `pdfium::strict_cast\u003cFX_FILESIZE\u003e(xrefpos)` directly and below instead?",
+      "isAi": true,
+      "revId": "e3975ed8047b89c7a940b3b71ba6adbb7b59ce7f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb219b80_d5c6d029",
+        "filename": "core/fxge/dib/cfx_dibitmap.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-03T20:16:06Z",
+      "side": 1,
+      "message": "Should this just use `checked_cast`?",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 40
+      },
+      "revId": "e3975ed8047b89c7a940b3b71ba6adbb7b59ce7f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
