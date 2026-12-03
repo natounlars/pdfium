@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f485a632_94e8eeb9",
+        "filename": "core/fpdfapi/parser/cpdf_flateencoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T03:49:58Z",
+      "side": 1,
+      "message": "Consider returning `std::nullopt` early if `raw_data.empty()` (matching CPDF_StreamAcc::ProcessFilteredData()). Otherwise a 0-byte filtered stream allocates a decoder (e.g., `z_stream` for `FlateDecode`) before falling back via `result.value().data.empty()`.",
+      "isAi": true,
+      "revId": "8a18abbc0f06bad55fc29352e40651dc011af08b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be37c39_161bc5d0",
+        "filename": "core/fpdfapi/parser/cpdf_flateencoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T03:49:58Z",
+      "side": 1,
+      "message": "Consider also updating the stream `/Length` like line 77 for consistency. Right now `cloned_dict_` keeps the stale filtered `/Length` until CPDF_Stream::WriteTo() calls UpdateLength().",
+      "isAi": true,
+      "revId": "8a18abbc0f06bad55fc29352e40651dc011af08b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73776465_eda531ce",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T03:49:58Z",
+      "side": 1,
+      "message": "Consider also checking the updated `/Length` values on the saved streams (e.g., `/Length 152` for object 4 and `/Length 19` for object 5).",
+      "isAi": true,
+      "revId": "8a18abbc0f06bad55fc29352e40651dc011af08b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf1c75a_23e22534",
+        "filename": "testing/resources/metadata_filtered.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T03:49:58Z",
+      "side": 1,
+      "message": "Consider adding test cases for the other fallback paths in DecodeAllFilters():\n- A failing non-image filter (e.g., `/Filter /FlateDecode` with invalid data) to cover the `result.value().data.empty()` fallback.\n- A multi-filter pipeline ending in an image filter (e.g., `[/ASCIIHexDecode /DCTDecode]`) to cover the `!result.value().image_encoding.IsEmpty()` check when `result.data` is non-empty.",
+      "isAi": true,
+      "revId": "8a18abbc0f06bad55fc29352e40651dc011af08b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
