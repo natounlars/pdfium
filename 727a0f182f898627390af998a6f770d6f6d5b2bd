@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f49b538_4a9af2e3",
+        "filename": "testing/tools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T19:58:01Z",
+      "side": 0,
+      "message": "Deleting text_diff.py entry here, but not the actual file.",
+      "revId": "727a0f182f898627390af998a6f770d6f6d5b2bd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
