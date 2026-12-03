@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "780371e3_348e91c0",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-03T22:21:09Z",
+      "side": 1,
+      "message": "The only really good argument is that there may be some firewalls or content-aware filters that rely on this not being possible and enable evasion.",
+      "parentUuid": "ee33a2c9_4829da31",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "211aa6070928ea6019b84b19ea776325bdd50067",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0048a936_1fd0d0f8",
         "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
         "patchSetId": 1
