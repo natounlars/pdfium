@@ -63,8 +63,8 @@ class CFX_BilinearMatrix {
     CFX_PointF val = TransformInternal(CFX_PointF(x, y));
     *x1 = pdfium::saturated_cast<int>(val.x / kBase);
     *y1 = pdfium::saturated_cast<int>(val.y / kBase);
-    *res_x = static_cast<int>(val.x) % kBase;
-    *res_y = static_cast<int>(val.y) % kBase;
+    *res_x = pdfium::saturated_cast<int>(val.x) % kBase;
+    *res_y = pdfium::saturated_cast<int>(val.y) % kBase;
     if (*res_x < 0 && *res_x > -kBase) {
       *res_x = kBase + *res_x;
     }
