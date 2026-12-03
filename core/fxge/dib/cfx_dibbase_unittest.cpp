@@ -4,9 +4,12 @@
 
 #include "core/fxge/dib/cfx_dibbase.h"
 
+#include <array>
+
 #include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/span.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
+#include "core/fxge/dib/cfx_imagetransformer.h"
 #include "core/fxge/dib/fx_dib.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -456,4 +459,44 @@ TEST(CFXDIBBaseTest, TransformToBgraScaleAndTranslate) {
               ElementsAre(0xff112233, 0xff112233, 0xff445566, 0xff445566));
   EXPECT_THAT(result->GetScanlineAs<uint32_t>(1),
               ElementsAre(0xff112233, 0xff112233, 0xff445566, 0xff445566));
+}
+
+// Regression test for the float-cast-overflow in
+// CFX_ImageTransformer::CFX_ImageTransformer(): the stretch dimensions
+// are computed with ceilf(hypotf(...)), which exceeds INT_MAX for these
+// matrices. Before the fix, the raw static_cast<int> was undefined
+// behavior; under UBSan this test fails with a float-cast-overflow
+// runtime error. With saturated_cast, the dimensions saturate, the
+// stretch bitmap cannot be created at that size, and the transformer
+// produces no output.
+TEST(CFXImageTransformerTest, OverflowingStretchWidth) {
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(2, 2, FXDIB_Format::kBgra));
+  bitmap->Clear(0xff112233);
+
+  static constexpr FX_RECT kClip(0, 0, 10, 10);
+  // ceilf(hypotf(a, b)) is about 2.26e9, which overflows int. With the
+  // saturated cast, the stretch width becomes INT_MAX and the transform
+  // still completes for the clipped region.
+  CFX_ImageTransformer transformer(
+      bitmap, CFX_Matrix(1.6e9f, 1.6e9f, 0.0f, 10.0f, 0.0f, 0.0f),
+      FXDIB_ResampleOptions(), &kClip);
+  EXPECT_FALSE(transformer.Continue(nullptr));
+  EXPECT_TRUE(transformer.DetachBitmap());
+}
+
+TEST(CFXImageTransformerTest, OverflowingStretchHeight) {
+  auto bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(bitmap->Create(2, 2, FXDIB_Format::kBgra));
+  bitmap->Clear(0xff112233);
+
+  static constexpr FX_RECT kClip(0, 0, 10, 10);
+  // ceilf(hypotf(c, d)) is about 2.26e9, which overflows int. With the
+  // saturated cast, the stretch height becomes INT_MAX; the transformed
+  // clip falls outside the stretch bounds, so there is no output.
+  CFX_ImageTransformer transformer(
+      bitmap, CFX_Matrix(10.0f, 0.0f, 1.6e9f, 1.6e9f, 0.0f, 0.0f),
+      FXDIB_ResampleOptions(), &kClip);
+  EXPECT_FALSE(transformer.Continue(nullptr));
+  EXPECT_FALSE(transformer.DetachBitmap());
 }
