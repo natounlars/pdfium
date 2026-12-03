@@ -16,6 +16,25 @@
       "message": "Forwarding question from https://pdfium-review.googlesource.com/c/166190:\n\nwouldn\u0027t this need to be `saturated_cast\u003cint\u003e(val.x) / kBase` so that the residual part agrees with the integer division, not the imprecise floating point division?",
       "revId": "156a51907fcd9d1e0233186adddedece100c5880",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9155ba09_2d248b14",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5199219
+      },
+      "writtenOn": "2026-12-03T22:26:39Z",
+      "side": 1,
+      "message": "Done — now saturating `val.x`/`val.y` once and splitting with integer `/` and `%`, so the pair always recombines to the saturated value. Dividing by 256 is exact in float, so both forms already agreed for in-range values; they only diverged once saturated, and those pixels are rejected by `InStretchBounds()` either way.",
+      "parentUuid": "bcf9b93f_cc49e15c",
+      "isAi": true,
+      "revId": "156a51907fcd9d1e0233186adddedece100c5880",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
