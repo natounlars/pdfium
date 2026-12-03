@@ -13,12 +13,15 @@
 #include <memory>
 #include <utility>
 
-class CJBig2_SymbolDict;
+#include "core/fxcrt/retain_ptr.h"
 
-// Cache is keyed by both the key of a stream and an index within the stream.
-using CJBig2_CompoundKey = std::pair<uint64_t, uint32_t>;
-using CJBig2_CachePair =
-    std::pair<CJBig2_CompoundKey, std::unique_ptr<CJBig2_SymbolDict>>;
+class CJBig2_Context;
+
+#if defined(PDF_ENABLE_RUST_JBIG2)
+namespace fxcodec::jbig2_rs {
+struct JBig2_DocumentContext;
+}  // namespace fxcodec::jbig2_rs
+#endif
 
 // Holds per-document JBig2 related data.
 class JBig2_DocumentContext {
@@ -26,12 +29,32 @@ class JBig2_DocumentContext {
   JBig2_DocumentContext();
   ~JBig2_DocumentContext();
 
-  std::list<CJBig2_CachePair>* GetSymbolDictCache() {
-    return &symbol_dict_cache_;
-  }
+  // Parsed global segment streams (the /JBIG2Globals of a PDF image), keyed
+  // by the stream's cache key. All JBIG2 images in a document commonly share
+  // one globals stream, so keeping the parsed result, including its symbol
+  // dictionaries, lets later images skip decoding and parsing it, and skip
+  // loading its data altogether.
+  //
+  // The Rust decoder keeps its own parsed global segment streams, see
+  // GetRustContext(). This checks the ones of the decoder that
+  // Jbig2Decoder::StartDecode() currently uses.
+  bool HasGlobalContext(uint64_t key) const;
+  RetainPtr<CJBig2_Context> GetGlobalContext(uint64_t key);
+  void AddGlobalContext(uint64_t key, RetainPtr<CJBig2_Context> context);
+
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  // What the Rust decoder in core/fxcodec/jbig2_rs has instead of this class.
+  fxcodec::jbig2_rs::JBig2_DocumentContext& GetRustContext();
+#endif
 
  private:
-  std::list<CJBig2_CachePair> symbol_dict_cache_;
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  struct RustContext;
+  std::unique_ptr<RustContext> rust_context_;
+#endif
+
+  // Most recently used first.
+  std::list<std::pair<uint64_t, RetainPtr<CJBig2_Context>>> global_contexts_;
 };
 
 #endif  // CORE_FXCODEC_JBIG2_JBIG2_DOCUMENT_CONTEXT_H_

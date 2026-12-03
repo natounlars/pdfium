@@ -47,74 +47,84 @@ constexpr int kFaxMaxImageDimension = 65535;
 constexpr int kFaxBpc = 1;
 constexpr int kFaxComps = 1;
 
-int FindBit(pdfium::span<const uint8_t> data_buf,
-            int max_pos,
-            int start_pos,
-            bool bit) {
-  CHECK_GE(start_pos, 0);
-  if (start_pos >= max_pos) {
-    return max_pos;
-  }
+// The changing elements of a reference line (T.4 4.2.1.3.1): the positions
+// whose color differs from the previous pixel's, with an imaginary white pixel
+// before the first one, in increasing order. Decoding a 2D-coded row needs b1
+// and b2 for every code; looking them up here replaces up to three scans of
+// the reference line's bits per code with one scan per row.
+class ReferenceLineChanges {
+ public:
+  ReferenceLineChanges() = default;
+  ~ReferenceLineChanges() = default;
 
-  const uint8_t bit_xor = bit ? 0x00 : 0xff;
-  int bit_offset = start_pos % 8;
-  if (bit_offset) {
-    const int byte_pos = start_pos / 8;
-    uint8_t data = (data_buf[byte_pos] ^ bit_xor) & (0xff >> bit_offset);
-    if (data) {
-      return byte_pos * 8 + std::countl_zero(data);
+  void Reset(pdfium::span<const uint8_t> ref_buf, int columns) {
+    columns_ = columns;
+    cursor_ = 0;
+    changes_.clear();
+    // A word at a time: xor-ing a word with itself shifted right by one pixel
+    // (the previous pixel, most significant bit first) marks every pixel that
+    // differs from the one before it. Bits past `columns` in the last byte
+    // are padding; they only ever produce positions >= `columns`.
+    const size_t num_bytes = (static_cast<size_t>(columns) + 7) / 8;
+    ref_buf = ref_buf.first(num_bytes);
+    uint32_t previous_pixel = 1;  // Imaginary white pixel before the line.
+    for (size_t byte = 0; byte < num_bytes; byte += 4) {
+      uint32_t word = 0;
+      if (num_bytes - byte >= 4) {
+        word = fxcrt::GetUInt32MSBFirst(ref_buf.subspan(byte, 4u).first<4u>());
+      } else {
+        for (size_t k = 0; byte + k < num_bytes; ++k) {
+          word |= static_cast<uint32_t>(ref_buf[byte + k]) << (24 - 8 * k);
+        }
+      }
+      uint32_t transitions = word ^ ((word >> 1) | (previous_pixel << 31));
+      previous_pixel = word & 1;
+      while (transitions) {
+        const int bit = std::countl_zero(transitions);
+        const int pos = static_cast<int>(byte * 8) + bit;
+        if (pos >= columns) {
+          break;
+        }
+        changes_.push_back(pos);
+        transitions &= ~(0x80000000u >> bit);
+      }
     }
-    start_pos += 7;
   }
 
-  const int max_byte = fxcrt::CeilDiv(max_pos, 8);
-  int byte_pos = start_pos / 8;
-
-  const uint32_t word_xor = bit ? 0x00000000 : 0xffffffff;
-  while (byte_pos + 4 <= max_byte) {
-    const uint32_t word =
-        fxcrt::GetUInt32MSBFirst(
-            data_buf.subspan(static_cast<size_t>(byte_pos)).first<4u>()) ^
-        word_xor;
-    if (word) {
-      return std::min(byte_pos * 8 + std::countl_zero(word), max_pos);
+  // Sets `b1` to the first changing element right of `a0` whose color is the
+  // opposite of `a0color`, and `b2` to the changing element after that. Both
+  // are `columns` if there is no such element. Cheapest when successive calls
+  // have non-decreasing `a0`, which decoding a row does.
+  void FindB1B2(int a0, bool a0color, int* b1, int* b2) {
+    while (cursor_ > 0 && changes_[cursor_ - 1] > a0) {
+      --cursor_;
     }
-    byte_pos += 4;
-  }
-
-  while (byte_pos < max_byte) {
-    uint8_t data = data_buf[byte_pos] ^ bit_xor;
-    if (data) {
-      return std::min(byte_pos * 8 + std::countl_zero(data), max_pos);
+    while (cursor_ < changes_.size() && changes_[cursor_] <= a0) {
+      ++cursor_;
     }
-    ++byte_pos;
+    // Even indices change to black, odd ones to white.
+    size_t index = cursor_;
+    if ((index % 2 == 0) != a0color) {
+      ++index;
+    }
+    if (index >= changes_.size()) {
+      *b1 = *b2 = columns_;
+      return;
+    }
+    *b1 = changes_[index];
+    *b2 = index + 1 < changes_.size() ? changes_[index + 1] : columns_;
   }
-  return max_pos;
-}
 
-void FaxG4FindB1B2(pdfium::span<const uint8_t> ref_buf,
-                   int columns,
-                   int a0,
-                   bool a0color,
-                   int* b1,
-                   int* b2) {
-  bool first_bit = a0 < 0 || (ref_buf[a0 / 8] & (1 << (7 - a0 % 8))) != 0;
-  *b1 = FindBit(ref_buf, columns, a0 + 1, !first_bit);
-  if (*b1 >= columns) {
-    *b1 = *b2 = columns;
-    return;
-  }
-  if (first_bit == !a0color) {
-    *b1 = FindBit(ref_buf, columns, *b1 + 1, first_bit);
-    first_bit = !first_bit;
-  }
-  if (*b1 >= columns) {
-    *b1 = *b2 = columns;
-    return;
-  }
-  *b2 = FindBit(ref_buf, columns, *b1 + 1, first_bit);
-}
+ private:
+  DataVector<int> changes_;
+  size_t cursor_ = 0;
+  int columns_ = 0;
+};
 
+// Clears the bits [startpos, endpos) of `dest_buf`, which start out set. This
+// subtracts each byte's mask rather than and-ing it out, because the code it
+// replaces subtracted the bits one at a time, and subtracting them all at once
+// is the same modulo 256 whether or not they were set.
 void FaxFillBits(pdfium::span<uint8_t> dest_buf,
                  int columns,
                  int startpos,
@@ -126,21 +136,17 @@ void FaxFillBits(pdfium::span<uint8_t> dest_buf,
   }
   const uint32_t first_byte = startpos / 8;
   const uint32_t last_byte = (endpos - 1) / 8;
-  uint8_t& first_dest = dest_buf[first_byte];
+  // Most significant bit first: the bits from `startpos` on in the first
+  // byte, and up to `endpos` - 1 in the last.
+  const uint8_t first_mask = 0xff >> (startpos % 8);
+  const uint8_t last_mask = 0xff << (7 - (endpos - 1) % 8);
   if (first_byte == last_byte) {
-    for (int i = startpos % 8; i <= (endpos - 1) % 8; ++i) {
-      first_dest -= 1 << (7 - i);
-    }
+    dest_buf[first_byte] -= first_mask & last_mask;
     return;
   }
 
-  for (int i = startpos % 8; i < 8; ++i) {
-    first_dest -= 1 << (7 - i);
-  }
-  uint8_t& last_dest = dest_buf[last_byte];
-  for (int i = 0; i <= (endpos - 1) % 8; ++i) {
-    last_dest -= 1 << (7 - i);
-  }
+  dest_buf[first_byte] -= first_mask;
+  dest_buf[last_byte] -= last_mask;
   if (last_byte > first_byte + 1) {
     std::ranges::fill(
         dest_buf.subspan(first_byte + 1, last_byte - first_byte - 1), 0);
@@ -152,64 +158,64 @@ inline bool NextBit(pdfium::span<const uint8_t> src_buf, uint32_t* bitpos) {
   return !!(src_buf[pos / 8] & (1 << (7 - pos % 8)));
 }
 
-const uint8_t kFaxBlackRunIns[] = {
-    0,          2,          0x02,       3,          0,          0x03,
-    2,          0,          2,          0x02,       1,          0,
-    0x03,       4,          0,          2,          0x02,       6,
-    0,          0x03,       5,          0,          1,          0x03,
-    7,          0,          2,          0x04,       9,          0,
-    0x05,       8,          0,          3,          0x04,       10,
-    0,          0x05,       11,         0,          0x07,       12,
-    0,          2,          0x04,       13,         0,          0x07,
-    14,         0,          1,          0x18,       15,         0,
-    5,          0x08,       18,         0,          0x0f,       64,
-    0,          0x17,       16,         0,          0x18,       17,
-    0,          0x37,       0,          0,          10,         0x08,
-    0x00,       0x07,       0x0c,       0x40,       0x07,       0x0d,
-    0x80,       0x07,       0x17,       24,         0,          0x18,
-    25,         0,          0x28,       23,         0,          0x37,
-    22,         0,          0x67,       19,         0,          0x68,
-    20,         0,          0x6c,       21,         0,          54,
-    0x12,       1984 % 256, 1984 / 256, 0x13,       2048 % 256, 2048 / 256,
-    0x14,       2112 % 256, 2112 / 256, 0x15,       2176 % 256, 2176 / 256,
-    0x16,       2240 % 256, 2240 / 256, 0x17,       2304 % 256, 2304 / 256,
-    0x1c,       2368 % 256, 2368 / 256, 0x1d,       2432 % 256, 2432 / 256,
-    0x1e,       2496 % 256, 2496 / 256, 0x1f,       2560 % 256, 2560 / 256,
-    0x24,       52,         0,          0x27,       55,         0,
-    0x28,       56,         0,          0x2b,       59,         0,
-    0x2c,       60,         0,          0x33,       320 % 256,  320 / 256,
-    0x34,       384 % 256,  384 / 256,  0x35,       448 % 256,  448 / 256,
-    0x37,       53,         0,          0x38,       54,         0,
-    0x52,       50,         0,          0x53,       51,         0,
-    0x54,       44,         0,          0x55,       45,         0,
-    0x56,       46,         0,          0x57,       47,         0,
-    0x58,       57,         0,          0x59,       58,         0,
-    0x5a,       61,         0,          0x5b,       256 % 256,  256 / 256,
-    0x64,       48,         0,          0x65,       49,         0,
-    0x66,       62,         0,          0x67,       63,         0,
-    0x68,       30,         0,          0x69,       31,         0,
-    0x6a,       32,         0,          0x6b,       33,         0,
-    0x6c,       40,         0,          0x6d,       41,         0,
-    0xc8,       128,        0,          0xc9,       192,        0,
-    0xca,       26,         0,          0xcb,       27,         0,
-    0xcc,       28,         0,          0xcd,       29,         0,
-    0xd2,       34,         0,          0xd3,       35,         0,
-    0xd4,       36,         0,          0xd5,       37,         0,
-    0xd6,       38,         0,          0xd7,       39,         0,
-    0xda,       42,         0,          0xdb,       43,         0,
-    20,         0x4a,       640 % 256,  640 / 256,  0x4b,       704 % 256,
-    704 / 256,  0x4c,       768 % 256,  768 / 256,  0x4d,       832 % 256,
-    832 / 256,  0x52,       1280 % 256, 1280 / 256, 0x53,       1344 % 256,
-    1344 / 256, 0x54,       1408 % 256, 1408 / 256, 0x55,       1472 % 256,
-    1472 / 256, 0x5a,       1536 % 256, 1536 / 256, 0x5b,       1600 % 256,
-    1600 / 256, 0x64,       1664 % 256, 1664 / 256, 0x65,       1728 % 256,
-    1728 / 256, 0x6c,       512 % 256,  512 / 256,  0x6d,       576 % 256,
-    576 / 256,  0x72,       896 % 256,  896 / 256,  0x73,       960 % 256,
-    960 / 256,  0x74,       1024 % 256, 1024 / 256, 0x75,       1088 % 256,
-    1088 / 256, 0x76,       1152 % 256, 1152 / 256, 0x77,       1216 % 256,
-    1216 / 256, 0xff};
+constexpr auto kFaxBlackRunIns = std::to_array<uint8_t>(
+    {0,          2,          0x02,       3,          0,          0x03,
+     2,          0,          2,          0x02,       1,          0,
+     0x03,       4,          0,          2,          0x02,       6,
+     0,          0x03,       5,          0,          1,          0x03,
+     7,          0,          2,          0x04,       9,          0,
+     0x05,       8,          0,          3,          0x04,       10,
+     0,          0x05,       11,         0,          0x07,       12,
+     0,          2,          0x04,       13,         0,          0x07,
+     14,         0,          1,          0x18,       15,         0,
+     5,          0x08,       18,         0,          0x0f,       64,
+     0,          0x17,       16,         0,          0x18,       17,
+     0,          0x37,       0,          0,          10,         0x08,
+     0x00,       0x07,       0x0c,       0x40,       0x07,       0x0d,
+     0x80,       0x07,       0x17,       24,         0,          0x18,
+     25,         0,          0x28,       23,         0,          0x37,
+     22,         0,          0x67,       19,         0,          0x68,
+     20,         0,          0x6c,       21,         0,          54,
+     0x12,       1984 % 256, 1984 / 256, 0x13,       2048 % 256, 2048 / 256,
+     0x14,       2112 % 256, 2112 / 256, 0x15,       2176 % 256, 2176 / 256,
+     0x16,       2240 % 256, 2240 / 256, 0x17,       2304 % 256, 2304 / 256,
+     0x1c,       2368 % 256, 2368 / 256, 0x1d,       2432 % 256, 2432 / 256,
+     0x1e,       2496 % 256, 2496 / 256, 0x1f,       2560 % 256, 2560 / 256,
+     0x24,       52,         0,          0x27,       55,         0,
+     0x28,       56,         0,          0x2b,       59,         0,
+     0x2c,       60,         0,          0x33,       320 % 256,  320 / 256,
+     0x34,       384 % 256,  384 / 256,  0x35,       448 % 256,  448 / 256,
+     0x37,       53,         0,          0x38,       54,         0,
+     0x52,       50,         0,          0x53,       51,         0,
+     0x54,       44,         0,          0x55,       45,         0,
+     0x56,       46,         0,          0x57,       47,         0,
+     0x58,       57,         0,          0x59,       58,         0,
+     0x5a,       61,         0,          0x5b,       256 % 256,  256 / 256,
+     0x64,       48,         0,          0x65,       49,         0,
+     0x66,       62,         0,          0x67,       63,         0,
+     0x68,       30,         0,          0x69,       31,         0,
+     0x6a,       32,         0,          0x6b,       33,         0,
+     0x6c,       40,         0,          0x6d,       41,         0,
+     0xc8,       128,        0,          0xc9,       192,        0,
+     0xca,       26,         0,          0xcb,       27,         0,
+     0xcc,       28,         0,          0xcd,       29,         0,
+     0xd2,       34,         0,          0xd3,       35,         0,
+     0xd4,       36,         0,          0xd5,       37,         0,
+     0xd6,       38,         0,          0xd7,       39,         0,
+     0xda,       42,         0,          0xdb,       43,         0,
+     20,         0x4a,       640 % 256,  640 / 256,  0x4b,       704 % 256,
+     704 / 256,  0x4c,       768 % 256,  768 / 256,  0x4d,       832 % 256,
+     832 / 256,  0x52,       1280 % 256, 1280 / 256, 0x53,       1344 % 256,
+     1344 / 256, 0x54,       1408 % 256, 1408 / 256, 0x55,       1472 % 256,
+     1472 / 256, 0x5a,       1536 % 256, 1536 / 256, 0x5b,       1600 % 256,
+     1600 / 256, 0x64,       1664 % 256, 1664 / 256, 0x65,       1728 % 256,
+     1728 / 256, 0x6c,       512 % 256,  512 / 256,  0x6d,       576 % 256,
+     576 / 256,  0x72,       896 % 256,  896 / 256,  0x73,       960 % 256,
+     960 / 256,  0x74,       1024 % 256, 1024 / 256, 0x75,       1088 % 256,
+     1088 / 256, 0x76,       1152 % 256, 1152 / 256, 0x77,       1216 % 256,
+     1216 / 256, 0xff});
 
-const uint8_t kFaxWhiteRunIns[] = {
+constexpr auto kFaxWhiteRunIns = std::to_array<uint8_t>({
     0,          0,          0,          6,          0x07,       2,
     0,          0x08,       3,          0,          0x0B,       4,
     0,          0x0C,       5,          0,          0x0E,       6,
@@ -265,50 +271,107 @@ const uint8_t kFaxWhiteRunIns[] = {
     0x1c,       2368 % 256, 2368 / 256, 0x1d,       2432 % 256, 2432 / 256,
     0x1e,       2496 % 256, 2496 / 256, 0x1f,       2560 % 256, 2560 / 256,
     0xff,
-};
+});
 
 uint32_t GetSrcBitSize(pdfium::span<const uint8_t> src_buf) {
   return pdfium::checked_cast<uint32_t>(src_buf.size() * 8);
 }
 
-std::optional<uint16_t> FaxGetRun(pdfium::span<const uint8_t> ins_array,
-                                  pdfium::span<const uint8_t> src_buf,
-                                  uint32_t* bitpos) {
-  const uint32_t bitsize = GetSrcBitSize(src_buf);
-  uint32_t code = 0;
-  int ins_off = 0;
-  while (true) {
-    uint8_t ins = ins_array[ins_off++];
-    if (ins == 0xff) {
-      return std::nullopt;
-    }
+// A run-length code table for one color, in the form decoding wants: for every
+// kBits-bit pattern the stream can start with, the run of the code that starts
+// the pattern and that code's length, or a length of 0 if no code does. Built
+// from the tables above, whose layout is: for each code length from 1 up, the
+// number of codes of that length followed by (code, run low byte, run high
+// byte) for each, terminated by 0xff.
+struct FaxRunCodeTable {
+  static constexpr int kBits = 13;  // The longest code in T.4 is 13 bits.
+  std::array<uint16_t, 1 << kBits> runs;
+  std::array<uint8_t, 1 << kBits> lengths;
+  // How many code lengths the table has, i.e. how many bits a bit by bit
+  // search reads before giving up on a pattern that matches nothing.
+  uint32_t levels;
+};
 
-    if (*bitpos >= bitsize) {
-      return std::nullopt;
-    }
-
-    code <<= 1;
-    if (src_buf[*bitpos / 8] & (1 << (7 - *bitpos % 8))) {
-      ++code;
-    }
-    ++(*bitpos);
-    int next_off = ins_off + ins * 3;
-    for (; ins_off < next_off; ins_off += 3) {
-      if (ins_array[ins_off] == code) {
-        return ins_array[ins_off + 1] + ins_array[ins_off + 2] * 256;
+template <size_t N>
+constexpr FaxRunCodeTable BuildFaxRunCodeTable(
+    const std::array<uint8_t, N>& ins) {
+  FaxRunCodeTable table{};
+  size_t offset = 0;
+  uint32_t codelen = 0;
+  while (ins[offset] != 0xff) {
+    const size_t count = ins[offset++];
+    ++codelen;
+    for (size_t k = 0; k < count; ++k) {
+      const uint32_t code = ins[offset];
+      const uint16_t run =
+          static_cast<uint16_t>(ins[offset + 1] | (ins[offset + 2] << 8));
+      offset += 3;
+      // The code owns every pattern that starts with it. The codes are prefix
+      // free, and going through the lengths in increasing order matches what
+      // a bit by bit search finds first anyway.
+      const size_t first = code << (FaxRunCodeTable::kBits - codelen);
+      const size_t patterns = size_t{1} << (FaxRunCodeTable::kBits - codelen);
+      for (size_t pattern = first; pattern < first + patterns; ++pattern) {
+        if (table.lengths[pattern] == 0) {
+          table.runs[pattern] = run;
+          table.lengths[pattern] = static_cast<uint8_t>(codelen);
+        }
       }
     }
   }
+  table.levels = codelen;
+  return table;
 }
 
+constexpr FaxRunCodeTable kFaxBlackRunCodes =
+    BuildFaxRunCodeTable(kFaxBlackRunIns);
+constexpr FaxRunCodeTable kFaxWhiteRunCodes =
+    BuildFaxRunCodeTable(kFaxWhiteRunIns);
+
+// Returns the FaxRunCodeTable::kBits bits at `bitpos`, most significant bit
+// first, zero padded past the end of `src_buf`.
+uint32_t PeekFaxBits(pdfium::span<const uint8_t> src_buf, uint32_t bitpos) {
+  const size_t byte = bitpos / 8;
+  uint32_t word = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    word <<= 8;
+    if (byte + i < src_buf.size()) {
+      word |= src_buf[byte + i];
+    }
+  }
+  return (word << (bitpos % 8)) >> (32 - FaxRunCodeTable::kBits);
+}
+
+std::optional<uint16_t> FaxGetRun(const FaxRunCodeTable& table,
+                                  pdfium::span<const uint8_t> src_buf,
+                                  uint32_t* bitpos) {
+  const uint32_t bitsize = GetSrcBitSize(src_buf);
+  const uint32_t available = *bitpos < bitsize ? bitsize - *bitpos : 0;
+  const uint32_t pattern = PeekFaxBits(src_buf, *bitpos);
+  const uint32_t codelen = table.lengths[pattern];
+  if (codelen == 0 || codelen > available) {
+    // A bit by bit search would have read a bit per code length, or every
+    // bit there was, before giving up.
+    *bitpos += std::min(table.levels, available);
+    return std::nullopt;
+  }
+  *bitpos += codelen;
+  return table.runs[pattern];
+}
+
+// `ref_changes` is scratch space that callers keep across rows to avoid
+// reallocating it.
 void FaxG4GetRow(pdfium::span<const uint8_t> src_buf,
                  uint32_t* bitpos,
                  pdfium::span<uint8_t> dest_buf,
                  pdfium::span<const uint8_t> ref_buf,
-                 int columns) {
+                 int columns,
+                 ReferenceLineChanges* ref_changes) {
   // See TABLE 1/T.6 "Code table" in ITU-T T.6.
   int a0 = -1;
   bool a0color = true;
+
+  ref_changes->Reset(ref_buf, columns);
 
   const uint32_t bitsize = GetSrcBitSize(src_buf);
   while (true) {
@@ -339,11 +402,7 @@ void FaxG4GetRow(pdfium::span<const uint8_t> src_buf,
         int run_len1 = 0;
         while (true) {
           std::optional<uint16_t> run = FaxGetRun(
-              a0color ? pdfium::span<const uint8_t, pdfium::dynamic_extent>(
-                            kFaxWhiteRunIns)
-                      : pdfium::span<const uint8_t, pdfium::dynamic_extent>(
-                            kFaxBlackRunIns),
-              src_buf, bitpos);
+              a0color ? kFaxWhiteRunCodes : kFaxBlackRunCodes, src_buf, bitpos);
           if (!run.has_value()) {
             return;
           }
@@ -378,11 +437,7 @@ void FaxG4GetRow(pdfium::span<const uint8_t> src_buf,
         int run_len2 = 0;
         while (true) {
           std::optional<uint16_t> run = FaxGetRun(
-              a0color ? pdfium::span<const uint8_t, pdfium::dynamic_extent>(
-                            kFaxBlackRunIns)
-                      : pdfium::span<const uint8_t, pdfium::dynamic_extent>(
-                            kFaxWhiteRunIns),
-              src_buf, bitpos);
+              a0color ? kFaxBlackRunCodes : kFaxWhiteRunCodes, src_buf, bitpos);
           if (!run.has_value()) {
             return;
           }
@@ -425,7 +480,7 @@ void FaxG4GetRow(pdfium::span<const uint8_t> src_buf,
         if (NextBit(src_buf, bitpos)) {
           int b1;
           int b2;
-          FaxG4FindB1B2(ref_buf, columns, a0, a0color, &b1, &b2);
+          ref_changes->FindB1B2(a0, a0color, &b1, &b2);
 
           // Mode "Pass".
           if (!a0color) {
@@ -480,7 +535,7 @@ void FaxG4GetRow(pdfium::span<const uint8_t> src_buf,
 
     int b1;
     int b2;
-    FaxG4FindB1B2(ref_buf, columns, a0, a0color, &b1, &b2);
+    ref_changes->FindB1B2(a0, a0color, &b1, &b2);
 
     FX_SAFE_INT32 safe_a1 = b1;
     safe_a1 += v_delta;
@@ -535,12 +590,8 @@ void FaxGet1DLine(pdfium::span<const uint8_t> src_buf,
 
     int run_len = 0;
     while (true) {
-      std::optional<uint16_t> run =
-          FaxGetRun(color ? pdfium::span<const uint8_t, pdfium::dynamic_extent>(
-                                kFaxWhiteRunIns)
-                          : pdfium::span<const uint8_t, pdfium::dynamic_extent>(
-                                kFaxBlackRunIns),
-                    src_buf, bitpos);
+      std::optional<uint16_t> run = FaxGetRun(
+          color ? kFaxWhiteRunCodes : kFaxBlackRunCodes, src_buf, bitpos);
       if (!run.has_value()) {
         while (*bitpos < bitsize) {
           if (NextBit(src_buf, bitpos)) {
@@ -604,6 +655,7 @@ class FaxDecoder final : public ScanlineDecoder {
   const pdfium::raw_span<const uint8_t> src_span_;
   DataVector<uint8_t> scanline_buf_;
   DataVector<uint8_t> ref_buf_;
+  ReferenceLineChanges ref_changes_;
 };
 
 FaxDecoder::FaxDecoder(pdfium::span<const uint8_t> src_span,
@@ -649,7 +701,8 @@ pdfium::span<uint8_t> FaxDecoder::GetNextLine() {
 
   std::ranges::fill(scanline_buf_, 0xff);
   if (encoding_ < 0) {
-    FaxG4GetRow(src_span_, &bitpos_, scanline_buf_, ref_buf_, orig_width_);
+    FaxG4GetRow(src_span_, &bitpos_, scanline_buf_, ref_buf_, orig_width_,
+                &ref_changes_);
     ref_buf_ = scanline_buf_;
   } else if (encoding_ == 0) {
     FaxGet1DLine(src_span_, &bitpos_, scanline_buf_, orig_width_);
@@ -657,7 +710,8 @@ pdfium::span<uint8_t> FaxDecoder::GetNextLine() {
     if (NextBit(src_span_, &bitpos_)) {
       FaxGet1DLine(src_span_, &bitpos_, scanline_buf_, orig_width_);
     } else {
-      FaxG4GetRow(src_span_, &bitpos_, scanline_buf_, ref_buf_, orig_width_);
+      FaxG4GetRow(src_span_, &bitpos_, scanline_buf_, ref_buf_, orig_width_,
+                  &ref_changes_);
     }
     ref_buf_ = scanline_buf_;
   }
@@ -742,13 +796,15 @@ uint32_t FaxModule::FaxG4Decode(pdfium::span<const uint8_t> src_span,
 
   DataVector<uint8_t> ref_buf(unsigned_pitch, 0xff);
   auto ref_buf_span = pdfium::span(ref_buf);
+  ReferenceLineChanges ref_changes;
   uint32_t bitpos = starting_bitpos;
   for (int row = 0; row < height; ++row) {
     auto split = dest_buf.split_at(unsigned_pitch);
     auto& line_span = split.first;
     dest_buf = split.second;
     std::ranges::fill(line_span, 0xff);
-    FaxG4GetRow(src_span, &bitpos, line_span, ref_buf_span, width);
+    FaxG4GetRow(src_span, &bitpos, line_span, ref_buf_span, width,
+                &ref_changes);
     fxcrt::spancpy(ref_buf_span, line_span);
   }
   return bitpos;
@@ -756,6 +812,74 @@ uint32_t FaxModule::FaxG4Decode(pdfium::span<const uint8_t> src_span,
 
 #if BUILDFLAG(IS_WIN)
 namespace {
+int FindBit(pdfium::span<const uint8_t> data_buf,
+            int max_pos,
+            int start_pos,
+            bool bit) {
+  CHECK_GE(start_pos, 0);
+  if (start_pos >= max_pos) {
+    return max_pos;
+  }
+
+  const uint8_t bit_xor = bit ? 0x00 : 0xff;
+  int bit_offset = start_pos % 8;
+  if (bit_offset) {
+    const int byte_pos = start_pos / 8;
+    uint8_t data = (data_buf[byte_pos] ^ bit_xor) & (0xff >> bit_offset);
+    if (data) {
+      return byte_pos * 8 + std::countl_zero(data);
+    }
+    start_pos += 7;
+  }
+
+  const int max_byte = fxcrt::CeilDiv(max_pos, 8);
+  int byte_pos = start_pos / 8;
+
+  const uint32_t word_xor = bit ? 0x00000000 : 0xffffffff;
+  while (byte_pos + 4 <= max_byte) {
+    const uint32_t word =
+        fxcrt::GetUInt32MSBFirst(
+            data_buf.subspan(static_cast<size_t>(byte_pos)).first<4u>()) ^
+        word_xor;
+    if (word) {
+      return std::min(byte_pos * 8 + std::countl_zero(word), max_pos);
+    }
+    byte_pos += 4;
+  }
+
+  while (byte_pos < max_byte) {
+    uint8_t data = data_buf[byte_pos] ^ bit_xor;
+    if (data) {
+      return std::min(byte_pos * 8 + std::countl_zero(data), max_pos);
+    }
+    ++byte_pos;
+  }
+  return max_pos;
+}
+
+void FaxG4FindB1B2(pdfium::span<const uint8_t> ref_buf,
+                   int columns,
+                   int a0,
+                   bool a0color,
+                   int* b1,
+                   int* b2) {
+  bool first_bit = a0 < 0 || (ref_buf[a0 / 8] & (1 << (7 - a0 % 8))) != 0;
+  *b1 = FindBit(ref_buf, columns, a0 + 1, !first_bit);
+  if (*b1 >= columns) {
+    *b1 = *b2 = columns;
+    return;
+  }
+  if (first_bit == !a0color) {
+    *b1 = FindBit(ref_buf, columns, *b1 + 1, first_bit);
+    first_bit = !first_bit;
+  }
+  if (*b1 >= columns) {
+    *b1 = *b2 = columns;
+    return;
+  }
+  *b2 = FindBit(ref_buf, columns, *b1 + 1, first_bit);
+}
+
 constexpr std::array<const uint8_t, 128> kBlackRunTerminator = {{
     0x37, 10, 0x02, 3,  0x03, 2,  0x02, 2,  0x03, 3,  0x03, 4,  0x02, 4,
     0x03, 5,  0x05, 6,  0x04, 6,  0x04, 7,  0x05, 7,  0x07, 7,  0x04, 8,

@@ -13,6 +13,7 @@
 
 #include "core/fxcodec/fx_codec_def.h"
 #include "core/fxcrt/raw_span.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 
 class CJBig2_Context;
@@ -34,7 +35,14 @@ class Jbig2Context {
   pdfium::raw_span<const uint8_t> src_span_;
   pdfium::raw_span<uint8_t> dest_buf_;
   uint32_t dest_pitch_ = 0;
-  std::unique_ptr<CJBig2_Context> context_;
+  RetainPtr<CJBig2_Context> context_;
+
+#if defined(PDF_ENABLE_RUST_JBIG2)
+  // The Rust decoder's context. Set while the Rust decoder decodes, in which
+  // case `context_` is not set.
+  struct RustContext;
+  std::unique_ptr<RustContext> rust_context_;
+#endif
 };
 
 class Jbig2Decoder {
@@ -46,6 +54,9 @@ class Jbig2Decoder {
       uint32_t height,
       pdfium::span<const uint8_t> src_span,
       uint64_t src_key,
+      // `global_span` may be empty when `pJbig2DocumentContext` already has
+      // the parsed globals for `global_key`, see
+      // JBig2_DocumentContext::HasGlobalContext().
       pdfium::span<const uint8_t> global_span,
       uint64_t global_key,
       pdfium::span<uint8_t> dest_buf,
@@ -55,6 +66,15 @@ class Jbig2Decoder {
 
   static FXCODEC_STATUS ContinueDecode(Jbig2Context* pJbig2Context,
                                        PauseIndicatorIface* pPause);
+
+  // There are two JBIG2 decoders: The C++ one in this directory, and a Rust
+  // port of it in core/fxcodec/jbig2_rs. This selects the one that later
+  // StartDecode() calls use. Builds without PDF_ENABLE_RUST_JBIG2 only have
+  // the C++ decoder; this returns false if `use_rust_decoder` is true in them.
+  static bool SetUseRustDecoder(bool use_rust_decoder);
+  // Whether StartDecode() uses the Rust decoder. Always false in builds
+  // without PDF_ENABLE_RUST_JBIG2.
+  static bool UseRustDecoder();
 
   Jbig2Decoder() = delete;
   Jbig2Decoder(const Jbig2Decoder&) = delete;

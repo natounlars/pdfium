@@ -69,6 +69,10 @@ class CStretchEngine {
   static constexpr uint32_t kFixedPointBits = 16;
   static constexpr uint32_t kFixedPointOne = 1 << kFixedPointBits;
 
+  // See `padded_weights_`.
+  static constexpr size_t kPaddedTaps = 16;
+  static constexpr size_t kMinPaddedTaps = 4;
+
   static inline uint32_t FixedFromDouble(double d) {
     return static_cast<uint32_t>(FXSYS_round(d * kFixedPointOne));
   }
@@ -195,6 +199,28 @@ class CStretchEngine {
     kManyBpptoManyBppWithAlpha
   };
 
+  // Builds `padded_weights_` and `padded_src_starts_` where they apply.
+  void PadHorzWeights();
+  // Stretches one row of a gray (or expanded 1bpp) source into the first
+  // dest_clip_.Width() bytes of `dest_row`.
+  void StretchGrayRow(pdfium::span<const uint8_t> src_row,
+                      pdfium::span<uint8_t> dest_row);
+  // The same, using `padded_weights_`, which must not be empty.
+  void StretchGrayRowWithPaddedWeights(pdfium::span<const uint8_t> src_row,
+                                       pdfium::span<uint8_t> dest_row);
+  // The per tap weighted sum for one destination column of a gray row.
+  uint32_t WeightedSumForColumn(pdfium::span<const uint8_t> src_row,
+                                int col) const;
+
+  // For k1BppTo8Bpp: whether all of a source row's pixels are 0 or all are 1,
+  // which a scan's blank lines are. Such a row stretches to a row of zeros or
+  // to OnesRow(), without expanding it.
+  enum class UniformRow { kNo, kZeros, kOnes };
+  UniformRow Classify1BppRow(pdfium::span<const uint8_t> src_row) const;
+  // The stretch of a row of all 1 pixels, `inter_pitch_` bytes, computed on
+  // first use.
+  pdfium::span<const uint8_t> OnesRow();
+
   // For 1bpp sources: expands `src_row` to one byte per pixel, 0 or 255, in
   // `expanded_row_` and returns that.
   pdfium::span<const uint8_t> Expand1BppRow(
@@ -237,6 +263,22 @@ class CStretchEngine {
   DataVector<uint8_t> dest_scanline_;
   FixedSizeDataVector<uint8_t> inter_buf_;
   FixedSizeDataVector<uint8_t> expanded_row_;
+  // See OnesRow().
+  FixedSizeDataVector<uint8_t> ones_row_;
+  // For gray destinations of a gray or 1bpp source that is scaled down so
+  // that every destination column has several taps, but none more than
+  // kPaddedTaps: each destination column's weights, zero padded to kPaddedTaps
+  // entries, so that all of a column's taps are applied as one fixed-size
+  // operation instead of a loop over a varying number of taps, and each
+  // column's first source position. Both are indexed by column relative to
+  // `dest_clip_.left`. Empty when that does not apply.
+  //
+  // The weights are 16-bit: a column's weights sum to kFixedPointOne, so only
+  // a single tap of exactly kFixedPointOne does not fit. Such a column gets
+  // kNoPaddedColumn as its start and takes the per tap path.
+  static constexpr uint32_t kNoPaddedColumn = 0xffffffff;
+  FixedSizeDataVector<uint16_t> padded_weights_;
+  FixedSizeDataVector<uint32_t> padded_src_starts_;
   FX_RECT src_clip_;
   int inter_pitch_;
   int extra_mask_pitch_;
