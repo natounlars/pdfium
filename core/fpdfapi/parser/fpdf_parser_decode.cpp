@@ -98,12 +98,15 @@ bool ValidateDecoderPipeline(const CPDF_Array* pDecoders) {
   static const char kValidDecoders[][16] = {
       "FlateDecode",    "Fl",  "LZWDecode",       "LZW", "ASCII85Decode", "A85",
       "ASCIIHexDecode", "AHx", "RunLengthDecode", "RL"};
-  for (size_t i = 0; i < count - 1; ++i) {
+  // Per ISO 32000-1:2008 section 7.4.10, a Crypt filter must be the first
+  // filter in the pipeline.
+  const size_t start = pDecoders->GetByteStringAt(0) == "Crypt" ? 1 : 0;
+  for (size_t i = start; i < count - 1; ++i) {
     if (!pdfium::Contains(kValidDecoders, pDecoders->GetByteStringAt(i))) {
       return false;
     }
   }
-  return true;
+  return pDecoders->GetByteStringAt(count - 1) != "Crypt";
 }
 
 std::optional<fxcodec::DecodeParams> GetAndCheckDecodeParams(
