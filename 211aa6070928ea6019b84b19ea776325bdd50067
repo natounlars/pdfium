@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32e6aa9a_ea458ea4",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-03T23:32:13Z",
+      "side": 1,
+      "message": "The spec says \"shall\" which is spec-speak for \"must\". Acrobat follows that (filed a bug and attached sample PDFs there) so PDFium should be similarly strict and reduce the wiggle room for PDF \"content schizophrenia\".",
+      "parentUuid": "780371e3_348e91c0",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "211aa6070928ea6019b84b19ea776325bdd50067",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0048a936_1fd0d0f8",
         "filename": "core/fpdfapi/parser/fpdf_parser_decode.cpp",
         "patchSetId": 1
