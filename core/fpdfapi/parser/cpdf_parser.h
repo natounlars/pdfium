@@ -104,6 +104,7 @@ class CPDF_Parser {
     return security_handler_;
   }
   bool IsObjectFree(uint32_t objnum) const;
+  bool HasNonZeroGenerationNumber() const;
 
   int GetFileVersion() const { return file_version_; }
   bool IsXRefStream() const { return xref_stream_; }

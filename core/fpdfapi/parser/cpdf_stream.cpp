@@ -86,11 +86,21 @@ CPDF_Stream* CPDF_Stream::AsMutableStream() {
   return this;
 }
 
+bool CPDF_Stream::HasModifications() const {
+  return CPDF_Object::HasModifications() || dict_->HasModifications();
+}
+
+void CPDF_Stream::ClearModifications() {
+  CPDF_Object::ClearModifications();
+  dict_->ClearModifications();
+}
+
 void CPDF_Stream::InitStreamFromFile(RetainPtr<IFX_SeekableReadStream> file) {
   const int size = pdfium::checked_cast<int>(file->GetSize());
   data_ = std::move(file);
   dict_ = pdfium::MakeRetain<CPDF_Dictionary>();
   SetLengthInDict(size);
+  SetModified();
 }
 
 RetainPtr<CPDF_Object> CPDF_Stream::Clone() const {
@@ -139,6 +149,7 @@ void CPDF_Stream::TakeData(DataVector<uint8_t> data) {
   const int size = pdfium::checked_cast<int>(data.size());
   data_ = std::move(data);
   SetLengthInDict(size);
+  SetModified();
 }
 
 void CPDF_Stream::SetDataFromStringstream(fxcrt::ostringstream* stream) {
