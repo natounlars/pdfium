@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d961aa9_d0034a45",
+        "filename": "third_party/harfbuzz/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T23:44:14Z",
+      "side": 1,
+      "message": "Now that `HB_CONFIG_OVERRIDE_LAST_H` is removed below, `pdfium-config-override.h` is unused (Chromium deleted `chromium-config-override.h` in https://crrev.com/c/7879841). Can we delete `pdfium-config-override.h`, remove it here, and drop `\".\"` from `include_dirs` above (which was only added for this header in https://pdfium-review.googlesource.com/c/pdfium/+/147054)?",
+      "isAi": true,
+      "revId": "6cd31cb29beee3729df77631d4f82fd00a25d7ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b3b66f_8a8ec493",
+        "filename": "third_party/harfbuzz/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T23:44:14Z",
+      "side": 1,
+      "message": "`HB_NO_CUBIC_GLYF` was removed upstream in https://github.com/harfbuzz/harfbuzz/commit/9e6b1a9898 (already in the `c8f3caa93` roll), so this is a no-op unless kept for parity with Chromium.",
+      "isAi": true,
+      "revId": "6cd31cb29beee3729df77631d4f82fd00a25d7ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
