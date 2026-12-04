@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bd4d68_425c7b2e",
+        "filename": "xfa/fxfa/parser/cxfa_box.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T23:36:41Z",
+      "side": 0,
+      "message": "I guess the prior code, which had an empty vector, was very careful not to access the vector if line 202 evaluated to false. Since it looks like most places that accessed it just assumes it is non-empty.",
+      "revId": "55c6fbbb294852757509204aaca66e5b0d246738",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
