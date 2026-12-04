@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7082704a_5308a556",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T00:01:20Z",
+      "side": 1,
+      "message": "Should we include the expected object count (2 vs. 1) in `kTestCases` and use `ASSERT_EQ()` here so each case also checks whether `previous_path` was drawn?",
+      "isAi": true,
+      "revId": "a333ca258ee2172adc717613ae434b1bc394de86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceaa0e6f_e71fc73e",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T00:01:20Z",
+      "side": 1,
+      "message": "Asserting `std::vector::capacity()` relies on STL implementation details and doesn\u0027t directly measure heap allocations. I think we should just drop this test.",
+      "revId": "a333ca258ee2172adc717613ae434b1bc394de86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
