@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff27b5f6_5039afe3",
+        "filename": "xfa/fxfa/parser/cxfa_box.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T17:52:03Z",
+      "side": 1,
+      "message": "Maybe fixed size span here and in other places that now takes a span, when possible?",
+      "revId": "d1b6cb76d83cbc9a4895f2095a4b54a0005f6937",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f84723d_bd3a217f",
+        "filename": "xfa/fxfa/parser/cxfa_box.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T17:52:03Z",
+      "side": 1,
+      "message": "Then this can\u0027t happen, right?",
+      "revId": "d1b6cb76d83cbc9a4895f2095a4b54a0005f6937",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
