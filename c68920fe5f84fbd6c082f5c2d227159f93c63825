@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1725153a_26fa7fee",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T19:33:42Z",
+      "side": 1,
+      "message": "HarfBuzz 15.0.0 enables beyond-64k by default (`HB_NO_BORING_EXPANSION` is obsolete). Should we replace `HB_NO_BORING_EXPANSION` with `HB_NO_BEYOND_64K` in `third_party/harfbuzz/BUILD.gn` like https://crrev.com/c/8750379?",
+      "isAi": true,
+      "revId": "c68920fe5f84fbd6c082f5c2d227159f93c63825",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962f0d03_a3aa00b1",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T19:33:42Z",
+      "side": 1,
+      "message": "Should we also update `third_party/harfbuzz/README.pdfium`?",
+      "isAi": true,
+      "revId": "c68920fe5f84fbd6c082f5c2d227159f93c63825",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
