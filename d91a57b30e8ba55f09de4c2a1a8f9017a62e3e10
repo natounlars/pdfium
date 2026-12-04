@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "244de41a_a2a37361",
+        "filename": "testing/fuzzers/pdf_jpx_fuzzer_common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T17:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd8200e0_e54e5681",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "d91a57b30e8ba55f09de4c2a1a8f9017a62e3e10",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aec5b89d_026c05a5",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-12-04T16:34:08Z",
       "side": 1,
       "message": "FX_SAFE_SIZE_T ?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "d91a57b30e8ba55f09de4c2a1a8f9017a62e3e10",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "959cb13f_f646d0a3",
+        "filename": "testing/fuzzers/pdf_jpx_fuzzer_common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T17:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aec5b89d_026c05a5",
       "range": {
         "startLine": 46,
         "startChar": 2,
