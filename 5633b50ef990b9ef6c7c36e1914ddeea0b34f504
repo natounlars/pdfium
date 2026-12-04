@@ -3,6 +3,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf4d97c3_e47da89d",
+        "filename": "core/fpdfapi/page/cpdf_path.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T01:09:37Z",
+      "side": 1,
+      "message": "Same here.",
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21729d85_2694c239",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T01:09:37Z",
+      "side": 1,
+      "message": "Should we cap the retained `path_points_` capacity (e.g., reset it with an empty vector swap above a threshold)? Otherwise a single huge or discarded `n` path pins its peak buffer for the rest of page parsing, and up to `kMaxFormLevel` nested parsers in `AddForm()` can each retain theirs on the stack simultaneously.",
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04f51c3f_bf57c4fb",
         "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
         "patchSetId": 6
@@ -71,6 +107,24 @@
       "writtenOn": "2026-12-04T00:59:18Z",
       "side": 1,
       "message": "Use pdfium::Extend() here?",
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bce2700_b8639c33",
+        "filename": "core/fxge/cfx_path.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-04T01:09:37Z",
+      "side": 1,
+      "message": "Should we document that `points` must not overlap `GetPoints()`?",
+      "isAi": true,
       "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
