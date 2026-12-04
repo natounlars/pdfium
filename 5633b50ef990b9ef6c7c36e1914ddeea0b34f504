@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f51c3f_bf57c4fb",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T00:59:18Z",
+      "side": 1,
+      "message": "It\u0027ll probably be a little easier to review if this change gets split off into a refactoring CL. Can also use that as an opportunity to convert the local variable names to Google C++ style.",
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa31fb0_c0b872de",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T00:59:18Z",
+      "side": 1,
+      "message": "Can this be std::ranges::less_equal?",
+      "range": {
+        "startLine": 379,
+        "startChar": 9,
+        "endLine": 379,
+        "endChar": 24
+      },
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcbd9474_b5d6cab1",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T00:59:18Z",
+      "side": 1,
+      "message": "Just to double check, is this check really necessary? Do callers have an opportunity to cause an overlap?",
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac8cfba_3a4834d0",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T00:59:18Z",
+      "side": 1,
+      "message": "Use pdfium::Extend() here?",
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
