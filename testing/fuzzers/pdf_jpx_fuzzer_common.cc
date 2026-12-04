@@ -54,6 +54,18 @@ void DecodeJpxForFuzzing(pdfium::span<const uint8_t> data,
     return;
   }
 
+  if (image_info.channels == 1 && image_info.bits_per_component == 1) {
+    auto mask_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+    if (mask_bitmap->Create(image_info.width, image_info.height,
+                            FXDIB_Format::k1bppMask) &&
+        mask_bitmap->GetHeight() > 0 &&
+        kMaxJPXFuzzSize / mask_bitmap->GetPitch() >=
+            static_cast<uint32_t>(mask_bitmap->GetHeight())) {
+      decoder->Decode1bpp(mask_bitmap->GetWritableBuffer(),
+                          mask_bitmap->GetPitch());
+    }
+  }
+
   // TODO(thestig): Add colorspace support.
   RetainPtr<CPDF_ColorSpace> color_space;
   auto maybe_conversion =
