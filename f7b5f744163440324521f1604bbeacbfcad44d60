@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d18d9ac_47865e49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T06:50:51Z",
+      "side": 1,
+      "message": "third_party/DEPS needs an update to pass the presubmit.",
+      "revId": "f7b5f744163440324521f1604bbeacbfcad44d60",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
