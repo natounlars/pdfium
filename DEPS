@@ -102,7 +102,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling catapult
   # and whatever else without interference from each other.
-  'catapult_revision': 'c29dedc30c9ff1b0cc677e32a9a959ad5ed41bde',
+  'catapult_revision': 'a93a68f704ca422b2c5e8fd2f4fe36397b71c270',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling clang format
   # and whatever else without interference from each other.
@@ -272,7 +272,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling zlib
   # and whatever else without interference from each other.
-  'zlib_revision': '9f9f52c60a14e8e772fb561029ae0a121fef7609',
+  'zlib_revision': '02826dbec8efeccfcd8960142c75fd704f0ddd03',
 }
 
 # Only these hosts are allowed for dependencies in this DEPS file.
