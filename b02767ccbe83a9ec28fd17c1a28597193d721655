@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd17de5_30e734a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-04T07:45:32Z",
+      "side": 1,
+      "message": "Done - added \"Motor Sakti \u003cmotorsakti777@gmail.com\u003e\" to the AUTHORS file in patch set 3. Thank you!",
+      "parentUuid": "2ae736f4_bdb7515d",
+      "revId": "b02767ccbe83a9ec28fd17c1a28597193d721655",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9e27aba_13bc8336",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-04T07:25:16Z",
       "side": 1,
       "message": "This also conflicts with another pending CL: https://pdfium-review.googlesource.com/c/165250\n\nMaybe revert the changes to this file?",
+      "revId": "b02767ccbe83a9ec28fd17c1a28597193d721655",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7444125_27de014a",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-04T07:45:32Z",
+      "side": 1,
+      "message": "Done - reverted the changes to this file in patch set 3 and removed its unit tests from cfx_dibbase_unittest.cpp, since CL 165250 covers this site.",
+      "parentUuid": "d9e27aba_13bc8336",
       "revId": "b02767ccbe83a9ec28fd17c1a28597193d721655",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
