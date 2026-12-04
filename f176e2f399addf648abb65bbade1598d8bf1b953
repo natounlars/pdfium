@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f592cf20_71a2a9b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5381954
+      },
+      "writtenOn": "2026-12-04T16:39:47Z",
+      "side": 1,
+      "message": "Updated to ISO 32000-1:2008. Out of curiosity, what changed in 32000-2:2020? Is it the section numbering, or are MCRs required to be direct there?",
+      "parentUuid": "f870ffb5_11f48b20",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "f176e2f399addf648abb65bbade1598d8bf1b953",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6a5b3a59_422efe64",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
