@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef23fe29_a0b4b722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T07:18:16Z",
+      "side": 1,
+      "message": "This is as far as Skia can roll right now without making Windows ASAN upset.",
+      "revId": "f3d5724d63fb6497a888dc0fa8d7ad8769112d6f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
