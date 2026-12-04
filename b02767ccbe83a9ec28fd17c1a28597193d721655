@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae736f4_bdb7515d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T07:25:16Z",
+      "side": 1,
+      "message": "Let\u0027s try to make this your first PDFium CL, where you need to give yourself credit in the AUTHORS file.",
+      "revId": "b02767ccbe83a9ec28fd17c1a28597193d721655",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e27aba_13bc8336",
+        "filename": "core/fxge/dib/cfx_imagetransformer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-04T07:25:16Z",
+      "side": 1,
+      "message": "This also conflicts with another pending CL: https://pdfium-review.googlesource.com/c/165250\n\nMaybe revert the changes to this file?",
+      "revId": "b02767ccbe83a9ec28fd17c1a28597193d721655",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
