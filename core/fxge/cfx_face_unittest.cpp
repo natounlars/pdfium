@@ -4,16 +4,21 @@
 
 #include "core/fxge/cfx_face.h"
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include <array>
 #include <limits>
 #include <memory>
+#include <string>
 #include <vector>
 
+#include "build/build_config.h"
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/span.h"
+#include "core/fxge/cfx_font.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_glyphbitmap.h"
 #include "core/fxge/cfx_path.h"
@@ -23,6 +28,8 @@
 #include "core/fxge/fx_font.h"
 #include "core/fxge/fx_fontencoding.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "testing/utils/file_util.h"
+#include "testing/utils/path_service.h"
 
 #if defined(PDF_ENABLE_FONTATIONS)
 TEST(CFXFaceTest, BuiltInGenericFontScaling) {
@@ -135,3 +142,48 @@ TEST(CFXFaceTest, RenderGlyphOverflowingMatrix) {
                                  /*dest_width=*/0,
                                  FontAntiAliasingMode::kNormal, &subst_font));
 }
+
+#if defined(PDF_ENABLE_FREETYPE) && defined(ARCH_CPU_64_BITS)
+TEST(CFXFaceTest, RejectOversizedFreeTypeFont) {
+  if (!CFX_GEModule::IsFreetype()) {
+    GTEST_SKIP() << "Not a FreeType-based renderer";
+  }
+
+  std::string font_path = PathService::GetTestFilePath("fonts/ahem/Ahem.ttf");
+  std::vector<uint8_t> bytes = GetFileContents(font_path.c_str());
+  const size_t original_size = bytes.size();
+  ASSERT_GT(original_size, 0u);
+  ASSERT_LE(original_size, CFX_Face::kMaxFreeTypeFontSize);
+
+  bytes.resize(CFX_Face::kMaxFreeTypeFontSize + 1);
+
+  auto max_stream = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(
+      pdfium::span(bytes).first(CFX_Face::kMaxFreeTypeFontSize));
+  EXPECT_TRUE(CFX_Face::New(nullptr, max_stream, 0));
+
+  auto oversized_stream = pdfium::MakeRetain<CFX_ReadOnlySpanStream>(bytes);
+  EXPECT_FALSE(CFX_Face::New(nullptr, oversized_stream, 0));
+
+  CFX_Font font;
+  EXPECT_FALSE(font.LoadFaceZeroFromSpan(bytes, /*force_vertical=*/false, 42));
+  EXPECT_FALSE(font.HasFace());
+  EXPECT_TRUE(font.GetFontSpan().empty());
+  EXPECT_EQ(font.GetObjectTag(), 42u);
+
+  // Reloading an already-populated font with an oversized span resets its
+  // prior face and backing buffer without copying `bytes`.
+  CFX_Font populated_font;
+  ASSERT_TRUE(populated_font.LoadFaceZeroFromSpan(
+      pdfium::span(bytes).first(original_size), /*force_vertical=*/false, 7));
+  EXPECT_FALSE(populated_font.LoadFaceZeroFromSpan(
+      bytes, /*force_vertical=*/true, 99));
+  EXPECT_FALSE(populated_font.HasFace());
+  EXPECT_TRUE(populated_font.GetFontSpan().empty());
+  EXPECT_EQ(populated_font.GetObjectTag(), 99u);
+  EXPECT_TRUE(populated_font.IsVertical());
+
+  EXPECT_FALSE(font.LoadFaceFromSpanStream(oversized_stream, 0, 123));
+  EXPECT_FALSE(font.HasFace());
+  EXPECT_EQ(font.GetObjectTag(), 123u);
+}
+#endif  // defined(PDF_ENABLE_FREETYPE) && defined(ARCH_CPU_64_BITS)

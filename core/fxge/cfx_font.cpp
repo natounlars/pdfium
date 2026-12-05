@@ -188,6 +188,16 @@ bool CFX_Font::LoadFaceZeroFromSpan(pdfium::span<const uint8_t> src_span,
                                     bool force_vertical,
                                     uint64_t object_tag) {
   vertical_ = force_vertical;
+#if defined(PDF_ENABLE_FREETYPE)
+  if (CFX_GEModule::IsFreetype() &&
+      src_span.size() > CFX_Face::kMaxFreeTypeFontSize) {
+    object_tag_ = object_tag;
+    font_data_ = {};
+    face_.Reset();
+    font_data_allocation_.clear();
+    return false;
+  }
+#endif
   font_data_allocation_ = ToDataVector(src_span);
   font_data_ = font_data_allocation_;
   return LoadFaceFromSpanStream(
