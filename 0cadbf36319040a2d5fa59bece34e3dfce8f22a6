@@ -16,6 +16,24 @@
       "message": "This feels more like a bandaid, compared to the other AI-proposed fix on the bug.",
       "revId": "0cadbf36319040a2d5fa59bece34e3dfce8f22a6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3233f5b5_8f1e9515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-05T02:20:43Z",
+      "side": 1,
+      "message": "Though temporarily applying a bandaid, while the underlying issue gets fixed upstream, may not be terrible.",
+      "parentUuid": "b4518fed_54e023fa",
+      "revId": "0cadbf36319040a2d5fa59bece34e3dfce8f22a6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
