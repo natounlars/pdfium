@@ -22,6 +22,30 @@
       },
       "revId": "1673c2a32f66da9d87e46d7f013ab794c823d213",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaaaedca_2178c0bb",
+        "filename": "xfa/fxfa/formcalc/cxfa_fmexpression.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-05T00:19:07Z",
+      "side": 1,
+      "message": "1026: null passed from cxfa_fmparser.cpp:1074, so forced this sole caller to cobble up the vector itself.\n\nOthers appear non-null.",
+      "parentUuid": "018ef260_b76e6b4e",
+      "range": {
+        "startLine": 431,
+        "startChar": 17,
+        "endLine": 431,
+        "endChar": 27
+      },
+      "revId": "1673c2a32f66da9d87e46d7f013ab794c823d213",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
