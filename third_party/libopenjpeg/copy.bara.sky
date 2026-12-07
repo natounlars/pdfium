@@ -82,6 +82,7 @@ crowbar_workflow(
                 "patches/0051-opj_j2k_copy_default_double_free.patch",
                 "patches/0052-opj_j2k_copy_default_mcc_records.patch",
                 "patches/0053-opj_copy_image_header.patch",
+                "patches/0054-dwt-size-t-indexing.patch",
             ],
         ),
     ],

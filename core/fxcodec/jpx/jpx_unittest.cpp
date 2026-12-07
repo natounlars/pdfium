@@ -8,13 +8,25 @@
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <memory>
 #include <type_traits>
+#include <vector>
 
 #include "core/fxcodec/jpx/cjpx_decoder.h"
 #include "core/fxcodec/jpx/jpx_decode_utils.h"
 #include "core/fxcrt/fx_memcpy_wrappers.h"
 #include "core/fxcrt/fx_memory.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#if !defined(USE_SYSTEM_LIBOPENJPEG2)
+// Include with C++ linkage before extern "C" pulls it in via opj_includes.h.
+#if defined(_MSC_VER)
+#include <intrin.h>
+#endif
+#define OPJ_SKIP_POISON
+extern "C" {
+#include "third_party/libopenjpeg/src/opj_includes.h"
+}
+#endif
 #include "third_party/libopenjpeg/src/opj_malloc.h"
 
 namespace fxcodec {
@@ -644,6 +656,314 @@ TEST(fxcodec, ColorSyccToRGB) {
     opj_image_data_free(img.comps[2].data);
   });
   FX_Free(img.comps);
+}
+
+#if !defined(USE_SYSTEM_LIBOPENJPEG2)
+namespace {
+
+struct OpjThreadPoolDeleter {
+  void operator()(opj_thread_pool_t* ptr) const {
+    opj_thread_pool_destroy(ptr);
+  }
+};
+
+using ScopedOpjThreadPool =
+    std::unique_ptr<opj_thread_pool_t, OpjThreadPoolDeleter>;
+
+ScopedOpjThreadPool CreateOpjThreadPool() {
+  return ScopedOpjThreadPool(opj_thread_pool_create(0));
+}
+
+}  // namespace
+
+TEST(fxcodec, DwtDecode53VerticalSimdMatchesScalar) {
+  ScopedOpjThreadPool thread_pool = CreateOpjThreadPool();
+  ASSERT_TRUE(thread_pool);
+
+  // 35 columns exercises SSE2/NEON (8), AVX2 (16), and AVX512F (32) SIMD
+  // batches plus the scalar column tail.
+  constexpr OPJ_UINT32 kTileCols = 35;
+  constexpr OPJ_INT32 kLowPassCols =
+      static_cast<OPJ_INT32>((kTileCols + 1) / 2);
+  for (OPJ_INT32 y0 : {0, 1}) {
+    for (OPJ_INT32 len = 1; len <= 9; ++len) {
+      const OPJ_INT32 y1 = y0 + len;
+      const OPJ_INT32 res0_y0 = (y0 + 1) >> 1;
+      const OPJ_INT32 res0_y1 = (y1 + 1) >> 1;
+
+      // With constant low-pass rows and zero high-pass rows, every column of
+      // the multi-column tile must match the single-column scalar transform.
+      std::vector<OPJ_INT32> scalar_data(static_cast<size_t>(len));
+      std::vector<OPJ_INT32> simd_data(static_cast<size_t>(len) * kTileCols, 0);
+      for (OPJ_INT32 r = 0; r < len; ++r) {
+        const OPJ_INT32 sample = (r * 17 + 5) * ((r & 1) ? -1 : 1);
+        scalar_data[static_cast<size_t>(r)] = sample;
+        for (OPJ_INT32 c = 0; c < kLowPassCols; ++c) {
+          simd_data[static_cast<size_t>(r) * kTileCols +
+                    static_cast<size_t>(c)] = sample;
+        }
+      }
+
+      std::array<opj_tcd_resolution_t, 2> scalar_res = {};
+      scalar_res[0].x0 = 0;
+      scalar_res[0].y0 = res0_y0;
+      scalar_res[0].x1 = 1;
+      scalar_res[0].y1 = res0_y1;
+      scalar_res[1].x0 = 0;
+      scalar_res[1].y0 = y0;
+      scalar_res[1].x1 = 1;
+      scalar_res[1].y1 = y1;
+
+      opj_tcd_tilecomp_t scalar_tilec = {};
+      scalar_tilec.resolutions = scalar_res.data();
+      scalar_tilec.minimum_num_resolutions = 2;
+      scalar_tilec.data = scalar_data.data();
+
+      opj_tcd_t tcd = {};
+      tcd.thread_pool = thread_pool.get();
+      tcd.whole_tile_decoding = OPJ_TRUE;
+      ASSERT_TRUE(opj_dwt_decode(&tcd, &scalar_tilec, 2));
+
+      std::array<opj_tcd_resolution_t, 2> simd_res = {};
+      simd_res[0].x0 = 0;
+      simd_res[0].y0 = res0_y0;
+      simd_res[0].x1 = kLowPassCols;
+      simd_res[0].y1 = res0_y1;
+      simd_res[1].x0 = 0;
+      simd_res[1].y0 = y0;
+      simd_res[1].x1 = static_cast<OPJ_INT32>(kTileCols);
+      simd_res[1].y1 = y1;
+
+      opj_tcd_tilecomp_t simd_tilec = {};
+      simd_tilec.resolutions = simd_res.data();
+      simd_tilec.minimum_num_resolutions = 2;
+      simd_tilec.data = simd_data.data();
+
+      ASSERT_TRUE(opj_dwt_decode(&tcd, &simd_tilec, 2))
+          << "y0=" << y0 << " len=" << len;
+
+      for (OPJ_INT32 r = 0; r < len; ++r) {
+        for (OPJ_UINT32 c = 0; c < kTileCols; ++c) {
+          EXPECT_EQ(scalar_data[static_cast<size_t>(r)],
+                    simd_data[static_cast<size_t>(r) * kTileCols + c])
+              << "Mismatch at y0=" << y0 << " len=" << len << " r=" << r
+              << " c=" << c;
+        }
+      }
+    }
+  }
+}
+
+TEST(fxcodec, DwtDecode97MatchesSeparable1D) {
+  ScopedOpjThreadPool thread_pool = CreateOpjThreadPool();
+  ASSERT_TRUE(thread_pool);
+
+  // Width 15 (kLowCols = 8, 32 bytes) with 16-byte aligned storage keeps both
+  // k = 0 and k = 1 passes on opj_v8dwt_interleave_h's fast path for rows 0-7.
+  // Height 11 covers that 8-row fast batch plus a 3-row slow tail (rows 8-10),
+  // and width 15 covers one 8-column vertical batch plus a 7-column tail.
+  constexpr OPJ_INT32 kWidth = 15;
+  constexpr OPJ_INT32 kHeight = 11;
+  constexpr OPJ_INT32 kLowCols = (kWidth + 1) >> 1;
+  static_assert((kLowCols * sizeof(float)) % 16 == 0);
+  constexpr size_t kCount = static_cast<size_t>(kWidth) * kHeight;
+
+  opj_tcd_t tcd = {};
+  tcd.thread_pool = thread_pool.get();
+  tcd.whole_tile_decoding = OPJ_TRUE;
+
+  for (OPJ_INT32 y0 : {0, 1}) {
+    const OPJ_INT32 y1 = y0 + kHeight;
+    const OPJ_INT32 res0_y0 = (y0 + 1) >> 1;
+    const OPJ_INT32 res0_y1 = (y1 + 1) >> 1;
+
+    alignas(16) std::array<float, kCount> tile = {};
+    for (OPJ_INT32 r = 0; r < kHeight; ++r) {
+      for (OPJ_INT32 c = 0; c < kWidth; ++c) {
+        const int sign = ((r + c) & 1) ? -1 : 1;
+        tile[static_cast<size_t>(r) * kWidth + static_cast<size_t>(c)] =
+            static_cast<float>((r * 13 + c * 7 + 3) * sign);
+      }
+    }
+    std::array<float, kCount> expected = tile;
+
+    // Reference: 1-row horizontal 9/7 per row (vertical pass is a no-op for
+    // height 1 with cas == 0), then 1-column vertical 9/7 per column.
+    for (OPJ_INT32 r = 0; r < kHeight; ++r) {
+      std::array<float, kWidth> row = {};
+      for (OPJ_INT32 c = 0; c < kWidth; ++c) {
+        row[static_cast<size_t>(c)] =
+            expected[static_cast<size_t>(r) * kWidth + static_cast<size_t>(c)];
+      }
+      std::array<opj_tcd_resolution_t, 2> h_res = {};
+      h_res[0].x1 = kLowCols;
+      h_res[0].y1 = 1;
+      h_res[1].x1 = kWidth;
+      h_res[1].y1 = 1;
+      opj_tcd_tilecomp_t h_tilec = {};
+      h_tilec.resolutions = h_res.data();
+      h_tilec.minimum_num_resolutions = 2;
+      h_tilec.data = reinterpret_cast<OPJ_INT32*>(row.data());
+      ASSERT_TRUE(opj_dwt_decode_real(&tcd, &h_tilec, 2))
+          << "y0=" << y0 << " r=" << r;
+      for (OPJ_INT32 c = 0; c < kWidth; ++c) {
+        expected[static_cast<size_t>(r) * kWidth + static_cast<size_t>(c)] =
+            row[static_cast<size_t>(c)];
+      }
+    }
+    for (OPJ_INT32 c = 0; c < kWidth; ++c) {
+      std::array<float, kHeight> col = {};
+      for (OPJ_INT32 r = 0; r < kHeight; ++r) {
+        col[static_cast<size_t>(r)] =
+            expected[static_cast<size_t>(r) * kWidth + static_cast<size_t>(c)];
+      }
+      std::array<opj_tcd_resolution_t, 2> v_res = {};
+      v_res[0].y0 = res0_y0;
+      v_res[0].x1 = 1;
+      v_res[0].y1 = res0_y1;
+      v_res[1].y0 = y0;
+      v_res[1].x1 = 1;
+      v_res[1].y1 = y1;
+      opj_tcd_tilecomp_t v_tilec = {};
+      v_tilec.resolutions = v_res.data();
+      v_tilec.minimum_num_resolutions = 2;
+      v_tilec.data = reinterpret_cast<OPJ_INT32*>(col.data());
+      ASSERT_TRUE(opj_dwt_decode_real(&tcd, &v_tilec, 2))
+          << "y0=" << y0 << " c=" << c;
+      for (OPJ_INT32 r = 0; r < kHeight; ++r) {
+        expected[static_cast<size_t>(r) * kWidth + static_cast<size_t>(c)] =
+            col[static_cast<size_t>(r)];
+      }
+    }
+
+    std::array<opj_tcd_resolution_t, 2> res = {};
+    res[0].y0 = res0_y0;
+    res[0].x1 = kLowCols;
+    res[0].y1 = res0_y1;
+    res[1].y0 = y0;
+    res[1].x1 = kWidth;
+    res[1].y1 = y1;
+
+    opj_tcd_tilecomp_t tilec = {};
+    tilec.resolutions = res.data();
+    tilec.minimum_num_resolutions = 2;
+    tilec.data = reinterpret_cast<OPJ_INT32*>(tile.data());
+
+    ASSERT_TRUE(opj_dwt_decode_real(&tcd, &tilec, 2)) << "y0=" << y0;
+
+    for (OPJ_INT32 r = 0; r < kHeight; ++r) {
+      for (OPJ_INT32 c = 0; c < kWidth; ++c) {
+        const size_t idx =
+            static_cast<size_t>(r) * kWidth + static_cast<size_t>(c);
+        EXPECT_NEAR(expected[idx], tile[idx], 1e-4f)
+            << "y0=" << y0 << " r=" << r << " c=" << c;
+      }
+    }
+  }
+}
+#endif  // !defined(USE_SYSTEM_LIBOPENJPEG2)
+
+TEST(fxcodec, CJPXDecoderDwt53And97RoundTrip) {
+  auto build_j2k = [](uint32_t width, uint32_t height, uint32_t y0,
+                      uint8_t wavelet_type) {
+    std::vector<uint8_t> bytes;
+    auto push_u8 = [&bytes](uint32_t v) {
+      bytes.push_back(static_cast<uint8_t>(v & 0xff));
+    };
+    auto push_u16 = [&push_u8](uint32_t v) {
+      push_u8(v >> 8);
+      push_u8(v);
+    };
+    auto push_u32 = [&push_u16](uint32_t v) {
+      push_u16(v >> 16);
+      push_u16(v & 0xffff);
+    };
+
+    const uint32_t xsiz = width;
+    const uint32_t ysiz = y0 + height;
+    push_u16(0xff4f);  // SOC
+    push_u16(0xff51);  // SIZ
+    push_u16(41);      // Lsiz
+    push_u16(0);       // Rsiz
+    push_u32(xsiz);
+    push_u32(ysiz);
+    push_u32(0);
+    push_u32(y0);
+    push_u32(xsiz);
+    push_u32(ysiz);
+    push_u32(0);
+    push_u32(0);
+    push_u16(1);  // Csiz = 1 component
+    push_u8(7);   // Ssiz = 8-bit unsigned
+    push_u8(1);   // XRsiz
+    push_u8(1);   // YRsiz
+    push_u16(0xff52);  // COD
+    push_u16(12);      // Lcod
+    push_u8(0);        // Scod
+    push_u8(0);        // SGcod: LRCP progression
+    push_u16(1);       // SGcod: 1 layer
+    push_u8(0);        // SGcod: no MCT
+    push_u8(1);        // SPcod: 1 decomposition level
+    push_u8(0);        // SPcod: cblk width 4
+    push_u8(8);        // SPcod: cblk height 1024
+    push_u8(0);        // SPcod: cblk style
+    push_u8(wavelet_type);
+    push_u16(0xff5c);  // QCD
+    if (wavelet_type == 1) {
+      push_u16(7);     // Lqcd
+      push_u8(0x40);   // Sqcd: no quantization (5-3 reversible)
+      for (int i = 0; i < 4; ++i) {
+        push_u8(8 << 3);
+      }
+    } else {
+      push_u16(11);    // Lqcd
+      push_u8(0x42);   // Sqcd: scalar expounded (9-7 irreversible)
+      for (int i = 0; i < 4; ++i) {
+        push_u16(8 << 11);
+      }
+    }
+    constexpr uint32_t kNumPackets = 2;
+    push_u16(0xff90);  // SOT
+    push_u16(10);      // Lsot
+    push_u16(0);       // Isot
+    push_u32(14 + kNumPackets);
+    push_u8(0);        // TPsot
+    push_u8(1);        // TNsot
+    push_u16(0xff93);  // SOD
+    for (uint32_t i = 0; i < kNumPackets; ++i) {
+      push_u8(0);  // Empty packet
+    }
+    push_u16(0xffd9);  // EOC
+    return bytes;
+  };
+
+  for (uint8_t wavelet : {uint8_t{0}, uint8_t{1}}) {
+    for (uint32_t width : {8u, 11u, 16u}) {
+      for (uint32_t y0 : {0u, 1u}) {
+        for (uint32_t height : {4u, 5u, 9u}) {
+          std::vector<uint8_t> j2k = build_j2k(width, height, y0, wavelet);
+          std::unique_ptr<CJPX_Decoder> decoder = CJPX_Decoder::Create(
+              j2k, CJPX_Decoder::ColorSpaceOption::kNone,
+              /*resolution_levels_to_skip=*/0, /*strict_mode=*/true);
+          ASSERT_TRUE(decoder);
+          ASSERT_TRUE(decoder->StartDecode());
+          CJPX_Decoder::JpxImageInfo info = decoder->GetInfo();
+          EXPECT_EQ(width, info.width);
+          EXPECT_EQ(height, info.height);
+          EXPECT_EQ(1u, info.channels);
+
+          const uint32_t pitch = (width + 3u) & ~3u;
+          std::vector<uint8_t> output(pitch * height, 0);
+          ASSERT_TRUE(decoder->Decode(output, pitch, /*swap_rgb=*/false, 1));
+          for (uint32_t r = 0; r < height; ++r) {
+            for (uint32_t c = 0; c < width; ++c) {
+              EXPECT_EQ(128u, output[r * pitch + c]);
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 }  // namespace fxcodec

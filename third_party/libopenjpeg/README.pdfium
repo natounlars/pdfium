@@ -44,6 +44,7 @@ The patches are in patches/; copy.bara.sky applies them in this order.
 0051-opj_j2k_copy_default_double_free.patch: Fix a double free.
 0052-opj_j2k_copy_default_mcc_records.patch: Fix MCC records count.
 0053-opj_copy_image_header.patch: Propagate image header copy failures and validate component counts.
+0054-dwt-size-t-indexing.patch: Use OPJ_SIZE_T for index arithmetic in inverse DWT.
 
 Note:
 

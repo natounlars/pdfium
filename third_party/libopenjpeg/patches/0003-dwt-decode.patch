@@ -37,8 +37,8 @@ index 11aae47..731e7b2 100644
 -#define OPJ_D(i) a[(1+(i)*2)]
 -#define OPJ_S_(i) ((i)<0?OPJ_S(0):((i)>=sn?OPJ_S(sn-1):OPJ_S(i)))
 -#define OPJ_D_(i) ((i)<0?OPJ_D(0):((i)>=dn?OPJ_D(dn-1):OPJ_D(i)))
-+#define IDX_S(i) (i)*2
-+#define IDX_D(i) 1 + (i)* 2
++#define IDX_S(i) ((OPJ_SIZE_T)(OPJ_UINT32)(i) * 2)
++#define IDX_D(i) (1 + (OPJ_SIZE_T)(OPJ_UINT32)(i) * 2)
 +#define UNDERFLOW_SN(i) ((i) >= sn&&sn>0)
 +#define UNDERFLOW_DN(i) ((i) >= dn&&dn>0)
 +#define OVERFLOW_S(i) (IDX_S(i) >= a_count)
