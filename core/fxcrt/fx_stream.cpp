@@ -37,3 +37,7 @@ bool IFX_SeekableReadStream::IsEOF() {
 FX_FILESIZE IFX_SeekableReadStream::GetPosition() {
   return 0;
 }
+
+CFX_ReadOnlySpanStream* IFX_SeekableReadStream::AsReadOnlySpanStream() {
+  return nullptr;
+}
