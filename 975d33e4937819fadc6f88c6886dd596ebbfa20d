@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6a8ff825_5f8a99f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-07T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd0e875a_3e8ca358",
+      "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e60f6515_21b57ca5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -52,6 +70,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "047338ea_13f4cf75",
+        "filename": "fpdfsdk/formfiller/cffl_interactiveformfiller.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-07T20:17:06Z",
+      "side": 1,
+      "message": "observed page view",
+      "parentUuid": "4bc759fb_3ab7a615",
+      "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f512b992_ad10434b",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-12-02T02:45:03Z",
       "side": 1,
       "message": "Why can\u0027t UpdateFormFieldTextDirection() create the ObservedPtr internally?",
+      "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5dc226_8e2c4ef3",
+        "filename": "fpdfsdk/fpdf_formfill.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-07T20:17:06Z",
+      "side": 1,
+      "message": "Strong hint to caller that object may go poof.",
+      "parentUuid": "f512b992_ad10434b",
       "revId": "975d33e4937819fadc6f88c6886dd596ebbfa20d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
