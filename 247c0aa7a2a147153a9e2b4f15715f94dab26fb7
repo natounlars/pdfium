@@ -16,6 +16,23 @@
       "message": "Thinking about turning Rust on by default in CI/CQ next and deleting redundant builders.",
       "revId": "247c0aa7a2a147153a9e2b4f15715f94dab26fb7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1b1327_b41fbc64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-07T23:12:02Z",
+      "side": 1,
+      "message": "Yes, this is how chrome currently builds/ships.",
+      "revId": "247c0aa7a2a147153a9e2b4f15715f94dab26fb7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
