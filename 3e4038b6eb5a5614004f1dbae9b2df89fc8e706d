@@ -69,6 +69,24 @@
       "parentUuid": "11725e44_02bfe9ca",
       "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa5a466_2a180a84",
+        "filename": "core/fxcrt/fx_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-07T23:32:24Z",
+      "side": 1,
+      "message": "I think we could use std::variant\u003cIFX_SeekableReadStream, CFX_ReadOnlySpanStream\u003e in Stream alternatively but I think this way is cleaner personally. It\u0027s kinda strange and tricky to use std::variant\u003cA, B\u003e where B is a subclass of A because of the implicit conversions.",
+      "parentUuid": "152d00b3_9294ac79",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
