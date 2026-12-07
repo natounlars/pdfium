@@ -5,6 +5,7 @@
 #ifndef CORE_FXGE_CFX_FACE_H_
 #define CORE_FXGE_CFX_FACE_H_
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include <array>
@@ -75,6 +76,26 @@ class CFX_Face final : public Retainable, public Observable {
   static constexpr CharMapIdPair kWindowsUnicodeCharMapIdPair{
       .platform_id = kPlatformWindows,
       .encoding_id = kWindowsEncodingUnicode};
+
+#if defined(PDF_ENABLE_FREETYPE)
+  // Upper bound on in-memory font stream size passed to FreeType.
+  static constexpr size_t kMaxFreeTypeFontSize = 512 * 1024 * 1024;
+
+  class ScopedMaxFreeTypeFontSizeForTesting {
+   public:
+    explicit ScopedMaxFreeTypeFontSizeForTesting(size_t max_size);
+    ScopedMaxFreeTypeFontSizeForTesting(
+        const ScopedMaxFreeTypeFontSizeForTesting&) = delete;
+    ScopedMaxFreeTypeFontSizeForTesting& operator=(
+        const ScopedMaxFreeTypeFontSizeForTesting&) = delete;
+    ~ScopedMaxFreeTypeFontSizeForTesting();
+
+   private:
+    const size_t previous_max_size_;
+  };
+#endif  // defined(PDF_ENABLE_FREETYPE)
+
+  static bool IsSupportedFontSize(size_t size);
 
   static RetainPtr<CFX_Face> New(RetainPtr<Retainable> cache_entry,
                                  RetainPtr<CFX_ReadOnlySpanStream> font_stream,

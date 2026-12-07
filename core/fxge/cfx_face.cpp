@@ -62,6 +62,7 @@ constexpr int kThousandthMinInt = std::numeric_limits<int>::min() / 1000;
 constexpr int kThousandthMaxInt = std::numeric_limits<int>::max() / 1000;
 constexpr int kMaxGlyphDimension = 2048;
 constexpr float kCoordUnit = 64 * 64.0f;
+size_t g_max_freetype_font_size = CFX_Face::kMaxFreeTypeFontSize;
 
 struct OUTLINE_PARAMS {
   UnownedPtr<CFX_Path> path_;
@@ -603,6 +604,31 @@ struct SkrifaFontHolder {
 };
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 
+#if defined(PDF_ENABLE_FREETYPE)
+CFX_Face::ScopedMaxFreeTypeFontSizeForTesting::
+    ScopedMaxFreeTypeFontSizeForTesting(size_t max_size)
+    : previous_max_size_(g_max_freetype_font_size) {
+  CHECK(max_size <= kMaxFreeTypeFontSize);
+  g_max_freetype_font_size = max_size;
+}
+
+CFX_Face::ScopedMaxFreeTypeFontSizeForTesting::
+    ~ScopedMaxFreeTypeFontSizeForTesting() {
+  g_max_freetype_font_size = previous_max_size_;
+}
+#endif  // defined(PDF_ENABLE_FREETYPE)
+
+// static
+bool CFX_Face::IsSupportedFontSize([[maybe_unused]] size_t size) {
+#if defined(PDF_ENABLE_FREETYPE)
+  if (CFX_GEModule::IsFreetype()) {
+    static_assert(kMaxFreeTypeFontSize <= INT32_MAX);
+    return size <= g_max_freetype_font_size;
+  }
+#endif  // defined(PDF_ENABLE_FREETYPE)
+  return true;
+}
+
 // static
 RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
                                   RetainPtr<CFX_ReadOnlySpanStream> font_stream,
@@ -628,6 +654,9 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
 
 #if defined(PDF_ENABLE_FREETYPE)
   if (CFX_GEModule::IsFreetype()) {
+    if (!IsSupportedFontSize(data.size())) {
+      return nullptr;
+    }
     CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
     FT_FaceRec* face_rec = nullptr;
     if (FT_New_Memory_Face(font_mgr->GetFTLibrary(), data.data(),
