@@ -2736,14 +2736,17 @@ CJS_Result CJS_Field::setFocus(CJS_Runtime* pRuntime,
     if (!pPage) {
       return CJS_Result::Failure(JSMessage::kBadObjectError);
     }
-    CPDFSDK_PageView* pCurPageView = form_fill_env_->GetOrCreatePageView(pPage);
+    ObservedPtr<CPDFSDK_PageView> pCurPageView(
+        form_fill_env_->GetOrCreatePageView(pPage));
     for (int32_t i = 0; i < nCount; i++) {
-      if (CPDFSDK_Widget* pTempWidget =
-              pForm->GetWidget(pFormField->GetControl(i))) {
-        if (pTempWidget->GetPDFPage() == pCurPageView->GetPDFPage()) {
-          pWidget = pTempWidget;
-          break;
-        }
+      CPDFSDK_Widget* pTempWidget = pForm->GetWidget(pFormField->GetControl(i));
+      if (!pCurPageView) {
+        break;
+      }
+      if (pTempWidget &&
+          pTempWidget->GetPDFPage() == pCurPageView->GetPDFPage()) {
+        pWidget = pTempWidget;
+        break;
       }
     }
   }

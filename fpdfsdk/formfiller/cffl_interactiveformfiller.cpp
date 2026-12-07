@@ -312,13 +312,19 @@ void CFFL_InteractiveFormFiller::UpdateFormFieldTextDirection(
     cffl_form_field->UpdatePWLWindowTextDirection();
   }
 
-  CPDFSDK_PageView* page_view = widget->GetPageView();
-  if (page_view) {
-    // Force a redraw by updating appearance and invalidating
-    widget->UpdateField();
-    // Invalidate the region occupied by the widget to cause a repaint.
-    page_view->UpdateRects({widget->GetRect()});
+  ObservedPtr<CPDFSDK_PageView> page_view(widget->GetPageView());
+  if (!page_view) {
+    return;
   }
+
+  ObservedPtr<CPDFSDK_Widget> observed_widget(widget);
+  // Force a redraw by updating appearance and invalidating.
+  observed_widget->UpdateField();
+  if (!page_view || !observed_widget) {
+    return;
+  }
+  // Invalidate the region occupied by the widget to cause a repaint.
+  page_view->UpdateRects({observed_widget->GetRect()});
 }
 
 bool CFFL_InteractiveFormFiller::OnLButtonDblClk(
