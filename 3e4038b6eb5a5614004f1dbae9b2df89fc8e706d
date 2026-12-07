@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c59dc5_8097d57e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-07T23:23:42Z",
+      "side": 1,
+      "message": "Got red bots. Probably using something that is only available in XFA-enabled builds.",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11725e44_02bfe9ca",
+        "filename": "core/fxcrt/fx_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-07T23:23:42Z",
+      "side": 1,
+      "message": "This looks out of place. Can it live in core/fxcrt/cfx_read_only_span_stream.h instead? (Only took a very quick look, so this suggestion may not work.)",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
