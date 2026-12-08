@@ -76,6 +76,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10798c98_5e78aeeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:59:20Z",
+      "side": 1,
+      "message": "Dang keyboard shortcuts caused some gibberish.",
+      "parentUuid": "3c6eb389_dce03919",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04a7f036_23114a94",
