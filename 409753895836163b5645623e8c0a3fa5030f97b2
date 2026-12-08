@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68fcd834_1dd8bb9c",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T21:45:10Z",
+      "side": 1,
+      "message": "Reminder to self to update to real commit hash.",
+      "revId": "409753895836163b5645623e8c0a3fa5030f97b2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
