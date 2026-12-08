@@ -16,6 +16,24 @@
       "message": "This CL changes `data_` to `RetainPtr\u003cconst CFX_ReadOnlySpanStream\u003e`. Is `data_` always a CFX_ReadOnlyDataVectorStream, or is it sometimes a real CFX_ReadOnlySpanStream that points into `stream_`?\n\nIn the former case, can `data_` become `RetainPtr\u003cconst CFX_ReadOnlyDataVectorStream\u003e`? In the latter case, should this comment remain?",
       "revId": "69a6dfe93bca079ee19766cddb59e19a9ef0d765",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbb87dc_c4c2ac5c",
+        "filename": "core/fpdfapi/parser/cpdf_stream_acc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:58:51Z",
+      "side": 0,
+      "message": "There is a case where it\u0027s a different type. In CPDF_SyntaxParser::ReadStream() it makes a CPDF_Stream containing a CFX_ReadOnlyFixedSizeDataVectorStream and if we changed the type to CFX_ReadOnlyDataVectorStream that data would have to be copied to a new DataVector. As-is we get zero-copy from this pathway.\n\nI think that\u0027s the only example where it\u0027s a different type currently but ReadOnlySpanStream has the right interface we need. We only need a span and don\u0027t care if it\u0027s a DataVector or a ByteString or anything else.",
+      "parentUuid": "7907dfae_6966d7f1",
+      "revId": "69a6dfe93bca079ee19766cddb59e19a9ef0d765",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

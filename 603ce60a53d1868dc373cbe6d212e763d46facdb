@@ -59,6 +59,23 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6eb389_dce03919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:58:51Z",
+      "side": 1,
+      "message": "bleReaa",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04a7f036_23114a94",
@@ -72,6 +89,24 @@
       "writtenOn": "2026-12-08T00:38:59Z",
       "side": 1,
       "message": "This CL moves the only ReadAllRawData() caller into CPDF_Stream. Since ReadAllRawData() is fairly small, just merge it into SnapshotData()?",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072227b3_c3cb9299",
+        "filename": "core/fpdfapi/parser/cpdf_stream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:58:51Z",
+      "side": 1,
+      "message": "We can do that unless we move ReadAllRawData() to IFX_SeekableReadStream (discussion in the other thread).",
+      "parentUuid": "04a7f036_23114a94",
       "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -99,6 +134,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "433f84a5_2a184c61",
+        "filename": "core/fpdfapi/parser/cpdf_stream.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:58:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0606365_b9ceb3b3",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92dcea55_08d90f46",
@@ -116,6 +175,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa15f1c4_b876cfa1",
+        "filename": "core/fpdfapi/parser/cpdf_stream_acc.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:58:51Z",
+      "side": 1,
+      "message": "Nope deleted it. My thinking was a bit tangled up when I wrote this about when data_ can be null or not. In this case it should already be null anyway so it\u0027s fine to reset it to null here.",
+      "parentUuid": "92dcea55_08d90f46",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "744b1f92_7dad30c6",
@@ -129,6 +206,24 @@
       "writtenOn": "2026-12-08T00:38:59Z",
       "side": 1,
       "message": "Same here. Still needed?",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac167126_75756c0d",
+        "filename": "core/fpdfapi/parser/cpdf_stream_acc.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:58:51Z",
+      "side": 1,
+      "message": "Dropped it.",
+      "parentUuid": "744b1f92_7dad30c6",
       "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
