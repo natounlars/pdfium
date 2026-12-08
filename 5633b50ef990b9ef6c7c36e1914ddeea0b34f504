@@ -21,6 +21,25 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87fbd72d_e6dc9945",
+        "filename": "core/fpdfapi/page/cpdf_path.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-08T13:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf4d97c3_e47da89d",
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21729d85_2694c239",
         "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
         "patchSetId": 6
@@ -39,6 +58,25 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c88adfa_1b36fb88",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-08T13:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21729d85_2694c239",
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04f51c3f_bf57c4fb",
         "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
         "patchSetId": 6
@@ -50,6 +88,25 @@
       "writtenOn": "2026-12-04T00:59:18Z",
       "side": 1,
       "message": "It\u0027ll probably be a little easier to review if this change gets split off into a refactoring CL. Can also use that as an opportunity to convert the local variable names to Google C++ style.",
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dac1b5_6a7dc45c",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-08T13:06:44Z",
+      "side": 1,
+      "message": "Done. Moved the `is_painted`/`is_clipped` change into https://pdfium-review.googlesource.com/c/pdfium/+/166810 and renamed `bStroke` and `pPathObj` there",
+      "parentUuid": "04f51c3f_bf57c4fb",
+      "isAi": true,
       "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -96,6 +153,50 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "321720a8_9ffda62e",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-08T13:06:44Z",
+      "side": 1,
+      "message": "Actually I think no. The only caller, `CPDF_StreamContentParser::AddPathObject()`, appends the parser\u0027s `path_points_` to a new local path so removed it",
+      "parentUuid": "fcbd9474_b5d6cab1",
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ee5eec_6a0cb86c",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-08T13:06:44Z",
+      "side": 1,
+      "message": "Removed the check",
+      "parentUuid": "9fa31fb0_c0b872de",
+      "range": {
+        "startLine": 379,
+        "startChar": 9,
+        "endLine": 379,
+        "endChar": 24
+      },
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cac8cfba_3a4834d0",
         "filename": "core/fxge/cfx_path.cpp",
         "patchSetId": 6
@@ -113,6 +214,25 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a990437_633de17c",
+        "filename": "core/fxge/cfx_path.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-08T13:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac8cfba_3a4834d0",
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bce2700_b8639c33",
         "filename": "core/fxge/cfx_path.h",
         "patchSetId": 6
@@ -124,6 +244,25 @@
       "writtenOn": "2026-12-04T01:09:37Z",
       "side": 1,
       "message": "Should we document that `points` must not overlap `GetPoints()`?",
+      "isAi": true,
+      "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5392400_efc7bf15",
+        "filename": "core/fxge/cfx_path.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-08T13:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bce2700_b8639c33",
       "isAi": true,
       "revId": "5633b50ef990b9ef6c7c36e1914ddeea0b34f504",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
