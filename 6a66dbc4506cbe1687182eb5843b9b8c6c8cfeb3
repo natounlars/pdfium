@@ -16,6 +16,24 @@
       "message": "Can this CL also delete testing/resources/embedder_tests/annotation_markup_multiline_no_ap*.png, or are those files still in use?",
       "revId": "6a66dbc4506cbe1687182eb5843b9b8c6c8cfeb3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d92930_d9d140ab",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-08T16:03:13Z",
+      "side": 0,
+      "message": "Yep, unused, mb. Done.",
+      "parentUuid": "001eb995_c5f1e4af",
+      "revId": "6a66dbc4506cbe1687182eb5843b9b8c6c8cfeb3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
