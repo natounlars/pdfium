@@ -15,6 +15,8 @@
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 
+class CFX_ReadOnlySpanStream;
+
 class IFX_WriteStream {
  public:
   // When `size` is 0, treat it as a no-op and return true.
@@ -53,6 +55,10 @@ class IFX_SeekableReadStream : virtual public Retainable,
  public:
   virtual bool IsEOF();
   virtual FX_FILESIZE GetPosition();
+  // Creates a read only snapshot of the full stream data. If either the stream
+  // is empty or returns an error on read, then this function returns nullptr.
+  // If the stream is already a snapshot (in subclasses), returns itself.
+  virtual RetainPtr<CFX_ReadOnlySpanStream> ToReadOnlySpanStream();
   [[nodiscard]] virtual bool ReadBlockAtOffset(pdfium::span<uint8_t> buffer,
                                                FX_FILESIZE offset) = 0;
 };

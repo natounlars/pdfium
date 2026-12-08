@@ -4,6 +4,7 @@
 
 #include "core/fxcrt/cfx_memorystream.h"
 
+#include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -92,4 +93,9 @@ TEST(CFXMemoryStreamTest, ReadBlockAtOffsetInvalid) {
   // Read beyond size returns false.
   EXPECT_FALSE(stream->ReadBlockAtOffset(buf, 3));
   EXPECT_FALSE(stream->ReadBlockAtOffset(buf, 10));
+}
+
+TEST(CFXMemoryStreamTest, ToReadOnlySpanStreamReturnsNull) {
+  auto stream = pdfium::MakeRetain<CFX_MemoryStream>();
+  EXPECT_EQ(nullptr, stream->ToReadOnlySpanStream());
 }
