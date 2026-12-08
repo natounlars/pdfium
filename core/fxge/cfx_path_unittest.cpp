@@ -5,6 +5,7 @@
 #include "core/fxge/cfx_path.h"
 
 #include "core/fxcrt/fx_coordinates.h"
+#include "core/fxcrt/span.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 TEST(CFXPath, BasicTest) {
@@ -533,6 +534,41 @@ TEST(CFXPath, Append) {
   EXPECT_EQ(CFX_PointF(5, 6), path.GetPoint(1));
   EXPECT_EQ(CFX_PointF(65, 82), path.GetPoint(2));
   EXPECT_EQ(CFX_PointF(65, 82), path.GetPoint(3));
+}
+
+TEST(CFXPath, AppendPoints) {
+  CFX_Path src;
+  src.AppendPoint({1, 2}, CFX_Path::Point::Type::kMove);
+  src.AppendPoint({3, 4}, CFX_Path::Point::Type::kBezier);
+  src.AppendPointAndClose({5, 6}, CFX_Path::Point::Type::kLine);
+
+  CFX_Path path;
+  path.AppendPoints({});
+  EXPECT_TRUE(path.GetPoints().empty());
+
+  path.AppendPoints(src.GetPoints());
+  ASSERT_EQ(3u, path.GetPoints().size());
+  EXPECT_EQ(CFX_PointF(1, 2), path.GetPoint(0));
+  EXPECT_EQ(CFX_Path::Point::Type::kMove, path.GetType(0));
+  EXPECT_FALSE(path.IsClosingFigure(0));
+  EXPECT_EQ(CFX_PointF(3, 4), path.GetPoint(1));
+  EXPECT_EQ(CFX_Path::Point::Type::kBezier, path.GetType(1));
+  EXPECT_FALSE(path.IsClosingFigure(1));
+  EXPECT_EQ(CFX_PointF(5, 6), path.GetPoint(2));
+  EXPECT_EQ(CFX_Path::Point::Type::kLine, path.GetType(2));
+  EXPECT_TRUE(path.IsClosingFigure(2));
+
+  // Appending to a path with points keeps the existing points.
+  path.AppendPoints(pdfium::span(src.GetPoints()).first(1u));
+  ASSERT_EQ(4u, path.GetPoints().size());
+  EXPECT_EQ(CFX_PointF(5, 6), path.GetPoint(2));
+  EXPECT_TRUE(path.IsClosingFigure(2));
+  EXPECT_EQ(CFX_PointF(1, 2), path.GetPoint(3));
+  EXPECT_EQ(CFX_Path::Point::Type::kMove, path.GetType(3));
+  EXPECT_FALSE(path.IsClosingFigure(3));
+
+  path.AppendPoints({});
+  EXPECT_EQ(4u, path.GetPoints().size());
 }
 
 TEST(CFXPath, GetBoundingBoxForStrokePath) {
