@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefb5f44_0e4e6556",
+        "filename": "core/fxge/cfx_face.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T21:42:10Z",
+      "side": 1,
+      "message": "Since this is just a bandaid, I\u0027m ok with not testing. Make the bandaid fix easier to merge back, and avoid the churn when the bandaid goes away.",
+      "revId": "7e1a8aae8d8d6085516fa2d5b31865d0b65a38b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

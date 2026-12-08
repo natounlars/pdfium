@@ -52,6 +52,24 @@
       "parentUuid": "3233f5b5_8f1e9515",
       "revId": "0cadbf36319040a2d5fa59bece34e3dfce8f22a6",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3353c1aa_db4672cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T21:42:10Z",
+      "side": 1,
+      "message": "Sure, we can apply a bandaid for now.",
+      "parentUuid": "1945c026_8f7165db",
+      "revId": "0cadbf36319040a2d5fa59bece34e3dfce8f22a6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
