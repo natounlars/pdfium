@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7907dfae_6966d7f1",
+        "filename": "core/fpdfapi/parser/cpdf_stream_acc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:38:59Z",
+      "side": 0,
+      "message": "This CL changes `data_` to `RetainPtr\u003cconst CFX_ReadOnlySpanStream\u003e`. Is `data_` always a CFX_ReadOnlyDataVectorStream, or is it sometimes a real CFX_ReadOnlySpanStream that points into `stream_`?\n\nIn the former case, can `data_` become `RetainPtr\u003cconst CFX_ReadOnlyDataVectorStream\u003e`? In the latter case, should this comment remain?",
+      "revId": "69a6dfe93bca079ee19766cddb59e19a9ef0d765",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

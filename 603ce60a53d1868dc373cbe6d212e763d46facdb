@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716c2acb_ce4e422a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:38:59Z",
+      "side": 1,
+      "message": "The pre-exisitng InitStreamFromFile() already dereferenced `file`, so it already had this guarantee.",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a7f036_23114a94",
+        "filename": "core/fpdfapi/parser/cpdf_stream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:38:59Z",
+      "side": 1,
+      "message": "This CL moves the only ReadAllRawData() caller into CPDF_Stream. Since ReadAllRawData() is fairly small, just merge it into SnapshotData()?",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0606365_b9ceb3b3",
+        "filename": "core/fpdfapi/parser/cpdf_stream.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:38:59Z",
+      "side": 1,
+      "message": "Please rephrase this so readers can clearly see this is:\n\nReturns nullptr (if the stream is empty or returns an error on read).\n\nand not:\n\n(Returns nullptr if the stream is empty) or (returns an error on read).",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dcea55_08d90f46",
+        "filename": "core/fpdfapi/parser/cpdf_stream_acc.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:38:59Z",
+      "side": 1,
+      "message": "Still needed, now that SnapshotData() does this check as well?",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744b1f92_7dad30c6",
+        "filename": "core/fpdfapi/parser/cpdf_stream_acc.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:38:59Z",
+      "side": 1,
+      "message": "Same here. Still needed?",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
