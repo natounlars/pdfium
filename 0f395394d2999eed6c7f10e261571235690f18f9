@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5a8960_fcb859a9",
+        "filename": "fxjs/xfa/cjx_layoutpseudomodel.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:08:14Z",
+      "side": 1,
+      "message": "With a name like GetObjArray(), it\u0027s not obvious the results are going into the CXFA_ArrayNodeList.",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "0f395394d2999eed6c7f10e261571235690f18f9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
