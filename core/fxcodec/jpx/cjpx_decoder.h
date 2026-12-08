@@ -95,7 +95,8 @@ class CJPX_Decoder {
   // worked out in OpenJPEG.
   bool Init(pdfium::span<const uint8_t> src_data,
             uint8_t resolution_levels_to_skip,
-            bool strict_mode);
+            bool strict_mode,
+            uint8_t num_threads);
 
   const ColorSpaceOption color_space_option_;
   pdfium::raw_span<const uint8_t> src_data_;
