@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802dcd2a_f09584f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:12:34Z",
+      "side": 1,
+      "message": "Thanks! I believe this is the correct reading of the spec. This case isn\u0027t explicitly called out but it\u0027s a clear composition of two different parts of the spec. /ActualText is always meant to be a literal replacement for whatever is inside and marked sequences are allowed to be nested.\n\nSo effectively for the purposes of text extraction I think everything inside any /ActualText section should be ignored and only the string from the mark should be used.",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf8ba40_e83690f0",
+        "filename": "testing/resources/bug_588752146.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:12:34Z",
+      "side": 1,
+      "message": "I just want to note that the PDF spec (2.0 32000-2:2020) in section 14.9.4 it explicitly says \"[/ActualText] shall override the prevailing Lang entry\" so this Lang en should be ignored and the entire contents of the /ActualText stream should be replaced with \"Bar\" regardless of what\u0027s in there.",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
