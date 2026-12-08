@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83b3b63_03b61901",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T21:39:45Z",
+      "side": 1,
+      "message": "Nit: s/contains/containing/",
+      "isAi": true,
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "802dcd2a_f09584f9",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Sorry I misread this. That sentence was saying if the /ActualText has a unicode language specifier that should override the language. The prevailing /Lang does apply to the /ActualText value. In this case if the overall document was spanish I think this /ActualText value might count as spanish because the /Lang en is inside.\n\nI\u0027m not sure what difference that actually makes.",
       "parentUuid": "ecf8ba40_e83690f0",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea92405_36f0ecd9",
+        "filename": "testing/resources/bug_588752146.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T21:39:45Z",
+      "side": 1,
+      "message": "Should this use a different string (e.g., `(Baz) Tj`) so the post-fix test proves `/ActualText` was used instead of falling back to the literal `Tj` text?",
+      "isAi": true,
       "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
