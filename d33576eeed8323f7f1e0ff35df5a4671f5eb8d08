@@ -17,6 +17,59 @@
       "isAi": true,
       "revId": "d33576eeed8323f7f1e0ff35df5a4671f5eb8d08",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3342677_6a12a880",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T19:08:46Z",
+      "side": 1,
+      "message": "Keeping it scoped here is fine.",
+      "parentUuid": "9955ad04_25fa8cb3",
+      "revId": "d33576eeed8323f7f1e0ff35df5a4671f5eb8d08",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c39262_1758d8f2",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T19:08:46Z",
+      "side": 1,
+      "message": "Can we return early below if `!is_painted \u0026\u0026 !is_clipped`? `path_points_` and `path_clip_type_` are already cleared above and nothing below mutates state when both are false, so this avoids building `path` and `matrix` for `n` without a clip and gives `is_painted` a second use.",
+      "revId": "d33576eeed8323f7f1e0ff35df5a4671f5eb8d08",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e7c89c_81d4291d",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T19:08:46Z",
+      "side": 1,
+      "message": "Small nit: `is_clipped` sounds like this path is clipped rather than adding a clip path. Could we rename `is_painted`/`is_clipped` to `should_paint`/`should_clip`?",
+      "isAi": true,
+      "revId": "d33576eeed8323f7f1e0ff35df5a4671f5eb8d08",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
