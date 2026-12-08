@@ -37,6 +37,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03037cc7_09609336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:26:57Z",
+      "side": 1,
+      "message": "Still LGTM just adding more notes.",
+      "parentUuid": "8e161770_64b3daaf",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045379c9_be4ee50c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:26:57Z",
+      "side": 1,
+      "message": "Also the /Span keyword is defined in 14.8.4.7.2. It says it\u0027s just a thing with \"no particular inherent characteristics\" and it doesn\u0027t say anything about spans overriding eachother. Also 14.8.5.1 says /ActualText goes in a /Span structure (apparently it can also go in a structure element dictionary which we don\u0027t have a lot of coverage for).\n\nI think what is really unclear is what should happen if we have two nested /ActualText sections. Maybe the outermost one is the one we should use?",
+      "parentUuid": "802dcd2a_f09584f9",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecf8ba40_e83690f0",
         "filename": "testing/resources/bug_588752146.in",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2026-12-08T21:12:34Z",
       "side": 1,
       "message": "I just want to note that the PDF spec (2.0 32000-2:2020) in section 14.9.4 it explicitly says \"[/ActualText] shall override the prevailing Lang entry\" so this Lang en should be ignored and the entire contents of the /ActualText stream should be replaced with \"Bar\" regardless of what\u0027s in there.",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a124a2f4_380b19d9",
+        "filename": "testing/resources/bug_588752146.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:26:57Z",
+      "side": 1,
+      "message": "Sorry I misread this. That sentence was saying if the /ActualText has a unicode language specifier that should override the language. The prevailing /Lang does apply to the /ActualText value. In this case if the overall document was spanish I think this /ActualText value might count as spanish because the /Lang en is inside.\n\nI\u0027m not sure what difference that actually makes.",
+      "parentUuid": "ecf8ba40_e83690f0",
       "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
