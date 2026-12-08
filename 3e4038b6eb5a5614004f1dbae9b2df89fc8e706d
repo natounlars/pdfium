@@ -123,6 +123,24 @@
       "parentUuid": "9954abe6_c7bf4808",
       "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac1c68d_14086258",
+        "filename": "core/fxcrt/fx_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T18:46:07Z",
+      "side": 1,
+      "message": "Or if we move up to ReadOnlyDataVectorStream we could use that instead of SpanStream too of course.",
+      "parentUuid": "be71540f_e1298f93",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
