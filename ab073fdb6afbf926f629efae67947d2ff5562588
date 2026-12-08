@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc23071_0973de23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T20:47:07Z",
+      "side": 1,
+      "message": "Gerrit doesn\u0027t allow submitting CLs with unresolved comments, so make sure to mark them resolved, in here and other CLs.",
+      "revId": "ab073fdb6afbf926f629efae67947d2ff5562588",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affb33ec_fd9e1990",
