@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8e161770_64b3daaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T21:12:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecf8ba40_e83690f0",
         "filename": "testing/resources/bug_588752146.in",
         "patchSetId": 1
