@@ -5,6 +5,7 @@
 #ifndef CORE_FXGE_CFX_FACE_H_
 #define CORE_FXGE_CFX_FACE_H_
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include <array>
@@ -75,6 +76,8 @@ class CFX_Face final : public Retainable, public Observable {
   static constexpr CharMapIdPair kWindowsUnicodeCharMapIdPair{
       .platform_id = kPlatformWindows,
       .encoding_id = kWindowsEncodingUnicode};
+
+  static bool IsSupportedFontSize(size_t size);
 
   static RetainPtr<CFX_Face> New(RetainPtr<Retainable> cache_entry,
                                  RetainPtr<CFX_ReadOnlySpanStream> font_stream,

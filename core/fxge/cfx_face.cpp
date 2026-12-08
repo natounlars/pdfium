@@ -604,6 +604,18 @@ struct SkrifaFontHolder {
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 
 // static
+bool CFX_Face::IsSupportedFontSize(size_t size) {
+#if defined(PDF_ENABLE_FREETYPE)
+  if (CFX_GEModule::IsFreetype()) {
+    // TODO(crbug.com/583538888): Remove this temporary size cap.
+    constexpr size_t kMaxFreeTypeFontSize = 512 * 1024 * 1024;
+    return size <= kMaxFreeTypeFontSize;
+  }
+#endif  // defined(PDF_ENABLE_FREETYPE)
+  return true;
+}
+
+// static
 RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
                                   RetainPtr<CFX_ReadOnlySpanStream> font_stream,
                                   uint32_t face_index) {
@@ -628,6 +640,9 @@ RetainPtr<CFX_Face> CFX_Face::New(RetainPtr<Retainable> cache_entry,
 
 #if defined(PDF_ENABLE_FREETYPE)
   if (CFX_GEModule::IsFreetype()) {
+    if (!IsSupportedFontSize(data.size())) {
+      return nullptr;
+    }
     CFX_FontMgr* font_mgr = CFX_GEModule::Get()->GetFontMgr();
     FT_FaceRec* face_rec = nullptr;
     if (FT_New_Memory_Face(font_mgr->GetFTLibrary(), data.data(),
