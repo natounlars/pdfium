@@ -33,6 +33,24 @@
       "message": "Document how NULL values are being handled. Also for instance, is passing in [null, top, null] valid?",
       "revId": "0125a6c3967552f4fc38fb0ca85c131647f227bc",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee591241_2f336049",
+        "filename": "public/fpdf_annot.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-08T16:44:56Z",
+      "side": 1,
+      "message": "I am quite sure it is, It\u0027d mean that the left position isn\u0027t changed, only the point where the top aligns changes and zoom doesn\u0027t change either.",
+      "parentUuid": "fdf4e873_8e42bf20",
+      "revId": "0125a6c3967552f4fc38fb0ca85c131647f227bc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

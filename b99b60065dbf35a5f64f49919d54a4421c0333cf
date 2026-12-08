@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4d6e66_e3cc7e66",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-08T16:44:56Z",
+      "side": 1,
+      "message": "isfinite?",
+      "revId": "b99b60065dbf35a5f64f49919d54a4421c0333cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479a8972_f4b34663",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-08T16:44:56Z",
+      "side": 1,
+      "message": "iwyu",
+      "revId": "b99b60065dbf35a5f64f49919d54a4421c0333cf",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
