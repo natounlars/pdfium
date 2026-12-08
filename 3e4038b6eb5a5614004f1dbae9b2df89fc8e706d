@@ -87,6 +87,24 @@
       "parentUuid": "152d00b3_9294ac79",
       "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9954abe6_c7bf4808",
+        "filename": "core/fxcrt/fx_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:19:17Z",
+      "side": 1,
+      "message": "Can AsReadOnlySpanStream() become `bool IsReadOnlySpanStream()` then? It should be a small change and keep CFX_* out of this header.",
+      "parentUuid": "7fa5a466_2a180a84",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
