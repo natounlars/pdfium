@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a818f8_a75d86be",
+        "filename": "core/fpdfapi/page/cpdf_path.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T21:00:30Z",
+      "side": 1,
+      "message": "This leaves `AppendPointAndClose()` test-only (here and in `CFX_Path`); preferably we could remove it, or if we want to keep it add a `ForTesting()` suffix.",
+      "isAi": true,
+      "revId": "e33e53469289b1d21c1e344d088cd4b983e0fbe1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3993bf_da6ed766",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T21:00:30Z",
+      "side": 1,
+      "message": "Nit: moving the comments into the `if`/`else` branches reads more clearly and avoids repeating the `kMaxRetainedPathPoints` comment, e.g.:\n\n```cpp\n  absl::Cleanup clear_path_points \u003d [this] {\n    if (path_points_.capacity() \u003e kMaxRetainedPathPoints) {\n      // Free oversized buffers so a large path does not pin memory for the\n      // rest of parsing.\n      std::vector\u003cCFX_Path::Point\u003e().swap(path_points_);\n    } else {\n      // Retain capacity so the next path can reuse the buffer.\n      path_points_.clear();\n    }\n  };\n```",
+      "revId": "e33e53469289b1d21c1e344d088cd4b983e0fbe1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
