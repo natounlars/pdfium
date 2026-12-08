@@ -33,6 +33,24 @@
       "message": "Bear with me on this. These things are not really the current team priority. I\u0027m intending to get to this when I can but we\u0027re working on security bugs and new features for PDF editing right now.\n\nI\u0027m aware there are many RTL and Unicode related issues in PDFium and I\u0027m intending to do a bigger foundational fix some time next year once I can get management buy-in. So it doesn\u0027t always make sense to spot patch specific issues.\n\nI haven\u0027t yet spent time looking into this bug but in general these things are tricky edge cases that aren\u0027t well-specified in PDF. This code that\u0027s being edited has gone through a lot of churn recently and it\u0027s likely to cause regressions if we aren\u0027t very careful editing it.\n\nSo just know that I\u0027m aware of this and I intend to get to it, but it may take time and I\u0027m not sure if the right decision will end up being to fix it this way or not.",
       "revId": "b1b50bb808fbed089299273ee702ba69f6492d11",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f9a538_7698dc3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3600789
+      },
+      "writtenOn": "2026-12-08T21:45:46Z",
+      "side": 1,
+      "message": "hello april, got you! let me know if you want to offload some of the work you want todo!",
+      "parentUuid": "3efc2120_6d5f6d89",
+      "revId": "b1b50bb808fbed089299273ee702ba69f6492d11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
