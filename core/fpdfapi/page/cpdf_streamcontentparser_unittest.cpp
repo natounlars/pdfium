@@ -3,7 +3,42 @@
 // found in the LICENSE file.
 
 #include "core/fpdfapi/page/cpdf_streamcontentparser.h"
+
+#include <stddef.h>
+
+#include <utility>
+#include <vector>
+
+#include "core/fpdfapi/page/cpdf_clippath.h"
+#include "core/fpdfapi/page/cpdf_page.h"
+#include "core/fpdfapi/page/cpdf_pageobject.h"
+#include "core/fpdfapi/page/cpdf_path.h"
+#include "core/fpdfapi/page/cpdf_pathobject.h"
+#include "core/fpdfapi/page/test_with_page_module.h"
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
+#include "core/fpdfapi/parser/cpdf_reference.h"
+#include "core/fpdfapi/parser/cpdf_stream.h"
+#include "core/fpdfapi/parser/cpdf_test_document.h"
+#include "core/fxcrt/bytestring.h"
+#include "core/fxcrt/fx_coordinates.h"
+#include "core/fxcrt/retain_ptr.h"
+#include "core/fxge/cfx_path.h"
 #include "testing/gtest/include/gtest/gtest.h"
+
+namespace {
+
+// Parses `contents` as the content stream of a new page in `doc`.
+RetainPtr<CPDF_Page> ParsePage(CPDF_TestDocument& doc,
+                               ByteStringView contents) {
+  RetainPtr<CPDF_Dictionary> page_dict(doc.CreateNewPage(0));
+  auto stream = doc.NewIndirect<CPDF_Stream>(contents.unsigned_span());
+  page_dict->SetNewFor<CPDF_Reference>("Contents", &doc, stream->GetObjNum());
+  auto page = pdfium::MakeRetain<CPDF_Page>(&doc, std::move(page_dict));
+  page->ParseContent();
+  return page;
+}
+
+}  // namespace
 
 TEST(CPDFStreamContentParserTest, PDFFindKeyAbbreviation) {
   EXPECT_EQ(ByteStringView("BitsPerComponent"),
@@ -41,4 +76,43 @@ TEST(CPDFStreamContentParserTest, PDFFindValueAbbreviation) {
   EXPECT_EQ(ByteStringView(""),
             CPDF_StreamContentParser::FindValueAbbreviationForTesting(
                 ByteStringView("II")));
+}
+
+using CPDFStreamContentParserPathTest = TestWithPageModule;
+
+TEST_F(CPDFStreamContentParserPathTest, PathsDoNotKeepPointsOfPreviousPaths) {
+  static constexpr struct {
+    const char* previous_path;
+    size_t expected_object_count;
+    bool is_clip;
+  } kTestCases[] = {
+      // Drawn.
+      {"0 0 m 1 0 l 2 0 l S", 2, false},
+      // Ended without painting or clipping.
+      {"0 0 10 10 re n", 1, false},
+      // Closed single point, butt line cap: not drawn.
+      {"5 5 m h S", 1, false},
+      // Closed single point used as a clip.
+      {"6 6 m h W n", 1, true},
+  };
+  for (const auto& test_case : kTestCases) {
+    SCOPED_TRACE(test_case.previous_path);
+    CPDF_TestDocument doc;
+    doc.CreateNewDoc();
+    const ByteString contents =
+        ByteString(test_case.previous_path) + " 9 9 m 8 8 l S\n";
+    RetainPtr<CPDF_Page> page = ParsePage(doc, contents.AsStringView());
+    ASSERT_EQ(test_case.expected_object_count, page->GetPageObjectCount());
+
+    // The last path must only have its own points. The path before it may
+    // only leave a clip behind.
+    const CPDF_PathObject* path_obj =
+        page->GetPageObjectByIndex(page->GetPageObjectCount() - 1)->AsPath();
+    ASSERT_TRUE(path_obj);
+    const std::vector<CFX_Path::Point>& points = path_obj->path().GetPoints();
+    ASSERT_EQ(2u, points.size());
+    EXPECT_EQ(CFX_PointF(9, 9), points[0].point_);
+    EXPECT_EQ(CFX_PointF(8, 8), points[1].point_);
+    EXPECT_EQ(test_case.is_clip, path_obj->clip_path().HasRef());
+  }
 }
