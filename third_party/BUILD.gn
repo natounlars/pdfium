@@ -481,6 +481,12 @@ source_set("fx_libopenjpeg") {
   ]
   public_configs = [ ":fx_libopenjpeg_config" ]
   deps = [ "../core/fxcrt" ]
+
+  if (is_win) {
+    defines = [ "MUTEX_win32" ]
+  } else {
+    defines = [ "MUTEX_pthread" ]
+  }
 }
 
 if (!pdf_enable_rust_png) {
