@@ -436,7 +436,8 @@ std::unique_ptr<CJPX_Decoder> CJPX_Decoder::Create(
     bool strict_mode) {
   // Private ctor.
   auto decoder = pdfium::WrapUnique(new CJPX_Decoder(option));
-  if (!decoder->Init(src_span, resolution_levels_to_skip, strict_mode)) {
+  if (!decoder->Init(src_span, resolution_levels_to_skip, strict_mode,
+                     /*num_threads=*/4)) {
     return nullptr;
   }
   return decoder;
@@ -469,7 +470,8 @@ CJPX_Decoder::~CJPX_Decoder() = default;
 
 bool CJPX_Decoder::Init(pdfium::span<const uint8_t> src_data,
                         uint8_t resolution_levels_to_skip,
-                        bool strict_mode) {
+                        bool strict_mode,
+                        uint8_t num_threads) {
   static constexpr uint8_t kJP2Header[] = {0x00, 0x00, 0x00, 0x0c, 0x6a, 0x50,
                                            0x20, 0x20, 0x0d, 0x0a, 0x87, 0x0a};
   if (src_data.size() < sizeof(kJP2Header) ||
@@ -508,6 +510,14 @@ bool CJPX_Decoder::Init(pdfium::span<const uint8_t> src_data,
   opj_set_error_handler(codec_.get(), fx_ignore_callback, nullptr);
   if (!opj_setup_decoder(codec_.get(), &parameters_)) {
     return false;
+  }
+
+  if (num_threads > 1 && opj_get_num_cpus() > 1) {
+    if (opj_has_thread_support()) {
+      CHECK(opj_codec_set_threads(
+          codec_.get(),
+          std::min(num_threads, uint8_t((opj_get_num_cpus()) / 2))));
+    }
   }
 
   // For https://crbug.com/42270564
