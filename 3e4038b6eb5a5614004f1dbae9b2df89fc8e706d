@@ -105,6 +105,24 @@
       "parentUuid": "7fa5a466_2a180a84",
       "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be71540f_e1298f93",
+        "filename": "core/fxcrt/fx_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T18:43:52Z",
+      "side": 1,
+      "message": "We could but then we have to write an explicit cast after checking instead of the type system automatically giving us the type we want with no casting.\n\nAccording to the style guide https://google.github.io/styleguide/cppguide.html#casting we\u0027re supposed to use absl::down_cast but there are no uses of that in pdfium so I think we would end up doing static_cast.\n\n----\n\nI had another idea: We could make a ToReadOnlySpanStream() virtual method in the base class and move ReadAllRawData() to the base stream instead of CPDF_Stream and then it can convert itself to the subclass version in a concrete way instead of returning nullptr. Then in the subclass we just return this because it is already converted. Then there\u0027s no checking for null either.\n\nShould I put that idea in? Or do you prefer the bool and the explicit cast?",
+      "parentUuid": "9954abe6_c7bf4808",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

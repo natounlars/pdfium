@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3850a461_4a1918db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T18:43:52Z",
+      "side": 1,
+      "message": "For posterity in https://crbug.com/585346968#comment4 the codemender patch had two separate fixes (one for the root cause and one for the entrypoint) but one of them was effectively the idea in this patch but without the refactoring.\n\nI think it\u0027s cleaner to use the existing types and do it my way that allows us to delete several methods.\n\n```\ndiff --git a/third_party/pdfium/core/fpdfapi/parser/cpdf_stream.h b/third_party/pdfium/core/fpdfapi/parser/cpdf_stream.h\nindex ffeea79ca..d890c2773 100644\n--- a/third_party/pdfium/core/fpdfapi/parser/cpdf_stream.h\n+++ b/third_party/pdfium/core/fpdfapi/parser/cpdf_stream.h\n@@ -7,6 +7,7 @@\n #ifndef CORE_FPDFAPI_PARSER_CPDF_STREAM_H_\n #define CORE_FPDFAPI_PARSER_CPDF_STREAM_H_\n \n+#include \u003cstddef.h\u003e\n #include \u003cstdint.h\u003e\n \n #include \u003cmemory\u003e\n@@ -17,6 +18,7 @@\n #include \"core/fxcrt/data_vector.h\"\n #include \"core/fxcrt/fx_string_wrappers.h\"\n #include \"core/fxcrt/retain_ptr.h\"\n+#include \"core/fxcrt/span.h\"\n \n class IFX_SeekableReadStream;\n \n@@ -34,11 +36,28 @@ class CPDF_Stream final : public CPDF_Object {\n   bool WriteTo(IFX_ArchiveStream* archive,\n                const CPDF_Encryptor* encryptor) const override;\n \n+  // Immutable shared buffer backing memory-based stream payloads so active\n+  // CPDF_StreamAcc readers remain valid if the stream data is replaced.\n+  class MemoryData final : public Retainable {\n+   public:\n+    CONSTRUCT_VIA_MAKE_RETAIN;\n+\n+    pdfium::span\u003cconst uint8_t\u003e span() const { return data_; }\n+    size_t size() const { return data_.size(); }\n+\n+   private:\n+    explicit MemoryData(DataVector\u003cuint8_t\u003e data);\n+    ~MemoryData() override;\n+\n+    const DataVector\u003cuint8_t\u003e data_;\n+  };\n+\n   size_t GetRawSize() const;\n   // Can only be called when stream is memory-based.\n+  // Returns a shared immutable buffer (or nullptr when the stream is empty).\n   // This is meant to be used by CPDF_StreamAcc only.\n   // Other callers should use CPDF_StreamAcc to access data in all cases.\n-  pdfium::span\u003cconst uint8_t\u003e GetInMemoryRawData() const;\n+  RetainPtr\u003cconst MemoryData\u003e GetInMemoryRawData() const;\n \n   // Copies span or stream into internally-owned buffer.\n   void SetData(pdfium::span\u003cconst uint8_t\u003e pData);\n@@ -60,7 +79,7 @@ class CPDF_Stream final : public CPDF_Object {\n     return std::holds_alternative\u003cRetainPtr\u003cIFX_SeekableReadStream\u003e\u003e(data_);\n   }\n   bool IsMemoryBased() const {\n-    return std::holds_alternative\u003cDataVector\u003cuint8_t\u003e\u003e(data_);\n+    return std::holds_alternative\u003cRetainPtr\u003cconst MemoryData\u003e\u003e(data_);\n   }\n   bool HasFilter() const;\n \n@@ -93,7 +112,8 @@ class CPDF_Stream final : public CPDF_Object {\n \n   void SetLengthInDict(int length);\n \n-  std::variant\u003cRetainPtr\u003cIFX_SeekableReadStream\u003e, DataVector\u003cuint8_t\u003e\u003e data_;\n+  std::variant\u003cRetainPtr\u003cIFX_SeekableReadStream\u003e, RetainPtr\u003cconst MemoryData\u003e\u003e\n+      data_;\n   RetainPtr\u003cCPDF_Dictionary\u003e dict_;\n };\n \ndiff --git a/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.cpp b/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.cpp\nindex a7eeab505..b57e7b16b 100644\n--- a/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.cpp\n+++ b/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.cpp\n@@ -13,6 +13,7 @@\n #include \"core/fpdfapi/parser/cpdf_dictionary.h\"\n #include \"core/fpdfapi/parser/cpdf_stream.h\"\n #include \"core/fpdfapi/parser/fpdf_parser_decode.h\"\n+#include \"core/fxcrt/check.h\"\n #include \"core/fxcrt/check_op.h\"\n #include \"core/fxcrt/compiler_specific.h\"\n #include \"core/fxcrt/data_vector.h\"\n@@ -30,6 +31,10 @@ void CPDF_StreamAcc::LoadAllData(bool bRawAccess,\n     DCHECK(!bImageAcc);\n   }\n \n+  image_decoder_.clear();\n+  image_param_.Reset();\n+  data_ \u003d DataVariant();\n+\n   if (!stream_) {\n     return;\n   }\n@@ -79,10 +84,9 @@ pdfium::span\u003cconst uint8_t\u003e CPDF_StreamAcc::GetSpan() const {\n   if (is_owned()) {\n     return std::get\u003cDataVector\u003cuint8_t\u003e\u003e(data_);\n   }\n-  if (stream_ \u0026\u0026 stream_-\u003eIsMemoryBased()) {\n-    return stream_-\u003eGetInMemoryRawData();\n-  }\n-  return {};\n+  const auto\u0026 shared_data \u003d\n+      std::get\u003cRetainPtr\u003cconst CPDF_Stream::MemoryData\u003e\u003e(data_);\n+  return shared_data ? shared_data-\u003espan() : pdfium::span\u003cconst uint8_t\u003e();\n }\n \n uint64_t CPDF_StreamAcc::KeyForCache() const {\n@@ -97,12 +101,14 @@ DataVector\u003cuint8_t\u003e CPDF_StreamAcc::DetachData() {\n   if (is_owned()) {\n     return std::move(std::get\u003cDataVector\u003cuint8_t\u003e\u003e(data_));\n   }\n-  return ToDataVector(std::get\u003cpdfium::raw_span\u003cconst uint8_t\u003e\u003e(data_));\n+  RetainPtr\u003cconst CPDF_Stream::MemoryData\u003e shared_data \u003d std::exchange(\n+      std::get\u003cRetainPtr\u003cconst CPDF_Stream::MemoryData\u003e\u003e(data_), nullptr);\n+  return shared_data ? ToDataVector(shared_data-\u003espan())\n+                     : DataVector\u003cuint8_t\u003e();\n }\n \n void CPDF_StreamAcc::ProcessRawData() {\n-  uint32_t dwSrcSize \u003d stream_-\u003eGetRawSize();\n-  if (dwSrcSize \u003d\u003d 0) {\n+  if (stream_-\u003eGetRawSize() \u003d\u003d 0) {\n     return;\n   }\n \n@@ -121,16 +127,18 @@ void CPDF_StreamAcc::ProcessRawData() {\n \n void CPDF_StreamAcc::ProcessFilteredData(uint32_t estimated_size,\n                                          bool bImageAcc) {\n-  uint32_t dwSrcSize \u003d stream_-\u003eGetRawSize();\n-  if (dwSrcSize \u003d\u003d 0) {\n+  if (stream_-\u003eGetRawSize() \u003d\u003d 0) {\n     return;\n   }\n \n-  std::variant\u003cpdfium::raw_span\u003cconst uint8_t\u003e, DataVector\u003cuint8_t\u003e\u003e src_data;\n+  DataVariant src_data;\n   pdfium::span\u003cconst uint8_t\u003e src_span;\n   if (stream_-\u003eIsMemoryBased()) {\n-    src_span \u003d stream_-\u003eGetInMemoryRawData();\n-    src_data \u003d src_span;\n+    RetainPtr\u003cconst CPDF_Stream::MemoryData\u003e memory_data \u003d\n+        stream_-\u003eGetInMemoryRawData();\n+    CHECK(memory_data);\n+    src_span \u003d memory_data-\u003espan();\n+    src_data \u003d std::move(memory_data);\n   } else {\n     DataVector\u003cuint8_t\u003e temp_src_data \u003d ReadRawStream();\n     if (temp_src_data.empty()) {\ndiff --git a/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.h b/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.h\nindex 6305985c5..7046b7849 100644\n--- a/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.h\n+++ b/third_party/pdfium/core/fpdfapi/parser/cpdf_stream_acc.h\n@@ -9,17 +9,15 @@\n \n #include \u003cstdint.h\u003e\n \n-#include \u003cmemory\u003e\n #include \u003cvariant\u003e\n \n+#include \"core/fpdfapi/parser/cpdf_stream.h\"\n #include \"core/fxcrt/bytestring.h\"\n #include \"core/fxcrt/data_vector.h\"\n-#include \"core/fxcrt/raw_span.h\"\n #include \"core/fxcrt/retain_ptr.h\"\n #include \"core/fxcrt/span.h\"\n \n class CPDF_Dictionary;\n-class CPDF_Stream;\n \n class CPDF_StreamAcc final : public Retainable {\n  public:\n@@ -37,10 +35,15 @@ class CPDF_StreamAcc final : public Retainable {\n   RetainPtr\u003cconst CPDF_Dictionary\u003e GetImageParam() const;\n \n   uint32_t GetSize() const;\n+  // Returns a view of the loaded stream data snapshot, or an empty span prior\n+  // to LoadAllData*(). Remains valid even if the underlying CPDF_Stream is\n+  // later mutated.\n   pdfium::span\u003cconst uint8_t\u003e GetSpan() const;\n   uint64_t KeyForCache() const;\n   DataVector\u003cuint8_t\u003e ComputeDigest() const;\n   ByteString GetImageDecoder() const { return image_decoder_; }\n+  // Returns the loaded bytes by move (when owned) or copy (when shared),\n+  // releasing the accessor\u0027s data reference.\n   DataVector\u003cuint8_t\u003e DetachData();\n \n   int GetLength1ForTest() const;\n@@ -56,15 +59,17 @@ class CPDF_StreamAcc final : public Retainable {\n   // Returns the raw data from `stream_`, or no data on failure.\n   DataVector\u003cuint8_t\u003e ReadRawStream() const;\n \n+  using DataVariant \u003d std::variant\u003cRetainPtr\u003cconst CPDF_Stream::MemoryData\u003e,\n+                                   DataVector\u003cuint8_t\u003e\u003e;\n+\n   bool is_owned() const {\n     return std::holds_alternative\u003cDataVector\u003cuint8_t\u003e\u003e(data_);\n   }\n \n   ByteString image_decoder_;\n   RetainPtr\u003cconst CPDF_Dictionary\u003e image_param_;\n-  // Needs to outlive `data_` when the data is not owned.\n   RetainPtr\u003cconst CPDF_Stream\u003e const stream_;\n-  std::variant\u003cpdfium::raw_span\u003cconst uint8_t\u003e, DataVector\u003cuint8_t\u003e\u003e data_;\n+  DataVariant data_;\n };\n \n #endif  // CORE_FPDFAPI_PARSER_CPDF_STREAM_ACC_H_\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "716c2acb_ce4e422a",
@@ -14,6 +37,24 @@
       "writtenOn": "2026-12-08T00:38:59Z",
       "side": 1,
       "message": "The pre-exisitng InitStreamFromFile() already dereferenced `file`, so it already had this guarantee.",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22aaae7c_1b335a0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-08T18:43:52Z",
+      "side": 1,
+      "message": "So do you want me to delete the check? I thought it was cleaner to crash on check than an actual sigsegv",
+      "parentUuid": "716c2acb_ce4e422a",
       "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
