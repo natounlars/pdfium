@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af443d1_90d9a6c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:54:02Z",
+      "side": 1,
+      "message": "If possible, please split this CL up further to make it easier to review. For example: (1) `CPDF_Creator` unreferenced-object filtering, `/Size`, and inline `/Encrypt` numbering (with the `fpdf_save_embeddertest.cpp` updates), (2) `CPDF_Document` unshared-object tracking and `CPDF_PageContentManager` `/Contents` copy-on-write, and (3) `CPDF_PageContentGenerator` `/Resources` copy-on-write.",
+      "isAi": true,
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6ca7d6_fceb3388",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:54:02Z",
+      "side": 1,
+      "message": "Consider adding an `FPDF_INCREMENTAL` test that deletes an original page (leaving its `CPDF_Null` replacement unreachable from the trailer in memory) to cover this loop.",
+      "isAi": true,
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28edacce_ca275d28",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:54:02Z",
+      "side": 1,
+      "message": "Consider adding a test covering `FPDF_INCREMENTAL` on a cross-reference stream PDF now that `IncrementalSaveEditedImportedPageXRefStream` was removed from the parent CL; no existing `FPDF_INCREMENTAL` test exercises the `!parser_-\u003eIsXRefStream()` branch.",
+      "isAi": true,
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11829208_dc84c809",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:54:02Z",
+      "side": 1,
+      "message": "Can we fold `GetResourceKeysToUpdate()` and `RemoveOrRestoreUnusedResources()` into a single pass that clones `/Resources` and each indirect sub-dict lazily when a key needs removal or restoration?",
+      "isAi": true,
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

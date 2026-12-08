@@ -3,6 +3,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf2c5704_f9ede5eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:54:02Z",
+      "side": 1,
+      "message": "Now that this removes the last non-test callers of `GetObjectsWithMultipleReferences()`, should we remove it here or in a follow-up CL?",
+      "isAi": true,
+      "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f0a2bcb_2c169f80",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -14,6 +32,42 @@
       "writtenOn": "2026-11-26T11:49:43Z",
       "side": 1,
       "message": "One trade-off to note for incremental saves (`FPDF_INCREMENTAL`):\ncopy-on-write leaves replaced objects loaded in `CPDF_Document`, so modifying or removing existing content writes both the untouched original object and the new copy into the incremental update (larger than in-place mutation on single-page or already fully loaded PDFs). On multi-page PDFs this is still a large win over the previous behavior, where `GetObjectsWithMultipleReferences()` loaded every object in the document and caused incremental saves to rewrite all untouched pages too. I will do a follow-up CL will restrict incremental saves to modified objects to eliminate this duplication.",
+      "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ef3b48_c3d86ff3",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:54:02Z",
+      "side": 1,
+      "message": "`RealizeResource()` runs during `GenerateModifiedStreams()` (before `UpdateResourcesDict()`) and mutates `obj_holder_-\u003eGetMutableResources()` and indirect resource sub-dictionaries in place without copy-on-write. Even when `UpdateResourcesDict()` later clones `/Resources`, the original shared/inherited `/Resources` and indirect sub-dictionaries already gained the new `/FX*` entries, and when appending with no unused keys to remove or restore, `UpdateResourcesDict()` returns early without cloning at all (leaving a `CPDF_Form` inheriting an owned page\u0027s `/Resources` exposed to having its new entries stripped on the page\u0027s next `GenerateContent()`).",
+      "isAi": true,
+      "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1238ade_1751acd4",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:54:02Z",
+      "side": 1,
+      "message": "Consider also asserting that `page_resources` and `page_fonts` did not gain `/ExtGState` or `/FXF1` (and similarly in `GenerateContentClonesSharedIndirectResourcesAndSubDicts` / `GenerateContentClonesInheritedResourcesFromPagesNode`), plus a case where an object is appended without removing existing resources.",
+      "isAi": true,
       "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
