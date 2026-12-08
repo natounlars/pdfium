@@ -1,0 +1,202 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855f072b_0d04143d",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "Do we need to require an inline copy here rather than just asserting `page1_fonts.Get() !\u003d shared_font_dict.Get()`? Both inline and indirect copies are valid PDF, and `IsReference()` alone doesn\u0027t verify detachment.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c46525c_3dfa7e03",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "`GenerateModifiedStreams()` currently adds `/FXF1` to `shared_font_dict` and `/ExtGState` to `shared_resources` via `RealizeResource()` before `UpdateResourcesDict()` clones them (same for `inherited_fonts`/`inherited_resources` and `page_resources` below). Consider asserting those keys too (with a TODO) if the shared and inherited dicts should remain unmodified.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c471a9_0ce4497c",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "Can we compare `page1_resources.Get()` and `page1_dict-\u003eGetDictFor(\"Resources\").Get()` directly instead of `GetObjNum()`? That drops `page1_resources_objnum` and still detects reallocation if `/Resources` is ever inline (where `GetObjNum()` is 0).",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd58761_34ced476",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "`CPDF_Document::CreateNewPage()` doesn\u0027t create `/Resources`, so these two `RemoveFor(\"Resources\")` calls are no-ops.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d38d8e_6e16ba1f",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "Calling `GenerateContent()` on a `CPDF_Form` causes `CPDF_PageContentManager` to add a `/Contents` entry to `form_stream`\u0027s dictionary instead of updating its stream data. Should we route this through a `CPDF_Page` with a `CPDF_FormObject` (matching `ProcessForm()`) instead of testing a detached `CPDF_Form` directly?",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e77c64_cfe7b153",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "This state isn\u0027t reachable through PDFium APIs: `RemoveUnusedResources()` never deletes the `/Font` sub-dictionary itself, and `SetIsActive(true)` always marks `text_obj` dirty (clearing `dirty_` here is the only reason stream 0 doesn\u0027t regenerate and recreate `/Font`). Should we instead test a reachable null-subdict case (like a `CPDF_Form` with empty `/Resources \u003c\u003c \u003e\u003e` inheriting `/Font` from `page_resources`) or drop this `DISABLED_` test until the fix CL?",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3d088c_79163070",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "Consider also verifying `saved_page1` (e.g. object count or rendering) after reloading so the test confirms the page 1 edits were actually saved.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85feab5_cca53a01",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "Can we drop `first_objnum` (and `GetNextObjectNumber()`)? None of the original `rectangles.pdf` objects become unreferenced in these tests, so checking all objects is simpler and stronger.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e42b92_01fc7512",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "Since `VerifyNoStreamContains()` only iterates xref-indexed objects from `GetObjectNumbers()`, any unreferenced stream left behind is already caught by `GetUnreferencedObjects()`. Can we drop this helper and check `FPDFPage_CountObjects()` (or `GetString()`) where needed?",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c163bb57_def3d0c8",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "This only has one caller (`ImportAndEditHelloWorldPage()`). Can we inline it there?",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee96f20d_283fdfba",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-08T00:53:13Z",
+      "side": 1,
+      "message": "This looks redundant with `SaveEditedImportedPage` and `IncrementalSaveEditedImportedPage` since all `rectangles.pdf` objects stay referenced and object 7 isn\u0027t the last object. Could we drop it, or have it delete a newly added trailing page to cover `WriteOldObjs()`/`WriteNewObjs()` `/Size` handling?",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
