@@ -49,10 +49,15 @@
 #include "core/fxcrt/stl_util.h"
 #include "core/fxge/cfx_graphstate.h"
 #include "core/fxge/cfx_graphstatedata.h"
+#include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
 
 namespace {
 
 constexpr int kMaxFormLevel = 40;
+
+// AddPathObject() keeps the path point buffer for the next path, unless the
+// buffer has room for more points than this.
+constexpr size_t kMaxRetainedPathPoints = 4096;
 
 constexpr int kSingleCoordinatePair = 1;
 constexpr int kTensorCoordinatePairs = 16;
@@ -1571,12 +1576,21 @@ void CPDF_StreamContentParser::AddPathPointAndClose(
 void CPDF_StreamContentParser::AddPathObject(
     CFX_FillRenderOptions::FillType fill_type,
     RenderType render_type) {
-  std::vector<CFX_Path::Point> path_points;
-  path_points.swap(path_points_);
+  // This consumes `path_points_`. Clear it on every return path. Keep its
+  // capacity, so the next path reuses the buffer instead of regrowing it. Free
+  // a large buffer instead, so a large path does not hold on to its memory
+  // for the rest of the parsing.
+  absl::Cleanup clear_path_points = [this] {
+    if (path_points_.capacity() > kMaxRetainedPathPoints) {
+      std::vector<CFX_Path::Point>().swap(path_points_);
+    } else {
+      path_points_.clear();
+    }
+  };
   CFX_FillRenderOptions::FillType path_clip_type = path_clip_type_;
   path_clip_type_ = CFX_FillRenderOptions::FillType::kNoFill;
 
-  if (path_points.empty()) {
+  if (path_points_.empty()) {
     return;
   }
 
@@ -1585,8 +1599,11 @@ void CPDF_StreamContentParser::AddPathObject(
       stroke || fill_type != CFX_FillRenderOptions::FillType::kNoFill;
   const bool is_clipped =
       path_clip_type != CFX_FillRenderOptions::FillType::kNoFill;
+  if (!is_painted && !is_clipped) {
+    return;
+  }
 
-  if (path_points.size() == 1) {
+  if (path_points_.size() == 1) {
     if (is_clipped) {
       CPDF_Path path;
       path.AppendRect(0, 0, 0, 0);
@@ -1595,7 +1612,7 @@ void CPDF_StreamContentParser::AddPathObject(
       return;
     }
 
-    CFX_Path::Point& point = path_points.front();
+    CFX_Path::Point& point = path_points_.front();
     if (point.type_ != CFX_Path::Point::Type::kMove || !point.close_figure_ ||
         cur_states_->graph_state().GetLineCap() !=
             CFX_GraphStateData::LineCap::kRound) {
@@ -1607,22 +1624,16 @@ void CPDF_StreamContentParser::AddPathObject(
     // and closing the path. This should not apply to butt line cap or
     // projecting square line cap since they should not be rendered.
     point.close_figure_ = false;
-    path_points.emplace_back(point.point_, CFX_Path::Point::Type::kLine,
-                             /*close=*/true);
+    path_points_.emplace_back(point.point_, CFX_Path::Point::Type::kLine,
+                              /*close=*/true);
   }
 
-  if (path_points.back().IsTypeAndOpen(CFX_Path::Point::Type::kMove)) {
-    path_points.pop_back();
+  if (path_points_.back().IsTypeAndOpen(CFX_Path::Point::Type::kMove)) {
+    path_points_.pop_back();
   }
 
   CPDF_Path path;
-  for (const auto& point : path_points) {
-    if (point.close_figure_) {
-      path.AppendPointAndClose(point.point_, point.type_);
-    } else {
-      path.AppendPoint(point.point_, point.type_);
-    }
-  }
+  path.AppendPoints(path_points_);
 
   CFX_Matrix matrix =
       cur_states_->current_transformation_matrix() * mt_content_to_user_;
