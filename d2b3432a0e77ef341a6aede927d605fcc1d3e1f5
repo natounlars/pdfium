@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031c4649_e7115832",
+        "filename": "fxjs/xfa/cfxjse_resolveprocessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T00:52:59Z",
+      "side": 1,
+      "message": "Does pdfium::Extend() work here and elsewhere in this CL?",
+      "revId": "d2b3432a0e77ef341a6aede927d605fcc1d3e1f5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
