@@ -188,6 +188,17 @@ bool CFX_Font::LoadFaceZeroFromSpan(pdfium::span<const uint8_t> src_span,
                                     bool force_vertical,
                                     uint64_t object_tag) {
   vertical_ = force_vertical;
+  if (!CFX_Face::IsSupportedFontSize(src_span.size())) {
+    object_tag_ = object_tag;
+    ClearGlyphCache();
+#if BUILDFLAG(IS_APPLE)
+    ReleasePlatformResource();
+#endif
+    font_data_ = {};
+    face_.Reset();
+    font_data_allocation_ = {};
+    return false;
+  }
   font_data_allocation_ = ToDataVector(src_span);
   font_data_ = font_data_allocation_;
   return LoadFaceFromSpanStream(
