@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79262960_1dbeae9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-08T21:50:52Z",
+      "side": 1,
+      "message": "Needs a TODO somewhere as a reminder to remove the bandaid later.",
+      "revId": "d62d54e98d5f7dff17a82908248350e70b293ed1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4738b9f9_1fd570c1",
         "filename": "core/fxge/cfx_face.cpp",
         "patchSetId": 6
