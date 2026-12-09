@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f791e85c_da592bcd",
+        "filename": "fxjs/xfa/cjx_object.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-09T18:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65369698_90f9a3df",
+      "revId": "0da7513bc68708b4ea426daf607275f42f0d9d23",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d19035a2_531df2be",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-08T23:54:30Z",
       "side": 1,
       "message": "Line 918-920 would break out of the loop already. Just assign `pNode` after that instead?",
+      "revId": "0da7513bc68708b4ea426daf607275f42f0d9d23",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49376e33_92076654",
+        "filename": "fxjs/xfa/cjx_object.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-09T18:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d19035a2_531df2be",
       "revId": "0da7513bc68708b4ea426daf607275f42f0d9d23",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
