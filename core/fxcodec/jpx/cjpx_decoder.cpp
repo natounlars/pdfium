@@ -521,6 +521,15 @@ bool CJPX_Decoder::Init(pdfium::span<const uint8_t> src_data,
   }
 
   image_.reset(pTempImage);
+  // TODO(crbug.com/582092741): Remove once upstream OpenJPEG widens inverse
+  // DWT index arithmetic to OPJ_SIZE_T.
+  constexpr uint32_t kMaxDimension = 64 * 1024 * 1024 - 1;
+  if (!image_ || image_->x0 >= image_->x1 || image_->y0 >= image_->y1 ||
+      image_->x1 - image_->x0 > kMaxDimension ||
+      image_->y1 - image_->y0 > kMaxDimension) {
+    image_.reset();
+    return false;
+  }
   return true;
 }
 
