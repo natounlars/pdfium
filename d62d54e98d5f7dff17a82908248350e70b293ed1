@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d0e00e_a778830f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7592
+      },
+      "writtenOn": "2026-12-09T12:50:55Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d agent output below \u003d\u003d\u003d\u003d\n\nDone in PS7: added TODO(crbug.com/583538888) on kMaxFreeTypeFontSize in cfx_face.cpp.",
+      "parentUuid": "79262960_1dbeae9c",
+      "revId": "d62d54e98d5f7dff17a82908248350e70b293ed1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4738b9f9_1fd570c1",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-12-08T21:50:09Z",
       "side": 1,
       "message": "Omit. I don\u0027t think the compiler cares.",
+      "range": {
+        "startLine": 607,
+        "startChar": 35,
+        "endLine": 607,
+        "endChar": 51
+      },
+      "revId": "d62d54e98d5f7dff17a82908248350e70b293ed1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eceba170_0e042327",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 7592
+      },
+      "writtenOn": "2026-12-09T12:50:55Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d agent output below \u003d\u003d\u003d\u003d\n\nDone.",
+      "parentUuid": "4738b9f9_1fd570c1",
       "range": {
         "startLine": 607,
         "startChar": 35,
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee32048_0bdc2888",
+        "filename": "core/fxge/cfx_face.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 7592
+      },
+      "writtenOn": "2026-12-09T12:50:55Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d agent output below \u003d\u003d\u003d\u003d\n\nDone.",
+      "parentUuid": "b922b226_8d061788",
+      "revId": "d62d54e98d5f7dff17a82908248350e70b293ed1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4218e9ca_6c7da275",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-12-08T21:50:09Z",
       "side": 1,
       "message": "No longer needs to be exposed.",
+      "revId": "d62d54e98d5f7dff17a82908248350e70b293ed1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2c2723_8f1dfd71",
+        "filename": "core/fxge/cfx_face.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 7592
+      },
+      "writtenOn": "2026-12-09T12:50:55Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d agent output below \u003d\u003d\u003d\u003d\n\nDone (moved into CFX_Face::IsSupportedFontSize and dropped the constant name from the agent description section).",
+      "parentUuid": "4218e9ca_6c7da275",
       "revId": "d62d54e98d5f7dff17a82908248350e70b293ed1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

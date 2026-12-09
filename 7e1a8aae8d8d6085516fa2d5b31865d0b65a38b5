@@ -16,6 +16,24 @@
       "message": "Since this is just a bandaid, I\u0027m ok with not testing. Make the bandaid fix easier to merge back, and avoid the churn when the bandaid goes away.",
       "revId": "7e1a8aae8d8d6085516fa2d5b31865d0b65a38b5",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b852c7_789beae9",
+        "filename": "core/fxge/cfx_face.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 7592
+      },
+      "writtenOn": "2026-12-09T12:50:55Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d agent output below \u003d\u003d\u003d\u003d\n\nDone in PS6: removed ScopedMaxFreeTypeFontSizeForTesting and the unit test (3 files, +33 lines) to keep this minimal for merge-back and later revert.",
+      "parentUuid": "eefb5f44_0e4e6556",
+      "revId": "7e1a8aae8d8d6085516fa2d5b31865d0b65a38b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

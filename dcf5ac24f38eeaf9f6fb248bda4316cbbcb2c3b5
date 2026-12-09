@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87c882a_111f8b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7592
+      },
+      "writtenOn": "2026-12-09T12:50:55Z",
+      "side": 1,
+      "message": "Thanks for the review, Lei! Agreed that keeping this minimal is better when we can revert it easily later. PTAL",
+      "revId": "dcf5ac24f38eeaf9f6fb248bda4316cbbcb2c3b5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
