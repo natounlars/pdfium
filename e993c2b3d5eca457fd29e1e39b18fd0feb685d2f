@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6ddf48_80709384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T23:28:43Z",
+      "side": 1,
+      "message": "There is now.",
+      "parentUuid": "46b47f0f_7ece7b7c",
+      "revId": "e993c2b3d5eca457fd29e1e39b18fd0feb685d2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7077d608_3147758f",
@@ -35,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552a158a_c7d52122",
+        "filename": "core/fxcrt/fx_safe_types_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T23:28:43Z",
+      "side": 1,
+      "message": "An oversight.  Done.",
+      "parentUuid": "7077d608_3147758f",
+      "revId": "e993c2b3d5eca457fd29e1e39b18fd0feb685d2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e6eed66_5fe0042a",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-12-10T23:14:30Z",
       "side": 1,
       "message": "How about adding some concepts to make these easier to read / avoid repeated code? Maybe:\n\n```\ntemplate \u003ctypename T\u003e\nconcept IsNonBoolIntegral \u003d\n    std::integral\u003cT\u003e \u0026\u0026 !std::same_as\u003cstd::remove_cv_t\u003cT\u003e, bool\u003e;\n\ntemplate \u003ctypename T\u003e\nconcept IsNonBoolUnsignedIntegral \u003d\n    IsNonBoolIntegral\u003cT\u003e \u0026\u0026 std::unsigned_integral\u003cT\u003e;\n```",
+      "revId": "e993c2b3d5eca457fd29e1e39b18fd0feb685d2f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d930dc_5825ae43",
+        "filename": "core/fxcrt/numerics/safe_conversions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T23:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6eed66_5fe0042a",
       "revId": "e993c2b3d5eca457fd29e1e39b18fd0feb685d2f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
