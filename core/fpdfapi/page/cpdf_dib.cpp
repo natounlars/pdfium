@@ -1098,7 +1098,7 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
 
     if (ComponentCountMatchesColorSpace()) {
       color_space_->TranslateImageLine(dest_scan, src_scan, GetWidth(),
-                                       GetWidth(), GetHeight(), TransMask());
+                                       TransMask());
     }
     return true;
   }
