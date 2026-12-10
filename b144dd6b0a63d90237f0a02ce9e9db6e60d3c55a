@@ -51,6 +51,24 @@
       "message": "No need to discuss this.",
       "revId": "b144dd6b0a63d90237f0a02ce9e9db6e60d3c55a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb84838_f9c55348",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-10T23:40:04Z",
+      "side": 1,
+      "message": "Done. Removed that paragraph from the commit message in patch set 5.",
+      "parentUuid": "1ca634a4_cc8d3401",
+      "revId": "b144dd6b0a63d90237f0a02ce9e9db6e60d3c55a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
