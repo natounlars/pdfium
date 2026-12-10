@@ -103,6 +103,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b0cc3be5_acd14dae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-10T20:21:30Z",
+      "side": 1,
+      "message": "I\u0027ll just delete it, I don\u0027t feel like arguing.",
+      "parentUuid": "89dab281_d1a90481",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3c6eb389_dce03919",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -232,6 +250,30 @@
       "side": 1,
       "message": "Thanks for rephrasing. Maybe also s/returns an error on read/cannot be read/ ? There\u0027s another instance in core/fxcrt/fx_stream.h.",
       "parentUuid": "433f84a5_2a184c61",
+      "range": {
+        "startLine": 45,
+        "startChar": 59,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98819978_a93f61eb",
+        "filename": "core/fpdfapi/parser/cpdf_stream.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-10T20:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed34f05_72b77442",
       "range": {
         "startLine": 45,
         "startChar": 59,

@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b65b08_da6e3ed7",
+        "filename": "core/fxcrt/cfx_memorystream_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-10T20:21:30Z",
+      "side": 1,
+      "message": "Yeah that was from before patchset 6 where it just unconditionally returned nullptr. I updated the test to check the copy path.",
+      "parentUuid": "fe89eb6a_071b2478",
+      "revId": "45f57fbb7da566dcc3126c2ab00d37e474763fee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ead4434_65f514f3",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-12-10T19:59:41Z",
       "side": 1,
       "message": "Just EXPECT_FALSE() will do.",
+      "revId": "45f57fbb7da566dcc3126c2ab00d37e474763fee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e43604_5c3d6de5",
+        "filename": "core/fxcrt/cfx_memorystream_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-10T20:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ead4434_65f514f3",
       "revId": "45f57fbb7da566dcc3126c2ab00d37e474763fee",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
