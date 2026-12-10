@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d82235_5af25d0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T23:37:09Z",
+      "side": 1,
+      "message": "By definition, all CLs in this repo are PDFium CLs, so the tag is not useful.",
+      "revId": "b144dd6b0a63d90237f0a02ce9e9db6e60d3c55a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca634a4_cc8d3401",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T23:37:09Z",
+      "side": 1,
+      "message": "No need to discuss this.",
+      "revId": "b144dd6b0a63d90237f0a02ce9e9db6e60d3c55a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
