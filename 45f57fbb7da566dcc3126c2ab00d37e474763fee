@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac87887b_3cadf04c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T19:59:41Z",
+      "side": 1,
+      "message": "Not done reviewing, but just wanted to get some draft comments out.",
+      "revId": "45f57fbb7da566dcc3126c2ab00d37e474763fee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe89eb6a_071b2478",
+        "filename": "core/fxcrt/cfx_memorystream_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T19:59:41Z",
+      "side": 1,
+      "message": "But this is only because the CFX_MemoryStream is empty, right? If it was not, then its data would get copied.",
+      "revId": "45f57fbb7da566dcc3126c2ab00d37e474763fee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ead4434_65f514f3",
+        "filename": "core/fxcrt/cfx_memorystream_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T19:59:41Z",
+      "side": 1,
+      "message": "Just EXPECT_FALSE() will do.",
+      "revId": "45f57fbb7da566dcc3126c2ab00d37e474763fee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
