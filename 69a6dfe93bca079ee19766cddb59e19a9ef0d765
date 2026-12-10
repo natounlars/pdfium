@@ -52,6 +52,24 @@
       "parentUuid": "fbbb87dc_c4c2ac5c",
       "revId": "69a6dfe93bca079ee19766cddb59e19a9ef0d765",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bfb89b0_200d0f10",
+        "filename": "core/fpdfapi/parser/cpdf_stream_acc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T21:10:00Z",
+      "side": 0,
+      "message": "Maybe as a follow-up, this can become something other than CFX_ReadOnlySpanStream, to avoid potential data lifetime issues. I think you mentioned this offline as well.\n\nAlso no action needed, but since I have it in my head: Snapshotting CFX_MemoryStream and CPDFSDK_CustomAccess only happens in fpdf_edit.h and fpdf_save.h APIs. All other snapshots just return the existing CFX_ReadOnly*Stream, so no extra data copying. Yay!",
+      "parentUuid": "a695ed49_85d5b570",
+      "revId": "69a6dfe93bca079ee19766cddb59e19a9ef0d765",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

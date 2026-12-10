@@ -159,6 +159,24 @@
       "parentUuid": "eac1c68d_14086258",
       "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c10570b_87d33c42",
+        "filename": "core/fxcrt/fx_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T21:10:00Z",
+      "side": 1,
+      "message": "Patchset 6 doubled down and put more concrete code into IFX_SeekableReadStream. I understand this is very practical, but I was hoping to go in the other direction with `bool IsReadOnlySpanStream()` and keep the interface class purer:\n\n- Expanding on my previous comment, IFX_SeekableReadStream doesn\u0027t need to know about CFX_ReadOnlySpanStream. Similar to how other parts of the code has to deal with layering and don\u0027t want to know about classes at a higher layer.\n- Most IFX_*Stream interfaces are fairly generic and can be used to provide data access in a variety of situations. IFX_SeekableReadStream::ToReadOnlySpanStream() OTOH is very specific. It\u0027s really a snapshot function, but not named as such. \n\nI understand my suggestion requires a static_cast, so I was thinking cfx_read_only_span_stream.h can have ToReadOnlySpanStream() so it\u0027s centralized in one single place. In theory, bad casts can happen, but in practice, it\u0027s not going to. To help with that, mark CFX_ReadOnlySpanStream::IsReadOnlySpanStream() as `final`.\n\nThen move the ToReadOnlySpanStream() code back to CPDF_Stream::SnapshotData().",
+      "parentUuid": "6a3d7f63_eddc84ce",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
