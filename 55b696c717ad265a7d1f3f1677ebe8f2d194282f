@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9549fce6_8afdf3b8",
+        "filename": "fxjs/xfa/cjx_object.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T01:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06948c1c_2c196aa1",
+      "revId": "55b696c717ad265a7d1f3f1677ebe8f2d194282f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dd436b5_a57495d5",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-09T23:35:24Z",
       "side": 1,
       "message": "Call `nodes-\u003estorage.reserve()`?",
+      "revId": "55b696c717ad265a7d1f3f1677ebe8f2d194282f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f906389_e31344dc",
+        "filename": "xfa/fxfa/parser/cxfa_node.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T01:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd436b5_a57495d5",
       "revId": "55b696c717ad265a7d1f3f1677ebe8f2d194282f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
