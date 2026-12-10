@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69a49fa7_8da6689d",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-10T23:25:36Z",
+      "side": 1,
+      "message": "Done. Rebased onto current main; the include conflict is resolved and \u003carray\u003e is no longer needed.",
+      "parentUuid": "2280ad16_a92e16ee",
+      "revId": "f73021ba8db6f5efc8945c174f69a4bb6b81a267",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c05b8eae_f7b83b2e",
         "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-10T23:22:20Z",
       "side": 1,
       "message": "Rather than creating an array with 1 element, use `pdfium::span_from_ref(char_pos)` instead.",
+      "revId": "f73021ba8db6f5efc8945c174f69a4bb6b81a267",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27f1932_7b8eef00",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-10T23:25:36Z",
+      "side": 1,
+      "message": "Done. The test now passes pdfium::span_from_ref(char_pos) directly.",
+      "parentUuid": "c05b8eae_f7b83b2e",
       "revId": "f73021ba8db6f5efc8945c174f69a4bb6b81a267",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
