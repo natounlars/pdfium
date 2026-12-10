@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb113143_692cffe0",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T04:30:56Z",
+      "side": 1,
+      "message": "Just use `dest_array-\u003eAppendNew\u003cCPDF_Null\u003e();`?",
+      "revId": "2babb808855ec0d3b432a256f7bed5b31819258c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae9e744_4dfa8840",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 3922,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T04:30:56Z",
+      "side": 1,
+      "message": "There should also be calls to FPDFAnnot_SetGoToAction() to test the error handling code paths.",
+      "revId": "2babb808855ec0d3b432a256f7bed5b31819258c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
