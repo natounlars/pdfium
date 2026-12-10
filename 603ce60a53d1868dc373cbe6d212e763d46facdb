@@ -189,6 +189,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9c6ba7_fe75e9b1",
+        "filename": "core/fpdfapi/parser/cpdf_stream.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-10T22:54:05Z",
+      "side": 1,
+      "message": "It is inlined there now.",
+      "parentUuid": "072227b3_c3cb9299",
+      "revId": "603ce60a53d1868dc373cbe6d212e763d46facdb",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0606365_b9ceb3b3",

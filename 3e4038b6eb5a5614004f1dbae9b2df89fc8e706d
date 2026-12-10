@@ -177,6 +177,24 @@
       "parentUuid": "6a3d7f63_eddc84ce",
       "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd33929c_c7a9a8c4",
+        "filename": "core/fxcrt/fx_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4336344
+      },
+      "writtenOn": "2026-12-10T22:54:05Z",
+      "side": 1,
+      "message": "Okay I switched to IsReadOnlySpanStream and marked it final. This does avoid the forward declare which is nice.",
+      "parentUuid": "1c10570b_87d33c42",
+      "revId": "3e4038b6eb5a5614004f1dbae9b2df89fc8e706d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
