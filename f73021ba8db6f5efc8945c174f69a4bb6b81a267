@@ -36,6 +36,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6898c3_1c4548d9",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T23:45:26Z",
+      "side": 1,
+      "message": "Feel free to mark these comments as resolved when they are done. I\u0027ll resolve them this time.",
+      "parentUuid": "69a49fa7_8da6689d",
+      "revId": "f73021ba8db6f5efc8945c174f69a4bb6b81a267",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c05b8eae_f7b83b2e",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done. The test now passes pdfium::span_from_ref(char_pos) directly.",
       "parentUuid": "c05b8eae_f7b83b2e",
+      "revId": "f73021ba8db6f5efc8945c174f69a4bb6b81a267",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d9faf4_46d2f0d8",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T23:45:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b27f1932_7b8eef00",
       "revId": "f73021ba8db6f5efc8945c174f69a4bb6b81a267",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
