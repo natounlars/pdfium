@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3079ac86_e8352089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T21:22:18Z",
+      "side": 1,
+      "message": "Refactor usually implies no behavior change, but this CL is trying to change the behavior. Maybe \"Improve\" or \"Fix\" would be more accurate?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "404b0138ebdd3416b8b4a53e8ddc84414ecd0d4d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1884dae_c9059d3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-10T21:22:18Z",
+      "side": 1,
+      "message": "Reminder to update the CL description after all the dust has settled.",
+      "revId": "404b0138ebdd3416b8b4a53e8ddc84414ecd0d4d",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5092ac00_4844ccd2",
         "filename": "core/fpdfapi/parser/cpdf_stream_acc.cpp",
         "patchSetId": 7
