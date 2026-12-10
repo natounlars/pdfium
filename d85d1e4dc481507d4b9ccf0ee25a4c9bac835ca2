@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b1b381_2ba24f6e",
+        "filename": "core/fpdfapi/page/cpdf_devicecs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-10T21:55:41Z",
+      "side": 1,
+      "message": "Nit: unused include here now and throughout.",
+      "isAi": true,
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4b5ff0_c3645a70",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-10T21:55:41Z",
+      "side": 1,
+      "message": "Nit: reuse `width` from above?",
+      "isAi": true,
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1562705_fc07f346",
+        "filename": "core/fxcodec/fx_codec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-10T21:55:41Z",
+      "side": 1,
+      "message": "`pixels` (`count` was removed above, breaking `!defined(PDF_USE_LIBYUV)` builds).",
+      "isAi": true,
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03cff68_580402f0",
+        "filename": "core/fxcodec/fx_codec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-10T21:55:41Z",
+      "side": 1,
+      "message": "Nit: add `#include \u003cstddef.h\u003e` for `size_t`.",
+      "isAi": true,
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
