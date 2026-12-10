@@ -6,6 +6,12 @@
 
 #include "core/fxcrt/fx_stream.h"
 
+#include <utility>
+
+#include "core/fxcrt/cfx_read_only_container_stream.h"
+#include "core/fxcrt/data_vector.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
+
 bool IFX_WriteStream::WriteString(ByteStringView str) {
   return WriteBlock(str.unsigned_span());
 }
@@ -36,4 +42,17 @@ bool IFX_SeekableReadStream::IsEOF() {
 
 FX_FILESIZE IFX_SeekableReadStream::GetPosition() {
   return 0;
+}
+
+RetainPtr<CFX_ReadOnlySpanStream>
+IFX_SeekableReadStream::ToReadOnlySpanStream() {
+  FX_FILESIZE size = GetSize();
+  if (size <= 0) {
+    return nullptr;
+  }
+  DataVector<uint8_t> result(pdfium::checked_cast<size_t>(size));
+  if (!ReadBlockAtOffset(result, 0)) {
+    return nullptr;
+  }
+  return pdfium::MakeRetain<CFX_ReadOnlyDataVectorStream>(std::move(result));
 }
