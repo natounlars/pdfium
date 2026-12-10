@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79698b4c_b3406b3b",
+        "filename": "core/fpdfapi/page/cpdf_devicecs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T22:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b1b381_2ba24f6e",
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e4b5ff0_c3645a70",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Nit: reuse `width` from above?",
       "isAi": true,
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d6f286_6434b6eb",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T22:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4b5ff0_c3645a70",
       "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d0c712_71946a78",
+        "filename": "core/fxcodec/fx_codec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T22:12:38Z",
+      "side": 1,
+      "message": "Done (good catch).",
+      "parentUuid": "e1562705_fc07f346",
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f03cff68_580402f0",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Nit: add `#include \u003cstddef.h\u003e` for `size_t`.",
       "isAi": true,
+      "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "590bcbbf_8ddb9485",
+        "filename": "core/fxcodec/fx_codec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-10T22:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f03cff68_580402f0",
       "revId": "d85d1e4dc481507d4b9ccf0ee25a4c9bac835ca2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
