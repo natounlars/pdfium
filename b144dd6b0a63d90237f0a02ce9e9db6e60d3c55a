@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d7efbc_1a61b701",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-10T23:39:59Z",
+      "side": 1,
+      "message": "Done. Removed the [pdfium] tag from the subject line in patch set 5. Message-only change, no code diff.",
+      "parentUuid": "15d82235_5af25d0b",
+      "revId": "b144dd6b0a63d90237f0a02ce9e9db6e60d3c55a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca634a4_cc8d3401",
