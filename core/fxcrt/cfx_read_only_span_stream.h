@@ -23,6 +23,8 @@ class CFX_ReadOnlySpanStream : public IFX_SeekableReadStream {
 
   pdfium::span<const uint8_t> span() const { return span_; }
 
+  bool IsReadOnlySpanStream() final;
+
  protected:
   explicit CFX_ReadOnlySpanStream(pdfium::span<const uint8_t> span);
   ~CFX_ReadOnlySpanStream() override;
