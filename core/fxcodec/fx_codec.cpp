@@ -46,15 +46,14 @@ CFX_DIBAttribute::~CFX_DIBAttribute() = default;
 
 void ReverseRGB(pdfium::span<uint8_t> pDestBuf,
                 pdfium::span<const uint8_t> pSrcBuf,
-                int pixels) {
-  const size_t count = pdfium::checked_cast<size_t>(pixels);
+                size_t pixels) {
   auto dst_span =
-      fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(pDestBuf).first(count);
+      fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(pDestBuf).first(pixels);
 
 #if defined(PDF_USE_LIBYUV)
   const auto src_span =
       fxcrt::reinterpret_span<const FX_BGR_STRUCT<uint8_t>>(pSrcBuf).first(
-          count);
+          pixels);
   pdfium::RGB24ToRAWRow(src_span, dst_span);
 #else
   const auto src_span =

@@ -36,7 +36,7 @@ class CFX_DIBAttribute {
 
 void ReverseRGB(pdfium::span<uint8_t> pDestBuf,
                 pdfium::span<const uint8_t> pSrcBuf,
-                int pixels);
+                size_t pixels);
 
 // Can be called only after CFX_GEModule::Create().
 void RegisterEncoders();

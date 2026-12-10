@@ -111,8 +111,7 @@ void CPDF_DeviceCS::TranslateImageLine(pdfium::span<uint8_t> dest_span,
     case Family::kDeviceRGB:
       // Transparency masks are only used with CMYK colorspaces, not DeviceRGB.
       CHECK(!is_transparency_mask);
-      fxcodec::ReverseRGB(dest_span, src_span,
-                          pdfium::checked_cast<int>(pixels));
+      fxcodec::ReverseRGB(dest_span, src_span, pixels);
       break;
     case Family::kDeviceCMYK: {
       auto cmyk_in =

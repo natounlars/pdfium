@@ -1116,7 +1116,8 @@ bool CPDF_DIB::TranslateScanline24bppDefaultDecode(
       // The whole translation is the per-pixel RGB-to-BGR byte swap;
       // ReverseRGB() is that swap, in a form the compiler vectorizes
       // (the destination scanline buffer never overlaps the source).
-      fxcodec::ReverseRGB(dest_scan, src_scan, GetWidth());
+      fxcodec::ReverseRGB(dest_scan, src_scan,
+                          pdfium::checked_cast<size_t>(GetWidth()));
       break;
     case 16: {
       // Keep each component's high byte, in BGR order.
