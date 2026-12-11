@@ -6,6 +6,7 @@
 
 #include "core/fxcodec/tiff/libtiff_tiff_context.h"
 
+#include <limits>
 #include <memory>
 #include <utility>
 
@@ -112,14 +113,14 @@ toff_t tiff_seek(thandle_t context, toff_t offset, int whence) {
       reinterpret_cast<fxcodec::LibtiffTiffContext*>(context);
   FX_SAFE_FILESIZE safe_offset = offset;
   if (!safe_offset.IsValid()) {
-    return static_cast<toff_t>(-1);
+    return std::numeric_limits<toff_t>::max();
   }
   FX_FILESIZE file_offset = safe_offset.ValueOrDie();
 
   switch (whence) {
     case 0: {
       if (file_offset > pTiffContext->io_in()->GetSize()) {
-        return static_cast<toff_t>(-1);
+        return std::numeric_limits<toff_t>::max();
       }
       pTiffContext->set_offset(pdfium::checked_cast<uint32_t>(file_offset));
       return pTiffContext->offset();
@@ -128,21 +129,21 @@ toff_t tiff_seek(thandle_t context, toff_t offset, int whence) {
       FX_SAFE_UINT32 new_increment = pTiffContext->offset();
       new_increment += file_offset;
       if (!new_increment.IsValid()) {
-        return static_cast<toff_t>(-1);
+        return std::numeric_limits<toff_t>::max();
       }
       pTiffContext->set_offset(new_increment.ValueOrDie());
       return pTiffContext->offset();
     }
     case 2: {
       if (pTiffContext->io_in()->GetSize() < file_offset) {
-        return static_cast<toff_t>(-1);
+        return std::numeric_limits<toff_t>::max();
       }
       pTiffContext->set_offset(pdfium::checked_cast<uint32_t>(
           pTiffContext->io_in()->GetSize() - file_offset));
       return pTiffContext->offset();
     }
     default:
-      return static_cast<toff_t>(-1);
+      return std::numeric_limits<toff_t>::max();
   }
 }
 
