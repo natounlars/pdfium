@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <array>
 #include <iterator>
+#include <limits>
 
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
@@ -41,7 +42,7 @@ TEST(LZWDecompressor, ExtractData) {
     std::ranges::fill(dest_buf, 0xff);
     EXPECT_EQ(
         0u, decompressor->ExtractDataForTest(pdfium::span(dest_buf).first(0u)));
-    EXPECT_THAT(dest_buf, Each(static_cast<uint8_t>(-1)));
+    EXPECT_THAT(dest_buf, Each(std::numeric_limits<uint8_t>::max()));
     EXPECT_EQ(10u, *(decompressor->DecompressedNextForTest()));
     for (size_t i = 0; i < *(decompressor->DecompressedNextForTest()); ++i) {
       EXPECT_EQ(i, (*decompressed)[i]);
@@ -63,7 +64,7 @@ TEST(LZWDecompressor, ExtractData) {
     }
     EXPECT_THAT(pdfium::span(dest_buf).first<5u>(), ElementsAre(9, 8, 7, 6, 5));
     EXPECT_THAT(pdfium::span(dest_buf).subspan<5u>(),
-                Each(static_cast<uint8_t>(-1)));
+                Each(std::numeric_limits<uint8_t>::max()));
     EXPECT_EQ(5u, *(decompressor->DecompressedNextForTest()));
     for (i = 0; i < *(decompressor->DecompressedNextForTest()); ++i) {
       EXPECT_EQ(i, (*decompressed)[i]);
@@ -81,7 +82,7 @@ TEST(LZWDecompressor, ExtractData) {
     EXPECT_THAT(pdfium::span(dest_buf).first<10u>(),
                 ElementsAre(9, 8, 7, 6, 5, 4, 3, 2, 1, 0));
     EXPECT_THAT(pdfium::span(dest_buf).subspan<10u>(),
-                Each(static_cast<uint8_t>(-1)));
+                Each(std::numeric_limits<uint8_t>::max()));
     EXPECT_EQ(0u, *(decompressor->DecompressedNextForTest()));
   }
 }

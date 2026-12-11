@@ -7,6 +7,7 @@
 #include "core/fxcodec/gif/lzw_decompressor.h"
 
 #include <algorithm>
+#include <limits>
 #include <memory>
 #include <type_traits>
 #include <utility>
@@ -103,7 +104,7 @@ LZWDecompressor::Status LZWDecompressor::Decode(uint8_t* dest_buf,
         return Status::kSuccess;
       }
 
-      if (code_old_ != static_cast<uint16_t>(-1)) {
+      if (code_old_ != std::numeric_limits<uint16_t>::max()) {
         if (code_next_ < kGifMaxLzwCode) {
           if (code == code_next_) {
             AddCode(code_old_, code_first_);
@@ -148,7 +149,7 @@ LZWDecompressor::Status LZWDecompressor::Decode(uint8_t* dest_buf,
 void LZWDecompressor::ClearTable() {
   code_size_cur_ = code_size_ + 1;
   code_next_ = code_end_ + 1;
-  code_old_ = static_cast<uint16_t>(-1);
+  code_old_ = std::numeric_limits<uint16_t>::max();
   std::ranges::fill(code_table_, CodeEntry{});  // Aggregate initialization.
   static_assert(std::is_aggregate_v<CodeEntry>);
   for (uint16_t i = 0; i < code_clear_; i++) {
