@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9d3040_dbbbc401",
+        "filename": "third_party/harfbuzz/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T02:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d961aa9_d0034a45",
+      "revId": "6cd31cb29beee3729df77631d4f82fd00a25d7ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1b3b66f_8a8ec493",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "`HB_NO_CUBIC_GLYF` was removed upstream in https://github.com/harfbuzz/harfbuzz/commit/9e6b1a9898 (already in the `c8f3caa93` roll), so this is a no-op unless kept for parity with Chromium.",
       "isAi": true,
+      "revId": "6cd31cb29beee3729df77631d4f82fd00a25d7ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609e23e7_84ecbd73",
+        "filename": "third_party/harfbuzz/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T02:23:04Z",
+      "side": 1,
+      "message": "Keeping parity. Do you want to remove it in Chromium?",
+      "parentUuid": "f1b3b66f_8a8ec493",
       "revId": "6cd31cb29beee3729df77631d4f82fd00a25d7ab",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
