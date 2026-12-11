@@ -72,7 +72,7 @@ FX_Number::FX_Number(ByteStringView strc) {
   // We have a sign, so if the value is outside the signed 32-bit integer
   // limits, treat it as a real number.
   static constexpr uint32_t uLimit =
-      static_cast<uint32_t>(std::numeric_limits<int>::max());
+      pdfium::sign_cast<uint32_t>(std::numeric_limits<int32_t>::max());
 
   if (uValue > (bNegative ? uLimit + 1 : uLimit)) {
     value_ =
@@ -81,7 +81,7 @@ FX_Number::FX_Number(ByteStringView strc) {
   }
 
   // Switch back to the int space so we can flip to a negative if we need.
-  int32_t value = static_cast<int32_t>(uValue);
+  int32_t value = pdfium::sign_cast<int32_t>(uValue);
   if (bNegative) {
     // |value| is usually positive, except in the corner case of "-2147483648",
     // where |uValue| is 2147483648. When it gets casted to an int, |value|
@@ -106,7 +106,7 @@ bool FX_Number::IsSigned() const {
 
 int32_t FX_Number::GetSigned() const {
   if (std::holds_alternative<uint32_t>(value_)) {
-    return static_cast<int32_t>(std::get<uint32_t>(value_));
+    return pdfium::sign_cast<int32_t>(std::get<uint32_t>(value_));
   }
   if (std::holds_alternative<int32_t>(value_)) {
     return std::get<int32_t>(value_);

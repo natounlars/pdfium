@@ -23,6 +23,7 @@
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/stl_util.h"
+#include "core/fxcrt/to_underlying.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/cpdfsdk_interactiveform.h"
 #include "fpdfsdk/cpdfsdk_pageview.h"
@@ -415,7 +416,7 @@ void CPDFSDK_FormFillEnvironment::SetCursor(
     IPWL_FillerNotify::CursorStyle nCursorType) {
   if (info_ && info_->FFI_SetCursor) {
     AutoRestorer<bool> restorer(&in_passive_ffi_callback_, true);
-    info_->FFI_SetCursor(info_, static_cast<int>(nCursorType));
+    info_->FFI_SetCursor(info_, fxcrt::to_underlying(nCursorType));
   }
 }
 
@@ -680,7 +681,7 @@ WideString CPDFSDK_FormFillEnvironment::PostRequestURL(
   // SAFETY: required from FFI callback.
   WideString wsRet = WideString::FromUTF16LE(UNSAFE_BUFFERS(
       pdfium::span(reinterpret_cast<const uint8_t*>(response.str),
-                   static_cast<size_t>(response.len))));
+                   pdfium::checked_cast<size_t>(response.len))));
 
   FPDF_BStr_Clear(&response);
   return wsRet;

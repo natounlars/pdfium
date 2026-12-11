@@ -448,9 +448,9 @@ bool CPDF_DIB::GetDecodeAndMaskArray() {
         const int min_num = pArray->GetIntegerAt(i * 2);
         const int max_num = pArray->GetIntegerAt(i * 2 + 1);
         comp_data_[i].color_key_min_ =
-            static_cast<uint32_t>(std::max(min_num, 0));
+            pdfium::sign_cast<uint32_t>(std::max(min_num, 0));
         comp_data_[i].color_key_max_ =
-            static_cast<uint32_t>(std::clamp(max_num, 0, max_data));
+            pdfium::sign_cast<uint32_t>(std::clamp(max_num, 0, max_data));
       }
     }
     color_key_ = true;

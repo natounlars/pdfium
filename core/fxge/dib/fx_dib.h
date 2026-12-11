@@ -15,6 +15,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_memory_wrappers.h"
 #include "core/fxcrt/span.h"
+#include "core/fxcrt/to_underlying.h"
 
 #if defined(PDF_USE_SKIA)
 enum class SkBlendMode;
@@ -178,20 +179,20 @@ constexpr unsigned int FXSYS_GetUnsignedAlpha(float alpha) {
 
 // Bits per pixel, not bytes.
 inline int GetBppFromFormat(FXDIB_Format format) {
-  return static_cast<uint16_t>(format) & 0xff;
+  return fxcrt::to_underlying(format) & 0xff;
 }
 
 // AKA bytes per pixel, assuming 8-bits per component.
 inline int GetCompsFromFormat(FXDIB_Format format) {
-  return (static_cast<uint16_t>(format) & 0xff) / 8;
+  return (fxcrt::to_underlying(format) & 0xff) / 8;
 }
 
 inline bool GetIsMaskFromFormat(FXDIB_Format format) {
-  return !!(static_cast<uint16_t>(format) & 0x100);
+  return !!(fxcrt::to_underlying(format) & 0x100);
 }
 
 inline bool GetIsAlphaFromFormat(FXDIB_Format format) {
-  return !!(static_cast<uint16_t>(format) & 0x200);
+  return !!(fxcrt::to_underlying(format) & 0x200);
 }
 
 FX_BGRA_STRUCT<uint8_t> ArgbToBGRAStruct(FX_ARGB argb);

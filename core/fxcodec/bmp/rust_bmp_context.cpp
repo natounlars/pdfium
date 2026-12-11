@@ -124,10 +124,10 @@ ProgressiveDecoderContext::Status RustBmpContext::ReadHeader(
     uint32_t bi_size =
         fxcrt::GetUInt32LSBFirst(span.subspan<kHeaderSizeOffset, 4>());
     if (bi_size >= 40) {
-      dpi_x_ =
-          static_cast<int32_t>(fxcrt::GetUInt32LSBFirst(span.subspan<38, 4>()));
-      dpi_y_ =
-          static_cast<int32_t>(fxcrt::GetUInt32LSBFirst(span.subspan<42, 4>()));
+      dpi_x_ = pdfium::sign_cast<int32_t>(
+          fxcrt::GetUInt32LSBFirst(span.subspan<38, 4>()));
+      dpi_y_ = pdfium::sign_cast<int32_t>(
+          fxcrt::GetUInt32LSBFirst(span.subspan<42, 4>()));
     }
   }
 

@@ -30,7 +30,8 @@ class MockFileAvail final : public CPDF_DataAvail::FileAvail {
 
   bool IsDataAvail(FX_FILESIZE offset, size_t size) override {
     return available_range_.first <= offset &&
-           available_range_.second >= static_cast<FX_FILESIZE>(offset + size);
+           available_range_.second >=
+               pdfium::checked_cast<FX_FILESIZE>(offset + size);
   }
 
   void SetAvailableRange(const std::pair<FX_FILESIZE, FX_FILESIZE>& range) {

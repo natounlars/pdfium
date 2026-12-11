@@ -21,6 +21,7 @@
 #include "core/fxcrt/fx_string.h"
 #include "core/fxcrt/notreached.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
+#include "core/fxcrt/to_underlying.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "core/fxge/cfx_graphstatedata.h"
@@ -40,7 +41,7 @@
 namespace {
 
 constexpr int FillTypeToGdiFillType(CFX_FillRenderOptions::FillType fill_type) {
-  return static_cast<int>(fill_type);
+  return fxcrt::to_underlying(fill_type);
 }
 
 static_assert(FillTypeToGdiFillType(

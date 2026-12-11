@@ -366,7 +366,7 @@ void CFX_FontMapper::AddInstalledFont(const ByteString& name,
   }
 
   bool is_localized = std::any_of(name.begin(), name.end(), [](const char& c) {
-    return static_cast<uint8_t>(c) > 0x80;
+    return pdfium::sign_cast<uint8_t>(c) > 0x80;
   });
 
   if (is_localized) {

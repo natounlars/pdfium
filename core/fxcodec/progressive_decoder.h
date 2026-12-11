@@ -144,7 +144,7 @@ class ProgressiveDecoder final : public ProgressiveDecoderContextDelegate {
   //
   // This needs to be called *after* sufficient image metadata has been decoded
   // (i.e. `src_width_` and `src_components_count_` need to be known).
-  int GetScanlineSize() const;
+  uint32_t GetScanlineSize() const;
 
   FXCODEC_STATUS status_ = FXCODEC_STATUS::kDecodeFinished;
   FXCODEC_IMAGE_TYPE image_type_ = FXCODEC_IMAGE_UNKNOWN;

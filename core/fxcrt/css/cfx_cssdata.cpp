@@ -16,6 +16,7 @@
 #include "core/fxcrt/css/cfx_cssvaluelistparser.h"
 #include "core/fxcrt/fx_codepage.h"
 #include "core/fxcrt/fx_extension.h"
+#include "core/fxcrt/to_underlying.h"
 
 namespace {
 
@@ -74,7 +75,7 @@ const CFX_CSSData::Property* CFX_CSSData::GetPropertyByName(
 
 const CFX_CSSData::Property* CFX_CSSData::GetPropertyByEnum(
     CFX_CSSProperty property) {
-  auto index = static_cast<size_t>(property);
+  auto index = fxcrt::to_underlying(property);
   CHECK_LT(index, std::size(kPropertyTable));
   // SAFETY: CHECK() on previous line ensures index is in bounds.
   return UNSAFE_BUFFERS(&kPropertyTable[index]);

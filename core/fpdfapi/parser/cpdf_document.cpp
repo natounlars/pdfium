@@ -706,8 +706,11 @@ bool CPDF_Document::MovePages(pdfium::span<const int> page_indices,
   }
 
   // Check that destination page index is in range.
-  if (dest_page_index < 0 ||
-      static_cast<size_t>(dest_page_index) > num_pages - page_indices.size()) {
+  auto maybe_page_index = pdfium::try_cast<size_t>(dest_page_index);
+  if (!maybe_page_index.has_value()) {
+    return false;
+  }
+  if (maybe_page_index.value() > num_pages - page_indices.size()) {
     return false;
   }
 
@@ -758,14 +761,14 @@ bool CPDF_Document::MovePages(pdfium::span<const int> page_indices,
   // Insert the deleted pages back into the document at the destination page
   // index.
   for (size_t i = 0; i < pages_to_move.size(); ++i) {
-    if (!InsertNewPage(i + dest_page_index, pages_to_move[i])) {
+    if (!InsertNewPage(i + maybe_page_index.value(), pages_to_move[i])) {
       // Fail in an indeterminate state.
       return false;
     }
   }
 
   if (extension) {
-    extension->PagesInserted(dest_page_index, pages_to_move.size());
+    extension->PagesInserted(maybe_page_index.value(), pages_to_move.size());
   }
 
   return true;

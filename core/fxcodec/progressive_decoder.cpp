@@ -165,8 +165,7 @@ void ProgressiveDecoder::ResampleScanline(
   if (line < 0 || line >= src_height_) {
     return;
   }
-  int scanline_size = GetScanlineSize();
-  fxcrt::Copy(src_span.first(static_cast<size_t>(scanline_size)), decode_buf_);
+  fxcrt::Copy(src_span.first(GetScanlineSize()), decode_buf_);
   ResampleScanline(device_bitmap_, line, decode_buf_, src_format_);
 }
 
@@ -1126,12 +1125,12 @@ FXCODEC_STATUS ProgressiveDecoder::ContinueDecode() {
   }
 }
 
-int ProgressiveDecoder::GetScanlineSize() const {
+uint32_t ProgressiveDecoder::GetScanlineSize() const {
   // Can't be called before basic image metadata is decoded.
   CHECK_NE(src_components_count_, 0);
   CHECK_NE(src_width_, 0);
 
-  FX_SAFE_INT32 result = src_width_;
+  FX_SAFE_UINT32 result = src_width_;
   result *= src_components_count_;
 
   return FxAlignToBoundary<4>(result).ValueOrDie();

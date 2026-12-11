@@ -10,6 +10,7 @@
 
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fx_extension.h"
+#include "core/fxcrt/to_underlying.h"
 #include "core/fxge/fontdata/chromefontdata/chromefontdata.h"
 
 namespace {
@@ -174,7 +175,7 @@ std::optional<CFX_StandardFont::Index> CFX_StandardFont::GetStandardFontIndex(
 
 // static
 ByteString CFX_StandardFont::GetCanonicalFontName(Index font) {
-  return kBase14FontNames[static_cast<size_t>(font)];
+  return kBase14FontNames[fxcrt::to_underlying(font)];
 }
 
 // static
@@ -198,7 +199,7 @@ bool CFX_StandardFont::IsFixedFont(Index font) {
 
 // static
 pdfium::span<const uint8_t> CFX_StandardFont::GetFontData(Index font) {
-  return kFoxitFonts[static_cast<size_t>(font)];
+  return kFoxitFonts[fxcrt::to_underlying(font)];
 }
 
 // static

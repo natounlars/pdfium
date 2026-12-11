@@ -245,7 +245,8 @@ RetainPtr<CPDF_Stream> CPDF_StreamParser::ReadInlineStream(
     data = ToDataVector(stream_span.first(actual_stream_size));
     pos_ += actual_stream_size;
   }
-  dict->SetNewFor<CPDF_Number>("Length", static_cast<int>(actual_stream_size));
+  dict->SetNewFor<CPDF_Number>("Length",
+                               pdfium::sign_cast<int>(actual_stream_size));
   return pdfium::MakeRetain<CPDF_Stream>(std::move(data), std::move(dict));
 }
 

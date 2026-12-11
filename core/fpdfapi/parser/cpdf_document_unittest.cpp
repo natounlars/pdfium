@@ -44,7 +44,8 @@ RetainPtr<CPDF_Dictionary> CreatePageTreeNode(RetainPtr<CPDF_Array> kids,
 RetainPtr<CPDF_Dictionary> CreateNumberedPage(size_t number) {
   auto page = pdfium::MakeRetain<CPDF_Dictionary>();
   page->SetNewFor<CPDF_Name>("Type", "Page");
-  page->SetNewFor<CPDF_Number>("PageNumbering", static_cast<int>(number));
+  page->SetNewFor<CPDF_Number>("PageNumbering",
+                               pdfium::checked_cast<int>(number));
   return page;
 }
 

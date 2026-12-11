@@ -12,6 +12,7 @@
 #include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/data_vector.h"
 #include "core/fxcrt/fx_extension.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/hash.h"
@@ -39,8 +40,9 @@ std::vector<uint8_t> HexToBytes(const std::string& hex) {
   std::vector<uint8_t> bytes;
   bytes.reserve(hex.size() / 2);
   for (size_t i = 0; i + 1 < hex.size(); i += 2) {
-    int val = 16 * FXSYS_HexCharToInt(hex[i]) + FXSYS_HexCharToInt(hex[i + 1]);
-    bytes.push_back(static_cast<uint8_t>(val));
+    uint32_t val =
+        16 * FXSYS_HexCharToInt(hex[i]) + FXSYS_HexCharToInt(hex[i + 1]);
+    bytes.push_back(pdfium::truncated_cast<uint8_t>(val));
   }
   return bytes;
 }

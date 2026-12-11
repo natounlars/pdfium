@@ -27,6 +27,7 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stl_util.h"
+#include "core/fxcrt/to_underlying.h"
 #include "core/fxge/cfx_fillrenderoptions.h"
 #include "core/fxge/cfx_font.h"
 #include "core/fxge/cfx_fontmgr.h"
@@ -474,7 +475,7 @@ void CFX_PSRenderer::SetGraphState(const CFX_GraphStateData* pGraphState) {
   fxcrt::ostringstream buf;
   if (!graph_state_set_ ||
       cur_graph_state_.line_cap() != pGraphState->line_cap()) {
-    buf << static_cast<int>(pGraphState->line_cap()) << " J\n";
+    buf << fxcrt::to_underlying(pGraphState->line_cap()) << " J\n";
   }
   if (!graph_state_set_ ||
       cur_graph_state_.dash_array() != pGraphState->dash_array()) {
@@ -486,7 +487,7 @@ void CFX_PSRenderer::SetGraphState(const CFX_GraphStateData* pGraphState) {
   }
   if (!graph_state_set_ ||
       cur_graph_state_.line_join() != pGraphState->line_join()) {
-    buf << static_cast<int>(pGraphState->line_join()) << " j\n";
+    buf << fxcrt::to_underlying(pGraphState->line_join()) << " j\n";
   }
   if (!graph_state_set_ ||
       cur_graph_state_.line_width() != pGraphState->line_width()) {

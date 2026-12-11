@@ -74,7 +74,7 @@ bool RetrieveSpecificFont(FX_Charset charset,
                           LOGFONTA& lf) {
   lf = {};  // Aggregate initialization, not construction.
   static_assert(std::is_aggregate_v<std::remove_reference_t<decltype(lf)>>);
-  lf.lfCharSet = static_cast<int>(charset);
+  lf.lfCharSet = pdfium::strict_cast<int>(charset);
   lf.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
   if (pcsFontName) {
     // TODO(dsinclair): Should this be strncpy?

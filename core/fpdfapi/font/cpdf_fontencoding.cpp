@@ -1646,10 +1646,11 @@ constexpr std::array<const char*, kEncodingNamesTableSize> kZapfEncodingNames =
       nullptr, "a201",  "a183",  "a184",  "a197",  "a185",  "a194",  "a198",
       "a186",  "a195",  "a187",  "a188",  "a189",  "a190",  "a191",  nullptr}};
 
-uint32_t PDF_FindCode(pdfium::span<const uint16_t> pCodes, uint16_t unicode) {
-  for (size_t i = 0; i < pCodes.size(); i++) {
-    if (pCodes[i] == unicode) {
-      return static_cast<uint32_t>(i);
+uint32_t PDF_FindCode(pdfium::span<const uint16_t> codes, uint16_t unicode) {
+  auto sizing = pdfium::checked_cast<uint32_t>(codes.size());
+  for (uint32_t i = 0; i < sizing; i++) {
+    if (codes[i] == unicode) {
+      return i;
     }
   }
   return 0;
@@ -1660,7 +1661,7 @@ uint32_t PDF_FindCode(pdfium::span<const uint16_t> pCodes, uint16_t unicode) {
 int CPDF_FontEncoding::CharCodeFromUnicode(wchar_t unicode) const {
   for (size_t i = 0; i < std::size(unicodes_); i++) {
     if (unicodes_[i] == unicode) {
-      return static_cast<int>(i);
+      return pdfium::checked_cast<int>(i);
     }
   }
   return -1;
@@ -1726,8 +1727,7 @@ RetainPtr<CPDF_Object> CPDF_FontEncoding::Realize(
     if (standard[i] == unicodes_[i]) {
       continue;
     }
-
-    pDiff->AppendNew<CPDF_Number>(static_cast<int>(i));
+    pDiff->AppendNew<CPDF_Number>(pdfium::checked_cast<int>(i));
     pDiff->AppendNew<CPDF_Name>(AdobeNameFromUnicode(unicodes_[i]));
   }
 

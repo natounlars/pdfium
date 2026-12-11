@@ -17,7 +17,7 @@ namespace fxcodec {
 namespace {
 
 uint8_t ReferencePaethPredictor(uint8_t a, uint8_t b, uint8_t c) {
-  int p = static_cast<int>(a) + b - c;
+  int p = pdfium::strict_cast<int>(a) + b - c;
   int pa = abs(p - a);
   int pb = abs(p - b);
   int pc = abs(p - c);

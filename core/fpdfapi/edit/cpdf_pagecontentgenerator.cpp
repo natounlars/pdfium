@@ -46,6 +46,7 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/stream_write_utils.h"
+#include "core/fxcrt/to_underlying.h"
 #include "core/fxcrt/zip.h"
 
 namespace {
@@ -829,11 +830,11 @@ void CPDF_PageContentGenerator::ProcessGraphics(fxcrt::ostringstream* buf,
   }
   CFX_GraphStateData::LineCap lineCap = pPageObj->graph_state().GetLineCap();
   if (lineCap != CFX_GraphStateData::LineCap::kButt) {
-    *buf << static_cast<int>(lineCap) << " J ";
+    *buf << fxcrt::to_underlying(lineCap) << " J ";
   }
   CFX_GraphStateData::LineJoin lineJoin = pPageObj->graph_state().GetLineJoin();
   if (lineJoin != CFX_GraphStateData::LineJoin::kMiter) {
-    *buf << static_cast<int>(lineJoin) << " j ";
+    *buf << fxcrt::to_underlying(lineJoin) << " j ";
   }
   std::vector<float> dash_array = pPageObj->graph_state().GetLineDashArray();
   if (dash_array.size()) {
@@ -908,8 +909,8 @@ void CPDF_PageContentGenerator::ProcessGraphics(fxcrt::ostringstream* buf,
 void CPDF_PageContentGenerator::ProcessDefaultGraphics(
     fxcrt::ostringstream* buf) {
   *buf << "0 0 0 RG 0 0 0 rg 1 w "
-       << static_cast<int>(CFX_GraphStateData::LineCap::kButt) << " J "
-       << static_cast<int>(CFX_GraphStateData::LineJoin::kMiter) << " j\n";
+       << fxcrt::to_underlying(CFX_GraphStateData::LineCap::kButt) << " J "
+       << fxcrt::to_underlying(CFX_GraphStateData::LineJoin::kMiter) << " j\n";
   default_graphics_name_ = GetOrCreateDefaultGraphics();
   *buf << "/" << PDF_NameEncode(default_graphics_name_) << " gs ";
 }
@@ -997,7 +998,7 @@ void CPDF_PageContentGenerator::ProcessText(fxcrt::ostringstream* buf,
 
   *buf << "/" << PDF_NameEncode(dict_name) << " ";
   WriteFloat(*buf, pTextObj->GetFontSize()) << " Tf ";
-  *buf << static_cast<int>(pTextObj->GetTextRenderMode()) << " Tr ";
+  *buf << fxcrt::to_underlying(pTextObj->GetTextRenderMode()) << " Tr ";
 
   *buf << "[";
   ByteString text;
