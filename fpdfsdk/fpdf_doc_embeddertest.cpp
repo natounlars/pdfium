@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include <array>
+#include <limits>
 #include <set>
 #include <string>
 #include <vector>
@@ -850,9 +851,9 @@ TEST_F(FPDFDocEmbedderTest, GetFileIdentifier) {
   ASSERT_TRUE(OpenDocument("split_streams.pdf"));
   static constexpr size_t kMd5Length = 17;
   char buf[kMd5Length];
-  EXPECT_EQ(0u,
-            FPDF_GetFileIdentifier(document(), static_cast<FPDF_FILEIDTYPE>(-1),
-                                   buf, sizeof(buf)));
+  EXPECT_EQ(0u, FPDF_GetFileIdentifier(
+                    document(), std::numeric_limits<FPDF_FILEIDTYPE>::max(),
+                    buf, sizeof(buf)));
   EXPECT_EQ(0u,
             FPDF_GetFileIdentifier(document(), static_cast<FPDF_FILEIDTYPE>(2),
                                    buf, sizeof(buf)));

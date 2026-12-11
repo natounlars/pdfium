@@ -233,7 +233,7 @@ struct CheckedDivOp<T, U> {
     if (std::is_signed_v<T> && std::is_signed_v<U> &&
         kIsTypeInRangeForNumericType<T, Promotion> &&
         static_cast<Promotion>(x) == std::numeric_limits<Promotion>::lowest() &&
-        y == static_cast<U>(-1)) [[unlikely]] {
+        y == std::numeric_limits<U>::max()) [[unlikely]] {
       return false;
     }
 
@@ -270,7 +270,7 @@ struct CheckedModOp<T, U> {
     if (std::is_signed_v<T> && std::is_signed_v<U> &&
         kIsTypeInRangeForNumericType<T, Promotion> &&
         static_cast<Promotion>(x) == std::numeric_limits<Promotion>::lowest() &&
-        y == static_cast<U>(-1)) [[unlikely]] {
+        y == std::numeric_limits<U>::max()) [[unlikely]] {
       *result = 0;
       return true;
     }

@@ -6,6 +6,7 @@
 
 #include "core/fxcrt/cfx_fileaccess_stream.h"
 
+#include <limits>
 #include <utility>
 
 // static
@@ -41,7 +42,8 @@ bool CFX_FileAccessStream::ReadBlockAtOffset(pdfium::span<uint8_t> buffer,
 }
 
 bool CFX_FileAccessStream::WriteBlock(pdfium::span<const uint8_t> buffer) {
-  if (file_->SetPosition(GetSize()) == static_cast<FX_FILESIZE>(-1)) {
+  if (file_->SetPosition(GetSize()) ==
+      std::numeric_limits<FX_FILESIZE>::max()) {
     return false;
   }
   return file_->Write(buffer);

@@ -7,6 +7,7 @@
 #include "xfa/fgas/layout/cfgas_rtfbreak.h"
 
 #include <algorithm>
+#include <limits>
 
 #include "build/build_config.h"
 #include "core/fxcrt/check.h"
@@ -386,7 +387,7 @@ bool CFGAS_RTFBreak::EndBreakSplitLine(CFGAS_BreakLine* pNextLine,
   CFGAS_BreakPiece tp;
   tp.SetChars(&cur_line_->line_chars_);
   bool bNew = true;
-  uint32_t dwIdentity = static_cast<uint32_t>(-1);
+  uint32_t dwIdentity = std::numeric_limits<uint32_t>::max();
   int32_t iLast = fxcrt::CollectionSize<int32_t>(cur_line_->line_chars_) - 1;
   int32_t j = 0;
   for (int32_t i = 0; i <= iLast;) {
@@ -457,7 +458,7 @@ std::deque<CFGAS_Break::TPO> CFGAS_RTFBreak::EndBreakBidiLine(
   int32_t iBidiLevel = -1;
   int32_t iCharWidth;
   std::deque<TPO> tpos;
-  uint32_t dwIdentity = static_cast<uint32_t>(-1);
+  uint32_t dwIdentity = std::numeric_limits<uint32_t>::max();
   int32_t i = 0;
   int32_t j = 0;
   int32_t iCount = fxcrt::CollectionSize<int32_t>(cur_line_->line_chars_);

@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <array>
 #include <iterator>
+#include <limits>
 #include <memory>
 #include <type_traits>
 #include <utility>
@@ -387,7 +388,7 @@ uint16_t FX_GetCodePageBit(FX_CodePage wCodePage) {
       return static_cast<uint16_t>(i);
     }
   }
-  return static_cast<uint16_t>(-1);
+  return std::numeric_limits<uint16_t>::max();
 }
 
 uint16_t FX_GetUnicodeBit(wchar_t wcUnicode) {
@@ -489,9 +490,9 @@ int32_t CalcPenalty(CFGAS_FontDescriptor* pInstalled,
 
   uint16_t wBit =
       (wCodePage == FX_CodePage::kDefANSI || wCodePage == FX_CodePage::kFailure)
-          ? static_cast<uint16_t>(-1)
+          ? std::numeric_limits<uint16_t>::max()
           : FX_GetCodePageBit(wCodePage);
-  if (wBit != static_cast<uint16_t>(-1)) {
+  if (wBit != std::numeric_limits<uint16_t>::max()) {
     DCHECK_LT(wBit, 64);
     if ((pInstalled->csb_[wBit / 32] & (1 << (wBit % 32))) == 0) {
       nPenalty += 0xFFFF;
