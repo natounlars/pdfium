@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04a7fc7_6e86f3dd",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-11T16:04:26Z",
+      "side": 1,
+      "message": "Yep, done as it prevents comparisons between uint32_t and assigning a size_t as a uint32_t and stuff like that.",
+      "parentUuid": "26b661ce_83eea700",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 419,
+        "endChar": 12
+      },
+      "revId": "9cf9a80ccdb3e7b9613e94585aadbe1a6ce2ed6c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3338c5d_30f06039",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-12-08T19:18:35Z",
       "side": 1,
       "message": "Pre-existing, but might as well fix correctly: `count * 5` can have an unsigned integer overflow before the checked_cast() call. Something like `pdfium::CheckMul(count, 5).ValueOrDie\u003cuint32_t\u003e()` will detect that and properly trigger a check failure.",
+      "revId": "9cf9a80ccdb3e7b9613e94585aadbe1a6ce2ed6c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88dd3b34_fc058241",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-11T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3338c5d_30f06039",
       "revId": "9cf9a80ccdb3e7b9613e94585aadbe1a6ce2ed6c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
