@@ -41,6 +41,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c18162c_24a4ed6f",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T22:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d8950d5_5445e720",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "36921951e7dd31b69ac43128290663eea0a586bd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518bb2aa_e838a2d8",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-12-11T18:49:08Z",
       "side": 1,
       "message": "ask the bot to explain why this doesn\u0027t always occur.  Otheriwse we could keep the None \u003d\u003e which seems better.",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "36921951e7dd31b69ac43128290663eea0a586bd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edaa6c10_bb3d10d8",
+        "filename": "core/fxcodec/png/rust_png_ffi.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T22:49:13Z",
+      "side": 1,
+      "message": "The concern is XFA_LoadImageData() eventually calling into FFI_OpenFile, where an embedder can provide an implementation that returns different data on different reads. Since FFI_OpenFile is effectively never used, reverted this part.",
+      "parentUuid": "518bb2aa_e838a2d8",
       "range": {
         "startLine": 71,
         "startChar": 16,
