@@ -21,6 +21,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b51a5ad7_a739c589",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T19:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a83b3b63_03b61901",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "802dcd2a_f09584f9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -91,6 +109,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3cb17d2a_f330c3e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T19:46:34Z",
+      "side": 1,
+      "message": "Feel free to add more test cases if interested.",
+      "parentUuid": "045379c9_be4ee50c",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecf8ba40_e83690f0",
         "filename": "testing/resources/bug_588752146.in",
         "patchSetId": 1
@@ -124,6 +160,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67838115_be4d6ef4",
+        "filename": "testing/resources/bug_588752146.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T19:46:34Z",
+      "side": 1,
+      "message": "No sure either. This is just effectively what\u0027s in the bug report.",
+      "parentUuid": "a124a2f4_380b19d9",
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ea92405_36f0ecd9",
@@ -138,6 +192,24 @@
       "side": 1,
       "message": "Should this use a different string (e.g., `(Baz) Tj`) so the post-fix test proves `/ActualText` was used instead of falling back to the literal `Tj` text?",
       "isAi": true,
+      "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66df635_c7928d12",
+        "filename": "testing/resources/bug_588752146.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T19:46:34Z",
+      "side": 1,
+      "message": "Sure, why not.",
+      "parentUuid": "0ea92405_36f0ecd9",
       "revId": "ba4d0675cf009b88184295e558dc5029460a2a0c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
