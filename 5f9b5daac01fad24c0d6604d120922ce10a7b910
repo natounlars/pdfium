@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671304e6_9483420e",
+        "filename": "third_party/harfbuzz/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-11T18:05:40Z",
+      "side": 0,
+      "message": "Nit: should we add this bug to the CL description?",
+      "range": {
+        "startLine": 418,
+        "startChar": 23,
+        "endLine": 418,
+        "endChar": 32
+      },
+      "revId": "5f9b5daac01fad24c0d6604d120922ce10a7b910",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
