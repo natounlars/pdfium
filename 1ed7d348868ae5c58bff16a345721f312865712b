@@ -33,6 +33,40 @@
       "message": "Hi Lei,\n\nWould you be willing to take a quick look at this too? I originally tried to do this without limiting height, but that CL got too big (see prior patchsets), so I shrunk it back down to just this simpler fix.\n\nThanks,\nPeter",
       "revId": "1ed7d348868ae5c58bff16a345721f312865712b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "491d1014_785e2dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-11T19:41:59Z",
+      "side": 1,
+      "message": "Thanks!\n\n(Sorry for missing it, I see reviews to my @google less well.)",
+      "revId": "1ed7d348868ae5c58bff16a345721f312865712b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d790d92_62ed8a8c",
+        "filename": "core/fxcodec/jpx/cjpx_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-11T19:41:59Z",
+      "side": 1,
+      "message": "nit: instead of\n\n```\nimage_.reset(new);\nif (condition) {\n  image_.reset()\n  return false;\n}\n```\n\nI\u0027d do\n\n```\nif (condition) {\n  return false;\n}\nimage_.reset(new);\n```",
+      "revId": "1ed7d348868ae5c58bff16a345721f312865712b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
