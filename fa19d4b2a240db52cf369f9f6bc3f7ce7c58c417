@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5e04c4_01404c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T18:29:32Z",
+      "side": 1,
+      "message": "And if we were to enable Rust, then ...",
+      "revId": "fa19d4b2a240db52cf369f9f6bc3f7ce7c58c417",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
