@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e35bc0_e0230420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T05:25:48Z",
+      "side": 1,
+      "message": "Can\u0027t pass CQ yet, but the CQ recipe is going to change to match this requirement in its own CL chain.",
+      "revId": "938ff4e6a54c93db5585e5d146fb3e73c3376edc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
