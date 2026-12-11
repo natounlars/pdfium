@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d463821_c53398eb",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-11T16:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb113143_692cffe0",
+      "revId": "2babb808855ec0d3b432a256f7bed5b31819258c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ae9e744_4dfa8840",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-10T04:30:56Z",
       "side": 1,
       "message": "There should also be calls to FPDFAnnot_SetGoToAction() to test the error handling code paths.",
+      "revId": "2babb808855ec0d3b432a256f7bed5b31819258c",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4dfaa7_f04f2055",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 3922,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-11T16:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae9e744_4dfa8840",
       "revId": "2babb808855ec0d3b432a256f7bed5b31819258c",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
