@@ -89,6 +89,24 @@
       "parentUuid": "609e23e7_84ecbd73",
       "revId": "6cd31cb29beee3729df77631d4f82fd00a25d7ab",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311e203f_34c420d5",
+        "filename": "third_party/harfbuzz/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-11T20:10:34Z",
+      "side": 1,
+      "message": "I\u0027ll upload this CL accordingly when I get a chance.",
+      "parentUuid": "767cfba1_eaf06f84",
+      "revId": "6cd31cb29beee3729df77631d4f82fd00a25d7ab",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
