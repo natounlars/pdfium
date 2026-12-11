@@ -366,7 +366,7 @@ void sycc422_to_rgb(opj_image_t* img) {
   UNSAFE_TODO({
     for (uint32_t i = 0; i < maxh; ++i) {
       OPJ_UINT32 j;
-      for (j = 0; j < (maxw & ~static_cast<OPJ_UINT32>(1)); j += 2) {
+      for (j = 0; j < (maxw & ~OPJ_UINT32{1}); j += 2) {
         sycc_to_rgb(offset, upb, *y++, *cb, *cr, r++, g++, b++);
         sycc_to_rgb(offset, upb, *y++, *cb++, *cr++, r++, g++, b++);
       }
