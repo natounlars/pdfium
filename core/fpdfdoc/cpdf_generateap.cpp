@@ -933,8 +933,8 @@ ByteString GenerateListBoxAP(const CPDF_Dictionary* annot_dict,
       bool is_selected = false;
       if (selections) {
         for (size_t s = 0, ssz = selections->size(); s < ssz; s++) {
-          int value = selections->GetIntegerAt(s);
-          if (value >= 0 && i == static_cast<size_t>(value)) {
+          auto value = pdfium::try_cast<size_t>(selections->GetIntegerAt(s));
+          if (value.has_value() && value.value() == i) {
             is_selected = true;
             break;
           }

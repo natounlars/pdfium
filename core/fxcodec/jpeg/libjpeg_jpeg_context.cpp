@@ -84,7 +84,7 @@ LibjpegJpegContext::~LibjpegJpegContext() {
 }
 
 FX_FILESIZE LibjpegJpegContext::GetAvailInput() const {
-  return static_cast<FX_FILESIZE>(common_.source_mgr.bytes_in_buffer);
+  return pdfium::checked_cast<FX_FILESIZE>(common_.source_mgr.bytes_in_buffer);
 }
 
 void LibjpegJpegContext::Input(RetainPtr<CFX_CodecMemory> codec_memory) {

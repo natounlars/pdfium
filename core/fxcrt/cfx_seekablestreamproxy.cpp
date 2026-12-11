@@ -77,7 +77,7 @@ void UTF16ToWChar(pdfium::span<wchar_t> buffer) {
   auto src = fxcrt::reinterpret_span<uint16_t>(buffer);
   // Perform self-intersecting copy in reverse order.
   for (size_t i = buffer.size(); i > 0; --i) {
-    buffer[i - 1] = static_cast<wchar_t>(src[i - 1]);
+    buffer[i - 1] = pdfium::strict_cast<wchar_t>(src[i - 1]);
   }
 #endif  // defined(WCHAR_T_IS_32_BIT)
 }

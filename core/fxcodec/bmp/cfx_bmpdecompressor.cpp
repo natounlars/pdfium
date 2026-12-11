@@ -153,10 +153,10 @@ ProgressiveDecoderContext::Status CFX_BmpDecompressor::ReadBmpHeaderIfh() {
     bit_counts_ = fxcrt::FromLE16(bmp_info_header.biBitCount);
     compress_flag_ = fxcrt::FromLE32(bmp_info_header.biCompression);
     color_used_ = fxcrt::FromLE32(bmp_info_header.biClrUsed);
-    dpi_x_ =
-        static_cast<int32_t>(fxcrt::FromLE32(bmp_info_header.biXPelsPerMeter));
-    dpi_y_ =
-        static_cast<int32_t>(fxcrt::FromLE32(bmp_info_header.biYPelsPerMeter));
+    dpi_x_ = pdfium::sign_cast<int32_t>(
+        fxcrt::FromLE32(bmp_info_header.biXPelsPerMeter));
+    dpi_y_ = pdfium::sign_cast<int32_t>(
+        fxcrt::FromLE32(bmp_info_header.biYPelsPerMeter));
 
     int32_t signed_height = fxcrt::FromLE32(bmp_info_header.biHeight);
     if (!SetHeight(signed_height)) {

@@ -134,7 +134,7 @@ int CFX_CTTGSUBTable::GetCoverageIndex(const CoverageFormat& coverage,
     int i = 0;
     const auto& glyph_array = std::get<DataVector<uint16_t>>(coverage);
     for (const auto& glyph : glyph_array) {
-      if (static_cast<uint32_t>(glyph) == g) {
+      if (glyph == g) {
         return i;
       }
       ++i;
@@ -163,7 +163,7 @@ uint8_t CFX_CTTGSUBTable::GetUInt8(pdfium::span<const uint8_t>& p) const {
 int16_t CFX_CTTGSUBTable::GetInt16(pdfium::span<const uint8_t>& p) const {
   uint16_t ret = fxcrt::GetUInt16MSBFirst(p.first<2u>());
   p = p.subspan<2u>();
-  return static_cast<int16_t>(ret);
+  return pdfium::sign_cast<int16_t>(ret);
 }
 
 uint16_t CFX_CTTGSUBTable::GetUInt16(pdfium::span<const uint8_t>& p) const {
@@ -175,7 +175,7 @@ uint16_t CFX_CTTGSUBTable::GetUInt16(pdfium::span<const uint8_t>& p) const {
 int32_t CFX_CTTGSUBTable::GetInt32(pdfium::span<const uint8_t>& p) const {
   uint32_t ret = fxcrt::GetUInt32MSBFirst(p.first<4u>());
   p = p.subspan<4u>();
-  return static_cast<int32_t>(ret);
+  return fxcrt::sign_cast<int32_t>(ret);
 }
 
 uint32_t CFX_CTTGSUBTable::GetUInt32(pdfium::span<const uint8_t>& p) const {

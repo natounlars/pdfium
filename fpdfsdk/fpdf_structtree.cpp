@@ -76,12 +76,16 @@ FPDF_StructTree_CountChildren(FPDF_STRUCTTREE struct_tree) {
 FPDF_EXPORT FPDF_STRUCTELEMENT FPDF_CALLCONV
 FPDF_StructTree_GetChildAtIndex(FPDF_STRUCTTREE struct_tree, int index) {
   CPDF_StructTree* tree = CPDFStructTreeFromFPDFStructTree(struct_tree);
-  if (!tree || index < 0 ||
-      static_cast<size_t>(index) >= tree->CountTopElements()) {
+  if (!tree) {
+    return nullptr;
+  }
+  auto maybe_size = pdfium::try_cast<size_t>(index);
+  if (!maybe_size.has_value() ||
+      maybe_size.value() >= tree->CountTopElements()) {
     return nullptr;
   }
   return FPDFStructElementFromCPDFStructElement(
-      tree->GetTopElement(static_cast<size_t>(index)));
+      tree->GetTopElement(maybe_size.value()));
 }
 
 FPDF_EXPORT unsigned long FPDF_CALLCONV

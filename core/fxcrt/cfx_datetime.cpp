@@ -61,8 +61,8 @@ int64_t DateToDays(int32_t iYear,
     iDays -= DaysInYear(iYear);
     iYear++;
   }
-  return iDays + static_cast<int64_t>(iYear) * 365 + iYear / 4 - iYear / 100 +
-         iYear / 400;
+  return iDays + pdfium::strict_cast<int64_t>(iYear) * 365 + iYear / 4 -
+         iYear / 100 + iYear / 400;
 }
 
 }  // namespace

@@ -49,7 +49,7 @@ FPDFPage_GetDecodedThumbnailData(FPDF_PAGE page,
   return DecodeStreamMaybeCopyAndReturnLength(
       std::move(thumb_stream),
       UNSAFE_BUFFERS(pdfium::span(static_cast<uint8_t*>(buffer),
-                                  static_cast<size_t>(buflen))));
+                                  pdfium::strict_cast<size_t>(buflen))));
 }
 
 FPDF_EXPORT unsigned long FPDF_CALLCONV
@@ -66,7 +66,7 @@ FPDFPage_GetRawThumbnailData(FPDF_PAGE page,
   return GetRawStreamMaybeCopyAndReturnLength(
       std::move(thumb_stream),
       UNSAFE_BUFFERS(pdfium::span(static_cast<uint8_t*>(buffer),
-                                  static_cast<size_t>(buflen))));
+                                  pdfium::strict_cast<size_t>(buflen))));
 }
 
 FPDF_EXPORT FPDF_BITMAP FPDF_CALLCONV

@@ -122,14 +122,12 @@ std::vector<CrossRefStreamIndexEntry> GetCrossRefStreamIndices(
         continue;
       }
 
-      int nStartNum = pStartNumObj->GetInteger();
-      int nCount = pCountObj->GetInteger();
-      if (nStartNum < 0 || nCount <= 0) {
+      auto start_num = pdfium::try_cast<uint32_t>(pStartNumObj->GetInteger());
+      auto count = pdfium::try_cast<uint32_t>(pCountObj->GetInteger());
+      if (!start_num.has_value() || !count.has_value()) {
         continue;
       }
-
-      indices.push_back(
-          {static_cast<uint32_t>(nStartNum), static_cast<uint32_t>(nCount)});
+      indices.push_back({start_num.value(), count.value()});
     }
   }
 
@@ -216,7 +214,7 @@ bool CPDF_Parser::ParseFileVersion() {
     return false;
   }
 
-  wchar_t wch = static_cast<wchar_t>(ch);
+  wchar_t wch = pdfium::strict_cast<wchar_t>(ch);
   if (FXSYS_IsDecimalDigit(wch)) {
     file_version_ = FXSYS_DecimalCharToInt(wch) * 10;
   }
@@ -225,7 +223,7 @@ bool CPDF_Parser::ParseFileVersion() {
     return false;
   }
 
-  wch = static_cast<wchar_t>(ch);
+  wch = pdfium::strict_cast<wchar_t>(ch);
   if (FXSYS_IsDecimalDigit(wch)) {
     file_version_ += FXSYS_DecimalCharToInt(wch);
   }

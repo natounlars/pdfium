@@ -193,8 +193,8 @@ bool JpegModule::JpegEncode(const RetainPtr<const CFX_DIBBase>& pSource,
   }
 
   *dest_size =
-      dest_buf_length -
-      static_cast<size_t>(compress_common.common.dest_mgr.free_in_buffer);
+      dest_buf_length - pdfium::checked_cast<size_t>(
+                            compress_common.common.dest_mgr.free_in_buffer);
   *dest_buf = local_dest.release();
   return true;
 }

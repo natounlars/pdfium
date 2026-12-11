@@ -923,7 +923,7 @@ uint32_t CPDF_ICCBasedCS::v_Load(CPDF_Document* doc,
   }
 
   // Safe to cast, as the value just got validated.
-  const uint32_t nComponents = static_cast<uint32_t>(nDictComponents);
+  const uint32_t nComponents = pdfium::sign_cast<uint32_t>(nDictComponents);
   profile_ = CPDF_DocPageData::FromDocument(doc)->GetIccProfile(pStream);
   if (!profile_) {
     return 0;

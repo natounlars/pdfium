@@ -28,6 +28,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_string_wrappers.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/to_underlying.h"
 #include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
 #include "fpdfsdk/cpdfsdk_annot.h"
@@ -607,12 +608,12 @@ bool CPDFSDK_InteractiveForm::IsNeedHighLight(FormFieldType fieldType) const {
   // For the XFA fields, we need to return if the specific field type has
   // highlight enabled or if the general XFA field type has it enabled.
   if (IsFormFieldTypeXFA(fieldType)) {
-    if (!needs_highlight_[static_cast<size_t>(fieldType)]) {
-      return needs_highlight_[static_cast<size_t>(FormFieldType::kXFA)];
+    if (!needs_highlight_[fxcrt::to_underlying(fieldType)]) {
+      return needs_highlight_[fxcrt::to_underlying(FormFieldType::kXFA)];
     }
   }
 #endif  // PDF_ENABLE_XFA
-  return needs_highlight_[static_cast<size_t>(fieldType)];
+  return needs_highlight_[fxcrt::to_underlying(fieldType)];
 }
 
 void CPDFSDK_InteractiveForm::RemoveAllHighLights() {
@@ -625,9 +626,8 @@ void CPDFSDK_InteractiveForm::SetHighlightColor(FX_COLORREF clr,
   if (fieldType == FormFieldType::kUnknown) {
     return;
   }
-
-  highlight_color_[static_cast<size_t>(fieldType)] = clr;
-  needs_highlight_[static_cast<size_t>(fieldType)] = true;
+  highlight_color_[pdfium::strict_cast<size_t>(fieldType)] = clr;
+  needs_highlight_[pdfium::strict_cast<size_t>(fieldType)] = true;
 }
 
 void CPDFSDK_InteractiveForm::SetAllHighlightColors(FX_COLORREF clr) {

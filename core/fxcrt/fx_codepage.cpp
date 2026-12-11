@@ -13,6 +13,7 @@
 
 #include "build/build_config.h"
 #include "core/fxcrt/numerics/safe_math.h"
+#include "core/fxcrt/to_underlying.h"
 
 #if BUILDFLAG(IS_WIN)
 #include <windows.h>
@@ -246,37 +247,37 @@ FX_Charset FX_GetCharsetFromCodePage(FX_CodePage codepage) {
 
 FX_Charset FX_GetCharsetFromInt(int value) {
   switch (value) {
-    case static_cast<int>(FX_Charset::kANSI):
-    case static_cast<int>(FX_Charset::kDefault):
-    case static_cast<int>(FX_Charset::kSymbol):
-    case static_cast<int>(FX_Charset::kMAC_Roman):
-    case static_cast<int>(FX_Charset::kMAC_ShiftJIS):
-    case static_cast<int>(FX_Charset::kMAC_Korean):
-    case static_cast<int>(FX_Charset::kMAC_ChineseSimplified):
-    case static_cast<int>(FX_Charset::kMAC_ChineseTraditional):
-    case static_cast<int>(FX_Charset::kMAC_Hebrew):
-    case static_cast<int>(FX_Charset::kMAC_Arabic):
-    case static_cast<int>(FX_Charset::kMAC_Greek):
-    case static_cast<int>(FX_Charset::kMAC_Turkish):
-    case static_cast<int>(FX_Charset::kMAC_Thai):
-    case static_cast<int>(FX_Charset::kMAC_EasternEuropean):
-    case static_cast<int>(FX_Charset::kMAC_Cyrillic):
-    case static_cast<int>(FX_Charset::kShiftJIS):
-    case static_cast<int>(FX_Charset::kHangul):
-    case static_cast<int>(FX_Charset::kJohab):
-    case static_cast<int>(FX_Charset::kChineseSimplified):
-    case static_cast<int>(FX_Charset::kChineseTraditional):
-    case static_cast<int>(FX_Charset::kMSWin_Greek):
-    case static_cast<int>(FX_Charset::kMSWin_Turkish):
-    case static_cast<int>(FX_Charset::kMSWin_Vietnamese):
-    case static_cast<int>(FX_Charset::kMSWin_Hebrew):
-    case static_cast<int>(FX_Charset::kMSWin_Arabic):
-    case static_cast<int>(FX_Charset::kMSWin_Baltic):
-    case static_cast<int>(FX_Charset::kMSWin_Cyrillic):
-    case static_cast<int>(FX_Charset::kThai):
-    case static_cast<int>(FX_Charset::kMSWin_EasternEuropean):
-    case static_cast<int>(FX_Charset::kUS):
-    case static_cast<int>(FX_Charset::kOEM):
+    case fxcrt::to_underlying(FX_Charset::kANSI):
+    case fxcrt::to_underlying(FX_Charset::kDefault):
+    case fxcrt::to_underlying(FX_Charset::kSymbol):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Roman):
+    case fxcrt::to_underlying(FX_Charset::kMAC_ShiftJIS):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Korean):
+    case fxcrt::to_underlying(FX_Charset::kMAC_ChineseSimplified):
+    case fxcrt::to_underlying(FX_Charset::kMAC_ChineseTraditional):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Hebrew):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Arabic):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Greek):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Turkish):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Thai):
+    case fxcrt::to_underlying(FX_Charset::kMAC_EasternEuropean):
+    case fxcrt::to_underlying(FX_Charset::kMAC_Cyrillic):
+    case fxcrt::to_underlying(FX_Charset::kShiftJIS):
+    case fxcrt::to_underlying(FX_Charset::kHangul):
+    case fxcrt::to_underlying(FX_Charset::kJohab):
+    case fxcrt::to_underlying(FX_Charset::kChineseSimplified):
+    case fxcrt::to_underlying(FX_Charset::kChineseTraditional):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_Greek):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_Turkish):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_Vietnamese):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_Hebrew):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_Arabic):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_Baltic):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_Cyrillic):
+    case fxcrt::to_underlying(FX_Charset::kThai):
+    case fxcrt::to_underlying(FX_Charset::kMSWin_EasternEuropean):
+    case fxcrt::to_underlying(FX_Charset::kUS):
+    case fxcrt::to_underlying(FX_Charset::kOEM):
       return static_cast<FX_Charset>(value);
     default:
       return FX_Charset::kANSI;

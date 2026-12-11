@@ -295,17 +295,17 @@ void CPDF_Image::SetImage(const RetainPtr<CFX_DIBitmap>& pBitmap) {
   DataVector<uint8_t> dest_buf(Fx2DSizeOrDie(dest_pitch, BitmapHeight));
   pdfium::span<uint8_t> dest_span = pdfium::span(dest_buf);
   pdfium::span<const uint8_t> src_span = pBitmap->GetBuffer();
-  const int32_t src_pitch = pBitmap->GetPitch();
+  const uint32_t src_pitch = pBitmap->GetPitch();
   if (bCopyWithoutAlpha) {
     for (int32_t i = 0; i < BitmapHeight; i++) {
       dest_span = fxcrt::spancpy(dest_span, src_span.first(dest_pitch));
-      src_span = src_span.subspan(static_cast<size_t>(src_pitch));
+      src_span = src_span.subspan(src_pitch);
     }
   } else if (bpp == 24) {
     for (int32_t row = 0; row < BitmapHeight; row++) {
       fxcodec::ReverseRGB(dest_span, src_span, BitmapWidth);
       dest_span = dest_span.subspan(dest_pitch);
-      src_span = src_span.subspan(static_cast<size_t>(src_pitch));
+      src_span = src_span.subspan(src_pitch);
     }
   } else {
 #if defined(PDF_USE_LIBYUV)
@@ -325,7 +325,7 @@ void CPDF_Image::SetImage(const RetainPtr<CFX_DIBitmap>& pBitmap) {
         output.blue = input.blue;
       }
       dest_span = dest_span.subspan(dest_pitch);
-      src_span = src_span.subspan(static_cast<size_t>(src_pitch));
+      src_span = src_span.subspan(src_pitch);
     }
 #endif
   }

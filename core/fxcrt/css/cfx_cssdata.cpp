@@ -74,7 +74,7 @@ const CFX_CSSData::Property* CFX_CSSData::GetPropertyByName(
 
 const CFX_CSSData::Property* CFX_CSSData::GetPropertyByEnum(
     CFX_CSSProperty property) {
-  auto index = static_cast<size_t>(property);
+  auto index = pdfium::to_underlying(property);
   CHECK_LT(index, std::size(kPropertyTable));
   // SAFETY: CHECK() on previous line ensures index is in bounds.
   return UNSAFE_BUFFERS(&kPropertyTable[index]);

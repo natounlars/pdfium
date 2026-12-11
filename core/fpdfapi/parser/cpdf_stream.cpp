@@ -126,8 +126,9 @@ void CPDF_Stream::SetDataFromStringstreamAndRemoveFilter(
     SetDataAndRemoveFilter({});
     return;
   }
-  SetDataAndRemoveFilter(pdfium::as_byte_span(stream->str())
-                             .first(static_cast<size_t>(stream->tellp())));
+  SetDataAndRemoveFilter(
+      pdfium::as_byte_span(stream->str())
+          .first(pdfium::checked_cast<size_t>(stream->tellp())));
 }
 
 void CPDF_Stream::SetData(pdfium::span<const uint8_t> pData) {
@@ -147,7 +148,7 @@ void CPDF_Stream::SetDataFromStringstream(fxcrt::ostringstream* stream) {
     return;
   }
   SetData(pdfium::as_byte_span(stream->str())
-              .first(static_cast<size_t>(stream->tellp())));
+              .first(pdfium::checked_cast<size_t>(stream->tellp())));
 }
 
 DataVector<uint8_t> CPDF_Stream::ReadAllRawData() const {

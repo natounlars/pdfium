@@ -41,6 +41,7 @@
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/scoped_set_insertion.h"
 #include "core/fxcrt/span.h"
+#include "core/fxcrt/to_underlying.h"
 #include "core/fxge/cfx_charmap_resolver.h"
 #include "core/fxge/cfx_font.h"
 #include "core/fxge/cfx_standardfont.h"
@@ -656,7 +657,7 @@ RetainPtr<CPDF_Font> CPDF_DocPageData::AddWindowsFont(LOGFONTA* pLogFont) {
       (pLogFont->lfPitchAndFamily & 3) == FIXED_PITCH,
       (pLogFont->lfPitchAndFamily & 0xf8) == FF_ROMAN,
       (pLogFont->lfPitchAndFamily & 0xf8) == FF_SCRIPT,
-      pLogFont->lfCharSet == static_cast<int>(FX_Charset::kSymbol));
+      pLogFont->lfCharSet == pdfium::to_underlying(FX_Charset::kSymbol));
 
   const FX_Charset eCharset = FX_GetCharsetFromInt(pLogFont->lfCharSet);
   const bool bCJK = FX_CharSetIsCJK(eCharset);

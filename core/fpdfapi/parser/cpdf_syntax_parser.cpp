@@ -272,12 +272,12 @@ ByteString CPDF_SyntaxParser::ReadString() {
         if (ch == '\\') {
           status = ReadStatus::kBackslash;
         } else {
-          buf += static_cast<char>(ch);
+          buf += pdfium::sign_cast<char>(ch);
         }
         break;
       case ReadStatus::kBackslash:
         if (FXSYS_IsOctalDigit(ch)) {
-          iEscCode = FXSYS_DecimalCharToInt(static_cast<wchar_t>(ch));
+          iEscCode = FXSYS_DecimalCharToInt(pdfium::strict_cast<wchar_t>(ch));
           status = ReadStatus::kOctal;
           break;
         }
@@ -296,14 +296,14 @@ ByteString CPDF_SyntaxParser::ReadString() {
         } else if (ch == 'f') {
           buf += '\f';
         } else if (ch != '\n') {
-          buf += static_cast<char>(ch);
+          buf += pdfium::sign_cast<char>(ch);
         }
         status = ReadStatus::kNormal;
         break;
       case ReadStatus::kOctal:
         if (FXSYS_IsOctalDigit(ch)) {
-          iEscCode =
-              iEscCode * 8 + FXSYS_DecimalCharToInt(static_cast<wchar_t>(ch));
+          iEscCode = iEscCode * 8 +
+                     FXSYS_DecimalCharToInt(pdfium::strict_cast<wchar_t>(ch));
           status = ReadStatus::kFinishOctal;
         } else {
           buf += static_cast<char>(iEscCode);
@@ -883,7 +883,8 @@ RetainPtr<CPDF_Stream> CPDF_SyntaxParser::ReadStream(
   SetPos(GetPos() - 1);
 
   int numMarkers = ReadEOLMarkers(GetPos());
-  if (word_size_ == static_cast<unsigned int>(kEndObjStr.GetLength()) &&
+  if (word_size_ ==
+          pdfium::checked_cast<unsigned int>(kEndObjStr.GetLength()) &&
       numMarkers != 0 &&
       UNSAFE_TODO(memcmp(word_buffer_.data(),
                          kEndObjStr.unterminated_unsigned_str(),
@@ -1004,6 +1005,6 @@ FX_FILESIZE CPDF_SyntaxParser::FindTag(ByteStringView tag) {
 }
 
 bool CPDF_SyntaxParser::IsPositionRead(FX_FILESIZE pos) const {
-  return buf_offset_ <= pos &&
-         pos < static_cast<FX_FILESIZE>(buf_offset_ + file_buf_.size());
+  return buf_offset_ <= pos && pos < pdfium::checked_cast<FX_FILESIZE>(
+                                         buf_offset_ + file_buf_.size());
 }

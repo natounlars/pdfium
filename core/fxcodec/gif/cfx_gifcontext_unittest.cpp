@@ -162,7 +162,7 @@ TEST(CFXGifContextTest, ReadLocalScreenDescriptor) {
               context.ReadLogicalScreenDescriptor());
 
     EXPECT_EQ(sizeof(CFX_GifLocalScreenDescriptor),
-              static_cast<size_t>(context.InputBuffer()->GetPosition()));
+              context.InputBuffer()->GetPosition());
     EXPECT_EQ(0, context.width_);
     EXPECT_EQ(0, context.height_);
     EXPECT_EQ(0u, context.bc_index_);
@@ -178,7 +178,7 @@ TEST(CFXGifContextTest, ReadLocalScreenDescriptor) {
               context.ReadLogicalScreenDescriptor());
 
     EXPECT_EQ(sizeof(CFX_GifLocalScreenDescriptor),
-              static_cast<size_t>(context.InputBuffer()->GetPosition()));
+              context.InputBuffer()->GetPosition());
     EXPECT_EQ(0x000A, context.width_);
     EXPECT_EQ(0x0F00, context.height_);
     EXPECT_EQ(0u, context.bc_index_);  // bc_index_ is 0 if no global palette

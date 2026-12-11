@@ -100,8 +100,8 @@ WideString CPDFSDK_BAAnnot::GetAnnotName() const {
 }
 
 void CPDFSDK_BAAnnot::SetFlags(uint32_t nFlags) {
-  GetMutableAnnotDict()->SetNewFor<CPDF_Number>(pdfium::annotation::kF,
-                                                static_cast<int>(nFlags));
+  GetMutableAnnotDict()->SetNewFor<CPDF_Number>(
+      pdfium::annotation::kF, pdfium::sign_cast<int32_t>(nFlags));
 }
 
 uint32_t CPDFSDK_BAAnnot::GetFlags() const {

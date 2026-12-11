@@ -32,9 +32,9 @@ std::unique_ptr<LZWDecompressor> LZWDecompressor::Create(uint8_t color_exp,
 
 LZWDecompressor::LZWDecompressor(uint8_t color_exp, uint8_t code_exp)
     : code_size_(code_exp),
-      code_color_end_(static_cast<uint16_t>(1 << (color_exp + 1))),
-      code_clear_(static_cast<uint16_t>(1 << code_exp)),
-      code_end_(static_cast<uint16_t>((1 << code_exp) + 1)) {
+      code_color_end_(pdfium::checked_cast<uint16_t>(1u << (color_exp + 1))),
+      code_clear_(pdfium::checked_cast<uint16_t>(1u << code_exp)),
+      code_end_(pdfium::checked_cast<uint16_t>((1u << code_exp) + 1)) {
   ClearTable();
 }
 
@@ -152,7 +152,7 @@ void LZWDecompressor::ClearTable() {
   std::ranges::fill(code_table_, CodeEntry{});  // Aggregate initialization.
   static_assert(std::is_aggregate_v<CodeEntry>);
   for (uint16_t i = 0; i < code_clear_; i++) {
-    code_table_[i].suffix = static_cast<uint8_t>(i);
+    code_table_[i].suffix = pdfium::truncated_cast<uint8_t>(i);
   }
   decompressed_.resize(code_next_ - code_clear_ + 1);
   decompressed_next_ = 0;

@@ -328,7 +328,7 @@ uint32_t CPDF_FormField::GetFieldFlags() const {
 
 void CPDF_FormField::SetFieldFlags(uint32_t dwFlags) {
   dict_->SetNewFor<CPDF_Number>(pdfium::form_fields::kFf,
-                                static_cast<int>(dwFlags));
+                                pdfium::sign_cast<int>(dwFlags));
 }
 
 WideString CPDF_FormField::GetValue(bool bDefault) const {

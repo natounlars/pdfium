@@ -992,10 +992,12 @@ std::optional<std::array<uint32_t, 4>> CFX_Face::GetOs2UnicodeRange() {
   if (!os2) {
     return std::nullopt;
   }
-  return std::array<uint32_t, 4>{static_cast<uint32_t>(os2->ulUnicodeRange1),
-                                 static_cast<uint32_t>(os2->ulUnicodeRange2),
-                                 static_cast<uint32_t>(os2->ulUnicodeRange3),
-                                 static_cast<uint32_t>(os2->ulUnicodeRange4)};
+  return std::array<uint32_t, 4>{
+      fxcrt::truncated_cast<uint32_t>(os2->ulUnicodeRange1),
+      fxcrt::truncated_cast<uint32_t>(os2->ulUnicodeRange2),
+      fxcrt::truncated_cast<uint32_t>(os2->ulUnicodeRange3),
+      fxcrt::truncated_cast<uint32_t>(os2->ulUnicodeRange4),
+  };
 #endif  // defined(PDF_ENABLE_FREETYPE)
   NOTREACHED();
 }
@@ -1020,8 +1022,10 @@ std::optional<std::array<uint32_t, 2>> CFX_Face::GetOs2CodePageRange() {
   if (!os2) {
     return std::nullopt;
   }
-  return std::array<uint32_t, 2>{static_cast<uint32_t>(os2->ulCodePageRange1),
-                                 static_cast<uint32_t>(os2->ulCodePageRange2)};
+  return std::array<uint32_t, 2>{
+      fxcrt::truncated_cast<uint32_t>(os2->ulCodePageRange1),
+      fxcrt::truncated_cast<uint32_t>(os2->ulCodePageRange2),
+  };
 #endif  // defined(PDF_ENABLE_FREETYPE)
   NOTREACHED();
 }
@@ -1054,7 +1058,7 @@ std::optional<std::array<uint8_t, 2>> CFX_Face::GetOs2Panose() {
 int CFX_Face::GetGlyphCount() const {
 #if defined(PDF_ENABLE_FONTATIONS)
   if (CFX_GEModule::IsFontations()) {
-    return static_cast<int>(skrifa_font_->font->num_glyphs());
+    return pdfium::checked_cast<int>(skrifa_font_->font->num_glyphs());
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 #if defined(PDF_ENABLE_FREETYPE)

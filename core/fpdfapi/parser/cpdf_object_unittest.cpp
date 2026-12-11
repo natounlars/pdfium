@@ -929,7 +929,7 @@ TEST(PDFStreamTest, LengthInDictionaryOnCreate) {
   {
     auto stream = pdfium::MakeRetain<CPDF_Stream>(
         DataVector<uint8_t>(kBufSize), pdfium::MakeRetain<CPDF_Dictionary>());
-    EXPECT_EQ(static_cast<int>(kBufSize),
+    EXPECT_EQ(pdfium::sign_cast<int>(kBufSize),
               stream->GetDict()->GetIntegerFor(pdfium::stream::kLength));
   }
   // The length field should be corrected on stream create.
@@ -938,7 +938,7 @@ TEST(PDFStreamTest, LengthInDictionaryOnCreate) {
     dict->SetNewFor<CPDF_Number>(pdfium::stream::kLength, 30000);
     auto stream = pdfium::MakeRetain<CPDF_Stream>(DataVector<uint8_t>(kBufSize),
                                                   std::move(dict));
-    EXPECT_EQ(static_cast<int>(kBufSize),
+    EXPECT_EQ(pdfium::sign_cast<int>(kBufSize),
               stream->GetDict()->GetIntegerFor(pdfium::stream::kLength));
   }
 }

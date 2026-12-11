@@ -30,6 +30,7 @@
 #include "core/fxcrt/fx_memory.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/fx_unicode.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/stl_util.h"
@@ -299,7 +300,7 @@ CPDF_CIDFont* CPDF_CIDFont::AsCIDFont() {
 
 uint16_t CPDF_CIDFont::CIDFromCharCode(uint32_t charcode) const {
   return cmap_ ? cmap_->CIDFromCharCode(charcode)
-               : static_cast<uint16_t>(charcode);
+               : pdfium::truncated_cast<uint16_t>(charcode);
 }
 
 bool CPDF_CIDFont::IsVertWriting() const {
@@ -334,7 +335,7 @@ wchar_t CPDF_CIDFont::GetUnicodeFromCharCode(uint32_t charcode) const {
 
 #if BUILDFLAG(IS_WIN)
   uint8_t sequence[2] = {};
-  const int charsize = charcode < 256 ? 1 : 2;
+  const size_t charsize = charcode < 256 ? 1 : 2;
   if (charsize == 1) {
     sequence[0] = charcode;
   } else {
@@ -342,10 +343,10 @@ wchar_t CPDF_CIDFont::GetUnicodeFromCharCode(uint32_t charcode) const {
     sequence[1] = charcode % 256;
   }
   wchar_t unicode;
+  auto coding = fxcrt::to_underlying(cmap_->GetCoding());
   size_t ret = FX_MultiByteToWideChar(
-      kCharsetCodePages[static_cast<size_t>(cmap_->GetCoding())],
-      ByteStringView(
-          pdfium::span(sequence).first(static_cast<size_t>(charsize))),
+      kCharsetCodePages[strict_cast<size_t>(coding)],
+      ByteStringView(pdfium::span(sequence).first(charsize)),
       pdfium::span_from_ref(unicode));
   return ret == 1 ? unicode : 0;
 #else
@@ -396,8 +397,9 @@ uint32_t CPDF_CIDFont::CharCodeFromUnicode(wchar_t unicode) const {
   }
 #if BUILDFLAG(IS_WIN)
   uint8_t buffer[32];
+  auto coding = fxcrt::to_underlying(cmap_->GetCoding());
   size_t ret = FX_WideCharToMultiByte(
-      kCharsetCodePages[static_cast<size_t>(cmap_->GetCoding())],
+      kCharsetCodePages[pdfium::strict_cast<size_t>(coding)],
       WideStringView(unicode),
       pdfium::as_writable_chars(pdfium::span(buffer).first(4u)));
   if (ret == 1) {

@@ -21,16 +21,16 @@ constexpr int kType3MaxBlues = 16;
 
 int AdjustBlueHelper(float pos, std::vector<int>* blues) {
   float min_distance = 1000000.0f;
-  int closest_pos = -1;
-  for (int i = 0; i < static_cast<int>(blues->size()); ++i) {
+  std::optional<size_t> closest_pos;
+  for (size_t i = 0; i < blues->size(); ++i) {
     float distance = fabs(pos - static_cast<float>(blues->at(i)));
     if (distance < std::min(0.8f, min_distance)) {
       min_distance = distance;
       closest_pos = i;
     }
   }
-  if (closest_pos >= 0) {
-    return blues->at(closest_pos);
+  if (closest_pos.has_value() >= 0) {
+    return blues->at(closest_pos.value());
   }
   int new_pos = FXSYS_roundf(pos);
   if (blues->size() < kType3MaxBlues) {
