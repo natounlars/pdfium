@@ -9,6 +9,7 @@
 
 #include <limits>
 #include <memory>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -55,7 +56,7 @@ class CFDE_TextEditEngine final : public CFGAS_TxtBreak::Engine {
 
    private:
     UnownedPtr<const CFDE_TextEditEngine> const engine_;
-    int32_t current_position_ = -1;
+    std::optional<size_t> current_position_;
   };
 
   class Operation {
