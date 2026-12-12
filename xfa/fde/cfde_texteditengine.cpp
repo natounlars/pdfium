@@ -1275,40 +1275,46 @@ CFDE_TextEditEngine::Iterator::Iterator(const CFDE_TextEditEngine* engine)
 CFDE_TextEditEngine::Iterator::~Iterator() = default;
 
 void CFDE_TextEditEngine::Iterator::Next(bool bPrev) {
-  if (bPrev && current_position_ == -1) {
+  if (bPrev && !current_position_.has_value()) {
     return;
   }
-  if (!bPrev && current_position_ > -1 &&
-      static_cast<size_t>(current_position_) == engine_->GetLength()) {
+  if (!bPrev && current_position_ == engine_->GetLength()) {
     return;
   }
 
   if (bPrev) {
-    --current_position_;
+    if (current_position_.value() == 0) {
+      current_position_.reset();
+    } else {
+      --current_position_.value();
+    }
   } else {
-    ++current_position_;
+    if (!current_position_.has_value()) {
+      current_position_ = 0;
+    } else {
+      ++current_position_.value();
+    }
   }
 }
 
 wchar_t CFDE_TextEditEngine::Iterator::GetChar() const {
-  return engine_->GetChar(current_position_);
+  return current_position_.has_value()
+             ? engine_->GetChar(current_position_.value())
+             : L'\0';
 }
 
 void CFDE_TextEditEngine::Iterator::SetAt(size_t nIndex) {
-  nIndex = std::min(nIndex, engine_->GetLength());
-  current_position_ = checked_cast<int32_t>(nIndex);
+  current_position_ = std::min(nIndex, engine_->GetLength());
 }
 
 bool CFDE_TextEditEngine::Iterator::IsEOF(bool bPrev) const {
-  return bPrev ? current_position_ == -1
-               : current_position_ > -1 &&
-                     static_cast<size_t>(current_position_) ==
-                         engine_->GetLength();
+  return bPrev ? !current_position_.has_value()
+               : current_position_ == engine_->GetLength();
 }
 
 size_t CFDE_TextEditEngine::Iterator::FindNextBreakPos(bool bPrev) {
   if (IsEOF(bPrev)) {
-    return current_position_ > -1 ? current_position_ : 0;
+    return current_position_.value_or(0);
   }
 
   WordBreakProperty ePreType = WordBreakProperty::kNone;
@@ -1360,7 +1366,7 @@ size_t CFDE_TextEditEngine::Iterator::FindNextBreakPos(bool bPrev) {
     eCurType = eNextType;
     bFirst = false;
   }
-  return current_position_ > -1 ? current_position_ : 0;
+  return current_position_.value_or(0);
 }
 
 }  // namespace pdfium
