@@ -6,6 +6,7 @@
 
 #include "core/fpdfapi/parser/cpdf_array.h"
 
+#include <algorithm>
 #include <set>
 #include <utility>
 
@@ -40,6 +41,18 @@ CPDF_Object::Type CPDF_Array::GetType() const {
 
 CPDF_Array* CPDF_Array::AsMutableArray() {
   return this;
+}
+
+bool CPDF_Array::HasModifications() const {
+  return CPDF_Object::HasModifications() ||
+         std::ranges::any_of(objects_, &CPDF_Object::HasModifications);
+}
+
+void CPDF_Array::ClearModifications() {
+  CPDF_Object::ClearModifications();
+  for (auto& object : objects_) {
+    object->ClearModifications();
+  }
 }
 
 RetainPtr<CPDF_Object> CPDF_Array::Clone() const {
@@ -204,13 +217,17 @@ RetainPtr<const CPDF_String> CPDF_Array::GetStringAt(size_t index) const {
 
 void CPDF_Array::Clear() {
   CHECK(!IsLocked());
-  objects_.clear();
+  if (!objects_.empty()) {
+    objects_.clear();
+    SetModified();
+  }
 }
 
 void CPDF_Array::RemoveAt(size_t index) {
   CHECK(!IsLocked());
   if (index < objects_.size()) {
     objects_.erase(objects_.begin() + index);
+    SetModified();
   }
 }
 
@@ -227,6 +244,7 @@ void CPDF_Array::ConvertToIndirectObjectAt(size_t index,
 
   pHolder->AddIndirectObject(objects_[index]);
   objects_[index] = objects_[index]->MakeReference(pHolder);
+  SetModified();
 }
 
 void CPDF_Array::SetAt(size_t index, RetainPtr<CPDF_Object> object) {
@@ -253,6 +271,7 @@ CPDF_Object* CPDF_Array::SetAtInternal(size_t index,
 
   CPDF_Object* pRet = pObj.Get();
   objects_[index] = std::move(pObj);
+  SetModified();
   return pRet;
 }
 
@@ -268,6 +287,7 @@ CPDF_Object* CPDF_Array::InsertAtInternal(size_t index,
 
   CPDF_Object* pRet = pObj.Get();
   objects_.insert(objects_.begin() + index, std::move(pObj));
+  SetModified();
   return pRet;
 }
 
@@ -278,6 +298,7 @@ CPDF_Object* CPDF_Array::AppendInternal(RetainPtr<CPDF_Object> pObj) {
   CHECK(!pObj->IsStream());
   CPDF_Object* pRet = pObj.Get();
   objects_.push_back(std::move(pObj));
+  SetModified();
   return pRet;
 }
 

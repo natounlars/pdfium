@@ -24,8 +24,11 @@
 #include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fpdfapi/parser/cpdf_stream_acc.h"
 #include "core/fpdfapi/parser/cpdf_string.h"
+#include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/data_vector.h"
+#include "core/fxcrt/fx_coordinates.h"
+#include "core/fxcrt/fx_string_wrappers.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -1083,4 +1086,324 @@ TEST(PDFRefernceTest, MakeReferenceToReference) {
   // New reference should have same RefObjNum.
   EXPECT_EQ(original_ref->GetRefObjNum(),
             ToReference(ref_obj.Get())->GetRefObjNum());
+}
+
+TEST(PDFObjectModificationTest, NewObjectsHaveModifications) {
+  CPDF_IndirectObjectHolder holder;
+  EXPECT_TRUE(pdfium::MakeRetain<CPDF_Boolean>(true)->HasModifications());
+  EXPECT_TRUE(pdfium::MakeRetain<CPDF_Number>(1)->HasModifications());
+  EXPECT_TRUE(pdfium::MakeRetain<CPDF_String>("text")->HasModifications());
+  EXPECT_TRUE(
+      pdfium::MakeRetain<CPDF_Name>(nullptr, "Name")->HasModifications());
+  EXPECT_TRUE(pdfium::MakeRetain<CPDF_Null>()->HasModifications());
+  EXPECT_TRUE(pdfium::MakeRetain<CPDF_Array>()->HasModifications());
+  EXPECT_TRUE(pdfium::MakeRetain<CPDF_Dictionary>()->HasModifications());
+  EXPECT_TRUE(
+      pdfium::MakeRetain<CPDF_Stream>(pdfium::MakeRetain<CPDF_Dictionary>())
+          ->HasModifications());
+  EXPECT_TRUE(
+      pdfium::MakeRetain<CPDF_Reference>(&holder, 1)->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, ClearModifications) {
+  auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+  auto array = dict->SetNewFor<CPDF_Array>("Array");
+  auto number = array->AppendNew<CPDF_Number>(1);
+  auto inner_dict = array->AppendNew<CPDF_Dictionary>();
+  auto name = inner_dict->SetNewFor<CPDF_Name>("Name", "Value");
+
+  dict->ClearModifications();
+  EXPECT_FALSE(dict->HasModifications());
+  EXPECT_FALSE(array->HasModifications());
+  EXPECT_FALSE(number->HasModifications());
+  EXPECT_FALSE(inner_dict->HasModifications());
+  EXPECT_FALSE(name->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, NestedObject) {
+  auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+  auto array = dict->SetNewFor<CPDF_Array>("Array");
+  auto number = array->AppendNew<CPDF_Number>(1);
+  auto inner_dict = array->AppendNew<CPDF_Dictionary>();
+  auto name = inner_dict->SetNewFor<CPDF_Name>("Name", "Value");
+  dict->ClearModifications();
+
+  name->SetString("Other");
+  EXPECT_TRUE(name->HasModifications());
+  EXPECT_TRUE(inner_dict->HasModifications());
+  EXPECT_TRUE(array->HasModifications());
+  EXPECT_TRUE(dict->HasModifications());
+  EXPECT_FALSE(number->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, ReferencedObject) {
+  CPDF_IndirectObjectHolder holder;
+  auto target = holder.NewIndirect<CPDF_Dictionary>();
+  auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+  dict->SetNewFor<CPDF_Reference>("Target", &holder, target->GetObjNum());
+  target->ClearModifications();
+  dict->ClearModifications();
+
+  dict->GetMutableDictFor("Target")->SetNewFor<CPDF_Number>("Key", 1);
+  EXPECT_TRUE(target->HasModifications());
+  EXPECT_FALSE(dict->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, DictionaryMutators) {
+  CPDF_IndirectObjectHolder holder;
+  auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+  dict->SetNewFor<CPDF_Number>("A", 1);
+  dict->SetNewFor<CPDF_Number>("B", 2);
+  dict->SetNewFor<CPDF_Number>("C", 3);
+  dict->SetNewFor<CPDF_Number>("D", 4);
+  dict->ClearModifications();
+  ASSERT_FALSE(dict->HasModifications());
+
+  dict->SetNewFor<CPDF_Number>("E", 5);
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  dict->SetFor("A", pdfium::MakeRetain<CPDF_Number>(6));
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  dict->SetFor("A", RetainPtr<CPDF_Object>());
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  EXPECT_TRUE(dict->RemoveFor("B"));
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  dict->ReplaceKey("C", "F");
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  dict->ConvertToIndirectObjectFor("D", &holder);
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  dict->SetRectFor("Rect", CFX_FloatRect(0, 0, 1, 1));
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  dict->SetMatrixFor("Matrix", CFX_Matrix());
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  EXPECT_TRUE(dict->GetOrCreateDictFor("Dict"));
+  EXPECT_TRUE(dict->HasModifications());
+
+  dict->ClearModifications();
+  EXPECT_TRUE(dict->GetOrCreateArrayFor("Array"));
+  EXPECT_TRUE(dict->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, DictionaryOperationsWithoutChange) {
+  CPDF_IndirectObjectHolder holder;
+  auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+  dict->SetNewFor<CPDF_Number>("A", 1);
+  dict->SetNewFor<CPDF_Reference>("Ref", &holder, 10);
+  dict->SetNewFor<CPDF_Dictionary>("Dict");
+  dict->SetNewFor<CPDF_Array>("Array");
+  dict->ClearModifications();
+
+  dict->SetFor("Missing", RetainPtr<CPDF_Object>());
+  EXPECT_FALSE(dict->RemoveFor("Missing"));
+  dict->ReplaceKey("Missing", "Other");
+  dict->ReplaceKey("A", "A");
+  dict->ConvertToIndirectObjectFor("Missing", &holder);
+  dict->ConvertToIndirectObjectFor("Ref", &holder);
+  EXPECT_TRUE(dict->GetOrCreateDictFor("Dict"));
+  EXPECT_TRUE(dict->GetOrCreateArrayFor("Array"));
+  EXPECT_TRUE(dict->GetMutableObjectFor("A"));
+  EXPECT_TRUE(dict->GetMutableDictFor("Dict"));
+  EXPECT_TRUE(dict->Clone());
+  {
+    CPDF_DictionaryLocker locker(dict);
+    for (const auto& it : locker) {
+      EXPECT_TRUE(it.second);
+    }
+  }
+  EXPECT_FALSE(dict->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, ArrayMutators) {
+  CPDF_IndirectObjectHolder holder;
+  auto array = pdfium::MakeRetain<CPDF_Array>();
+  array->AppendNew<CPDF_Number>(1);
+  array->ClearModifications();
+  ASSERT_FALSE(array->HasModifications());
+
+  array->AppendNew<CPDF_Number>(2);
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->Append(pdfium::MakeRetain<CPDF_Number>(3));
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->SetNewAt<CPDF_Number>(0, 4);
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->SetAt(0, pdfium::MakeRetain<CPDF_Number>(5));
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->InsertNewAt<CPDF_Number>(0, 6);
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->InsertAt(0, pdfium::MakeRetain<CPDF_Number>(7));
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->ConvertToIndirectObjectAt(0, &holder);
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->RemoveAt(0);
+  EXPECT_TRUE(array->HasModifications());
+
+  array->ClearModifications();
+  array->Clear();
+  EXPECT_TRUE(array->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, ArrayOperationsWithoutChange) {
+  CPDF_IndirectObjectHolder holder;
+  auto array = pdfium::MakeRetain<CPDF_Array>();
+  array->AppendNew<CPDF_Number>(1);
+  array->AppendNew<CPDF_Reference>(&holder, 10);
+  array->ClearModifications();
+
+  array->RemoveAt(2);
+  EXPECT_FALSE(array->SetNewAt<CPDF_Number>(2, 3));
+  EXPECT_FALSE(array->InsertNewAt<CPDF_Number>(3, 4));
+  array->ConvertToIndirectObjectAt(1, &holder);
+  array->ConvertToIndirectObjectAt(2, &holder);
+  EXPECT_TRUE(array->GetMutableObjectAt(0));
+  EXPECT_TRUE(array->Clone());
+  {
+    CPDF_ArrayLocker locker(array);
+    for (const auto& object : locker) {
+      EXPECT_TRUE(object);
+    }
+  }
+  EXPECT_FALSE(array->HasModifications());
+
+  auto empty_array = pdfium::MakeRetain<CPDF_Array>();
+  empty_array->ClearModifications();
+  empty_array->Clear();
+  EXPECT_FALSE(empty_array->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, StreamMutators) {
+  DataVector<uint8_t> data(10);
+  auto stream = pdfium::MakeRetain<CPDF_Stream>(
+      data, pdfium::MakeRetain<CPDF_Dictionary>());
+  stream->ClearModifications();
+  ASSERT_FALSE(stream->HasModifications());
+  ASSERT_FALSE(stream->GetDict()->HasModifications());
+
+  stream->SetData(data);
+  EXPECT_TRUE(stream->HasModifications());
+
+  stream->ClearModifications();
+  stream->TakeData(DataVector<uint8_t>(5));
+  EXPECT_TRUE(stream->HasModifications());
+
+  stream->ClearModifications();
+  stream->SetDataAndRemoveFilter(data);
+  EXPECT_TRUE(stream->HasModifications());
+
+  stream->ClearModifications();
+  fxcrt::ostringstream text;
+  text << "text";
+  stream->SetDataFromStringstream(&text);
+  EXPECT_TRUE(stream->HasModifications());
+
+  stream->ClearModifications();
+  stream->SetDataFromStringstreamAndRemoveFilter(&text);
+  EXPECT_TRUE(stream->HasModifications());
+
+  stream->ClearModifications();
+  stream->InitStreamFromFile(pdfium::MakeRetain<CFX_ReadOnlySpanStream>(data));
+  EXPECT_TRUE(stream->HasModifications());
+
+  stream->ClearModifications();
+  stream->GetMutableDict()->SetNewFor<CPDF_Name>("Type", "XObject");
+  EXPECT_TRUE(stream->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, StreamOperationsWithoutChange) {
+  DataVector<uint8_t> data(10);
+  auto stream = pdfium::MakeRetain<CPDF_Stream>(
+      data, pdfium::MakeRetain<CPDF_Dictionary>());
+  stream->ClearModifications();
+
+  auto stream_acc = pdfium::MakeRetain<CPDF_StreamAcc>(stream);
+  stream_acc->LoadAllDataFiltered();
+  EXPECT_EQ(10u, stream_acc->GetSize());
+  EXPECT_TRUE(stream->Clone());
+  EXPECT_TRUE(stream->GetMutableDict());
+  EXPECT_FALSE(stream->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, ScalarMutators) {
+  CPDF_IndirectObjectHolder holder;
+
+  auto boolean = pdfium::MakeRetain<CPDF_Boolean>(false);
+  boolean->ClearModifications();
+  ASSERT_FALSE(boolean->HasModifications());
+  boolean->SetString("true");
+  EXPECT_TRUE(boolean->HasModifications());
+
+  auto number = pdfium::MakeRetain<CPDF_Number>(1);
+  number->ClearModifications();
+  ASSERT_FALSE(number->HasModifications());
+  number->SetString("2");
+  EXPECT_TRUE(number->HasModifications());
+
+  auto string = pdfium::MakeRetain<CPDF_String>("text");
+  string->ClearModifications();
+  ASSERT_FALSE(string->HasModifications());
+  string->SetString("other");
+  EXPECT_TRUE(string->HasModifications());
+
+  auto name = pdfium::MakeRetain<CPDF_Name>(nullptr, "Name");
+  name->ClearModifications();
+  ASSERT_FALSE(name->HasModifications());
+  name->SetString("Other");
+  EXPECT_TRUE(name->HasModifications());
+
+  auto reference = pdfium::MakeRetain<CPDF_Reference>(&holder, 1);
+  reference->ClearModifications();
+  ASSERT_FALSE(reference->HasModifications());
+  reference->SetRef(&holder, 2);
+  EXPECT_TRUE(reference->HasModifications());
+}
+
+TEST(PDFObjectModificationTest, ObjectAndGenerationNumbers) {
+  auto number = pdfium::MakeRetain<CPDF_Number>(1);
+  number->ClearModifications();
+
+  number->SetObjNum(10);
+  number->SetGenNum(2);
+  EXPECT_FALSE(number->HasModifications());
+  EXPECT_EQ(10u, number->GetObjNum());
+  EXPECT_EQ(2u, number->GetGenNum());
+
+  number->SetGenNum(0xffffffff);
+  EXPECT_FALSE(number->HasModifications());
+  EXPECT_EQ(0x7fffffffu, number->GetGenNum());
+
+  number->SetString("2");
+  EXPECT_TRUE(number->HasModifications());
+  EXPECT_EQ(0x7fffffffu, number->GetGenNum());
+
+  number->SetGenNum(2);
+  EXPECT_TRUE(number->HasModifications());
+  EXPECT_EQ(2u, number->GetGenNum());
 }
