@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33818646_ebc44310",
+        "filename": "core/fxcodec/jpx/cjpx_decoder.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-14T20:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417f8952_79019bb4",
+      "revId": "b97d2a142f16e168a58a0ed1697cd20d55b51edd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e542347e_e8ce8f33",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Nit: should these be prefixed (e.g., `kOpjSkipError` / `kOpjReadError`) in `namespace fxcodec`?",
       "isAi": true,
+      "revId": "b97d2a142f16e168a58a0ed1697cd20d55b51edd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d35572_6f8f7314",
+        "filename": "core/fxcodec/jpx/jpx_decode_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-14T20:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e542347e_e8ce8f33",
       "revId": "b97d2a142f16e168a58a0ed1697cd20d55b51edd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33867cf_7763ba7a",
+        "filename": "core/fxcrt/bytestring_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-14T20:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da09f23_36e4503e",
+      "revId": "b97d2a142f16e168a58a0ed1697cd20d55b51edd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3efed9d_a3617e82",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Nit: move below `FontType` with the other `static const` constants?",
       "isAi": true,
+      "revId": "b97d2a142f16e168a58a0ed1697cd20d55b51edd",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e707847_266994e2",
+        "filename": "core/fxge/cfx_font.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-14T20:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3efed9d_a3617e82",
       "revId": "b97d2a142f16e168a58a0ed1697cd20d55b51edd",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
