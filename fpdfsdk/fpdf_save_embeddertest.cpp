@@ -2,16 +2,25 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <stdint.h>
+
 #include <algorithm>
 #include <array>
 #include <iterator>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "core/fpdfapi/parser/cpdf_dictionary.h"
+#include "core/fpdfapi/parser/cpdf_document.h"
+#include "core/fpdfapi/parser/cpdf_parser.h"
+#include "core/fpdfapi/parser/object_tree_traversal_util.h"
+#include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/fx_string.h"
 #include "core/fxcrt/span.h"
+#include "fpdfsdk/cpdfsdk_helpers.h"
 #include "public/cpp/fpdf_scopers.h"
 #include "public/fpdf_edit.h"
 #include "public/fpdf_ppo.h"
@@ -25,12 +34,93 @@
 #include "testing/utils/file_util.h"
 #include "testing/utils/path_service.h"
 
+using testing::ElementsAre;
 using testing::ElementsAreArray;
 using testing::HasSubstr;
 using testing::Not;
 using testing::StartsWith;
 
-class FPDFSaveEmbedderTest : public EmbedderTest {};
+namespace {
+
+// Returns the numbers of the objects that exist in `doc`.
+std::vector<uint32_t> GetObjectNumbers(CPDF_Document* doc) {
+  std::vector<uint32_t> object_numbers;
+  for (uint32_t objnum = 1; objnum <= doc->GetLastObjNum(); ++objnum) {
+    if (doc->GetOrParseIndirectObject(objnum)) {
+      object_numbers.push_back(objnum);
+    }
+  }
+  return object_numbers;
+}
+
+// Returns the numbers of the objects in `saved_document` that nothing
+// references.
+std::vector<uint32_t> GetUnreferencedObjects(FPDF_DOCUMENT saved_document) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(saved_document);
+  if (!doc) {
+    ADD_FAILURE();
+    return {};
+  }
+  const std::vector<uint32_t> object_numbers = GetObjectNumbers(doc);
+  const std::set<uint32_t> referenced_objects = GetObjectsWithReferences(doc);
+  std::vector<uint32_t> unreferenced_objects;
+  for (uint32_t objnum : object_numbers) {
+    if (!pdfium::Contains(referenced_objects, objnum)) {
+      unreferenced_objects.push_back(objnum);
+    }
+  }
+  return unreferenced_objects;
+}
+
+// Checks that /Size in the trailer of `saved_document` is one more than its
+// last object number.
+void VerifyTrailerSize(FPDF_DOCUMENT saved_document) {
+  CPDF_Document* doc = CPDFDocumentFromFPDFDocument(saved_document);
+  ASSERT_TRUE(doc);
+  const std::vector<uint32_t> object_numbers = GetObjectNumbers(doc);
+  ASSERT_FALSE(object_numbers.empty());
+  const CPDF_Dictionary* trailer = doc->GetParser()->GetTrailer();
+  ASSERT_TRUE(trailer);
+  EXPECT_EQ(object_numbers.back() + 1,
+            static_cast<uint32_t>(trailer->GetIntegerFor("Size")));
+}
+
+// Adds a page with a text object to `document` at `page_index`.
+void AddPageWithText(FPDF_DOCUMENT document, int page_index) {
+  ScopedFPDFPage page(FPDFPage_New(document, page_index, 200, 200));
+  ASSERT_TRUE(page);
+  ScopedFPDFPageObject text_object(
+      FPDFPageObj_NewTextObj(document, "Arial", 12.0f));
+  ASSERT_TRUE(text_object);
+  ScopedFPDFWideString text = GetFPDFWideString(L"Test");
+  ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
+  ASSERT_TRUE(FPDFPage_InsertObject(page.get(), text_object.release()));
+  ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+}
+
+}  // namespace
+
+class FPDFSaveEmbedderTest : public EmbedderTest {
+ protected:
+  // Imports the page of hello_world.pdf as the first page of document(), then
+  // removes "Hello, world!" from it, which leaves its font unreferenced.
+  void ImportAndEditHelloWorldPage() {
+    ScopedFPDFDocument src_doc(FPDF_LoadDocument(
+        PathService::GetTestFilePath("hello_world.pdf").c_str(), nullptr));
+    ASSERT_TRUE(src_doc);
+    ASSERT_TRUE(FPDF_ImportPages(document(), src_doc.get(), "1", 0));
+
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+    ASSERT_EQ(2, FPDFPage_CountObjects(page.get()));
+    {
+      ScopedFPDFPageObject object(FPDFPage_GetObject(page.get(), 0));
+      ASSERT_TRUE(object);
+      ASSERT_TRUE(FPDFPage_RemoveObject(page.get(), object.get()));
+    }
+    ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+  }
+};
 
 TEST_F(FPDFSaveEmbedderTest, SaveSimpleDoc) {
   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
@@ -138,6 +228,97 @@ TEST_F(FPDFSaveEmbedderTest, SaveFilteredMetadata) {
               HasSubstr("<</Filter[/ASCIIHexDecode/DCTDecode]/Length 38"
                         "/Subtype/XML/Type/Metadata>>stream\r\n"
                         "6e6f74207265616c6c79204443542064617461\r\nendstream"));
+}
+
+TEST_F(FPDFSaveEmbedderTest, SaveEditedImportedPage) {
+  CreateEmptyDocument();
+  ASSERT_NO_FATAL_FAILURE(ImportAndEditHelloWorldPage());
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  // TODO(crbug.com/571984145): Should be empty. Object 6 is the font of the
+  // removed text.
+  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()), ElementsAre(6u));
+
+  // Only the trailer references the Info dictionary.
+  EXPECT_THAT(GetString(), HasSubstr("/Creator(PDFium)"));
+
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(1, FPDFPage_CountObjects(saved_page.get()));
+}
+
+TEST_F(FPDFSaveEmbedderTest, SaveLoadedDocAfterDeletingNewPage) {
+  ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+  ASSERT_NO_FATAL_FAILURE(AddPageWithText(document(), 1));
+
+  // The objects of the new page are the last ones in the document.
+  FPDFPage_Delete(document(), 1);
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
+  // TODO(crbug.com/571984145): Should be empty. These are the objects of the
+  // deleted page.
+  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()),
+              ElementsAre(5u, 6u, 7u, 8u));
+  VerifyTrailerSize(saved_document.get());
+}
+
+TEST_F(FPDFSaveEmbedderTest, SaveNewDocAfterDeletingLastPage) {
+  CreateEmptyDocument();
+  ASSERT_NO_FATAL_FAILURE(AddPageWithText(document(), 0));
+  ASSERT_NO_FATAL_FAILURE(AddPageWithText(document(), 1));
+
+  // The objects of the second page are the last ones in the document.
+  FPDFPage_Delete(document(), 1);
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
+  // TODO(crbug.com/571984145): Should be empty. These are the objects of the
+  // deleted page.
+  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()),
+              ElementsAre(8u, 9u, 10u, 11u));
+  VerifyTrailerSize(saved_document.get());
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveEditedImportedPage) {
+  ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+  ASSERT_NO_FATAL_FAILURE(ImportAndEditHelloWorldPage());
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(2, FPDF_GetPageCount(saved_document.get()));
+  // TODO(crbug.com/571984145): Should be empty. Object 7 is the font of the
+  // removed text.
+  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()), ElementsAre(7u));
+
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  EXPECT_EQ(1, FPDFPage_CountObjects(saved_page.get()));
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveAfterDeletingNewPage) {
+  ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+  ASSERT_NO_FATAL_FAILURE(AddPageWithText(document(), 1));
+
+  // The objects of the new page are the last ones in the document.
+  FPDFPage_Delete(document(), 1);
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
+  // TODO(crbug.com/571984145): Should be empty. These are the objects of the
+  // deleted page.
+  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()),
+              ElementsAre(5u, 6u, 7u, 8u));
+  VerifyTrailerSize(saved_document.get());
 }
 
 TEST_F(FPDFSaveEmbedderTest, Bug42271133) {
