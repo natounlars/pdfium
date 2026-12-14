@@ -143,6 +143,14 @@ mod skrifa_ffi {
         fn glyph_name(&self, gid: u32) -> String;
         fn scaled_outline(&self, gid: u32, ppem: f32, outline: &mut Outline) -> bool;
         fn unscaled_outline(&self, gid: u32, outline: &mut Outline) -> bool;
+        fn mm_unscaled_outline(
+            &self,
+            gid: u32,
+            dest_width: i32,
+            weight: i32,
+            outline: &mut Outline,
+        ) -> bool;
+        fn mm_glyph_width(&self, gid: u32, dest_width: i32, weight: i32, width: &mut i32) -> bool;
         fn hinted_outline(
             &self,
             gid: u32,
@@ -470,6 +478,103 @@ impl SkrifaFont<'_> {
         } else {
             false
         }
+    }
+
+    fn mm_unscaled_outline(
+        &self,
+        gid: u32,
+        dest_width: i32,
+        weight: i32,
+        outline: &mut Outline,
+    ) -> bool {
+        let Self::Type1(type1) = self else {
+            return false;
+        };
+        let Some((weights, num_masters)) = Self::mm_weights(type1, gid, dest_width, weight) else {
+            return false;
+        };
+        outline.clear();
+        if let Ok(width) = type1.instance(&weights[..num_masters]).draw(gid.into(), None, outline) {
+            outline.advance_width = width.unwrap_or_default();
+            true
+        } else {
+            false
+        }
+    }
+
+    fn mm_glyph_width(&self, gid: u32, dest_width: i32, weight: i32, width: &mut i32) -> bool {
+        let Self::Type1(type1) = self else {
+            return false;
+        };
+        let Some((weights, num_masters)) = Self::mm_weights(type1, gid, dest_width, weight) else {
+            return false;
+        };
+        if let Ok(Some(w)) =
+            type1.instance(&weights[..num_masters]).evaluate_width(GlyphId::new(gid))
+        {
+            *width = w.to_i32();
+            true
+        } else {
+            false
+        }
+    }
+
+    fn mm_weights(
+        type1: &Type1Font,
+        gid: u32,
+        dest_width: i32,
+        weight: i32,
+    ) -> Option<([Fixed; 16], usize)> {
+        let mm = type1.multiple_master()?;
+        let axes = mm.axes();
+        let num_axes = axes.len();
+        let num_masters = mm.num_masters();
+        if num_axes < 2 || num_axes > 4 || num_masters > 16 {
+            return None;
+        }
+        let upem = type1.upem();
+        if upem <= 0 {
+            return None;
+        }
+        let mut blend = [Fixed::ZERO; 4];
+        mm.default_blend(&mut blend[..num_axes]);
+        blend[0] = if weight == 0 {
+            axes[0].design_to_blend(axes[0].blend_to_design(blend[0]))
+        } else {
+            axes[0].design_to_blend(weight)
+        };
+        if dest_width <= 0 {
+            blend[1] = axes[1].design_to_blend(axes[1].blend_to_design(blend[1]));
+        } else {
+            let min_param = axes[1].min_design();
+            let max_param = axes[1].max_design();
+            let eval_width = |param: i32| -> Option<i64> {
+                let mut probe_blend = blend;
+                probe_blend[1] = axes[1].design_to_blend(param);
+                let mut probe_weights = [Fixed::ZERO; 16];
+                mm.blend_to_weights(&probe_blend[..num_axes], &mut probe_weights[..num_masters]);
+                let w = type1
+                    .instance(&probe_weights[..num_masters])
+                    .evaluate_width(GlyphId::new(gid))
+                    .ok()??;
+                Some(i64::from(w.to_i32()) * 1000 / i64::from(upem))
+            };
+            let min_width = eval_width(min_param)?;
+            let max_width = eval_width(max_param)?;
+            if max_width == min_width {
+                blend[1] = axes[1].design_to_blend(max_param);
+            } else {
+                let param = i64::from(min_param)
+                    + (i64::from(max_param) - i64::from(min_param))
+                        * (i64::from(dest_width) - min_width)
+                        / (max_width - min_width);
+                let param = param.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32;
+                blend[1] = axes[1].design_to_blend(param);
+            }
+        }
+        let mut weights = [Fixed::ZERO; 16];
+        mm.blend_to_weights(&blend[..num_axes], &mut weights[..num_masters]);
+        Some((weights, num_masters))
     }
 
     fn hinted_outline(
