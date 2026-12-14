@@ -9,6 +9,7 @@
 
 #include <stdint.h>
 
+#include <limits>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -35,6 +36,9 @@ struct CFX_TextRenderOptions;
 
 class CFX_Font {
  public:
+  static constexpr uint32_t kInvalidGlyphIndex =
+      std::numeric_limits<uint32_t>::max();
+
   // This struct should be the same as FPDF_CharsetFontMap.
   struct CharsetFontMap {
     int charset;           // Character Set Enum value, see FX_Charset::kXXX.
