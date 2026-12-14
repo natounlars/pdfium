@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4ceaaa_82350bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7592
+      },
+      "writtenOn": "2026-12-14T13:07:47Z",
+      "side": 1,
+      "message": "Thanks for the reviews, Nico and Lei!",
+      "revId": "7621defffc178b9f8f54a11d0cdd8c2392a7b355",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
