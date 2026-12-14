@@ -36,6 +36,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67c5cbd_1956adc3",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T14:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "affb33ec_fd9e1990",
+      "isAi": true,
+      "revId": "ab073fdb6afbf926f629efae67947d2ff5562588",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e419817d_33a27de6",
@@ -49,6 +68,25 @@
       "writtenOn": "2026-12-08T18:56:58Z",
       "side": 1,
       "message": "Can we hoist `doc` out of the loop and drop `doc.CreateNewDoc()` / `doc.CreateNewPage(0)` in favor of `pdfium::MakeRetain\u003cCPDF_Dictionary\u003e()`?",
+      "isAi": true,
+      "revId": "ab073fdb6afbf926f629efae67947d2ff5562588",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7349a9da_1a394529",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T14:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e419817d_33a27de6",
       "isAi": true,
       "revId": "ab073fdb6afbf926f629efae67947d2ff5562588",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -73,6 +111,31 @@
         "endLine": 110,
         "endChar": 61
       },
+      "revId": "ab073fdb6afbf926f629efae67947d2ff5562588",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f56841a_f468eb63",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T14:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb3af36_d8718ee4",
+      "range": {
+        "startLine": 110,
+        "startChar": 35,
+        "endLine": 110,
+        "endChar": 61
+      },
+      "isAi": true,
       "revId": "ab073fdb6afbf926f629efae67947d2ff5562588",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
