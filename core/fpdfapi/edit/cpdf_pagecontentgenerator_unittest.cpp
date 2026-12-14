@@ -846,6 +846,7 @@ TEST_F(CPDFPageContentGeneratorTest,
       page1_dict->GetDictFor("Resources");
   ASSERT_TRUE(page1_resources);
   EXPECT_NE(shared_resources.Get(), page1_resources.Get());
+  EXPECT_TRUE(doc->IsUnsharedObject(page1_resources.Get()));
 
   // Page 1's /Font entry must be detached from `shared_font_dict`, have /F1
   // removed, and map the regenerated text object's font (/FXF1) to `font2`.
@@ -965,6 +966,7 @@ TEST_F(CPDFPageContentGeneratorTest,
   RetainPtr<CPDF_Dictionary> font2 =
       CreateType1FontDict(doc.get(), "Helvetica");
   auto page_resources = doc->NewIndirect<CPDF_Dictionary>();
+  doc->MarkObjectAsUnshared(page_resources->GetObjNum());
   RetainPtr<CPDF_Dictionary> page_fonts =
       page_resources->SetNewFor<CPDF_Dictionary>("Font");
   page_fonts->SetNewFor<CPDF_Reference>("F1", doc.get(), font1->GetObjNum());
@@ -1022,10 +1024,86 @@ TEST_F(CPDFPageContentGeneratorTest,
 
   // The form must clone its own /Resources instead of mutating the parent
   // page's owned /Resources dictionary.
-  // TODO(crbug.com/571984145): The form should have its own /Resources with
-  // /FXF1 as its only font, and `page_fonts` should still have /F1 and /F2.
-  EXPECT_FALSE(form_stream->GetDict()->KeyExist("Resources"));
-  EXPECT_FALSE(page_fonts->KeyExist("F1"));
-  EXPECT_FALSE(page_fonts->KeyExist("F2"));
+  RetainPtr<const CPDF_Dictionary> form_resources =
+      form_stream->GetDict()->GetDictFor("Resources");
+  ASSERT_TRUE(form_resources);
+  EXPECT_NE(page_resources.Get(), form_resources.Get());
+  RetainPtr<const CPDF_Dictionary> form_fonts =
+      form_resources->GetDictFor("Font");
+  ASSERT_TRUE(form_fonts);
+  EXPECT_FALSE(form_fonts->KeyExist("F1"));
+  EXPECT_FALSE(form_fonts->KeyExist("F2"));
+  EXPECT_EQ(font2.Get(), form_fonts->GetDictFor("FXF1").Get());
+
+  EXPECT_TRUE(page_fonts->KeyExist("F1"));
+  EXPECT_TRUE(page_fonts->KeyExist("F2"));
   EXPECT_FALSE(page_fonts->KeyExist("FXF1"));
+}
+
+TEST_F(CPDFPageContentGeneratorTest,
+       GenerateContentFormWithEmptyResourcesInheritingFont) {
+  auto doc = std::make_unique<CPDF_TestDocument>();
+  doc->CreateNewDoc();
+
+  RetainPtr<CPDF_Dictionary> page_dict(doc->CreateNewPage(0));
+  ASSERT_TRUE(page_dict);
+
+  // Use a Type 3 font so ProcessText() skips it without recreating /Font in
+  // the form's empty /Resources dictionary before UpdateResourcesDict() runs.
+  auto font_dict = doc->NewIndirect<CPDF_Dictionary>();
+  font_dict->SetNewFor<CPDF_Name>("Type", "Font");
+  font_dict->SetNewFor<CPDF_Name>("Subtype", "Type3");
+
+  auto form_dict = doc->New<CPDF_Dictionary>();
+  form_dict->SetNewFor<CPDF_Name>("Type", "XObject");
+  form_dict->SetNewFor<CPDF_Name>("Subtype", "Form");
+  form_dict->SetRectFor("BBox", CFX_FloatRect(0, 0, 200, 200));
+  RetainPtr<CPDF_Dictionary> form_resources =
+      form_dict->SetNewFor<CPDF_Dictionary>("Resources");
+  static constexpr ByteStringView kFormContents =
+      "BT 20 50 Td /F1 12 Tf (A) Tj ET 5 5 5 5 re f\n";
+  auto form_stream = doc->NewIndirect<CPDF_Stream>(
+      DataVector<uint8_t>(kFormContents.unsigned_span().begin(),
+                          kFormContents.unsigned_span().end()),
+      std::move(form_dict));
+
+  RetainPtr<CPDF_Dictionary> page_resources =
+      page_dict->SetNewFor<CPDF_Dictionary>("Resources");
+  RetainPtr<CPDF_Dictionary> page_fonts =
+      page_resources->SetNewFor<CPDF_Dictionary>("Font");
+  page_fonts->SetNewFor<CPDF_Reference>("F1", doc.get(),
+                                        font_dict->GetObjNum());
+  RetainPtr<CPDF_Dictionary> page_xobjects =
+      page_resources->SetNewFor<CPDF_Dictionary>("XObject");
+  page_xobjects->SetNewFor<CPDF_Reference>("Fm1", doc.get(),
+                                           form_stream->GetObjNum());
+
+  static constexpr ByteStringView kPageContents = "/Fm1 Do\n";
+  auto page_stream =
+      doc->NewIndirect<CPDF_Stream>(kPageContents.unsigned_span());
+  page_dict->SetNewFor<CPDF_Reference>("Contents", doc.get(),
+                                       page_stream->GetObjNum());
+
+  auto page = pdfium::MakeRetain<CPDF_Page>(doc.get(), page_dict);
+  page->ParseContent();
+  ASSERT_EQ(1u, page->GetPageObjectCount());
+
+  CPDF_FormObject* form_obj = page->GetPageObjectByIndex(0)->AsForm();
+  ASSERT_TRUE(form_obj);
+  CPDF_Form* form = form_obj->form();
+  ASSERT_EQ(form_resources.Get(), form->GetResources().Get());
+  ASSERT_FALSE(form_resources->KeyExist("Font"));
+  ASSERT_EQ(2u, form->GetPageObjectCount());
+  ASSERT_EQ("F1", form->GetPageObjectByIndex(0)->GetResourceName());
+
+  ASSERT_TRUE(form->RemovePageObject(form->GetPageObjectByIndex(1)));
+  form_obj->SetDirty(true);
+  {
+    CPDF_PageContentGenerator generator(page.Get());
+    generator.GenerateContent();
+  }
+
+  EXPECT_EQ(form_resources.Get(),
+            form_stream->GetDict()->GetDictFor("Resources").Get());
+  EXPECT_FALSE(form_resources->KeyExist("Font"));
 }
