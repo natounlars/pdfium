@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "core/fxcrt/shared_copy_on_write.h"
+#include "core/fxcrt/span.h"
 #include "core/fxge/cfx_path.h"
 
 class CPDF_Path {
@@ -37,7 +38,8 @@ class CPDF_Path {
   void AppendFloatRect(const CFX_FloatRect& rect);
   void AppendRect(float left, float bottom, float right, float top);
   void AppendPoint(const CFX_PointF& point, CFX_Path::Point::Type type);
-  void AppendPointAndClose(const CFX_PointF& point, CFX_Path::Point::Type type);
+  // Appends `points`, which must not overlap with GetPoints().
+  void AppendPoints(pdfium::span<const CFX_Path::Point> points);
 
   // TODO(tsepez): Remove when all access thru this class.
   const CFX_Path* GetObject() const { return ref_.GetObject(); }
