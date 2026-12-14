@@ -649,6 +649,24 @@ TEST_F(CPDFSecurityHandlerEmbedderTest, UserPasswordVersion6Latin1) {
   VerifySavedModifiedHelloWorldDocumentWithPassword(kHotelUTF8);
 }
 
+TEST_F(CPDFSecurityHandlerEmbedderTest, SaveWithUnreferencedLastObject) {
+  OpenAndVerifyHelloWorldDocumentWithPassword("encrypted_hello_world_r2.pdf",
+                                              kAgeUTF8);
+  // Without an ID, the encryption dictionary gets regenerated and written as
+  // the last object.
+  RemoveTrailerIdFromDocument();
+
+  // Leave the last object in the document unreferenced.
+  {
+    ScopedFPDFPage page(FPDFPage_New(document(), 1, 200, 200));
+    ASSERT_TRUE(page);
+  }
+  FPDFPage_Delete(document(), 1);
+
+  EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  VerifySavedHelloWorldDocumentWithPassword(kAgeUTF8);
+}
+
 TEST_F(CPDFSecurityHandlerEmbedderTest, Bug1124998) {
   OpenAndVerifyHelloWorldDocumentWithPassword("bug_1124998.pdf", "test");
 }
