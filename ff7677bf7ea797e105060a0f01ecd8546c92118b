@@ -19,6 +19,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cf925b_2db4f8f5",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re righ, done. Replaced with `EXPECT_NE(shared_font_dict.Get(), page1_fonts.Get())` and dropped the TODO",
+      "parentUuid": "855f072b_0d04143d",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c46525c_3dfa7e03",
@@ -32,6 +51,25 @@
       "writtenOn": "2026-12-08T00:53:13Z",
       "side": 1,
       "message": "`GenerateModifiedStreams()` currently adds `/FXF1` to `shared_font_dict` and `/ExtGState` to `shared_resources` via `RealizeResource()` before `UpdateResourcesDict()` clones them (same for `inherited_fonts`/`inherited_resources` and `page_resources` below). Consider asserting those keys too (with a TODO) if the shared and inherited dicts should remain unmodified.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea04c5e1_5133d367",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Done, added TODO assertions for `/FXF1` and `/ExtGState` in the shared and inherited resource tests. In the form test, routing through `CPDF_Page` strips `/FXF1` during page-level `UpdateResourcesDict()` and legitimately adds page-level `/ExtGState`, so it checks `!page_fonts-\u003eKeyExist(\"FXF1\")`",
+      "parentUuid": "1c46525c_3dfa7e03",
       "isAi": true,
       "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -55,6 +93,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b73c641_c779b838",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Yes, done",
+      "parentUuid": "75c471a9_0ce4497c",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfd58761_34ced476",
@@ -68,6 +125,25 @@
       "writtenOn": "2026-12-08T00:53:13Z",
       "side": 1,
       "message": "`CPDF_Document::CreateNewPage()` doesn\u0027t create `/Resources`, so these two `RemoveFor(\"Resources\")` calls are no-ops.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41064c1_bf777fb6",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Removed both calls",
+      "parentUuid": "cfd58761_34ced476",
       "isAi": true,
       "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -91,6 +167,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "311b110c_1ad7f1fe",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Yes, that\u0027s definitely better, done",
+      "parentUuid": "76d38d8e_6e16ba1f",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86e77c64_cfe7b153",
@@ -104,6 +199,25 @@
       "writtenOn": "2026-12-08T00:53:13Z",
       "side": 1,
       "message": "This state isn\u0027t reachable through PDFium APIs: `RemoveUnusedResources()` never deletes the `/Font` sub-dictionary itself, and `SetIsActive(true)` always marks `text_obj` dirty (clearing `dirty_` here is the only reason stream 0 doesn\u0027t regenerate and recreate `/Font`). Should we instead test a reachable null-subdict case (like a `CPDF_Form` with empty `/Resources \u003c\u003c \u003e\u003e` inheriting `/Font` from `page_resources`) or drop this `DISABLED_` test until the fix CL?",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47fce7d_4fec5980",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Dropped the `DISABLED_` test from this CL. I will add an enabled test for the reachable null-subdict case in the fix CL",
+      "parentUuid": "86e77c64_cfe7b153",
       "isAi": true,
       "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -127,6 +241,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79476774_7d8260e7",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e3d088c_79163070",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d85feab5_cca53a01",
@@ -140,6 +273,25 @@
       "writtenOn": "2026-12-08T00:53:13Z",
       "side": 1,
       "message": "Can we drop `first_objnum` (and `GetNextObjectNumber()`)? None of the original `rectangles.pdf` objects become unreferenced in these tests, so checking all objects is simpler and stronger.",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b38a24_30211047",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Yes, done",
+      "parentUuid": "d85feab5_cca53a01",
       "isAi": true,
       "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -163,6 +315,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d611cc9e_81f997f0",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Yes, done",
+      "parentUuid": "34e42b92_01fc7512",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c163bb57_def3d0c8",
@@ -181,6 +352,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a779664_27aae245",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Inlined into `ImportAndEditHelloWorldPage()`.",
+      "parentUuid": "c163bb57_def3d0c8",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee96f20d_283fdfba",
@@ -194,6 +384,25 @@
       "writtenOn": "2026-12-08T00:53:13Z",
       "side": 1,
       "message": "This looks redundant with `SaveEditedImportedPage` and `IncrementalSaveEditedImportedPage` since all `rectangles.pdf` objects stay referenced and object 7 isn\u0027t the last object. Could we drop it, or have it delete a newly added trailing page to cover `WriteOldObjs()`/`WriteNewObjs()` `/Size` handling?",
+      "isAi": true,
+      "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036a67f9_9f933892",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T15:58:02Z",
+      "side": 1,
+      "message": "Replaced with `SaveLoadedDocAfterDeletingNewPage`",
+      "parentUuid": "ee96f20d_283fdfba",
       "isAi": true,
       "revId": "ff7677bf7ea797e105060a0f01ecd8546c92118b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
