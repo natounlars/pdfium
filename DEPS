@@ -167,7 +167,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling instrumented_lib
   # and whatever else without interference from each other.
-  'instrumented_lib_revision': '490c778c3a20405a7bfbe42bc426e5d18e5b3bab',
+  'instrumented_lib_revision': '301bc7189ff34af9dc88b8fa0907a1e8a064589e',
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling jinja2
   # and whatever else without interference from each other.
@@ -1027,5 +1027,10 @@ hooks = [
                '--rbe_instance',
                Var('rbe_instance'),
                ],
+  },
+  {
+    'name': 'test_patch_symlink',
+    'pattern': '.',
+    'action': ['python3', 'test_patch_symlink.py', '.'],
   },
 ]
