@@ -88,6 +88,25 @@
       "isAi": true,
       "revId": "d33576eeed8323f7f1e0ff35df5a4671f5eb8d08",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3764fed_c4cad593",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-14T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e7c89c_81d4291d",
+      "isAi": true,
+      "revId": "d33576eeed8323f7f1e0ff35df5a4671f5eb8d08",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
