@@ -74,6 +74,7 @@ CPDF_Object* CPDF_IndirectObjectHolder::GetOrParseIndirectObjectInternal(
   }
 
   pNewObj->SetObjNum(objnum);
+  pNewObj->ClearModifications();
   last_obj_num_ = std::max(last_obj_num_, objnum);
 
   CPDF_Object* result = pNewObj.Get();
