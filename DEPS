@@ -1028,4 +1028,9 @@ hooks = [
                Var('rbe_instance'),
                ],
   },
+  {
+    'name': 'test_patch_unified_and_cxx20_modules',
+    'pattern': '.',
+    'action': ['python3', 'test_patch_modules.py', '.'],
+  },
 ]
