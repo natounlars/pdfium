@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170c55ea_4988a2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T16:52:36Z",
+      "side": 1,
+      "message": "As usual, you\u0027ll have to update the Chromium side when this rolls, right?",
+      "revId": "2867e51692ae2c06a9ef4d751c7874d33aea4990",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
