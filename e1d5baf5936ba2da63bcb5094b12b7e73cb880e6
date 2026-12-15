@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7cef27_cc2f2d7d",
+        "filename": "core/fxge/cfx_renderdevice.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 5199219
+      },
+      "writtenOn": "2026-12-15T19:16:55Z",
+      "side": 1,
+      "message": "There is a second unchecked `float` -\u003e `int` cast on `glyph.device_origin_.x` right here:\n\n```cpp\nint x_subpixel \u003d static_cast\u003cint\u003e(glyph.device_origin_.x * 3) % 3;\n```\n\nAfter clamping line 1200, a text run that mixes one visible glyph (so `bmp_rect` is non-empty) with a glyph whose `device_origin_.x` overflows `int` (or `|x| \u003e INT_MAX / 3`) still hits `float-cast-overflow` here because `x_subpixel` is computed before the `start_col \u003e\u003d end_col` clipping check.\n\nCould we also move `x_subpixel` below `if (start_col \u003e\u003d end_col) continue;` and use `pdfium::saturated_cast\u003cint\u003e(glyph.device_origin_.x * 3) % 3` (and optionally cover it in the unit test with a loaded font + one visible glyph alongside the extreme-origin glyph)? Fine to do in a follow-up if you\u0027d prefer to land this as-is.",
+      "isAi": true,
+      "revId": "e1d5baf5936ba2da63bcb5094b12b7e73cb880e6",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
