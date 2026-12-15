@@ -5,11 +5,12 @@
 #include "core/fxcrt/css/cfx_css.h"
 #include "core/fxcrt/css/cfx_csssyntaxparser.h"
 #include "core/fxcrt/fx_string.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   // SAFETY: required from fuzzer.
   WideString input = WideString::FromUTF8(
-      UNSAFE_BUFFERS(ByteStringView(data, static_cast<size_t>(size))));
+      UNSAFE_BUFFERS(ByteStringView(data, pdfium::strict_cast<size_t>(size))));
 
   // If we convert the input into an empty string bail out.
   if (input.IsEmpty()) {
