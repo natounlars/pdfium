@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0543d09c_61790ab3",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T18:45:29Z",
+      "side": 1,
+      "message": "Nit: `ByteStringView previous_path;` lets line 85 drop the temporary `ByteString(...)` wrapper.",
+      "isAi": true,
+      "revId": "a3156b83da4314ca5c48e0051a315b5e1a3c5c98",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
