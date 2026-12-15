@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472e44aa_8d2ea792",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser_unittest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-15T20:14:37Z",
+      "side": 1,
+      "message": "Can this consistently use ByteString since the test above from earlier in the CL chain uses ByteString?",
+      "revId": "ddfa029d3b5f4aa28eaddf0a803ac806d5d3dbf4",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
