@@ -317,7 +317,7 @@ void CPDF_Image::SetImage(const RetainPtr<CFX_DIBitmap>& pBitmap) {
     for (int32_t row = 0; row < BitmapHeight; row++) {
       auto src_row =
           fxcrt::reinterpret_span<const FX_BGRA_STRUCT<uint8_t>>(src_span)
-              .first(static_cast<size_t>(BitmapWidth));
+              .first(pdfium::strict_cast<size_t>(BitmapWidth));
       auto dest_row =
           fxcrt::reinterpret_span<FX_RGB_STRUCT<uint8_t>>(dest_span);
       for (auto [input, output] : fxcrt::Zip(src_row, dest_row)) {
@@ -326,7 +326,7 @@ void CPDF_Image::SetImage(const RetainPtr<CFX_DIBitmap>& pBitmap) {
         output.blue = input.blue;
       }
       dest_span = dest_span.subspan(dest_pitch);
-      src_span = src_span.subspan(static_cast<size_t>(src_pitch));
+      src_span = src_span.subspan(pdfium::strict_cast<size_t>(src_pitch));
     }
 #endif
   }

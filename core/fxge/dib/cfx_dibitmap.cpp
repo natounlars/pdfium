@@ -260,7 +260,8 @@ bool CFX_DIBitmap::TransferWithUnequalFormats(
   }
 
   pdfium::span<uint8_t> dest_buf = GetWritableBuffer().subspan(
-      dest_top * GetPitch() + static_cast<uint32_t>(offset.ValueOrDie()));
+      dest_top * GetPitch() +
+      pdfium::strict_cast<uint32_t>(offset.ValueOrDie()));
   DataVector<uint32_t> dest_palette = ConvertBuffer(
       dest_format, dest_buf, GetPitch(), width, height, std::move(source));
   CHECK(dest_palette.empty());
@@ -362,9 +363,9 @@ bool CFX_DIBitmap::MultiplyAlphaMask(RetainPtr<const CFX_DIBitmap> mask) {
     for (int row = 0; row < GetHeight(); row++) {
       auto dest_scan =
           GetWritableScanlineAs<FX_BGRA_STRUCT<uint8_t>>(row).first(
-              static_cast<size_t>(GetWidth()));
+              pdfium::strict_cast<size_t>(GetWidth()));
       auto mask_scan =
-          mask->GetScanline(row).first(static_cast<size_t>(GetWidth()));
+          mask->GetScanline(row).first(pdfium::strict_cast<size_t>(GetWidth()));
       for (int col = 0; col < GetWidth(); col++) {
         // Since the `dest_scan` value always starts out as 255 in this case,
         // simplify 255 * x / 255.

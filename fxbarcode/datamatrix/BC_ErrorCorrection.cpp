@@ -31,6 +31,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/fixed_size_data_vector.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "fxbarcode/datamatrix/BC_Encoder.h"
 #include "fxbarcode/datamatrix/BC_SymbolInfo.h"
@@ -177,8 +178,8 @@ WideString CreateECCBlock(const WideString& codewords, size_t numECWords) {
       }
     }
     if (m != 0 && FACTORS[table][0] != 0) {
-      ecc_span[0] =
-          static_cast<uint16_t>(ALOG[(LOG[m] + LOG[FACTORS[table][0]]) % 255]);
+      ecc_span[0] = pdfium::strict_cast<uint16_t>(
+          ALOG[(LOG[m] + LOG[FACTORS[table][0]]) % 255]);
     } else {
       ecc_span[0] = 0;
     }
