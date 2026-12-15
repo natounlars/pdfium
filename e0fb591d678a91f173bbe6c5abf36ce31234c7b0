@@ -16,6 +16,24 @@
       "message": "When `password_mode_` is true, the behavior differs here when `idx \u003d\u003d text_length_`.",
       "revId": "e0fb591d678a91f173bbe6c5abf36ce31234c7b0",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4b905f_db87ef90",
+        "filename": "xfa/fde/cfde_texteditengine.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T00:09:53Z",
+      "side": 1,
+      "message": "Right, we are now getting a L\u0027\\0\u0027 instead of a \u0027*\u0027. This is more correct as it should be a sentinel at the end in either case. Updated description.",
+      "parentUuid": "6dfa1414_64fd9cb0",
+      "revId": "e0fb591d678a91f173bbe6c5abf36ce31234c7b0",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
