@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6529b3_9db08087",
+        "filename": "testing/pdfium_test/pdfium_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T19:29:27Z",
+      "side": 1,
+      "message": "Is this guaranteed to be used now?",
+      "range": {
+        "startLine": 1906,
+        "startChar": 2,
+        "endLine": 1906,
+        "endChar": 18
+      },
+      "revId": "3781a4d800b7874f976527b6a2b0b80288b7dd51",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
