@@ -16,6 +16,25 @@
       "message": "After removing these CPDF_Path::Append() callers, the only remaining Append() caller always pass in a matrix. So the matrix pointer param to Append() can become a const-ref. Then CFX_Path::Append() can make the same change.",
       "revId": "06c01e7cdea0f6fa63d81c0074c411a69a6561f1",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776774e9_bf2f6286",
+        "filename": "core/fpdfapi/page/cpdf_path.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-15T01:54:48Z",
+      "side": 0,
+      "message": "Changed CPDF_Path::Append() to take CFX_Matrix\u0026, but kept CFX_Path::Append() taking CFX_Matrix* because CFX_RenderDevice and CFGAS_GEPath still pass nullptr or a nullable matrix pointer.",
+      "parentUuid": "fade6227_76e02e5e",
+      "isAi": true,
+      "revId": "06c01e7cdea0f6fa63d81c0074c411a69a6561f1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }

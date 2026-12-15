@@ -18,6 +18,25 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "069ba28c_d2b2b7be",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-15T01:54:48Z",
+      "side": 1,
+      "message": "Good call, it is just a heuristic power-of-two cap, I didn\u0027t do any benchmarks to justify this value. After pitching this with AI I think lowering this value to 256 is better, it will fit in a single 4 KiB OS page, ~123 KiB worst case across kMaxFormLevel \u003d 40 nested parsers). Across the 1,188 PDFs in testing/corpus and testing/resources (31,547 paths), 99.76% of paths have ≤ 256 points (p95 \u003d 7, p99 \u003d 40), capturing 90.55% of allocations vs. 91.07% with no cap.",
+      "parentUuid": "75a00960_d2faf884",
+      "isAi": true,
+      "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37efc4ce_c4d057b4",
@@ -31,6 +50,25 @@
       "writtenOn": "2026-12-14T23:58:21Z",
       "side": 1,
       "message": "Nit: consider adding a test covering a path larger than `kMaxRetainedPathPoints` followed by another path to exercise this branch.",
+      "isAi": true,
+      "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c519df_4ae4c01b",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-15T01:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37efc4ce_c4d057b4",
       "isAi": true,
       "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
@@ -55,6 +93,31 @@
         "endLine": 580,
         "endChar": 59
       },
+      "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b8ce35_487ad076",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-15T01:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4575657_19ab0b8c",
+      "range": {
+        "startLine": 580,
+        "startChar": 50,
+        "endLine": 580,
+        "endChar": 59
+      },
+      "isAi": true,
       "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
