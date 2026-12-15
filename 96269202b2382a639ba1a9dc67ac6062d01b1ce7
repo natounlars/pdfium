@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75a00960_d2faf884",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-15T00:43:54Z",
+      "side": 1,
+      "message": "How did you pick this value?",
+      "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37efc4ce_c4d057b4",
         "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
         "patchSetId": 10
@@ -15,6 +32,29 @@
       "side": 1,
       "message": "Nit: consider adding a test covering a path larger than `kMaxRetainedPathPoints` followed by another path to exercise this branch.",
       "isAi": true,
+      "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4575657_19ab0b8c",
+        "filename": "core/fxge/cfx_path_unittest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-15T00:43:54Z",
+      "side": 1,
+      "message": "Use `first\u003c1u\u003e` for fixed sizes.",
+      "range": {
+        "startLine": 580,
+        "startChar": 50,
+        "endLine": 580,
+        "endChar": 59
+      },
       "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
