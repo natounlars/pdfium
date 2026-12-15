@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67eeb3b_e3656a0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3946384
+      },
+      "writtenOn": "2026-12-15T20:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fede5ba_82e59650",
+      "revId": "83454655b4bbb357b4363b3fda987caa36a84d2b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751c6792_64b87b38",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-15T20:26:22Z",
       "side": 1,
       "message": "Please additionally highlight the Clang version change. See previous DEPS rolls for examples.",
+      "revId": "83454655b4bbb357b4363b3fda987caa36a84d2b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3b0758_91613b9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3946384
+      },
+      "writtenOn": "2026-12-15T20:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751c6792_64b87b38",
       "revId": "83454655b4bbb357b4363b3fda987caa36a84d2b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
