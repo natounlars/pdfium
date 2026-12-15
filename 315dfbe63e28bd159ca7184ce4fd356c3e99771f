@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98838e1a_83acf225",
+        "filename": "fxjs/cjs_field.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:33:23Z",
+      "side": 1,
+      "message": "Nit: `GetMaxLen()` already returns `int`; can we drop the cast?",
+      "revId": "315dfbe63e28bd159ca7184ce4fd356c3e99771f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7fc30a_0308bd60",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:33:23Z",
+      "side": 1,
+      "message": "Fails to compile with XFA + DCHECKs enabled (`info.Length()` is `int`).",
+      "isAi": true,
+      "revId": "315dfbe63e28bd159ca7184ce4fd356c3e99771f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
