@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f3338b_1bff193f",
+        "filename": "core/fxge/cfx_face_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T01:17:23Z",
+      "side": 1,
+      "message": "Done. Both FreeType and Fontations return 699 here",
+      "parentUuid": "b883d000_7761b5a9",
+      "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccfa9d5f_bb5338b7",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-15T00:22:38Z",
       "side": 1,
       "message": "Is `scaled_path_width` no longer ~2x?",
+      "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe956fde_91ebc495",
+        "filename": "core/fxge/cfx_face_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T01:17:23Z",
+      "side": 1,
+      "message": "Correct, previously was unscaled_with * 2, but the new scaling adapts to a target_dest_width of 700 (see line 45). Improved the expectation to exact values.",
+      "parentUuid": "ccfa9d5f_bb5338b7",
       "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -53,6 +89,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3d343a_1f651fa3",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T01:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c1b83b_e23797c3",
+      "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4936d351_39eac5a4",
@@ -67,6 +121,24 @@
       "side": 1,
       "message": "nit: `mm_unscaled_outline()` and `mm_glyph_width()` repeat the `Self::Type1` check and `mm_weights()` unpacking. A helper such as `mm_instance()` taking a caller-owned `[Fixed; MAX_MASTERS]` buffer and returning `Option\u003cType1Instance\u003e` avoids duplicating the preamble and the `(weights, num_masters)` tuple, and converts `gid` once (line 497 uses `gid.into()`, while lines 512 and 556 use `GlyphId::new()`).",
       "isAi": true,
+      "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a2fe03_758dbaac",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T01:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4936d351_39eac5a4",
       "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -89,6 +161,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2942c5ae_67786875",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T01:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebf099c_453fb734",
+      "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257292e6_5faafb34",
@@ -103,6 +193,24 @@
       "side": 1,
       "message": "`mm_weights()` accepts 3- or 4-axis MM fonts and preserves `default_blend()` on axes `2..num_axes`, whereas `CFX_Face::AdjustVariationParams()` passes 2 coordinates to `FT_Set_MM_Design_Coordinates()`, which resets axes `\u003e\u003d 2` to `(max - min) / 2` in `T1_Set_MM_Design()` in FreeType. Currently only the 2-axis `FoxitSansMM` and `FoxitSerifMM` reach this path via `CFX_Face`, though the FFI method accepts any `SkrifaFont`. Consider either checking `num_axes !\u003d 2` or documenting that preserving `default_blend()` on extra axes is intentional.\n\nNit: `4` and `16` mirror the private `MAX_MASTER_AXES` and `MAX_MASTERS` constants in `read_fonts`; defining local `const` values avoids repeating them on lines 525, 530, 537, 552, and 573 (and `!(2..\u003dMAX_AXES).contains(\u0026num_axes)` avoids `clippy::manual_range_contains`).",
       "isAi": true,
+      "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771a9709_7c18246d",
+        "filename": "core/fxge/skrifa/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T01:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257292e6_5faafb34",
       "revId": "e79482ca30424cd62fe4deaf0fb4d446ae45322a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
