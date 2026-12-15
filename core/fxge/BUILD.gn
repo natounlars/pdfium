@@ -254,11 +254,11 @@ source_set("test_support") {
     "display_list_device_driver.h",
   ]
   configs += [ "../../:pdfium_strict_config" ]
-  deps = [
+  public_deps = [
     ":fxge",
     "../fxcrt",
-    "../fxcrt:test_support",
   ]
+  deps = [ "../fxcrt:test_support" ]
 }
 
 pdfium_unittest_source_set("unittests") {
