@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b746255_fb35b1f8",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-15T00:31:02Z",
+      "side": 1,
+      "message": "I was going to ask if `stroke` and `should_paint` should be declare closer to where first used, but I see the next CL in the chain is going to use them here.",
+      "revId": "06c01e7cdea0f6fa63d81c0074c411a69a6561f1",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
