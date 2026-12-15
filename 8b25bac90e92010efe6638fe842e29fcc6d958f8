@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0c9925_3eefce6a",
+        "filename": "testing/fuzzers/pdf_css_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:23:45Z",
+      "side": 1,
+      "message": "Already a size_t.",
+      "range": {
+        "startLine": 13,
+        "startChar": 70,
+        "endLine": 13,
+        "endChar": 74
+      },
+      "revId": "8b25bac90e92010efe6638fe842e29fcc6d958f8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
