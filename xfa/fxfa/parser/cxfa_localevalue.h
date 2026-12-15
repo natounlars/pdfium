@@ -88,6 +88,9 @@ class CXFA_LocaleValue {
                          const WideString& wsPattern,
                          GCedLocaleIface* pLocale);
 
+  friend class CXFALocaleValueTest_SetTime_Test;
+  friend class CXFALocaleValueTest_SetDateTime_Test;
+
   CXFA_LocaleMgr* locale_mgr_ = nullptr;  // Ok, stack-only.
   WideString value_;
   ValueType type_ = ValueType::kNull;
