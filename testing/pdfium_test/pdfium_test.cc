@@ -1922,6 +1922,9 @@ void ShowConfig() {
 #ifdef PDF_ENABLE_ASAN
   append_config("ASAN");
 #endif
+#ifdef PDF_USE_AGG
+  append_config("AGG");
+#endif
 #ifdef PDF_USE_SKIA
   append_config("SKIA");
 #endif
