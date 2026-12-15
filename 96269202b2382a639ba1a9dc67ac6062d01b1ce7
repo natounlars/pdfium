@@ -55,6 +55,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261e3b61_c59828f3",
+        "filename": "core/fpdfapi/page/cpdf_streamcontentparser.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-15T04:07:45Z",
+      "side": 1,
+      "message": "That\u0027s fine. I just wanted to understand how it was picked. I don\u0027t have a better value in mind.",
+      "parentUuid": "76367b0a_bb3b4501",
+      "revId": "96269202b2382a639ba1a9dc67ac6062d01b1ce7",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37efc4ce_c4d057b4",
