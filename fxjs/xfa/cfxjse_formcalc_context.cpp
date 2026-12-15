@@ -1081,7 +1081,7 @@ v8::Local<v8::Value> GetExtractedValue(v8::Isolate* pIsolate,
 v8::Local<v8::Value> GetSimpleValue(
     const v8::FunctionCallbackInfo<v8::Value>& info,
     uint32_t index) {
-  DCHECK_LT(index, static_cast<uint32_t>(info.Length()));
+  DCHECK_LT(index, pdfium::strict_cast<uint32_t>(info.Length()));
   return GetExtractedValue(info.GetIsolate(), info[index]);
 }
 
@@ -1389,8 +1389,8 @@ v8::LocalVector<v8::Value> ParseResolveResult(
 // Returns 0 if the provided `arg` is an invalid payment period count.
 int GetValidatedPaymentPeriods(v8::Isolate* isolate, v8::Local<v8::Value> arg) {
   double periods = ValueToDouble(isolate, arg);
-  if (periods < 1 ||
-      periods > static_cast<double>(std::numeric_limits<int32_t>::max())) {
+  if (periods < 1 || periods > pdfium::strict_cast<double>(
+                                   std::numeric_limits<int32_t>::max())) {
     return 0;
   }
 
@@ -1966,7 +1966,7 @@ void CFXJSE_FormCalcContext::Num2Date(
           iDay = 1;
           dDate -= 29;
         } else {
-          iDay += static_cast<int32_t>(dDate) - 1;
+          iDay += pdfium::strict_cast<int32_t>(dDate) - 1;
           dDate = 0;
         }
       } else {
@@ -1979,7 +1979,7 @@ void CFXJSE_FormCalcContext::Num2Date(
           iDay = 1;
           dDate -= 28;
         } else {
-          iDay += static_cast<int32_t>(dDate) - 1;
+          iDay += pdfium::strict_cast<int32_t>(dDate) - 1;
           dDate = 0;
         }
       }
@@ -1994,7 +1994,7 @@ void CFXJSE_FormCalcContext::Num2Date(
           iDay = 1;
           dDate -= 30;
         } else {
-          iDay += static_cast<int32_t>(dDate) - 1;
+          iDay += pdfium::strict_cast<int32_t>(dDate) - 1;
           dDate = 0;
         }
       } else {
@@ -2007,7 +2007,7 @@ void CFXJSE_FormCalcContext::Num2Date(
           iDay = 1;
           dDate -= 31;
         } else {
-          iDay += static_cast<int32_t>(dDate) - 1;
+          iDay += pdfium::strict_cast<int32_t>(dDate) - 1;
           dDate = 0;
         }
       }
@@ -2022,7 +2022,7 @@ void CFXJSE_FormCalcContext::Num2Date(
           iDay = 1;
           dDate -= 30;
         } else {
-          iDay += static_cast<int32_t>(dDate) - 1;
+          iDay += pdfium::strict_cast<int32_t>(dDate) - 1;
           dDate = 0;
         }
       } else {
@@ -2035,7 +2035,7 @@ void CFXJSE_FormCalcContext::Num2Date(
           iDay = 1;
           dDate -= 31;
         } else {
-          iDay += static_cast<int32_t>(dDate) - 1;
+          iDay += pdfium::strict_cast<int32_t>(dDate) - 1;
           dDate = 0;
         }
       }
@@ -2418,9 +2418,10 @@ ByteString CFXJSE_FormCalcContext::Num2AllTime(CFXJSE_HostObject* pThis,
   int32_t iHour = 0;
   int32_t iMin = 0;
   int32_t iSec = 0;
-  iHour = static_cast<int>(iTime) / 3600000;
-  iMin = (static_cast<int>(iTime) - iHour * 3600000) / 60000;
-  iSec = (static_cast<int>(iTime) - iHour * 3600000 - iMin * 60000) / 1000;
+  iHour = pdfium::strict_cast<int>(iTime) / 3600000;
+  iMin = (pdfium::strict_cast<int>(iTime) - iHour * 3600000) / 60000;
+  iSec =
+      (pdfium::strict_cast<int>(iTime) - iHour * 3600000 - iMin * 60000) / 1000;
 
   if (!bGM) {
     int32_t iZoneHour;
@@ -2521,8 +2522,9 @@ void CFXJSE_FormCalcContext::CTerm(
     return;
   }
 
-  info.GetReturnValue().Set(log((float)(nFutureValue / nInitAmount)) /
-                            log((float)(1 + nRate)));
+  info.GetReturnValue().Set(
+      log(pdfium::strict_cast<float>(nFutureValue / nInitAmount)) /
+      log(pdfium::strict_cast<float>(1 + nRate)));
 }
 
 // static
@@ -2604,9 +2606,10 @@ void CFXJSE_FormCalcContext::IPmt(
 
   float nRateOfMonth = nRate / 12;
   int32_t iNums = static_cast<int32_t>(
-      (log10((float)(nPayment / nPrincipalAmount)) -
-       log10((float)(nPayment / nPrincipalAmount - nRateOfMonth))) /
-      log10((float)(1 + nRateOfMonth)));
+      (log10(pdfium::strict_cast<float>(nPayment / nPrincipalAmount)) -
+       log10(pdfium::strict_cast<float>(nPayment / nPrincipalAmount -
+                                        nRateOfMonth))) /
+      log10(pdfium::strict_cast<float>(1 + nRateOfMonth)));
   int32_t iEnd =
       std::min(static_cast<int32_t>(nFirstMonth + nNumberOfMonths - 1), iNums);
 
@@ -2740,9 +2743,10 @@ void CFXJSE_FormCalcContext::PPmt(
 
   float nRateOfMonth = nRate / 12;
   int32_t iNums = static_cast<int32_t>(
-      (log10((float)(nPayment / nPrincipalAmount)) -
-       log10((float)(nPayment / nPrincipalAmount - nRateOfMonth))) /
-      log10((float)(1 + nRateOfMonth)));
+      (log10(pdfium::strict_cast<float>(nPayment / nPrincipalAmount)) -
+       log10(pdfium::strict_cast<float>(nPayment / nPrincipalAmount -
+                                        nRateOfMonth))) /
+      log10(pdfium::strict_cast<float>(1 + nRateOfMonth)));
   int32_t iEnd =
       std::min(static_cast<int32_t>(nFirstMonth + nNumberOfMonths - 1), iNums);
   if (nPayment < nPrincipalAmount * nRateOfMonth) {
@@ -2856,8 +2860,9 @@ void CFXJSE_FormCalcContext::Term(
     return;
   }
 
-  info.GetReturnValue().Set(log((float)(nFuture / nMount * nRate) + 1) /
-                            log((float)(1 + nRate)));
+  info.GetReturnValue().Set(
+      log(pdfium::strict_cast<float>(nFuture / nMount * nRate) + 1) /
+      log(pdfium::strict_cast<float>(1 + nRate)));
 }
 
 // static
@@ -2960,15 +2965,15 @@ void CFXJSE_FormCalcContext::HasValue(
 
   v8::Local<v8::Value> arg_one = GetSimpleValue(info, 0);
   if (!fxv8::IsString(arg_one)) {
-    info.GetReturnValue().Set(
-        static_cast<int>(fxv8::IsNumber(arg_one) || fxv8::IsBoolean(arg_one)));
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
+        fxv8::IsNumber(arg_one) || fxv8::IsBoolean(arg_one)));
     return;
   }
 
   ByteString bsValue =
       fxv8::ReentrantToByteStringHelper(info.GetIsolate(), arg_one);
   bsValue.TrimWhitespaceFront();
-  info.GetReturnValue().Set(static_cast<int>(!bsValue.IsEmpty()));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(!bsValue.IsEmpty()));
 }
 
 // static
@@ -3011,8 +3016,8 @@ void CFXJSE_FormCalcContext::Within(
     float oneNumber = ValueToFloat(info.GetIsolate(), arg_one);
     float lowNumber = ValueToFloat(info.GetIsolate(), arg_low);
     float heightNumber = ValueToFloat(info.GetIsolate(), arg_high);
-    info.GetReturnValue().Set(static_cast<int>((oneNumber >= lowNumber) &&
-                                               (oneNumber <= heightNumber)));
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
+        (oneNumber >= lowNumber) && (oneNumber <= heightNumber)));
     return;
   }
 
@@ -3020,8 +3025,8 @@ void CFXJSE_FormCalcContext::Within(
   ByteString bsLow = ValueToUTF8String(info.GetIsolate(), arg_low);
   ByteString bsHeight = ValueToUTF8String(info.GetIsolate(), arg_high);
   info.GetReturnValue().Set(
-      static_cast<int>((bsOne.Compare(bsLow.AsStringView()) >= 0) &&
-                       (bsOne.Compare(bsHeight.AsStringView()) <= 0)));
+      pdfium::strict_cast<int>((bsOne.Compare(bsLow.AsStringView()) >= 0) &&
+                               (bsOne.Compare(bsHeight.AsStringView()) <= 0)));
 }
 
 // static
@@ -4473,7 +4478,7 @@ void CFXJSE_FormCalcContext::logical_or_operator(
 
   float first = ValueToFloat(info.GetIsolate(), arg_first);
   float second = ValueToFloat(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first || second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first || second));
 }
 
 // static
@@ -4494,7 +4499,7 @@ void CFXJSE_FormCalcContext::logical_and_operator(
 
   float first = ValueToFloat(info.GetIsolate(), arg_first);
   float second = ValueToFloat(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first && second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first && second));
 }
 
 // static
@@ -4514,13 +4519,13 @@ void CFXJSE_FormCalcContext::equality_operator(
   v8::Local<v8::Value> arg_first = GetSimpleValue(info, 0);
   v8::Local<v8::Value> arg_second = GetSimpleValue(info, 1);
   if (fxv8::IsNull(arg_first) || fxv8::IsNull(arg_second)) {
-    info.GetReturnValue().Set(
-        static_cast<int>(fxv8::IsNull(arg_first) && fxv8::IsNull(arg_second)));
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
+        fxv8::IsNull(arg_first) && fxv8::IsNull(arg_second)));
     return;
   }
 
   if (fxv8::IsString(arg_first) && fxv8::IsString(arg_second)) {
-    info.GetReturnValue().Set(static_cast<int>(
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
         fxv8::ReentrantToByteStringHelper(info.GetIsolate(), arg_first) ==
         fxv8::ReentrantToByteStringHelper(info.GetIsolate(), arg_second)));
     return;
@@ -4528,7 +4533,7 @@ void CFXJSE_FormCalcContext::equality_operator(
 
   double first = ValueToDouble(info.GetIsolate(), arg_first);
   double second = ValueToDouble(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first == second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first == second));
 }
 
 // static
@@ -4548,13 +4553,13 @@ void CFXJSE_FormCalcContext::notequality_operator(
   v8::Local<v8::Value> arg_first = GetSimpleValue(info, 0);
   v8::Local<v8::Value> arg_second = GetSimpleValue(info, 1);
   if (fxv8::IsNull(arg_first) || fxv8::IsNull(arg_second)) {
-    info.GetReturnValue().Set(static_cast<int>(!fxv8::IsNull(arg_first) ||
-                                               !fxv8::IsNull(arg_second)));
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
+        !fxv8::IsNull(arg_first) || !fxv8::IsNull(arg_second)));
     return;
   }
 
   if (fxv8::IsString(arg_first) && fxv8::IsString(arg_second)) {
-    info.GetReturnValue().Set(static_cast<int>(
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
         fxv8::ReentrantToByteStringHelper(info.GetIsolate(), arg_first) !=
         fxv8::ReentrantToByteStringHelper(info.GetIsolate(), arg_second)));
     return;
@@ -4562,7 +4567,7 @@ void CFXJSE_FormCalcContext::notequality_operator(
 
   double first = ValueToDouble(info.GetIsolate(), arg_first);
   double second = ValueToDouble(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first != second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first != second));
 }
 
 // static
@@ -4626,7 +4631,7 @@ void CFXJSE_FormCalcContext::less_operator(
 
   double first = ValueToDouble(info.GetIsolate(), arg_first);
   double second = ValueToDouble(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first < second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first < second));
 }
 
 // static
@@ -4641,8 +4646,8 @@ void CFXJSE_FormCalcContext::lessequal_operator(
   v8::Local<v8::Value> arg_first = GetSimpleValue(info, 0);
   v8::Local<v8::Value> arg_second = GetSimpleValue(info, 1);
   if (fxv8::IsNull(arg_first) || fxv8::IsNull(arg_second)) {
-    info.GetReturnValue().Set(
-        static_cast<int>(fxv8::IsNull(arg_first) && fxv8::IsNull(arg_second)));
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
+        fxv8::IsNull(arg_first) && fxv8::IsNull(arg_second)));
     return;
   }
 
@@ -4655,7 +4660,7 @@ void CFXJSE_FormCalcContext::lessequal_operator(
 
   double first = ValueToDouble(info.GetIsolate(), arg_first);
   double second = ValueToDouble(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first <= second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first <= second));
 }
 
 // static
@@ -4683,7 +4688,7 @@ void CFXJSE_FormCalcContext::greater_operator(
 
   double first = ValueToDouble(info.GetIsolate(), arg_first);
   double second = ValueToDouble(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first > second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first > second));
 }
 
 // static
@@ -4698,8 +4703,8 @@ void CFXJSE_FormCalcContext::greaterequal_operator(
   v8::Local<v8::Value> arg_first = GetSimpleValue(info, 0);
   v8::Local<v8::Value> arg_second = GetSimpleValue(info, 1);
   if (fxv8::IsNull(arg_first) || fxv8::IsNull(arg_second)) {
-    info.GetReturnValue().Set(
-        static_cast<int>(fxv8::IsNull(arg_first) && fxv8::IsNull(arg_second)));
+    info.GetReturnValue().Set(pdfium::strict_cast<int>(
+        fxv8::IsNull(arg_first) && fxv8::IsNull(arg_second)));
     return;
   }
 
@@ -4712,7 +4717,7 @@ void CFXJSE_FormCalcContext::greaterequal_operator(
 
   double first = ValueToDouble(info.GetIsolate(), arg_first);
   double second = ValueToDouble(info.GetIsolate(), arg_second);
-  info.GetReturnValue().Set(static_cast<int>(first >= second));
+  info.GetReturnValue().Set(pdfium::strict_cast<int>(first >= second));
 }
 
 // static
