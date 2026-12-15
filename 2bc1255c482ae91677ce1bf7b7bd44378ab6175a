@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "753a4b7a_ffa17e0f",
+        "filename": "core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-15T01:39:23Z",
+      "side": 0,
+      "message": "BTW, converting this test results in a very small loss of test coverage. The `duplicate_len \u003d pdfium::checked_cast ...` line in RLScanlineDecoder::GetNextLine() is no longer reachable.\n\nBefore this CL, on Skia builders, pdfium_embeddertests runs with AGG and Skia. Now drawing_tests only runs with Skia. Should drawing_tests run with AGG as well on Skia bots, or maybe just for test coverage purposes?",
+      "revId": "2bc1255c482ae91677ce1bf7b7bd44378ab6175a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26e405d1_e438e7ba",
         "filename": "core/fpdfapi/render/fpdf_render_pattern_embeddertest.cpp",
         "patchSetId": 2
