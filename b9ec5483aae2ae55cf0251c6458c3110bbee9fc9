@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb854eb_77b310c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-15T19:10:25Z",
+      "side": 1,
+      "message": "AI-assisted. I had several attempts at trying to make this a reviewable series. It\u0027s still not super awesome, but done is maybe better than perfect. The end state is imho pretty nice, and I tried to describe the general thrust in the CL description, and the follow-ups are linked up. (I haven\u0027t tweaked the follow-ups yet; I want to at least make CL descs a bit clearer, probably.)",
+      "revId": "b9ec5483aae2ae55cf0251c6458c3110bbee9fc9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
