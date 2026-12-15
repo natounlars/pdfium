@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d778025_4615de7a",
+        "filename": "xfa/fde/cfde_texteditengine.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T23:21:56Z",
+      "side": 1,
+      "message": "reverted.",
+      "parentUuid": "50be58d6_836b2f62",
+      "revId": "bb468b34931575031cbc3495875094c8c0467221",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e6e094_8894e33b",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Nit: `pdfium::strict_cast\u003cint\u003e(to)` as well?",
       "isAi": true,
+      "revId": "bb468b34931575031cbc3495875094c8c0467221",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc42892_471c45a5",
+        "filename": "xfa/fde/cfde_wordbreak_data.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2839,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T23:21:56Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "c4e6e094_8894e33b",
       "revId": "bb468b34931575031cbc3495875094c8c0467221",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "263d4273_1e42b947",
+        "filename": "xfa/fgas/crt/cfgas_decimal.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T23:21:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c99e23_9209b5f6",
+      "revId": "bb468b34931575031cbc3495875094c8c0467221",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fedcfcb3_67db3aa2",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Nit: Add a blank line above this.",
       "isAi": true,
+      "revId": "bb468b34931575031cbc3495875094c8c0467221",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f34abf_b3901acb",
+        "filename": "xfa/fgas/graphics/cfgas_geshading.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-15T23:21:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fedcfcb3_67db3aa2",
       "revId": "bb468b34931575031cbc3495875094c8c0467221",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
