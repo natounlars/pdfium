@@ -14,6 +14,7 @@
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fx_string.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/utf16.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -1810,7 +1811,7 @@ TEST(WideStringView, OneCharIterator) {
     sum += c;  // Avoid unused arg warnings.
   }
   EXPECT_TRUE(any_present);
-  EXPECT_EQ(static_cast<int32_t>(L'a'), sum);
+  EXPECT_EQ(pdfium::strict_cast<int32_t>(L'a'), sum);
 }
 
 TEST(WideStringView, MultiCharIterator) {
@@ -1822,7 +1823,7 @@ TEST(WideStringView, MultiCharIterator) {
     sum += c;  // Avoid unused arg warnings.
   }
   EXPECT_TRUE(any_present);
-  EXPECT_EQ(static_cast<int32_t>(L'a' + L'b' + L'c'), sum);
+  EXPECT_EQ(pdfium::strict_cast<int32_t>(L'a' + L'b' + L'c'), sum);
 }
 
 TEST(WideStringView, EmptyReverseIterator) {
@@ -2008,7 +2009,7 @@ TEST(WideString, OneCharIterator) {
     sum += c;  // Avoid unused arg warnings.
   }
   EXPECT_TRUE(any_present);
-  EXPECT_EQ(static_cast<int32_t>(L'a'), sum);
+  EXPECT_EQ(pdfium::strict_cast<int32_t>(L'a'), sum);
 }
 
 TEST(WideString, MultiCharIterator) {
@@ -2020,7 +2021,7 @@ TEST(WideString, MultiCharIterator) {
     sum += c;  // Avoid unused arg warnings.
   }
   EXPECT_TRUE(any_present);
-  EXPECT_EQ(static_cast<int32_t>(L'a' + L'b' + L'c'), sum);
+  EXPECT_EQ(pdfium::strict_cast<int32_t>(L'a' + L'b' + L'c'), sum);
 }
 
 TEST(WideString, StdBegin) {
