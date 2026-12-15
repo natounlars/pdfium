@@ -49,6 +49,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f4d5ca0_df47474b",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-15T20:23:04Z",
+      "side": 1,
+      "message": "Instead of changing the visibility, can the fuzzer targets depend on `\"../../:pdfium_public_headers\" instead?",
+      "revId": "782c7816ec9501a2e1dcb29cd446fb626004fd32",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bc121d2_64809aa7",
         "filename": "core/fxcodec/BUILD.gn",
         "patchSetId": 4
