@@ -28,6 +28,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/fx_string.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "fxbarcode/BC_Writer.h"
 #include "fxbarcode/oned/BC_OneDimWriter.h"
 
@@ -79,7 +80,7 @@ const int32_t CODE_START_C = 105;
 const int32_t CODE_STOP = 106;
 
 bool IsInOnedCode128Alphabet(wchar_t ch) {
-  int32_t index = static_cast<int32_t>(ch);
+  int32_t index = pdfium::strict_cast<int32_t>(ch);
   return index >= 32 && index <= 126 && index != 34;
 }
 
@@ -186,7 +187,7 @@ int32_t CBC_OnedCode128Writer::Encode128C(const ByteString& contents,
         ++position;
       }
     } else {
-      patternIndex = static_cast<int32_t>(ch);
+      patternIndex = pdfium::strict_cast<int32_t>(ch);
       ++position;
     }
     patterns->push_back(patternIndex);
