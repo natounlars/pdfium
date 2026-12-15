@@ -47,6 +47,54 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23f21ff_43e7c92b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3946384
+      },
+      "writtenOn": "2026-12-15T20:42:43Z",
+      "side": 1,
+      "message": "Removed. It\u0027s a better fit for the following CL, which rolls the //build change enabling c23",
+      "parentUuid": "40ab0ee8_1b628e69",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "782c7816ec9501a2e1dcb29cd446fb626004fd32",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a37b1c_1580fcd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3946384
+      },
+      "writtenOn": "2026-12-15T20:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f51366_040b00ad",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "782c7816ec9501a2e1dcb29cd446fb626004fd32",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f4d5ca0_df47474b",
@@ -64,6 +112,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "352a2773_06b36350",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 3946384
+      },
+      "writtenOn": "2026-12-15T20:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4d5ca0_df47474b",
+      "revId": "782c7816ec9501a2e1dcb29cd446fb626004fd32",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc121d2_64809aa7",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-12-15T20:20:57Z",
       "side": 1,
       "message": "It may be better to update PDFium\u0027s //skia/BUILD.gn to mirror Chromium\u0027s //skia/BUILD.gn to add a skia_core_public_headers target. Avoid the need for build_with_chromium.",
+      "revId": "782c7816ec9501a2e1dcb29cd446fb626004fd32",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46349566_43083cdd",
+        "filename": "core/fxcodec/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 3946384
+      },
+      "writtenOn": "2026-12-15T20:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc121d2_64809aa7",
       "revId": "782c7816ec9501a2e1dcb29cd446fb626004fd32",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
