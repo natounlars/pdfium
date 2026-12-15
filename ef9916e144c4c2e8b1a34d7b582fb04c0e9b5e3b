@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ad9392_4b429287",
+        "filename": "fxbarcode/BC_TwoDimWriter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:46:28Z",
+      "side": 1,
+      "message": "Nit: `pdfium::strict_cast\u003cfloat\u003e(output_width_)` here too?",
+      "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c43232_3a860908",
+        "filename": "fxbarcode/datamatrix/BC_ErrorCorrection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:46:28Z",
+      "side": 1,
+      "message": "Nit: `ALOG` elements are `uint8_t`, which widens implicitly to `uint16_t`, so this cast (and the new `#include`) can be dropped.",
+      "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e88057_faedb8ce",
+        "filename": "fxbarcode/oned/BC_OneDimWriter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:46:28Z",
+      "side": 1,
+      "message": "Nit: `geWidth - char_width` is already `float`, so this cast (and the `float`-to-`float` casts in `ShowDeviceChars()` below) can be dropped.",
+      "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645d9bf1_2060bc0c",
+        "filename": "fxbarcode/oned/BC_OneDimWriter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:46:28Z",
+      "side": 1,
+      "message": "Nit: convert `(float)fontSize` here and below to `pdfium::strict_cast\u003cfloat\u003e(fontSize)` too?",
+      "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b4a4ee_b25b027a",
+        "filename": "fxbarcode/oned/BC_OnedCode128Writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:46:28Z",
+      "side": 1,
+      "message": "On ARM/ARM64 Linux and ChromeOS, `wchar_t` is 32-bit unsigned, so `strict_cast\u003cint32_t\u003e(ch)` will fail to compile.",
+      "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e946aa_b8abef9f",
+        "filename": "fxbarcode/qrcode/BC_QRCoderEncoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-15T23:46:28Z",
+      "side": 1,
+      "message": "Nit: `numEcBytesInBlock` is already `size_t`, so this cast can be dropped.",
+      "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
