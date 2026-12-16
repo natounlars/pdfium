@@ -277,7 +277,7 @@ ByteString CPDF_SyntaxParser::ReadString() {
         break;
       case ReadStatus::kBackslash:
         if (FXSYS_IsOctalDigit(ch)) {
-          iEscCode = FXSYS_DecimalCharToInt(static_cast<wchar_t>(ch));
+          iEscCode = FXSYS_DecimalCharToInt(pdfium::sign_cast<uint8_t>(ch));
           status = ReadStatus::kOctal;
           break;
         }
@@ -302,8 +302,8 @@ ByteString CPDF_SyntaxParser::ReadString() {
         break;
       case ReadStatus::kOctal:
         if (FXSYS_IsOctalDigit(ch)) {
-          iEscCode =
-              iEscCode * 8 + FXSYS_DecimalCharToInt(static_cast<wchar_t>(ch));
+          iEscCode = iEscCode * 8 +
+                     FXSYS_DecimalCharToInt(pdfium::sign_cast<uint8_t>(ch));
           status = ReadStatus::kFinishOctal;
         } else {
           buf += static_cast<char>(iEscCode);
@@ -314,8 +314,8 @@ ByteString CPDF_SyntaxParser::ReadString() {
       case ReadStatus::kFinishOctal:
         status = ReadStatus::kNormal;
         if (FXSYS_IsOctalDigit(ch)) {
-          iEscCode =
-              iEscCode * 8 + FXSYS_DecimalCharToInt(static_cast<wchar_t>(ch));
+          iEscCode = iEscCode * 8 +
+                     FXSYS_DecimalCharToInt(pdfium::sign_cast<uint8_t>(ch));
           buf += static_cast<char>(iEscCode);
         } else {
           buf += static_cast<char>(iEscCode);

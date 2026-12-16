@@ -159,7 +159,7 @@ WideString GetLiteralText(pdfium::span<const wchar_t> spStrPattern,
         iKeyValue = ConvertHex(iKeyValue, ch);
       }
       if (iKeyValue != 0) {
-        wsOutput += static_cast<wchar_t>(iKeyValue & 0x0000FFFF);
+        wsOutput += pdfium::sign_cast<uint8_t>(iKeyValue & 0x0000FFFF);
       }
 
       continue;

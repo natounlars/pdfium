@@ -33,9 +33,9 @@ wchar_t Randomize255State(wchar_t ch, int32_t position) {
   int32_t pseudoRandom = ((149 * position) % 255) + 1;
   int32_t tempVariable = ch + pseudoRandom;
   if (tempVariable <= 255) {
-    return static_cast<wchar_t>(tempVariable);
+    return pdfium::sign_cast<uint8_t>(tempVariable);
   }
-  return static_cast<wchar_t>(tempVariable - 256);
+  return pdfium::sign_cast<uint8_t>(tempVariable - 256);
 }
 
 }  // namespace
@@ -67,7 +67,7 @@ bool CBC_Base256Encoder::Encode(CBC_EncoderContext* context) {
   size_t dataCount = buffer.GetLength() - 1;
   char buf[128];
   FXSYS_itoa(dataCount, buf, 10);
-  buffer.SetAt(0, static_cast<wchar_t>(*buf) - '0');
+  buffer.SetAt(0, pdfium::sign_cast<uint8_t>(*buf) - '0');
   int32_t lengthFieldSize = 1;
   int32_t currentSize =
       context->getCodewordCount() + dataCount + lengthFieldSize;
@@ -78,10 +78,10 @@ bool CBC_Base256Encoder::Encode(CBC_EncoderContext* context) {
   bool mustPad = (context->symbol_info_->data_capacity() - currentSize) > 0;
   if (context->hasMoreCharacters() || mustPad) {
     if (dataCount <= 249) {
-      buffer.SetAt(0, static_cast<wchar_t>(dataCount));
+      buffer.SetAt(0, pdfium::sign_cast<uint8_t>(dataCount));
     } else if (dataCount > 249 && dataCount <= 1555) {
-      buffer.SetAt(0, static_cast<wchar_t>((dataCount / 250) + 249));
-      buffer.Insert(1, static_cast<wchar_t>(dataCount % 250));
+      buffer.SetAt(0, pdfium::sign_cast<uint8_t>((dataCount / 250) + 249));
+      buffer.Insert(1, pdfium::sign_cast<uint8_t>(dataCount % 250));
     } else {
       return false;
     }

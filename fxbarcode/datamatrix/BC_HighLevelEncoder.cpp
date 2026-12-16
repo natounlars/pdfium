@@ -60,8 +60,8 @@ static_assert(kEncoderCount == 6, "Bad encoder count");
 wchar_t Randomize253State(wchar_t ch, int32_t codewordPosition) {
   int32_t pseudoRandom = ((149 * codewordPosition) % 253) + 1;
   int32_t tempVariable = ch + pseudoRandom;
-  return tempVariable <= 254 ? static_cast<wchar_t>(tempVariable)
-                             : static_cast<wchar_t>(tempVariable - 254);
+  return tempVariable <= 254 ? pdfium::sign_cast<uint8_t>(tempVariable)
+                             : pdfium::sign_cast<uint8_t>(tempVariable - 254);
 }
 
 int32_t FindMinimums(const std::array<float, kEncoderCount>& charCounts,

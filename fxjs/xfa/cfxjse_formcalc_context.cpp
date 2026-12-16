@@ -772,7 +772,7 @@ WideString EncodeHTML(const ByteString& bsHTML) {
       wsResultBuf << htmlReserve;
       wsResultBuf.AppendChar(L';');
     } else if (ch >= 32 && ch <= 126) {
-      wsResultBuf.AppendChar(static_cast<wchar_t>(ch));
+      wsResultBuf.AppendChar(pdfium::sign_cast<uint8_t>(ch));
     } else if (ch < 256) {
       int32_t index = ch / 16;
       encode_buffer[3] = kStrCode[index];
@@ -831,7 +831,7 @@ WideString EncodeXML(const ByteString& bsXML) {
         break;
       default: {
         if (ch >= 32 && ch <= 126) {
-          wsResultBuf.AppendChar(static_cast<wchar_t>(ch));
+          wsResultBuf.AppendChar(pdfium::sign_cast<uint8_t>(ch));
         } else if (ch < 256) {
           int32_t index = ch / 16;
           encode_buffer[3] = kStrCode[index];

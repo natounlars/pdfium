@@ -522,7 +522,7 @@ void CFX_XMLParser::ProcessTextChar(wchar_t character) {
           ch = ' ';
         }
 
-        character = static_cast<wchar_t>(ch);
+        character = pdfium::sign_cast<uint8_t>(ch);
         if (character != 0) {
           current_text_ += character;
         }

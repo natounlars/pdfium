@@ -179,8 +179,8 @@ DataVector<uint8_t> CBC_OnedCodaBarWriter::Encode(const ByteString& contents) {
 }
 
 WideString CBC_OnedCodaBarWriter::encodedContents(WideStringView contents) {
-  WideString strStart(static_cast<wchar_t>(ch_start_));
-  WideString strEnd(static_cast<wchar_t>(ch_end_));
+  WideString strStart(pdfium::sign_cast<uint8_t>(ch_start_));
+  WideString strEnd(pdfium::sign_cast<uint8_t>(ch_end_));
   return strStart + contents + strEnd;
 }
 

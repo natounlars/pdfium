@@ -406,7 +406,7 @@ CJS_Result CJS_Util::byteToChar(CJS_Runtime* pRuntime,
     return CJS_Result::Failure(JSMessage::kValueError);
   }
 
-  WideString wStr(static_cast<wchar_t>(arg));
+  WideString wStr(pdfium::sign_cast<uint8_t>(arg));
   return CJS_Result::Success(pRuntime->NewString(wStr.AsStringView()));
 }
 

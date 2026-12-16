@@ -319,7 +319,7 @@ wchar_t CPDF_CIDFont::GetUnicodeFromCharCode(uint32_t charcode) const {
   switch (cmap_->GetCoding()) {
     case CIDCoding::kUCS2:
     case CIDCoding::kUTF16:
-      return static_cast<wchar_t>(charcode);
+      return pdfium::sign_cast<uint8_t>(charcode);
     case CIDCoding::kCID:
       if (!cid2unicode_map_ || !cid2unicode_map_->IsLoaded()) {
         return 0;
@@ -757,17 +757,18 @@ int CPDF_CIDFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
       size_t i;
       for (i = 0; i < num_charmaps; i++) {
         uint32_t ret = CharCodeFromUnicodeForEncoding(
-            face->GetCharMapEncodingByIndex(i), static_cast<wchar_t>(charcode));
+            face->GetCharMapEncodingByIndex(i),
+            pdfium::sign_cast<uint8_t>(charcode));
         if (ret == 0) {
           continue;
         }
         face->SetCharMapByIndex(i);
-        unicode = static_cast<wchar_t>(ret);
+        unicode = pdfium::sign_cast<uint8_t>(ret);
         break;
       }
       if (i == num_charmaps && i) {
         face->SetCharMapByIndex(0);
-        unicode = static_cast<wchar_t>(charcode);
+        unicode = pdfium::sign_cast<uint8_t>(charcode);
       }
     }
     if (num_charmaps) {
