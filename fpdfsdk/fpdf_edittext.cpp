@@ -821,7 +821,7 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFFont_GetGlyphWidth(FPDF_FONT font,
     return false;
   }
 
-  uint32_t charcode = pFont->CharCodeFromUnicode(static_cast<wchar_t>(glyph));
+  uint32_t charcode = pFont->CharCodeFromUnicode(glyph);
 
   CPDF_CIDFont* pCIDFont = pFont->AsCIDFont();
   if (pCIDFont && pCIDFont->IsVertWriting()) {
@@ -841,12 +841,7 @@ FPDFFont_GetGlyphPath(FPDF_FONT font, uint32_t glyph, float font_size) {
     return nullptr;
   }
 
-  auto maybe_glyph = pdfium::try_cast<wchar_t>(glyph);
-  if (!maybe_glyph.has_value()) {
-    return nullptr;
-  }
-
-  uint32_t charcode = pFont->CharCodeFromUnicode(maybe_glyph.value());
+  uint32_t charcode = pFont->CharCodeFromUnicode(glyph);
   static constexpr float kCharCodePosition = 0;
   std::vector<TextCharPos> pos = pFont->GetCharPosList(
       pdfium::span_from_ref(charcode), pdfium::span_from_ref(kCharCodePosition),
