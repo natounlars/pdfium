@@ -22,7 +22,7 @@ namespace {
 constexpr int kDecimalScaleLimit = 0x1c;
 
 constexpr uint32_t Rshift32Bit(uint64_t x) {
-  return static_cast<uint32_t>(x >> 32);
+  return pdfium::truncated_cast<uint32_t>(x >> 32);
 }
 
 constexpr uint64_t Lshift32Bit(uint64_t x) {

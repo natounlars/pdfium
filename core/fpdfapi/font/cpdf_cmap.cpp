@@ -18,6 +18,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/fx_ceil_div.h"
 #include "core/fxcrt/notreached.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 
 namespace {
 
@@ -234,7 +235,7 @@ size_t GetFourByteCharSizeImpl(
   std::array<uint8_t, 4> codes = {{
       0x00,
       0x00,
-      static_cast<uint8_t>(charcode >> 8 & 0xFF),
+      pdfium::truncated_cast<uint8_t>(charcode >> 8),
       static_cast<uint8_t>(charcode),
   }};
   for (size_t offset = 0; offset < 4; offset++) {

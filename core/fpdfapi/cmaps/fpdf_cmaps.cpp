@@ -9,6 +9,7 @@
 #include <algorithm>
 
 #include "core/fxcrt/check.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 
 namespace fxcmap {
@@ -60,7 +61,7 @@ uint16_t CIDFromCharCodeForDword(const CMap* cmap, uint32_t charcode) {
       const auto* found = std::lower_bound(
           dword_span.begin(), dword_span.end(), charcode,
           [](const DWordCIDMap& element, uint32_t charcode) {
-            uint16_t hiword = static_cast<uint16_t>(charcode >> 16);
+            uint16_t hiword = pdfium::truncated_cast<uint16_t>(charcode >> 16);
             if (element.hi_word_ != hiword) {
               return element.hi_word_ < hiword;
             }
