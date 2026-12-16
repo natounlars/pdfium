@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "616661d9_19de958f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:26:32Z",
+      "side": 1,
+      "message": "strike.  We really don\u0027t need this verbose a comment.",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4246384d_2c1808fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:26:32Z",
+      "side": 1,
+      "message": "strike",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6304f7_c272126b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:26:32Z",
+      "side": 1,
+      "message": "strike",
+      "range": {
+        "startLine": 32,
+        "startChar": 54,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5487cf_1f48db30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:26:32Z",
+      "side": 1,
+      "message": "Sometimes less is more; this is simple enough that we need not comment some of these details.",
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3418e6e8_88426752",
@@ -14,6 +100,29 @@
       "writtenOn": "2026-12-15T19:20:12Z",
       "side": 1,
       "message": "Done in PS6 as suggested.",
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac0348e_67680ff8",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:26:32Z",
+      "side": 1,
+      "message": "strike",
+      "range": {
+        "startLine": 334,
+        "startChar": 62,
+        "endLine": 340,
+        "endChar": 31
+      },
       "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
