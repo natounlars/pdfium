@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7461e7e_bd453b4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T23:25:09Z",
+      "side": 1,
+      "message": "I could, but my recollection was that it was actually cleaner this way where I didn\u0027t have to catch one error type and convert it to another.",
+      "parentUuid": "5b7490d2_b570d5b9",
+      "range": {
+        "startLine": 20,
+        "startChar": 57,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "c529e09915e3a2396b88763a2aa86964b12e506a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7926d4d_c439111a",
