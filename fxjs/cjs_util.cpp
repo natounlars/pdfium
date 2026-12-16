@@ -400,13 +400,11 @@ CJS_Result CJS_Util::byteToChar(CJS_Runtime* pRuntime,
   if (params.size() < 1) {
     return CJS_Result::Failure(JSMessage::kParamError);
   }
-
-  int arg = pRuntime->ToInt32Reentrant(params[0]);
-  if (arg < 0 || arg > 255) {
+  auto arg = pdfium::try_cast<uint8_t>(pRuntime->ToInt32Reentrant(params[0]));
+  if (!arg.has_value()) {
     return CJS_Result::Failure(JSMessage::kValueError);
   }
-
-  WideString wStr(static_cast<wchar_t>(arg));
+  WideString wStr(pdfium::strict_cast<wchar_t>(arg.value()));
   return CJS_Result::Success(pRuntime->NewString(wStr.AsStringView()));
 }
 
