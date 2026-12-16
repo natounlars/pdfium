@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4a3f9b_b64b0d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-16T23:57:44Z",
+      "side": 1,
+      "message": "And exactly 7 years after filing the bug...",
+      "revId": "d784bd0f26ef92a89aa04fb3c39783f90a786a36",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
