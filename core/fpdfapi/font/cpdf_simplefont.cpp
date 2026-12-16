@@ -140,9 +140,10 @@ uint32_t CPDF_SimpleFont::CharCodeFromUnicode(wchar_t unicode) const {
   return encoding_.CharCodeFromUnicode(unicode);
 }
 
-int CPDF_SimpleFont::GlyphFromCharCode(uint32_t charcode, bool* pVertGlyph) {
+uint32_t CPDF_SimpleFont::GlyphFromCharCode(uint32_t charcode,
+                                            bool* pVertGlyph) {
   if (pVertGlyph) {
     *pVertGlyph = false;
   }
-  return -1;
+  return CFX_Face::kInvalidGlyphIndex;
 }
