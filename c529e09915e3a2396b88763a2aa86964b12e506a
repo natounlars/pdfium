@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7926d4d_c439111a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-16T22:44:55Z",
+      "side": 1,
+      "message": "Oh hey, this reminds me of https://pdfium-review.googlesource.com/c/139350",
+      "revId": "c529e09915e3a2396b88763a2aa86964b12e506a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
