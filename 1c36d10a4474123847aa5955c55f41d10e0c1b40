@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954836e1_e02bf008",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-16T00:28:20Z",
+      "side": 1,
+      "message": "`core/fxcrt/numerics/safe_conversions.h` is still needed directly for `pdfium::checked_cast` on line 465 (and `pdfium::strict_cast` below).",
+      "isAi": true,
+      "revId": "1c36d10a4474123847aa5955c55f41d10e0c1b40",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3483d8d8_573ac9a7",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-16T00:28:20Z",
+      "side": 1,
+      "message": "`LineCap` and `LineJoin` have underlying type `uint8_t`, so `fxcrt::to_underlying()` streams raw bytes (`\\0`, `\\x01`, `\\x02`) instead of decimal digits here and below (breaking 4 `CPDFPageContentGeneratorTest` tests). Should we use `pdfium::strict_cast\u003cint\u003e()` instead?",
+      "isAi": true,
+      "revId": "1c36d10a4474123847aa5955c55f41d10e0c1b40",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60eb699_64a80a54",
+        "filename": "core/fpdfapi/render/cpdf_docrenderdata.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-16T00:28:20Z",
+      "side": 1,
+      "message": "Move this out of `#if BUILDFLAG(IS_WIN)` (used unconditionally in `CreateTransferFunc()`).",
+      "isAi": true,
+      "revId": "1c36d10a4474123847aa5955c55f41d10e0c1b40",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1178fb_7a9a2d51",
+        "filename": "core/fxcrt/fx_ceil_log2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-16T00:28:20Z",
+      "side": 1,
+      "message": "Nit: `(uint32_t{1} \u003c\u003c temp) \u003c value` avoids the cast and the `safe_conversions.h` include.",
+      "isAi": true,
+      "revId": "1c36d10a4474123847aa5955c55f41d10e0c1b40",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7691fb63_94c0a92b",
+        "filename": "core/fxcrt/widestring_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-16T00:28:20Z",
+      "side": 1,
+      "message": "On ARM/AArch64 Linux and Android, `wchar_t` is unsigned 32-bit, so `pdfium::strict_cast\u003cint32_t\u003e()` fails to compile here and below.",
+      "isAi": true,
+      "revId": "1c36d10a4474123847aa5955c55f41d10e0c1b40",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
