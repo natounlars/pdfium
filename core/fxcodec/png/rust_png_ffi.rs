@@ -121,13 +121,19 @@ fn decode_png_to_buf(src: &[u8], dst: &mut [u8], dst_pitch: usize) -> bool {
     let mut gamma_lut = [0u8; 256];
     let exponent = 1.0 / (file_gamma * DISPLAY_GAMMA);
     if (exponent - 1.0).abs() < 1e-4 {
-        for (i, item) in gamma_lut.iter_mut().enumerate() {
-            *item = i as u8;
+        for (item, i) in gamma_lut.iter_mut().zip(0..=u8::MAX) {
+            *item = i;
         }
     } else {
-        for (i, item) in gamma_lut.iter_mut().enumerate() {
-            let v = (i as f64) / 255.0;
-            *item = (v.powf(exponent) * 255.0).round().clamp(0.0, 255.0) as u8;
+        for (item, i) in gamma_lut.iter_mut().zip(0..=u8::MAX) {
+            let v = f64::from(i) / 255.0;
+            let scaled = (v.powf(exponent) * 255.0).round().clamp(0.0, 255.0);
+            #[allow(
+                clippy::cast_possible_truncation,
+                reason = "`scaled` is a whole number in 0..=255, so this is exact"
+            )]
+            let byte = scaled as u8;
+            *item = byte;
         }
     }
 

@@ -118,13 +118,19 @@ fn decode_png(
     let mut gamma_lut = [0u8; 256];
     let exponent = 1.0 / (file_gamma * DISPLAY_GAMMA);
     if (exponent - 1.0).abs() < 1e-4 {
-        for (i, item) in gamma_lut.iter_mut().enumerate() {
-            *item = i as u8;
+        for (item, i) in gamma_lut.iter_mut().zip(0..=u8::MAX) {
+            *item = i;
         }
     } else {
-        for (i, item) in gamma_lut.iter_mut().enumerate() {
-            let v = (i as f64) / 255.0;
-            *item = (v.powf(exponent) * 255.0).round().clamp(0.0, 255.0) as u8;
+        for (item, i) in gamma_lut.iter_mut().zip(0..=u8::MAX) {
+            let v = f64::from(i) / 255.0;
+            let scaled = (v.powf(exponent) * 255.0).round().clamp(0.0, 255.0);
+            #[allow(
+                clippy::cast_possible_truncation,
+                reason = "`scaled` is a whole number in 0..=255, so this is exact"
+            )]
+            let byte = scaled as u8;
+            *item = byte;
         }
     }
 
@@ -175,8 +181,12 @@ fn decode_png(
         }
     }
 
-    *width_out = width as i32;
-    *height_out = height as i32;
+    // `are_dimensions_valid()` caps these at `MAX_DIMENSION`, so they fit.
+    let (Ok(width_i32), Ok(height_i32)) = (i32::try_from(width), i32::try_from(height)) else {
+        return Vec::new();
+    };
+    *width_out = width_i32;
+    *height_out = height_i32;
     out
 }
 

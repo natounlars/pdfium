@@ -317,7 +317,9 @@ impl SkrifaFont<'_> {
             Self::Cff(cff) => {
                 if cff.font.is_cid() {
                     let charset = cff.charset.as_ref()?;
-                    let actual_gid = charset.glyph_id(Sid::new(gid as u16))?;
+                    // CIDs are 16-bit, so a larger `gid` can't name any glyph.
+                    let cid = u16::try_from(gid).ok()?;
+                    let actual_gid = charset.glyph_id(Sid::new(cid))?;
                     Some(actual_gid.to_u32())
                 } else {
                     Some(gid)
@@ -587,7 +589,9 @@ impl SkrifaFont<'_> {
                     + (i128::from(max_param) - i128::from(min_param))
                         * (i128::from(dest_width) - i128::from(min_width))
                         / (i128::from(max_width) - i128::from(min_width));
-                let param = param.clamp(i128::from(i32::MIN), i128::from(i32::MAX)) as i32;
+                // Saturate to the `i32` range.
+                let param =
+                    i32::try_from(param).unwrap_or(if param < 0 { i32::MIN } else { i32::MAX });
                 blend[1] = axes[1].design_to_blend(param);
             }
         }
@@ -1139,10 +1143,9 @@ impl SkrifaFont<'_> {
                 if let Ok(read_fonts::tables::cmap::CmapSubtable::Format0(format0)) =
                     record.subtable(cmap.offset_data())
                 {
-                    for (code, &gid) in format0.glyph_id_array().iter().enumerate() {
+                    for (char_code, &gid) in (0u32..).zip(format0.glyph_id_array().iter()) {
                         if gid != 0 {
                             has_any = true;
-                            let char_code = code as u32;
                             if char_code <= max_char {
                                 results
                                     .push(CharCodeAndIndex { char_code, glyph_index: gid as u32 });
