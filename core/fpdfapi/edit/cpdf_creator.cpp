@@ -112,10 +112,11 @@ bool FileBufferArchive::WriteBlock(pdfium::span<const uint8_t> buffer) {
 }
 
 bool OutputIndex(IFX_ArchiveStream* archive, FX_FILESIZE offset) {
-  return archive->WriteByte(static_cast<uint8_t>(offset >> 24)) &&
-         archive->WriteByte(static_cast<uint8_t>(offset >> 16)) &&
-         archive->WriteByte(static_cast<uint8_t>(offset >> 8)) &&
-         archive->WriteByte(static_cast<uint8_t>(offset)) &&
+  uint32_t checked = pdfium::checked_cast<uint32_t>(offset);
+  return archive->WriteByte(pdfium::truncated_cast<uint8_t>(checked >> 24)) &&
+         archive->WriteByte(pdfium::truncated_cast<uint8_t>(checked >> 16)) &&
+         archive->WriteByte(pdfium::truncated_cast<uint8_t>(checked >> 8)) &&
+         archive->WriteByte(pdfium::truncated_cast<uint8_t>(checked)) &&
          archive->WriteByte(0);
 }
 
