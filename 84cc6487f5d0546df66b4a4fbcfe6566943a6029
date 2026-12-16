@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da154a7d_bca755f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-16T05:19:05Z",
+      "side": 1,
+      "message": "Done in PS7.",
+      "parentUuid": "616661d9_19de958f",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4246384d_2c1808fc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3197901_0f5f1ff6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-16T05:19:05Z",
+      "side": 1,
+      "message": "Done in PS7.",
+      "parentUuid": "4246384d_2c1808fc",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c6304f7_c272126b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2026-12-16T01:26:32Z",
       "side": 1,
       "message": "strike",
+      "range": {
+        "startLine": 32,
+        "startChar": 54,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7afafba_272b3117",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-16T05:19:05Z",
+      "side": 1,
+      "message": "Done in PS7.",
+      "parentUuid": "1c6304f7_c272126b",
       "range": {
         "startLine": 32,
         "startChar": 54,
@@ -129,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14f2dbde_9b2e51a3",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-16T05:19:05Z",
+      "side": 1,
+      "message": "Done in PS7.",
+      "parentUuid": "8ac0348e_67680ff8",
+      "range": {
+        "startLine": 334,
+        "startChar": 62,
+        "endLine": 340,
+        "endChar": 31
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dace9a9c_8a7d5ee5",
         "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
         "patchSetId": 6
@@ -152,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "335b5de1_c78d8eef",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-16T05:19:05Z",
+      "side": 1,
+      "message": "Done in PS7.",
+      "parentUuid": "dace9a9c_8a7d5ee5",
+      "range": {
+        "startLine": 348,
+        "startChar": 26,
+        "endLine": 348,
+        "endChar": 50
+      },
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5aa7bd3c_58cc0752",
         "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
         "patchSetId": 6
@@ -163,6 +283,24 @@
       "writtenOn": "2026-12-16T00:28:57Z",
       "side": 1,
       "message": "Needs to wrap at 80 columns. Many developers run `git cl format` to auto-format.",
+      "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34eed213_96dada5a",
+        "filename": "core/fxge/cfx_renderdevice_unittest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5379242
+      },
+      "writtenOn": "2026-12-16T05:19:05Z",
+      "side": 1,
+      "message": "Done in PS7, wrapped at 80 columns.",
+      "parentUuid": "5aa7bd3c_58cc0752",
       "revId": "84cc6487f5d0546df66b4a4fbcfe6566943a6029",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
