@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da68acbb_36f4e6a0",
+        "filename": "fxbarcode/BC_TwoDimWriter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ad9392_4b429287",
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3c43232_3a860908",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Nit: `ALOG` elements are `uint8_t`, which widens implicitly to `uint16_t`, so this cast (and the new `#include`) can be dropped.",
       "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d7084a_47342ff9",
+        "filename": "fxbarcode/datamatrix/BC_ErrorCorrection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c43232_3a860908",
       "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2094014b_77634359",
+        "filename": "fxbarcode/oned/BC_OneDimWriter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e88057_faedb8ce",
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "645d9bf1_2060bc0c",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Nit: convert `(float)fontSize` here and below to `pdfium::strict_cast\u003cfloat\u003e(fontSize)` too?",
       "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b883577_d18c9e9c",
+        "filename": "fxbarcode/oned/BC_OneDimWriter.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:13:53Z",
+      "side": 1,
+      "message": "yeah, somehow the regexp missed this.",
+      "parentUuid": "645d9bf1_2060bc0c",
       "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -91,6 +163,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46b5a34_6454aa4f",
+        "filename": "fxbarcode/oned/BC_OnedCode128Writer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b4a4ee_b25b027a",
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e946aa_b8abef9f",
@@ -105,6 +195,24 @@
       "side": 1,
       "message": "Nit: `numEcBytesInBlock` is already `size_t`, so this cast can be dropped.",
       "isAi": true,
+      "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b384f3ab_dd584810",
+        "filename": "fxbarcode/qrcode/BC_QRCoderEncoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T01:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e946aa_b8abef9f",
       "revId": "ef9916e144c4c2e8b1a34d7b582fb04c0e9b5e3b",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
