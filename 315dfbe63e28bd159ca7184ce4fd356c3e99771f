@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa7fa1b_10fc51a0",
+        "filename": "fxjs/cjs_field.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T00:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98838e1a_83acf225",
+      "revId": "315dfbe63e28bd159ca7184ce4fd356c3e99771f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc7fc30a_0308bd60",
@@ -32,6 +50,24 @@
       "side": 1,
       "message": "Fails to compile with XFA + DCHECKs enabled (`info.Length()` is `int`).",
       "isAi": true,
+      "revId": "315dfbe63e28bd159ca7184ce4fd356c3e99771f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0018435_c0f990ec",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T00:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc7fc30a_0308bd60",
       "revId": "315dfbe63e28bd159ca7184ce4fd356c3e99771f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

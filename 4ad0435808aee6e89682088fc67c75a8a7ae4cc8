@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d00298f_a40e1bcf",
+        "filename": "fxjs/cfx_globaldata.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T00:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa45a82_ece5524f",
+      "range": {
+        "startLine": 360,
+        "startChar": 61,
+        "endLine": 360,
+        "endChar": 71
+      },
+      "revId": "4ad0435808aee6e89682088fc67c75a8a7ae4cc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5accc77a_34cb2a2a",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-12-15T23:33:23Z",
       "side": 1,
       "message": "This returns int, and NewNumber() takes an int.",
+      "range": {
+        "startLine": 1023,
+        "startChar": 35,
+        "endLine": 1023,
+        "endChar": 58
+      },
+      "revId": "4ad0435808aee6e89682088fc67c75a8a7ae4cc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98495fe1_ae577914",
+        "filename": "fxjs/cjs_field.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T00:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5accc77a_34cb2a2a",
       "range": {
         "startLine": 1023,
         "startChar": 35,
@@ -70,6 +118,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48471713_3a29a605",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T00:05:13Z",
+      "side": 1,
+      "message": "Yep, also removed d-prefix (typically double) and made more reasonable name.",
+      "parentUuid": "ac556e55_26106862",
+      "range": {
+        "startLine": 1969,
+        "startChar": 47,
+        "endLine": 1969,
+        "endChar": 52
+      },
+      "revId": "4ad0435808aee6e89682088fc67c75a8a7ae4cc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518b9ad5_f48b96b4",
@@ -93,6 +165,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fc3982_b9fa432b",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2421,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T00:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518b9ad5_f48b96b4",
+      "range": {
+        "startLine": 2421,
+        "startChar": 35,
+        "endLine": 2421,
+        "endChar": 40
+      },
+      "revId": "4ad0435808aee6e89682088fc67c75a8a7ae4cc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33c05d90_8b7dd90d",
@@ -106,6 +202,30 @@
       "writtenOn": "2026-12-15T23:33:23Z",
       "side": 1,
       "message": "Already float, also in `IPmt()`, `PPmt()`, and `Term()`.",
+      "range": {
+        "startLine": 2526,
+        "startChar": 37,
+        "endLine": 2526,
+        "endChar": 63
+      },
+      "revId": "4ad0435808aee6e89682088fc67c75a8a7ae4cc8",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f5f02e_90142e58",
+        "filename": "fxjs/xfa/cfxjse_formcalc_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-16T00:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c05d90_8b7dd90d",
       "range": {
         "startLine": 2526,
         "startChar": 37,
