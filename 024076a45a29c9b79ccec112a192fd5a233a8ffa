@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a4ebc8_cfbb7444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-16T21:12:29Z",
+      "side": 1,
+      "message": "hi lo hi lo",
+      "revId": "024076a45a29c9b79ccec112a192fd5a233a8ffa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c17085_1602413d",
+        "filename": "core/fxge/dib/cstretchengine.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-16T21:12:29Z",
+      "side": 1,
+      "message": "BTW, we may want to fix FXARGB_R() at some point and use that here, or something along those lines.",
+      "revId": "024076a45a29c9b79ccec112a192fd5a233a8ffa",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
