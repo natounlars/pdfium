@@ -127,10 +127,10 @@ class CFX_Face final : public Retainable, public Observable {
                     const CFX_SubstFont* subst_font);
   ByteString GetGlyphName(uint32_t glyph_index);
 
-  int GetCharIndex(uint32_t code);
-  int GetNameIndex(const char* name);
+  uint32_t GetCharIndex(uint32_t code);
+  uint32_t GetNameIndex(const char* name);
 
-  FX_RECT GetCharBBox(uint32_t code, int glyph_index);
+  FX_RECT GetCharBBox(uint32_t code, uint32_t glyph_index);
 
   std::vector<CharCodeAndIndex> GetCharCodesAndIndices(char32_t max_char);
 
