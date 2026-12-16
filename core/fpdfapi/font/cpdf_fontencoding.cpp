@@ -10,6 +10,7 @@
 #include <optional>
 
 #include "constants/font_encodings.h"
+#include "core/fpdfapi/font/cpdf_font.h"
 #include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_name.h"
@@ -1657,13 +1658,13 @@ uint32_t PDF_FindCode(pdfium::span<const uint16_t> pCodes, uint16_t unicode) {
 
 }  // namespace
 
-int CPDF_FontEncoding::CharCodeFromUnicode(wchar_t unicode) const {
+uint32_t CPDF_FontEncoding::CharCodeFromUnicode(uint32_t unicode) const {
   for (size_t i = 0; i < std::size(unicodes_); i++) {
-    if (unicodes_[i] == unicode) {
-      return static_cast<int>(i);
+    if (static_cast<uint32_t>(unicodes_[i]) == unicode) {
+      return static_cast<uint32_t>(i);
     }
   }
-  return -1;
+  return CPDF_Font::kInvalidCharCode;
 }
 
 CPDF_FontEncoding::CPDF_FontEncoding(FontEncoding predefined_encoding) {
