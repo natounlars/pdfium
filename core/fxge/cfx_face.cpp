@@ -674,13 +674,14 @@ wchar_t CFX_Face::UnicodeFromAdobeName(const char* name) {
   if (CFX_GEModule::IsFontations()) {
     uint32_t unicode = 0;
     if (skrifa::agl_name_to_unicode(name, unicode)) {
-      return static_cast<wchar_t>(unicode);
+      return pdfium::sign_cast<uint8_t>(unicode);
     }
     return UnicodeFromZapfDingbatsName(name);
   }
 #endif  // defined(PDF_ENABLE_FONTATIONS)
 #if defined(PDF_ENABLE_FREETYPE)
-  return static_cast<wchar_t>(FXFT_unicode_from_adobe_name(name) & 0x7FFFFFFF);
+  return pdfium::sign_cast<uint8_t>(FXFT_unicode_from_adobe_name(name) &
+                                    0x7FFFFFFF);
 #endif  // defined(PDF_ENABLE_FREETYPE)
   NOTREACHED();
 }

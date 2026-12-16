@@ -821,7 +821,8 @@ FPDF_EXPORT FPDF_BOOL FPDF_CALLCONV FPDFFont_GetGlyphWidth(FPDF_FONT font,
     return false;
   }
 
-  uint32_t charcode = pFont->CharCodeFromUnicode(static_cast<wchar_t>(glyph));
+  uint32_t charcode =
+      pFont->CharCodeFromUnicode(pdfium::sign_cast<uint8_t>(glyph));
 
   CPDF_CIDFont* pCIDFont = pFont->AsCIDFont();
   if (pCIDFont && pCIDFont->IsVertWriting()) {

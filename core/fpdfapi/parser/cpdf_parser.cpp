@@ -216,7 +216,7 @@ bool CPDF_Parser::ParseFileVersion() {
     return false;
   }
 
-  wchar_t wch = static_cast<wchar_t>(ch);
+  wchar_t wch = pdfium::sign_cast<uint8_t>(ch);
   if (FXSYS_IsDecimalDigit(wch)) {
     file_version_ = FXSYS_DecimalCharToInt(wch) * 10;
   }
@@ -225,7 +225,7 @@ bool CPDF_Parser::ParseFileVersion() {
     return false;
   }
 
-  wch = static_cast<wchar_t>(ch);
+  wch = pdfium::sign_cast<uint8_t>(ch);
   if (FXSYS_IsDecimalDigit(wch)) {
     file_version_ += FXSYS_DecimalCharToInt(wch);
   }

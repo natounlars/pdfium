@@ -185,7 +185,8 @@ WideString CreateECCBlock(const WideString& codewords, size_t numECWords) {
   WideString strecc;
   strecc.Reserve(numECWords);
   for (size_t i = 0; i < numECWords; ++i) {
-    strecc.InsertAtBack(static_cast<wchar_t>(ecc_span[numECWords - i - 1]));
+    strecc.InsertAtBack(
+        pdfium::sign_cast<uint8_t>(ecc_span[numECWords - i - 1]));
   }
 
   DCHECK(!strecc.IsEmpty());
@@ -231,7 +232,7 @@ WideString CBC_ErrorCorrection::EncodeECC200(const WideString& codewords,
         temp.Reserve((symbolInfo->data_capacity() - block / blockCount) + 1);
       }
       for (size_t d = block; d < symbolInfo->data_capacity(); d += blockCount) {
-        temp.InsertAtBack(static_cast<wchar_t>(codewords[d]));
+        temp.InsertAtBack(pdfium::sign_cast<uint8_t>(codewords[d]));
       }
 
       WideString ecc = CreateECCBlock(temp, errorSizes[block]);

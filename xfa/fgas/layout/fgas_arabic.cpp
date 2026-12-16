@@ -158,7 +158,7 @@ const FX_ARBFORMTABLE* ParseChar(const CFGAS_Char* pTC,
   }
 
   *eType = pTC->GetCharType();
-  *wChar = static_cast<wchar_t>(pTC->char_code());
+  *wChar = pdfium::sign_cast<uint8_t>(pTC->char_code());
   const FX_ARBFORMTABLE* pFT = GetArabicFormTable(*wChar);
   if (!pFT || *eType >= CharType::kArabicNormal) {
     *eType = CharType::kUnknown;

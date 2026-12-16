@@ -85,7 +85,7 @@ std::optional<size_t> GuessSizeForVSWPrintf(const wchar_t* pFormat,
     }
     if (iWidth == 0) {
       iWidth = StringToInt(view);
-      while (FXSYS_IsDecimalDigit(static_cast<wchar_t>(view.Front()))) {
+      while (FXSYS_IsDecimalDigit(pdfium::sign_cast<uint8_t>(view.Front()))) {
         view = view.Substr(1u);
       }
     }
@@ -101,7 +101,7 @@ std::optional<size_t> GuessSizeForVSWPrintf(const wchar_t* pFormat,
         view = view.Substr(1u);
       } else {
         iPrecision = StringToInt(view);
-        while (FXSYS_IsDecimalDigit(static_cast<wchar_t>(view.Front()))) {
+        while (FXSYS_IsDecimalDigit(pdfium::sign_cast<uint8_t>(view.Front()))) {
           view = view.Substr(1u);
         }
       }
@@ -270,7 +270,7 @@ void AppendCodePointToWideString(char32_t code_point, WideString& buffer) {
 
 #if defined(WCHAR_T_IS_16_BIT)
   if (code_point < pdfium::kMinimumSupplementaryCodePoint) {
-    buffer += static_cast<wchar_t>(code_point);
+    buffer += pdfium::sign_cast<uint8_t>(code_point);
   } else {
     // Encode as UTF-16 surrogate pair.
     pdfium::SurrogatePair surrogate_pair(code_point);
@@ -278,7 +278,7 @@ void AppendCodePointToWideString(char32_t code_point, WideString& buffer) {
     buffer += surrogate_pair.low();
   }
 #else
-  buffer += static_cast<wchar_t>(code_point);
+  buffer += pdfium::sign_cast<uint8_t>(code_point);
 #endif  // defined(WCHAR_T_IS_16_BIT)
 }
 
@@ -671,7 +671,7 @@ WideString WideString::FromASCII(ByteStringView bstr) {
   WideString result;
   result.Reserve(bstr.GetLength());
   for (char c : bstr) {
-    result.InsertAtBack(static_cast<wchar_t>(c & 0x7f));
+    result.InsertAtBack(pdfium::sign_cast<uint8_t>(c & 0x7f));
   }
   return result;
 }
@@ -681,7 +681,7 @@ WideString WideString::FromLatin1(ByteStringView bstr) {
   WideString result;
   result.Reserve(bstr.GetLength());
   for (char c : bstr) {
-    result.InsertAtBack(static_cast<wchar_t>(c & 0xff));
+    result.InsertAtBack(pdfium::sign_cast<uint8_t>(c & 0xff));
   }
   return result;
 }

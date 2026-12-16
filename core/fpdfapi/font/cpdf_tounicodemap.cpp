@@ -65,7 +65,7 @@ WideString CPDF_ToUnicodeMap::Lookup(uint32_t charcode) const {
   }
 
   uint32_t value = it->second;
-  wchar_t unicode = static_cast<wchar_t>(value & 0xffff);
+  wchar_t unicode = pdfium::sign_cast<uint8_t>(value & 0xffff);
   if (unicode != 0xffff) {
     return WideString(unicode);
   }

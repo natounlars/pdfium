@@ -34,7 +34,9 @@ class CFX_CSSValueListParser {
   void Advance() { cur_ = cur_.Substr(1); }
 
   // Safe to call even when input exhausted, returns NUL.
-  wchar_t CurrentChar() const { return static_cast<wchar_t>(cur_.Front()); }
+  wchar_t CurrentChar() const {
+    return pdfium::sign_cast<uint8_t>(cur_.Front());
+  }
 
   size_t SkipToChar(wchar_t wch);
   size_t SkipToCharMatchingParens(wchar_t wch);

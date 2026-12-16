@@ -39,7 +39,7 @@ std::optional<wchar_t> EncodeASCIIDigits(wchar_t digit1, wchar_t digit2) {
     // can just return wchar_t instead of std::optional<wchar_t>.
     return std::nullopt;
   }
-  return static_cast<wchar_t>((digit1 - 48) * 10 + (digit2 - 48) + 130);
+  return pdfium::sign_cast<uint8_t>((digit1 - 48) * 10 + (digit2 - 48) + 130);
 }
 
 size_t DetermineConsecutiveDigitCount(const WideString& msg, size_t startpos) {
@@ -115,9 +115,9 @@ bool CBC_ASCIIEncoder::Encode(CBC_EncoderContext* context) {
 
   if (CBC_HighLevelEncoder::IsExtendedASCII(c)) {
     context->writeCodeword(CBC_HighLevelEncoder::UPPER_SHIFT);
-    context->writeCodeword(static_cast<wchar_t>(c - 128 + 1));
+    context->writeCodeword(pdfium::sign_cast<uint8_t>(c - 128 + 1));
   } else {
-    context->writeCodeword(static_cast<wchar_t>(c + 1));
+    context->writeCodeword(pdfium::sign_cast<uint8_t>(c + 1));
   }
   context->pos_++;
   return true;

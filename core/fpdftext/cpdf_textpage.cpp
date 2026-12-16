@@ -1247,7 +1247,7 @@ CPDF_TextPage::GenerateCharacter CPDF_TextPage::ProcessInsertObject(
   WideString unicode =
       text_obj->GetFont()->UnicodeFromCharCode(item.char_code_);
   if (unicode.IsEmpty()) {
-    unicode += static_cast<wchar_t>(item.char_code_);
+    unicode += pdfium::sign_cast<uint8_t>(item.char_code_);
   }
 
   wchar_t current_char = unicode.Front();
@@ -1377,7 +1377,7 @@ bool CPDF_TextPage::ProcessGenerateCharacter(GenerateCharacter type,
         WideString unicode =
             text_object->GetFont()->UnicodeFromCharCode(item.char_code_);
         if (unicode.IsEmpty()) {
-          unicode += static_cast<wchar_t>(item.char_code_);
+          unicode += pdfium::sign_cast<uint8_t>(item.char_code_);
         }
         wchar_t current_char = unicode.Front();
         if (IsHyphenCode(current_char)) {
@@ -1441,7 +1441,7 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
     WideString unicode = font->UnicodeFromCharCode(item.char_code_);
     CharType char_type = CharType::kNormal;
     if (unicode.IsEmpty() && item.char_code_) {
-      unicode += static_cast<wchar_t>(item.char_code_);
+      unicode += pdfium::sign_cast<uint8_t>(item.char_code_);
       char_type = CharType::kNotUnicode;
     }
 

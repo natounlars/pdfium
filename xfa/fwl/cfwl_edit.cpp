@@ -1050,7 +1050,7 @@ void CFWL_Edit::OnChar(CFWL_MessageKey* pMsg) {
     return;
   }
 
-  wchar_t c = static_cast<wchar_t>(pMsg->key_code_or_char_);
+  wchar_t c = pdfium::sign_cast<uint8_t>(pMsg->key_code_or_char_);
   switch (c) {
     case L'\b':
       if (cursor_position_ > 0) {

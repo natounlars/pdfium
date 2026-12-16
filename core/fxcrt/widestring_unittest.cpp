@@ -1277,7 +1277,7 @@ TEST(WideString, UTF8EncodeDecodeConsistency) {
       // Skip UTF-16 surrogates.
       continue;
     }
-    wstr += static_cast<wchar_t>(w);
+    wstr += pdfium::sign_cast<uint8_t>(w);
   }
   ASSERT_EQ(0xf800u, wstr.GetLength());
 
@@ -1573,9 +1573,9 @@ TEST(WideStringView, FromVector) {
 
 TEST(WideStringView, ElementAccess) {
   WideStringView abc(L"abc");
-  EXPECT_EQ(L'a', static_cast<wchar_t>(abc[0]));
-  EXPECT_EQ(L'b', static_cast<wchar_t>(abc[1]));
-  EXPECT_EQ(L'c', static_cast<wchar_t>(abc[2]));
+  EXPECT_EQ(L'a', pdfium::sign_cast<uint8_t>(abc[0]));
+  EXPECT_EQ(L'b', pdfium::sign_cast<uint8_t>(abc[1]));
+  EXPECT_EQ(L'c', pdfium::sign_cast<uint8_t>(abc[2]));
   EXPECT_DEATH_IF_SUPPORTED({ abc[4]; }, "");
 }
 

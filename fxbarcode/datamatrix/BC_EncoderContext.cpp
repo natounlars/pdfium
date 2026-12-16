@@ -34,7 +34,7 @@ CBC_EncoderContext::CBC_EncoderContext(const WideString& msg) {
   WideString sb;
   sb.Reserve(c);
   for (size_t i = 0; i < c; i++) {
-    wchar_t ch = static_cast<wchar_t>(dststr[i] & 0xff);
+    wchar_t ch = pdfium::sign_cast<uint8_t>(dststr[i] & 0xff);
     if (ch == '?' && dststr[i] != '?') {
       has_characters_outside_iso88591_encoding_ = true;
     }

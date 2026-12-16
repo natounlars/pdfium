@@ -40,8 +40,8 @@ WideString EncodeToC40Codewords(const WideString& sb) {
   wchar_t c3 = sb[2];
   int32_t v = (1600 * c1) + (40 * c2) + c3 + 1;
   wchar_t cw[2];
-  cw[0] = static_cast<wchar_t>(v / 256);
-  cw[1] = static_cast<wchar_t>(v % 256);
+  cw[0] = pdfium::sign_cast<uint8_t>(v / 256);
+  cw[1] = pdfium::sign_cast<uint8_t>(v % 256);
   return WideString(WideStringView(pdfium::span(cw)));
 }
 

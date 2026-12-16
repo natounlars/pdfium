@@ -44,9 +44,9 @@ WideString EncodeToEdifactCodewords(const WideString& sb) {
   int32_t v = (c1 << 18) + (c2 << 12) + (c3 << 6) + c4;
   static constexpr size_t kBuflen = 3;
   wchar_t cw[kBuflen];
-  cw[0] = static_cast<wchar_t>((v >> 16) & 255);
-  cw[1] = static_cast<wchar_t>((v >> 8) & 255);
-  cw[2] = static_cast<wchar_t>(v & 255);
+  cw[0] = pdfium::sign_cast<uint8_t>((v >> 16) & 255);
+  cw[1] = pdfium::sign_cast<uint8_t>((v >> 8) & 255);
+  cw[2] = pdfium::sign_cast<uint8_t>(v & 255);
   // TODO(tsepez): stop putting binary data in strings.
   return WideString(
       WideStringView(pdfium::span(cw).first(std::min(len, kBuflen))));
