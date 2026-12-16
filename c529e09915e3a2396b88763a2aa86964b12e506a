@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7490d2_b570d5b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-16T23:20:13Z",
+      "side": 1,
+      "message": "Can changing the return values be its own CL? May be better to fix the inconsistencies there separately from wchar_t to uint32_t changes.",
+      "range": {
+        "startLine": 20,
+        "startChar": 57,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "c529e09915e3a2396b88763a2aa86964b12e506a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7926d4d_c439111a",
