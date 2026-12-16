@@ -178,7 +178,7 @@ wchar_t EmbeddedUnicodeFromCharcode(const fxcmap::CMap* pEmbedMap,
 
 uint32_t EmbeddedCharcodeFromUnicode(const fxcmap::CMap* pEmbedMap,
                                      CIDSet charset,
-                                     wchar_t unicode) {
+                                     uint32_t unicode) {
   if (!IsValidEmbeddedCharcodeFromUnicodeCharset(charset)) {
     return 0;
   }
@@ -357,7 +357,7 @@ wchar_t CPDF_CIDFont::GetUnicodeFromCharCode(uint32_t charcode) const {
 #endif
 }
 
-uint32_t CPDF_CIDFont::CharCodeFromUnicode(wchar_t unicode) const {
+uint32_t CPDF_CIDFont::CharCodeFromUnicode(uint32_t unicode) const {
   uint32_t charcode = CPDF_Font::CharCodeFromUnicode(unicode);
   if (charcode) {
     return charcode;
@@ -375,7 +375,7 @@ uint32_t CPDF_CIDFont::CharCodeFromUnicode(wchar_t unicode) const {
       }
       uint32_t cid = 0;
       while (cid < 65536) {
-        wchar_t this_unicode =
+        uint32_t this_unicode =
             cid2unicode_map_->UnicodeFromCID(static_cast<uint16_t>(cid));
         if (this_unicode == unicode) {
           return cid;
@@ -389,16 +389,19 @@ uint32_t CPDF_CIDFont::CharCodeFromUnicode(wchar_t unicode) const {
   }
 
   if (unicode < 0x80) {
-    return static_cast<uint32_t>(unicode);
+    return unicode;
   }
   if (cmap_->GetCoding() == CIDCoding::kCID) {
     return 0;
   }
 #if BUILDFLAG(IS_WIN)
+  if (unicode > 0xffff) {
+    return 0;
+  }
   uint8_t buffer[32];
   size_t ret = FX_WideCharToMultiByte(
       kCharsetCodePages[static_cast<size_t>(cmap_->GetCoding())],
-      WideStringView(unicode),
+      WideStringView(static_cast<wchar_t>(unicode)),
       pdfium::as_writable_chars(pdfium::span(buffer).first(4u)));
   if (ret == 1) {
     return buffer[0];

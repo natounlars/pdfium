@@ -25,7 +25,7 @@ class CPDF_ToUnicodeMap {
   ~CPDF_ToUnicodeMap();
 
   WideString Lookup(uint32_t charcode) const;
-  uint32_t ReverseLookup(wchar_t unicode) const;
+  uint32_t ReverseLookup(uint32_t unicode) const;
 
   size_t GetUnicodeCountByCharcodeForTesting(uint32_t charcode) const;
 

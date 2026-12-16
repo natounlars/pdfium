@@ -292,7 +292,7 @@ TEST(CPDFToUnicodeMapTest, HandleBeginBFRangeBadCount) {
         "1 beginbfrange<1><2><0040><4><5><0050>endbfrange";
     auto stream = pdfium::MakeRetain<CPDF_Stream>(kInput1);
     CPDF_ToUnicodeMap map(stream);
-    for (wchar_t unicode = 0x0039; unicode < 0x0053; ++unicode) {
+    for (uint32_t unicode = 0x0039; unicode < 0x0053; ++unicode) {
       EXPECT_EQ(0u, map.ReverseLookup(unicode));
     }
     for (uint32_t charcode = 0; charcode < 7; ++charcode) {
@@ -304,7 +304,7 @@ TEST(CPDFToUnicodeMapTest, HandleBeginBFRangeBadCount) {
         "3 beginbfrange<1><2><0040><4><5><0050>endbfrange";
     auto stream = pdfium::MakeRetain<CPDF_Stream>(kInput2);
     CPDF_ToUnicodeMap map(stream);
-    for (wchar_t unicode = 0x0039; unicode < 0x0053; ++unicode) {
+    for (uint32_t unicode = 0x0039; unicode < 0x0053; ++unicode) {
       EXPECT_EQ(0u, map.ReverseLookup(unicode));
     }
     for (uint32_t charcode = 0; charcode < 7; ++charcode) {
@@ -348,13 +348,9 @@ TEST(CPDFToUnicodeMapTest, HandleBeginBFRangeDestLargeValue) {
   EXPECT_EQ(16u, map.ReverseLookup(0xfff0));
   EXPECT_EQ(17u, map.ReverseLookup(0xfff1));
   EXPECT_EQ(31u, map.ReverseLookup(0xffff));
-#if defined(WCHAR_T_IS_32_BIT)
-  // TODO(crbug.com/374947848): Should be able to make this call if wchar_t is
-  // 16-bit.
   // TODO(thestig): Should this reverse lookup work when the corresponding
   // Lookup() call does not work?
   EXPECT_EQ(32u, map.ReverseLookup(0x10000));
-#endif
 }
 
 TEST(CPDFToUnicodeMapTest, InsertIntoMaps) {
@@ -433,9 +429,6 @@ TEST(CPDFToUnicodeMapTest, NonBmpUnicodeLookup) {
   static constexpr uint8_t kInput[] = "1 beginbfchar<01><d841de76>endbfchar";
   CPDF_ToUnicodeMap map(pdfium::MakeRetain<CPDF_Stream>(kInput));
   EXPECT_EQ(L"\xd841\xde76", map.Lookup(0x01));
-#if defined(WCHAR_T_IS_32_BIT)
-  // TODO(crbug.com/374947848): Should work if wchar_t is 16-bit.
   // TODO(crbug.com/374947848): Should return 1u.
   EXPECT_EQ(0u, map.ReverseLookup(0x20676));
-#endif
 }

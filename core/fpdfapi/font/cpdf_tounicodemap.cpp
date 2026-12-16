@@ -74,7 +74,7 @@ WideString CPDF_ToUnicodeMap::Lookup(uint32_t charcode) const {
   return index < multi_char_vec_.size() ? multi_char_vec_[index] : WideString();
 }
 
-uint32_t CPDF_ToUnicodeMap::ReverseLookup(wchar_t unicode) const {
+uint32_t CPDF_ToUnicodeMap::ReverseLookup(uint32_t unicode) const {
   auto it = reverse_map_.find(unicode);
   return it != reverse_map_.end() ? it->second : 0;
 }

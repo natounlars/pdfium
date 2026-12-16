@@ -1657,9 +1657,9 @@ uint32_t PDF_FindCode(pdfium::span<const uint16_t> pCodes, uint16_t unicode) {
 
 }  // namespace
 
-int CPDF_FontEncoding::CharCodeFromUnicode(wchar_t unicode) const {
+int CPDF_FontEncoding::CharCodeFromUnicode(uint32_t unicode) const {
   for (size_t i = 0; i < std::size(unicodes_); i++) {
-    if (unicodes_[i] == unicode) {
+    if (static_cast<uint32_t>(unicodes_[i]) == unicode) {
       return static_cast<int>(i);
     }
   }

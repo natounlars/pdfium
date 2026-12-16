@@ -51,7 +51,7 @@ class CPDF_FontEncoding {
   wchar_t UnicodeFromCharCode(uint8_t charcode) const {
     return unicodes_[charcode];
   }
-  int CharCodeFromUnicode(wchar_t unicode) const;
+  int CharCodeFromUnicode(uint32_t unicode) const;
 
   void SetUnicode(uint8_t charcode, wchar_t unicode) {
     unicodes_[charcode] = unicode;
