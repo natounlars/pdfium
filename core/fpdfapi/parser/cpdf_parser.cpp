@@ -35,6 +35,7 @@
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/fx_string.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/scoped_set_insertion.h"
 #include "core/fxcrt/span.h"
 
@@ -215,19 +216,14 @@ bool CPDF_Parser::ParseFileVersion() {
   if (!syntax_->GetCharAt(5, ch)) {
     return false;
   }
-
-  wchar_t wch = static_cast<wchar_t>(ch);
-  if (FXSYS_IsDecimalDigit(wch)) {
-    file_version_ = FXSYS_DecimalCharToInt(wch) * 10;
+  if (FXSYS_IsDecimalDigit(pdfium::sign_cast<char>(ch))) {
+    file_version_ = FXSYS_DecimalCharToInt(pdfium::sign_cast<char>(ch)) * 10;
   }
-
   if (!syntax_->GetCharAt(7, ch)) {
     return false;
   }
-
-  wch = static_cast<wchar_t>(ch);
-  if (FXSYS_IsDecimalDigit(wch)) {
-    file_version_ += FXSYS_DecimalCharToInt(wch);
+  if (FXSYS_IsDecimalDigit(pdfium::sign_cast<char>(ch))) {
+    file_version_ += FXSYS_DecimalCharToInt(pdfium::sign_cast<char>(ch));
   }
   return true;
 }
