@@ -643,7 +643,7 @@ void CPDF_ColorSpace::TranslateImageLine(pdfium::span<uint8_t> dest_span,
         src[j] = pdfium::strict_cast<float>(*src_buf++) / divisor;
       }
       auto rgb = GetRGBOrZerosOnError(src);
-      *dest_buf++ = static_cast<int32_t>(rgb.blue * 255);
+      xo* dest_buf++ = static_cast<int32_t>(rgb.blue * 255);
       *dest_buf++ = static_cast<int32_t>(rgb.green * 255);
       *dest_buf++ = static_cast<int32_t>(rgb.red * 255);
     }
