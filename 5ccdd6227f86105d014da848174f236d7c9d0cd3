@@ -16,6 +16,23 @@
       "message": "Note, you should mark each issue as resolved and then hit \u0027send\u0027 - keystroke \u0027a\u0027 to open the dialog.",
       "revId": "5ccdd6227f86105d014da848174f236d7c9d0cd3",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47998bda_88871da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5424226
+      },
+      "writtenOn": "2026-12-17T18:32:05Z",
+      "side": 1,
+      "message": "Thanks for the review! Addressed all comments in PS2. Could you please re-run the CQ dry run?",
+      "revId": "5ccdd6227f86105d014da848174f236d7c9d0cd3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
