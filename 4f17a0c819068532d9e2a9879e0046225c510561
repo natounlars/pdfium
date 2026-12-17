@@ -177,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2373988f_0a4ba295",
+        "filename": "xfa/fgas/layout/cfgas_char.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T18:03:25Z",
+      "side": 1,
+      "message": "Or maybe BreakFlag to go with BreakType.",
+      "parentUuid": "d4028859_bbbbf86c",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52ade56f_a0e2d81e",
         "filename": "xfa/fgas/layout/cfgas_char.h",
         "patchSetId": 1
