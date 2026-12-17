@@ -16,6 +16,24 @@
       "message": "Tag `Bug: 374947848` ?",
       "revId": "3bd31be0b7bc6d6e39101eb59352095196e3d499",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd749be0_9d2b25ec",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap_unittest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T01:11:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7f0afa21_6dfb6a83",
+      "revId": "3bd31be0b7bc6d6e39101eb59352095196e3d499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
