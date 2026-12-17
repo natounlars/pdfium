@@ -664,6 +664,13 @@ bool CPDF_DIB::CreateDCTDecoder(pdfium::span<const uint8_t> src_span,
 
 RetainPtr<CFX_DIBitmap> CPDF_DIB::LoadJpxBitmap(
     uint8_t resolution_levels_to_skip) {
+  if (image_mask_) {
+    // Decode image masks at full resolution. Skipping resolution levels drops
+    // thin features from the 1-bit samples, and fails outright if the
+    // codestream does not have that many levels.
+    resolution_levels_to_skip = 0;
+  }
+
   std::unique_ptr<CJPX_Decoder> decoder =
       CJPX_Decoder::Create(stream_acc_->GetSpan(),
                            ColorSpaceOptionFromColorSpace(color_space_.Get()),
@@ -683,6 +690,27 @@ RetainPtr<CFX_DIBitmap> CPDF_DIB::LoadJpxBitmap(
   if (static_cast<int>(image_info.width) < GetWidth() ||
       static_cast<int>(image_info.height) < GetHeight()) {
     return nullptr;
+  }
+
+  if (image_mask_) {
+    DCHECK(!color_space_);
+    DCHECK_EQ(1u, bpc_);
+    DCHECK_EQ(1u, components_);
+
+    auto result_bitmap = pdfium::MakeRetain<CFX_DIBitmap>();
+    if (!result_bitmap->Create(image_info.width, image_info.height,
+                               FXDIB_Format::k1bppMask)) {
+      return nullptr;
+    }
+
+    // Per ISO 32000-1:2008, section 7.4.9, when ImageMask is true, the
+    // JPEG2000 data shall provide a single color channel with 1-bit samples.
+    // Decode1bpp() fails for any other data.
+    if (!decoder->Decode1bpp(result_bitmap->GetWritableBuffer(),
+                             result_bitmap->GetPitch())) {
+      return nullptr;
+    }
+    return result_bitmap;
   }
 
   auto maybe_conversion =
