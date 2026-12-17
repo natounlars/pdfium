@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67a6d13_60357ae0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-17T18:53:40Z",
+      "side": 1,
+      "message": "`CFX_Face`",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "16a4ca3574a5e1f411463a1f74ce04033908d074",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a29152_66a7e1d9",
+        "filename": "core/fpdfapi/font/cpdf_simplefont.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-17T18:53:40Z",
+      "side": 1,
+      "message": "Needs `#include \"core/fxge/cfx_face.h\"` for `CFX_Face::kInvalidGlyphIndex`.",
+      "isAi": true,
+      "revId": "16a4ca3574a5e1f411463a1f74ce04033908d074",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
