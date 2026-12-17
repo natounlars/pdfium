@@ -51,6 +51,63 @@
       "message": "Is this the same as the object 7 0 data in testing/resources/pixel/jpxdecode_imagemask.in in the next CL in the chain?\n\nIf so, maybe save it as testing/resources/foo.jp2. The tests here can read it using testing/utils/path_service.h code. The pixel test can `{{include ...}}` it.",
       "revId": "4359b0daa4d9b03570dae824849443eaac409999",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d520515_468b5f72",
+        "filename": "core/fxcodec/jpx/jpx_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T21:01:04Z",
+      "side": 1,
+      "message": "Why calculate the pitch? Use a constexpr size. Then all the vectors can be fixed size arrays.",
+      "revId": "4359b0daa4d9b03570dae824849443eaac409999",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb087b73_89a33587",
+        "filename": "core/fxcodec/jpx/jpx_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T21:01:04Z",
+      "side": 1,
+      "message": "constexpr ... kFoo \u003d ...;",
+      "revId": "4359b0daa4d9b03570dae824849443eaac409999",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e9c96f_b0115e55",
+        "filename": "core/fxcodec/jpx/jpx_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T21:01:04Z",
+      "side": 1,
+      "message": "How about using a more distinct value?",
+      "range": {
+        "startLine": 748,
+        "startChar": 53,
+        "endLine": 748,
+        "endChar": 57
+      },
+      "revId": "4359b0daa4d9b03570dae824849443eaac409999",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
