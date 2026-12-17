@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c833f3_a5774d81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T18:37:24Z",
+      "side": 1,
+      "message": "Thanks, you should mark the comment as \u0027done\u0027 and re-send - keypress \u0027a\u0027 shortcut to open send panel.",
+      "revId": "268dd1acd2868264fa5efb06c454762ccbf2dd04",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
