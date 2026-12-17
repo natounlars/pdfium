@@ -16,6 +16,24 @@
       "message": "Hi, I appreciate your enthusiasm but there are a couple of larger factors to be aware of:\n\n1. Chromium has a very complex threading model with which this must be compatible.\n2. Replacing C-based image decoders with rust equivalents is a priority.\n\nAs such, I wouldn\u0027t spend too much time worrying about this task :(.  Sorry.",
       "revId": "ea4717c37b367f912224eb532ffc9e91cac51ed2",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6189ad69_aa144bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T19:03:32Z",
+      "side": 1,
+      "message": "For context, see:\ncrbug.com/591918444\nhttps://groups.google.com/g/openjpeg/c/yg-wt8uIiuI",
+      "parentUuid": "38ed5b64_541b593b",
+      "revId": "ea4717c37b367f912224eb532ffc9e91cac51ed2",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
