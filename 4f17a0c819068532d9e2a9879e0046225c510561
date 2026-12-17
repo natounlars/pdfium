@@ -16,6 +16,184 @@
       "message": "Hi, this converts the FX_TXTCHARSTYLE defines for bug 42270078, following the WidgetStyle change. Local unit, embedder, corpus, pixel and JavaScript tests pass with XFA enabled. Could you please start a CQ dry run? Thanks.",
       "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546e51dd_41e29022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "Welcome and thanks! Just a few things to tidy.",
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a9fa57_95237c03",
+        "filename": "xfa/fde/cfde_texteditengine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "Same, not needed as default-initialized to 0.",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 73
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e93895_61e5587a",
+        "filename": "xfa/fde/cfde_textout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 65,
+        "startChar": 44,
+        "endLine": 65,
+        "endChar": 75
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09105dd_12aa574b",
+        "filename": "xfa/fgas/layout/cfgas_breakpiece.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2976d60b_b395eb52",
+        "filename": "xfa/fgas/layout/cfgas_char.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "nit: most usage is CFGAS_Char::CharStyle::kFoo which says \u0027Char\u0027 twice. I suppose it could be CFGAS_Char::Style but Style is kind of generic and misses an opportunity to provide more information to the reader. Neither is a fixed-attribute of the char, but is computed during layout. Hence our bot suggests calling this LayoutState.",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ade56f_a0e2d81e",
+        "filename": "xfa/fgas/layout/cfgas_char.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "no longer used outside of initializer, can be removed since mask is default-initialized to 0.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9189c3_eed7a482",
+        "filename": "xfa/fgas/layout/cfgas_char.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "nit: mask is default-initializing to 0 (unlike scalars) so don\u0027t need this.",
+      "range": {
+        "startLine": 54,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 49
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262f3f67_a5f26c77",
+        "filename": "xfa/fgas/layout/cfgas_txtbreak.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T17:47:03Z",
+      "side": 1,
+      "message": "Same, default-initialized to 0.",
+      "range": {
+        "startLine": 62,
+        "startChar": 44,
+        "endLine": 62,
+        "endChar": 75
+      },
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
