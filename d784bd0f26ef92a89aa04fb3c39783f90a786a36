@@ -39,6 +39,30 @@
       },
       "revId": "d784bd0f26ef92a89aa04fb3c39783f90a786a36",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324487e0_12bfd4a3",
+        "filename": "public/fpdfview.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T00:12:44Z",
+      "side": 1,
+      "message": "`grep size_t public/*.h | wc -l` returns 32. Maybe we can separately convert experimental APIs to size_t where applicable.",
+      "parentUuid": "b40db5aa_9d7374bf",
+      "range": {
+        "startLine": 378,
+        "startChar": 58,
+        "endLine": 378,
+        "endChar": 64
+      },
+      "revId": "d784bd0f26ef92a89aa04fb3c39783f90a786a36",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
