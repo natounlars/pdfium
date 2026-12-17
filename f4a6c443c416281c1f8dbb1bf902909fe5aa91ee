@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91f269b_e142b646",
+        "filename": "core/fpdfapi/font/cpdf_cidfont.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-17T18:06:54Z",
+      "side": 1,
+      "message": "both are equivalent.  Not sure one is better.  Maybe we can find a consisted type to use instead",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 74
+      },
+      "revId": "f4a6c443c416281c1f8dbb1bf902909fe5aa91ee",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
