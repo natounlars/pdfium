@@ -16,6 +16,24 @@
       "message": "Hey guys, wanted some thoughts on whether we\u0027d want to do this and, if so, in what way.\n\nFrom my testing with this, threading adds a lot of system time and usually increases the user + system time, however the wall clock time usually goes down by about 15-20%. This speedup is across most PDFs that involve JPEG decoding and large images (such as my econ textbook). I have also noticed that more cores also often gives diminishing marginal returns, although I haven\u0027t tested with an image larger than 8192x8192. Happy to send my test files as well.\n\nUsed the time command with pdfium_test to check execution time and max utilization.\n\nAs for how we can do this, I was wondering if we\u0027d like to\na. Leave thread count as an option to embedders\nb. Leave the choice of multithreading as an option to embedders\nc. Keep the core counts a constexpr in the namespace that can be changed at any point\nd. Same thing but as a class variable defined when we CTOR a class\nor something else altogether\n\nThis was just a bit of an experiment, but I did want some thoughts on this.\n\nThanks!\n\nPS: Just uploaded it for some initial thoughts.",
       "revId": "068ebade575c049b0264f4955a87b42e34c91e50",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85bb652_8a3574ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-17T13:52:25Z",
+      "side": 1,
+      "message": "Addition: This isn\u0027t fully ready for review yet and there are still many rough edges here, just wanted some initial ideas on the approach before we make further changes.",
+      "parentUuid": "f8722f75_206ce633",
+      "revId": "068ebade575c049b0264f4955a87b42e34c91e50",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
