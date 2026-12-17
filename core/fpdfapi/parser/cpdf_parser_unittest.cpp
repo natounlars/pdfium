@@ -4,6 +4,9 @@
 
 #include "core/fpdfapi/parser/cpdf_parser.h"
 
+#include <stddef.h>
+#include <stdint.h>
+
 #include <array>
 #include <limits>
 #include <memory>
@@ -21,6 +24,7 @@
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/span.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/path_service.h"
@@ -51,6 +55,27 @@ class TestObjectsHolder final : public CPDF_Parser::ParsedObjectsHolder {
   // CPDF_Parser::ParsedObjectsHolder:
   bool TryInit() override { return true; }
   MOCK_METHOD(RetainPtr<CPDF_Object>, ParseIndirectObject, (uint32_t objnum));
+};
+
+class CountingReadStream : public CFX_ReadOnlySpanStream {
+ public:
+  CONSTRUCT_VIA_MAKE_RETAIN;
+
+  // CFX_ReadOnlySpanStream:
+  bool ReadBlockAtOffset(pdfium::span<uint8_t> buffer,
+                         FX_FILESIZE offset) override {
+    bytes_read_ += buffer.size();
+    return CFX_ReadOnlySpanStream::ReadBlockAtOffset(buffer, offset);
+  }
+
+  size_t bytes_read() const { return bytes_read_; }
+
+ private:
+  explicit CountingReadStream(pdfium::span<const uint8_t> data)
+      : CFX_ReadOnlySpanStream(data) {}
+  ~CountingReadStream() override = default;
+
+  size_t bytes_read_ = 0;
 };
 
 }  // namespace
@@ -138,6 +163,7 @@ class CPDF_TestParser final : public CPDF_Parser {
   using CPDF_Parser::ParseLinearizedHeader;
   using CPDF_Parser::ParseStartXRef;
   using CPDF_Parser::RebuildCrossRef;
+  using CPDF_Parser::SetSyntaxParserForTesting;
   using CPDF_Parser::StartParseInternal;
 
   TestObjectsHolder& object_holder() { return object_holder_; }
@@ -178,6 +204,30 @@ TEST(ParserTest, RebuildCrossRefFailed) {
   ASSERT_TRUE(parser.InitTestFromFile(test_file.c_str())) << test_file;
 
   ASSERT_FALSE(parser.RebuildCrossRef());
+}
+
+TEST(ParserTest, RebuildCrossRefStreamScanIsLinear) {
+  constexpr size_t kNumStreams = 200;
+  std::string data = "%PDF-1.7\n";
+  for (size_t i = 1; i <= kNumStreams; ++i) {
+    data += std::to_string(i) +
+            " 0 obj\n"
+            "<< /Length 999 0 R >>\n"
+            "stream\n"
+            "0123456789abcdef0123456789abcdef\n";
+  }
+  data += "trailer\n<< /Size 201 >>\n";
+
+  auto stream =
+      pdfium::MakeRetain<CountingReadStream>(pdfium::as_byte_span(data));
+  CPDF_TestParser parser;
+  parser.SetSyntaxParserForTesting(std::make_unique<CPDF_SyntaxParser>(stream));
+
+  EXPECT_TRUE(parser.RebuildCrossRef());
+  ASSERT_TRUE(parser.GetCrossRefTableForTesting());
+  EXPECT_EQ(kNumStreams,
+            parser.GetCrossRefTableForTesting()->objects_info().size());
+  EXPECT_LT(stream->bytes_read(), data.size() * 10);
 }
 
 TEST(ParserTest, LoadCrossRefTable) {

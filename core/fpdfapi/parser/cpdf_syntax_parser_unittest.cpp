@@ -6,6 +6,7 @@
 
 #include "core/fpdfapi/parser/cpdf_object.h"
 #include "core/fpdfapi/parser/cpdf_parser.h"
+#include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fpdfapi/parser/cpdf_syntax_parser.h"
 #include "core/fxcrt/cfx_read_only_span_stream.h"
 #include "core/fxcrt/fx_extension.h"
@@ -27,12 +28,14 @@ class FailAfterFirstReadStream final : public CFX_ReadOnlySpanStream {
   // CFX_ReadOnlySpanStream:
   bool ReadBlockAtOffset(pdfium::span<uint8_t> buffer,
                          FX_FILESIZE offset) override {
-    if (did_read_) {
+    if (did_read_ && fail_after_first_) {
       return false;
     }
     did_read_ = true;
     return CFX_ReadOnlySpanStream::ReadBlockAtOffset(buffer, offset);
   }
+
+  void ClearFailure() { fail_after_first_ = false; }
 
  private:
   explicit FailAfterFirstReadStream(pdfium::span<const uint8_t> data)
@@ -40,6 +43,7 @@ class FailAfterFirstReadStream final : public CFX_ReadOnlySpanStream {
   ~FailAfterFirstReadStream() override = default;
 
   bool did_read_ = false;
+  bool fail_after_first_ = true;
 };
 
 }  // namespace
@@ -183,4 +187,41 @@ TEST(SyntaxParserTest, ReadStreamError) {
       ByteStringView(kData).unsigned_span()));
   EXPECT_FALSE(
       parser.GetIndirectObject(nullptr, CPDF_SyntaxParser::ParseType::kLoose));
+}
+
+TEST(SyntaxParserTest, ReadStreamRetryAfterReadError) {
+  static constexpr char kData[] =
+      "1 0 obj\n<</Length 9 0 R>>stream\naa\nendstream\nendobj\n";
+  auto stream = pdfium::MakeRetain<FailAfterFirstReadStream>(
+      ByteStringView(kData).unsigned_span());
+  CPDF_SyntaxParser parser(stream);
+  EXPECT_FALSE(
+      parser.GetIndirectObject(nullptr, CPDF_SyntaxParser::ParseType::kLoose));
+
+  stream->ClearFailure();
+  parser.SetPos(0);
+  RetainPtr<CPDF_Stream> obj = ToStream(
+      parser.GetIndirectObject(nullptr, CPDF_SyntaxParser::ParseType::kLoose));
+  ASSERT_TRUE(obj);
+  EXPECT_EQ(2u, obj->GetRawSize());
+}
+
+TEST(SyntaxParserTest, ReadStreamOutOfOrderDoesNotReuseLaterCache) {
+  static constexpr char kData[] =
+      "1 0 obj\n<</Length 9 0 R>>stream\naa\nendstream\nendobj\n"
+      "2 0 obj\n<</Length 9 0 R>>stream\nbb\nendstream\nendobj\n";
+  CPDF_SyntaxParser parser(pdfium::MakeRetain<CFX_ReadOnlySpanStream>(
+      ByteStringView(kData).unsigned_span()));
+  const FX_FILESIZE second_pos = ByteStringView(kData).Find('2').value();
+  parser.SetPos(second_pos);
+  RetainPtr<CPDF_Stream> second = ToStream(
+      parser.GetIndirectObject(nullptr, CPDF_SyntaxParser::ParseType::kLoose));
+  ASSERT_TRUE(second);
+  EXPECT_EQ(2u, second->GetRawSize());
+
+  parser.SetPos(0);
+  RetainPtr<CPDF_Stream> first = ToStream(
+      parser.GetIndirectObject(nullptr, CPDF_SyntaxParser::ParseType::kLoose));
+  ASSERT_TRUE(first);
+  EXPECT_EQ(2u, first->GetRawSize());
 }

@@ -713,26 +713,43 @@ unsigned int CPDF_SyntaxParser::ReadEOLMarkers(FX_FILESIZE pos) {
   return 0;
 }
 
-FX_FILESIZE CPDF_SyntaxParser::FindWordPos(ByteStringView word) {
+FX_FILESIZE CPDF_SyntaxParser::FindWordPos(ByteStringView word,
+                                           std::optional<WordPosCache>& cache) {
+  const FX_FILESIZE start_pos = GetPos();
+  if (cache.has_value()) {
+    const WordPosCache& entry = cache.value();
+    if (start_pos >= entry.search_start &&
+        (entry.found_pos < 0 || start_pos <= entry.found_pos)) {
+      return entry.found_pos;
+    }
+  }
+
   AutoRestorer<FX_FILESIZE> pos_restorer(&pos_);
+  FX_FILESIZE found_pos = -1;
   FX_FILESIZE end_offset = FindTag(word);
   while (end_offset >= 0) {
     // Stop searching when word is found.
     if (IsWholeWord(GetPos() - word.GetLength(), file_len_, word, true)) {
-      return GetPos() - word.GetLength();
+      found_pos = GetPos() - word.GetLength();
+      break;
     }
 
     end_offset = FindTag(word);
   }
-  return -1;
+
+  if (!GetValidator()->has_read_problems()) {
+    cache = WordPosCache{.search_start = start_pos, .found_pos = found_pos};
+  }
+  return found_pos;
 }
 
 FX_FILESIZE CPDF_SyntaxParser::FindStreamEndPos() {
   const ByteStringView kEndStreamStr("endstream");
   const ByteStringView kEndObjStr("endobj");
 
-  FX_FILESIZE endStreamWordOffset = FindWordPos(kEndStreamStr);
-  FX_FILESIZE endObjWordOffset = FindWordPos(kEndObjStr);
+  FX_FILESIZE endStreamWordOffset =
+      FindWordPos(kEndStreamStr, endstream_pos_cache_);
+  FX_FILESIZE endObjWordOffset = FindWordPos(kEndObjStr, endobj_pos_cache_);
 
   // Can't find "endstream" or "endobj".
   if (endStreamWordOffset < 0 && endObjWordOffset < 0) {

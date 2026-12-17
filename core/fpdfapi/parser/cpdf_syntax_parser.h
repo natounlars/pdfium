@@ -11,6 +11,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "core/fpdfapi/parser/cpdf_stream.h"
@@ -92,6 +93,11 @@ class CPDF_SyntaxParser {
  private:
   enum class WordType : bool { kWord, kNumber };
 
+  struct WordPosCache {
+    FX_FILESIZE search_start;
+    FX_FILESIZE found_pos;
+  };
+
   friend class CPDF_DataAvail;
   friend class cpdf_syntax_parser_ReadHexString_Test;
 
@@ -106,7 +112,8 @@ class CPDF_SyntaxParser {
                    bool checkKeyword);
 
   unsigned int ReadEOLMarkers(FX_FILESIZE pos);
-  FX_FILESIZE FindWordPos(ByteStringView word);
+  FX_FILESIZE FindWordPos(ByteStringView word,
+                          std::optional<WordPosCache>& cache);
   FX_FILESIZE FindStreamEndPos();
   RetainPtr<CPDF_Stream> ReadStream(RetainPtr<CPDF_Dictionary> dict);
 
@@ -129,6 +136,8 @@ class CPDF_SyntaxParser {
   uint32_t word_size_ = 0;
   uint32_t read_buffer_size_ = CPDF_Stream::kFileBufSize;
   std::array<uint8_t, 257> word_buffer_ = {};
+  std::optional<WordPosCache> endstream_pos_cache_;
+  std::optional<WordPosCache> endobj_pos_cache_;
 
   // The syntax parser records traversed trailer end byte offsets here.
   UnownedPtr<std::vector<unsigned int>> trailer_ends_;
