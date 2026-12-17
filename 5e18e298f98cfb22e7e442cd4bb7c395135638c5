@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c3847e_5eee2bf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-17T18:43:23Z",
+      "side": 1,
+      "message": "Nit: Mention moving `kInvalidGlyphIndex` from `CFX_Font` to `CFX_Face`?",
+      "isAi": true,
+      "revId": "5e18e298f98cfb22e7e442cd4bb7c395135638c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1b0181_08847425",
+        "filename": "core/fxge/cfx_face.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-17T18:43:23Z",
+      "side": 1,
+      "message": "Nit: Convert `glyph_index` here to `uint32_t` too? It\u0027s the last `int` glyph index left in `CFX_Face`.",
+      "isAi": true,
+      "revId": "5e18e298f98cfb22e7e442cd4bb7c395135638c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e088c4_c6c3f192",
+        "filename": "core/fxge/cfx_font.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-17T18:43:23Z",
+      "side": 1,
+      "message": "No longer needed.",
+      "isAi": true,
+      "revId": "5e18e298f98cfb22e7e442cd4bb7c395135638c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ab4dcf_095bb473",
+        "filename": "core/fxge/cfx_font_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-17T18:43:23Z",
+      "side": 1,
+      "message": "Needs `#include \"core/fxge/cfx_face.h\"`.",
+      "isAi": true,
+      "revId": "5e18e298f98cfb22e7e442cd4bb7c395135638c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
