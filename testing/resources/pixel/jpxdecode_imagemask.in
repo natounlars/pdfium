@@ -1,0 +1,183 @@
+{{header}}
+{{object 1 0}} <<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+{{object 2 0}} <<
+  /Type /Pages
+  /Count 1
+  /Kids [3 0 R]
+>>
+endobj
+{{object 3 0}} <<
+  /Type /Page
+  /Parent 2 0 R
+  /Contents 4 0 R
+  /MediaBox [0 0 128 88]
+  /Resources <<
+    /XObject <<
+      /ImMaskDefault 5 0 R
+      /ImMaskInverted 6 0 R
+      /ImMask8Bit 7 0 R
+      /ImMaskRGB 8 0 R
+      /ImMaskDownscaled 9 0 R
+    >>
+  >>
+>>
+endobj
+{{object 4 0}} <<
+  {{streamlen}}
+>>
+stream
+
+% 50% gray background rectangle
+q
+  0.5 0.5 0.5 rg
+  0 0 128 88 re
+  f
+Q
+
+% 1-bit JPX mask, default Decode [0 1], red
+q
+  1 0 0 rg
+  32 0 0 32 8 48 cm
+  /ImMaskDefault Do
+Q
+
+% 1-bit JPX mask, Decode [1 0], blue
+q
+  0 0 1 rg
+  32 0 0 32 48 48 cm
+  /ImMaskInverted Do
+Q
+
+% 256x256 single-resolution 1-bit JPX mask drawn at 32x32, black
+q
+  0 0 0 rg
+  32 0 0 32 88 48 cm
+  /ImMaskDownscaled Do
+Q
+
+% Invalid 8-bit 1-channel JPX mask (should not paint)
+q
+  0 1 0 rg
+  32 0 0 32 8 8 cm
+  /ImMask8Bit Do
+Q
+
+% Invalid 1-bit 3-channel JPX mask (should not paint)
+q
+  0 1 0 rg
+  32 0 0 32 48 8 cm
+  /ImMaskRGB Do
+Q
+
+endstream
+endobj
+
+% 4x4 1-bit 1-channel JP2 (rows: 0101, 0011, 1100, 1010)
+{{object 5 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /BitsPerComponent 1
+  /Filter [/ASCIIHexDecode /JPXDecode]
+  /Height 4
+  /ImageMask true
+  /Width 4
+  {{streamlen}}
+>>
+stream
+0000000c6a5020200d0a870a00000014667479706a703220000000006a7032200000002d6a7032
+68000000166968647200000004000000040001000700000000000f636f6c720100000000001100
+0000866a703263ff4fff5100290000000000040000000400000000000000000000000400000004
+00000000000000000001000101ff52000c00000001000004040001ff5c00044008ff6400250001
+43726561746564206279204f70656e4a5045472076657273696f6e20322e352e34ff90000a0000
+000000140001ff93d20010e5aea1ffd9
+endstream
+endobj
+
+% Same 4x4 JP2 with Decode [1 0]
+{{object 6 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /BitsPerComponent 1
+  /Decode [1 0]
+  /Filter [/ASCIIHexDecode /JPXDecode]
+  /Height 4
+  /ImageMask true
+  /Width 4
+  {{streamlen}}
+>>
+stream
+0000000c6a5020200d0a870a00000014667479706a703220000000006a7032200000002d6a7032
+68000000166968647200000004000000040001000700000000000f636f6c720100000000001100
+0000866a703263ff4fff5100290000000000040000000400000000000000000000000400000004
+00000000000000000001000101ff52000c00000001000004040001ff5c00044008ff6400250001
+43726561746564206279204f70656e4a5045472076657273696f6e20322e352e34ff90000a0000
+000000140001ff93d20010e5aea1ffd9
+endstream
+endobj
+
+% Invalid 4x4 8-bit 1-channel J2K (https://crbug.com/588510063)
+{{object 7 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /BitsPerComponent 1
+  /Filter [/ASCIIHexDecode /JPXDecode]
+  /Height 4
+  /ImageMask true
+  /Width 4
+  {{streamlen}}
+>>
+stream
+ff4fff510029000000000004000000040000000000000000000000040000000400000000000000
+000001070101ff52000c00000001000004040001ff5c00044040ff640025000143726561746564
+206279204f70656e4a5045472076657273696f6e20322e352e34ff90000a0000000000230001ff
+93df8090121a396ea182d6fa24b1f443b7510dd0ff7fffd9
+endstream
+endobj
+
+% Invalid 2x2 1-bit 3-channel J2K
+{{object 8 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /BitsPerComponent 1
+  /Filter [/ASCIIHexDecode /JPXDecode]
+  /Height 2
+  /ImageMask true
+  /Width 2
+  {{streamlen}}
+>>
+stream
+ff4fff51002f000000000002000000020000000000000000000000020000000200000000000000
+000003000101000101000101ff52000c00000001000004040001ff5c00044008ff640025000143
+726561746564206279204f70656e4a5045472076657273696f6e20322e352e34ff90000a000000
+0000180001ff93d0800dd08006d1000bdfffd9
+endstream
+endobj
+
+% 256x256 1-bit 1-channel single-resolution J2K (2x2 checkerboard)
+{{object 9 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /BitsPerComponent 1
+  /Filter [/ASCIIHexDecode /JPXDecode]
+  /Height 256
+  /ImageMask true
+  /Width 256
+  {{streamlen}}
+>>
+stream
+ff4fff510029000000000100000001000000000000000000000001000000010000000000000000
+000001000101ff52000c00000001000004040001ff5c00044008ff640025000143726561746564
+206279204f70656e4a5045472076657273696f6e20322e352e34ff90000a0000000000470001ff
+93f736666ccf366cd980115054afff7f115054afff7f115054afff7f115054afff7f115054afff
+7f115054afff7f115054afff7f115054afff7fffd9
+endstream
+endobj
+
+{{xref}}
+{{trailer}}
+{{startxref}}
+%%EOF
