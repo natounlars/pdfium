@@ -20,8 +20,8 @@
 #include "testing/fuzzers/xfa_process_state.h"  // nogncheck
 #include "v8/include/v8-array-buffer.h"         // nogncheck
 #include "v8/include/v8-isolate.h"              // nogncheck
-#endif  // PDF_ENABLE_XFA
-#endif  // PDF_ENABLE_V8
+#endif                                          // PDF_ENABLE_XFA
+#endif                                          // PDF_ENABLE_V8
 
 #ifdef _WIN32
 #include <windows.h>
