@@ -39,6 +39,30 @@
       },
       "revId": "3b472b499388163fe0fa1069d22c5163a077a440",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c5ddb1_cf2a94e2",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-17T18:36:23Z",
+      "side": 1,
+      "message": "Good point, done",
+      "parentUuid": "4b291dcc_dcfcc6d3",
+      "range": {
+        "startLine": 695,
+        "startChar": 1,
+        "endLine": 697,
+        "endChar": 0
+      },
+      "revId": "3b472b499388163fe0fa1069d22c5163a077a440",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
