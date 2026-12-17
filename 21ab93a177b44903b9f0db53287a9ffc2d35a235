@@ -16,6 +16,23 @@
       "message": "Not autorolled.",
       "revId": "21ab93a177b44903b9f0db53287a9ffc2d35a235",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d5c63f_b6b526e6",
+        "filename": "third_party/fast_float/README.pdfium",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T21:05:42Z",
+      "side": 1,
+      "message": "Doesn\u0027t resolve in a Chromium checkout.",
+      "revId": "21ab93a177b44903b9f0db53287a9ffc2d35a235",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
