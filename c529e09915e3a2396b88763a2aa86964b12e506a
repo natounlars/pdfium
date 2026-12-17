@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cacf45b3_f7d76d61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T00:52:54Z",
+      "side": 1,
+      "message": "OK. Hope it works.",
+      "parentUuid": "b7461e7e_bd453b4b",
+      "range": {
+        "startLine": 20,
+        "startChar": 57,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "c529e09915e3a2396b88763a2aa86964b12e506a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c7926d4d_c439111a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -61,6 +85,52 @@
       "writtenOn": "2026-12-16T22:44:55Z",
       "side": 1,
       "message": "Oh hey, this reminds me of https://pdfium-review.googlesource.com/c/139350",
+      "revId": "c529e09915e3a2396b88763a2aa86964b12e506a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f039beb5_99ae9080",
+        "filename": "core/fpdfapi/font/cpdf_cidfont.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T00:52:54Z",
+      "side": 1,
+      "message": "Don\u0027t add new static_cast()?",
+      "range": {
+        "startLine": 404,
+        "startChar": 21,
+        "endLine": 404,
+        "endChar": 32
+      },
+      "revId": "c529e09915e3a2396b88763a2aa86964b12e506a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5072467f_5a152277",
+        "filename": "core/fpdfapi/font/cpdf_fontencoding.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-17T00:52:54Z",
+      "side": 1,
+      "message": "Might as well convert this static_cast() in this CL too?",
+      "range": {
+        "startLine": 1664,
+        "startChar": 8,
+        "endLine": 1664,
+        "endChar": 19
+      },
       "revId": "c529e09915e3a2396b88763a2aa86964b12e506a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
