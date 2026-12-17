@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c74274c_80184055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5424226
+      },
+      "writtenOn": "2026-12-17T15:07:40Z",
+      "side": 1,
+      "message": "Hi, this converts the FX_TXTCHARSTYLE defines for bug 42270078, following the WidgetStyle change. Local unit, embedder, corpus, pixel and JavaScript tests pass with XFA enabled. Could you please start a CQ dry run? Thanks.",
+      "revId": "4f17a0c819068532d9e2a9879e0046225c510561",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
