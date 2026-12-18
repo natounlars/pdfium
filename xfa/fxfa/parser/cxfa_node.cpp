@@ -784,19 +784,18 @@ WideString GetNameExpressionSinglePath(CXFA_Node* pNode) {
   const bool bIsClassIndex =
       pNode->IsUnnamed() ||
       (bIsProperty && pNode->GetElementType() != XFA_Element::PageSet);
-  const wchar_t* pszFormat;
-  WideString ws;
+  WideString result;
   if (bIsClassIndex) {
-    pszFormat = L"#%ls[%zu]";
-    ws = WideString::FromASCII(pNode->GetClassName());
+    result = L"#" + WideString::FromASCII(pNode->GetClassName());
   } else {
-    pszFormat = L"%ls[%zu]";
-    ws = pNode->JSObject()->GetCData(XFA_Attribute::Name);
-    ws.Replace(L".", L"\\.");
+    result = pNode->JSObject()->GetCData(XFA_Attribute::Name);
+    result.Replace(L".", L"\\.");
   }
 
-  return WideString::Format(pszFormat, ws.c_str(),
-                            pNode->GetIndex(bIsProperty, bIsClassIndex));
+  return result + WideString::FromASCII(
+                      ByteString::Format(
+                          "[%zu]", pNode->GetIndex(bIsProperty, bIsClassIndex))
+                          .AsStringView());
 }
 
 void TraverseSiblings(CXFA_Node* parent,

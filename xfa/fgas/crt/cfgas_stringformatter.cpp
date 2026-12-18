@@ -14,6 +14,7 @@
 #include <utility>
 #include <vector>
 
+#include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/cfx_datetime.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/containers/contains.h"
@@ -603,10 +604,11 @@ uint16_t GetWeekOfYear(uint16_t year, uint16_t month, uint16_t day) {
 }
 
 WideString NumToString(size_t fmt_size, int32_t value) {
-  return WideString::Format(fmt_size == 1   ? L"%d"
-                            : fmt_size == 2 ? L"%02d"
-                                            : L"%03d",
-                            value);
+  return WideString::FromASCII(ByteString::Format(fmt_size == 1   ? "%d"
+                                                  : fmt_size == 2 ? "%02d"
+                                                                  : "%03d",
+                                                  value)
+                                   .AsStringView());
 }
 
 WideString DateFormat(const WideString& wsDatePattern,
@@ -735,8 +737,10 @@ WideString TimeFormat(const WideString& wsTimePattern,
       if (tz_minutes != 0) {
         wsResult += tz_minutes < 0 ? L"-" : L"+";
         int abs_tz_minutes = abs(tz_minutes);
-        wsResult += WideString::Format(L"%02d:%02d", abs_tz_minutes / 60,
-                                       abs_tz_minutes % 60);
+        wsResult += WideString::FromASCII(
+            ByteString::Format("%02d:%02d", abs_tz_minutes / 60,
+                               abs_tz_minutes % 60)
+                .AsStringView());
       }
     }
   }
@@ -2123,7 +2127,9 @@ bool CFGAS_StringFormatter::FormatNum(LocaleMgrIface* pLocaleMgr,
         }
         break;
       case 'E':
-        *wsOutput = WideString::Format(L"E%+d", exponent) + *wsOutput;
+        *wsOutput = WideString::FromASCII(
+                        ByteString::Format("E%+d", exponent).AsStringView()) +
+                    *wsOutput;
         break;
       case '$':
         *wsOutput = pLocale->GetCurrencySymbol() + *wsOutput;
@@ -2269,7 +2275,8 @@ bool CFGAS_StringFormatter::FormatNum(LocaleMgrIface* pLocaleMgr,
         }
         break;
       case 'E': {
-        *wsOutput += WideString::Format(L"E%+d", exponent);
+        *wsOutput += WideString::FromASCII(
+            ByteString::Format("E%+d", exponent).AsStringView());
         break;
       }
       case '$':

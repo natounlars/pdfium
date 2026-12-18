@@ -573,13 +573,16 @@ WideString CFWL_MonthCalendar::GetHeadText(int32_t iYear, int32_t iMonth) {
   static const std::array<const wchar_t*, 12> pMonth = {
       {L"January", L"February", L"March", L"April", L"May", L"June", L"July",
        L"August", L"September", L"October", L"November", L"December"}};
-  return WideString::Format(L"%ls, %d", pMonth[iMonth - 1], iYear);
+  return WideString(pMonth[iMonth - 1]) + L", " +
+         WideString::FormatInteger(iYear);
 }
 
 WideString CFWL_MonthCalendar::GetTodayText(int32_t iYear,
                                             int32_t iMonth,
                                             int32_t iDay) {
-  return WideString::Format(L"Today, %d/%d/%d", iDay, iMonth, iYear);
+  return L"Today, " + WideString::FormatInteger(iDay) + L"/" +
+         WideString::FormatInteger(iMonth) + L"/" +
+         WideString::FormatInteger(iYear);
 }
 
 int32_t CFWL_MonthCalendar::GetDayAtPoint(const CFX_PointF& point) const {

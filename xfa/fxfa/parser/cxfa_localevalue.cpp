@@ -262,26 +262,34 @@ CFX_DateTime CXFA_LocaleValue::GetTime() const {
 
 void CXFA_LocaleValue::SetDate(const CFX_DateTime& d) {
   type_ = CXFA_LocaleValue::ValueType::kDate;
-  value_ = WideString::Format(L"%04d-%02d-%02d", d.GetYear(), d.GetMonth(),
-                              d.GetDay());
+  value_ =
+      WideString::FromASCII(ByteString::Format("%04d-%02d-%02d", d.GetYear(),
+                                               d.GetMonth(), d.GetDay())
+                                .AsStringView());
 }
 
 void CXFA_LocaleValue::SetTime(const CFX_DateTime& t) {
   type_ = CXFA_LocaleValue::ValueType::kTime;
-  value_ = WideString::Format(L"%02d:%02d:%02d", t.GetHour(), t.GetMinute(),
-                              t.GetSecond());
+  value_ =
+      WideString::FromASCII(ByteString::Format("%02d:%02d:%02d", t.GetHour(),
+                                               t.GetMinute(), t.GetSecond())
+                                .AsStringView());
   if (t.GetMillisecond() > 0) {
-    value_ += WideString::Format(L".%03d", t.GetMillisecond());
+    value_ += WideString::FromASCII(
+        ByteString::Format(".%03d", t.GetMillisecond()).AsStringView());
   }
 }
 
 void CXFA_LocaleValue::SetDateTime(const CFX_DateTime& dt) {
   type_ = CXFA_LocaleValue::ValueType::kDateTime;
-  value_ = WideString::Format(L"%04d-%02d-%02dT%02d:%02d:%02d", dt.GetYear(),
-                              dt.GetMonth(), dt.GetDay(), dt.GetHour(),
-                              dt.GetMinute(), dt.GetSecond());
+  value_ = WideString::FromASCII(
+      ByteString::Format("%04d-%02d-%02dT%02d:%02d:%02d", dt.GetYear(),
+                         dt.GetMonth(), dt.GetDay(), dt.GetHour(),
+                         dt.GetMinute(), dt.GetSecond())
+          .AsStringView());
   if (dt.GetMillisecond() > 0) {
-    value_ += WideString::Format(L".%03d", dt.GetMillisecond());
+    value_ += WideString::FromASCII(
+        ByteString::Format(".%03d", dt.GetMillisecond()).AsStringView());
   }
 }
 
