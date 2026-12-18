@@ -18,6 +18,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3c5bb9_c72eabbb",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:22:32Z",
+      "side": 1,
+      "message": "No, reverse_map_ maps destcode -\u003e charcode, not a masked verion, the bug was inserting a masked value in some cases. Updated.",
+      "parentUuid": "c66f43b8_08b70ff2",
+      "revId": "d4904e311f2ccc33f5a44b97c02ab105238a13e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "624ab868_ac0a382f",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-12-18T01:09:17Z",
       "side": 1,
       "message": "No \"new\" static_cast?",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "d4904e311f2ccc33f5a44b97c02ab105238a13e5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f42cd6_faef5dc3",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:22:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624ab868_ac0a382f",
       "range": {
         "startLine": 88,
         "startChar": 20,
