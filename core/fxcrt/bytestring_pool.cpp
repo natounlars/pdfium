@@ -7,6 +7,7 @@
 #include "core/fxcrt/bytestring_pool.h"
 
 #include <memory>
+#include <utility>
 
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 
@@ -24,6 +25,13 @@ class ByteStringPoolImpl final : public ByteStringPool {
       return str;
     }
     return *pool_.insert(str).first;
+  }
+
+  ByteString Intern(ByteString&& str) override {
+    if (str.IsEmpty()) {
+      return std::move(str);
+    }
+    return *pool_.insert(std::move(str)).first;
   }
 
  private:

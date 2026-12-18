@@ -21,6 +21,7 @@ class ByteStringPool {
   virtual ~ByteStringPool() = default;
 
   virtual ByteString Intern(const ByteString& str) = 0;
+  virtual ByteString Intern(ByteString&& str) = 0;
 
  protected:
   ByteStringPool() = default;
