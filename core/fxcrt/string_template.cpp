@@ -367,6 +367,26 @@ void StringTemplate<T>::Concat(const T* pSrcData, size_t nSrcLen) {
 }
 
 template <typename T>
+int StringTemplate<T>::Compare(StringView str) const {
+  if (!data_) {
+    return str.IsEmpty() ? 0 : -1;
+  }
+
+  size_t this_len = data_->data_length_;
+  size_t that_len = str.GetLength();
+  size_t min_len = std::min(this_len, that_len);
+  int result = std::char_traits<T>::compare(data_->string_,
+                                            str.unterminated_c_str(), min_len);
+  if (result != 0) {
+    return result;
+  }
+  if (this_len == that_len) {
+    return 0;
+  }
+  return this_len < that_len ? -1 : 1;
+}
+
+template <typename T>
 void StringTemplate<T>::clear() {
   if (data_ && data_->CanOperateInPlace(0)) {
     data_->data_length_ = 0;
