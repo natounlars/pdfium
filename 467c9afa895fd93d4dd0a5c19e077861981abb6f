@@ -16,6 +16,24 @@
       "message": "Covers scenarios brought up in the main CL.",
       "revId": "467c9afa895fd93d4dd0a5c19e077861981abb6f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7aa9c9_e6c9c02c",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-18T23:21:16Z",
+      "side": 1,
+      "message": "Needs `#include \"core/fpdfapi/page/cpdf_pageobject.h\"` for `CPDF_PageObject::kNoContentStream` and `SetIsActive()`.",
+      "isAi": true,
+      "revId": "467c9afa895fd93d4dd0a5c19e077861981abb6f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
