@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c409ef92_149bcdf5",
+        "filename": "core/fpdfapi/font/cpdf_fontencoding.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T19:20:54Z",
+      "side": 1,
+      "message": "Using `i` as a counter on line 1736.",
+      "parentUuid": "e44fb47d_9168b4f9",
+      "range": {
+        "startLine": 1731,
+        "startChar": 10,
+        "endLine": 1731,
+        "endChar": 49
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954cd76d_ae2252f9",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-12-18T17:13:50Z",
       "side": 1,
       "message": "we might get a CHECK() here if the span was too small and it counted on finding the stream before it walked off the end?",
+      "range": {
+        "startLine": 147,
+        "startChar": 47,
+        "endLine": 147,
+        "endChar": 61
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1450b80d_9172edc1",
+        "filename": "core/fpdfdoc/cpdf_filespec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T19:20:54Z",
+      "side": 1,
+      "message": "It should be easy to check line 144 and 146 and make sure that doesn\u0027t happen.",
+      "parentUuid": "954cd76d_ae2252f9",
       "range": {
         "startLine": 147,
         "startChar": 47,
@@ -70,6 +118,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dc6990_9188da16",
+        "filename": "core/fxcodec/jbig2/jbig2_arith_int_decoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T19:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe36ecc_ffface56",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fff92256_babc71ba",
@@ -93,6 +165,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3507c2_bacb74ba",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T19:20:54Z",
+      "side": 1,
+      "message": "Captain Obvious retires.",
+      "parentUuid": "fff92256_babc71ba",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "537fe204_7ce7cb49",
@@ -106,6 +202,30 @@
       "writtenOn": "2026-12-18T17:13:50Z",
       "side": 1,
       "message": "pre-nit: not very enlightening, holdover from 2-arg-required form from long ago.",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c2f308_96562cf1",
+        "filename": "core/fxge/cfx_substfont.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T19:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "537fe204_7ce7cb49",
       "range": {
         "startLine": 48,
         "startChar": 56,
