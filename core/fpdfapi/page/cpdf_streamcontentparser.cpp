@@ -1091,6 +1091,7 @@ void CPDF_StreamContentParser::Handle_EndPath() {
 
 void CPDF_StreamContentParser::Handle_SaveGraphState() {
   state_stack_.push_back(std::make_unique<CPDF_AllStates>(*cur_states_));
+  ++stream_graphics_states_[GetCurrentStreamIndex()].q_delta;
 }
 
 void CPDF_StreamContentParser::Handle_RestoreGraphState() {
@@ -1100,8 +1101,9 @@ void CPDF_StreamContentParser::Handle_RestoreGraphState() {
 
   *cur_states_ = *state_stack_.back();
   state_stack_.pop_back();
-  all_ctms_[GetCurrentStreamIndex()] =
-      cur_states_->current_transformation_matrix();
+  const int32_t stream_index = GetCurrentStreamIndex();
+  all_ctms_[stream_index] = cur_states_->current_transformation_matrix();
+  --stream_graphics_states_[stream_index].q_delta;
 }
 
 void CPDF_StreamContentParser::Handle_Rectangle() {
@@ -1303,6 +1305,13 @@ CPDF_PageObjectHolder::CTMMap CPDF_StreamContentParser::TakeAllCTMs() {
   CPDF_PageObjectHolder::CTMMap all_ctms;
   all_ctms.swap(all_ctms_);
   return all_ctms;
+}
+
+CPDF_PageObjectHolder::StreamGraphicsStateMap
+CPDF_StreamContentParser::TakeStreamGraphicsStates() {
+  CPDF_PageObjectHolder::StreamGraphicsStateMap stream_graphics_states;
+  stream_graphics_states.swap(stream_graphics_states_);
+  return stream_graphics_states;
 }
 
 RetainPtr<CPDF_ColorSpace> CPDF_StreamContentParser::FindColorSpace(
@@ -1725,9 +1734,20 @@ uint32_t CPDF_StreamContentParser::Parse(
     if (max_cost && cost >= max_cost) {
       break;
     }
-    switch (syntax_->ParseNextElement()) {
-      case CPDF_StreamParser::ElementType::kEndOfData:
-        return syntax_->GetPos();
+    CPDF_StreamParser::ElementType type = syntax_->ParseNextElement();
+    if (type == CPDF_StreamParser::ElementType::kEndOfData) {
+      return syntax_->GetPos();
+    }
+
+    auto [it, inserted] =
+        stream_graphics_states_.try_emplace(GetCurrentStreamIndex());
+    if (inserted) {
+      it->second.starts_with_q =
+          type == CPDF_StreamParser::ElementType::kKeyword &&
+          syntax_->GetWord() == "q";
+    }
+
+    switch (type) {
       case CPDF_StreamParser::ElementType::kKeyword:
         OnOperator(syntax_->GetWord());
         ClearAllParams();

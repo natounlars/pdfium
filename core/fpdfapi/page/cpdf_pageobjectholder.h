@@ -24,6 +24,7 @@
 #include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/retain_ptr.h"
+#include "core/fxcrt/span.h"
 #include "core/fxcrt/unowned_ptr.h"
 #include "core/fxge/dib/fx_dib.h"
 
@@ -56,6 +57,17 @@ class CPDF_PageObjectHolder {
   // Key: The stream index.
   // Value: The current transformation matrix at the end of the stream.
   using CTMMap = std::map<int32_t, CFX_Matrix>;
+
+  struct StreamGraphicsState {
+    // Whether the first parsed element in the stream is the "q" operator.
+    bool starts_with_q = false;
+    // Net change in graphics state stack depth ("q" minus matched "Q" count).
+    int32_t q_delta = 0;
+  };
+
+  // Key: The stream index.
+  // Value: The graphics state save/restore info for the stream.
+  using StreamGraphicsStateMap = std::map<int32_t, StreamGraphicsState>;
 
   // Key: The dictionary key for a given removed resource.
   // Value: The removed object.
@@ -142,6 +154,28 @@ class CPDF_PageObjectHolder {
   // `stream` must be non-negative.
   CFX_Matrix GetCTMAtEndOfStream(int32_t stream);
 
+  bool NeedsLeadingGraphicsStateSave() const;
+  // Counts unmatched "q" operators across `stream_graphics_states_`, stopping
+  // before `before_stream` if provided.
+  size_t GetUnmatchedGraphicsStateSaveCount(
+      std::optional<int32_t> before_stream = std::nullopt) const;
+
+  // Updates `all_ctms_` and `stream_graphics_states_` when a stream containing
+  // a single "q" operator is prepended at index 0.
+  void OnGraphicsStateSaveStreamPrepended();
+
+  // Updates `all_ctms_` when a stream that restores the graphics state to the
+  // initial identity CTM is appended at `stream`. `stream` must be positive.
+  void OnGraphicsStateRestoreStreamAppended(int32_t stream);
+
+  // Parses `data` to update `stream_graphics_states_` for `stream`. `stream`
+  // must be non-negative.
+  void OnStreamGenerated(int32_t stream, pdfium::span<const uint8_t> data);
+
+  // Updates `stream_graphics_states_` when streams are removed and remaining
+  // streams are re-indexed according to `stream_index_mapping`.
+  void OnStreamsRemoved(const std::map<size_t, size_t>& stream_index_mapping);
+
   AllRemovedResourcesMap& all_removed_resources_map() {
     return all_removed_resources_map_;
   }
@@ -166,6 +200,7 @@ class CPDF_PageObjectHolder {
   std::deque<std::unique_ptr<CPDF_PageObject>> page_object_list_;
 
   CTMMap all_ctms_;
+  StreamGraphicsStateMap stream_graphics_states_;
 
   // The indexes of Content streams that are dirty and need to be regenerated.
   std::set<int32_t> dirty_streams_;
