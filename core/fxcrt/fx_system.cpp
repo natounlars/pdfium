@@ -140,9 +140,9 @@ const char* FXSYS_i64toa(int64_t value, char* str, int radix) {
 
 #if BUILDFLAG(IS_WIN)
 
-size_t FXSYS_wcsftime(wchar_t* strDest,
+size_t FXSYS_strftime(char* strDest,
                       size_t maxsize,
-                      const wchar_t* format,
+                      const char* format,
                       const struct tm* timeptr) {
   // Avoid tripping an invalid parameter handler and crashing process.
   // Note: leap seconds may cause tm_sec == 60.
@@ -152,10 +152,10 @@ size_t FXSYS_wcsftime(wchar_t* strDest,
       timeptr->tm_min < 0 || timeptr->tm_min > 59 || timeptr->tm_sec < 0 ||
       timeptr->tm_sec > 60 || timeptr->tm_wday < 0 || timeptr->tm_wday > 6 ||
       timeptr->tm_yday < 0 || timeptr->tm_yday > 365) {
-    strDest[0] = L'\0';
+    strDest[0] = '\0';
     return 0;
   }
-  return wcsftime(strDest, maxsize, format, timeptr);
+  return strftime(strDest, maxsize, format, timeptr);
 }
 
 int FXSYS_stricmp(const char* str1, const char* str2) {

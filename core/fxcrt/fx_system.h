@@ -59,9 +59,9 @@ extern "C" {
 #define FXSYS_wcsupr _wcsupr
 #define FXSYS_SetLastError SetLastError
 #define FXSYS_GetLastError GetLastError
-UNSAFE_BUFFER_USAGE size_t FXSYS_wcsftime(wchar_t* strDest,
+UNSAFE_BUFFER_USAGE size_t FXSYS_strftime(char* strDest,
                                           size_t maxsize,
-                                          const wchar_t* format,
+                                          const char* format,
                                           const struct tm* timeptr);
 #else  // BUILDFLAG(IS_WIN)
 char* FXSYS_itoa(int value, char* str, int radix);
@@ -71,7 +71,7 @@ wchar_t* FXSYS_wcslwr(wchar_t* str);
 wchar_t* FXSYS_wcsupr(wchar_t* str);
 void FXSYS_SetLastError(uint32_t err);
 uint32_t FXSYS_GetLastError();
-#define FXSYS_wcsftime wcsftime
+#define FXSYS_strftime strftime
 #endif  // BUILDFLAG(IS_WIN)
 
 const char* FXSYS_i64toa(int64_t value, char* str, int radix);
