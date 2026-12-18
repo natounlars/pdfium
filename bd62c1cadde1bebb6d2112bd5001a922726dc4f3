@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f35950_206c077b",
+        "filename": "core/fxcodec/gif/lzw_decompressor_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T19:46:58Z",
+      "side": 1,
+      "message": "std::array?",
+      "range": {
+        "startLine": 249,
+        "startChar": 37,
+        "endLine": 249,
+        "endChar": 39
+      },
+      "revId": "bd62c1cadde1bebb6d2112bd5001a922726dc4f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69c4133_3afd1f1c",
+        "filename": "core/fxcodec/gif/lzw_decompressor_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T19:46:58Z",
+      "side": 1,
+      "message": "maybe just assign these constants?",
+      "range": {
+        "startLine": 266,
+        "startChar": 68,
+        "endLine": 270,
+        "endChar": 0
+      },
+      "revId": "bd62c1cadde1bebb6d2112bd5001a922726dc4f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240ef2ad_b2494731",
+        "filename": "core/fxcodec/gif/lzw_decompressor_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T19:46:58Z",
+      "side": 1,
+      "message": "std::array?",
+      "range": {
+        "startLine": 314,
+        "startChar": 37,
+        "endLine": 314,
+        "endChar": 40
+      },
+      "revId": "bd62c1cadde1bebb6d2112bd5001a922726dc4f3",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
