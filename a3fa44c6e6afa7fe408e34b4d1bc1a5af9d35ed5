@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48134fa5_6c11e783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T22:23:26Z",
+      "side": 1,
+      "message": "The AI is very good at writing test cases, but it really likes to copy and paste.",
+      "revId": "a3fa44c6e6afa7fe408e34b4d1bc1a5af9d35ed5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
