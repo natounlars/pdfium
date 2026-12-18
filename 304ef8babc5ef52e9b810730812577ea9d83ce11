@@ -34,6 +34,40 @@
       "parentUuid": "8a2d05ec_ef78117d",
       "revId": "304ef8babc5ef52e9b810730812577ea9d83ce11",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1762361_ac4daf35",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T19:01:49Z",
+      "side": 1,
+      "message": "`index` can\u0027t go OOB?",
+      "revId": "304ef8babc5ef52e9b810730812577ea9d83ce11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94245df_ec3a3192",
+        "filename": "core/fpdfapi/font/cpdf_tounicodemap.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T19:01:49Z",
+      "side": 1,
+      "message": "Convert to a CHECK_LT() instead? If `multi_char_vec_` ever gets to be this big, just give up.",
+      "revId": "304ef8babc5ef52e9b810730812577ea9d83ce11",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
