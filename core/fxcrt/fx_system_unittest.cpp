@@ -287,12 +287,12 @@ TEST(fxcrt, FXSYSwcsftime) {
   good_time.tm_min = 59;
   good_time.tm_sec = 59;
 
-  wchar_t buf[100] = {};
-  EXPECT_EQ(19u, UNSAFE_TODO(FXSYS_wcsftime(buf, std::size(buf),
-                                            L"%Y-%m-%dT%H:%M:%S", &good_time)));
-  EXPECT_STREQ(L"1974-08-09T11:59:59", buf);
+  char buf[100] = {};
+  EXPECT_EQ(19u, UNSAFE_TODO(FXSYS_strftime(buf, std::size(buf),
+                                            "%Y-%m-%dT%H:%M:%S", &good_time)));
+  EXPECT_STREQ("1974-08-09T11:59:59", buf);
 
-  // Ensure wcsftime handles a wide range of years without crashing.
+  // Ensure strftime handles a wide range of years without crashing.
   struct tm year_time = {};
   year_time.tm_mon = 7;   // 0-based.
   year_time.tm_mday = 9;  // 1-based.
@@ -302,12 +302,12 @@ TEST(fxcrt, FXSYSwcsftime) {
 
   for (int year = -2500; year <= 8500; ++year) {
     year_time.tm_year = year;
-    wchar_t year_buf[100] = {};
-    UNSAFE_TODO(FXSYS_wcsftime(year_buf, std::size(year_buf),
-                               L"%Y-%m-%dT%H:%M:%S", &year_time));
+    char year_buf[100] = {};
+    UNSAFE_TODO(FXSYS_strftime(year_buf, std::size(year_buf),
+                               "%Y-%m-%dT%H:%M:%S", &year_time));
   }
 
-  // Ensure wcsftime handles bad years, etc. without crashing.
+  // Ensure strftime handles bad years, etc. without crashing.
   struct tm bad_time = {};
   bad_time.tm_year = -1;
   bad_time.tm_mon = -1;
@@ -317,9 +317,9 @@ TEST(fxcrt, FXSYSwcsftime) {
   bad_time.tm_sec = -1;
 
   UNSAFE_TODO(
-      FXSYS_wcsftime(buf, std::size(buf), L"%y-%m-%dT%H:%M:%S", &bad_time));
+      FXSYS_strftime(buf, std::size(buf), "%y-%m-%dT%H:%M:%S", &bad_time));
 
-  // Ensure wcsftime handles bad-ish day without crashing (Feb 30).
+  // Ensure strftime handles bad-ish day without crashing (Feb 30).
   struct tm feb_time = {};
   feb_time.tm_year = 115;  // 1900-based.
   feb_time.tm_mon = 1;     // 0-based.
@@ -329,7 +329,7 @@ TEST(fxcrt, FXSYSwcsftime) {
   feb_time.tm_sec = 00;
 
   UNSAFE_TODO(
-      FXSYS_wcsftime(buf, std::size(buf), L"%y-%m-%dT%H:%M:%S", &feb_time));
+      FXSYS_strftime(buf, std::size(buf), "%y-%m-%dT%H:%M:%S", &feb_time));
 }
 
 TEST(fxcrt, FXSYSatoi) {

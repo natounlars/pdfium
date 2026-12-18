@@ -35,29 +35,28 @@
 
 namespace {
 
-// Map PDF-style directives to equivalent wcsftime directives. Not
+// Map PDF-style directives to equivalent strftime directives. Not
 // all have direct equivalents, though.
 struct TbConvert {
-  const wchar_t* lpszJSMark;
-  const wchar_t* lpszCppMark;
+  const char* lpszJSMark;
+  const char* lpszCppMark;
 };
 
-// Map PDF-style directives lacking direct wcsftime directives to
+// Map PDF-style directives lacking direct strftime directives to
 // the value with which they will be replaced.
 struct TbConvertAdditional {
-  wchar_t js_mark;
+  char js_mark;
   int value;
 };
 
 const TbConvert kTbConvertTable[] = {
-    {L"mmmm", L"%B"}, {L"mmm", L"%b"}, {L"mm", L"%m"},   {L"dddd", L"%A"},
-    {L"ddd", L"%a"},  {L"dd", L"%d"},  {L"yyyy", L"%Y"}, {L"yy", L"%y"},
-    {L"HH", L"%H"},   {L"hh", L"%I"},  {L"MM", L"%M"},   {L"ss", L"%S"},
-    {L"TT", L"%p"},
+    {"mmmm", "%B"}, {"mmm", "%b"},  {"mm", "%m"}, {"dddd", "%A"}, {"ddd", "%a"},
+    {"dd", "%d"},   {"yyyy", "%Y"}, {"yy", "%y"}, {"HH", "%H"},   {"hh", "%I"},
+    {"MM", "%M"},   {"ss", "%S"},   {"TT", "%p"},
 #if BUILDFLAG(IS_WIN)
-    {L"tt", L"%p"},   {L"h", L"%#I"},
+    {"tt", "%p"},   {"h", "%#I"},
 #else
-    {L"tt", L"%P"},   {L"h", L"%l"},
+    {"tt", "%P"},   {"h", "%l"},
 #endif
 };
 
@@ -216,19 +215,20 @@ CJS_Result CJS_Util::printd(CJS_Runtime* pRuntime,
     return CJS_Result::Failure(JSMessage::kNotSupportedError);
   }
 
-  // Convert PDF-style format specifiers to wcsftime specifiers. Remove any
+  // Convert PDF-style format specifiers to strftime specifiers. Remove any
   // pre-existing %-directives before inserting our own.
-  std::wstring cFormat = pRuntime->ToWideStringReentrant(params[0]).c_str();
+  std::string cFormat =
+      pRuntime->ToWideStringReentrant(params[0]).ToUTF8().c_str();
   cFormat.erase(std::ranges::remove(cFormat, '%').begin(), cFormat.end());
 
   for (const auto& conversion : kTbConvertTable) {
     size_t nFound = 0;
     while (true) {
       nFound = cFormat.find(conversion.lpszJSMark, nFound);
-      if (nFound == std::wstring::npos) {
+      if (nFound == std::string::npos) {
         break;
       }
-      cFormat.replace(nFound, wcslen(conversion.lpszJSMark),
+      cFormat.replace(nFound, strlen(conversion.lpszJSMark),
                       conversion.lpszCppMark);
     }
   }
@@ -238,24 +238,24 @@ CJS_Result CJS_Util::printd(CJS_Runtime* pRuntime,
   }
 
   const TbConvertAdditional table_additional[] = {
-      {L'm', month}, {L'd', day},
-      {L'H', hour},  {L'h', hour > 12 ? hour - 12 : hour},
-      {L'M', min},   {L's', sec},
+      {'m', month}, {'d', day},
+      {'H', hour},  {'h', hour > 12 ? hour - 12 : hour},
+      {'M', min},   {'s', sec},
   };
 
   for (const auto& conversion : table_additional) {
     size_t nFound = 0;
     while (true) {
       nFound = cFormat.find(conversion.js_mark, nFound);
-      if (nFound == std::wstring::npos) {
+      if (nFound == std::string::npos) {
         break;
       }
-      if (nFound != 0 && cFormat[nFound - 1] == L'%') {
+      if (nFound != 0 && cFormat[nFound - 1] == '%') {
         ++nFound;
         continue;
       }
       cFormat.replace(nFound, 1,
-                      WideString::FormatInteger(conversion.value).c_str());
+                      ByteString::FormatInteger(conversion.value).c_str());
     }
   }
 
@@ -268,10 +268,10 @@ CJS_Result CJS_Util::printd(CJS_Runtime* pRuntime,
   time.tm_sec = sec;
   time.tm_wday = FX_GetDayOfWeekFromTime(date);
 
-  wchar_t buf[64] = {};
-  UNSAFE_TODO(FXSYS_wcsftime(buf, 64, cFormat.c_str(), &time));
-  cFormat = buf;
-  return CJS_Result::Success(pRuntime->NewString(cFormat.c_str()));
+  char buf[64] = {};
+  UNSAFE_TODO(FXSYS_strftime(buf, 64, cFormat.c_str(), &time));
+  return CJS_Result::Success(
+      pRuntime->NewString(WideString::FromUTF8(buf).AsStringView()));
 }
 
 CJS_Result CJS_Util::printx(CJS_Runtime* pRuntime,
