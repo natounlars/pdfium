@@ -1647,7 +1647,7 @@ WideString CXFA_Node::GetNameExpression() {
   while (parent) {
     WideString parent_path = GetNameExpressionSinglePath(parent);
     wsName =
-        WideString({parent_path.AsStringView(), L'.', wsName.AsStringView()});
+        WideString({parent_path.AsStringView(), L".", wsName.AsStringView()});
     parent = parent->GetParent();
   }
   return wsName;

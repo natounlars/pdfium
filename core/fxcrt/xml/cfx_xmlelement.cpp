@@ -148,5 +148,5 @@ WideString CFX_XMLElement::AttributeToString(const WideString& name,
                                              const WideString& value) {
   WideString encoded_value = value.EncodeEntities();
   return WideString(
-      {L' ', name.AsStringView(), L"=\"", encoded_value.AsStringView(), L'"'});
+      {L" ", name.AsStringView(), L"=\"", encoded_value.AsStringView(), L"\""});
 }

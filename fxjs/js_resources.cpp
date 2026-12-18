@@ -100,7 +100,7 @@ WideString JSFormatErrorString(const char* class_name,
   WideString class_str = WideString::FromUTF8(class_name);
   if (property_name) {
     WideString prop_str = WideString::FromUTF8(property_name);
-    return WideString({class_str.AsStringView(), L'.', prop_str.AsStringView(),
+    return WideString({class_str.AsStringView(), L".", prop_str.AsStringView(),
                        L": ", details.AsStringView()});
   }
   return WideString({class_str.AsStringView(), L": ", details.AsStringView()});

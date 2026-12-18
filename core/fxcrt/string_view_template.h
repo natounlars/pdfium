@@ -72,6 +72,8 @@ class StringViewTemplate {
   // NOLINTNEXTLINE(runtime/explicit)
   constexpr StringViewTemplate(const CharType& ch) noexcept
       : span_(pdfium::span_from_ref(ch)) {}
+  // NOLINTNEXTLINE(runtime/explicit)
+  StringViewTemplate(const CharType&&) = delete;
 
   // PRECONDITIONS: `ptr` must point to `size` valid elements.
   UNSAFE_BUFFER_USAGE

@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <functional>
 #include <iterator>
+#include <limits>
 #include <set>
 #include <vector>
 
@@ -746,6 +747,8 @@ TEST(ByteString, InsertAtFrontAndInsertAtBack) {
 
 TEST(ByteString, Delete) {
   ByteString fred("FRED");
+  EXPECT_EQ(4u, fred.Delete(2, std::numeric_limits<size_t>::max()));
+  EXPECT_EQ("FRED", fred);
   EXPECT_EQ(4u, fred.Delete(0, 0));
   EXPECT_EQ("FRED", fred);
   EXPECT_EQ(2u, fred.Delete(0, 2));
@@ -763,6 +766,18 @@ TEST(ByteString, Delete) {
   EXPECT_EQ(0u, empty.Delete(1));
   EXPECT_EQ("", empty);
 }
+
+TEST(ByteString, ClearResetsCStr) {
+  ByteString str("hello");
+  str.clear();
+  EXPECT_TRUE(str.IsEmpty());
+  EXPECT_STREQ("", str.c_str());
+}
+
+static_assert(
+    std::is_const_v<std::remove_pointer_t<ByteString::const_iterator>>);
+static_assert(
+    std::is_const_v<std::remove_pointer_t<WideString::const_iterator>>);
 
 TEST(ByteString, OneArgSubstr) {
   ByteString fred("FRED");

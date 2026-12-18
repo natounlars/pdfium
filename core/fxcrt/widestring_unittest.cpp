@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <limits>
 #include <vector>
 
 #include "build/build_config.h"
@@ -735,6 +736,8 @@ TEST(WideString, InsertAtFrontAndInsertAtBack) {
 
 TEST(WideString, Delete) {
   WideString fred(L"FRED");
+  EXPECT_EQ(4u, fred.Delete(2, std::numeric_limits<size_t>::max()));
+  EXPECT_EQ(L"FRED", fred);
   EXPECT_EQ(4u, fred.Delete(0, 0));
   EXPECT_EQ(L"FRED", fred);
   EXPECT_EQ(2u, fred.Delete(0, 2));
@@ -751,6 +754,13 @@ TEST(WideString, Delete) {
   EXPECT_EQ(L"", empty);
   EXPECT_EQ(0u, empty.Delete(1));
   EXPECT_EQ(L"", empty);
+}
+
+TEST(WideString, ClearResetsCStr) {
+  WideString str(L"hello");
+  str.clear();
+  EXPECT_TRUE(str.IsEmpty());
+  EXPECT_STREQ(L"", str.c_str());
 }
 
 TEST(WideString, OneArgSubstr) {

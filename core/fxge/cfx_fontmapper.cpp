@@ -283,7 +283,7 @@ ByteString GetFontNameFromFace(const CFX_Face& face) {
   ByteString style_name = face.GetStyleName();
   if (!style_name.IsEmpty() && style_name != "Regular") {
     return ByteString(
-        {family_name.AsStringView(), ' ', style_name.AsStringView()});
+        {family_name.AsStringView(), " ", style_name.AsStringView()});
   }
   return family_name;
 }

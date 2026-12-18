@@ -35,8 +35,8 @@ ByteString FormatColor(uint32_t color) {
 }
 
 ByteString FormatPoint(const CFX_PointF& pt) {
-  return ByteString({'(', FormatFloat(pt.x).AsStringView(), ',',
-                     FormatFloat(pt.y).AsStringView(), ')'});
+  return ByteString({"(", FormatFloat(pt.x).AsStringView(), ",",
+                     FormatFloat(pt.y).AsStringView(), ")"});
 }
 
 ByteString FormatGlyph(const TextCharPos& cp) {
@@ -46,7 +46,7 @@ ByteString FormatGlyph(const TextCharPos& cp) {
                                cp.unicode_)
           : ByteString::Format("(idx=%u,origin=", cp.glyph_index_);
   return ByteString(
-      {prefix.AsStringView(), FormatPoint(cp.origin_).AsStringView(), ')'});
+      {prefix.AsStringView(), FormatPoint(cp.origin_).AsStringView(), ")"});
 }
 
 ByteString FormatDIBInfo(const CFX_DIBBase& bitmap) {
@@ -55,12 +55,12 @@ ByteString FormatDIBInfo(const CFX_DIBBase& bitmap) {
 }
 
 ByteString FormatMatrix(const CFX_Matrix& m) {
-  return ByteString({'[', FormatFloat(m.a).AsStringView(), ',',
-                     FormatFloat(m.b).AsStringView(), ',',
-                     FormatFloat(m.c).AsStringView(), ',',
-                     FormatFloat(m.d).AsStringView(), ',',
-                     FormatFloat(m.e).AsStringView(), ',',
-                     FormatFloat(m.f).AsStringView(), ']'});
+  return ByteString({"[", FormatFloat(m.a).AsStringView(), ",",
+                     FormatFloat(m.b).AsStringView(), ",",
+                     FormatFloat(m.c).AsStringView(), ",",
+                     FormatFloat(m.d).AsStringView(), ",",
+                     FormatFloat(m.e).AsStringView(), ",",
+                     FormatFloat(m.f).AsStringView(), "]"});
 }
 
 ByteString FormatPath(const CFX_Path& path) {
@@ -79,9 +79,9 @@ ByteString FormatPath(const CFX_Path& path) {
       CHECK_EQ(pt.type_, CFX_Path::Point::Type::kLine);
       type_str = "line";
     }
-    res += ByteString({type_str, '(', FormatFloat(pt.point_.x).AsStringView(),
-                       ',', FormatFloat(pt.point_.y).AsStringView(),
-                       pt.close_figure_ ? ",close" : "", ')'});
+    res += ByteString({type_str, "(", FormatFloat(pt.point_.x).AsStringView(),
+                       ",", FormatFloat(pt.point_.y).AsStringView(),
+                       pt.close_figure_ ? ",close" : "", ")"});
   }
   return res;
 }
