@@ -86,7 +86,7 @@ class WideString : public StringTemplate<wchar_t> {
     return lhs.AsStringView() == rhs.AsStringView();
   }
 
-  int CompareNoCase(const wchar_t* str) const;
+  int CompareNoCase(WideStringView str) const;
 
   WideString Substr(size_t offset) const;
   WideString Substr(size_t first, size_t count) const;

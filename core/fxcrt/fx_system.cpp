@@ -162,10 +162,6 @@ int FXSYS_stricmp(const char* str1, const char* str2) {
   return _stricmp(str1, str2);
 }
 
-int FXSYS_wcsicmp(const wchar_t* str1, const wchar_t* str2) {
-  return _wcsicmp(str1, str2);
-}
-
 #else   // BUILDFLAG(IS_WIN)
 
 char* FXSYS_strlwr(char* str) {
@@ -222,22 +218,6 @@ int FXSYS_stricmp(const char* str1, const char* str2) {
   do {
     f = toupper(*str1);
     l = toupper(*str2);
-    // SAFETY: The loop breaks when `*str1` is NUL, so `str1` is always inside
-    // its string.
-    UNSAFE_BUFFERS(++str1);
-    // SAFETY: The loop breaks when `*str1` is non-NUL but `*str2` is NUL (as
-    // checked by `f != l`), so `str2` is always inside its string.
-    UNSAFE_BUFFERS(++str2);
-  } while (f && f == l);
-  return f - l;
-}
-
-int FXSYS_wcsicmp(const wchar_t* str1, const wchar_t* str2) {
-  wchar_t f;
-  wchar_t l;
-  do {
-    f = FXSYS_towupper(*str1);
-    l = FXSYS_towupper(*str2);
     // SAFETY: The loop breaks when `*str1` is NUL, so `str1` is always inside
     // its string.
     UNSAFE_BUFFERS(++str1);

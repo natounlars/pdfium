@@ -726,11 +726,20 @@ WideString WideString::FromUTF16BE(pdfium::span<const uint8_t> data) {
   return result;
 }
 
-int WideString::CompareNoCase(const wchar_t* str) const {
-  if (data_) {
-    return str ? FXSYS_wcsicmp(data_->string_, str) : 1;
+int WideString::CompareNoCase(WideStringView str) const {
+  WideStringView lhs = AsStringView();
+  size_t min_len = std::min(lhs.GetLength(), str.GetLength());
+  for (size_t i = 0; i < min_len; ++i) {
+    int f = FXSYS_towupper(lhs.CharAt(i));
+    int l = FXSYS_towupper(str.CharAt(i));
+    if (f != l) {
+      return f - l;
+    }
   }
-  return (!str || str[0] == 0) ? 0 : -1;
+  if (lhs.GetLength() == str.GetLength()) {
+    return 0;
+  }
+  return lhs.GetLength() < str.GetLength() ? -1 : 1;
 }
 
 void WideString::TrimWhitespace() {
