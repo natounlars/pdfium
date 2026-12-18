@@ -8,7 +8,6 @@
 
 #include <algorithm>
 #include <array>
-#include <iterator>
 #include <limits>
 
 #include "core/fxcodec/jbig2/jbig2_bit_stream.h"
@@ -115,8 +114,7 @@ constexpr std::array<const HuffmanTable, 16> kHuffmanTables = {{
     {false, kTableLine15},
 }};
 
-static_assert(CJBig2_HuffmanTable::kNumHuffmanTables ==
-                  std::size(kHuffmanTables),
+static_assert(CJBig2_HuffmanTable::kNumHuffmanTables == kHuffmanTables.size(),
               "kNumHuffmanTables must be equal to the size of kHuffmanTables");
 
 }  // namespace
