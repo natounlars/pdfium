@@ -112,7 +112,7 @@ std::optional<size_t> GuessSizeForVSWPrintf(const wchar_t* pFormat,
     }
     uint32_t nPrecision = static_cast<uint32_t>(iPrecision);
     WSTRModifier nModifier = WSTRModifier::kNone;
-    if (view.First(3u) == L"I64") {
+    if (view.StartsWith(L"I64")) {
       view = view.Substr(3u);
       nModifier = WSTRModifier::kForceInt64;
     } else {

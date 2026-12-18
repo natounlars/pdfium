@@ -110,6 +110,15 @@ class WideString : public StringTemplate<wchar_t> {
   bool EqualsASCIINoCase(ByteStringView that) const {
     return AsStringView().EqualsASCIINoCase(that);
   }
+  bool StartsWithASCII(ByteStringView prefix) const {
+    return AsStringView().StartsWithASCII(prefix);
+  }
+  bool StartsWithASCIINoCase(ByteStringView prefix) const {
+    return AsStringView().StartsWithASCIINoCase(prefix);
+  }
+  bool EndsWithASCIINoCase(ByteStringView suffix) const {
+    return AsStringView().EndsWithASCIINoCase(suffix);
+  }
 
   ByteString ToASCII() const;
   ByteString ToLatin1() const;

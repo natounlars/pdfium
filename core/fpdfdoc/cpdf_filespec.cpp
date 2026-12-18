@@ -69,7 +69,7 @@ WideString CPDF_FileSpec::DecodeFileName(const WideString& filepath) {
   }
 #if BUILDFLAG(IS_APPLE)
   WideStringView view = filepath.AsStringView();
-  if (view.First(sizeof("/Mac") - 1) == WideStringView(L"/Mac")) {
+  if (view.StartsWith(L"/Mac")) {
     return ChangeSlashToPlatform(view.Substr(1));
   }
   return ChangeSlashToPlatform(view);
@@ -198,7 +198,7 @@ WideString CPDF_FileSpec::EncodeFileName(const WideString& filepath) {
   return ChangeSlashToPDF(view);
 #elif BUILDFLAG(IS_APPLE)
   WideStringView view = filepath.AsStringView();
-  if (view.First(sizeof("Mac") - 1).EqualsASCII("Mac")) {
+  if (view.StartsWithASCII("Mac")) {
     return L'/' + ChangeSlashToPDF(view);
   }
   return ChangeSlashToPDF(view);

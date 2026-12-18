@@ -359,10 +359,10 @@ bool CFX_XMLParser::DoSyntaxParse(CFX_XMLDocument* doc) {
         case FDE_XmlSyntaxState::SkipCommentOrDecl: {
           auto current_view =
               WideStringView(pdfium::span(buffer).subspan(current_buffer_idx));
-          if (current_view.First(2).EqualsASCII("--")) {
+          if (current_view.StartsWithASCII("--")) {
             current_buffer_idx += 2;
             current_parser_state = FDE_XmlSyntaxState::SkipComment;
-          } else if (current_view.First(7).EqualsASCIINoCase("[CDATA[")) {
+          } else if (current_view.StartsWithASCIINoCase("[CDATA[")) {
             current_buffer_idx += 7;
             current_parser_state = FDE_XmlSyntaxState::SkipCData;
           } else {
@@ -375,7 +375,7 @@ bool CFX_XMLParser::DoSyntaxParse(CFX_XMLDocument* doc) {
         case FDE_XmlSyntaxState::SkipCData: {
           auto current_view =
               WideStringView(pdfium::span(buffer).subspan(current_buffer_idx));
-          if (current_view.First(3).EqualsASCII("]]>")) {
+          if (current_view.StartsWithASCII("]]>")) {
             current_buffer_idx += 3;
             current_parser_state = FDE_XmlSyntaxState::Text;
             current_node_->AppendLastChild(
@@ -440,7 +440,7 @@ bool CFX_XMLParser::DoSyntaxParse(CFX_XMLDocument* doc) {
         case FDE_XmlSyntaxState::SkipComment: {
           auto current_view =
               WideStringView(pdfium::span(buffer).subspan(current_buffer_idx));
-          if (current_view.First(3).EqualsASCII("-->")) {
+          if (current_view.StartsWithASCII("-->")) {
             current_buffer_idx += 2;
             current_parser_state = FDE_XmlSyntaxState::Text;
           }

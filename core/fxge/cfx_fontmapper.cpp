@@ -738,7 +738,7 @@ bool CFX_FontMapper::HasLocalizedFont(ByteStringView name) const {
 std::optional<ByteString> CFX_FontMapper::InstalledFontNameStartingWith(
     const ByteString& name) const {
   for (const auto& thisname : installed_ttfonts_) {
-    if (thisname.First(name.GetLength()) == name) {
+    if (thisname.StartsWith(name.AsStringView())) {
       return thisname;
     }
   }
@@ -748,7 +748,7 @@ std::optional<ByteString> CFX_FontMapper::InstalledFontNameStartingWith(
 std::optional<ByteString> CFX_FontMapper::LocalizedFontNameStartingWith(
     const ByteString& name) const {
   for (const auto& thispair : localized_ttfonts_) {
-    if (thispair.first.First(name.GetLength()) == name) {
+    if (thispair.first.StartsWith(name.AsStringView())) {
       return thispair.second;
     }
   }

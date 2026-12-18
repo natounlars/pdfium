@@ -497,8 +497,8 @@ RetainPtr<CFX_DIBitmap> XFA_LoadImageData(CXFA_FFDoc* doc,
     }
   } else {
     WideString wsURL = wsHref;
-    if (!(wsURL.First(7).EqualsASCII("http://") ||
-          wsURL.First(6).EqualsASCII("ftp://"))) {
+    if (!(wsURL.StartsWithASCII("http://") ||
+          wsURL.StartsWithASCII("ftp://"))) {
       RetainPtr<CFX_DIBitmap> pBitmap =
           doc->GetPDFNamedImage(wsURL.AsStringView(), iImageXDpi, iImageYDpi);
       if (pBitmap) {
