@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44fb47d_9168b4f9",
+        "filename": "core/fpdfapi/font/cpdf_fontencoding.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:13:50Z",
+      "side": 1,
+      "message": "zip?",
+      "range": {
+        "startLine": 1731,
+        "startChar": 10,
+        "endLine": 1731,
+        "endChar": 49
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954cd76d_ae2252f9",
+        "filename": "core/fpdfdoc/cpdf_filespec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:13:50Z",
+      "side": 1,
+      "message": "we might get a CHECK() here if the span was too small and it counted on finding the stream before it walked off the end?",
+      "range": {
+        "startLine": 147,
+        "startChar": 47,
+        "endLine": 147,
+        "endChar": 61
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe36ecc_ffface56",
+        "filename": "core/fxcodec/jbig2/jbig2_arith_int_decoder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:13:50Z",
+      "side": 1,
+      "message": "constexpr",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff92256_babc71ba",
+        "filename": "core/fxcodec/jbig2/jbig2_huffman_table.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:13:50Z",
+      "side": 1,
+      "message": "pre-nit: not very enlightening.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537fe204_7ce7cb49",
+        "filename": "core/fxge/cfx_substfont.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:13:50Z",
+      "side": 1,
+      "message": "pre-nit: not very enlightening, holdover from 2-arg-required form from long ago.",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "924cd2a42dbf1abfb79bf593770d92444865ae86",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
