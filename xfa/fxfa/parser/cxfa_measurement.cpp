@@ -8,6 +8,7 @@
 
 #include <math.h>
 
+#include "core/fxcrt/bytestring.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/notreached.h"
@@ -53,27 +54,37 @@ void CXFA_Measurement::SetString(WideStringView wsMeasure) {
 }
 
 WideString CXFA_Measurement::ToString() const {
+  const char* unit = "";
   switch (GetUnit()) {
     case XFA_Unit::Mm:
-      return WideString::Format(L"%.8gmm", GetValue());
+      unit = "mm";
+      break;
     case XFA_Unit::Pt:
-      return WideString::Format(L"%.8gpt", GetValue());
+      unit = "pt";
+      break;
     case XFA_Unit::In:
-      return WideString::Format(L"%.8gin", GetValue());
+      unit = "in";
+      break;
     case XFA_Unit::Cm:
-      return WideString::Format(L"%.8gcm", GetValue());
+      unit = "cm";
+      break;
     case XFA_Unit::Mp:
-      return WideString::Format(L"%.8gmp", GetValue());
+      unit = "mp";
+      break;
     case XFA_Unit::Pc:
-      return WideString::Format(L"%.8gpc", GetValue());
+      unit = "pc";
+      break;
     case XFA_Unit::Em:
-      return WideString::Format(L"%.8gem", GetValue());
+      unit = "em";
+      break;
     case XFA_Unit::Percent:
-      return WideString::Format(L"%.8g%%", GetValue());
+      unit = "%";
+      break;
     default:
       break;
   }
-  return WideString::Format(L"%.8g", GetValue());
+  return WideString::FromASCII(
+      ByteString::Format("%.8g%s", GetValue(), unit).AsStringView());
 }
 
 float CXFA_Measurement::ToUnit(XFA_Unit eUnit) const {

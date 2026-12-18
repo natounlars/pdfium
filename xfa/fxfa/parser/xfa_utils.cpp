@@ -374,7 +374,8 @@ WideString RecognizeXFAVersionNumber(CXFA_Node* pTemplateRoot) {
     eVersion = XFA_VERSION_DEFAULT;
   }
 
-  return WideString::Format(L"%i.%i", eVersion / 100, eVersion % 100);
+  return WideString::FormatInteger(eVersion / 100) + L"." +
+         WideString::FormatInteger(eVersion % 100);
 }
 
 }  // namespace

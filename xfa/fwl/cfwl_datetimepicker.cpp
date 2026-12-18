@@ -213,10 +213,14 @@ WideString CFWL_DateTimePicker::FormatDateString(int32_t iYear,
                                                  int32_t iMonth,
                                                  int32_t iDay) {
   if (properties_.style_exts_ & FWL_STYLEEXT_DTP_ShortDateFormat) {
-    return WideString::Format(L"%d-%d-%d", iYear, iMonth, iDay);
+    return WideString::FormatInteger(iYear) + L"-" +
+           WideString::FormatInteger(iMonth) + L"-" +
+           WideString::FormatInteger(iDay);
   }
 
-  return WideString::Format(L"%d Year %d Month %d Day", iYear, iMonth, iDay);
+  return WideString::FormatInteger(iYear) + L" Year " +
+         WideString::FormatInteger(iMonth) + L" Month " +
+         WideString::FormatInteger(iDay) + L" Day";
 }
 
 void CFWL_DateTimePicker::ShowMonthCalendar() {

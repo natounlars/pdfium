@@ -208,10 +208,9 @@ void CXFA_FFDocView::ShowNullTestMsg() {
     }
 
     if (remaining > 0) {
-      wsMsg += L"\n" + WideString::Format(
-                           L"Message limit exceeded. Remaining %d "
-                           L"validation errors not reported.",
-                           remaining);
+      wsMsg += L"\nMessage limit exceeded. Remaining " +
+               WideString::FormatInteger(remaining) +
+               L" validation errors not reported.";
     }
     pAppProvider->MsgBox(wsMsg, pAppProvider->GetAppTitle(),
                          static_cast<uint32_t>(AlertIcon::kStatus),

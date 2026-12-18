@@ -850,7 +850,7 @@ bool CXFA_TextLayout::LoadRichText(const CFX_XMLNode* pXMLNode,
       } else if (wsName.EqualsASCII("li")) {
         bCurLi = true;
         if (bIsOl) {
-          wsText = WideString::Format(L"%d.  ", iLiCount);
+          wsText = WideString::FormatInteger(iLiCount) + L".  ";
         } else {
           wsText = 0x00B7 + WideStringView(L" ");
         }
