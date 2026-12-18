@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91920c1a_28b8d6a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-18T20:05:45Z",
+      "side": 1,
+      "message": "And now it has a merge conflict ...\n@thestig@chromium.org could you revote please?",
+      "revId": "a257f632341c96f0be7b6fbc811881a6dc73ce23",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
