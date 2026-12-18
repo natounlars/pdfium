@@ -343,14 +343,11 @@ TEST(CPDFToUnicodeMapTest, HandleBeginBFRangeDestLargeValue) {
   CPDF_ToUnicodeMap map(stream);
   EXPECT_EQ(L"\xfff0", map.Lookup(0x10));
   EXPECT_EQ(L"\xfff1", map.Lookup(0x11));
-  // TODO(thestig): Should this return L"\xffff"?
-  EXPECT_EQ(L"", map.Lookup(0x1f));
-  EXPECT_EQ(L"", map.Lookup(0x20));
+  EXPECT_EQ(L"\xffff", map.Lookup(0x1f));
+  EXPECT_EQ(L"\U00010000", map.Lookup(0x20));
   EXPECT_EQ(16u, map.ReverseLookup(0xfff0));
   EXPECT_EQ(17u, map.ReverseLookup(0xfff1));
   EXPECT_EQ(31u, map.ReverseLookup(0xffff));
-  // TODO(thestig): Should this reverse lookup work when the corresponding
-  // Lookup() call does not work?
   EXPECT_EQ(32u, map.ReverseLookup(0x10000));
 }
 
