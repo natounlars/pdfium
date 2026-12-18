@@ -143,6 +143,7 @@ ReturnType StringToFloatImpl(StringViewType strc) {
 
 ByteString FX_UTF8Encode(WideStringView wsStr) {
   ByteString buffer;
+  buffer.Reserve(wsStr.GetLength());
   for (char32_t code_point : pdfium::CodePointView(wsStr)) {
     AppendCodePointToByteString(code_point, buffer);
   }
