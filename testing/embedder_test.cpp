@@ -1336,9 +1336,10 @@ void EmbedderTest::CompareDisplayList(const std::string& display_list,
     ADD_FAILURE() << "Missing or empty expectation file: " << path;
     return;
   }
-  std::string_view expected_text(
-      reinterpret_cast<const char*>(expected_data.data()),
-      expected_data.size());
+  // Safe range-based view constructors are C++23.
+  std::string_view UNSAFE_TODO(
+      expected_text(reinterpret_cast<const char*>(expected_data.data()),
+                    expected_data.size()));
   EXPECT_EQ(display_list, expected_text);
 }
 

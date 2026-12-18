@@ -21,6 +21,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/span.h"
+#include "core/fxcrt/string_view_template.h"
 #include "core/fxge/cfx_gemodule.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "fpdfsdk/fpdf_view_c_api_test.h"
@@ -705,7 +706,8 @@ TEST_F(FPDFViewEmbedderTest, SetEntropySource) {
     ASSERT_EQ(kFileIdSize,
               FPDF_GetFileIdentifier(saved_doc.get(), FILEIDTYPE_PERMANENT,
                                      buf.data(), buf.size()));
-    EXPECT_NE(kExpectedId, std::string_view(buf.data(), kFileIdSize - 1));
+    EXPECT_NE(ByteStringView(kExpectedId),
+              ByteStringView(pdfium::span(buf).first<kFileIdBytes>()));
   }
   CloseDocument();
   ClearString();

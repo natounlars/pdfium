@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "build/build_config.h"
+#include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/span.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/file_util.h"
@@ -48,7 +49,10 @@ TEST(Spanread, ReadTruncated) {
   char buffer[5];
   pdfium::span<char> read_span = fxcrt::spanread(buffer, f);
   EXPECT_EQ(read_span.size(), 5u);
-  EXPECT_EQ(std::string_view(read_span.data(), read_span.size()), "hello");
+
+  // Safe range-based view constructors are C++23.
+  EXPECT_EQ(UNSAFE_TODO(std::string_view(read_span.data(), read_span.size())),
+            "hello");
 }
 
 TEST(Spanread, ReadEmpty) {
