@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139d57fa_c9ddc6ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-18T21:37:52Z",
+      "side": 1,
+      "message": "Creating a new CL chain that will lead to the save/restore balance CL.",
+      "revId": "2ea39f34bd9d90b4e955ff74d0f7dfcf6a6d16c5",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
