@@ -333,6 +333,16 @@ TEST(ByteString, OperatorLT) {
   EXPECT_FALSE(pdfium::Contains(str_set, "goodbye"));
 }
 
+#if defined(ADDRESS_SANITIZER)
+TEST(ByteString, CompareStopsAtMismatch) {
+  std::vector<char> unterminated = {'b'};
+  EXPECT_LT(ByteString().Compare(unterminated.data()), 0);
+  EXPECT_LT(ByteString("a").Compare(unterminated.data()), 0);
+  EXPECT_TRUE(ByteString("a") < unterminated.data());
+  EXPECT_FALSE(unterminated.data() < ByteString("a"));
+}
+#endif
+
 TEST(ByteString, OperatorEQ) {
   ByteString null_string;
   EXPECT_TRUE(null_string == null_string);
