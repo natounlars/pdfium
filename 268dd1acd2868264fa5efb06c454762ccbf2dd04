@@ -51,6 +51,24 @@
       "message": "Please use the non-debug variant in new code when the cost of the check is low.",
       "revId": "268dd1acd2868264fa5efb06c454762ccbf2dd04",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40837664_017ac506",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-18T18:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b8f0c2_c8ffbcd1",
+      "revId": "268dd1acd2868264fa5efb06c454762ccbf2dd04",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
