@@ -96,11 +96,6 @@ class WideString : public StringTemplate<wchar_t> {
   void MakeLower();
   void MakeUpper();
 
-  // Trim a canonical set of characters from the widestring.
-  void TrimWhitespace();
-  void TrimWhitespaceFront();
-  void TrimWhitespaceBack();
-
   int GetInteger() const;
 
   bool IsASCII() const { return AsStringView().IsASCII(); }
@@ -126,8 +121,6 @@ class WideString : public StringTemplate<wchar_t> {
   WideString EncodeEntities() const;
 
  protected:
-  intptr_t ReferenceCountForTesting() const;
-
   friend class WideString_Assign_Test;
   friend class WideString_ConcatInPlace_Test;
   friend class WideString_Construct_Test;

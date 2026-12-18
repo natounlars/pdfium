@@ -19,6 +19,23 @@
 
 namespace fxcrt {
 
+namespace {
+
+template <typename T>
+constexpr const T* TrimWhitespaceChars();
+
+template <>
+constexpr const char* TrimWhitespaceChars<char>() {
+  return "\x09\x0a\x0b\x0c\x0d\x20";
+}
+
+template <>
+constexpr const wchar_t* TrimWhitespaceChars<wchar_t>() {
+  return L"\x09\x0a\x0b\x0c\x0d\x20";
+}
+
+}  // namespace
+
 template <typename T>
 pdfium::span<T> StringTemplate<T>::GetBuffer(size_t nMinBufLength) {
   if (!data_) {
@@ -300,6 +317,22 @@ void StringTemplate<T>::TrimBack(StringView targets) {
     data_->data_length_ = pos;
     data_->capacity_span()[data_->data_length_] = 0;
   }
+}
+
+template <typename T>
+void StringTemplate<T>::TrimWhitespace() {
+  TrimWhitespaceBack();
+  TrimWhitespaceFront();
+}
+
+template <typename T>
+void StringTemplate<T>::TrimWhitespaceFront() {
+  TrimFront(TrimWhitespaceChars<T>());
+}
+
+template <typename T>
+void StringTemplate<T>::TrimWhitespaceBack() {
+  TrimBack(TrimWhitespaceChars<T>());
 }
 
 template <typename T>
