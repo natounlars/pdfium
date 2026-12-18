@@ -845,6 +845,29 @@ TEST(ByteString, Last) {
   EXPECT_EQ("", empty.Last(1));
 }
 
+TEST(ByteString, StartsWithAndEndsWith) {
+  ByteString fred("FRED");
+  EXPECT_TRUE(fred.StartsWith(""));
+  EXPECT_TRUE(fred.StartsWith("F"));
+  EXPECT_TRUE(fred.StartsWith("FR"));
+  EXPECT_TRUE(fred.StartsWith("FRED"));
+  EXPECT_FALSE(fred.StartsWith("FREDX"));
+  EXPECT_FALSE(fred.StartsWith("RED"));
+
+  EXPECT_TRUE(fred.EndsWith(""));
+  EXPECT_TRUE(fred.EndsWith("D"));
+  EXPECT_TRUE(fred.EndsWith("ED"));
+  EXPECT_TRUE(fred.EndsWith("FRED"));
+  EXPECT_FALSE(fred.EndsWith("XFRED"));
+  EXPECT_FALSE(fred.EndsWith("FRE"));
+
+  ByteString empty;
+  EXPECT_TRUE(empty.StartsWith(""));
+  EXPECT_FALSE(empty.StartsWith("F"));
+  EXPECT_TRUE(empty.EndsWith(""));
+  EXPECT_FALSE(empty.EndsWith("D"));
+}
+
 TEST(ByteString, Find) {
   ByteString null_string;
   EXPECT_FALSE(null_string.Find('a').has_value());

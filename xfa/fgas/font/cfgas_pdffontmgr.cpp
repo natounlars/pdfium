@@ -106,19 +106,19 @@ bool PsNameMatchDRFontName(ByteStringView bsPsName,
       bool bMatch = false;
       switch (bsPsName[iPsLen - 1]) {
         case 'L':
-          if (bsDRName.Last(5) == "Light") {
+          if (bsDRName.EndsWith("Light")) {
             bMatch = true;
           }
 
           break;
         case 'R':
-          if (bsDRName.Last(7) == "Regular" || bsDRName.Last(3) == "Reg") {
+          if (bsDRName.EndsWith("Regular") || bsDRName.EndsWith("Reg")) {
             bMatch = true;
           }
 
           break;
         case 'M':
-          if (bsDRName.Last(5) == "Medium") {
+          if (bsDRName.EndsWith("Medium")) {
             bMatch = true;
           }
           break;

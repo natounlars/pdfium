@@ -217,6 +217,16 @@ class StringViewTemplate {
 
   constexpr bool Contains(CharType ch) const { return Find(ch).has_value(); }
 
+  bool StartsWith(StringViewTemplate prefix) const {
+    return prefix.GetLength() <= GetLength() &&
+           First(prefix.GetLength()) == prefix;
+  }
+
+  bool EndsWith(StringViewTemplate suffix) const {
+    return suffix.GetLength() <= GetLength() &&
+           Last(suffix.GetLength()) == suffix;
+  }
+
   constexpr StringViewTemplate Substr(size_t offset) const {
     // Unsigned underflow is well-defined and out-of-range is handled by
     // Substr().
