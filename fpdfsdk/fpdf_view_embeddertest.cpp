@@ -705,7 +705,8 @@ TEST_F(FPDFViewEmbedderTest, SetEntropySource) {
     ASSERT_EQ(kFileIdSize,
               FPDF_GetFileIdentifier(saved_doc.get(), FILEIDTYPE_PERMANENT,
                                      buf.data(), buf.size()));
-    EXPECT_NE(kExpectedId, std::string_view(buf.data(), kFileIdSize - 1));
+    EXPECT_NE(kExpectedId,
+              std::string_view(pdfium::span(buf).first<kFileIdBytes>()));
   }
   CloseDocument();
   ClearString();
