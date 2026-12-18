@@ -16,6 +16,23 @@
       "message": "How does this interact with https://pdfium-review.git.corp.google.com/c/pdfium/+/167950",
       "revId": "41bfd0c2a85b4767765538d7ff98ba5c55def211",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320d4ef6_ecf5735c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5495
+      },
+      "writtenOn": "2026-12-18T17:39:44Z",
+      "side": 1,
+      "message": "LG otherwise.",
+      "revId": "41bfd0c2a85b4767765538d7ff98ba5c55def211",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
   ]
 }
