@@ -13,6 +13,7 @@
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/compiler_specific.h"
+#include "core/fxcrt/fx_safe_types.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
 
@@ -107,13 +108,10 @@ size_t StringTemplate<T>::Delete(size_t index, size_t count) {
     return 0;
   }
   size_t old_length = data_->data_length_;
-  if (count == 0 || index != std::clamp<size_t>(index, 0, old_length)) {
+  if (count == 0 || index > old_length || count > old_length - index) {
     return old_length;
   }
   size_t removal_length = index + count;
-  if (removal_length > old_length) {
-    return old_length;
-  }
   ReallocBeforeWrite(old_length);
   // Include the NUL char not accounted for in lengths.
   size_t chars_to_copy = old_length - removal_length + 1;
@@ -188,8 +186,15 @@ size_t StringTemplate<T>::Replace(StringView oldstr, StringView newstr) {
   if (count == 0) {
     return 0;
   }
-  size_t nNewLength =
-      data_->data_length_ + count * (newstr.GetLength() - oldstr.GetLength());
+  FX_SAFE_SIZE_T nSafeLen = data_->data_length_;
+  if (newstr.GetLength() >= oldstr.GetLength()) {
+    FX_SAFE_SIZE_T nAdded = newstr.GetLength() - oldstr.GetLength();
+    nAdded *= count;
+    nSafeLen += nAdded;
+  } else {
+    nSafeLen -= count * (oldstr.GetLength() - newstr.GetLength());
+  }
+  size_t nNewLength = nSafeLen.ValueOrDie();
   if (nNewLength == 0) {
     clear();
     return count;
@@ -415,6 +420,7 @@ template <typename T>
 void StringTemplate<T>::clear() {
   if (data_ && data_->CanOperateInPlace(0)) {
     data_->data_length_ = 0;
+    data_->string_[0] = 0;
     return;
   }
   data_.Reset();
