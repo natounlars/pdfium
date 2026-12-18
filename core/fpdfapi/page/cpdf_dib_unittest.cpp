@@ -6,9 +6,12 @@
 
 #include <stdint.h>
 
+#include <string>
 #include <utility>
+#include <vector>
 
 #include "core/fpdfapi/page/test_with_page_module.h"
+#include "core/fpdfapi/parser/cpdf_boolean.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_name.h"
 #include "core/fpdfapi/parser/cpdf_number.h"
@@ -19,6 +22,8 @@
 #include "core/fxcrt/span.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#include "testing/utils/file_util.h"
+#include "testing/utils/path_service.h"
 
 namespace {
 
@@ -89,4 +94,25 @@ TEST_F(CPDFDIBTest, DefaultDecode16BitsPerComponent) {
   ASSERT_TRUE(dib);
   EXPECT_THAT(dib->GetScanline(0),
               testing::ElementsAre(0x55, 0x33, 0x11, 0xbb, 0x99, 0x77));
+}
+
+TEST_F(CPDFDIBTest, RejectJpxImageMask) {
+  std::string file_path = PathService::GetTestFilePath("gray.jp2");
+  std::vector<uint8_t> data = GetFileContents(file_path.c_str());
+  ASSERT_FALSE(data.empty());
+
+  auto dict = pdfium::MakeRetain<CPDF_Dictionary>();
+  dict->SetNewFor<CPDF_Name>("Type", "XObject");
+  dict->SetNewFor<CPDF_Name>("Subtype", "Image");
+  dict->SetNewFor<CPDF_Number>("Width", 4);
+  dict->SetNewFor<CPDF_Number>("Height", 4);
+  dict->SetNewFor<CPDF_Number>("BitsPerComponent", 1);
+  dict->SetNewFor<CPDF_Boolean>("ImageMask", true);
+  dict->SetNewFor<CPDF_Name>("Filter", "JPXDecode");
+  auto stream = pdfium::MakeRetain<CPDF_Stream>(std::move(dict));
+  stream->SetData(data);
+
+  CPDF_TestDocument doc;
+  auto dib = pdfium::MakeRetain<CPDF_DIB>(&doc, std::move(stream));
+  EXPECT_FALSE(dib->Load());
 }

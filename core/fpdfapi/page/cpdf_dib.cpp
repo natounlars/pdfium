@@ -333,12 +333,15 @@ bool CPDF_DIB::LoadColorInfo(const CPDF_Dictionary* pFormResources,
   image_mask_ = dict_->GetBooleanFor("ImageMask", /*bDefault=*/false);
 
   if (image_mask_ || !dict_->KeyExist("ColorSpace")) {
-    if (!image_mask_ && !decoder_array.value().empty()) {
-      const ByteString& filter = decoder_array.value().back().first;
-      if (filter == "JPXDecode") {
-        do_bpc_check_ = false;
-        return true;
+    if (!decoder_array.value().empty() &&
+        decoder_array.value().back().first == "JPXDecode") {
+      if (image_mask_) {
+        // Per ISO 32000-1:2008, section 7.4.9, JPXDecode shall not be used in
+        // an image mask.
+        return false;
       }
+      do_bpc_check_ = false;
+      return true;
     }
     image_mask_ = true;
     bpc_ = components_ = 1;
