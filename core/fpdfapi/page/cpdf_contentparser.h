@@ -42,6 +42,7 @@ class CPDF_ContentParser {
   ~CPDF_ContentParser();
 
   CPDF_PageObjectHolder::CTMMap TakeAllCTMs();
+  CPDF_PageObjectHolder::StreamGraphicsStateMap TakeStreamGraphicsStates();
 
   // Returns whether to continue or not.
   bool Continue(PauseIndicatorIface* pPause);

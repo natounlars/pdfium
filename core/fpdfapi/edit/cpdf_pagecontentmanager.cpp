@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include <map>
+#include <memory>
 #include <numeric>
 #include <sstream>
 #include <utility>
@@ -20,11 +21,26 @@
 #include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_reference.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
+#include "core/fpdfapi/parser/cpdf_stream_acc.h"
 #include "core/fpdfapi/parser/object_tree_traversal_util.h"
 #include "core/fxcrt/check.h"
+#include "core/fxcrt/check_op.h"
 #include "core/fxcrt/containers/adapters.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/numerics/safe_conversions.h"
+
+namespace {
+
+void NotifyStreamGenerated(CPDF_PageObjectHolder* page_obj_holder,
+                           size_t stream_index,
+                           RetainPtr<const CPDF_Stream> stream) {
+  auto acc = pdfium::MakeRetain<CPDF_StreamAcc>(std::move(stream));
+  acc->LoadAllDataRaw();
+  page_obj_holder->OnStreamGenerated(
+      pdfium::checked_cast<int32_t>(stream_index), acc->GetSpan());
+}
+
+}  // namespace
 
 CPDF_PageContentManager::CPDF_PageContentManager(
     CPDF_PageObjectHolder* page_obj_holder,
@@ -99,6 +115,7 @@ RetainPtr<CPDF_Stream> CPDF_PageContentManager::GetStreamByIndex(
 size_t CPDF_PageContentManager::AddStream(fxcrt::ostringstream* buf) {
   auto new_stream = document_->NewIndirect<CPDF_Stream>(buf);
 
+  size_t new_stream_index = 0;
   // If there is one Content stream (not in an array), now there will be two, so
   // create an array with the old and the new one. The new one's index is 1.
   RetainPtr<CPDF_Stream> contents_stream = GetContentsStream();
@@ -113,24 +130,66 @@ size_t CPDF_PageContentManager::AddStream(fxcrt::ostringstream* buf) {
     page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
                                          new_contents_array->GetObjNum());
     contents_ = std::move(new_contents_array);
-    return 1;
-  }
-
-  // If there is an array, just add the new stream to it, at the last position.
-  RetainPtr<CPDF_Array> contents_array = GetContentsArray();
-  if (contents_array) {
+    new_stream_index = 1;
+  } else if (RetainPtr<CPDF_Array> contents_array = GetContentsArray()) {
+    // If there is an array, just add the new stream to it, at the last
+    // position.
     contents_array->AppendNew<CPDF_Reference>(document_,
                                               new_stream->GetObjNum());
-    return contents_array->size() - 1;
+    new_stream_index = contents_array->size() - 1;
+  } else {
+    // There were no Contents, so add the new stream as the single Content
+    // stream. Its index is 0.
+    RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
+    page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
+                                         new_stream->GetObjNum());
+    contents_ = new_stream;
+    new_stream_index = 0;
   }
 
-  // There were no Contents, so add the new stream as the single Content stream.
-  // Its index is 0.
-  RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
-  page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
-                                       new_stream->GetObjNum());
-  contents_ = std::move(new_stream);
-  return 0;
+  NotifyStreamGenerated(page_obj_holder_, new_stream_index,
+                        std::move(new_stream));
+  return new_stream_index;
+}
+
+void CPDF_PageContentManager::PrependStreamToSaveGraphicsState(size_t count) {
+  CHECK_GT(count, 0u);
+  // This method shifts existing stream indexes without updating
+  // `page_obj_holder_`'s dirty stream set, so there must be no dirty streams.
+  CHECK(!page_obj_holder_->HasDirtyStreams());
+
+  fxcrt::ostringstream buf;
+  for (size_t i = 0; i < count; ++i) {
+    buf << "q\n";
+  }
+  auto new_stream = document_->NewIndirect<CPDF_Stream>(&buf);
+
+  RetainPtr<CPDF_Stream> contents_stream = GetContentsStream();
+  if (contents_stream) {
+    auto new_contents_array = document_->NewIndirect<CPDF_Array>();
+    new_contents_array->AppendNew<CPDF_Reference>(document_,
+                                                  new_stream->GetObjNum());
+    new_contents_array->AppendNew<CPDF_Reference>(document_,
+                                                  contents_stream->GetObjNum());
+
+    RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
+    page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
+                                         new_contents_array->GetObjNum());
+    contents_ = std::move(new_contents_array);
+  } else {
+    RetainPtr<CPDF_Array> contents_array = GetContentsArray();
+    CHECK(contents_array);
+    contents_array->InsertNewAt<CPDF_Reference>(0, document_,
+                                                new_stream->GetObjNum());
+  }
+
+  for (const std::unique_ptr<CPDF_PageObject>& obj : *page_obj_holder_) {
+    int32_t stream_index = obj->GetContentStream();
+    if (stream_index != CPDF_PageObject::kNoContentStream) {
+      obj->SetContentStream(stream_index + 1);
+    }
+  }
+  page_obj_holder_->OnGraphicsStateSaveStreamPrepended(count);
 }
 
 void CPDF_PageContentManager::UpdateStream(size_t stream_index,
@@ -146,6 +205,8 @@ void CPDF_PageContentManager::UpdateStream(size_t stream_index,
   if (!pdfium::Contains(objects_with_multi_refs_,
                         existing_stream->GetObjNum())) {
     existing_stream->SetDataFromStringstreamAndRemoveFilter(buf);
+    NotifyStreamGenerated(page_obj_holder_, stream_index,
+                          std::move(existing_stream));
     return;
   }
 
@@ -154,6 +215,9 @@ void CPDF_PageContentManager::UpdateStream(size_t stream_index,
     RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
     page_dict->SetNewFor<CPDF_Reference>("Contents", document_,
                                          new_stream->GetObjNum());
+    NotifyStreamGenerated(page_obj_holder_, stream_index, new_stream);
+    contents_ = std::move(new_stream);
+    return;
   }
 
   RetainPtr<CPDF_Array> contents_array = GetContentsArray();
@@ -169,6 +233,7 @@ void CPDF_PageContentManager::UpdateStream(size_t stream_index,
 
   auto new_stream = document_->NewIndirect<CPDF_Stream>(buf);
   stream_reference->SetRef(document_, new_stream->GetObjNum());
+  NotifyStreamGenerated(page_obj_holder_, stream_index, std::move(new_stream));
 }
 
 void CPDF_PageContentManager::ScheduleRemoveStreamByIndex(size_t stream_index) {
@@ -185,7 +250,7 @@ void CPDF_PageContentManager::ExecuteScheduledRemovals() {
   // This method does not bother to inspect IsActive() for page objects; it will
   // remove any object that has been scheduled for removal, regardless of active
   // status.
-  DCHECK(!page_obj_holder_->HasDirtyStreams());
+  CHECK(!page_obj_holder_->HasDirtyStreams());
 
   if (streams_to_remove_.empty()) {
     return;
@@ -197,7 +262,15 @@ void CPDF_PageContentManager::ExecuteScheduledRemovals() {
     if (streams_to_remove_.find(0) != streams_to_remove_.end()) {
       RetainPtr<CPDF_Dictionary> page_dict = page_obj_holder_->GetMutableDict();
       page_dict->RemoveFor("Contents");
+      contents_ = RetainPtr<CPDF_Stream>();
+      for (const auto& obj : *page_obj_holder_) {
+        if (obj->GetContentStream() == 0) {
+          obj->SetContentStream(CPDF_PageObject::kNoContentStream);
+        }
+      }
+      page_obj_holder_->OnStreamsRemoved({});
     }
+    streams_to_remove_.clear();
     return;
   }
 
@@ -228,10 +301,20 @@ void CPDF_PageContentManager::ExecuteScheduledRemovals() {
   // Update the page objects' content stream indexes.
   for (const auto& obj : *page_obj_holder_) {
     int32_t old_stream_index = obj->GetContentStream();
-    int32_t new_stream_index =
-        pdfium::checked_cast<int32_t>(stream_index_mapping[old_stream_index]);
+    // Skip newly added objects that do not belong to a content stream yet.
+    if (old_stream_index == CPDF_PageObject::kNoContentStream) {
+      continue;
+    }
+    auto it = stream_index_mapping.find(
+        pdfium::checked_cast<size_t>(old_stream_index));
+    int32_t new_stream_index = it != stream_index_mapping.end()
+                                   ? pdfium::checked_cast<int32_t>(it->second)
+                                   : CPDF_PageObject::kNoContentStream;
     obj->SetContentStream(new_stream_index);
   }
+
+  page_obj_holder_->OnStreamsRemoved(stream_index_mapping);
+  streams_to_remove_.clear();
 
   // Even if there is a single content stream now, keep the array with a single
   // element. It's valid, a second stream might be added in the near future, and

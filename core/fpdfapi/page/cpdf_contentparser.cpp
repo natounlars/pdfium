@@ -127,6 +127,12 @@ CPDF_PageObjectHolder::CTMMap CPDF_ContentParser::TakeAllCTMs() {
   return parser_ ? parser_->TakeAllCTMs() : CPDF_PageObjectHolder::CTMMap();
 }
 
+CPDF_PageObjectHolder::StreamGraphicsStateMap
+CPDF_ContentParser::TakeStreamGraphicsStates() {
+  return parser_ ? parser_->TakeStreamGraphicsStates()
+                 : CPDF_PageObjectHolder::StreamGraphicsStateMap();
+}
+
 // Returning |true| means that there is more content to be processed and
 // Continue() should be called again. Returning |false| means that we've
 // completed the parse and Continue() is complete.
