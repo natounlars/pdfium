@@ -205,8 +205,15 @@ class StringTemplate {
   void TrimFront(StringView targets);
   void TrimBack(StringView targets);
 
+  // Remove a canonical set of whitespace characters from the string.
+  void TrimWhitespace();
+  void TrimWhitespaceBack();
+  void TrimWhitespaceFront();
+
  protected:
   using StringData = StringDataTemplate<T>;
+
+  intptr_t ReferenceCountForTesting() const { return data_ ? data_->refs_ : 0; }
 
   StringTemplate() = default;
   StringTemplate(const StringTemplate& other) = default;

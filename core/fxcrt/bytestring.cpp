@@ -29,12 +29,6 @@
 template class fxcrt::StringViewTemplate<char>;
 template struct std::hash<ByteString>;
 
-namespace {
-
-constexpr char kTrimChars[] = "\x09\x0a\x0b\x0c\x0d\x20";
-
-}  // namespace
-
 namespace fxcrt {
 
 static_assert(sizeof(ByteString) <= sizeof(char*),
@@ -254,10 +248,6 @@ bool ByteString::EqualNoCase(ByteStringView str) const {
   return true;
 }
 
-intptr_t ByteString::ReferenceCountForTesting() const {
-  return data_ ? data_->refs_ : 0;
-}
-
 ByteString ByteString::Substr(size_t offset) const {
   // Unsigned underflow is well-defined and out-of-range is handled by Substr().
   return Substr(offset, GetLength() - offset);
@@ -298,19 +288,6 @@ void ByteString::MakeUpper() {
 
   ReallocBeforeWrite(data_->data_length_);
   FXSYS_strupr(data_->string_);
-}
-
-void ByteString::TrimWhitespace() {
-  TrimWhitespaceBack();
-  TrimWhitespaceFront();
-}
-
-void ByteString::TrimWhitespaceFront() {
-  TrimFront(kTrimChars);
-}
-
-void ByteString::TrimWhitespaceBack() {
-  TrimBack(kTrimChars);
 }
 
 std::ostream& operator<<(std::ostream& os, const ByteString& str) {
