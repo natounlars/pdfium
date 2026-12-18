@@ -113,7 +113,7 @@ const FX_FONTDESCRIPTOR* MatchDefaultFont(
     }
 
     if (pParams->pwsFamily) {
-      if (FXSYS_wcsicmp(pParams->pwsFamily, font.wsFontFace)) {
+      if (WideString(font.wsFontFace).CompareNoCase(pParams->pwsFamily) != 0) {
         continue;
       }
       if (font.uCharSet == FX_Charset::kSymbol) {
@@ -143,7 +143,7 @@ const FX_FONTDESCRIPTOR* MatchDefaultFont(
       continue;
     }
     if (pParams->pwsFamily) {
-      if (FXSYS_wcsicmp(pParams->pwsFamily, font.wsFontFace) == 0) {
+      if (WideString(font.wsFontFace).CompareNoCase(pParams->pwsFamily) == 0) {
         return &font;
       }
     }

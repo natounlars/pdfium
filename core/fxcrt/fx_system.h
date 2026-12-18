@@ -88,7 +88,6 @@ float FXSYS_sqrt2(float a, float b);
 // TODO(crbug.com/42270715): Remove these if all callers switch to the string
 // view equivalent.
 int FXSYS_stricmp(const char* str1, const char* str2);
-int FXSYS_wcsicmp(const wchar_t* str1, const wchar_t* str2);
 int32_t FXSYS_atoi(const char* str);
 uint32_t FXSYS_atoui(const char* str);
 int64_t FXSYS_atoi64(const char* str);
