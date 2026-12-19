@@ -10,6 +10,7 @@
 #include <stddef.h>
 
 #include <type_traits>
+#include <utility>
 
 #include "core/fxcrt/compiler_specific.h"
 #include "core/fxcrt/retain_ptr.h"
@@ -34,7 +35,9 @@ class StringTemplate {
   using CharType = T;
   using UnsignedType = typename std::make_unsigned<CharType>::type;
   using StringView = StringViewTemplate<T>;
-  using const_iterator = T*;
+  // Only const iterators are provided; non-const iterators would allow
+  // mutating shared copy-on-write buffers.
+  using const_iterator = const T*;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
   bool IsEmpty() const { return !GetLength(); }
@@ -98,9 +101,11 @@ class StringTemplate {
 
   // Note: Any subsequent modification of |this| will invalidate iterators.
   const_iterator begin() const {
-    return data_ ? data_->span().begin() : nullptr;
+    return data_ ? std::as_const(*data_).span().begin() : nullptr;
   }
-  const_iterator end() const { return data_ ? data_->span().end() : nullptr; }
+  const_iterator end() const {
+    return data_ ? std::as_const(*data_).span().end() : nullptr;
+  }
 
   // Note: Any subsequent modification of |this| will invalidate iterators.
   const_reverse_iterator rbegin() const {

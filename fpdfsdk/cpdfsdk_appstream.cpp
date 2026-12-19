@@ -634,7 +634,7 @@ ByteString GetWordRenderString(ByteStringView strWords) {
     return ByteString();
   }
   ByteString encoded = PDF_EncodeString(strWords);
-  return ByteString({encoded.AsStringView(), ' ', kShowTextOperator, '\n'});
+  return ByteString({encoded.AsStringView(), " ", kShowTextOperator, "\n"});
 }
 
 ByteString GetEditAppStream(CPWL_EditImpl* pEdit,

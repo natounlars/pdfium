@@ -103,7 +103,7 @@ WideString CPDF_FormField::GetFullNameForDict(
         full_name = std::move(short_name);
       } else {
         full_name = WideString(
-            {short_name.AsStringView(), L'.', full_name.AsStringView()});
+            {short_name.AsStringView(), L".", full_name.AsStringView()});
       }
     }
     pLevel = pLevel->GetDictFor(pdfium::form_fields::kParent).Get();

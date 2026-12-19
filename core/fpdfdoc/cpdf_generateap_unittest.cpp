@@ -81,7 +81,7 @@ TEST_F(CPDFGenerateAPTest, GenerateFormAPEncodesFontName) {
 
   ByteString content = GetNormalAppearanceStream(annot_dict.Get());
   EXPECT_TRUE(content.Contains(
-      ByteString({'/', kEncodedFontAlias, " 12 Tf\n"}).AsStringView()));
+      ByteString({"/", kEncodedFontAlias, " 12 Tf\n"}).AsStringView()));
 }
 
 TEST_F(CPDFGenerateAPTest, GenerateFreeTextAPEncodesFontName) {
@@ -102,7 +102,7 @@ TEST_F(CPDFGenerateAPTest, GenerateFreeTextAPEncodesFontName) {
 
   ByteString content = GetNormalAppearanceStream(annot_dict.Get());
   EXPECT_TRUE(content.Contains(
-      ByteString({'/', kEncodedFontAlias, " 12 Tf\n"}).AsStringView()));
+      ByteString({"/", kEncodedFontAlias, " 12 Tf\n"}).AsStringView()));
 }
 
 TEST_F(CPDFGenerateAPTest, GenerateDefaultAppearanceWithColorEncodesFontName) {
@@ -118,7 +118,7 @@ TEST_F(CPDFGenerateAPTest, GenerateDefaultAppearanceWithColorEncodesFontName) {
 
   ByteString da = annot_dict->GetByteStringFor(pdfium::form_fields::kDA);
   EXPECT_TRUE(da.Contains(
-      ByteString({'/', kEncodedFontAlias, " 12 Tf\n"}).AsStringView()));
+      ByteString({"/", kEncodedFontAlias, " 12 Tf\n"}).AsStringView()));
 
   std::optional<CPDF_DefaultAppearance::FontNameAndSize> font =
       CPDF_DefaultAppearance(da).GetFont();

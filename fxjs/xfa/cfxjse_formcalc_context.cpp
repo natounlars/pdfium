@@ -3579,19 +3579,19 @@ void CFXJSE_FormCalcContext::Format(
         }
         pattern = WideString(
             {L"date{", pattern.AsStringView().First(iTChar.value()), L"} time{",
-             pattern.AsStringView().Substr(iTChar.value() + 1), L'}'});
+             pattern.AsStringView().Substr(iTChar.value() + 1), L"}"});
       } break;
       case CXFA_LocaleValue::ValueType::kDate: {
-        pattern = WideString({L"date{", pattern.AsStringView(), L'}'});
+        pattern = WideString({L"date{", pattern.AsStringView(), L"}"});
       } break;
       case CXFA_LocaleValue::ValueType::kTime: {
-        pattern = WideString({L"time{", pattern.AsStringView(), L'}'});
+        pattern = WideString({L"time{", pattern.AsStringView(), L"}"});
       } break;
       case CXFA_LocaleValue::ValueType::kText: {
-        pattern = WideString({L"text{", pattern.AsStringView(), L'}'});
+        pattern = WideString({L"text{", pattern.AsStringView(), L"}"});
       } break;
       case CXFA_LocaleValue::ValueType::kFloat: {
-        pattern = WideString({L"num{", pattern.AsStringView(), L'}'});
+        pattern = WideString({L"num{", pattern.AsStringView(), L"}"});
       } break;
       default: {
         WideString test_pattern = L"num{" + pattern + L"}";
@@ -3762,7 +3762,7 @@ void CFXJSE_FormCalcContext::Parse(
       }
       pattern = WideString(
           {L"date{", pattern.AsStringView().First(iTChar.value()), L"} time{",
-           pattern.AsStringView().Substr(iTChar.value() + 1), L'}'});
+           pattern.AsStringView().Substr(iTChar.value() + 1), L"}"});
       CXFA_LocaleValue locale_value(dwPatternType, value, pattern, locale,
                                     manager);
       if (!locale_value.IsValid()) {
@@ -3775,7 +3775,7 @@ void CFXJSE_FormCalcContext::Parse(
       return;
     }
     case CXFA_LocaleValue::ValueType::kDate: {
-      pattern = WideString({L"date{", pattern.AsStringView(), L'}'});
+      pattern = WideString({L"date{", pattern.AsStringView(), L"}"});
       CXFA_LocaleValue locale_value(dwPatternType, value, pattern, locale,
                                     manager);
       if (!locale_value.IsValid()) {
@@ -3788,7 +3788,7 @@ void CFXJSE_FormCalcContext::Parse(
       return;
     }
     case CXFA_LocaleValue::ValueType::kTime: {
-      pattern = WideString({L"time{", pattern.AsStringView(), L'}'});
+      pattern = WideString({L"time{", pattern.AsStringView(), L"}"});
       CXFA_LocaleValue locale_value(dwPatternType, value, pattern, locale,
                                     manager);
       if (!locale_value.IsValid()) {
@@ -3801,7 +3801,7 @@ void CFXJSE_FormCalcContext::Parse(
       return;
     }
     case CXFA_LocaleValue::ValueType::kText: {
-      pattern = WideString({L"text{", pattern.AsStringView(), L'}'});
+      pattern = WideString({L"text{", pattern.AsStringView(), L"}"});
       CXFA_LocaleValue locale_value(CXFA_LocaleValue::ValueType::kText, value,
                                     pattern, locale, manager);
       if (!locale_value.IsValid()) {
@@ -3814,7 +3814,7 @@ void CFXJSE_FormCalcContext::Parse(
       return;
     }
     case CXFA_LocaleValue::ValueType::kFloat: {
-      pattern = WideString({L"num{", pattern.AsStringView(), L'}'});
+      pattern = WideString({L"num{", pattern.AsStringView(), L"}"});
       CXFA_LocaleValue locale_value(CXFA_LocaleValue::ValueType::kFloat, value,
                                     pattern, locale, manager);
       if (!locale_value.IsValid()) {
@@ -5619,7 +5619,7 @@ void CFXJSE_FormCalcContext::ThrowPropertyNotInObjectException(
     ByteStringView name,
     ByteStringView exp) const {
   ByteString msg({"An attempt was made to reference property '", name,
-                  "' of a non-object in SOM expression ", exp, '.'});
+                  "' of a non-object in SOM expression ", exp, "."});
   ThrowException(msg.AsStringView());
 }
 

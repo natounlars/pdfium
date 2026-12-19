@@ -326,7 +326,7 @@ RetainPtr<CPDF_Dictionary> InitDict(CPDF_Document* document) {
   }
   ByteString default_appearance =
       font ? ByteString(
-                 {'/', PDF_NameEncode(base_name).AsStringView(), " 12 Tf 0 g"})
+                 {"/", PDF_NameEncode(base_name).AsStringView(), " 12 Tf 0 g"})
            : ByteString("0 g");
   form_dict->SetNewFor<CPDF_String>("DA", std::move(default_appearance));
   return form_dict;
