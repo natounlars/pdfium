@@ -26,6 +26,7 @@
 #include "core/fxcrt/numerics/safe_math.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxcrt/utf16.h"
+#include "core/fxcrt/zip.h"
 
 // Instantiate.
 template class fxcrt::StringViewTemplate<wchar_t>;
@@ -499,20 +500,28 @@ bool operator==(const WideString& lhs, const wchar_t* rhs) {
 }
 
 ByteString WideString::ToASCII() const {
-  ByteString result;
-  result.Reserve(GetLength());
-  for (wchar_t wc : *this) {
-    result.InsertAtBack(static_cast<char>(wc & 0x7f));
+  if (IsEmpty()) {
+    return ByteString();
   }
+  ByteString result;
+  const size_t len = GetLength();
+  for (auto [in, out] : Zip(span(), result.GetBuffer(len))) {
+    out = static_cast<char>(in & 0x7f);
+  }
+  result.ReleaseBuffer(len);
   return result;
 }
 
 ByteString WideString::ToLatin1() const {
-  ByteString result;
-  result.Reserve(GetLength());
-  for (wchar_t wc : *this) {
-    result.InsertAtBack(static_cast<char>(wc & 0xff));
+  if (IsEmpty()) {
+    return ByteString();
   }
+  ByteString result;
+  const size_t len = GetLength();
+  for (auto [in, out] : Zip(span(), result.GetBuffer(len))) {
+    out = static_cast<char>(in & 0xff);
+  }
+  result.ReleaseBuffer(len);
   return result;
 }
 
@@ -538,20 +547,31 @@ ByteString WideString::ToUTF8() const {
 }
 
 ByteString WideString::ToUTF16LE() const {
-  std::u16string utf16 = FX_UTF16Encode(AsStringView());
   ByteString result;
   size_t output_length = 0;
   {
     // Span's lifetime must end before ReleaseBuffer() below.
-    // 2 bytes required per UTF-16 code unit.
-    pdfium::span<uint8_t> buffer =
-        pdfium::as_writable_bytes(result.GetBuffer(utf16.size() * 2 + 2));
-    for (char16_t c : utf16) {
+    // Up to 2 UTF-16 code units (4 bytes) per wchar_t on 32-bit wchar_t
+    // platforms, plus 2 NUL terminator bytes.
+    constexpr size_t kMaxBytesPerWChar = sizeof(wchar_t) > 2 ? 4 : 2;
+    pdfium::span<uint8_t> buffer = pdfium::as_writable_bytes(
+        result.GetBuffer(GetLength() * kMaxBytesPerWChar + 2));
+    auto emit_utf16 = [&](char16_t c) {
       buffer[output_length++] = c & 0xff;
       buffer[output_length++] = c >> 8;
+    };
+    for (wchar_t wc : AsStringView()) {
+#if defined(WCHAR_T_IS_32_BIT)
+      if (pdfium::IsSupplementary(wc)) {
+        pdfium::SurrogatePair pair(wc);
+        emit_utf16(pair.high());
+        emit_utf16(pair.low());
+        continue;
+      }
+#endif  // defined(WCHAR_T_IS_32_BIT)
+      emit_utf16(wc);
     }
-    buffer[output_length++] = 0;
-    buffer[output_length++] = 0;
+    emit_utf16(0);
   }
   result.ReleaseBuffer(output_length);
   return result;
@@ -635,21 +655,29 @@ void WideString::MakeUpper() {
 
 // static
 WideString WideString::FromASCII(ByteStringView bstr) {
-  WideString result;
-  result.Reserve(bstr.GetLength());
-  for (char c : bstr) {
-    result.InsertAtBack(static_cast<wchar_t>(c & 0x7f));
+  if (bstr.IsEmpty()) {
+    return WideString();
   }
+  WideString result;
+  const size_t len = bstr.GetLength();
+  for (auto [in, out] : Zip(bstr.span(), result.GetBuffer(len))) {
+    out = static_cast<wchar_t>(in & 0x7f);
+  }
+  result.ReleaseBuffer(len);
   return result;
 }
 
 // static
 WideString WideString::FromLatin1(ByteStringView bstr) {
-  WideString result;
-  result.Reserve(bstr.GetLength());
-  for (char c : bstr) {
-    result.InsertAtBack(static_cast<wchar_t>(c & 0xff));
+  if (bstr.IsEmpty()) {
+    return WideString();
   }
+  WideString result;
+  const size_t len = bstr.GetLength();
+  for (auto [in, out] : Zip(bstr.span(), result.GetBuffer(len))) {
+    out = static_cast<wchar_t>(in & 0xff);
+  }
+  result.ReleaseBuffer(len);
   return result;
 }
 

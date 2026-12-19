@@ -4,6 +4,8 @@
 
 #include "core/fxcrt/bytestring_pool.h"
 
+#include <utility>
+
 #include "core/fxcrt/bytestring.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -39,6 +41,16 @@ TEST(ByteStringPool, Basic) {
   EXPECT_TRUE(interned_null2.IsEmpty());
   EXPECT_EQ(goats1.c_str(), interned_goats1.c_str());
   EXPECT_EQ(goats1.c_str(), interned_goats2.c_str());
+
+  ByteString moved_new("sheep");
+  const char* moved_new_ptr = moved_new.c_str();
+  ByteString interned_moved_new = pool->Intern(std::move(moved_new));
+  EXPECT_TRUE(moved_new.IsEmpty());
+  EXPECT_EQ(moved_new_ptr, interned_moved_new.c_str());
+
+  ByteString moved_existing("goats");
+  ByteString interned_moved_existing = pool->Intern(std::move(moved_existing));
+  EXPECT_EQ(goats1.c_str(), interned_moved_existing.c_str());
 }
 
 }  // namespace fxcrt
