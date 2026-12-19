@@ -630,6 +630,8 @@ void CPDF_StreamContentParser::SetGraphicStates(CPDF_PageObject* pObj,
 }
 
 void CPDF_StreamContentParser::OnOperator(ByteStringView op) {
+  CPDF_PageObjectHolder::RecordGraphicsStateOperator(
+      op, stream_graphics_states_[GetCurrentStreamIndex()]);
   auto it = g_opcodes->find(op.GetID());
   if (it != g_opcodes->end()) {
     (this->*it->second)();
@@ -1303,6 +1305,13 @@ CPDF_PageObjectHolder::CTMMap CPDF_StreamContentParser::TakeAllCTMs() {
   CPDF_PageObjectHolder::CTMMap all_ctms;
   all_ctms.swap(all_ctms_);
   return all_ctms;
+}
+
+CPDF_PageObjectHolder::StreamGraphicsStateMap
+CPDF_StreamContentParser::TakeStreamGraphicsStates() {
+  CPDF_PageObjectHolder::StreamGraphicsStateMap stream_graphics_states;
+  stream_graphics_states.swap(stream_graphics_states_);
+  return stream_graphics_states;
 }
 
 RetainPtr<CPDF_ColorSpace> CPDF_StreamContentParser::FindColorSpace(

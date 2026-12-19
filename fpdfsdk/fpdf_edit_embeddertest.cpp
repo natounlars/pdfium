@@ -5770,7 +5770,5 @@ TEST_F(FPDFEditEmbedderTest, Bug461845674) {
   CompareDisplayList(RenderPageToDisplayList(page.get()), "bug_461845674");
 
   EXPECT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
-  // TODO(crbug.com/461845674): The saved doc should have the same display list
-  // as before saving.
-  VerifySavedDocumentWithDisplayList("bug_461845674_saved");
+  VerifySavedDocumentWithDisplayList("bug_461845674");
 }

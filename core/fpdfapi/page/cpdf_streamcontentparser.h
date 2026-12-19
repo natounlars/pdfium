@@ -66,7 +66,10 @@ class CPDF_StreamContentParser {
   bool IsColored() const { return colored_; }
   pdfium::span<const float, 6> GetType3Data() const { return type3_data_; }
   RetainPtr<CPDF_Font> FindFont(const ByteString& name);
+
+  // Generally these should only be called when parsing finishes.
   CPDF_PageObjectHolder::CTMMap TakeAllCTMs();
+  CPDF_PageObjectHolder::StreamGraphicsStateMap TakeStreamGraphicsStates();
 
   static ByteStringView FindKeyAbbreviationForTesting(ByteStringView abbr);
   static ByteStringView FindValueAbbreviationForTesting(ByteStringView abbr);
@@ -234,6 +237,7 @@ class CPDF_StreamContentParser {
   std::array<float, 6> type3_data_ = {};
   std::array<ContentParam, kParamBufSize> param_buf_;
   CPDF_PageObjectHolder::CTMMap all_ctms_;
+  CPDF_PageObjectHolder::StreamGraphicsStateMap stream_graphics_states_;
 
   // The merged stream offsets at which a content stream ends and another
   // begins.
