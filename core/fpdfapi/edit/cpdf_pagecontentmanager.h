@@ -29,11 +29,22 @@ class CPDF_PageContentManager {
   // if Contents is not an array, but only a single stream.
   size_t AddStream(fxcrt::ostringstream* buf);
 
+  // Prepends a new Content stream containing `count` "q" operators at index 0
+  // and shifts the stream indexes of existing page objects by 1. Must only be
+  // called when `count` is positive, there is at least one existing Content
+  // stream, and there are no dirty streams.
+  void PrependStreamToSaveGraphicsState(size_t count);
+
   // Changes the stream at `stream_index` to contain the data in `buf`. If `buf`
   // is empty, then schedule the removal of the stream instead.
   void UpdateStream(size_t stream_index, fxcrt::ostringstream* buf);
 
   bool HasStreamAtIndex(size_t stream_index);
+
+  // Removes all Content streams for which ScheduleRemoveStreamByIndex() was
+  // called. Updates the content stream of all page objects with the shifted
+  // indexes.
+  void ExecuteScheduledRemovals();
 
  private:
   // Gets the Content stream at a given index. If Contents is a single stream
@@ -41,13 +52,8 @@ class CPDF_PageContentManager {
   RetainPtr<CPDF_Stream> GetStreamByIndex(size_t stream_index);
 
   // Schedules the removal of the Content stream at a given index. It will be
-  // removed upon CPDF_PageContentManager destruction.
+  // removed when ExecuteScheduledRemovals() is called.
   void ScheduleRemoveStreamByIndex(size_t stream_index);
-
-  // Removes all Content streams for which ScheduleRemoveStreamByIndex() was
-  // called. Update the content stream of all page objects with the shifted
-  // indexes.
-  void ExecuteScheduledRemovals();
 
   RetainPtr<CPDF_Stream> GetContentsStream();
   RetainPtr<CPDF_Array> GetContentsArray();
