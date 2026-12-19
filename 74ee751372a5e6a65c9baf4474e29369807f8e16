@@ -53,6 +53,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39a9784_573924ae",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-19T00:34:07Z",
+      "side": 1,
+      "message": "Done. Though other PDF producers wrap content streams in extra q/Q all the time.",
+      "parentUuid": "44245a92_916f9288",
+      "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81356b3d_889f8a6d",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Nit: `TakeDirtyStreams()` since this calls `obj_holder_-\u003eTakeDirtyStreams()`?",
       "isAi": true,
+      "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510149da_1887292a",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-19T00:34:07Z",
+      "side": 1,
+      "message": "Well, it\u0027s combining two source and only taking from one. Updated comment.",
+      "parentUuid": "81356b3d_889f8a6d",
       "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -89,6 +125,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f8287e_1eed1444",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentmanager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-19T00:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36fdc944_7cc994f2",
+      "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7a99996_a7a73c63",
@@ -103,6 +157,24 @@
       "side": 1,
       "message": "This only checks whether the first stream starts with \"q\", so bottom-level graphics state changes after a balanced \"q ... Q\" (either later in the first stream or in a subsequent stream) still leak into new streams. Should we track whether any non-\"q\"/\"Q\" operator runs at stack depth 0 instead?",
       "isAi": true,
+      "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14312dea_136ed90a",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-19T00:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a99996_a7a73c63",
       "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -125,6 +197,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970f9ab8_2f0f1cf8",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-19T00:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a7608a_8009fd79",
+      "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d427e0_bd57bd9d",
@@ -139,6 +229,24 @@
       "side": 1,
       "message": "`all_ctms_` is not updated here. If two or more earlier streams are removed before a stream with a non-identity CTM, stale higher indices remain in `all_ctms_` past `balance_stream_index`, so `OnGraphicsStateRestoreStreamAppended()` leaves `all_ctms_.rbegin()` pointing at the stale CTM and the new stream emits an unwanted inverse `cm`. Should we re-index `all_ctms_` here as well?",
       "isAi": true,
+      "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d113d8e_28a5bbcb",
+        "filename": "core/fpdfapi/page/cpdf_pageobjectholder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5045
+      },
+      "writtenOn": "2026-12-19T00:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d427e0_bd57bd9d",
       "revId": "74ee751372a5e6a65c9baf4474e29369807f8e16",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
