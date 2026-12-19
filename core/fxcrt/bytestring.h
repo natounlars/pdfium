@@ -87,16 +87,9 @@ class ByteString : public StringTemplate<char> {
   void MakeLower();
   void MakeUpper();
 
-  // Remove a canonical set of characters from the string.
-  void TrimWhitespace();
-  void TrimWhitespaceBack();
-  void TrimWhitespaceFront();
-
   uint32_t GetID() const { return AsStringView().GetID(); }
 
  protected:
-  intptr_t ReferenceCountForTesting() const;
-
   friend class ByteString_Assign_Test;
   friend class ByteString_Concat_Test;
   friend class ByteString_Construct_Test;

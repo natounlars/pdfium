@@ -50,8 +50,6 @@ size_t FuseSurrogates(pdfium::span<wchar_t> s) {
 }
 #endif  // defined(WCHAR_T_IS_32_BIT)
 
-constexpr wchar_t kWideTrimChars[] = L"\x09\x0a\x0b\x0c\x0d\x20";
-
 enum class WSTRModifier {
   kNone,
   kForceAnsi,
@@ -500,10 +498,6 @@ bool operator==(const WideString& lhs, const wchar_t* rhs) {
   return UNSAFE_BUFFERS(wcscmp(lhs.data_->string_, rhs)) == 0;
 }
 
-intptr_t WideString::ReferenceCountForTesting() const {
-  return data_ ? data_->refs_ : 0;
-}
-
 ByteString WideString::ToASCII() const {
   ByteString result;
   result.Reserve(GetLength());
@@ -733,18 +727,6 @@ int WideString::CompareNoCase(const wchar_t* str) const {
   return (!str || str[0] == 0) ? 0 : -1;
 }
 
-void WideString::TrimWhitespace() {
-  TrimWhitespaceBack();
-  TrimWhitespaceFront();
-}
-
-void WideString::TrimWhitespaceFront() {
-  TrimFront(kWideTrimChars);
-}
-
-void WideString::TrimWhitespaceBack() {
-  TrimBack(kWideTrimChars);
-}
 int WideString::GetInteger() const {
   return data_ ? StringToInt(data_->string_) : 0;
 }

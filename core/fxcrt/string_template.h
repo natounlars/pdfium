@@ -9,6 +9,7 @@
 
 #include <stddef.h>
 
+#include <array>
 #include <type_traits>
 #include <utility>
 
@@ -19,13 +20,6 @@
 #include "core/fxcrt/string_view_template.h"
 
 namespace fxcrt {
-
-inline constexpr const char* EmptyString(char*) {
-  return "";
-}
-inline constexpr const wchar_t* EmptyString(wchar_t*) {
-  return L"";
-}
 
 // Base class for a  mutable string with shared buffers using copy-on-write
 // semantics that avoids std::string's iterator stability guarantees.
@@ -63,8 +57,7 @@ class StringTemplate {
   // and is always NUL terminated.
   // Note: Any subsequent modification of |this| will invalidate the result.
   const CharType* c_str() const {
-    return data_ ? data_->string_
-                 : EmptyString(static_cast<CharType*>(nullptr));
+    return data_ ? data_->string_ : kEmptyString.data();
   }
 
   // Explicit conversion to span.
@@ -84,10 +77,7 @@ class StringTemplate {
   // the terminator. Usage should be rare and carefully considered.
   // Note: Any subsequent modification of |this| will invalidate the result.
   pdfium::span<const CharType> span_with_terminator() const {
-    // SAFETY: EmptyString() returns one NUL byte.
-    return data_ ? data_->span_with_terminator()
-                 : UNSAFE_BUFFERS(pdfium::span(
-                       EmptyString(static_cast<CharType*>(nullptr)), 1u));
+    return data_ ? data_->span_with_terminator() : pdfium::span(kEmptyString);
   }
 
   // Explicit conversion to spans of unsigned types including the NUL
@@ -207,8 +197,15 @@ class StringTemplate {
   void TrimFront(StringView targets);
   void TrimBack(StringView targets);
 
+  // Remove a canonical set of whitespace characters from the string.
+  void TrimWhitespace();
+  void TrimWhitespaceBack();
+  void TrimWhitespaceFront();
+
  protected:
   using StringData = StringDataTemplate<T>;
+
+  intptr_t ReferenceCountForTesting() const { return data_ ? data_->refs_ : 0; }
 
   StringTemplate() = default;
   StringTemplate(const StringTemplate& other) = default;
@@ -224,6 +221,9 @@ class StringTemplate {
   void Concat(const T* pSrcData, size_t nSrcLen);
 
   RetainPtr<StringData> data_;
+
+ private:
+  static constexpr std::array<T, 1> kEmptyString = {};
 };
 
 template <typename T>
