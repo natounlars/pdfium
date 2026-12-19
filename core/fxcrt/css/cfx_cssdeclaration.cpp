@@ -95,7 +95,7 @@ std::optional<CFX_CSSColor> CFX_CSSDeclaration::ParseCSSColor(
   }
 
   if (value.GetLength() >= 10) {
-    if (!value.First(4).EqualsASCIINoCase("rgb(") || value.Back() != ')') {
+    if (!value.StartsWithASCIINoCase("rgb(") || value.Back() != ')') {
       return std::nullopt;
     }
     std::array<uint8_t, 3> rgb = {};
@@ -155,8 +155,7 @@ void CFX_CSSDeclaration::AddProperty(const CFX_CSSData::Property* property,
   DCHECK(!value.IsEmpty());
 
   bool bImportant = false;
-  WideStringView last_ten = value.Last(10);  // NOTE: empty-tolerant Last().
-  if (last_ten.EqualsASCIINoCase("!important")) {
+  if (value.EndsWithASCIINoCase("!important")) {
     value = value.First(value.GetLength() - 10);
     if (value.IsEmpty()) {
       return;

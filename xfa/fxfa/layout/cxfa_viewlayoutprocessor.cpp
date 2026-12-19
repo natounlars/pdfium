@@ -207,7 +207,7 @@ CXFA_Node* ResolveBreakTarget(CXFA_Node* pPageSetRoot,
       }
     } else if (bNewExprStyle) {
       WideString wsProcessedTarget = wsExpr;
-      if (wsExpr.First(4).EqualsASCII("som(") && wsExpr.Back() == L')') {
+      if (wsExpr.StartsWithASCII("som(") && wsExpr.Back() == L')') {
         wsProcessedTarget = wsExpr.Substr(4, wsExpr.GetLength() - 5);
       }
 

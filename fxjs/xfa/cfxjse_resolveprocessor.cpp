@@ -762,10 +762,9 @@ void CFXJSE_ResolveProcessor::DoPredicateFilter(v8::Isolate* pIsolate,
                                                 NodeData* pRnd) {
   DCHECK_EQ(iFoundCount, pRnd->result_.objects.size());
   CXFA_Script::Type eLangType = CXFA_Script::Type::Unknown;
-  if (wsCondition.First(2).EqualsASCII(".[") && wsCondition.Back() == L']') {
+  if (wsCondition.StartsWithASCII(".[") && wsCondition.Back() == L']') {
     eLangType = CXFA_Script::Type::Formcalc;
-  } else if (wsCondition.First(2).EqualsASCII(".(") &&
-             wsCondition.Back() == L')') {
+  } else if (wsCondition.StartsWithASCII(".(") && wsCondition.Back() == L')') {
     eLangType = CXFA_Script::Type::Javascript;
   } else {
     return;

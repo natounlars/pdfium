@@ -832,6 +832,40 @@ TEST(WideString, Last) {
   EXPECT_EQ(L"", empty.Last(1));
 }
 
+TEST(WideString, StartsWithAndEndsWith) {
+  WideString fred(L"FRED");
+  EXPECT_TRUE(fred.StartsWith(L""));
+  EXPECT_TRUE(fred.StartsWith(L"F"));
+  EXPECT_TRUE(fred.StartsWith(L"FR"));
+  EXPECT_TRUE(fred.StartsWith(L"FRED"));
+  EXPECT_FALSE(fred.StartsWith(L"FREDX"));
+  EXPECT_FALSE(fred.StartsWith(L"RED"));
+
+  EXPECT_TRUE(fred.EndsWith(L""));
+  EXPECT_TRUE(fred.EndsWith(L"D"));
+  EXPECT_TRUE(fred.EndsWith(L"ED"));
+  EXPECT_TRUE(fred.EndsWith(L"FRED"));
+  EXPECT_FALSE(fred.EndsWith(L"XFRED"));
+  EXPECT_FALSE(fred.EndsWith(L"FRE"));
+
+  WideString empty;
+  EXPECT_TRUE(empty.StartsWith(L""));
+  EXPECT_FALSE(empty.StartsWith(L"F"));
+  EXPECT_TRUE(empty.EndsWith(L""));
+  EXPECT_FALSE(empty.EndsWith(L"D"));
+
+  EXPECT_TRUE(fred.StartsWithASCII("FR"));
+  EXPECT_FALSE(fred.StartsWithASCII("fr"));
+  EXPECT_TRUE(fred.StartsWithASCIINoCase("fr"));
+  EXPECT_FALSE(fred.StartsWithASCIINoCase("ed"));
+  EXPECT_TRUE(fred.EndsWithASCIINoCase("ed"));
+  EXPECT_FALSE(fred.EndsWithASCIINoCase("fr"));
+  EXPECT_TRUE(empty.StartsWithASCII(""));
+  EXPECT_TRUE(empty.StartsWithASCIINoCase(""));
+  EXPECT_TRUE(empty.EndsWithASCIINoCase(""));
+  EXPECT_FALSE(empty.EndsWithASCIINoCase("a"));
+}
+
 TEST(WideString, Find) {
   WideString null_string;
   EXPECT_FALSE(null_string.Find(L'a').has_value());

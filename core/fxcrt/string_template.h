@@ -182,6 +182,13 @@ class StringTemplate {
     return Find(ch, start).has_value();
   }
 
+  bool StartsWith(StringView prefix) const {
+    return AsStringView().StartsWith(prefix);
+  }
+  bool EndsWith(StringView suffix) const {
+    return AsStringView().EndsWith(suffix);
+  }
+
   // Replace all occurences of `oldstr' with `newstr'.
   size_t Replace(StringView oldstr, StringView newstr);
 

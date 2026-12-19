@@ -352,23 +352,23 @@ bool AlternateDateTimeSymbols(WideString* pattern,
 std::pair<bool, CXFA_LocaleValue::ValueType> PatternStringType(
     ByteStringView bsPattern) {
   WideString pattern = WideString::FromUTF8(bsPattern);
-  if (pattern.First(8).EqualsASCII("datetime")) {
+  if (pattern.StartsWithASCII("datetime")) {
     return {true, CXFA_LocaleValue::ValueType::kDateTime};
   }
-  if (pattern.First(4).EqualsASCII("date")) {
+  if (pattern.StartsWithASCII("date")) {
     auto pos = pattern.Find(L"time");
     if (pos.has_value() && pos.value() != 0) {
       return {true, CXFA_LocaleValue::ValueType::kDateTime};
     }
     return {true, CXFA_LocaleValue::ValueType::kDate};
   }
-  if (pattern.First(4).EqualsASCII("time")) {
+  if (pattern.StartsWithASCII("time")) {
     return {true, CXFA_LocaleValue::ValueType::kTime};
   }
-  if (pattern.First(4).EqualsASCII("text")) {
+  if (pattern.StartsWithASCII("text")) {
     return {true, CXFA_LocaleValue::ValueType::kText};
   }
-  if (pattern.First(3).EqualsASCII("num")) {
+  if (pattern.StartsWithASCII("num")) {
     if (pattern.Substr(4, 7).EqualsASCII("integer")) {
       return {true, CXFA_LocaleValue::ValueType::kInteger};
     }

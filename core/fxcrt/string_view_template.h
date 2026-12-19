@@ -159,6 +159,23 @@ class StringViewTemplate {
     return true;
   }
 
+  constexpr bool StartsWithASCII(const StringViewTemplate<char>& prefix) const {
+    return prefix.GetLength() <= GetLength() &&
+           First(prefix.GetLength()).EqualsASCII(prefix);
+  }
+
+  constexpr bool StartsWithASCIINoCase(
+      const StringViewTemplate<char>& prefix) const {
+    return prefix.GetLength() <= GetLength() &&
+           First(prefix.GetLength()).EqualsASCIINoCase(prefix);
+  }
+
+  constexpr bool EndsWithASCIINoCase(
+      const StringViewTemplate<char>& suffix) const {
+    return suffix.GetLength() <= GetLength() &&
+           Last(suffix.GetLength()).EqualsASCIINoCase(suffix);
+  }
+
   uint32_t GetID() const {
     if (span_.empty()) {
       return 0;
@@ -218,6 +235,16 @@ class StringViewTemplate {
   }
 
   constexpr bool Contains(CharType ch) const { return Find(ch).has_value(); }
+
+  bool StartsWith(StringViewTemplate prefix) const {
+    return prefix.GetLength() <= GetLength() &&
+           First(prefix.GetLength()) == prefix;
+  }
+
+  bool EndsWith(StringViewTemplate suffix) const {
+    return suffix.GetLength() <= GetLength() &&
+           Last(suffix.GetLength()) == suffix;
+  }
 
   constexpr StringViewTemplate Substr(size_t offset) const {
     // Unsigned underflow is well-defined and out-of-range is handled by

@@ -52,7 +52,7 @@ CFX_CSSValueListParser::NextValue() {
     nLength = SkipToChar(wch);
     Advance();
     eType = CFX_CSSValue::PrimitiveType::kString;
-  } else if (cur_.First(4).EqualsASCIINoCase("rgb(")) {  // First() always safe.
+  } else if (cur_.StartsWithASCIINoCase("rgb(")) {
     nLength = SkipToChar(')') + 1;
     Advance();
     eType = CFX_CSSValue::PrimitiveType::kRGB;
