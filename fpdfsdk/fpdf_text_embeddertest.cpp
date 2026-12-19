@@ -794,7 +794,7 @@ TEST_F(FPDFTextEmbedderTest, WebLinksAcrossLines) {
       "http://example.com/",
       "http://www.abc.com",
   });
-  static const int kNumLinks = static_cast<int>(std::size(kExpectedUrls));
+  static constexpr int kNumLinks = kExpectedUrls.size();
 
   EXPECT_EQ(kNumLinks, FPDFLink_CountWebLinks(pagelink));
 
@@ -959,7 +959,7 @@ TEST_F(FPDFTextEmbedderTest, GetFontSize) {
        16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16});
 
   int count = FPDFText_CountChars(textpage.get());
-  ASSERT_EQ(std::size(kExpectedFontsSizes), static_cast<size_t>(count));
+  ASSERT_EQ(kExpectedFontsSizes.size(), static_cast<size_t>(count));
   for (int i = 0; i < count; ++i) {
     EXPECT_EQ(kExpectedFontsSizes[i], FPDFText_GetFontSize(textpage.get(), i))
         << i;
@@ -1154,16 +1154,16 @@ TEST_F(FPDFTextEmbedderTest, Bug921) {
   static constexpr int kStartIndex = 238;
 
   ASSERT_EQ(268, FPDFText_CountChars(textpage.get()));
-  for (size_t i = 0; i < std::size(kData); ++i) {
+  for (size_t i = 0; i < kData.size(); ++i) {
     EXPECT_EQ(kData[i], FPDFText_GetUnicode(textpage.get(), kStartIndex + i));
   }
-  std::array<unsigned short, std::size(kData) + 1> buffer;
+  std::array<unsigned short, kData.size() + 1> buffer;
   std::ranges::fill(buffer, 0xbdbd);
   int count = FPDFText_GetText(textpage.get(), kStartIndex, kData.size(),
                                buffer.data());
   ASSERT_GT(count, 0);
-  ASSERT_EQ(std::size(kData) + 1, static_cast<size_t>(count));
-  for (size_t i = 0; i < std::size(kData); ++i) {
+  ASSERT_EQ(kData.size() + 1, static_cast<size_t>(count));
+  for (size_t i = 0; i < kData.size(); ++i) {
     EXPECT_EQ(kData[i], buffer[i]);
   }
   EXPECT_EQ(0, buffer[kData.size()]);
@@ -1185,7 +1185,7 @@ TEST_F(FPDFTextEmbedderTest, GetTextWithHyphen) {
       {0x0056, 0x0065, 0x0072, 0x0069, 0x0074, 0x0061, 0xfffe, 0x0073, 0x0065,
        0x0072, 0x0075, 0x006D, 0x0000});
   {
-    static constexpr int count = std::size(soft_expected) - 1;
+    static constexpr int count = soft_expected.size() - 1;
     std::array<unsigned short, soft_expected.size()> buffer = {};
     EXPECT_EQ(count + 1,
               FPDFText_GetText(textpage.get(), 0, count, buffer.data()));
@@ -1196,13 +1196,13 @@ TEST_F(FPDFTextEmbedderTest, GetTextWithHyphen) {
   {
     // There isn't the \0 in the actual doc, but there is a \r\n, so need to
     // add 1 to get aligned.
-    static constexpr size_t offset = std::size(soft_expected) + 1;
+    static constexpr size_t offset = soft_expected.size() + 1;
     // Expecting 'User-\r\ngenerated', the - is a unicode character, so cannot
     // store in a char[].
     static constexpr auto hard_expected = std::to_array<unsigned short>(
         {0x0055, 0x0073, 0x0065, 0x0072, 0x2010, 0x000d, 0x000a, 0x0067, 0x0065,
          0x006e, 0x0065, 0x0072, 0x0061, 0x0074, 0x0065, 0x0064, 0x0000});
-    static constexpr int count = std::size(hard_expected) - 1;
+    static constexpr int count = hard_expected.size() - 1;
     std::array<unsigned short, hard_expected.size()> buffer;
     EXPECT_EQ(count + 1,
               FPDFText_GetText(textpage.get(), offset, count, buffer.data()));
@@ -1278,7 +1278,7 @@ TEST_F(FPDFTextEmbedderTest, Bug1029) {
       0x0074, 0x0074, 0x0065, 0x0064, 0x002c, 0x0020, 0x0069, 0x0074,
       0x0020, 0x006e, 0x006f, 0x0074, 0x0069, 0x0002, 0x0066, 0x0069,
   });
-  static_assert(page_range_length == std::size(expected),
+  static_assert(page_range_length == expected.size(),
                 "Expected should be the same size as the range being "
                 "extracted from page.");
   EXPECT_LT(page_range_offset + page_range_length,
@@ -1701,7 +1701,7 @@ TEST_F(FPDFTextEmbedderTest, GetMatrix) {
       {1.0f, 0.0f, 0.0f, 0.833333, 60.0f, 130.0f},
       {1.0f, 0.0f, 0.0f, 0.833333, 60.0f, 130.0f},
   });
-  static constexpr size_t kExpectedCount = std::size(kExpectedMatrices);
+  static constexpr size_t kExpectedCount = kExpectedMatrices.size();
   static_assert(kExpectedCount + 1 == kExpectedTextSize,
                 "Bad expected matrix size");
 
@@ -2572,7 +2572,7 @@ TEST_F(FPDFTextEmbedderTest, ActualTextRtl) {
        0x05e9, 0x05dc, 0x05d5, 0x05dd,
        // בן (literal text):
        0x05d1, 0x05df, '\0'});
-  static constexpr int kExpectedTextSize = std::size(kExpectedText);
+  static constexpr int kExpectedTextSize = kExpectedText.size();
 
   unsigned short buffer[256] = {};
   EXPECT_EQ(kExpectedTextSize,
@@ -2610,7 +2610,7 @@ TEST_F(FPDFTextEmbedderTest, ActualTextOnRtlGlyphsWithNumbersAndPunctuation) {
        // TODO(crbug.com/525087036): Should be
        // {'1', '-', ' ', 0x05d1, 0x05d9, 0x05df}.
        '-', '1', ' ', 0x05df, 0x05d9, 0x05d1, '\0'});
-  static constexpr int kExpectedTextSize = std::size(kExpectedText);
+  static constexpr int kExpectedTextSize = kExpectedText.size();
 
   unsigned short buffer[128] = {};
   EXPECT_EQ(kExpectedTextSize,
@@ -2630,7 +2630,7 @@ TEST_F(FPDFTextEmbedderTest, Arabic) {
   static constexpr auto kExpectedText = std::to_array<unsigned short>(
       {0x0627, 0x0644, 0x0628, 0x062d, 0x0631, ' ', 0x0627, 0x0644, 0x0623,
        0x0632, 0x0631, 0x0642, '\0'});
-  static constexpr int kExpectedTextSize = std::size(kExpectedText);
+  static constexpr int kExpectedTextSize = kExpectedText.size();
 
   unsigned short buffer[256] = {};
   EXPECT_EQ(kExpectedTextSize,
@@ -2696,7 +2696,7 @@ TEST_F(FPDFTextEmbedderTest, RtlMultiCharGlyph) {
        // سلام کلاس لاله (mirrored matrix):
        0x0633, 0x0644, 0x0627, 0x0645, ' ', 0x06a9, 0x0644, 0x0627, 0x0633, ' ',
        0x0644, 0x0627, 0x0644, 0x0647, '\0'});
-  static constexpr int kExpectedTextSize = std::size(kExpectedText);
+  static constexpr int kExpectedTextSize = kExpectedText.size();
 
   unsigned short buffer[64] = {};
   EXPECT_EQ(kExpectedTextSize,
