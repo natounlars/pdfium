@@ -22,6 +22,7 @@
 #include "core/fxcrt/unowned_ptr_exclusion.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/agg/cfx_agg_cliprgn.h"
+#include "core/fxge/agg/cfx_agg_cliprgn_hwy.h"
 #include "core/fxge/agg/cfx_agg_imagerenderer.h"
 #include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
@@ -894,6 +895,28 @@ void CFX_AggRenderer::render(const Scanline& sl) {
   });
 }
 
+constexpr unsigned kMinClipMaskSpan = 64;
+
+class ClipMaskPixelFormat final : public agg::pixfmt_gray8 {
+ public:
+  using agg::pixfmt_gray8::pixfmt_gray8;
+
+  void blend_solid_hspan(int x,
+                         int y,
+                         unsigned length,
+                         const agg::gray8& color,
+                         const uint8_t* covers) {
+    if (length < kMinClipMaskSpan || color.v != 255 || color.a != 255) {
+      agg::pixfmt_gray8::blend_solid_hspan(x, y, length, color, covers);
+      return;
+    }
+    auto* dest = span(x, y, length).ptr;
+    // SAFETY: AGG supplies length cover bytes. Clipping selects a subrange.
+    UNSAFE_BUFFERS(BlendClipMaskSpanSimd(pdfium::span(covers, length),
+                                         pdfium::span(dest, length)));
+  }
+};
+
 template <class BaseRenderer>
 class RendererScanLineAaOffset {
  public:
@@ -1093,9 +1116,9 @@ void CFX_AggDeviceDriver::SetClipMask(agg::rasterizer_scanline_aa& rasterizer) {
     agg::rendering_buffer raw_buf(
         pThisLayer->GetWritableBuffer().data(), pThisLayer->GetWidth(),
         pThisLayer->GetHeight(), pThisLayer->GetPitch());
-    agg::pixfmt_gray8 pixel_buf(raw_buf);
-    agg::renderer_base<agg::pixfmt_gray8> base_buf(pixel_buf);
-    RendererScanLineAaOffset<agg::renderer_base<agg::pixfmt_gray8>>
+    ClipMaskPixelFormat pixel_buf(raw_buf);
+    agg::renderer_base<ClipMaskPixelFormat> base_buf(pixel_buf);
+    RendererScanLineAaOffset<agg::renderer_base<ClipMaskPixelFormat>>
         final_render(base_buf, path_rect.left, path_rect.top);
     final_render.color(agg::gray8(255));
     agg::scanline_u8 scanline;

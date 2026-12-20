@@ -211,6 +211,8 @@ source_set("fxge") {
       "agg/cfx_agg_bitmapcomposer.h",
       "agg/cfx_agg_cliprgn.cpp",
       "agg/cfx_agg_cliprgn.h",
+      "agg/cfx_agg_cliprgn_hwy.cpp",
+      "agg/cfx_agg_cliprgn_hwy.h",
       "agg/cfx_agg_devicedriver.cpp",
       "agg/cfx_agg_devicedriver.h",
       "agg/cfx_agg_imagerenderer.cpp",
@@ -336,6 +338,7 @@ pdfium_unittest_source_set("unittests") {
 
   if (pdf_use_agg) {
     sources += [ "agg/cfx_agg_cliprgn_unittest.cpp" ]
+    deps += [ "//third_party/highway:libhwy" ]
   }
 
   if (pdf_enable_freetype) {
