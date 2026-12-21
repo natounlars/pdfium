@@ -15,6 +15,7 @@
 #include "core/fpdfapi/parser/cpdf_number.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fxcrt/containers/to_vector.h"
+#include "core/fxcrt/numerics/safe_conversions.h"
 #include "core/fxcrt/span.h"
 #include "core/fxcrt/span_util.h"
 #include "core/fxge/dib/cfx_dibitmap.h"
@@ -48,6 +49,12 @@ class ScanlineRecorder final : public ScanlineComposerIface {
   }
 
   bool HasRow(int line) const { return rows_.find(line) != rows_.end(); }
+
+  pdfium::span<const uint8_t> GetRow(int line) const {
+    auto it = rows_.find(line);
+    CHECK(it != rows_.end());
+    return it->second;
+  }
 
   bool RowIsAllZero(int line) const {
     auto it = rows_.find(line);
@@ -103,6 +110,79 @@ void ExecuteStretchTests(const FXDIB_ResampleOptions& options) {
     for (int32_t dest_width : kDestWidths) {
       ExecuteOneStretchTest(dest_width, src_width, options);
       ExecuteOneReversedStretchTest(dest_width, src_width, options);
+    }
+  }
+}
+
+// 64 + 3: the vector body and a scalar tail on every target.
+constexpr int kTestWidth = 67;
+constexpr int kTestSrcHeight = 3;
+constexpr int kTestDestHeight = 7;
+
+// Stretches `source` to kTestWidth x `dest_height` with `bNoSmoothing`, so
+// every destination pixel has exactly one tap of weight `kFixedPointOne` in
+// both axes (default options pick bilinear here: two taps).
+void StretchNoSmoothing(const RetainPtr<CFX_DIBitmap>& source,
+                        FXDIB_Format dest_format,
+                        int dest_height,
+                        ScanlineRecorder& recorder) {
+  FXDIB_ResampleOptions options;
+  options.bNoSmoothing = true;
+  CStretchEngine engine(&recorder, dest_format, kTestWidth, dest_height,
+                        FX_RECT(0, 0, kTestWidth, dest_height), source,
+                        options);
+  ASSERT_TRUE(engine.StartStretchHorz());
+  ASSERT_FALSE(engine.Continue(nullptr));
+}
+
+// Stretches a `src_width` x 3 source of `format` to 67x7 with `bNoSmoothing`,
+// so every destination pixel has exactly one tap of weight
+// `kFixedPointOne`, and checks that each pixel is a copy of its nearest
+// source pixel.
+void ExpectOneTapStretch(FXDIB_Format format, int src_width) {
+  const size_t bytes_per_pixel = GetBppFromFormat(format) / 8;
+  const size_t src_row_bytes = src_width * bytes_per_pixel;
+  const size_t row_bytes = kTestWidth * bytes_per_pixel;
+
+  // Every byte differs, within a row and between rows.
+  auto source = pdfium::MakeRetain<CFX_DIBitmap>();
+  ASSERT_TRUE(source->Create(src_width, kTestSrcHeight, format));
+  for (int y = 0; y < kTestSrcHeight; ++y) {
+    pdfium::span<uint8_t> row =
+        source->GetWritableScanline(y).first(src_row_bytes);
+    for (size_t i = 0; i < row.size(); ++i) {
+      row[i] = pdfium::truncated_cast<uint8_t>(61 * y + 7 * i + 1);
+    }
+  }
+
+  ScanlineRecorder recorder;
+  StretchNoSmoothing(source, format, kTestDestHeight, recorder);
+
+  std::vector<uint8_t> expected(row_bytes);
+  for (int dest_row = 0; dest_row < kTestDestHeight; ++dest_row) {
+    // `floor((dest_row + 0.5) * kTestSrcHeight / kTestDestHeight)`, in
+    // integers.
+    const int src_row =
+        (2 * dest_row + 1) * kTestSrcHeight / (2 * kTestDestHeight);
+    pdfium::span<const uint8_t> src =
+        source->GetScanline(src_row).first(src_row_bytes);
+    for (int col = 0; col < kTestWidth; ++col) {
+      // The same for columns.
+      const int src_col = (2 * col + 1) * src_width / (2 * kTestWidth);
+      pdfium::span<const uint8_t> src_pixel =
+          src.subspan(src_col * bytes_per_pixel, bytes_per_pixel);
+      std::ranges::copy(src_pixel, expected.begin() + col * bytes_per_pixel);
+      if (bytes_per_pixel == 4) {
+        // Never written; the constructor leaves it 255.
+        expected[col * bytes_per_pixel + 3] = 255;
+      }
+    }
+
+    ASSERT_TRUE(recorder.HasRow(dest_row)) << "row " << dest_row;
+    pdfium::span<const uint8_t> actual = recorder.GetRow(dest_row);
+    ASSERT_GE(actual.size(), expected.size()) << "row " << dest_row;
+    for (size_t i = 0; i < expected.size(); ++i) {
+      EXPECT_EQ(expected[i], actual[i]) << "row " << dest_row << " byte " << i;
     }
   }
 }
@@ -268,6 +348,69 @@ TEST(CStretchEngine, EmptySourceRangeInVerticalPass) {
   }
 }
 
+TEST(CStretchEngine, StretchVertOneTapBgr) {
+  ExpectOneTapStretch(FXDIB_Format::kBgr, kTestWidth);
+}
+
+TEST(CStretchEngine, StretchVertOneTapBgrx) {
+  ExpectOneTapStretch(FXDIB_Format::kBgrx, kTestWidth);
+}
+
+TEST(CStretchEngine, StretchVertOneTap8bpp) {
+  ExpectOneTapStretch(FXDIB_Format::k8bppRgb, kTestWidth);
+}
+
+// Source width 23: the 2.9x upscale of a scanned page.
+TEST(CStretchEngine, StretchHorzOneTapBgr) {
+  ExpectOneTapStretch(FXDIB_Format::kBgr, 23);
+}
+
+TEST(CStretchEngine, StretchHorzOneTapBgrx) {
+  ExpectOneTapStretch(FXDIB_Format::kBgrx, 23);
+}
+
+TEST(CStretchEngine, StretchHorzOneTap8bpp) {
+  ExpectOneTapStretch(FXDIB_Format::k8bppRgb, 23);
+}
+
+// Rows that repeat a previous row's taps reuse its result; compare against
+// the one-to-one stretch, where no row repeats.
+TEST(CStretchEngine, StretchVertRepeatedRowsMatchOneToOne) {
+  static constexpr auto kAlphas = std::to_array<uint8_t>({0, 1, 127, 254, 255});
+  for (FXDIB_Format format : {FXDIB_Format::kBgrx, FXDIB_Format::kBgra}) {
+    const size_t bytes_per_pixel = GetBppFromFormat(format) / 8;
+    const size_t row_bytes = kTestWidth * bytes_per_pixel;
+    auto source = pdfium::MakeRetain<CFX_DIBitmap>();
+    ASSERT_TRUE(source->Create(kTestWidth, kTestSrcHeight, format));
+    for (int y = 0; y < kTestSrcHeight; ++y) {
+      pdfium::span<uint8_t> row =
+          source->GetWritableScanline(y).first(row_bytes);
+      for (size_t i = 0; i < row.size(); ++i) {
+        row[i] = pdfium::truncated_cast<uint8_t>(61 * y + 7 * i + 1);
+        if (format == FXDIB_Format::kBgra && i % bytes_per_pixel == 3) {
+          row[i] = kAlphas[(i / bytes_per_pixel + y) % kAlphas.size()];
+        }
+      }
+    }
+
+    ScanlineRecorder one_to_one;
+    StretchNoSmoothing(source, format, kTestSrcHeight, one_to_one);
+    ScanlineRecorder repeated;
+    StretchNoSmoothing(source, format, kTestDestHeight, repeated);
+
+    for (int dest_row = 0; dest_row < kTestDestHeight; ++dest_row) {
+      const int expected_row =
+          (2 * dest_row + 1) * kTestSrcHeight / (2 * kTestDestHeight);
+      ASSERT_TRUE(one_to_one.HasRow(expected_row)) << "row " << expected_row;
+      ASSERT_TRUE(repeated.HasRow(dest_row)) << "row " << dest_row;
+      EXPECT_EQ(one_to_one.GetRow(expected_row).first(row_bytes),
+                repeated.GetRow(dest_row).first(row_bytes))
+          << (format == FXDIB_Format::kBgra ? "kBgra" : "kBgrx") << " row "
+          << dest_row;
+    }
+  }
+}
+
 TEST(CStretchEngine, ZeroLengthDest) {
   FXDIB_ResampleOptions options;
   CStretchEngine::WeightTable table;
@@ -383,11 +526,15 @@ void RunOneGroup(const StretchHorzGroup& group, KernelBuffers& buffers) {
 }
 
 template <int kBpp, typename Pixel>
-void CheckTestGroups(uint32_t taps, bool wide) {
+void CheckTestGroups(uint32_t taps, bool wide, bool unit_weight) {
   const int gathered = kBpp == 1 ? 1 : 3;
   for (int seed = 0; seed < kTestSeedCount; ++seed) {
     KernelBuffers buffers;
-    const StretchHorzGroup group = BuildTestGroup(seed, gathered, taps, wide);
+    StretchHorzGroup group = BuildTestGroup(seed, gathered, taps, wide);
+    if (unit_weight) {
+      std::ranges::fill(group.weights[0], CStretchEngine::kFixedPointOne);
+      group.unit_weight = true;
+    }
     std::array<std::array<uint8_t, 3>, 4> expected = {};
     ScalarGroupReference(kBpp, group, buffers.src_row, expected);
 
@@ -472,10 +619,25 @@ TEST(CStretchEngine, HorzRunSimdMatchesScalarReference) {
   }
   for (uint32_t taps : {1u, 2u}) {
     for (bool wide : {false, true}) {
-      CheckTestGroups<1, uint8_t>(taps, wide);
-      CheckTestGroups<3, FX_BGR_STRUCT<uint8_t>>(taps, wide);
-      CheckTestGroups<4, FX_BGRA_STRUCT<uint8_t>>(taps, wide);
+      CheckTestGroups<1, uint8_t>(taps, wide, /*unit_weight=*/false);
+      CheckTestGroups<3, FX_BGR_STRUCT<uint8_t>>(taps, wide,
+                                                 /*unit_weight=*/false);
+      CheckTestGroups<4, FX_BGRA_STRUCT<uint8_t>>(taps, wide,
+                                                  /*unit_weight=*/false);
     }
+  }
+}
+
+TEST(CStretchEngine, HorzRunSimdUnitWeightMatchesScalarReference) {
+  if (!StretchHorzSimdAvailable()) {
+    GTEST_SKIP();
+  }
+  for (bool wide : {false, true}) {
+    CheckTestGroups<1, uint8_t>(/*taps=*/1, wide, /*unit_weight=*/true);
+    CheckTestGroups<3, FX_BGR_STRUCT<uint8_t>>(/*taps=*/1, wide,
+                                               /*unit_weight=*/true);
+    CheckTestGroups<4, FX_BGRA_STRUCT<uint8_t>>(/*taps=*/1, wide,
+                                                /*unit_weight=*/true);
   }
 }
 

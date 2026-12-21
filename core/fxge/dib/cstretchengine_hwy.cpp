@@ -124,6 +124,44 @@ inline pdfium::span<const uint8_t, kWide ? 32 : 16> Window(
   return src_row.subspan(group.src_byte_base).template first<kWide ? 32 : 16>();
 }
 
+// Stores one group's 4 columns. `lanes` holds each column's byte (kBpp 1) or
+// B | G << 8 | R << 16. `dest` is the group's 4 * kBpp destination bytes.
+template <int kBpp>
+inline void StoreGroup(hn::Vec<D32> lanes,
+                       pdfium::span<uint8_t, 4 * kBpp> dest) {
+  // A single if-constexpr/else chain: code after an early return inside one
+  // arm of `if constexpr` is still instantiated for every kBpp, so the
+  // kBpp == 4 arm's static_assert would otherwise fire for kBpp == 1 too.
+  if constexpr (kBpp == 1) {
+    const hn::Rebind<uint8_t, D32> d8x4;
+    hn::StoreU(hn::U8FromU32(lanes), d8x4, dest.data());
+  } else if constexpr (kBpp == 3) {
+    const D8 d8;
+    const D32 d32;
+    // Drop each lane's zero 4th byte: the 4 columns' 12 payload bytes end
+    // up in the vector's first 12 bytes, stored as 8 + 4 so that nothing is
+    // written past the 12 bytes the group owns.
+    static constexpr std::array<uint8_t, 16> kPack = {
+        0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 0x80, 0x80, 0x80, 0x80};
+    const auto packed = hn::TableLookupBytesOr0(hn::BitCast(d8, lanes),
+                                                hn::LoadU(d8, kPack.data()));
+    const hn::Half<D8> d8x8;
+    hn::StoreU(hn::LowerHalf(d8x8, packed), d8x8, dest.data());
+    const uint32_t tail = hn::ExtractLane(hn::BitCast(d32, packed), 2);
+    fxcrt::spancpy(dest.template subspan<8, 4>(),
+                   pdfium::byte_span_from_ref(tail));
+  } else {
+    static_assert(kBpp == 4);
+    const D8 d8;
+    const D32 d32;
+    // Byte 3 (alpha/padding) is left untouched, matching the per-column
+    // path: the 16 bytes are written back with their current 4th bytes.
+    const auto old = hn::BitCast(d32, hn::LoadU(d8, dest.data()));
+    const auto out = hn::Or(hn::And(old, hn::Set(d32, 0xFF000000u)), lanes);
+    hn::StoreU(hn::BitCast(d8, out), d8, dest.data());
+  }
+}
+
 // Exactly the scalar arithmetic the per-column path performs: gather,
 // multiply by the tap weight, accumulate across taps in uint32 with
 // wraparound, then (acc >> 16) & 0xFF is CStretchEngine::PixelFromFixed().
@@ -167,12 +205,8 @@ inline void DoGroupImpl(const StretchHorzGroup& group,
   // U8FromU32()'s precondition that lanes are already in [0, 256).
   const auto b16 = hn::And(hn::ShiftRight<16>(b), m255);
 
-  // A single if-constexpr/else chain: code after an early return inside one
-  // arm of `if constexpr` is still instantiated for every kBpp, so the
-  // kBpp == 4 arm's static_assert would otherwise fire for kBpp == 1 too.
   if constexpr (kBpp == 1) {
-    const hn::Rebind<uint8_t, D32> d8x4;
-    hn::StoreU(hn::U8FromU32(b16), d8x4, dest.data());
+    StoreGroup<kBpp>(b16, dest);
   } else {
     const auto g16 = hn::And(hn::ShiftRight<16>(g), m255);
     const auto r16 = hn::And(hn::ShiftRight<16>(r), m255);
@@ -182,38 +216,39 @@ inline void DoGroupImpl(const StretchHorzGroup& group,
     // already relies on for splitting the channels out.
     const auto bgr =
         hn::Or(hn::Or(b16, hn::ShiftLeft<8>(g16)), hn::ShiftLeft<16>(r16));
-    if constexpr (kBpp == 3) {
-      // Drop each lane's zero 4th byte: the 4 columns' 12 payload bytes end
-      // up in the vector's first 12 bytes, stored as 8 + 4 so that nothing is
-      // written past the 12 bytes the group owns.
-      static constexpr std::array<uint8_t, 16> kPack = {
-          0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 0x80, 0x80, 0x80, 0x80};
-      const auto packed = hn::TableLookupBytesOr0(hn::BitCast(d8, bgr),
-                                                  hn::LoadU(d8, kPack.data()));
-      const hn::Half<D8> d8x8;
-      hn::StoreU(hn::LowerHalf(d8x8, packed), d8x8, dest.data());
-      const uint32_t tail = hn::ExtractLane(hn::BitCast(d32, packed), 2);
-      fxcrt::spancpy(dest.template subspan<8, 4>(),
-                     pdfium::byte_span_from_ref(tail));
-    } else {
-      static_assert(kBpp == 4);
-      // Byte 3 (alpha/padding) is left untouched, matching the per-column
-      // path: the 16 bytes are written back with their current 4th bytes.
-      const auto old = hn::BitCast(d32, hn::LoadU(d8, dest.data()));
-      const auto out = hn::Or(hn::And(old, hn::Set(d32, 0xFF000000u)), bgr);
-      hn::StoreU(hn::BitCast(d8, out), d8, dest.data());
-    }
+    StoreGroup<kBpp>(bgr, dest);
   }
 }
 
+// One tap of weight kFixedPointOne copies bytes, so the gathered lanes already
+// are what StoreGroup() takes (sentinel lanes read 0).
+template <int kBpp, bool kWide>
+inline void DoUnitWeightGroupImpl(const StretchHorzGroup& group,
+                                  pdfium::span<const uint8_t> src_row,
+                                  pdfium::span<uint8_t, 4 * kBpp> dest) {
+  const D8 d8;
+  const D32 d32;
+  const auto window = Window<kWide>(group, src_row);
+  StoreGroup<kBpp>(hn::BitCast(d32, Gather<kWide>(d8, window, group.idx[0])),
+                   dest);
+}
+
 // Chooses among the 4 (taps, wide) instantiations of DoGroupImpl<kBpp, ...>
-// once per group of 4 columns -- not once per column, so this one small
-// branch is negligible next to the gather and multiply-accumulate it
-// selects.
+// and the 2 (wide) of DoUnitWeightGroupImpl<kBpp, ...> once per group of 4
+// columns -- not once per column, so this one small branch is negligible next
+// to the gather and multiply-accumulate it selects.
 template <int kBpp>
 inline void DoGroup(const StretchHorzGroup& group,
                     pdfium::span<const uint8_t> src_row,
                     pdfium::span<uint8_t, 4 * kBpp> dest) {
+  if (group.unit_weight) {
+    if (group.wide) {
+      DoUnitWeightGroupImpl<kBpp, true>(group, src_row, dest);
+    } else {
+      DoUnitWeightGroupImpl<kBpp, false>(group, src_row, dest);
+    }
+    return;
+  }
   if (group.taps == 1) {
     if (group.wide) {
       DoGroupImpl<kBpp, 1, true>(group, src_row, dest);

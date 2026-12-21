@@ -28,9 +28,9 @@
 // (kManyBpptoManyBpp to kBgr) and FX_BGRA_STRUCT (kManyBpptoManyBpp to
 // kBgrx, whose 4th byte is left untouched, as the per-column path does).
 //
-// Implemented with Highway (see cstretchengine_hwy.cpp). `group.taps` and
-// `group.wide` select among 4 internal code paths once per group of 4
-// columns, not once per column.
+// Implemented with Highway (see cstretchengine_hwy.cpp). `group.taps`,
+// `group.wide` and `group.unit_weight` select among 6 internal code paths
+// once per group of 4 columns, not once per column.
 void StretchHorzRunSimd(pdfium::span<const StretchHorzGroup> groups,
                         pdfium::span<const uint8_t> src_row,
                         pdfium::span<uint8_t> dest_row);

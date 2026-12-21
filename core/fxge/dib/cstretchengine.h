@@ -48,8 +48,9 @@ struct StretchHorzGroup {
   std::array<std::array<uint8_t, 16>, 2> idx;
   // Per-tap, per-column weights.
   std::array<std::array<uint32_t, 4>, 2> weights;
-  uint32_t taps;  // 1 or 2.
-  bool wide;      // Whether the source window needs 32 bytes, not 16.
+  uint32_t taps;     // 1 or 2.
+  bool wide;         // Whether the source window needs 32 bytes, not 16.
+  bool unit_weight;  // 1 tap, every weight kFixedPointOne.
 };
 
 // A run of consecutive groups covering 4 * group_count consecutive
@@ -200,6 +201,9 @@ class CStretchEngine {
   // `expanded_row_` and returns that.
   pdfium::span<const uint8_t> Expand1BppRow(
       pdfium::span<const uint8_t> src_row);
+
+  // `inter_buf_` row holding source row `src_y`.
+  pdfium::span<uint8_t> GetInterRow(int src_y);
 
   // What PlanHorzGroups() derives once per stretch for its helpers: the
   // source pixel stride the gather reads, how many leading bytes of each

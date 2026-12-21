@@ -527,6 +527,14 @@ std::optional<StretchHorzGroup> CStretchEngine::BuildHorzGroup(
       }
     }
   }
+  // One tap of weight kFixedPointOne copies its source bytes, except on the
+  // alpha path, where the tap still scales by source alpha.
+  group.unit_weight =
+      taps == 1 &&
+      trans_method_ != TransformMethod::kManyBpptoManyBppWithAlpha &&
+      std::ranges::all_of(group.weights[0], [](uint32_t weight) {
+        return weight == kFixedPointOne;
+      });
   return group;
 }
 
@@ -557,8 +565,7 @@ bool CStretchEngine::ContinueStretchHorz(PauseIndicatorIface* pPause) {
     }
 
     pdfium::span<const uint8_t> src_row_span = source_->GetScanline(cur_row_);
-    pdfium::span<uint8_t> dest_span = inter_buf_.subspan(
-        (cur_row_ - src_clip_.top) * inter_pitch_, inter_pitch_);
+    pdfium::span<uint8_t> dest_span = GetInterRow(cur_row_);
     size_t dest_span_index = 0;
     // TODO(crbug.com/567627774): reduce duplicated code here
     switch (trans_method_) {
@@ -857,12 +864,36 @@ void CStretchEngine::StretchVert() {
   auto accum = FixedSizeDataVector<uint32_t>::Uninit(row_bytes);
   pdfium::span<uint32_t> accum_span = accum.span();
 
+  // Paths that write every byte of the destination row.
+  const bool writes_whole_row =
+      DestBpp == 1 ||
+      (DestBpp == 3 && (trans_method_ == TransformMethod::k8BppToManyBpp ||
+                        trans_method_ == TransformMethod::kManyBpptoManyBpp));
+
+  const PixelWeight* prev_weights = nullptr;
   for (int row = dest_clip_.top; row < dest_clip_.bottom; ++row) {
     const PixelWeight* pWeights = table.GetPixelWeight(row);
     pdfium::span<const uint32_t> weights = pWeights->GetWeights();
     if (!weights.empty()) {
       CHECK_GE(pWeights->src_start_, src_clip_.top);
       CHECK_LT(pWeights->src_end_, src_clip_.bottom);
+    }
+
+    // One weight of `kFixedPointOne`: `PixelFromFixed()` returns the source
+    // byte exactly, so compose the source row as is.
+    if (writes_whole_row && weights.size() == 1 &&
+        weights[0] == kFixedPointOne) {
+      dest_bitmap_->ComposeScanline(
+          row - dest_clip_.top,
+          GetInterRow(pWeights->src_start_).first(row_bytes));
+      continue;
+    }
+
+    // Same taps as the previous row: `dest_scanline_` already holds it.
+    if (prev_weights && pWeights->src_start_ == prev_weights->src_start_ &&
+        std::ranges::equal(weights, prev_weights->GetWeights())) {
+      dest_bitmap_->ComposeScanline(row - dest_clip_.top, dest_scanline_);
+      continue;
     }
 
     // No taps for this row, so the tap loop below writes nothing: zero the
@@ -876,10 +907,9 @@ void CStretchEngine::StretchVert() {
       // not alias the weight, and would otherwise reload it every iteration
       // and decline to vectorize.
       const uint32_t pixel_weight = weights[i];
-      auto src_row = inter_buf_.subspan(
-          (static_cast<size_t>(pWeights->src_start_ - src_clip_.top) + i) *
-              inter_pitch_,
-          row_bytes);
+      auto src_row =
+          GetInterRow(pWeights->src_start_ + pdfium::checked_cast<int>(i))
+              .first(row_bytes);
       // The first tap assigns rather than accumulates. That initialises the
       // whole accumulator, so no separate zeroing pass over the row is
       // needed -- one full-width write instead of a write plus a
@@ -973,6 +1003,7 @@ void CStretchEngine::StretchVert() {
         break;
       }
     }
+    prev_weights = pWeights;
     dest_bitmap_->ComposeScanline(row - dest_clip_.top, dest_scanline_);
   }
 }
@@ -998,4 +1029,10 @@ pdfium::span<const uint8_t> CStretchEngine::Expand1BppRow(
                    pdfium::span(kBitsToBytes[src_row[i]]));
   }
   return expanded;
+}
+
+pdfium::span<uint8_t> CStretchEngine::GetInterRow(int src_y) {
+  return inter_buf_.subspan(
+      pdfium::checked_cast<size_t>(src_y - src_clip_.top) * inter_pitch_,
+      inter_pitch_);
 }
