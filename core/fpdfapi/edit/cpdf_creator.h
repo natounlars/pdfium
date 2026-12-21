@@ -95,9 +95,7 @@ class CPDF_Creator {
   FX_FILESIZE xref_start_ = 0;
   std::map<uint32_t, FX_FILESIZE> object_offsets_;
   std::vector<uint32_t> new_obj_num_array_;  // Sorted, ascending.
-  // Objects reachable from the trailer or, for an incremental save, from a
-  // loaded object. No other objects are written.
-  std::set<uint32_t> referenced_objects_;
+  std::set<uint32_t> objects_to_write_;
   RetainPtr<CPDF_Array> id_array_;
   int32_t file_version_ = 0;
   bool security_changed_ = false;
