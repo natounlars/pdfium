@@ -34,6 +34,7 @@
 #include "core/fxcodec/fx_codec.h"
 #include "core/fxcodec/icc/icc_transform.h"
 #include "core/fxcodec/jbig2/jbig2_decoder.h"
+#include "core/fxcodec/jbig2/jbig2_document_context.h"
 #include "core/fxcodec/jpeg/jpegmodule.h"
 #include "core/fxcodec/jpx/cjpx_decoder.h"
 #include "core/fxcodec/scanlinedecoder.h"
@@ -268,12 +269,20 @@ CPDF_DIB::LoadState CPDF_DIB::ContinueLoadDIBBase(PauseIndicatorIface* pPause) {
   FXCODEC_STATUS iDecodeStatus;
   if (!jbig_2context_) {
     jbig_2context_ = std::make_unique<Jbig2Context>();
+    JBig2_DocumentContext* codec_context = document_->GetOrCreateCodecContext();
+    uint64_t global_key = 0;
     if (stream_acc_->GetImageParam()) {
       RetainPtr<const CPDF_Stream> pGlobals =
           stream_acc_->GetImageParam()->GetStreamFor("JBIG2Globals");
       if (pGlobals) {
-        global_acc_ = pdfium::MakeRetain<CPDF_StreamAcc>(std::move(pGlobals));
-        global_acc_->LoadAllDataFiltered();
+        global_key = pGlobals->KeyForCache();
+        // Loading and decoding the globals stream is expensive, and the codec
+        // context keeps the parsed result of recently used ones, so only load
+        // it when the codec context does not have it yet.
+        if (!codec_context->HasGlobalSegments(global_key)) {
+          global_acc_ = pdfium::MakeRetain<CPDF_StreamAcc>(std::move(pGlobals));
+          global_acc_->LoadAllDataFiltered();
+        }
       }
     }
     uint64_t nSrcKey = 0;
@@ -282,18 +291,15 @@ CPDF_DIB::LoadState CPDF_DIB::ContinueLoadDIBBase(PauseIndicatorIface* pPause) {
       pSrcSpan = stream_acc_->GetSpan();
       nSrcKey = stream_acc_->KeyForCache();
     }
-    uint64_t nGlobalKey = 0;
     pdfium::span<const uint8_t> pGlobalSpan;
     if (global_acc_) {
       pGlobalSpan = global_acc_->GetSpan();
-      nGlobalKey = global_acc_->KeyForCache();
     }
     const bool reject_large_regions_when_fuzzing = false;
     iDecodeStatus = Jbig2Decoder::StartDecode(
-        jbig_2context_.get(), document_->GetOrCreateCodecContext(), GetWidth(),
-        GetHeight(), pSrcSpan, nSrcKey, pGlobalSpan, nGlobalKey,
-        cached_bitmap_->GetWritableBuffer(), cached_bitmap_->GetPitch(), pPause,
-        reject_large_regions_when_fuzzing);
+        jbig_2context_.get(), codec_context, GetWidth(), GetHeight(), pSrcSpan,
+        nSrcKey, pGlobalSpan, global_key, cached_bitmap_->GetWritableBuffer(),
+        cached_bitmap_->GetPitch(), pPause, reject_large_regions_when_fuzzing);
   } else {
     iDecodeStatus = Jbig2Decoder::ContinueDecode(jbig_2context_.get(), pPause);
   }

@@ -1,0 +1,100 @@
+{{header}}
+{{object 1 0}} <<
+  /Type /Catalog
+  /Pages 2 0 R
+>>
+endobj
+{{object 2 0}} <<
+  /Type /Pages
+  /Count 1
+  /Kids [3 0 R]
+>>
+endobj
+{{object 3 0}} <<
+  /Type /Page
+  /Parent 2 0 R
+  /Contents 4 0 R
+  /MediaBox [0 0 798 400]
+  /Resources <<
+    /XObject <<
+      /Im1 5 0 R
+      /Im2 6 0 R
+    >>
+  >>
+>>
+endobj
+{{object 4 0}} <<
+  {{streamlen}}
+>>
+stream
+q
+399 0 0 400 0 0 cm
+/Im1 Do
+Q
+q
+399 0 0 400 399 0 cm
+/Im2 Do
+Q
+endstream
+endobj
+{{object 5 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /Width 399
+  /Height 400
+  /BitsPerComponent 1
+  /ColorSpace /DeviceGray
+  /Filter [/ASCIIHexDecode /JBIG2Decode]
+  /DecodeParms [null << /JBIG2Globals 7 0 R >>]
+  {{streamlen}}
+>>
+stream
+00000000300001000000130000018f00000190000000000000000001000000000003002301010000
+0056030003fffdff02fefefe000000010000000114cf847bc81f65c6aa0c443d35d309e3fb916e02
+26f38a3366d636b6c66a6a727ef2ad29c7ed7a7e13689a49e90a1fe54ea8301189fb49f30a3542ff
+0afe8643c494ffac000000040061010203010000008c010003fffdff02fefefe0000000400000001
+0e82eacd803de2b4fba7fc8f38832f892c08c6b6865dbc7757eb6573591e5aafe026e8cb1aa36697
+e62afceb03fab89915ef748cef2da737fedef662aba0a2c58624422bcef90ae3f4b9bf367846ad6d
+12c23210d4c5001ac4e1a809e5f5e23ffcbb8954d56ba45f46f77b5a1e774f03a70f8bfa2f1e751f
+ffac0000000507200401000000270000018f0000019000000000000000000000180000000488fad8
+d3e468b0f4fb1db57a8ff7ffac
+endstream
+endobj
+{{object 6 0}} <<
+  /Type /XObject
+  /Subtype /Image
+  /Width 399
+  /Height 400
+  /BitsPerComponent 1
+  /ColorSpace /DeviceGray
+  /Filter [/ASCIIHexDecode /JBIG2Decode]
+  /DecodeParms [null << /JBIG2Globals 7 0 R >>]
+  {{streamlen}}
+>>
+stream
+00000000300001000000130000018f00000190000000000000000001000000000003002301010000
+0056030003fffdff02fefefe000000010000000114cf847bc81f65c6aa0c443d35d309e3fb916e02
+26f38a3366d636b6c66a6a727ef2ad29c7ed7a7e13689a49e90a1fe54ea8301189fb49f30a3542ff
+0afe8643c494ffac000000040061010203010000008c010003fffdff02fefefe0000000400000001
+0e82eacd803de2b4fba7fc8f38832f892c08c6b6865dbc7757eb6573591e5aafe026e8cb1aa36697
+e62afceb03fab89915ef748cef2da737fedef662aba0a2c58624422bcef90ae3f4b9bf367846ad6d
+12c23210d4c5001ac4e1a809e5f5e23ffcbb8954d56ba45f46f77b5a1e774f03a70f8bfa2f1e751f
+ffac0000000507200401000000270000018f0000019000000000000000000000180000000488fad8
+d3e468b0f4fb1db57a8ff7ffac
+endstream
+endobj
+{{object 7 0}} <<
+  /Filter /ASCIIHexDecode
+  {{streamlen}}
+>>
+stream
+0000000100010000000038020003fffdff02fefefe000000010000000127835e30a550903049ee92
+193d3400c56134b4e98efe5b5e6cf481ccbf7f2d122ea72957ffac00000002002301000000002a01
+0003fffdff02fefefe0000000100000001278351aa086db012eb61839050b7ae5bbe17abcc566fff
+ac
+endstream
+endobj
+{{xref}}
+{{trailer}}
+{{startxref}}
+%%EOF

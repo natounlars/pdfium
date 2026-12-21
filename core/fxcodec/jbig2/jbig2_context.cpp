@@ -50,6 +50,17 @@ JBig2ComposeOp GetComposeOp(uint8_t flags) {
   return static_cast<JBig2ComposeOp>(flags & 0x03);
 }
 
+CJBig2_Segment* FindSegment(
+    const std::vector<std::unique_ptr<CJBig2_Segment>>& segments,
+    uint32_t number) {
+  for (const auto& segment : segments) {
+    if (segment->number_ == number) {
+      return segment.get();
+    }
+  }
+  return nullptr;
+}
+
 }  // namespace
 
 // Implement a very small least recently used (LRU) cache. It is very
@@ -63,19 +74,42 @@ static const size_t kSymbolDictCacheMaxSize = 2;
 static_assert(kSymbolDictCacheMaxSize > 0,
               "Symbol Dictionary Cache must have non-zero size");
 
+CJBig2_GlobalSegments::CJBig2_GlobalSegments(
+    std::vector<std::unique_ptr<CJBig2_Segment>> segments)
+    : segments_(std::move(segments)) {}
+
+CJBig2_GlobalSegments::~CJBig2_GlobalSegments() = default;
+
+CJBig2_Segment* CJBig2_GlobalSegments::FindSegmentByNumber(
+    uint32_t number) const {
+  return FindSegment(segments_, number);
+}
+
+// static
+RetainPtr<CJBig2_GlobalSegments> CJBig2_Context::ParseGlobals(
+    pdfium::span<const uint8_t> global_span,
+    uint64_t global_key,
+    std::list<CJBig2_CachePair>* symbol_dict_cache) {
+  CJBig2_Context context(global_span, global_key, symbol_dict_cache, true);
+  // Global streams hold dictionaries and tables, which cannot be decoded
+  // incrementally, so there is no point in pausing.
+  if (context.DecodeSequential(/*pPause=*/nullptr) != JBig2_Result::kSuccess) {
+    return nullptr;
+  }
+  // Everything that page contexts look up lives in the parsed segments.
+  return pdfium::MakeRetain<CJBig2_GlobalSegments>(
+      std::move(context.segment_list_));
+}
+
 // static
 std::unique_ptr<CJBig2_Context> CJBig2_Context::Create(
-    pdfium::span<const uint8_t> pGlobalSpan,
-    uint64_t global_key,
+    RetainPtr<CJBig2_GlobalSegments> global_segments,
     pdfium::span<const uint8_t> pSrcSpan,
     uint64_t src_key,
     std::list<CJBig2_CachePair>* pSymbolDictCache) {
   auto result = pdfium::WrapUnique(
       new CJBig2_Context(pSrcSpan, src_key, pSymbolDictCache, false));
-  if (!pGlobalSpan.empty()) {
-    result->global_context_ = pdfium::WrapUnique(
-        new CJBig2_Context(pGlobalSpan, global_key, pSymbolDictCache, true));
-  }
+  result->global_segments_ = std::move(global_segments);
   return result;
 }
 
@@ -146,13 +180,6 @@ bool CJBig2_Context::GetFirstPage(pdfium::span<uint8_t> pBuf,
                                   int32_t height,
                                   int32_t stride,
                                   PauseIndicatorIface* pPause) {
-  if (global_context_) {
-    JBig2_Result nRet = global_context_->DecodeSequential(pPause);
-    if (nRet != JBig2_Result::kSuccess) {
-      processing_status_ = FXCODEC_STATUS::kError;
-      return nRet == JBig2_Result::kSuccess;
-    }
-  }
   pause_step_ = 0;
   page_ = std::make_unique<CJBig2_Image>(width, height, stride, pBuf);
   buf_specified_ = true;
@@ -191,18 +218,13 @@ bool CJBig2_Context::Continue(PauseIndicatorIface* pPause) {
 }
 
 CJBig2_Segment* CJBig2_Context::FindSegmentByNumber(uint32_t dwNumber) {
-  if (global_context_) {
-    CJBig2_Segment* pSeg = global_context_->FindSegmentByNumber(dwNumber);
+  if (global_segments_) {
+    CJBig2_Segment* pSeg = global_segments_->FindSegmentByNumber(dwNumber);
     if (pSeg) {
       return pSeg;
     }
   }
-  for (const auto& pSeg : segment_list_) {
-    if (pSeg->number_ == dwNumber) {
-      return pSeg.get();
-    }
-  }
-  return nullptr;
+  return FindSegment(segment_list_, dwNumber);
 }
 
 CJBig2_Segment* CJBig2_Context::FindReferredTableSegmentByIndex(

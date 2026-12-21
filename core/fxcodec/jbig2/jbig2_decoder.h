@@ -46,6 +46,9 @@ class Jbig2Decoder {
       uint32_t height,
       pdfium::span<const uint8_t> src_span,
       uint64_t src_key,
+      // `global_span` may be empty when `pJbig2DocumentContext` already has
+      // the parsed globals for `global_key`, see
+      // JBig2_DocumentContext::HasGlobalSegments().
       pdfium::span<const uint8_t> global_span,
       uint64_t global_key,
       pdfium::span<uint8_t> dest_buf,
