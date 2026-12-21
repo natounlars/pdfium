@@ -430,6 +430,17 @@ bool CPDF_Document::IsModifiedAPStream(const CPDF_Stream* stream) const {
          pdfium::Contains(modified_apstream_ids_, stream->GetObjNum());
 }
 
+void CPDF_Document::MarkObjectAsUnshared(uint32_t objnum) {
+  CHECK(objnum);
+  CHECK_NE(objnum, CPDF_Object::kInvalidObjNum);
+  unshared_object_ids_.insert(objnum);
+}
+
+bool CPDF_Document::IsUnsharedObject(const CPDF_Object* obj) const {
+  return obj && obj->GetObjNum() != 0 &&
+         pdfium::Contains(unshared_object_ids_, obj->GetObjNum());
+}
+
 int CPDF_Document::GetPageIndex(uint32_t objnum) {
   uint32_t skip_count = 0;
   bool bSkipped = false;
@@ -522,6 +533,7 @@ RetainPtr<CPDF_Dictionary> CPDF_Document::CreateNewPage(int iPage) {
     DeleteIndirectObject(dwObjNum);
     return nullptr;
   }
+  MarkObjectAsUnshared(dwObjNum);
   return dict;
 }
 

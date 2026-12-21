@@ -5873,7 +5873,5 @@ TEST_F(FPDFEditEmbedderTest,
   EXPECT_EQ(page1_display_list, RenderPageToDisplayList(saved_page1.get()));
   ScopedSavedPage saved_page2 = LoadScopedSavedPage(1);
   ASSERT_TRUE(saved_page2);
-  // TODO(crbug.com/571984145): Should be the same as `page2_display_list`.
-  // Page 2 uses the content stream that got rewritten for page 1.
-  EXPECT_NE(page2_display_list, RenderPageToDisplayList(saved_page2.get()));
+  VerifySavedRenderingWithDisplayList(saved_page2.get(), "hello_world");
 }
