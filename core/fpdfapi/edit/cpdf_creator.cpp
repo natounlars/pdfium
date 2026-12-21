@@ -13,6 +13,7 @@
 #include <map>
 #include <set>
 #include <utility>
+#include <vector>
 
 #include "core/fpdfapi/edit/cpdf_fontsubsetter.h"
 #include "core/fpdfapi/parser/cpdf_array.h"
@@ -127,6 +128,11 @@ bool OutputIndex(IFX_ArchiveStream* archive, FX_FILESIZE offset) {
          archive->WriteByte(0);
 }
 
+bool IsFromFile(const CPDF_Parser* parser, uint32_t objnum) {
+  return parser && parser->IsValidObjectNumber(objnum) &&
+         !parser->IsObjectFree(objnum);
+}
+
 // Appends the numbers of the objects that `object` references to `objnums`.
 void AppendReferencedObjects(RetainPtr<const CPDF_Object> object,
                              std::vector<uint32_t>& objnums) {
@@ -151,6 +157,45 @@ std::set<uint32_t> GetReachableObjects(const CPDF_Document* document,
     }
   }
   return reachable_objects;
+}
+
+bool WritesUnmodifiedObjects(const CPDF_Parser* parser) {
+  // Without a cross-reference section to append to, the save writes one that
+  // lists every object by file offset. An object in an object stream has no
+  // offset.
+  if (parser->GetLastXRefOffset() == 0) {
+    return true;
+  }
+
+  // The save writes objects and references at generation 0. An object that is
+  // not written keeps its generation number.
+  return parser->HasNonZeroGenerationNumber();
+}
+
+std::set<uint32_t> GetObjectsForIncrementalSave(const CPDF_Document* document,
+                                                const CPDF_Parser* parser) {
+  const bool writes_unmodified_objects = WritesUnmodifiedObjects(parser);
+  std::set<uint32_t> objects_to_write;
+  std::vector<uint32_t> pending;
+  AppendReferencedObjects(pdfium::WrapRetain(parser->GetTrailer()), pending);
+  for (const auto& [objnum, object] : *document) {
+    if (object->GetObjNum() == CPDF_Object::kInvalidObjNum ||
+        !IsFromFile(parser, objnum)) {
+      continue;
+    }
+    if (writes_unmodified_objects || object->HasModifications()) {
+      objects_to_write.insert(objnum);
+      AppendReferencedObjects(object, pending);
+    }
+  }
+  while (!pending.empty()) {
+    const uint32_t objnum = pending.back();
+    pending.pop_back();
+    if (!IsFromFile(parser, objnum) && objects_to_write.insert(objnum).second) {
+      AppendReferencedObjects(document->GetIndirectObject(objnum), pending);
+    }
+  }
+  return objects_to_write;
 }
 
 }  // namespace
@@ -215,7 +260,7 @@ bool CPDF_Creator::WriteOldObjs() {
   }
 
   for (uint32_t objnum = cur_obj_num_; objnum <= nLastObjNum; ++objnum) {
-    if (!pdfium::Contains(referenced_objects_, objnum)) {
+    if (!pdfium::Contains(objects_to_write_, objnum)) {
       continue;
     }
     if (!WriteOldIndirectObject(objnum)) {
@@ -251,24 +296,10 @@ bool CPDF_Creator::WriteNewObjs() {
 }
 
 void CPDF_Creator::InitNewObjNumOffsets() {
-  auto is_from_file = [this](uint32_t objnum) {
-    return parser_ && parser_->IsValidObjectNumber(objnum) &&
-           !parser_->IsObjectFree(objnum);
-  };
-
   if (is_incremental_) {
-    // Every loaded object from the file is written again, and so is anything
-    // that those objects or the trailer lead to.
-    std::vector<uint32_t> roots;
-    AppendReferencedObjects(pdfium::WrapRetain(parser_->GetTrailer()), roots);
-    for (const auto& pair : *document_) {
-      if (is_from_file(pair.first)) {
-        roots.push_back(pair.first);
-      }
-    }
-    referenced_objects_ = GetReachableObjects(document_, std::move(roots));
+    objects_to_write_ = GetObjectsForIncrementalSave(document_, parser_);
   } else if (parser_) {
-    referenced_objects_ = GetObjectsWithReferences(document_);
+    objects_to_write_ = GetObjectsWithReferences(document_);
   } else {
     // The trailer that WriteDoc_Stage4() writes references /Root and /Info.
     std::vector<uint32_t> roots = {document_->GetRoot()->GetObjNum()};
@@ -276,7 +307,7 @@ void CPDF_Creator::InitNewObjNumOffsets() {
     if (info) {
       roots.push_back(info->GetObjNum());
     }
-    referenced_objects_ = GetReachableObjects(document_, std::move(roots));
+    objects_to_write_ = GetReachableObjects(document_, std::move(roots));
   }
 
   for (const auto& pair : *document_) {
@@ -286,10 +317,10 @@ void CPDF_Creator::InitNewObjNumOffsets() {
     }
 
     // WriteOldObjs() writes the objects from the file.
-    if (!is_incremental_ && is_from_file(objnum)) {
+    if (!is_incremental_ && IsFromFile(parser_, objnum)) {
       continue;
     }
-    if (!pdfium::Contains(referenced_objects_, objnum)) {
+    if (!pdfium::Contains(objects_to_write_, objnum)) {
       continue;
     }
     new_obj_num_array_.insert(
@@ -430,7 +461,9 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage3() {
         cur_obj_num_ = 1;
         stage_ = Stage::kWriteXrefsNotIncremental81;
       } else {
-        if (!archive_->WriteString("xref\r\n")) {
+        // A cross-reference section has at least one subsection.
+        if (!archive_->WriteString(
+                new_obj_num_array_.empty() ? "xref\r\n0 0\r\n" : "xref\r\n")) {
           return Stage::kInvalid;
         }
 

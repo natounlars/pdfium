@@ -193,6 +193,15 @@ bool CPDF_Parser::IsObjectFree(uint32_t objnum) const {
   return !info || info->type == ObjectType::kFree;
 }
 
+bool CPDF_Parser::HasNonZeroGenerationNumber() const {
+  for (const auto& [objnum, info] : cross_ref_table_->objects_info()) {
+    if (info.type == ObjectType::kNormal && info.gennum != 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
 bool CPDF_Parser::InitSyntaxParser(RetainPtr<CPDF_ReadValidator> validator) {
   const std::optional<FX_FILESIZE> header_offset = GetHeaderOffset(validator);
   if (!header_offset.has_value()) {

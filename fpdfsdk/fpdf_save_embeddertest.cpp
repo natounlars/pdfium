@@ -40,11 +40,14 @@
 #include "testing/utils/file_util.h"
 #include "testing/utils/path_service.h"
 
+using testing::AnyOf;
 using testing::Contains;
-using testing::ElementsAre;
+using testing::Each;
 using testing::ElementsAreArray;
+using testing::Eq;
 using testing::Ge;
 using testing::HasSubstr;
+using testing::IsEmpty;
 using testing::IsSupersetOf;
 using testing::Not;
 using testing::StartsWith;
@@ -189,10 +192,8 @@ TEST_F(FPDFSaveEmbedderTest, SaveSimpleDocIncremental) {
   EXPECT_THAT(GetString(), StartsWith("%PDF-1.7\n%\xa0\xf2\xa4\xf4"));
 
   const std::string update = GetIncrementalUpdate("hello_world.pdf");
-  // TODO(crbug.com/571984145): Should start with "xref\r\n0 0\r\ntrailer\r\n"
-  // and write no objects. Unmodified loaded objects 1 and 2 are written.
-  EXPECT_THAT(update, StartsWith("1 0 obj\r\n"));
-  EXPECT_THAT(GetDefinedObjectNumbers(update), ElementsAre(1u, 2u));
+  EXPECT_THAT(update, StartsWith("xref\r\n0 0\r\ntrailer\r\n"));
+  EXPECT_THAT(GetDefinedObjectNumbers(update), IsEmpty());
   VerifySavedDocumentWithDisplayList("hello_world");
 }
 
@@ -423,10 +424,8 @@ TEST_F(FPDFSaveEmbedderTest, IncrementalSaveAfterRenderingWritesNoObjects) {
   }
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
-  // TODO(crbug.com/571984145): Should be empty. All loaded objects from the
-  // file are written even though none were modified.
   EXPECT_THAT(GetDefinedObjectNumbers(GetIncrementalUpdate("hello_world.pdf")),
-              ElementsAre(1u, 2u, 3u, 4u, 5u, 6u));
+              IsEmpty());
   VerifySavedDocumentWithDisplayList("hello_world");
 }
 
@@ -440,10 +439,8 @@ TEST_F(FPDFSaveEmbedderTest, IncrementalSaveWithoutChangesXRefStream) {
   }
 
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
-  // TODO(crbug.com/571984145): Should be empty. All loaded objects from the
-  // file are written even though none were modified.
   EXPECT_THAT(GetDefinedObjectNumbers(GetIncrementalUpdate("bug_1399.pdf")),
-              ElementsAre(1u, 2u, 4u, 5u, 12u, 13u));
+              IsEmpty());
 
   ScopedSavedDoc saved_document = OpenScopedSavedDocument();
   ASSERT_TRUE(saved_document);
@@ -471,11 +468,7 @@ TEST_F(FPDFSaveEmbedderTest, IncrementalSaveWritesOnlyChangedObjects) {
   const std::vector<uint32_t> written_objects =
       GetDefinedObjectNumbers(GetIncrementalUpdate("rectangles.pdf"));
   EXPECT_THAT(written_objects, Contains(3u));
-  // TODO(crbug.com/571984145): Should only contain object 3 and new objects
-  // (>= `first_new_objnum`). Unmodified loaded objects 1, 2, and 4 are also
-  // written.
-  EXPECT_THAT(written_objects, IsSupersetOf({1u, 2u, 4u}));
-  EXPECT_THAT(written_objects, Contains(Ge(first_new_objnum)));
+  EXPECT_THAT(written_objects, Each(AnyOf(Eq(3u), Ge(first_new_objnum))));
 
   ScopedSavedDoc saved_document = OpenScopedSavedDocument();
   ASSERT_TRUE(saved_document);
