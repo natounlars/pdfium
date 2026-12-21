@@ -35,6 +35,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f2d754_7bf7c672",
+        "filename": "core/fxge/agg/cfx_agg_devicedriver.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-12-21T12:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e882d9_fb73b8bc",
+      "revId": "2163bd55e87d344a4a6627d835bfd6854032184f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46002e4a_0e582d23",
@@ -58,6 +76,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54115303_4fdcd777",
+        "filename": "core/fxge/agg/cfx_agg_devicedriver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-12-21T12:37:42Z",
+      "side": 1,
+      "message": "Ack, removed its occurences",
+      "parentUuid": "46002e4a_0e582d23",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "2163bd55e87d344a4a6627d835bfd6854032184f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2341cb_173e8073",
@@ -71,6 +113,24 @@
       "writtenOn": "2026-12-19T01:18:48Z",
       "side": 1,
       "message": "Why do some of these tests need to instantiate CFX_AggDeviceDriver? Why not just test CompositeSpanARGBSimd() directly?",
+      "revId": "2163bd55e87d344a4a6627d835bfd6854032184f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f9a1ce_0e0938be",
+        "filename": "core/fxge/agg/cfx_agg_devicedriver_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-12-21T12:37:42Z",
+      "side": 1,
+      "message": "The CFX_AggDeviceDriver tests were to check the callsite changes. But they are not necessary, so removed them and made rgb byte order to use the kernel.",
+      "parentUuid": "5d2341cb_173e8073",
       "revId": "2163bd55e87d344a4a6627d835bfd6854032184f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
