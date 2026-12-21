@@ -22,7 +22,9 @@
 #include "core/fpdfapi/parser/cpdf_encryptor.h"
 #include "core/fpdfapi/parser/cpdf_flateencoder.h"
 #include "core/fpdfapi/parser/cpdf_number.h"
+#include "core/fpdfapi/parser/cpdf_object_walker.h"
 #include "core/fpdfapi/parser/cpdf_parser.h"
+#include "core/fpdfapi/parser/cpdf_reference.h"
 #include "core/fpdfapi/parser/cpdf_security_handler.h"
 #include "core/fpdfapi/parser/cpdf_string.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
@@ -125,6 +127,32 @@ bool OutputIndex(IFX_ArchiveStream* archive, FX_FILESIZE offset) {
          archive->WriteByte(0);
 }
 
+// Appends the numbers of the objects that `object` references to `objnums`.
+void AppendReferencedObjects(RetainPtr<const CPDF_Object> object,
+                             std::vector<uint32_t>& objnums) {
+  CPDF_ObjectWalker walker(std::move(object));
+  while (RetainPtr<const CPDF_Object> child = walker.GetNext()) {
+    if (const CPDF_Reference* reference = child->AsReference()) {
+      objnums.push_back(reference->GetRefObjNum());
+    }
+  }
+}
+
+// Returns the numbers of the objects reachable from `roots`. Does not load
+// objects, so it only follows references to the ones in memory.
+std::set<uint32_t> GetReachableObjects(const CPDF_Document* document,
+                                       std::vector<uint32_t> roots) {
+  std::set<uint32_t> reachable_objects;
+  while (!roots.empty()) {
+    const uint32_t objnum = roots.back();
+    roots.pop_back();
+    if (reachable_objects.insert(objnum).second) {
+      AppendReferencedObjects(document->GetIndirectObject(objnum), roots);
+    }
+  }
+  return reachable_objects;
+}
+
 }  // namespace
 
 CPDF_Creator::CPDF_Creator(CPDF_Document* doc,
@@ -186,22 +214,13 @@ bool CPDF_Creator::WriteOldObjs() {
     return true;
   }
 
-  const std::set<uint32_t> objects_with_refs =
-      GetObjectsWithReferences(document_);
-  uint32_t last_object_number_written = 0;
   for (uint32_t objnum = cur_obj_num_; objnum <= nLastObjNum; ++objnum) {
-    if (!pdfium::Contains(objects_with_refs, objnum)) {
+    if (!pdfium::Contains(referenced_objects_, objnum)) {
       continue;
     }
     if (!WriteOldIndirectObject(objnum)) {
       return false;
     }
-    last_object_number_written = objnum;
-  }
-  // If there are no new objects to write, then adjust `last_obj_num_` if
-  // needed to reflect the actual last object number.
-  if (new_obj_num_array_.empty()) {
-    last_obj_num_ = last_object_number_written;
   }
   return true;
 }
@@ -232,14 +251,45 @@ bool CPDF_Creator::WriteNewObjs() {
 }
 
 void CPDF_Creator::InitNewObjNumOffsets() {
+  auto is_from_file = [this](uint32_t objnum) {
+    return parser_ && parser_->IsValidObjectNumber(objnum) &&
+           !parser_->IsObjectFree(objnum);
+  };
+
+  if (is_incremental_) {
+    // Every loaded object from the file is written again, and so is anything
+    // that those objects or the trailer lead to.
+    std::vector<uint32_t> roots;
+    AppendReferencedObjects(pdfium::WrapRetain(parser_->GetTrailer()), roots);
+    for (const auto& pair : *document_) {
+      if (is_from_file(pair.first)) {
+        roots.push_back(pair.first);
+      }
+    }
+    referenced_objects_ = GetReachableObjects(document_, std::move(roots));
+  } else if (parser_) {
+    referenced_objects_ = GetObjectsWithReferences(document_);
+  } else {
+    // The trailer that WriteDoc_Stage4() writes references /Root and /Info.
+    std::vector<uint32_t> roots = {document_->GetRoot()->GetObjNum()};
+    RetainPtr<const CPDF_Dictionary> info = document_->GetInfo();
+    if (info) {
+      roots.push_back(info->GetObjNum());
+    }
+    referenced_objects_ = GetReachableObjects(document_, std::move(roots));
+  }
+
   for (const auto& pair : *document_) {
     const uint32_t objnum = pair.first;
     if (pair.second->GetObjNum() == CPDF_Object::kInvalidObjNum) {
       continue;
     }
 
-    if (!is_incremental_ && parser_ && parser_->IsValidObjectNumber(objnum) &&
-        !parser_->IsObjectFree(objnum)) {
+    // WriteOldObjs() writes the objects from the file.
+    if (!is_incremental_ && is_from_file(objnum)) {
+      continue;
+    }
+    if (!pdfium::Contains(referenced_objects_, objnum)) {
       continue;
     }
     new_obj_num_array_.insert(
@@ -328,11 +378,23 @@ CPDF_Creator::Stage CPDF_Creator::WriteDoc_Stage2() {
       return Stage::kInvalid;
     }
 
+    // Unreferenced objects are not written, so the last object number in the
+    // file can be lower than the last one in the document. An incremental save
+    // with a cross-reference stream numbers that stream after the document's
+    // last object, so `last_obj_num_` stays as is.
+    if (!is_incremental_ || !parser_->IsXRefStream()) {
+      last_obj_num_ = is_incremental_ ? parser_->GetLastObjNum() : 0;
+      if (!object_offsets_.empty()) {
+        last_obj_num_ =
+            std::max(last_obj_num_, object_offsets_.rbegin()->first);
+      }
+    }
     stage_ = Stage::kWriteEncryptDict27;
   }
   if (stage_ == Stage::kWriteEncryptDict27) {
     if (encrypt_dict_ && encrypt_dict_->IsInline()) {
-      last_obj_num_ += 1;
+      // WriteDoc_Stage4() refers to this object by the same number.
+      last_obj_num_ = document_->GetLastObjNum() + 1;
       FX_FILESIZE saveOffset = archive_->CurrentOffset();
       if (!WriteIndirectObj(last_obj_num_, encrypt_dict_.Get())) {
         return Stage::kInvalid;

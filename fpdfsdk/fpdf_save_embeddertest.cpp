@@ -14,11 +14,13 @@
 
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 #include "core/fpdfapi/parser/cpdf_document.h"
+#include "core/fpdfapi/parser/cpdf_object.h"
 #include "core/fpdfapi/parser/cpdf_parser.h"
 #include "core/fpdfapi/parser/object_tree_traversal_util.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fx_coordinates.h"
 #include "core/fxcrt/fx_string.h"
+#include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
 #include "public/cpp/fpdf_scopers.h"
@@ -34,7 +36,6 @@
 #include "testing/utils/file_util.h"
 #include "testing/utils/path_service.h"
 
-using testing::ElementsAre;
 using testing::ElementsAreArray;
 using testing::HasSubstr;
 using testing::Not;
@@ -53,23 +54,16 @@ std::vector<uint32_t> GetObjectNumbers(CPDF_Document* doc) {
   return object_numbers;
 }
 
-// Returns the numbers of the objects in `saved_document` that nothing
-// references.
-std::vector<uint32_t> GetUnreferencedObjects(FPDF_DOCUMENT saved_document) {
+// Checks that every object in `saved_document` is referenced.
+void VerifyNoUnreferencedObjects(FPDF_DOCUMENT saved_document) {
   CPDF_Document* doc = CPDFDocumentFromFPDFDocument(saved_document);
-  if (!doc) {
-    ADD_FAILURE();
-    return {};
-  }
+  ASSERT_TRUE(doc);
   const std::vector<uint32_t> object_numbers = GetObjectNumbers(doc);
   const std::set<uint32_t> referenced_objects = GetObjectsWithReferences(doc);
-  std::vector<uint32_t> unreferenced_objects;
   for (uint32_t objnum : object_numbers) {
-    if (!pdfium::Contains(referenced_objects, objnum)) {
-      unreferenced_objects.push_back(objnum);
-    }
+    EXPECT_TRUE(pdfium::Contains(referenced_objects, objnum))
+        << "Object " << objnum << " is unreferenced.";
   }
-  return unreferenced_objects;
 }
 
 // Checks that /Size in the trailer of `saved_document` is one more than its
@@ -103,7 +97,7 @@ void AddPageWithText(FPDF_DOCUMENT document, int page_index) {
 class FPDFSaveEmbedderTest : public EmbedderTest {
  protected:
   // Imports the page of hello_world.pdf as the first page of document(), then
-  // removes "Hello, world!" from it, which leaves its font unreferenced.
+  // removes "Hello, world!" from it, which leaves unreferenced objects.
   void ImportAndEditHelloWorldPage() {
     ScopedFPDFDocument src_doc(FPDF_LoadDocument(
         PathService::GetTestFilePath("hello_world.pdf").c_str(), nullptr));
@@ -237,9 +231,7 @@ TEST_F(FPDFSaveEmbedderTest, SaveEditedImportedPage) {
   ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
   ScopedSavedDoc saved_document = OpenScopedSavedDocument();
   ASSERT_TRUE(saved_document);
-  // TODO(crbug.com/571984145): Should be empty. Object 6 is the font of the
-  // removed text.
-  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()), ElementsAre(6u));
+  VerifyNoUnreferencedObjects(saved_document.get());
 
   // Only the trailer references the Info dictionary.
   EXPECT_THAT(GetString(), HasSubstr("/Creator(PDFium)"));
@@ -260,10 +252,7 @@ TEST_F(FPDFSaveEmbedderTest, SaveLoadedDocAfterDeletingNewPage) {
   ScopedSavedDoc saved_document = OpenScopedSavedDocument();
   ASSERT_TRUE(saved_document);
   EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
-  // TODO(crbug.com/571984145): Should be empty. These are the objects of the
-  // deleted page.
-  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()),
-              ElementsAre(5u, 6u, 7u, 8u));
+  VerifyNoUnreferencedObjects(saved_document.get());
   VerifyTrailerSize(saved_document.get());
 }
 
@@ -279,10 +268,7 @@ TEST_F(FPDFSaveEmbedderTest, SaveNewDocAfterDeletingLastPage) {
   ScopedSavedDoc saved_document = OpenScopedSavedDocument();
   ASSERT_TRUE(saved_document);
   EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
-  // TODO(crbug.com/571984145): Should be empty. These are the objects of the
-  // deleted page.
-  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()),
-              ElementsAre(8u, 9u, 10u, 11u));
+  VerifyNoUnreferencedObjects(saved_document.get());
   VerifyTrailerSize(saved_document.get());
 }
 
@@ -294,9 +280,7 @@ TEST_F(FPDFSaveEmbedderTest, IncrementalSaveEditedImportedPage) {
   ScopedSavedDoc saved_document = OpenScopedSavedDocument();
   ASSERT_TRUE(saved_document);
   EXPECT_EQ(2, FPDF_GetPageCount(saved_document.get()));
-  // TODO(crbug.com/571984145): Should be empty. Object 7 is the font of the
-  // removed text.
-  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()), ElementsAre(7u));
+  VerifyNoUnreferencedObjects(saved_document.get());
 
   ScopedSavedPage saved_page = LoadScopedSavedPage(0);
   ASSERT_TRUE(saved_page);
@@ -314,11 +298,77 @@ TEST_F(FPDFSaveEmbedderTest, IncrementalSaveAfterDeletingNewPage) {
   ScopedSavedDoc saved_document = OpenScopedSavedDocument();
   ASSERT_TRUE(saved_document);
   EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
-  // TODO(crbug.com/571984145): Should be empty. These are the objects of the
-  // deleted page.
-  EXPECT_THAT(GetUnreferencedObjects(saved_document.get()),
-              ElementsAre(5u, 6u, 7u, 8u));
+  VerifyNoUnreferencedObjects(saved_document.get());
   VerifyTrailerSize(saved_document.get());
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveAfterDeletingOriginalPage) {
+  ASSERT_TRUE(OpenDocument("hello_world_2_pages_split_streams.pdf"));
+  CPDF_Document* cpdf_doc = CPDFDocumentFromFPDFDocument(document());
+  ASSERT_TRUE(cpdf_doc);
+  RetainPtr<const CPDF_Dictionary> page2_dict = cpdf_doc->GetPageDictionary(1);
+  ASSERT_TRUE(page2_dict);
+  const uint32_t deleted_page_objnum = page2_dict->GetObjNum();
+  ASSERT_NE(0u, deleted_page_objnum);
+
+  // Deleting an original page replaces its object with a CPDF_Null that is no
+  // longer reachable from the trailer.
+  FPDFPage_Delete(document(), 1);
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
+
+  CPDF_Document* saved_doc = CPDFDocumentFromFPDFDocument(saved_document.get());
+  ASSERT_TRUE(saved_doc);
+  RetainPtr<const CPDF_Object> deleted_page =
+      saved_doc->GetOrParseIndirectObject(deleted_page_objnum);
+  ASSERT_TRUE(deleted_page);
+  EXPECT_TRUE(deleted_page->IsNull());
+  VerifyTrailerSize(saved_document.get());
+
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  VerifySavedRenderingWithDisplayList(saved_page.get(), "hello_world");
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveAfterDeletingNewPageXRefStream) {
+  ASSERT_TRUE(OpenDocument("bug_1399.pdf"));
+  CPDF_Document* cpdf_doc = CPDFDocumentFromFPDFDocument(document());
+  ASSERT_TRUE(cpdf_doc);
+  ASSERT_TRUE(cpdf_doc->GetParser()->IsXRefStream());
+  const uint32_t first_new_objnum = cpdf_doc->GetLastObjNum() + 1;
+
+  ASSERT_NO_FATAL_FAILURE(AddPageWithText(document(), 1));
+  const uint32_t last_doc_objnum = cpdf_doc->GetLastObjNum();
+  ASSERT_GE(last_doc_objnum, first_new_objnum);
+
+  // The objects of the new page are the last ones in the document.
+  FPDFPage_Delete(document(), 1);
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
+
+  CPDF_Document* saved_doc = CPDFDocumentFromFPDFDocument(saved_document.get());
+  ASSERT_TRUE(saved_doc);
+  EXPECT_TRUE(saved_doc->GetParser()->IsXRefStream());
+  for (uint32_t objnum = first_new_objnum; objnum <= last_doc_objnum;
+       ++objnum) {
+    EXPECT_FALSE(saved_doc->GetOrParseIndirectObject(objnum));
+  }
+
+  // The incremental cross-reference stream is numbered `last_doc_objnum + 1`,
+  // so /Size must stay `last_doc_objnum + 2`.
+  const CPDF_Dictionary* trailer = saved_doc->GetParser()->GetTrailer();
+  ASSERT_TRUE(trailer);
+  EXPECT_EQ(last_doc_objnum + 2,
+            static_cast<uint32_t>(trailer->GetIntegerFor("Size")));
+
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  EXPECT_TRUE(saved_page);
 }
 
 TEST_F(FPDFSaveEmbedderTest, Bug42271133) {
