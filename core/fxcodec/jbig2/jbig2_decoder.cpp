@@ -65,8 +65,19 @@ FXCODEC_STATUS Jbig2Decoder::StartDecode(
   pJbig2Context->dest_buf_ = dest_buf;
   pJbig2Context->dest_pitch_ = dest_pitch;
   std::ranges::fill(dest_buf.first(Fx2DSizeOrDie(height, dest_pitch)), 0);
+
+  RetainPtr<CJBig2_GlobalSegments> global_segments =
+      pJBig2DocumentContext->GetGlobalSegments(global_key);
+  if (!global_segments && !global_span.empty()) {
+    global_segments = CJBig2_Context::ParseGlobals(
+        global_span, global_key, pJBig2DocumentContext->GetSymbolDictCache());
+    if (!global_segments) {
+      return FXCODEC_STATUS::kError;
+    }
+    pJBig2DocumentContext->AddGlobalSegments(global_key, global_segments);
+  }
   pJbig2Context->context_ =
-      CJBig2_Context::Create(global_span, global_key, src_span, src_key,
+      CJBig2_Context::Create(std::move(global_segments), src_span, src_key,
                              pJBig2DocumentContext->GetSymbolDictCache());
 
   if (reject_large_regions_when_fuzzing) {
