@@ -307,3 +307,23 @@ TEST_F(DocumentTest, PagesWithoutKids) {
   }
   EXPECT_FALSE(doc->GetPageDictionary(0));
 }
+
+TEST_F(DocumentTest, UnsharedObjects) {
+  auto doc = std::make_unique<CPDF_TestDocument>();
+  doc->CreateNewDoc();
+
+  EXPECT_FALSE(doc->IsUnsharedObject(nullptr));
+
+  auto inline_dict = doc->New<CPDF_Dictionary>();
+  EXPECT_FALSE(doc->IsUnsharedObject(inline_dict.Get()));
+
+  auto indirect_dict = doc->NewIndirect<CPDF_Dictionary>();
+  EXPECT_FALSE(doc->IsUnsharedObject(indirect_dict.Get()));
+
+  doc->MarkObjectAsUnshared(indirect_dict->GetObjNum());
+  EXPECT_TRUE(doc->IsUnsharedObject(indirect_dict.Get()));
+
+  RetainPtr<CPDF_Dictionary> new_page = doc->CreateNewPage(0);
+  ASSERT_TRUE(new_page);
+  EXPECT_TRUE(doc->IsUnsharedObject(new_page.Get()));
+}

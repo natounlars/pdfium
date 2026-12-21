@@ -5,7 +5,7 @@
 #ifndef CORE_FPDFAPI_EDIT_CPDF_PAGECONTENTMANAGER_H_
 #define CORE_FPDFAPI_EDIT_CPDF_PAGECONTENTMANAGER_H_
 
-#include <stdint.h>
+#include <stddef.h>
 
 #include <set>
 #include <variant>
@@ -51,10 +51,12 @@ class CPDF_PageContentManager {
 
   RetainPtr<CPDF_Stream> GetContentsStream();
   RetainPtr<CPDF_Array> GetContentsArray();
+  // Returns a mutable Contents array, cloning an unowned indirect array first
+  // so other pages sharing it are not affected.
+  RetainPtr<CPDF_Array> EnsureMutableContentsArray();
 
   UnownedPtr<CPDF_PageObjectHolder> const page_obj_holder_;
   UnownedPtr<CPDF_Document> const document_;
-  const std::set<uint32_t> objects_with_multi_refs_;
   // When holding a CPDF_Stream, the pointer may be null.
   std::variant<RetainPtr<CPDF_Stream>, RetainPtr<CPDF_Array>> contents_;
   std::set<size_t> streams_to_remove_;
