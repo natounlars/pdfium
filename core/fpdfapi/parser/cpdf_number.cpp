@@ -56,6 +56,7 @@ CPDF_Number* CPDF_Number::AsMutableNumber() {
 
 void CPDF_Number::SetString(const ByteString& str) {
   number_ = FX_Number(str.AsStringView());
+  SetModified();
 }
 
 ByteString CPDF_Number::GetString() const {

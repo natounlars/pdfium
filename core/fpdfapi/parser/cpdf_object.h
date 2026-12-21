@@ -67,9 +67,13 @@ class CPDF_Object : public Retainable {
   uint32_t GetObjNum() const { return obj_num_; }
   void SetObjNum(uint32_t objnum) { obj_num_ = objnum; }
   uint32_t GetGenNum() const { return gen_num_; }
-  void SetGenNum(uint32_t gennum) { gen_num_ = gennum; }
+  void SetGenNum(uint32_t gennum) { gen_num_ = gennum & kMaxGenNum; }
   bool IsInline() const { return obj_num_ == 0; }
   uint64_t KeyForCache() const;
+
+  // Checks nested direct objects only; does not follow references.
+  virtual bool HasModifications() const;
+  virtual void ClearModifications();
 
   virtual Type GetType() const = 0;
 
@@ -156,8 +160,17 @@ class CPDF_Object : public Retainable {
   virtual const CPDF_Dictionary* GetDictInternal() const;
   RetainPtr<CPDF_Object> CloneObjectNonCyclic(bool bDirect) const;
 
+  // Every method that changes what WriteTo() outputs must call this.
+  // CPDF_Creator uses the flag to choose the objects an incremental save
+  // writes.
+  void SetModified() { modified_ = 1; }
+
   uint32_t obj_num_ = 0;
-  uint32_t gen_num_ = 0;
+  uint32_t gen_num_ : 31 = 0;
+  uint32_t modified_ : 1 = 1;
+
+ private:
+  static constexpr uint32_t kMaxGenNum = 0x7fffffff;
 };
 
 template <typename T>
