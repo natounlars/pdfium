@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5da7179_cb024761",
+        "filename": "core/fpdfapi/page/cpdf_dib.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0c13a5_2b0171a5",
+      "range": {
+        "startLine": 273,
+        "startChar": 13,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0751bbee_f0aae65c",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-12-18T03:09:43Z",
       "side": 1,
       "message": "nit: No longer used.",
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31f0ffa_6af648ea",
+        "filename": "core/fxcodec/jbig2/jbig2_context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Used now 😛",
+      "parentUuid": "0751bbee_f0aae65c",
       "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -64,6 +106,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "028f604c_8a2e1950",
+        "filename": "core/fxcodec/jbig2/jbig2_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb02f68e_5ce2989e",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d1ddfe_4cff10ab",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-12-18T03:09:43Z",
       "side": 1,
       "message": "CJBig2_Context::Create() now takes a CJBig2_Context and returns a new CJBig2_Context. Can callers now more easily shoot themselves in the foot if they pass the global context when they should have passed this context?",
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49553a44_ee08c827",
+        "filename": "core/fxcodec/jbig2/jbig2_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d1ddfe_4cff10ab",
       "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -98,6 +182,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe33082_68954430",
+        "filename": "core/fxcodec/jbig2/jbig2_decoder.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Good idea, done, thanks.",
+      "parentUuid": "f0f352d8_ecb9b9a6",
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d796c337_c4cc0da1",
@@ -111,6 +213,24 @@
       "writtenOn": "2026-12-18T03:09:43Z",
       "side": 1,
       "message": "Since std::list::splice() does not invalidate, this variable isn\u0027t necessary. Can just `return it-\u003esecond;` after splice().",
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa91e48d_19527da6",
+        "filename": "core/fxcodec/jbig2/jbig2_document_context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d796c337_c4cc0da1",
       "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -132,6 +252,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7358ec6e_5e1b090f",
+        "filename": "core/fxcodec/jbig2/jbig2_document_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cf8e813_7d54e27c",
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50dcdc89_069e5c17",
@@ -145,6 +283,24 @@
       "writtenOn": "2026-12-18T03:09:43Z",
       "side": 1,
       "message": "Mention this updates the MRU ordering. Which helps reader understand why this is not const, and why one would call HasGlobalContext() instead of just checking if the GetGlobalContext() result is null or not.",
+      "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb340a09_9270bab7",
+        "filename": "core/fxcodec/jbig2/jbig2_document_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5475
+      },
+      "writtenOn": "2026-12-21T19:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50dcdc89_069e5c17",
       "revId": "56e4a4df71d769309a1722c51fda14cb68e5af5f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
