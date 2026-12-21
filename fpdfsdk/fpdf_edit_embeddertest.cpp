@@ -5798,23 +5798,21 @@ TEST_F(FPDFEditEmbedderTest,
     ASSERT_TRUE(FPDFPage_InsertObject(page1.get(), text_object.release()));
   }
   ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
-  // TODO(crbug.com/571984145): GenerateContent() should not parse the second
-  // page, here and below.
-  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+  EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
 
   // Modify "Goodbye, world!", which replaces its content stream.
   FPDF_PAGEOBJECT goodbye = FPDFPage_GetObject(page1.get(), 1);
   ASSERT_TRUE(goodbye);
   FPDFPageObj_Transform(goodbye, 1, 0, 0, 1, 10, 0);
   ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
-  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+  EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
 
   // Modify it again, which reuses the replacement stream.
   const uint32_t last_obj_num = cpdf_doc->GetLastObjNum();
   FPDFPageObj_Transform(goodbye, 1, 0, 0, 1, 5, 0);
   ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
   EXPECT_EQ(last_obj_num, cpdf_doc->GetLastObjNum());
-  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+  EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
 
   // Remove "Hello, world!", which removes /F1 from the resources.
   {
@@ -5823,7 +5821,7 @@ TEST_F(FPDFEditEmbedderTest,
     ASSERT_TRUE(FPDFPage_RemoveObject(page1.get(), hello.get()));
   }
   ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
-  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+  EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
 
   // Page 1 keeps its edits and page 2 renders as before after saving and
   // reloading.

@@ -6,6 +6,7 @@
 
 #include "core/fpdfapi/edit/cpdf_pagecontentgenerator.h"
 
+#include <algorithm>
 #include <map>
 #include <memory>
 #include <optional>
@@ -25,7 +26,6 @@
 #include "core/fpdfapi/page/cpdf_formobject.h"
 #include "core/fpdfapi/page/cpdf_image.h"
 #include "core/fpdfapi/page/cpdf_imageobject.h"
-#include "core/fpdfapi/page/cpdf_page.h"
 #include "core/fpdfapi/page/cpdf_path.h"
 #include "core/fpdfapi/page/cpdf_pathobject.h"
 #include "core/fpdfapi/page/cpdf_textobject.h"
@@ -38,7 +38,6 @@
 #include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fpdfapi/parser/fpdf_parser_decode.h"
 #include "core/fpdfapi/parser/fpdf_parser_utility.h"
-#include "core/fpdfapi/parser/object_tree_traversal_util.h"
 #include "core/fxcrt/check.h"
 #include "core/fxcrt/check_op.h"
 #include "core/fxcrt/containers/contains.h"
@@ -166,153 +165,67 @@ void RestoreUsedResources(
   }
 }
 
-void RemoveOrRestoreUnusedResources(
-    RetainPtr<CPDF_Dictionary> resources_dict,
-    const ResourcesMap& resources_in_use,
-    CPDF_PageObjectHolder::AllRemovedResourcesMap& all_removed_resources_map) {
-  for (const char* resource_key : kResourceKeys) {
-    auto resources_in_use_it = resources_in_use.find(resource_key);
-    const std::set<ByteString>* resource_in_use_of_current_type =
-        resources_in_use_it != resources_in_use.end()
-            ? &resources_in_use_it->second
-            : nullptr;
-
-    RetainPtr<CPDF_Dictionary> current_resource_dict =
-        resources_dict->GetMutableDictFor(resource_key);
-    if (!current_resource_dict && !resource_in_use_of_current_type) {
-      continue;
-    }
-
-    const std::vector<ByteString> keys = current_resource_dict->GetKeys();
-    CPDF_PageObjectHolder::RemovedResourceMap removed_resource_map =
-        RemoveUnusedResources(current_resource_dict, keys,
-                              resource_in_use_of_current_type);
-    if (!removed_resource_map.empty()) {
-      // Note that this may create a new entry in `all_removed_resources_map`.
-      // Only do this if `removed_resource_map` is not empty.
-      SaveUnusedResources(removed_resource_map,
-                          all_removed_resources_map[resource_key]);
-    }
-
-    // Restore in-use objects if possible. To do so, first see if there is a
-    // saved resource map to restore from.
-    auto saved_resource_map_it = all_removed_resources_map.find(resource_key);
-    if (saved_resource_map_it == all_removed_resources_map.end()) {
-      continue;
-    }
-
-    auto& saved_resource_map = saved_resource_map_it->second;
-    std::vector<ByteString> keys_to_restore = FindKeysToRestore(
-        keys, resource_in_use_of_current_type, saved_resource_map);
-    if (keys_to_restore.empty()) {
-      continue;
-    }
-
-    // Create the dictionary if needed, so there is a place to restore to.
-    if (!current_resource_dict) {
-      current_resource_dict =
-          resources_dict->SetNewFor<CPDF_Dictionary>(resource_key);
-    }
-    RestoreUsedResources(current_resource_dict, keys_to_restore,
-                         saved_resource_map);
+bool IsOwnedResources(const CPDF_Document* doc,
+                      const CPDF_PageObjectHolder* obj_holder,
+                      const CPDF_Dictionary* resources) {
+  // Inherited /Resources are not owned.
+  if (obj_holder->GetDict()->GetDirectObjectFor(
+          pdfium::page_object::kResources) != resources) {
+    return false;
   }
+  if (doc->IsUnsharedObject(resources)) {
+    return true;
+  }
+  // Inline /Resources of an unshared page have no other referrer.
+  return obj_holder->IsPage() && resources->IsInline() &&
+         doc->IsUnsharedObject(obj_holder->GetDict().Get());
 }
 
-bool IsPageResourceShared(CPDF_Document* doc,
-                          RetainPtr<const CPDF_Dictionary> page_dict,
-                          RetainPtr<const CPDF_Dictionary> resources_dict) {
-  CHECK(doc);
-  CHECK(page_dict);
-  CHECK(resources_dict);
-
-  const uint32_t resources_object_number = resources_dict->GetObjNum();
-  if (resources_object_number) {
-    // If `resources_dict` is not an inline object, then check to see if is a
-    // shared object.
-    if (pdfium::Contains(GetObjectsWithMultipleReferences(doc),
-                         resources_object_number)) {
-      return true;
-    }
+RetainPtr<CPDF_Dictionary> EnsureOwnedResources(
+    CPDF_Document* doc,
+    CPDF_PageObjectHolder* obj_holder) {
+  RetainPtr<CPDF_Dictionary> resources = obj_holder->GetMutableResources();
+  if (!resources) {
+    resources = doc->NewIndirect<CPDF_Dictionary>();
+    doc->MarkObjectAsUnshared(resources->GetObjNum());
+    obj_holder->GetMutableDict()->SetNewFor<CPDF_Reference>(
+        pdfium::page_object::kResources, doc, resources->GetObjNum());
+    obj_holder->SetResources(resources);
+    return resources;
   }
 
-  // The check above may not catch all cases. e.g. inline objects. Check all
-  // pages in the document to see if another page is using the same resources.
-  int page_dict_seen = 0;
-  int resources_dict_seen = 0;
-  for (int i = 0; i < doc->GetPageCount(); ++i) {
-    RetainPtr<CPDF_Dictionary> current_page_dict =
-        doc->GetMutablePageDictionary(i);
-    if (!current_page_dict) {
-      continue;
-    }
-
-    // Check to see if the current page's page dictionary is seen twice: Once
-    // for this page, and once for another. If the same page dictionary is in
-    // use twice, then the resource dictionary within must also be shared.
-    if (current_page_dict == page_dict) {
-      ++page_dict_seen;
-      if (page_dict_seen == 2) {
-        return true;
-      }
-    }
-
-    // Similar check as above, for the current page's resource dictionary.
-    auto page =
-        pdfium::MakeRetain<CPDF_Page>(doc, std::move(current_page_dict));
-    if (resources_dict == page->GetMutableResources()) {
-      ++resources_dict_seen;
-      if (resources_dict_seen == 2) {
-        return true;
-      }
-    }
+  if (IsOwnedResources(doc, obj_holder, resources.Get())) {
+    return resources;
   }
 
-  return false;
+  resources = ToDictionary(resources->Clone());
+  const uint32_t clone_object_number = doc->AddIndirectObject(resources);
+  doc->MarkObjectAsUnshared(clone_object_number);
+  obj_holder->SetResources(resources);
+  obj_holder->GetMutableDict()->SetNewFor<CPDF_Reference>(
+      pdfium::page_object::kResources, doc, clone_object_number);
+  return resources;
 }
 
-void CloneResourcesDictEntries(CPDF_Document* doc,
-                               RetainPtr<CPDF_Dictionary> resources_dict) {
-  struct KeyAndObject {
-    ByteString key;
-    RetainPtr<const CPDF_Object> object;
-  };
-  std::vector<KeyAndObject> entries_to_maybe_clone;
-  {
-    CPDF_DictionaryLocker locker(resources_dict);
-    for (const auto& it : locker) {
-      const ByteString& key = it.first;
-      const RetainPtr<CPDF_Object>& object = it.second;
-      // Clone resource dictionaries that may get modified. While out for
-      // self-referencing loops.
-      if (object != resources_dict &&
-          object->GetType() == CPDF_Object::kReference &&
-          pdfium::Contains(kResourceKeys, key)) {
-        RetainPtr<const CPDF_Object> direct_object = object->GetDirect();
-        if (direct_object) {
-          entries_to_maybe_clone.emplace_back(key, std::move(direct_object));
-        }
-      }
+// Returns a mutable sub-dictionary for `resource_key` inside an already owned
+// `resources_dict`, inlining an indirect dictionary entry before mutation.
+RetainPtr<CPDF_Dictionary> EnsureMutableResourceSubDict(
+    CPDF_Dictionary* resources_dict,
+    ByteStringView resource_key) {
+  RetainPtr<const CPDF_Object> entry =
+      resources_dict->GetObjectFor(resource_key);
+  if (entry && entry->IsReference()) {
+    RetainPtr<const CPDF_Object> direct_object = entry->GetDirect();
+    RetainPtr<const CPDF_Dictionary> direct_dict =
+        direct_object ? direct_object->GetDict() : nullptr;
+    if (direct_dict && direct_dict != resources_dict) {
+      RetainPtr<CPDF_Dictionary> cloned_dict =
+          ToDictionary(direct_dict->Clone());
+      resources_dict->SetFor(ByteString(resource_key), cloned_dict);
+      return cloned_dict;
     }
   }
-
-  if (entries_to_maybe_clone.empty()) {
-    return;
-  }
-
-  std::set<uint32_t> shared_objects = GetObjectsWithMultipleReferences(doc);
-  if (shared_objects.empty()) {
-    return;
-  }
-
-  // Must modify `resources_dict` after `locker` goes out of scope.
-  for (const auto& entry : entries_to_maybe_clone) {
-    if (pdfium::Contains(shared_objects, entry.object->GetObjNum())) {
-      const uint32_t clone_object_number =
-          doc->AddIndirectObject(entry.object->Clone());
-      resources_dict->SetNewFor<CPDF_Reference>(entry.key, doc,
-                                                clone_object_number);
-    }
-  }
+  return resources_dict->GetMutableDictFor(resource_key);
 }
 
 }  // namespace
@@ -481,20 +394,6 @@ void CPDF_PageContentGenerator::UpdateResourcesDict() {
     return;
   }
 
-  // Do not modify shared resource dictionaries. Give this page its own copy.
-  if (IsPageResourceShared(document_, obj_holder_->GetDict(), resources)) {
-    resources = pdfium::WrapRetain(resources->Clone()->AsMutableDictionary());
-    const uint32_t clone_object_number =
-        document_->AddIndirectObject(resources);
-    obj_holder_->SetResources(resources);
-    obj_holder_->GetMutableDict()->SetNewFor<CPDF_Reference>(
-        pdfium::page_object::kResources, document_, clone_object_number);
-  }
-
-  // Even though `resources` itself is not shared, its dictionary entries may be
-  // shared. Checked for that and clone those as well.
-  CloneResourcesDictEntries(document_, resources);
-
   ResourcesMap seen_resources;
   for (auto& page_object : page_objects_) {
     if (!page_object->IsActive()) {
@@ -506,23 +405,82 @@ void CPDF_PageContentGenerator::UpdateResourcesDict() {
     seen_resources["ExtGState"].insert(default_graphics_name_);
   }
 
-  RemoveOrRestoreUnusedResources(std::move(resources), seen_resources,
-                                 obj_holder_->all_removed_resources_map());
+  auto& all_removed_resources_map = obj_holder_->all_removed_resources_map();
+  for (const char* resource_key : kResourceKeys) {
+    auto resources_in_use_it = seen_resources.find(resource_key);
+    const std::set<ByteString>* resource_in_use_of_current_type =
+        resources_in_use_it != seen_resources.end()
+            ? &resources_in_use_it->second
+            : nullptr;
+
+    RetainPtr<const CPDF_Dictionary> current_resource_dict =
+        resources->GetDictFor(resource_key);
+    if (!current_resource_dict && !resource_in_use_of_current_type) {
+      continue;
+    }
+
+    const std::vector<ByteString> keys = current_resource_dict
+                                             ? current_resource_dict->GetKeys()
+                                             : std::vector<ByteString>();
+    const bool has_unused_key = std::ranges::any_of(
+        keys, [resource_in_use_of_current_type](const ByteString& key) {
+          return !resource_in_use_of_current_type ||
+                 !pdfium::Contains(*resource_in_use_of_current_type, key);
+        });
+
+    auto saved_resource_map_it = all_removed_resources_map.find(resource_key);
+    std::vector<ByteString> keys_to_restore;
+    if (saved_resource_map_it != all_removed_resources_map.end()) {
+      keys_to_restore = FindKeysToRestore(keys, resource_in_use_of_current_type,
+                                          saved_resource_map_it->second);
+    }
+
+    if (!has_unused_key && keys_to_restore.empty()) {
+      continue;
+    }
+
+    // Lazily copy unowned /Resources and indirect sub-dictionaries before
+    // mutating them.
+    resources = EnsureOwnedResources(document_, obj_holder_);
+    RetainPtr<CPDF_Dictionary> mutable_resource_dict =
+        EnsureMutableResourceSubDict(resources.Get(), resource_key);
+
+    if (has_unused_key) {
+      CHECK(mutable_resource_dict);
+      CPDF_PageObjectHolder::RemovedResourceMap removed_resource_map =
+          RemoveUnusedResources(mutable_resource_dict.Get(), keys,
+                                resource_in_use_of_current_type);
+      if (!removed_resource_map.empty()) {
+        // Note that this may create a new entry in `all_removed_resources_map`.
+        // Only do this if `removed_resource_map` is not empty.
+        SaveUnusedResources(removed_resource_map,
+                            all_removed_resources_map[resource_key]);
+      }
+    }
+
+    if (!keys_to_restore.empty()) {
+      // Create the dictionary if needed, so there is a place to restore to.
+      if (!mutable_resource_dict) {
+        mutable_resource_dict =
+            resources->SetNewFor<CPDF_Dictionary>(resource_key);
+      }
+      RestoreUsedResources(mutable_resource_dict.Get(), keys_to_restore,
+                           saved_resource_map_it->second);
+    }
+  }
 }
 
 ByteString CPDF_PageContentGenerator::RealizeResource(
     const CPDF_Object* pResource,
     ByteStringView type) const {
   DCHECK(pResource);
-  if (!obj_holder_->GetResources()) {
-    obj_holder_->SetResources(document_->NewIndirect<CPDF_Dictionary>());
-    obj_holder_->GetMutableDict()->SetNewFor<CPDF_Reference>(
-        pdfium::page_object::kResources, document_,
-        obj_holder_->GetResources()->GetObjNum());
-  }
-
+  RetainPtr<CPDF_Dictionary> resources =
+      EnsureOwnedResources(document_, obj_holder_);
   RetainPtr<CPDF_Dictionary> resource_dict =
-      obj_holder_->GetMutableResources()->GetOrCreateDictFor(type);
+      EnsureMutableResourceSubDict(resources.Get(), type);
+  if (!resource_dict) {
+    resource_dict = resources->SetNewFor<CPDF_Dictionary>(ByteString(type));
+  }
   const auto& all_removed_resources_map =
       obj_holder_->all_removed_resources_map();
   auto it = all_removed_resources_map.find(type);
