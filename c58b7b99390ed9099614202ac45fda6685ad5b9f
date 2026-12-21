@@ -24,6 +24,30 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5aa1de_62fd360c",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-21T16:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f23fdcf_8ccfd29f",
+      "range": {
+        "startLine": 1719,
+        "startChar": 24,
+        "endLine": 1719,
+        "endChar": 47
+      },
+      "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8f62f0_e7b679c1",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-12-15T22:13:06Z",
       "side": 1,
       "message": "ISO 32000-1:2008 section 12.3.2.2 says the first entry in the array, which is the \"page\", is an indirect reference to a page object. Here, it is inserting a number into the array.",
+      "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e18170_03e6115a",
+        "filename": "fpdfsdk/fpdf_annot.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-21T16:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8f62f0_e7b679c1",
       "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -58,6 +100,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79cecf3_5cb0d6db",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-21T16:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced91c09_60591a7a",
+      "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bebef140_28ffec58",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-12-15T22:13:06Z",
       "side": 1,
       "message": "It\u0027ll also be good to make sure the edits made with this API sticks after a FPDF_SaveAsCopy() call and reload.",
+      "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d3d01e_38b3bd84",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 3922,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-21T16:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bebef140_28ffec58",
       "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -92,6 +170,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32099e1e_dde2db56",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 3941,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-21T16:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29334548_9867420e",
+      "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2de2f5fd_e9fb3778",
@@ -105,6 +201,24 @@
       "writtenOn": "2026-12-15T22:13:06Z",
       "side": 1,
       "message": "How about separating the bad calls into a separate test case, like many existing tests for other APIs? i.e. Make a few focused test cases that tests individual aspects, instead one big test case that covers everything.",
+      "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae12798_e80ca170",
+        "filename": "fpdfsdk/fpdf_annot_embeddertest.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 3955,
+      "author": {
+        "id": 4258968
+      },
+      "writtenOn": "2026-12-21T16:44:34Z",
+      "side": 1,
+      "message": "Done - although I feel it makes it less dry.",
+      "parentUuid": "2de2f5fd_e9fb3778",
       "revId": "c58b7b99390ed9099614202ac45fda6685ad5b9f",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
