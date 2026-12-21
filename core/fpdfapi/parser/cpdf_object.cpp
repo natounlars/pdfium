@@ -34,6 +34,14 @@ uint64_t CPDF_Object::KeyForCache() const {
          static_cast<uint64_t>(gen_num_);
 }
 
+bool CPDF_Object::HasModifications() const {
+  return modified_;
+}
+
+void CPDF_Object::ClearModifications() {
+  modified_ = 0;
+}
+
 RetainPtr<CPDF_Object> CPDF_Object::GetMutableDirect() {
   return pdfium::WrapRetain(const_cast<CPDF_Object*>(GetDirectInternal()));
 }

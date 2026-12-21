@@ -6,6 +6,7 @@
 
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
 
+#include <algorithm>
 #include <set>
 #include <utility>
 
@@ -44,6 +45,19 @@ CPDF_Object::Type CPDF_Dictionary::GetType() const {
 
 CPDF_Dictionary* CPDF_Dictionary::AsMutableDictionary() {
   return this;
+}
+
+bool CPDF_Dictionary::HasModifications() const {
+  return CPDF_Object::HasModifications() ||
+         std::ranges::any_of(map_, &CPDF_Object::HasModifications,
+                             &DictMap::value_type::second);
+}
+
+void CPDF_Dictionary::ClearModifications() {
+  CPDF_Object::ClearModifications();
+  for (auto& it : map_) {
+    it.second->ClearModifications();
+  }
 }
 
 RetainPtr<CPDF_Object> CPDF_Dictionary::Clone() const {
@@ -277,13 +291,16 @@ CPDF_Object* CPDF_Dictionary::SetForInternal(const ByteString& key,
                                              RetainPtr<CPDF_Object> pObj) {
   CHECK(!IsLocked());
   if (!pObj) {
-    map_.erase(key);
+    if (map_.erase(key)) {
+      SetModified();
+    }
     return nullptr;
   }
   CHECK(pObj->IsInline());
   CHECK(!pObj->IsStream());
   CPDF_Object* pRet = pObj.Get();
   map_[MaybeIntern(key)] = std::move(pObj);
+  SetModified();
   return pRet;
 }
 
@@ -298,6 +315,7 @@ void CPDF_Dictionary::ConvertToIndirectObjectFor(
 
   pHolder->AddIndirectObject(it->second);
   it->second = it->second->MakeReference(pHolder);
+  SetModified();
 }
 
 RetainPtr<CPDF_Object> CPDF_Dictionary::RemoveFor(ByteStringView key) {
@@ -307,6 +325,7 @@ RetainPtr<CPDF_Object> CPDF_Dictionary::RemoveFor(ByteStringView key) {
     return nullptr;
   }
   auto node = map_.extract(it);
+  SetModified();
   return std::move(node.mapped());
 }
 
@@ -325,6 +344,7 @@ void CPDF_Dictionary::ReplaceKey(const ByteString& oldkey,
 
   map_[MaybeIntern(newkey)] = std::move(old_it->second);
   map_.erase(old_it);
+  SetModified();
 }
 
 void CPDF_Dictionary::SetRectFor(const ByteString& key,

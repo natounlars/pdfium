@@ -74,6 +74,7 @@ const CPDF_Object* CPDF_Reference::FastGetDirect() const {
 void CPDF_Reference::SetRef(CPDF_IndirectObjectHolder* doc, uint32_t objnum) {
   obj_list_ = doc;
   ref_obj_num_ = objnum;
+  SetModified();
 }
 
 const CPDF_Object* CPDF_Reference::GetDirectInternal() const {

@@ -32,6 +32,7 @@ int CPDF_Boolean::GetInteger() const {
 
 void CPDF_Boolean::SetString(const ByteString& str) {
   value_ = (str == "true");
+  SetModified();
 }
 
 CPDF_Boolean* CPDF_Boolean::AsMutableBoolean() {
