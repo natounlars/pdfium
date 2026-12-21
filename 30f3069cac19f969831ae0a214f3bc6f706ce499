@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a45ec5d_aad04702",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-21T12:23:40Z",
+      "side": 1,
+      "message": "Done — split as you suggested, also split CPDF_Object modification tracking out of the incremental-save CL into c/pdfium/+/168271.",
+      "parentUuid": "7af443d1_90d9a6c4",
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6ca7d6_fceb3388",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Consider adding an `FPDF_INCREMENTAL` test that deletes an original page (leaving its `CPDF_Null` replacement unreachable from the trailer in memory) to cover this loop.",
       "isAi": true,
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37645e5_f061d5e6",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-21T12:23:40Z",
+      "side": 1,
+      "message": "Done, added `IncrementalSaveAfterDeletingOriginalPage` in https://pdfium-review.googlesource.com/c/pdfium/+/168270",
+      "parentUuid": "ec6ca7d6_fceb3388",
       "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
@@ -55,6 +91,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3393e8e4_8d74a451",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-21T12:23:40Z",
+      "side": 1,
+      "message": "Done, added `IncrementalSaveAfterDeletingNewPageXRefStream` in https://pdfium-review.googlesource.com/c/pdfium/+/168270",
+      "parentUuid": "28edacce_ca275d28",
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11829208_dc84c809",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Can we fold `GetResourceKeysToUpdate()` and `RemoveOrRestoreUnusedResources()` into a single pass that clones `/Resources` and each indirect sub-dict lazily when a key needs removal or restoration?",
       "isAi": true,
+      "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725d0b14_922071fa",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-21T12:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11829208_dc84c809",
       "revId": "30f3069cac19f969831ae0a214f3bc6f706ce499",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }

@@ -19,6 +19,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1cc953_4283d595",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-21T12:23:40Z",
+      "side": 1,
+      "message": "Removed in a follow-up CL",
+      "parentUuid": "bf2c5704_f9ede5eb",
+      "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f0a2bcb_2c169f80",
@@ -54,6 +72,24 @@
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2485736_4e2f12e5",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-21T12:23:40Z",
+      "side": 1,
+      "message": "Good catch, thanks! fixed so `RealizeResource()` now uses `EnsureOwnedResources()` and `EnsureMutableResourceSubDict()` for copy-on-write before mutating",
+      "parentUuid": "c5ef3b48_c3d86ff3",
+      "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1238ade_1751acd4",
@@ -68,6 +104,24 @@
       "side": 1,
       "message": "Consider also asserting that `page_resources` and `page_fonts` did not gain `/ExtGState` or `/FXF1` (and similarly in `GenerateContentClonesSharedIndirectResourcesAndSubDicts` / `GenerateContentClonesInheritedResourcesFromPagesNode`), plus a case where an object is appended without removing existing resources.",
       "isAi": true,
+      "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9409f8f_15f56e39",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 5361088
+      },
+      "writtenOn": "2026-12-21T12:23:40Z",
+      "side": 1,
+      "message": "Done — updated existing tests to check this",
+      "parentUuid": "f1238ade_1751acd4",
       "revId": "3aed69d371783fb0c5ca10a271ba0d24347ebd3a",
       "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
     }
