@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7036192a_eaa7c738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5222209
+      },
+      "writtenOn": "2026-12-21T16:50:24Z",
+      "side": 1,
+      "message": "Please review.\n\nPerformance was benchmarked on AMD Ryzen 9950X (Zen5, linux) and Apple M5 Pro (macOS).\nPer-page render benchmark (FPDF_RenderPageBitmap() per page, geomean of the share of base time saved):\n                                          9950X     M5 Pro\n  Opaque-image PDFs, 300 dpi (24 docs)    35.1%     19.4%\n  Text-heavy documents (11 docs)           0.6%      0.0%",
+      "revId": "690b8c5532044a279e5c2b342bad1736f146fc35",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
