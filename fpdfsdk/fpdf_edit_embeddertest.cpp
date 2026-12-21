@@ -21,6 +21,7 @@
 #include "core/fpdfapi/page/cpdf_pageobject.h"
 #include "core/fpdfapi/parser/cpdf_array.h"
 #include "core/fpdfapi/parser/cpdf_dictionary.h"
+#include "core/fpdfapi/parser/cpdf_document.h"
 #include "core/fpdfapi/parser/cpdf_number.h"
 #include "core/fpdfapi/parser/cpdf_stream.h"
 #include "core/fpdfapi/parser/cpdf_stream_acc.h"
@@ -5773,4 +5774,106 @@ TEST_F(FPDFEditEmbedderTest, Bug461845674) {
   // TODO(crbug.com/461845674): The saved doc should have the same display list
   // as before saving.
   VerifySavedDocumentWithDisplayList("bug_461845674_saved");
+}
+
+TEST_F(FPDFEditEmbedderTest,
+       GenerateContentWithIndirectContentsArrayDoesNotParseOtherPages) {
+  // hello_world_2_pages_split_streams.pdf has two pages, objects 3 and 4, that
+  // share the /Contents array, object 7.
+  ASSERT_TRUE(OpenDocument("hello_world_2_pages_split_streams.pdf"));
+  CPDF_Document* cpdf_doc = CPDFDocumentFromFPDFDocument(document());
+  ASSERT_TRUE(cpdf_doc);
+
+  ScopedPage page1 = LoadScopedPage(0);
+  ASSERT_TRUE(page1);
+  EXPECT_FALSE(cpdf_doc->GetIndirectObject(4));
+
+  // Append an object, which adds a content stream.
+  {
+    ScopedFPDFPageObject text_object(
+        FPDFPageObj_NewTextObj(document(), "Helvetica", 12.0f));
+    ASSERT_TRUE(text_object);
+    ScopedFPDFWideString text = GetFPDFWideString(L"Appended");
+    ASSERT_TRUE(FPDFText_SetText(text_object.get(), text.get()));
+    ASSERT_TRUE(FPDFPage_InsertObject(page1.get(), text_object.release()));
+  }
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+  // TODO(crbug.com/571984145): GenerateContent() should not parse the second
+  // page, here and below.
+  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+
+  // Modify "Goodbye, world!", which replaces its content stream.
+  FPDF_PAGEOBJECT goodbye = FPDFPage_GetObject(page1.get(), 1);
+  ASSERT_TRUE(goodbye);
+  FPDFPageObj_Transform(goodbye, 1, 0, 0, 1, 10, 0);
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+
+  // Modify it again, which reuses the replacement stream.
+  const uint32_t last_obj_num = cpdf_doc->GetLastObjNum();
+  FPDFPageObj_Transform(goodbye, 1, 0, 0, 1, 5, 0);
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+  EXPECT_EQ(last_obj_num, cpdf_doc->GetLastObjNum());
+  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+
+  // Remove "Hello, world!", which removes /F1 from the resources.
+  {
+    ScopedFPDFPageObject hello(FPDFPage_GetObject(page1.get(), 0));
+    ASSERT_TRUE(hello);
+    ASSERT_TRUE(FPDFPage_RemoveObject(page1.get(), hello.get()));
+  }
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+  EXPECT_TRUE(cpdf_doc->GetIndirectObject(4));
+
+  // Page 1 keeps its edits and page 2 renders as before after saving and
+  // reloading.
+  const std::string page1_display_list = RenderPageToDisplayList(page1.get());
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page1 = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page1);
+  EXPECT_EQ(2, FPDFPage_CountObjects(saved_page1.get()));
+  EXPECT_EQ(page1_display_list, RenderPageToDisplayList(saved_page1.get()));
+  ScopedSavedPage saved_page2 = LoadScopedSavedPage(1);
+  ASSERT_TRUE(saved_page2);
+  VerifySavedRenderingWithDisplayList(saved_page2.get(), "hello_world");
+}
+
+TEST_F(FPDFEditEmbedderTest,
+       ModifyTextObjectWithTwoPagesSharingContentArrayAndResources) {
+  ASSERT_TRUE(OpenDocument("hello_world_2_pages_split_streams.pdf"));
+  ScopedPage page1 = LoadScopedPage(0);
+  ASSERT_TRUE(page1);
+  ScopedPage page2 = LoadScopedPage(1);
+  ASSERT_TRUE(page2);
+
+  CompareDisplayList(RenderPageToDisplayList(page1.get()), "hello_world");
+  CompareDisplayList(RenderPageToDisplayList(page2.get()), "hello_world");
+
+  // Modify the first text object on page 1 so stream 0 is rewritten with
+  // non-empty content instead of removed.
+  FPDF_PAGEOBJECT page_object = FPDFPage_GetObject(page1.get(), 0);
+  ASSERT_TRUE(page_object);
+  ASSERT_EQ(FPDF_PAGEOBJ_TEXT, FPDFPageObj_GetType(page_object));
+  FPDFPageObj_Transform(page_object, 1, 0, 0, 1, 50, 0);
+
+  ASSERT_TRUE(FPDFPage_GenerateContent(page1.get()));
+  const std::string page1_display_list = RenderPageToDisplayList(page1.get());
+  const std::string page2_display_list = RenderPageToDisplayList(page2.get());
+  EXPECT_NE(page1_display_list, page2_display_list);
+  CompareDisplayList(page2_display_list, "hello_world");
+
+  // Save and reload to verify page 2's shared content stream was not modified.
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, 0));
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page1 = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page1);
+  EXPECT_EQ(page1_display_list, RenderPageToDisplayList(saved_page1.get()));
+  ScopedSavedPage saved_page2 = LoadScopedSavedPage(1);
+  ASSERT_TRUE(saved_page2);
+  // TODO(crbug.com/571984145): Should be the same as `page2_display_list`.
+  // Page 2 uses the content stream that got rewritten for page 1.
+  EXPECT_NE(page2_display_list, RenderPageToDisplayList(saved_page2.get()));
 }
