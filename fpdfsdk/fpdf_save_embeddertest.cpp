@@ -9,6 +9,7 @@
 #include <iterator>
 #include <set>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -19,7 +20,9 @@
 #include "core/fpdfapi/parser/object_tree_traversal_util.h"
 #include "core/fxcrt/containers/contains.h"
 #include "core/fxcrt/fx_coordinates.h"
+#include "core/fxcrt/fx_extension.h"
 #include "core/fxcrt/fx_string.h"
+#include "core/fxcrt/fx_system.h"
 #include "core/fxcrt/retain_ptr.h"
 #include "core/fxcrt/span.h"
 #include "fpdfsdk/cpdfsdk_helpers.h"
@@ -27,21 +30,41 @@
 #include "public/fpdf_edit.h"
 #include "public/fpdf_ppo.h"
 #include "public/fpdf_save.h"
+#include "public/fpdf_structtree.h"
 #include "public/fpdf_text.h"
 #include "public/fpdfview.h"
 #include "testing/embedder_test.h"
 #include "testing/fx_string_testhelpers.h"
-#include "testing/gmock/include/gmock/gmock-matchers.h"
+#include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "testing/utils/file_util.h"
 #include "testing/utils/path_service.h"
 
+using testing::Contains;
+using testing::ElementsAre;
 using testing::ElementsAreArray;
+using testing::Ge;
 using testing::HasSubstr;
+using testing::IsSupersetOf;
 using testing::Not;
 using testing::StartsWith;
 
 namespace {
+
+std::vector<uint32_t> GetDefinedObjectNumbers(std::string_view data) {
+  static constexpr std::string_view kObjectStart = " 0 obj\r\n";
+  std::vector<uint32_t> object_numbers;
+  for (size_t pos = data.find(kObjectStart); pos != std::string_view::npos;
+       pos = data.find(kObjectStart, pos + 1)) {
+    size_t first_digit = pos;
+    while (first_digit > 0 && FXSYS_IsDecimalDigit(data[first_digit - 1])) {
+      --first_digit;
+    }
+    const std::string digits(data.substr(first_digit, pos - first_digit));
+    object_numbers.push_back(FXSYS_atoui(digits.c_str()));
+  }
+  return object_numbers;
+}
 
 // Returns the numbers of the objects that exist in `doc`.
 std::vector<uint32_t> GetObjectNumbers(CPDF_Document* doc) {
@@ -54,15 +77,19 @@ std::vector<uint32_t> GetObjectNumbers(CPDF_Document* doc) {
   return object_numbers;
 }
 
-// Checks that every object in `saved_document` is referenced.
-void VerifyNoUnreferencedObjects(FPDF_DOCUMENT saved_document) {
+// Checks that every object in `saved_document` numbered `first_objnum` or
+// higher is referenced.
+void VerifyNoUnreferencedObjects(FPDF_DOCUMENT saved_document,
+                                 uint32_t first_objnum = 1) {
   CPDF_Document* doc = CPDFDocumentFromFPDFDocument(saved_document);
   ASSERT_TRUE(doc);
   const std::vector<uint32_t> object_numbers = GetObjectNumbers(doc);
   const std::set<uint32_t> referenced_objects = GetObjectsWithReferences(doc);
   for (uint32_t objnum : object_numbers) {
-    EXPECT_TRUE(pdfium::Contains(referenced_objects, objnum))
-        << "Object " << objnum << " is unreferenced.";
+    if (objnum >= first_objnum) {
+      EXPECT_TRUE(pdfium::Contains(referenced_objects, objnum))
+          << "Object " << objnum << " is unreferenced.";
+    }
   }
 }
 
@@ -114,6 +141,17 @@ class FPDFSaveEmbedderTest : public EmbedderTest {
     }
     ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
   }
+
+  std::string GetIncrementalUpdate(const std::string& filename) {
+    const std::vector<uint8_t> original =
+        GetFileContents(PathService::GetTestFilePath(filename).c_str());
+    const std::string original_string(original.begin(), original.end());
+    if (original_string.empty() || !GetString().starts_with(original_string)) {
+      ADD_FAILURE() << "The saved file does not start with " << filename;
+      return std::string();
+    }
+    return GetString().substr(original_string.size());
+  }
 };
 
 TEST_F(FPDFSaveEmbedderTest, SaveSimpleDoc) {
@@ -149,9 +187,13 @@ TEST_F(FPDFSaveEmbedderTest, SaveSimpleDocIncremental) {
   EXPECT_TRUE(FPDF_SaveWithVersion(document(), this, FPDF_INCREMENTAL, 14));
   // Version gets taken as-is from input document.
   EXPECT_THAT(GetString(), StartsWith("%PDF-1.7\n%\xa0\xf2\xa4\xf4"));
-  // Additional output produced vs. non incremental.
-  // Check that the size is larger than the old, broken incremental save size.
-  EXPECT_GT(GetString().size(), 985u);
+
+  const std::string update = GetIncrementalUpdate("hello_world.pdf");
+  // TODO(crbug.com/571984145): Should start with "xref\r\n0 0\r\ntrailer\r\n"
+  // and write no objects. Unmodified loaded objects 1 and 2 are written.
+  EXPECT_THAT(update, StartsWith("1 0 obj\r\n"));
+  EXPECT_THAT(GetDefinedObjectNumbers(update), ElementsAre(1u, 2u));
+  VerifySavedDocumentWithDisplayList("hello_world");
 }
 
 TEST_F(FPDFSaveEmbedderTest, SaveSimpleDocNoIncremental) {
@@ -369,6 +411,113 @@ TEST_F(FPDFSaveEmbedderTest, IncrementalSaveAfterDeletingNewPageXRefStream) {
 
   ScopedSavedPage saved_page = LoadScopedSavedPage(0);
   EXPECT_TRUE(saved_page);
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveAfterRenderingWritesNoObjects) {
+  ASSERT_TRUE(OpenDocument("hello_world.pdf"));
+  {
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+    ASSERT_TRUE(bitmap);
+  }
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+  // TODO(crbug.com/571984145): Should be empty. All loaded objects from the
+  // file are written even though none were modified.
+  EXPECT_THAT(GetDefinedObjectNumbers(GetIncrementalUpdate("hello_world.pdf")),
+              ElementsAre(1u, 2u, 3u, 4u, 5u, 6u));
+  VerifySavedDocumentWithDisplayList("hello_world");
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveWithoutChangesXRefStream) {
+  ASSERT_TRUE(OpenDocument("bug_1399.pdf"));
+  {
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+    ScopedFPDFBitmap bitmap = RenderLoadedPage(page.get());
+    ASSERT_TRUE(bitmap);
+  }
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+  // TODO(crbug.com/571984145): Should be empty. All loaded objects from the
+  // file are written even though none were modified.
+  EXPECT_THAT(GetDefinedObjectNumbers(GetIncrementalUpdate("bug_1399.pdf")),
+              ElementsAre(1u, 2u, 4u, 5u, 12u, 13u));
+
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  EXPECT_TRUE(saved_page);
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveWritesOnlyChangedObjects) {
+  ASSERT_TRUE(OpenDocument("rectangles.pdf"));
+  const uint32_t first_new_objnum =
+      CPDFDocumentFromFPDFDocument(document())->GetLastObjNum() + 1;
+  {
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+    FPDF_PAGEOBJECT object = FPDFPage_GetObject(page.get(), 0);
+    ASSERT_TRUE(object);
+    FPDFPageObj_Transform(object, 1, 0, 0, 1, 10, 10);
+    ASSERT_TRUE(FPDFPage_GenerateContent(page.get()));
+  }
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+
+  // Object 3 is the page dictionary.
+  const std::vector<uint32_t> written_objects =
+      GetDefinedObjectNumbers(GetIncrementalUpdate("rectangles.pdf"));
+  EXPECT_THAT(written_objects, Contains(3u));
+  // TODO(crbug.com/571984145): Should only contain object 3 and new objects
+  // (>= `first_new_objnum`). Unmodified loaded objects 1, 2, and 4 are also
+  // written.
+  EXPECT_THAT(written_objects, IsSupersetOf({1u, 2u, 4u}));
+  EXPECT_THAT(written_objects, Contains(Ge(first_new_objnum)));
+
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  EXPECT_EQ(1, FPDF_GetPageCount(saved_document.get()));
+  VerifyNoUnreferencedObjects(saved_document.get(), first_new_objnum);
+  VerifyTrailerSize(saved_document.get());
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveRebuiltXRefWithObjectStream) {
+  ASSERT_TRUE(OpenDocument("embedded_images.pdf"));
+  int child_count = 0;
+  {
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+    ScopedFPDFStructTree tree(FPDF_StructTree_GetForPage(page.get()));
+    ASSERT_TRUE(tree);
+    child_count = FPDF_StructTree_CountChildren(tree.get());
+    ASSERT_GT(child_count, 0);
+  }
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+
+  ScopedSavedDoc saved_document = OpenScopedSavedDocument();
+  ASSERT_TRUE(saved_document);
+  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
+  ASSERT_TRUE(saved_page);
+  ScopedFPDFStructTree saved_tree(FPDF_StructTree_GetForPage(saved_page.get()));
+  ASSERT_TRUE(saved_tree);
+  EXPECT_EQ(child_count, FPDF_StructTree_CountChildren(saved_tree.get()));
+}
+
+TEST_F(FPDFSaveEmbedderTest, IncrementalSaveWithGenerationNumbers) {
+  static constexpr char kFilename[] = "pixel/generation_numbers2.pdf";
+  ASSERT_TRUE(OpenDocument(kFilename));
+  {
+    ScopedPage page = LoadScopedPage(0);
+    ASSERT_TRUE(page);
+  }
+
+  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
+  EXPECT_THAT(GetDefinedObjectNumbers(GetIncrementalUpdate(kFilename)),
+              IsSupersetOf({1u, 2u, 3u}));
 }
 
 TEST_F(FPDFSaveEmbedderTest, Bug42271133) {
