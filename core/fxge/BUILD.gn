@@ -204,6 +204,8 @@ source_set("fxge") {
       "agg/cfx_agg_cliprgn.h",
       "agg/cfx_agg_devicedriver.cpp",
       "agg/cfx_agg_devicedriver.h",
+      "agg/cfx_agg_devicedriver_hwy.cpp",
+      "agg/cfx_agg_devicedriver_hwy.h",
       "agg/cfx_agg_imagerenderer.cpp",
       "agg/cfx_agg_imagerenderer.h",
     ]
@@ -312,7 +314,10 @@ pdfium_unittest_source_set("unittests") {
   }
 
   if (pdf_use_agg) {
-    sources += [ "agg/cfx_agg_cliprgn_unittest.cpp" ]
+    sources += [
+      "agg/cfx_agg_cliprgn_unittest.cpp",
+      "agg/cfx_agg_devicedriver_unittest.cpp",
+    ]
   }
 
   if (pdf_enable_freetype) {

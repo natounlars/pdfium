@@ -23,6 +23,7 @@
 #include "core/fxcrt/unowned_ptr_exclusion.h"
 #include "core/fxcrt/zip.h"
 #include "core/fxge/agg/cfx_agg_cliprgn.h"
+#include "core/fxge/agg/cfx_agg_devicedriver_hwy.h"
 #include "core/fxge/agg/cfx_agg_imagerenderer.h"
 #include "core/fxge/cfx_graphstatedata.h"
 #include "core/fxge/cfx_path.h"
@@ -685,13 +686,25 @@ void CFX_AggRenderer::CompositeSpanARGB(uint8_t* dest_scan,
                                         const uint8_t* cover_scan,
                                         const uint8_t* clip_scan) {
   const auto& bgr = GetBGR();
+  UNSAFE_TODO(dest_scan += col_start * bytes_per_pixel);
+  if (!clip_scan || full_cover_) {
+    if (col_start < col_end) {
+      const size_t width = pdfium::checked_cast<size_t>(col_end - col_start);
+      // Full cover: clip is the cover, alpha * clip / 255.
+      const uint8_t* cover = full_cover_ ? clip_scan : cover_scan;
+      CompositeSpanARGBSimd(
+          ArgbToBGRAStruct(color_),
+          cover ? UNSAFE_TODO(pdfium::span(cover + col_start, width))
+                : pdfium::span<const uint8_t>(),
+          UNSAFE_TODO(pdfium::span(
+              reinterpret_cast<FX_BGRA_STRUCT<uint8_t>*>(dest_scan), width)));
+    }
+    return;
+  }
   UNSAFE_TODO({
-    dest_scan += col_start * bytes_per_pixel;
     if (rgb_byte_order_) {
       for (int col = col_start; col < col_end; col++) {
-        int src_alpha = full_cover_
-                            ? GetSrcAlpha(clip_scan, col)
-                            : GetSourceAlpha(cover_scan, clip_scan, col);
+        int src_alpha = GetSourceAlpha(cover_scan, clip_scan, col);
         if (src_alpha) {
           if (src_alpha == 255) {
             *(reinterpret_cast<uint32_t*>(dest_scan)) = color_;
@@ -714,8 +727,7 @@ void CFX_AggRenderer::CompositeSpanARGB(uint8_t* dest_scan,
       return;
     }
     for (int col = col_start; col < col_end; col++) {
-      int src_alpha = full_cover_ ? GetSrcAlpha(clip_scan, col)
-                                  : GetSourceAlpha(cover_scan, clip_scan, col);
+      int src_alpha = GetSourceAlpha(cover_scan, clip_scan, col);
       if (src_alpha) {
         if (src_alpha == 255) {
           *(reinterpret_cast<uint32_t*>(dest_scan)) = color_;
