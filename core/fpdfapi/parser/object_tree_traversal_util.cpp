@@ -196,18 +196,3 @@ std::set<uint32_t> GetObjectsWithReferences(const CPDF_Document* document) {
   }
   return results;
 }
-
-std::set<uint32_t> GetObjectsWithMultipleReferences(
-    const CPDF_Document* document) {
-  PdfReferenceGraph graph = PdfReferenceGraphBuilder(document).Build();
-  std::map<pdfium::NodeId, int> counts =
-      pdfium::CalculateReferenceCounts(graph.roots, graph.adj);
-
-  std::set<uint32_t> results;
-  for (const auto& it : counts) {
-    if (it.second > 1) {
-      results.insert(it.first);
-    }
-  }
-  return results;
-}

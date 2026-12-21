@@ -77,47 +77,7 @@ TEST_F(ObjectTreeTraversalUtilEmbedderTest,
 }
 
 TEST_F(ObjectTreeTraversalUtilEmbedderTest,
-       GetObjectsWithMultipleReferencesBasic) {
-  ASSERT_TRUE(OpenDocument("hello_world.pdf"));
-  CPDF_Document* doc = GetCPDFDocument(document());
-  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
-  EXPECT_TRUE(referenced_objects.empty());
-}
-
-TEST_F(ObjectTreeTraversalUtilEmbedderTest,
-       GetObjectsWithMultipleReferencesNewDoc) {
-  ScopedFPDFDocument new_doc(FPDF_CreateNewDocument());
-  CPDF_Document* doc = GetCPDFDocument(new_doc.get());
-  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
-  EXPECT_TRUE(referenced_objects.empty());
-}
-
-TEST_F(ObjectTreeTraversalUtilEmbedderTest,
-       GetObjectsWithMultipleReferencesCircularRefs) {
-  ASSERT_TRUE(OpenDocument("circular_viewer_ref.pdf"));
-  CPDF_Document* doc = GetCPDFDocument(document());
-  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
-  EXPECT_TRUE(referenced_objects.empty());
-}
-
-TEST_F(ObjectTreeTraversalUtilEmbedderTest,
-       GetObjectsWithMultipleReferencesSharedObjects) {
-  ASSERT_TRUE(OpenDocument("hello_world_2_pages.pdf"));
-  CPDF_Document* doc = GetCPDFDocument(document());
-  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
-  EXPECT_THAT(referenced_objects, UnorderedElementsAre(5, 6, 7));
-}
-
-TEST_F(ObjectTreeTraversalUtilEmbedderTest,
-       GetObjectsWithMultipleReferencesObjectZero) {
-  ASSERT_TRUE(OpenDocument("rectangles_object_zero.pdf"));
-  CPDF_Document* doc = GetCPDFDocument(document());
-  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
-  EXPECT_TRUE(referenced_objects.empty());
-}
-
-TEST_F(ObjectTreeTraversalUtilEmbedderTest,
-       GetObjectsWithMultipleReferencesDAGCrossEdge) {
+       BuildPdfReferenceGraphDAGCrossEdge) {
   ScopedFPDFDocument new_doc(FPDF_CreateNewDocument());
   CPDF_Document* doc = GetCPDFDocument(new_doc.get());
 
@@ -153,10 +113,6 @@ TEST_F(ObjectTreeTraversalUtilEmbedderTest,
   EXPECT_THAT(graph.adj[2], ElementsAre(obj4_num, obj5_num));
   EXPECT_THAT(graph.adj[obj4_num], ElementsAre(obj6_num));
   EXPECT_THAT(graph.adj[obj5_num], ElementsAre(obj7_num, obj4_num));
-
-  // Verify the subsequent cycle pruning and multi-reference calculation.
-  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
-  EXPECT_THAT(referenced_objects, UnorderedElementsAre(obj4_num));
 }
 
 TEST_F(ObjectTreeTraversalUtilEmbedderTest,
@@ -166,13 +122,4 @@ TEST_F(ObjectTreeTraversalUtilEmbedderTest,
   doc->GetParser()->GetMutableTrailerForTesting()->SetNewFor<CPDF_Null>("Root");
   std::set<uint32_t> referenced_objects = GetObjectsWithReferences(doc);
   EXPECT_THAT(referenced_objects, UnorderedElementsAre(1, 2, 3, 4, 5, 6));
-}
-
-TEST_F(ObjectTreeTraversalUtilEmbedderTest,
-       GetObjectsWithMultipleReferencesTrailerWithoutRoot) {
-  ASSERT_TRUE(OpenDocument("hello_world_2_pages.pdf"));
-  CPDF_Document* doc = GetCPDFDocument(document());
-  doc->GetParser()->GetMutableTrailerForTesting()->SetNewFor<CPDF_Null>("Root");
-  std::set<uint32_t> referenced_objects = GetObjectsWithMultipleReferences(doc);
-  EXPECT_THAT(referenced_objects, UnorderedElementsAre(5, 6, 7));
 }
