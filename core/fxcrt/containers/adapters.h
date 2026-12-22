@@ -10,6 +10,8 @@
 #include <iterator>
 #include <utility>
 
+#include "core/fxcrt/fx_memory.h"
+
 namespace pdfium {
 
 namespace internal {
@@ -18,6 +20,11 @@ namespace internal {
 template <typename T>
 class ReversedAdapter {
  public:
+  // Recognized as stack-allocated by Chromium's Clang plugins (including
+  // blink-gc-plugin), allowing Reversed() over containers of GCed/Member types.
+  using IsStackAllocatedTypeMarker [[maybe_unused]] = int;
+  FX_STACK_ALLOCATED();
+
   using Iterator = decltype(std::rbegin(std::declval<T&>()));
 
   explicit ReversedAdapter(T& t) : t_(t) {}
