@@ -102,28 +102,23 @@ config("pdfium_common_config") {
     }
 
     if (pdf_enable_xfa) {
-      # Catch general misuse of cppgc in XFA.
-      cflags += [
-        "-Xclang",
-        "-add-plugin",
-        "-Xclang",
-        "blink-gc-plugin",
-      ]
-
-      # Disable GC plugin forbidding off-heap collections of GCed.
+      # The blink-gc-plugin itself is enabled via //v8:cppgc_headers'
+      # all_dependent_configs. Disable the off-heap collections check in XFA
+      # (while keeping the STL-on-stack subset enabled) and ignore
+      # core/fxcrt/span.h (PDFium's span utility; see crbug.com/435580469).
       cflags += [
         "-Xclang",
         "-plugin-arg-blink-gc-plugin",
         "-Xclang",
         "disable-off-heap-collections-of-gced-check",
-      ]
-
-      # Enable a subset of the above for STL containers
-      cflags += [
         "-Xclang",
         "-plugin-arg-blink-gc-plugin",
         "-Xclang",
         "enable-off-heap-collections-of-gced-on-stack-check",
+        "-Xclang",
+        "-plugin-arg-blink-gc-plugin",
+        "-Xclang",
+        "ignore-path=core/fxcrt/span.h",
       ]
     }
   }
