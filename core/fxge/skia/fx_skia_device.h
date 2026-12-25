@@ -22,6 +22,7 @@
 #include "third_party/skia/include/core/SkPoint.h"
 #include "third_party/skia/include/core/SkRSXform.h"
 #include "third_party/skia/include/core/SkRefCnt.h"
+#include "third_party/skia/include/core/SkTypes.h"
 
 class CFX_Font;
 class CFX_Matrix;
@@ -142,8 +143,8 @@ class CFX_SkiaDeviceDriver final : public RenderDeviceDriverIface {
     void SetPositionAt(size_t index, const SkPoint& position) {
       positions_[index] = position;
     }
-    const DataVector<uint16_t>& GetGlyphs() const { return glyphs_; }
-    void SetGlyphAt(size_t index, uint16_t glyph) { glyphs_[index] = glyph; }
+    const DataVector<SkGlyphID>& GetGlyphs() const { return glyphs_; }
+    void SetGlyphAt(size_t index, SkGlyphID glyph) { glyphs_[index] = glyph; }
     const DataVector<uint32_t>& GetFontCharWidths() const {
       return font_char_widths_;
     }
@@ -162,7 +163,7 @@ class CFX_SkiaDeviceDriver final : public RenderDeviceDriverIface {
 
    private:
     DataVector<SkPoint> positions_;  // accumulator for text positions
-    DataVector<uint16_t> glyphs_;    // accumulator for text glyphs
+    DataVector<SkGlyphID> glyphs_;   // accumulator for text glyphs
     // accumulator for glyphs' width defined in pdf
     DataVector<uint32_t> font_char_widths_;
   };

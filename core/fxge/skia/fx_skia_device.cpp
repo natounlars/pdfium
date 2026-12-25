@@ -12,6 +12,7 @@
 #include <array>
 #include <limits>
 #include <memory>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -807,16 +808,18 @@ bool CFX_SkiaDeviceDriver::DrawDeviceText(
   SkMatrix skMatrix = ToFlippedSkMatrix(mtObject2Device, horizontal_flip);
   canvas_->concat(skMatrix);
   DataVector<SkPoint> positions(pCharPos.size());
-  DataVector<uint16_t> glyphs(pCharPos.size());
+  DataVector<SkGlyphID> glyphs(pCharPos.size());
+  // SkTextBlob reads the untyped kGlyphID buffer as an array of SkGlyphID.
+  static_assert(std::is_same_v<decltype(glyphs.data()), SkGlyphID*>);
 
   for (size_t index = 0; index < pCharPos.size(); ++index) {
     const TextCharPos& cp = pCharPos[index];
     positions[index] = {cp.origin_.x * horizontal_flip,
                         cp.origin_.y * vertical_flip};
-    glyphs[index] = static_cast<uint16_t>(cp.glyph_index_);
+    glyphs[index] = static_cast<SkGlyphID>(cp.glyph_index_);
 #if BUILDFLAG(IS_APPLE)
     if (cp.ext_gid_) {
-      glyphs[index] = static_cast<uint16_t>(cp.ext_gid_);
+      glyphs[index] = static_cast<SkGlyphID>(cp.ext_gid_);
     }
 #endif
   }
@@ -918,11 +921,11 @@ bool CFX_SkiaDeviceDriver::TryDrawText(pdfium::span<const TextCharPos> char_pos,
     const TextCharPos& cp = char_pos[index];
     char_details_.SetPositionAt(
         index, {cp.origin_.x * horizontal_flip, cp.origin_.y * vertical_flip});
-    char_details_.SetGlyphAt(index, static_cast<uint16_t>(cp.glyph_index_));
+    char_details_.SetGlyphAt(index, static_cast<SkGlyphID>(cp.glyph_index_));
     char_details_.SetFontCharWidthAt(index, cp.font_char_width_);
 #if BUILDFLAG(IS_APPLE)
     if (cp.ext_gid_) {
-      char_details_.SetGlyphAt(index, static_cast<uint16_t>(cp.ext_gid_));
+      char_details_.SetGlyphAt(index, static_cast<SkGlyphID>(cp.ext_gid_));
     }
 #endif
   }
@@ -957,10 +960,11 @@ bool CFX_SkiaDeviceDriver::TryDrawText(pdfium::span<const TextCharPos> char_pos,
   SkAutoCanvasRestore scoped_save_restore(canvas_, /*doSave=*/true);
   canvas_->concat(ToFlippedSkMatrix(matrix, horizontal_flip));
 
-  const DataVector<uint16_t>& glyphs = char_details_.GetGlyphs();
+  const auto& glyphs = char_details_.GetGlyphs();
+  static_assert(std::is_same_v<decltype(glyphs.data()), const SkGlyphID*>);
   if (!rsxform_.empty()) {
     sk_sp<SkTextBlob> blob = SkTextBlob::MakeFromRSXform(
-        glyphs.data(), glyphs.size() * sizeof(uint16_t), rsxform_, font,
+        glyphs.data(), glyphs.size() * sizeof(SkGlyphID), rsxform_, font,
         SkTextEncoding::kGlyphID);
     canvas_->drawTextBlob(blob, 0, 0, skPaint);
     return true;
@@ -981,7 +985,7 @@ bool CFX_SkiaDeviceDriver::TryDrawText(pdfium::span<const TextCharPos> char_pos,
       font.setScaleX(scaleX);
     }
     pdfium::span positions_span(positions);
-    auto blob = SkTextBlob::MakeFromPosText(&glyphs[i], sizeof(uint16_t),
+    auto blob = SkTextBlob::MakeFromPosText(&glyphs[i], sizeof(SkGlyphID),
                                             positions_span.subspan(i), font,
                                             SkTextEncoding::kGlyphID);
     canvas_->drawTextBlob(blob, 0, 0, skPaint);
