@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae6ddb4_2354f30e",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: `page2_dict` doesn\u0027t need `/Contents` set here (or below) since neither test inspects page 2\u0027s contents.",
+      "isAi": true,
+      "revId": "73a16ce6e43a47685c5f02d2c7aa02b839d66b53",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6617472c_41712305",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: redundant with the check above since `page1_fonts` is already detached and this edit only removes `/FXF1`.",
+      "isAi": true,
+      "revId": "73a16ce6e43a47685c5f02d2c7aa02b839d66b53",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7186012_53e4c362",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: can use `ToDataVector(kFormContents.unsigned_span())` here.",
+      "isAi": true,
+      "revId": "73a16ce6e43a47685c5f02d2c7aa02b839d66b53",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42da7beb_c61e3475",
+        "filename": "core/fpdfapi/edit/cpdf_pagecontentgenerator_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: can reuse `CreateContentsArray(doc.get(), {kStream0, kStream1})` here.",
+      "isAi": true,
+      "revId": "73a16ce6e43a47685c5f02d2c7aa02b839d66b53",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1120d4a_cd42ee72",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 5785,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: `ASSERT_TRUE(OpenDocument(...))` already guarantees `document()` is non-null.",
+      "isAi": true,
+      "revId": "73a16ce6e43a47685c5f02d2c7aa02b839d66b53",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a65000_cd24aed9",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: callers already `ASSERT_TRUE(saved_document)`, so this null check (and `ASSERT_TRUE(doc)` below) can be dropped.",
+      "isAi": true,
+      "revId": "73a16ce6e43a47685c5f02d2c7aa02b839d66b53",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb30dbef_a6430783",
+        "filename": "core/fpdfapi/parser/cpdf_security_handler_embeddertest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: `ASSERT_TRUE(OpenDocumentWithPassword(\"encrypted_hello_world_r2.pdf\", kAgeUTF8))` avoids loading and rendering page 0 before saving.",
+      "isAi": true,
+      "revId": "23cfe263290f1f8a0f48de30632e896970e2d3e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc3dd63_b6046700",
+        "filename": "fpdfsdk/fpdf_edit_embeddertest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5848,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-28T23:58:42Z",
+      "side": 1,
+      "message": "Nit: since `page2` is already parsed before `FPDFPage_GenerateContent(page1.get())`, rewriting the shared stream doesn\u0027t affect it until reload. Can we drop `page2` here and compare against `page1`\u0027s pre-edit display list instead?",
+      "isAi": true,
+      "revId": "23cfe263290f1f8a0f48de30632e896970e2d3e9",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
