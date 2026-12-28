@@ -105,3 +105,60 @@ TEST_F(FXJSEngineUnitTest, GC) {
   EXPECT_TRUE(temp_created);
   EXPECT_TRUE(temp_destroyed);
 }
+
+namespace {
+
+bool g_const_getter_called = false;
+bool g_static_created = false;
+bool g_static_destroyed = false;
+
+void StaticConstGetter(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  g_const_getter_called = true;
+  info.GetReturnValue().Set(42);
+}
+
+}  // namespace
+
+TEST_F(FXJSEngineUnitTest, InitializeEngineUsesCreateDataProperty) {
+  g_const_getter_called = false;
+  g_static_created = false;
+  g_static_destroyed = false;
+
+  v8::Isolate::Scope isolate_scope(isolate());
+  v8::HandleScope handle_scope(isolate());
+
+  engine()->DefineObj(1, "global", FXJSOBJTYPE_GLOBAL, nullptr, nullptr);
+  engine()->DefineGlobalConst("static_obj", StaticConstGetter);
+
+  engine()->DefineObj(
+      2, "static_obj", FXJSOBJTYPE_STATIC,
+      [](CFXJS_Engine* pEngine, v8::Local<v8::Object> obj) {
+        pEngine->SetBinding(
+            obj, std::make_unique<CJS_Object>(obj, pEngine->GetIsolate()));
+        g_static_created = true;
+      },
+      [](v8::Local<v8::Object> obj) {
+        g_static_destroyed = true;
+        CFXJS_Engine::SetBinding(obj, nullptr);
+      });
+
+  engine()->InitializeEngine();
+  EXPECT_FALSE(g_const_getter_called);
+  EXPECT_TRUE(g_static_created);
+  EXPECT_FALSE(g_static_destroyed);
+
+  {
+    v8::Local<v8::Context> context = engine()->GetV8Context();
+    v8::Context::Scope context_scope(context);
+    v8::Local<v8::Value> val =
+        engine()->GetObjectPropertyReentrant(context->Global(), "static_obj");
+    EXPECT_FALSE(g_const_getter_called);
+    ASSERT_FALSE(val.IsEmpty());
+    ASSERT_TRUE(val->IsObject());
+    EXPECT_EQ(2u, CFXJS_Engine::GetObjDefnID(val.As<v8::Object>()));
+  }
+
+  engine()->ReleaseEngine();
+  EXPECT_FALSE(g_const_getter_called);
+  EXPECT_TRUE(g_static_destroyed);
+}

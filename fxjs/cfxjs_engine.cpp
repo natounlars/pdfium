@@ -569,6 +569,9 @@ void CFXJS_Engine::InitializeEngine() {
   }
 
   v8::Context::Scope context_scope(v8Context);
+  v8::Isolate::DisallowJavascriptExecutionScope disallow_js(
+      GetIsolate(),
+      v8::Isolate::DisallowJavascriptExecutionScope::CRASH_ON_FAILURE);
   for (uint32_t i = 1; i < kMaxFxObjDefinitions; ++i) {
     CFXJS_ObjDefinition* obj_defn = isolate_data->ObjDefinitionForID(i);
     if (!obj_defn) {
@@ -582,7 +585,9 @@ void CFXJS_Engine::InitializeEngine() {
       v8::Local<v8::String> obj_name = NewString(obj_defn->GetObjName());
       v8::Local<v8::Object> obj = NewFXJSBoundObject(i, FXJSOBJTYPE_STATIC);
       if (!obj.IsEmpty()) {
-        v8Context->Global()->Set(v8Context, obj_name, obj).FromJust();
+        CHECK(v8Context->Global()
+                  ->CreateDataProperty(v8Context, obj_name, obj)
+                  .FromMaybe(false));
         static_objects_[i] = v8::Global<v8::Object>(GetIsolate(), obj);
       }
     }

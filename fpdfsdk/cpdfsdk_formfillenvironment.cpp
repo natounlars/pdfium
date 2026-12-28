@@ -397,7 +397,10 @@ v8::Isolate* CPDFSDK_FormFillEnvironment::GetIsolate() const {
 
 IJS_Runtime* CPDFSDK_FormFillEnvironment::GetIJSRuntime() {
   if (!ijs_runtime_) {
-    ijs_runtime_ = IJS_Runtime::Create(this);
+    ObservedPtr<CPDFSDK_FormFillEnvironment> observed_this(this);
+    std::unique_ptr<IJS_Runtime> runtime = IJS_Runtime::Create(this);
+    CHECK(observed_this);
+    ijs_runtime_ = std::move(runtime);
   }
   return ijs_runtime_.get();
 }
@@ -773,11 +776,13 @@ void CPDFSDK_FormFillEnvironment::ProcJavascriptAction() {
     return;
   }
 
+  ObservedPtr<CPDFSDK_FormFillEnvironment> observed_this(this);
   size_t count = name_tree->GetCount();
   for (size_t i = 0; i < count; ++i) {
     WideString name;
     CPDF_Action action(ToDictionary(name_tree->LookupValueAndName(i, &name)));
     DoActionJavaScript(action, name);
+    CHECK(observed_this);
   }
 }
 
@@ -1079,20 +1084,25 @@ bool CPDFSDK_FormFillEnvironment::ExecuteDocumentOpenAction(
 
   visited->insert(dict);
 
+  ObservedPtr<CPDFSDK_FormFillEnvironment> observed_this(this);
   if (action.GetType() == CPDF_Action::Type::kJavaScript) {
     if (IsJSPlatformPresent()) {
       WideString swJS = action.GetJavaScript();
       if (!swJS.IsEmpty()) {
         RunDocumentOpenJavaScript(WideString(), swJS);
+        CHECK(observed_this);
       }
     }
   } else {
     DoActionNoJs(action, CPDF_AAction::AActionType::kDocumentOpen);
+    CHECK(observed_this);
   }
 
   for (size_t i = 0, sz = action.GetSubActionsCount(); i < sz; i++) {
     CPDF_Action subaction = action.GetSubAction(i);
-    if (!ExecuteDocumentOpenAction(subaction, visited)) {
+    const bool result = ExecuteDocumentOpenAction(subaction, visited);
+    CHECK(observed_this);
+    if (!result) {
       return false;
     }
   }
@@ -1111,20 +1121,25 @@ bool CPDFSDK_FormFillEnvironment::ExecuteDocumentPageAction(
 
   visited->insert(dict);
 
+  ObservedPtr<CPDFSDK_FormFillEnvironment> observed_this(this);
   if (action.GetType() == CPDF_Action::Type::kJavaScript) {
     if (IsJSPlatformPresent()) {
       WideString swJS = action.GetJavaScript();
       if (!swJS.IsEmpty()) {
         RunDocumentPageJavaScript(type, swJS);
+        CHECK(observed_this);
       }
     }
   } else {
     DoActionNoJs(action, type);
+    CHECK(observed_this);
   }
 
   for (size_t i = 0, sz = action.GetSubActionsCount(); i < sz; i++) {
     CPDF_Action subaction = action.GetSubAction(i);
-    if (!ExecuteDocumentPageAction(subaction, type, visited)) {
+    const bool result = ExecuteDocumentPageAction(subaction, type, visited);
+    CHECK(observed_this);
+    if (!result) {
       return false;
     }
   }
@@ -1155,11 +1170,13 @@ bool CPDFSDK_FormFillEnvironment::ExecuteFieldAction(
 
   visited->insert(dict);
 
+  ObservedPtr<CPDFSDK_FormFillEnvironment> observed_this(this);
   if (action.GetType() == CPDF_Action::Type::kJavaScript) {
     if (IsJSPlatformPresent()) {
       WideString swJS = action.GetJavaScript();
       if (!swJS.IsEmpty()) {
         RunFieldJavaScript(pFormField, type, data, swJS);
+        CHECK(observed_this);
         if (!IsValidField(pFormField->GetFieldDict())) {
           return false;
         }
@@ -1167,11 +1184,15 @@ bool CPDFSDK_FormFillEnvironment::ExecuteFieldAction(
     }
   } else {
     DoActionNoJs(action, type);
+    CHECK(observed_this);
   }
 
   for (size_t i = 0, sz = action.GetSubActionsCount(); i < sz; i++) {
     CPDF_Action subaction = action.GetSubAction(i);
-    if (!ExecuteFieldAction(subaction, type, pFormField, data, visited)) {
+    const bool result =
+        ExecuteFieldAction(subaction, type, pFormField, data, visited);
+    CHECK(observed_this);
+    if (!result) {
       return false;
     }
   }
