@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7072f5_e51ba1b0",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-29T00:37:08Z",
+      "side": 1,
+      "message": "Nit: Prefer `obj_nums` here (and `obj_num` for the new `objnum` variables below).",
+      "isAi": true,
+      "revId": "645f6c13d6c20604f2197d61e23f81aad92e19dc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05669a3_1737dabd",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-29T00:37:08Z",
+      "side": 1,
+      "message": "Nit: `GetReachableObjNums()` (and `reachable_obj_nums` / `referenced_obj_nums_`), since it returns object numbers rather than objects?",
+      "isAi": true,
+      "revId": "645f6c13d6c20604f2197d61e23f81aad92e19dc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11a8389_4c988403",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-29T00:37:08Z",
+      "side": 1,
+      "message": "Nit: Can we make this a file-local helper taking `const CPDF_Parser*` instead of a `[this]` lambda?",
+      "isAi": true,
+      "revId": "645f6c13d6c20604f2197d61e23f81aad92e19dc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a94d400_f648c79e",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-29T00:37:08Z",
+      "side": 1,
+      "message": "Nit: Can we drop this line? Any trailer target loaded in `*document_` is already added by `is_from_file(pair.first)` below, and unloaded targets return null from `GetIndirectObject()` and are not in `*document_`. That also lets `AppendReferencedObjects()` fold into `GetReachableObjects()`.",
+      "isAi": true,
+      "revId": "645f6c13d6c20604f2197d61e23f81aad92e19dc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa78770_973fc3ba",
+        "filename": "core/fpdfapi/edit/cpdf_creator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-29T00:37:08Z",
+      "side": 1,
+      "message": "Can we update `WriteDoc_Stage4()` to use `last_obj_num_ + 1` for the XRef stream and `last_obj_num_` for inline `/Encrypt` instead of `document_-\u003eGetLastObjNum() + 1`? Then we can drop this `if` and keep `last_obj_num_ +\u003d 1` below, avoiding `/Size` gaps and the collision between inline `/Encrypt` and the XRef stream.",
+      "isAi": true,
+      "revId": "645f6c13d6c20604f2197d61e23f81aad92e19dc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23132d76_0fa73601",
+        "filename": "core/fpdfapi/edit/cpdf_creator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-29T00:37:08Z",
+      "side": 1,
+      "message": "Nit: Can `referenced_objects_` be a local in `WriteDoc_Stage2()` if `InitNewObjNumOffsets()` moves there and passes it to `WriteOldObjs()`?",
+      "isAi": true,
+      "revId": "645f6c13d6c20604f2197d61e23f81aad92e19dc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97b1e15_2c67f570",
+        "filename": "fpdfsdk/fpdf_save_embeddertest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 9051
+      },
+      "writtenOn": "2026-12-29T00:37:08Z",
+      "side": 1,
+      "message": "Consider calling `VerifyTrailerSize(saved_document.get())` here as well so incremental `/Size` growth beyond `parser_-\u003eGetLastObjNum()` is covered.",
+      "isAi": true,
+      "revId": "645f6c13d6c20604f2197d61e23f81aad92e19dc",
+      "serverId": "fca2d64a-0420-3532-b200-12848c95a47b"
+    }
+  ]
+}
